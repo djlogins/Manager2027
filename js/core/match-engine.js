@@ -34,8 +34,12 @@ export function createMatchEngine(initialResults = []) {
       if (!isNonNegativeInteger(value)) return { ok: false, reason: "invalid-cards" };
       cards[field] = value;
     }
+    if (input?.simulation && (input.simulation.duration !== 90 || !Array.isArray(input.simulation.events) || !input.simulation.stats)) {
+      return { ok: false, reason: "invalid-simulation" };
+    }
     const result = {
       matchId: match.id, homeGoals, awayGoals, ...cards,
+      ...(input?.simulation ? { simulation: input.simulation } : {}),
       ...(hasHomePenalties ? { homePenalties: Number(homePenalties), awayPenalties: Number(awayPenalties) } : {}),
       recordedAt: new Date().toISOString()
     };
