@@ -341,8 +341,12 @@ test("Americano 2027 candidate pool includes 2026 professionals and announced re
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("americano").players.length,42);
  assert.equal(e.getSelectablePlayers("americano").length,42);
- assert.equal(e.getSquadSummary("americano").candidateCount,42);
+ assert.equal(e.getSquadSummary("americano").candidateCount,39);
+ assert.equal(e.getSquadSummary("americano").playerCount,3);
  assert.equal(e.getSquadSummary("americano").ratedPlayerCount,0);
+ for (const id of ["americano-pedro-henrique-malacarne-zanette","americano-ifeanyi-valentine-onwudiwe","americano-michel-celestino-pires-chaves"]) {
+  assert.equal(e.getPlayer("americano",id).contractStatus,"confirmed");
+ }
  assert.equal(e.getPlayer("americano","americano-robinho-ferreira").age,32);
  assert.equal(e.getPlayer("americano","americano-joao-bom").position,"ATA");
  assert.equal(e.getPlayer("americano","americano-daniel-amorim").age,37);

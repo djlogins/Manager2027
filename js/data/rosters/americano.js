@@ -21,10 +21,10 @@ export const americanoRoster = Object.freeze({
     "overall": null,
     "shirtNumber": null,
     "status": "legacy",
-    "contractStatus": "candidate",
+    "contractStatus": "confirmed",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação."
+    "note": "Renovação para 2027 anunciada pelo clube; cadastro individual no BID ainda não conferido."
   },
   {
     "id": "americano-valdeci-inacio-de-oliveira-filho",
@@ -47,10 +47,10 @@ export const americanoRoster = Object.freeze({
     "overall": null,
     "shirtNumber": null,
     "status": "legacy",
-    "contractStatus": "candidate",
+    "contractStatus": "confirmed",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação."
+    "note": "Renovação para 2027 anunciada pelo clube; cadastro individual no BID ainda não conferido."
   },
   {
     "id": "americano-ricardo-alexandre-ribeiro-de-souza-junior",
@@ -203,10 +203,10 @@ export const americanoRoster = Object.freeze({
     "overall": null,
     "shirtNumber": null,
     "status": "legacy",
-    "contractStatus": "candidate",
+    "contractStatus": "confirmed",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação."
+    "note": "Renovação para 2027 anunciada pelo clube; cadastro individual no BID ainda não conferido."
   },
   {
     "id": "americano-victor-leonardo-rodrigues-andrelino",
