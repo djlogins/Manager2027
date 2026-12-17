@@ -31,17 +31,13 @@ export const careerModule = {
 
     function renderSavedCareers() {
       const careers = storage.list();
-      if (!careers.length) {
-        return `<section class="system-panel"><div class="section-heading"><h2>Carreiras salvas</h2></div><p class="career-muted">Você ainda não criou nenhuma carreira neste aparelho.</p></section>`;
-      }
-      return `<section class="system-panel"><div class="section-heading"><h2>Carreiras salvas</h2></div><div class="saved-career-list">${careers.map(career => {
+      return `<section class="system-panel"><div class="section-heading"><h2>Minhas carreiras • 5 espaços</h2></div><div class="saved-career-list">${[1,2,3,4,5].map(slot => {
+        const career = careers.find(item => item.slot === slot);
+        if (!career) return `<article class="saved-career"><div><strong>Espaço ${slot} • Disponível</strong><p>Crie uma nova carreira neste espaço.</p></div><span class="career-muted">Vazio</span></article>`;
         const competition = getCompetitionById(career.competitionId);
         const club = getClubById(career.clubId);
-        return `<article class="saved-career">
-          <div><strong>${escapeHtml(career.managerName)}</strong><p>${escapeHtml(club?.name ?? "Clube não encontrado")} • ${escapeHtml(competition?.shortName ?? "Competição")} 2027</p></div>
-          <button type="button" class="secondary-button" data-continue-career="${escapeHtml(career.id)}">Abrir</button>
-        </article>`;
-      }).join("")}</div></section>`;
+        return `<article class="saved-career"><div><strong>Espaço ${slot} • ${escapeHtml(career.managerName)}</strong><p>${escapeHtml(club?.name ?? "Clube não encontrado")} • ${escapeHtml(competition?.shortName ?? "Competição")} 2027</p></div><button type="button" class="secondary-button" data-continue-career="${escapeHtml(career.id)}">Abrir</button><button type="button" class="secondary-button" data-delete-career="${escapeHtml(career.id)}">Apagar</button></article>`;
+      }).join("")}</div><p class="career-muted">Cada espaço guarda uma carreira independente neste aparelho.</p></section>`;
     }
 
     function render() {
@@ -189,11 +185,11 @@ export const careerModule = {
       };
       const result = storage.save(career);
       if (!result.ok) {
-        error.textContent = "Não foi possível salvar. Verifique o armazenamento do navegador e tente novamente.";
+        error.textContent = result.reason === "no-free-slot" ? "Os cinco espaços já estão ocupados. Apague uma carreira para liberar um espaço." : "Não foi possível salvar. Verifique o armazenamento do navegador e tente novamente.";
         return;
       }
-      selectedCareerId = career.id;
-      gameState.setCareer(career);
+      selectedCareerId = result.career.id;
+      gameState.setCareer(result.career);
       render();
     });
 
@@ -232,6 +228,23 @@ export const careerModule = {
     });
 
     root.addEventListener("click", event => {
+      const deleteButton = event.target.closest("[data-delete-career]");
+      if (deleteButton) {
+        const careerId = deleteButton.dataset.deleteCareer;
+        const career = storage.get(careerId);
+        if (career && window.confirm(`Apagar definitivamente a carreira de ${career.managerName}? Esta ação não pode ser desfeita.`)) {
+          if (!storage.remove(careerId)) {
+            window.alert("Não foi possível apagar esta carreira.");
+            return;
+          }
+          if (selectedCareerId === careerId) {
+            selectedCareerId = null;
+            gameState.setCareer(null);
+          }
+          render();
+        }
+        return;
+      }
       const continueButton = event.target.closest("[data-continue-career]");
       if (continueButton) {
         const career = storage.get(continueButton.dataset.continueCareer);
