@@ -60,17 +60,21 @@ function rankByCampaign(rows, qfMatches, results) {
   const wins = new Map(rows.map(row => [row.clubId, row.wins]));
   const gf = new Map(rows.map(row => [row.clubId, row.goalsFor]));
   const ga = new Map(rows.map(row => [row.clubId, row.goalsAgainst]));
+  const yellow = new Map(rows.map(row => [row.clubId, row.yellowCards ?? 0]));
+  const red = new Map(rows.map(row => [row.clubId, row.redCards ?? 0]));
   for (const match of qfMatches) {
     const result = results.get(match.id);
     if (!result) continue;
     const h=match.home,a=match.away;
     gf.set(h,(gf.get(h)??0)+result.homeGoals); ga.set(h,(ga.get(h)??0)+result.awayGoals);
     gf.set(a,(gf.get(a)??0)+result.awayGoals); ga.set(a,(ga.get(a)??0)+result.homeGoals);
+    yellow.set(h,(yellow.get(h)??0)+Number(result.homeYellowCards??0)); yellow.set(a,(yellow.get(a)??0)+Number(result.awayYellowCards??0));
+    red.set(h,(red.get(h)??0)+Number(result.homeRedCards??0)); red.set(a,(red.get(a)??0)+Number(result.awayRedCards??0));
     if(result.homeGoals>result.awayGoals){points.set(h,(points.get(h)??0)+3);wins.set(h,(wins.get(h)??0)+1);}
     else if(result.awayGoals>result.homeGoals){points.set(a,(points.get(a)??0)+3);wins.set(a,(wins.get(a)??0)+1);}
     else {points.set(h,(points.get(h)??0)+1);points.set(a,(points.get(a)??0)+1);}
   }
-  return rows.map(row=>({...row,points:points.get(row.clubId)??row.points,wins:wins.get(row.clubId)??row.wins,goalsFor:gf.get(row.clubId)??row.goalsFor,goalDifference:(gf.get(row.clubId)??row.goalsFor)-(ga.get(row.clubId)??row.goalsAgainst)}))
+  return rows.map(row=>({...row,points:points.get(row.clubId)??row.points,wins:wins.get(row.clubId)??row.wins,goalsFor:gf.get(row.clubId)??row.goalsFor,redCards:red.get(row.clubId)??row.redCards,yellowCards:yellow.get(row.clubId)??row.yellowCards,goalDifference:(gf.get(row.clubId)??row.goalsFor)-(ga.get(row.clubId)??row.goalsAgainst)}))
     .sort((a,b)=>b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR"));
 }
 function roundRobinDouble(clubIds, startDate) {
