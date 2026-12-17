@@ -9,6 +9,9 @@ const sources = [
  "https://ge.globo.com/google/amp/futebol/times/fluminense/noticia/2026/12/10/lavega-lima-e-mais-veja-quais-jogadores-emprestados-pelo-fluminense-podem-retornar-em-2027.ghtml",
  "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/09/fluminense-vai-na-contramao-das-barcas-e-se-debruca-na-manutencao-do-elenco-para-2027.ghtml",
  "https://ge.globo.com/google/amp/futebol/times/fluminense/noticia/2026/08/08/fluminense-atualiza-inscritos-na-libertadores-com-thiago-silva-hulk-e-mais-tres.ghtml",
+ "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/894275",
+ "https://www.newyorkcityfc.com/news/new-york-city-fc-ii-acquire-defender-joao-loiola-on-loan-through-2026-season",
+ "https://ge.globo.com/futebol/times/fluminense/noticia/2026/12/08/santos-nao-exerce-opcao-de-compra-e-lima-deve-se-reapresentar-ao-fluminense.ghtml",
  "https://bid.cbf.com.br/"
 ];
 function player(id,name,age,position,shirtNumber,contractStatus="candidate",note=null){
@@ -75,9 +78,9 @@ export const fluminenseRoster=Object.freeze({
   ratedPlayer("fluminense-john-kennedy","John Kennedy",24,"ATA",9,{pace:82,shooting:78,passing:66,dribbling:78,defending:30,physical:76},82,"18 partidas e 1.128 minutos; 10 participações em gols. Em recuperação de lesão ligamentar no joelho.","medium","candidate","Lesão ligamentar no joelho; previsão de retorno indicada para o fim de abril de 2027."),
   ratedPlayer("fluminense-cano","Germán Cano",38,"ATA",14,{pace:62,shooting:86,passing:68,dribbling:70,defending:28,physical:74},75,"11 partidas e 232 minutos; nota atual conservadora pela baixa minutagem, apesar da capacidade de finalização.","low","confirmed","Contrato renovado por seis meses, até meados de 2027."),
   ratedPlayer("fluminense-rodrigo-castillo","Rodrigo Castillo",27,"ATA",19,{pace:76,shooting:80,passing:66,dribbling:74,defending:32,physical:78},81,"24 partidas e 1.019 minutos; 7 participações em gols na Série A.","medium"),
-  player("fluminense-lavega","Joaquín Lavega",22,"PE",null,"candidate","Retorno esperado após o Coritiba não exercer a opção de compra."),
-  player("fluminense-lima","Lima",29,"MC",null,"candidate","Retorno de empréstimo do Santos; pode ter novo destino definido antes da reapresentação."),
-  player("fluminense-loiola","João Loiola",22,"ZAG",null,"candidate","Retornou do empréstimo ao New York City e já treinou no Fluminense."),
+  player("fluminense-lavega","Joaquín Lavega",21,"PE",null,"candidate","Retorno esperado após o Coritiba não exercer a opção de compra."),
+  player("fluminense-lima","Lima",30,"MC",null,"candidate","Retorno confirmado para reapresentação; há tendência de negociação, mas sem destino concluído no snapshot."),
+  player("fluminense-loiola","João Loiola",21,"ZAG",null,"candidate","Retornou do empréstimo ao New York City e já treinou no Fluminense."),
   player("fluminense-santi-moreno","Santi Moreno",26,"PD",null,"loaned-out","Empréstimo ao FC Dallas prorrogado; não disponível para escalação.")
  ]
 });
