@@ -339,12 +339,17 @@ test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
 test("Americano 2027 candidate pool includes 2026 professionals and announced reinforcements",()=>{
  const e=createRosterEngine([americanoRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("americano").players.length,38);
- assert.equal(e.getSelectablePlayers("americano").length,38);
- assert.equal(e.getSquadSummary("americano").candidateCount,38);
+ assert.equal(e.getRoster("americano").players.length,42);
+ assert.equal(e.getSelectablePlayers("americano").length,42);
+ assert.equal(e.getSquadSummary("americano").candidateCount,42);
  assert.equal(e.getSquadSummary("americano").ratedPlayerCount,0);
  assert.equal(e.getPlayer("americano","americano-robinho-ferreira").age,32);
  assert.equal(e.getPlayer("americano","americano-joao-bom").position,"ATA");
+ assert.equal(e.getPlayer("americano","americano-daniel-amorim").age,37);
+ assert.equal(e.getPlayer("americano","americano-philipe-guimaraes").position,"VOL");
+ assert.equal(e.getPlayer("americano","americano-fernando-costa").position,"GOL");
+ assert.equal(e.getPlayer("americano","americano-vitinho-santana").position,"LD");
+ assert.equal(e.getPlayer("americano","americano-vitinho-santana").age,null);
 });
 test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  const e=createRosterEngine([banguRoster]);
@@ -449,12 +454,12 @@ test("data quality summary exposes missing information without inventing values"
  assert.equal(flamengo.unknownPositionCount,0);
  assert.equal(flamengo.missingShirtNumberCount,4);
  const americano=e.getDataQualitySummary("americano");
- assert.equal(americano.totalPlayers,38);
- assert.equal(americano.selectableCount,38);
+ assert.equal(americano.totalPlayers,42);
+ assert.equal(americano.selectableCount,42);
  assert.equal(americano.ratedCount,0);
- assert.equal(americano.unratedCount,38);
- assert.equal(americano.missingAgeCount,27);
- assert.equal(americano.missingShirtNumberCount,38);
+ assert.equal(americano.unratedCount,42);
+ assert.equal(americano.missingAgeCount,28);
+ assert.equal(americano.missingShirtNumberCount,42);
  assert.equal(e.getDataQualitySummary("fluminense").pendingArrivalCount,4);
  assert.equal(e.getDataQualitySummary("clube-inexistente"),null);
 });

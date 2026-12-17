@@ -9,6 +9,7 @@ export const americanoRoster = Object.freeze({
     "https://minutelab.com.br/clubes/americano-rj/profissional",
     "https://ge.globo.com/google/amp/rj/serra-lagos-norte/noticia/2026/12/03/americano-rj-anuncia-pacotao-com-11-reforcos-para-o-campeonato-carioca.ghtml",
     "https://fferj.com.br/clubes/americano-fc",
+    "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
     "https://bid.cbf.com.br/"
   ],
   players: [
@@ -505,6 +506,58 @@ export const americanoRoster = Object.freeze({
     "registrationStatus": "unverified",
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos."
+  {
+    "id": "americano-daniel-amorim",
+    "name": "Daniel Amorim",
+    "age": 37,
+    "position": "ATA",
+    "overall": null,
+    "shirtNumber": null,
+    "status": "legacy",
+    "contractStatus": "candidate",
+    "registrationStatus": "unverified",
+    "bid": null,
+    "note": "Reforço anunciado para a temporada 2027; idade e posição informadas em matéria de 12/12/2026. Cadastro individual no BID ainda não conferido."
+  },
+  {
+    "id": "americano-philipe-guimaraes",
+    "name": "Philipe Guimarães",
+    "age": 35,
+    "position": "VOL",
+    "overall": null,
+    "shirtNumber": null,
+    "status": "legacy",
+    "contractStatus": "candidate",
+    "registrationStatus": "unverified",
+    "bid": null,
+    "note": "Reforço anunciado para a temporada 2027; volante de 35 anos, emprestado pelo Amazonas. Cadastro individual no BID ainda não conferido."
+  },
+  {
+    "id": "americano-fernando-costa",
+    "name": "Fernando Costa",
+    "age": 22,
+    "position": "GOL",
+    "overall": null,
+    "shirtNumber": null,
+    "status": "legacy",
+    "contractStatus": "candidate",
+    "registrationStatus": "unverified",
+    "bid": null,
+    "note": "Reforço anunciado para a temporada 2027; goleiro de 22 anos. Cadastro individual no BID ainda não conferido."
+  },
+  {
+    "id": "americano-vitinho-santana",
+    "name": "Vitinho Santana",
+    "age": null,
+    "position": "LD",
+    "overall": null,
+    "shirtNumber": null,
+    "status": "legacy",
+    "contractStatus": "candidate",
+    "registrationStatus": "unverified",
+    "bid": null,
+    "note": "Lateral-direito anunciado como 15º reforço do Americano para 2027; idade não informada na fonte consultada. Cadastro individual no BID ainda não conferido."
+  },
   }
 ]
 });
