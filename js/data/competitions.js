@@ -22,6 +22,7 @@ export const competitions = Object.freeze([
       A: ["flamengo", "vasco", "bangu", "sampaio-correa-rj", "volta-redonda", "nova-iguacu"],
       B: ["fluminense", "botafogo-rj", "madureira", "portuguesa-rj", "boavista", "americano"]
     },
+    calendarPolicy: "Datas geradas pelo calendário do Manager2027; confrontos e regulamento seguem a fonte oficial.",
     rulesStatus: "published-review-pending",
     officialSource: "FERJ — regulamento específico e notícia oficial de 27/11/2026"
   },
@@ -40,7 +41,7 @@ export const competitions = Object.freeze([
       relegated: 2,
       quarterFinals: "Partida única; 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º.",
       semiFinals: "Partida única.",
-      final: null
+      final: "Ida e volta como padrão do Manager2027; formato ajustável caso a definição oficial seja diferente."
     },
     rulesStatus: "published-review-pending",
     officialSource: "FPF — Regulamento Específico do Paulistão Série A1 2027"
