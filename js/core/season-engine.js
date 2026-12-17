@@ -4,6 +4,7 @@ import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
 import { scheduleFixtures } from "./calendar-engine.js";
 import { buildCompetitionProgress } from "./competition-progress.js";
+import { allocateNationalPlaces } from "./national-qualification.js";
 
 function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
@@ -79,6 +80,17 @@ export function createSeasonEngine(competitionId, savedResults = []) {
   return Object.freeze({
     getFixtures,
     getProgress,
+    getNationalPlaces: (options = {}) => {
+      const progress = getProgress();
+      return allocateNationalPlaces({
+        competitionId,
+        finalRanking: progress.finalRanking ?? [],
+        nationalStatusByClub: options.nationalStatusByClub ?? {},
+        priorCariocaCopaDoBrasilRanking: options.priorCariocaCopaDoBrasilRanking ?? [],
+        priorCariocaTacaRioChampion: options.priorCariocaTacaRioChampion ?? null,
+        paulistaA2Ranking: options.paulistaA2Ranking ?? []
+      });
+    },
     getGroups,
     getRules: () => rules,
     getStandings: groupId => {
