@@ -523,3 +523,26 @@ test("clubs screen shows data quality review for all twelve Carioca clubs",()=>{
  }
  assert.match(root.innerHTML,/BID não verificado/);
 });
+
+
+test("age confidence and shirt number origin are tracked without changing player eligibility",()=>{
+ const players=[
+  {...player,id:"verified",ageConfidence:"verified",shirtNumberSource:"official"},
+  {...player,id:"estimated",age:21,ageConfidence:"estimated",shirtNumber:47,shirtNumberSource:"assigned",registrationStatus:"unverified",bid:null}
+ ];
+ const e=createRosterEngine([{...roster,players}]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getSelectablePlayers("vasco").length,2);
+ const q=e.getDataQualitySummary("vasco");
+ assert.equal(q.estimatedAgeCount,1);
+ assert.equal(q.verifiedAgeCount,1);
+ assert.equal(q.officialShirtNumberCount,1);
+ assert.equal(q.assignedShirtNumberCount,1);
+});
+
+test("rejects unsupported age confidence and shirt number source labels",()=>{
+ const a=createRosterEngine([{...roster,players:[{...player,ageConfidence:"guess"}]}]);
+ assert.equal(a.getValidationErrors()[0].reason,"invalid-age-confidence");
+ const b=createRosterEngine([{...roster,players:[{...player,shirtNumberSource:"random"}]}]);
+ assert.equal(b.getValidationErrors()[0].reason,"invalid-shirt-number-source");
+});

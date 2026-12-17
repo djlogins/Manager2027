@@ -4,6 +4,8 @@ const VALID_POSITIONS = new Set(["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD
 const CONTRACT_STATUSES = new Set(["confirmed","candidate","loaned-out","departed","youth"]);
 const REGISTRATION_STATUSES = new Set(["verified","unverified","not-required","unknown"]);
 const SELECTION_STATUSES = new Set(["available","pending-arrival","unavailable"]);
+const AGE_CONFIDENCE = new Set(["verified","estimated"]);
+const SHIRT_NUMBER_SOURCES = new Set(["official","assigned"]);
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const timestamp = Date.parse(value + "T00:00:00Z");
@@ -31,6 +33,7 @@ function validateRoster(roster) {
     ids.add(player.id);
     if (typeof player.name !== "string" || !player.name.trim()) return "invalid-player-name";
     if (player.age !== null && player.age !== undefined && (!Number.isInteger(player.age) || player.age < 15 || player.age > 50)) return "invalid-player-age";
+    if (player.ageConfidence !== undefined && !AGE_CONFIDENCE.has(player.ageConfidence)) return "invalid-age-confidence";
     if (!VALID_POSITIONS.has(player.position)) return "invalid-player-position";
     if (player.overall !== null && player.overall !== undefined && (!Number.isInteger(player.overall) || player.overall < 1 || player.overall > 99)) return "invalid-player-overall";
     if (player.attributes) { const attributeError = validateAttributes(player.position, player.attributes); if (attributeError) return "invalid-player-attributes"; if (player.overall !== calculateOverall(player.position, player.attributes)) return "player-overall-mismatch"; }
@@ -39,6 +42,7 @@ function validateRoster(roster) {
     if (!REGISTRATION_STATUSES.has(player.registrationStatus)) return "invalid-registration-status";
     if (!SELECTION_STATUSES.has(player.selectionStatus)) return "invalid-selection-status";
     if (player.shirtNumber !== null && player.shirtNumber !== undefined && (!Number.isInteger(player.shirtNumber) || player.shirtNumber < 1 || player.shirtNumber > 99)) return "invalid-shirt-number";
+    if (player.shirtNumberSource !== undefined && !SHIRT_NUMBER_SOURCES.has(player.shirtNumberSource)) return "invalid-shirt-number-source";
     if (player.bid) {
       if (typeof player.bid !== "object" || player.bid.status !== "confirmed" || !isValidDate(player.bid.checkedAt) || !isOfficialBidUrl(player.bid.sourceUrl)) return "invalid-bid-evidence";
       if (!isValidDate(player.bid.publicationDate)) return "invalid-bid-publication-date";
@@ -94,7 +98,11 @@ export function createRosterEngine(initialRosters = []) {
       missingAgeCount: countMissing("age"),
       unknownPositionCount: selectable.filter(p => p.position === "UNK").length,
       missingShirtNumberCount: countMissing("shirtNumber"),
-      unverifiedRegistrationCount: selectable.filter(p => p.registrationStatus !== "verified").length
+      unverifiedRegistrationCount: selectable.filter(p => p.registrationStatus !== "verified").length,
+      estimatedAgeCount: selectable.filter(p => p.ageConfidence === "estimated").length,
+      verifiedAgeCount: selectable.filter(p => p.ageConfidence === "verified").length,
+      officialShirtNumberCount: selectable.filter(p => p.shirtNumber != null && p.shirtNumberSource === "official").length,
+      assignedShirtNumberCount: selectable.filter(p => p.shirtNumber != null && p.shirtNumberSource === "assigned").length
     };
   }
   return Object.freeze({
