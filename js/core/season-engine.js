@@ -1,6 +1,8 @@
 import { getClubsForCompetition } from "../data/clubs.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
+import { getCompetitionById } from "../data/competitions.js";
+import { scheduleFixtures } from "./calendar-engine.js";
 
 function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
@@ -25,7 +27,8 @@ function compareByCriteria(a, b, criteria, competitionId) {
 
 export function createSeasonEngine(competitionId, savedResults = []) {
   const clubs = getClubsForCompetition(competitionId);
-  const fixtures = (fixtures2027[competitionId] ?? []).map(match => ({ ...match }));
+  const competition = getCompetitionById(competitionId);
+  const fixtures = scheduleFixtures(fixtures2027[competitionId] ?? [], { startDate: competition?.startDate, intervalDays: 4, minRestDays: 3 });
   const rules = getCompetitionRules(competitionId);
   const resultById = new Map(savedResults.map(result => [result.matchId, result]));
 
