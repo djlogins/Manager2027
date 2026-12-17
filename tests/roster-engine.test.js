@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createRosterEngine } from "../js/core/roster-engine.js";
 import { calculateOverall } from "../js/core/player-attributes.js";
 import { vascoRoster } from "../js/data/rosters/vasco.js";
+import { flamengoRoster } from "../js/data/rosters/flamengo.js";
 import { clubsModule } from "../js/modules/clubs/module.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
@@ -173,4 +174,22 @@ test("Vasco young attackers receive cautious youth-based ratings",()=>{
   assert.ok(p.potential>=p.overall,id);
  }
  assert.equal(e.getValidationErrors().length,0);
+});
+
+test("Flamengo initial professional squad has 27 unique and valid players",()=>{
+ const e=createRosterEngine([flamengoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("flamengo").players.length,27);
+ assert.equal(e.getSelectablePlayers("flamengo").length,27);
+ assert.equal(e.getSquadSummary("flamengo").candidateCount,27);
+ assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,27);
+ assert.ok(flamengoRoster.players.every(p=>p.overall===null && p.age===null));
+});
+test("clubs screen shows the preliminary Flamengo squad",()=>{
+ const root={innerHTML:""};
+ clubsModule.init().render(root);
+ assert.match(root.innerHTML,/Flamengo • base preliminar/);
+ assert.match(root.innerHTML,/Ver elenco inicial \(27 jogadores\)/);
+ assert.match(root.innerHTML,/Agustín Rossi/);
+ assert.match(root.innerHTML,/Lucas Paquetá/);
 });
