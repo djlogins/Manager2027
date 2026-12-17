@@ -32,12 +32,14 @@ test("summarizes squad size, average rating and positions", () => {
 
 test("rejects unconfirmed players and invalid squad data", () => {
   const announced = { ...validRoster, players: [{ ...validRoster.players[0], status: "announced" }] };
-  const invalid = { ...validRoster, clubId: "flamengo", asOf: "17/12/2026" };
-  const engine = createRosterEngine([announced, invalid]);
+  const invalidFormat = { ...validRoster, clubId: "flamengo", asOf: "17/12/2026" };
+  const invalidDate = { ...validRoster, clubId: "botafogo-rj", asOf: "2026-02-31" };
+  const engine = createRosterEngine([announced, invalidFormat, invalidDate]);
   assert.deepEqual(engine.listClubIds(), []);
-  assert.equal(engine.getValidationErrors().length, 2);
+  assert.equal(engine.getValidationErrors().length, 3);
   assert.equal(engine.getValidationErrors()[0].reason, "unconfirmed-player-status");
   assert.equal(engine.getValidationErrors()[1].reason, "invalid-snapshot-date");
+  assert.equal(engine.getValidationErrors()[2].reason, "invalid-snapshot-date");
 });
 
 test("rejects duplicate player identifiers within a club", () => {
