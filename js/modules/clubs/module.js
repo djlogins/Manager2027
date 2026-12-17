@@ -21,8 +21,8 @@ export const clubsModule = {
       const paulista = clubs.filter(club => club.competitionIds.includes("paulista-a1-2027"));
       const summary = rosterEngine.getSquadSummary("vasco");
       const candidates = rosterEngine.getCandidates("vasco");
-      const youth = roster.players.filter(player => player.contractStatus === "youth");
       const roster = rosterEngine.getRoster("vasco");
+      const youth = roster.players.filter(player => player.contractStatus === "youth");
       const selectablePlayers = rosterEngine.getSelectablePlayers("vasco");
       const positionLabels = { GOL:"Goleiro", ZAG:"Zagueiro", LE:"Lateral-esquerdo", LD:"Lateral-direito", VOL:"Volante", MC:"Meio-campista", MEI:"Meia ofensivo", PE:"Ponta esquerda", PD:"Ponta direita", ATA:"Atacante", UNK:"Posição em conferência" };
       const statusLabels = { confirmed:"Permanência confirmada", candidate:"Situação em apuração", youth:"Jogador da base" };
