@@ -456,11 +456,13 @@ test("Boavista 2027 preliminary roster validates and separates availability from
 test("Portuguesa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([portuguesaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("portuguesa-rj").players.length,20);
- assert.equal(e.getSelectablePlayers("portuguesa-rj").length,20);
+ assert.equal(e.getRoster("portuguesa-rj").players.length,47);
+ assert.equal(e.getSelectablePlayers("portuguesa-rj").length,47);
  assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,0);
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.overall===null));
+ assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-anderson-indalencio-da-rosa").contractStatus,"confirmed");
+ for(const id of ["portuguesa-rj-carlos-henrique-batista","portuguesa-rj-bruno-rodrigues-fernandes","portuguesa-rj-rhuan-silveira-castro","portuguesa-rj-elic ley-soares".replace(" ",""),"portuguesa-rj-robson-tosta","portuguesa-rj-wallace-camilo"]) assert.equal(e.getPlayer("portuguesa-rj",id).contractStatus,"candidate",id);
 });
 
 test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
