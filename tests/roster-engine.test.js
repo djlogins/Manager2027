@@ -397,11 +397,26 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
 test("Madureira 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([madureiraRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("madureira").players.length,36);
- assert.equal(e.getSelectablePlayers("madureira").length,36);
+ assert.equal(e.getRoster("madureira").players.length,40);
+ assert.equal(e.getSelectablePlayers("madureira").length,40);
  assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,0);
  assert.ok(e.getRoster("madureira").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("madureira").players.every(p=>p.overall===null));
+ for(const [id,age,position] of [
+  ["madureira-arthur-vignoli",26,"LE"],
+  ["madureira-henrique-evangelista",23,"MEI"],
+  ["madureira-romulo",31,"ATA"],
+  ["madureira-islan-ricardo",22,"ATA"]
+ ]){
+  const p=e.getPlayer("madureira",id);
+  assert.equal(p.age,age,id);
+  assert.equal(p.position,position,id);
+  assert.equal(p.contractStatus,"confirmed",id);
+  assert.equal(p.registrationStatus,"unverified",id);
+ }
+ assert.equal(e.getPlayer("madureira","madureira-rodrigo-lindoso").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("madureira","madureira-neguete").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("madureira","madureira-neguete").age,36);
 });
 
 test("Boavista 2027 preliminary roster validates and separates availability from BID",()=>{

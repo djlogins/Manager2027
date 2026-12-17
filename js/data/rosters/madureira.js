@@ -4,7 +4,7 @@ export const madureiraRoster = Object.freeze({
   "clubId": "madureira",
   "asOf": "2026-12-17",
   "snapshotType": "2026-professional-core-plus-2027-signings",
-  "note": "Base de 2026 complementada com reforços anunciados oficialmente pelo Madureira para 2027. Os anúncios de contratação foram marcados como confirmados; nomes do grupo anterior seguem candidatos até checagem de vínculo e BID.",
+  "note": "Base de 2026 complementada com reforços e retornos anunciados oficialmente pelo Madureira para 2027. Vínculos anunciados estão confirmados; nomes do grupo anterior seguem candidatos até checagem individual.",
   "marketStatusAsOf": "2026-12-17",
   "bidSource": "https://bid.cbf.com.br/",
   "bidVerificationAsOf": null,
@@ -21,23 +21,28 @@ export const madureiraRoster = Object.freeze({
     "https://madureiraec.com.br/noticias/wisney-e-o-novo-reforco-do-madureira",
     "https://madureiraec.com.br/noticias/brown-e-do-madureira",
     "https://madureiraec.com.br/noticias/caio-vitor-e-do-mec",
-    "https://madureiraec.com.br/noticias/matheus-taumaturgo-e-do-madureira"
+    "https://madureiraec.com.br/noticias/arthur-vignoli-reforca-o-madureira",
+    "https://madureiraec.com.br/noticias/cria-do-mec-henrique-esta-de-volta-a-casa",
+    "https://madureiraec.com.br/noticias/experiencia-e-gols-romulo-e-o-novo-reforco-do-madureira",
+    "https://madureiraec.com.br/noticias/islan-e-o-novo-jogador-do-madureira",
+    "https://madureiraec.com.br/noticias/rodrigo-lindoso-retorna-ao-madureira-para-a-temporada-2027",
+    "https://madureiraec.com.br/noticias/neguete-esta-de-volta-ao-madureira"
   ],
   "players": [
     {
       "id": "madureira-neguete",
       "name": "Neguete",
-      "age": 35,
+      "age": 36,
       "position": "GOL",
       "overall": null,
       "potential": null,
       "shirtNumber": null,
       "status": "legacy",
-      "contractStatus": "candidate",
+      "contractStatus": "confirmed",
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Retorno anunciado oficialmente pelo Madureira para a temporada 2027; BID individual ainda não conferido."
     },
     {
       "id": "madureira-yan-rodrigues",
@@ -153,11 +158,11 @@ export const madureiraRoster = Object.freeze({
       "potential": null,
       "shirtNumber": null,
       "status": "legacy",
-      "contractStatus": "candidate",
+      "contractStatus": "confirmed",
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Retorno anunciado oficialmente pelo Madureira para a temporada 2027; BID individual ainda não conferido."
     },
     {
       "id": "madureira-fuba",
@@ -563,6 +568,67 @@ export const madureiraRoster = Object.freeze({
       "selectionStatus": "available",
       "bid": null,
       "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido."
+    }
+    ,
+    {
+      "id": "madureira-arthur-vignoli",
+      "name": "Arthur Vignoli",
+      "age": 26,
+      "position": "LE",
+      "overall": null,
+      "potential": null,
+      "shirtNumber": null,
+      "status": "legacy",
+      "contractStatus": "confirmed",
+      "registrationStatus": "unverified",
+      "selectionStatus": "available",
+      "bid": null,
+      "note": "Contratação anunciada oficialmente para 2027 após destaque pelo America-RJ; BID individual ainda não conferido."
+    },
+    {
+      "id": "madureira-henrique-evangelista",
+      "name": "Henrique Evangelista",
+      "age": 23,
+      "position": "MEI",
+      "overall": null,
+      "potential": null,
+      "shirtNumber": null,
+      "status": "legacy",
+      "contractStatus": "confirmed",
+      "registrationStatus": "unverified",
+      "selectionStatus": "available",
+      "bid": null,
+      "note": "Retorno anunciado oficialmente para o Carioca 2027; BID individual ainda não conferido."
+    },
+    {
+      "id": "madureira-romulo",
+      "name": "Rômulo",
+      "age": 31,
+      "position": "ATA",
+      "overall": null,
+      "potential": null,
+      "shirtNumber": null,
+      "status": "legacy",
+      "contractStatus": "confirmed",
+      "registrationStatus": "unverified",
+      "selectionStatus": "available",
+      "bid": null,
+      "note": "Contratação anunciada oficialmente para 2027; BID individual ainda não conferido."
+    },
+    {
+      "id": "madureira-islan-ricardo",
+      "name": "Islan Ricardo",
+      "age": 22,
+      "position": "ATA",
+      "overall": null,
+      "potential": null,
+      "shirtNumber": null,
+      "status": "legacy",
+      "contractStatus": "confirmed",
+      "registrationStatus": "unverified",
+      "selectionStatus": "available",
+      "bid": null,
+      "note": "Contratação anunciada oficialmente para a temporada 2027; BID individual ainda não conferido."
     }
   ]
 });
