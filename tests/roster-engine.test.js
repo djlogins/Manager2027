@@ -141,6 +141,22 @@ test("Vasco attacking pilot ratings match the positional attribute model",()=>{
 });
 
 
+test("Vasco youth and reserve identities use verified ages and positions",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ const expected={
+  "vasco-samuel":{age:20,position:"MEI"},
+  "vasco-juninho":{age:19,position:"MEI"},
+  "vasco-paulo":{age:22,position:"LE"},
+  "vasco-marcos":{age:20,position:"GOL"}
+ };
+ for(const [id,values] of Object.entries(expected)){
+  const p=e.getPlayer("vasco",id);
+  assert.equal(p.age,values.age,id);
+  assert.equal(p.position,values.position,id);
+ }
+ assert.equal(e.getValidationErrors().length,0);
+});
+
 test("Vasco young attackers receive cautious youth-based ratings",()=>{
  const e=createRosterEngine([vascoRoster]);
  const expected={
