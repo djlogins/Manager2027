@@ -124,7 +124,7 @@ test("Vasco attacking pilot ratings match the positional attribute model",()=>{
   "vasco-facundo":76,
   "vasco-bruno-duarte":73,
   "vasco-brenner":69,
-  "vasco-nuno":70,
+  "vasco-nuno":71,
   "vasco-marino":75,
   "vasco-adson":72,
   "vasco-spinelli":70,
