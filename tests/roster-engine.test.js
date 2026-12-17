@@ -5,6 +5,7 @@ import { calculateOverall } from "../js/core/player-attributes.js";
 import { vascoRoster } from "../js/data/rosters/vasco.js";
 import { flamengoRoster } from "../js/data/rosters/flamengo.js";
 import { botafogoRoster } from "../js/data/rosters/botafogo.js";
+import { fluminenseRoster } from "../js/data/rosters/fluminense.js";
 import { clubsModule } from "../js/modules/clubs/module.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
@@ -273,4 +274,40 @@ test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
  assert.match(root.innerHTML,/Ver elenco e situação individual \(51 jogadores\)/);
  assert.match(root.innerHTML,/Danilo dos Santos/);
  assert.match(root.innerHTML,/Álvaro Montoro/);
+});
+
+
+test("Fluminense preliminary roster validates and separates confirmed departures and loans",()=>{
+ const e=createRosterEngine([fluminenseRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("fluminense").players.length,53);
+ assert.equal(e.getSelectablePlayers("fluminense").length,48);
+ assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,20);
+ for(const id of ["fluminense-ganso","fluminense-alisson","fluminense-facundo-bernal"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"unavailable");
+ for(const id of ["fluminense-gabriel-fuentes","fluminense-santi-moreno"]){
+  assert.equal(e.getPlayer("fluminense",id).contractStatus,"loaned-out");
+  assert.equal(e.getPlayer("fluminense",id).selectionStatus,"unavailable");
+ }
+ for(const id of ["fluminense-lavega","fluminense-lima","fluminense-loiola"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"available");
+ assert.equal(e.getPlayer("fluminense","fluminense-cano").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("fluminense","fluminense-wesley-nata").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").contractStatus,"confirmed");
+});
+
+test("Fluminense player ratings follow the Manager2027 positional model",()=>{
+ const e=createRosterEngine([fluminenseRoster]);
+ for(const p of e.getSelectablePlayers("fluminense").filter(x=>x.overall!==null)){
+  assert.equal(p.overall,calculateOverall(p.position,p.attributes),p.id);
+  assert.equal(p.ratingAssessment.model,"Manager2027-1.0",p.id);
+  assert.ok(p.potential>=p.overall,p.id);
+ }
+ assert.equal(e.getValidationErrors().length,0);
+});
+
+test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
+ const root={innerHTML:""};
+ clubsModule.init().render(root);
+ assert.match(root.innerHTML,/Fluminense • base preliminar/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(53 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(20 jogadores\)/);
 });

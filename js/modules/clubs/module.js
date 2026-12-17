@@ -2,6 +2,7 @@ import { clubs } from "../../data/clubs.js";
 import { vascoRoster } from "../../data/rosters/vasco.js";
 import { flamengoRoster } from "../../data/rosters/flamengo.js";
 import { botafogoRoster } from "../../data/rosters/botafogo.js";
+import { fluminenseRoster } from "../../data/rosters/fluminense.js";
 import { createRosterEngine } from "../../core/roster-engine.js";
 
 function escapeHtml(value) {
@@ -10,7 +11,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster, botafogoRoster]);
+const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster, botafogoRoster, fluminenseRoster]);
 
 export const clubsModule = {
   id: "clubs",
@@ -36,6 +37,13 @@ export const clubsModule = {
       const flamengoDepartures = flamengoRosterData.players.filter(player => player.contractStatus === "departed");
       const flamengoLoaned = flamengoRosterData.players.filter(player => player.contractStatus === "loaned-out");
       const flamengoRatedPlayers = flamengoRosterData.players.filter(player => Number.isInteger(player.overall));
+      const fluminenseSummary = rosterEngine.getSquadSummary("fluminense");
+      const fluminenseRosterData = rosterEngine.getRoster("fluminense");
+      const fluminenseSelectable = rosterEngine.getSelectablePlayers("fluminense");
+      const fluminenseRated = fluminenseSelectable.filter(player => Number.isInteger(player.overall));
+      const fluminenseYouth = fluminenseRosterData.players.filter(player => player.contractStatus === "youth");
+      const fluminenseDepartures = fluminenseRosterData.players.filter(player => player.contractStatus === "departed");
+      const fluminenseLoaned = fluminenseRosterData.players.filter(player => player.contractStatus === "loaned-out");
       const candidates = rosterEngine.getCandidates("vasco");
       const roster = rosterEngine.getRoster("vasco");
       const youth = roster.players.filter(player => player.contractStatus === "youth");
@@ -48,7 +56,7 @@ export const clubsModule = {
       const pendingArrivals = roster.players.filter(player => player.selectionStatus === "pending-arrival");
       const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
       const clubList = (items) => items.map(club => {
-        const rosterCount = club.id === "vasco" ? 50 : club.id === "flamengo" ? 36 : club.id === "botafogo-rj" ? 51 : null;
+        const rosterCount = club.id === "vasco" ? 50 : club.id === "flamengo" ? 36 : club.id === "botafogo-rj" ? 51 : club.id === "fluminense" ? 53 : null;
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${rosterCount ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${rosterCount ? rosterCount + " nomes mapeados" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
@@ -82,7 +90,7 @@ export const clubsModule = {
                 <section class="system-panel">
           <div class="section-heading"><h2>Botafogo • base preliminar</h2></div>
           <p><strong>${botafogoSummary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>${botafogoSummary.candidateCount} situações contratuais em apuração</strong>; <strong>${botafogoYouth.length} jovens</strong>; <strong>${botafogoDepartures.length} saída(s) noticiada(s)</strong>.</p>
-          <p class="career-muted">O levantamento parte dos atletas listados pela CBF na Série A de 2026 e cruza posições e minutos do FotMob com notícias de mercado até 17/12/2026. O clube foi rebaixado à Série B e está em reformulação. Candidatos não significam permanência confirmada; o BID ainda não foi conferido individualmente.</p>
+          <p class="career-muted">O levantamento parte de um grupo de atletas listados pela CBF na Série A de 2026 e cruza posições e minutos do FotMob com notícias de mercado até 17/12/2026. É uma base preliminar, não uma lista exaustiva de todos os contratos ou empréstimos. O clube foi rebaixado à Série B e está em reformulação. Candidatos não significam permanência confirmada; o BID ainda não foi conferido individualmente.</p>
           <details class="match-entry"><summary>Ver avaliações iniciais do Botafogo (${botafogoRated.length} jogadores)</summary>
             <p class="career-muted">Notas estimadas pelo modelo próprio do Manager2027, considerando posição, participação em 2026 e confiança da amostra. Potencial é separado da nota atual.</p>
             <ol class="roster-candidate-list">${botafogoRated.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall} • Potencial ${player.potential ?? "em avaliação"} • Confiança ${player.ratingAssessment?.confidence === "high" ? "alta" : player.ratingAssessment?.confidence === "medium" ? "média" : "baixa"}</small></li>`).join("")}</ol>
@@ -105,6 +113,19 @@ export const clubsModule = {
           </details>
           <p class="career-muted">Dyogo Alves foi separado da escalação de 2027 após notícia de não renovação. Gusttavo está emprestado ao Estoril até junho de 2027. Allan e Matías Viña aparecem como retornos em avaliação. Pedro Henrique, Josmar, Léo Nannetti, Daniel Sales, Caio Joshua e Johnny Góes entram como jovens da base com níveis diferentes de experiência, sem receber avaliação geral antecipada.</p>
           <p class="career-muted">Referências: elenco principal de outubro de 2026 e notícias publicadas até 17/12/2026. Ainda não é uma confirmação definitiva de todos os vínculos para 2027.</p>
+        </section>
+        <section class="system-panel">
+          <div class="section-heading"><h2>Fluminense • base preliminar</h2></div>
+          <p><strong>${fluminenseSummary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>${fluminenseSummary.candidateCount} situações em apuração</strong>; <strong>${fluminenseYouth.length} jovens</strong>; <strong>${fluminenseDepartures.length} saídas classificadas</strong>; <strong>${fluminenseLoaned.length} empréstimos ativos</strong>.</p>
+          <p class="career-muted">Levantamento de 17/12/2026, cruzando elenco do FotMob, lista de inscritos publicada pelo ge, estatísticas da Série A e notícias de mercado. Ganso, Alisson e Facundo Bernal foram separados como saídas; Fuentes e Santi Moreno seguem emprestados. Retornos de Lavega, Lima e Loiola entram como candidatos disponíveis, sem afirmar permanência definitiva.</p>
+          <details class="match-entry"><summary>Ver avaliações iniciais do Fluminense (${fluminenseRated.length} jogadores)</summary>
+            <p class="career-muted">Notas estimadas pelo modelo próprio do Manager2027 com base em participação na Série A de 2026. Potencial separado da nota atual; avaliações de baixa amostra têm confiança reduzida.</p>
+            <ol class="roster-candidate-list">${fluminenseRated.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall} • Potencial ${player.potential ?? "em avaliação"} • Confiança ${player.ratingAssessment?.confidence === "high" ? "alta" : player.ratingAssessment?.confidence === "medium" ? "média" : "baixa"}</small></li>`).join("")}</ol>
+          </details>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${fluminenseRosterData.players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${fluminenseRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "youth" ? "Base em avaliação" : player.contractStatus === "confirmed" ? "Vínculo confirmado" : "Situação em apuração"}</small></li>`).join("")}</ol>
+          </details>
+          <p class="career-muted">A lista é preliminar, não uma confirmação de todos os contratos nem de registros no BID. Os jogadores retornando de empréstimo permanecem selecionáveis, mas identificados como candidatos. O BID segue informativo e não bloqueia a escalação.</p>
         </section>
         <section class="system-panel">
           <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>
