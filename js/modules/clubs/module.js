@@ -3,6 +3,8 @@ import { vascoRoster } from "../../data/rosters/vasco.js";
 import { flamengoRoster } from "../../data/rosters/flamengo.js";
 import { botafogoRoster } from "../../data/rosters/botafogo.js";
 import { fluminenseRoster } from "../../data/rosters/fluminense.js";
+import { americanoRoster } from "../../data/rosters/americano.js";
+import { banguRoster } from "../../data/rosters/bangu.js";
 import { createRosterEngine } from "../../core/roster-engine.js";
 
 function escapeHtml(value) {
@@ -11,7 +13,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster, botafogoRoster, fluminenseRoster]);
+const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster, botafogoRoster, fluminenseRoster, americanoRoster, banguRoster]);
 
 export const clubsModule = {
   id: "clubs",
@@ -56,7 +58,7 @@ export const clubsModule = {
       const pendingArrivals = roster.players.filter(player => player.selectionStatus === "pending-arrival");
       const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
       const clubList = (items) => items.map(club => {
-        const rosterCount = club.id === "vasco" ? 51 : club.id === "flamengo" ? 36 : club.id === "botafogo-rj" ? 62 : club.id === "fluminense" ? 60 : null;
+        const rosterCount = rosterEngine.getRoster(club.id)?.players.length ?? null;
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${rosterCount ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${rosterCount ? rosterCount + " nomes mapeados" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
@@ -126,6 +128,23 @@ export const clubsModule = {
             <ol class="roster-candidate-list">${fluminenseRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "youth" ? "Base em avaliação" : player.contractStatus === "confirmed" ? "Vínculo confirmado" : "Situação em apuração"}</small></li>`).join("")}</ol>
           </details>
           <p class="career-muted">A lista é preliminar, não uma confirmação de todos os contratos nem de registros no BID. Os jogadores retornando de empréstimo permanecem selecionáveis, mas identificados como candidatos. O BID segue informativo e não bloqueia a escalação.</p>
+        </section>
+
+        <section class="system-panel">
+          <div class="section-heading"><h2>Americano • base preliminar 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("americano").selectableCount} jogadores na base de trabalho</strong>; todos classificados como candidatos até conferência individual.</p>
+          <p class="career-muted">A lista reúne atletas que atuaram pelo profissional em 2026 e os 11 reforços anunciados em dezembro para o Carioca 2027. Atuação em 2026 não comprova permanência; os reforços anunciados também aguardam conferência documental. Nenhum atleta recebeu nota geral sem avaliação suficiente.</p>
+          <details class="match-entry"><summary>Ver elenco preliminar do Americano (${rosterEngine.getRoster("americano").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("americano").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Situação em apuração</small></li>`).join("")}</ol>
+          </details>
+        </section>
+        <section class="system-panel">
+          <div class="section-heading"><h2>Bangu • elenco anunciado para 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("bangu").selectableCount} jogadores cadastrados</strong>; posições e idades pendentes permanecem sinalizadas.</p>
+          <p class="career-muted">Baseada no elenco divulgado em novembro de 2026 para a temporada 2027. Todos permanecem como candidatos até a conferência dos vínculos e do BID. Não foram aproveitados automaticamente os nomes de elencos antigos de 2026.</p>
+          <details class="match-entry"><summary>Ver elenco anunciado do Bangu (${rosterEngine.getRoster("bangu").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("bangu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Situação em apuração</small></li>`).join("")}</ol>
+          </details>
         </section>
         <section class="system-panel">
           <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>

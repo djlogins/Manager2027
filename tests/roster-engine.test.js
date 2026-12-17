@@ -6,6 +6,8 @@ import { vascoRoster } from "../js/data/rosters/vasco.js";
 import { flamengoRoster } from "../js/data/rosters/flamengo.js";
 import { botafogoRoster } from "../js/data/rosters/botafogo.js";
 import { fluminenseRoster } from "../js/data/rosters/fluminense.js";
+import { americanoRoster } from "../js/data/rosters/americano.js";
+import { banguRoster } from "../js/data/rosters/bangu.js";
 import { clubsModule } from "../js/modules/clubs/module.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
@@ -317,4 +319,32 @@ test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
  assert.match(root.innerHTML,/Fluminense • base preliminar/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(60 jogadores\)/);
  assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(22 jogadores\)/);
+});
+
+test("Americano 2027 candidate pool includes 2026 professionals and announced reinforcements",()=>{
+ const e=createRosterEngine([americanoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("americano").players.length,38);
+ assert.equal(e.getSelectablePlayers("americano").length,38);
+ assert.equal(e.getSquadSummary("americano").candidateCount,38);
+ assert.equal(e.getSquadSummary("americano").ratedPlayerCount,0);
+ assert.equal(e.getPlayer("americano","americano-robinho-ferreira").age,32);
+ assert.equal(e.getPlayer("americano","americano-joao-bom").position,"ATA");
+});
+test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
+ const e=createRosterEngine([banguRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("bangu").players.length,26);
+ assert.equal(e.getSelectablePlayers("bangu").length,26);
+ assert.equal(e.getSquadSummary("bangu").candidateCount,26);
+ assert.equal(e.getSquadSummary("bangu").ratedPlayerCount,0);
+ assert.equal(e.getPlayer("bangu","bangu-eduardo-jose").age,21);
+ assert.equal(e.getPlayer("bangu","bangu-kawan-thomaz").position,"ZAG");
+});
+test("clubs screen renders Americano and Bangu preliminary squads",()=>{
+ const root={innerHTML:""};clubsModule.init().render(root);
+ assert.match(root.innerHTML,/Americano • base preliminar 2027/);
+ assert.match(root.innerHTML,/Ver elenco preliminar do Americano \(38 jogadores\)/);
+ assert.match(root.innerHTML,/Bangu • elenco anunciado para 2027/);
+ assert.match(root.innerHTML,/Ver elenco anunciado do Bangu \(26 jogadores\)/);
 });
