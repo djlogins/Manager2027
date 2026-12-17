@@ -66,3 +66,25 @@ test("clubs screen renders the available Vasco roster with age and position",()=
  assert.match(root.innerHTML,/Goleiro/);
  assert.match(root.innerHTML,/Permanência confirmada/);
 });
+
+test("Andrés Gómez and Marino Hinestroza are separate players",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ const andres=e.getPlayer("vasco","vasco-andres-gomez");
+ const marino=e.getPlayer("vasco","vasco-marino");
+ assert.equal(andres.name,"Andrés Gómez");
+ assert.equal(andres.fullName,"Carlos Andres Gomez Hinestroza");
+ assert.equal(marino.name,"Marino Hinestroza");
+ assert.equal(marino.fullName,"Marino Hinestroza Angulo");
+ assert.notEqual(andres.id,marino.id);
+});
+test("Vasco goalkeeper pilot ratings use the positional attribute model",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ for(const id of ["vasco-leo-jardim","vasco-pablo-de-paula","vasco-phillipe-gabriel"]){
+  const p=e.getPlayer("vasco",id);
+  assert.equal(p.position,"GOL");
+  assert.equal(p.overall,p.attributes && Math.round(Object.values(p.attributes).reduce((a,b)=>a+b,0)/6));
+  assert.ok(p.ratingAssessment?.model==="Manager2027-1.0");
+  assert.ok(p.potential>=p.overall);
+ }
+ assert.equal(e.getValidationErrors().length,0);
+});
