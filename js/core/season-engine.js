@@ -5,6 +5,7 @@ import { getCompetitionById } from "../data/competitions.js";
 import { scheduleFixtures } from "./calendar-engine.js";
 import { buildCompetitionProgress } from "./competition-progress.js";
 import { allocateNationalPlaces } from "./national-qualification.js";
+import { createMatchEngine } from "./match-engine.js";
 
 function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
@@ -32,13 +33,14 @@ export function createSeasonEngine(competitionId, savedResults = []) {
   const competition = getCompetitionById(competitionId);
   const fixtures = scheduleFixtures(fixtures2027[competitionId] ?? [], { startDate: competition?.startDate, intervalDays: 4, roundIntervals: competition?.gameCalendar?.roundIntervals ?? [], minRestDays: competition?.gameCalendar?.minRestDays ?? 3, reservedDates: competition?.gameCalendar?.reservedDates ?? [] });
   const rules = getCompetitionRules(competitionId);
-  const resultById = new Map(savedResults.map(result => [result.matchId, result]));
+  const matchEngine = createMatchEngine(savedResults);
+  const resultById = () => new Map(matchEngine.getResults().map(result => [result.matchId, result]));
 
   function standings(clubIds = clubs.map(club => club.id)) {
     const allowed = new Set(clubIds);
     const rows = new Map(clubs.filter(club => allowed.has(club.id)).map(club => [club.id, emptyRow(club)]));
     for (const match of fixtures) {
-      const result = resultById.get(match.id);
+      const result = resultById().get(match.id);
       if (!result || !Number.isInteger(result.homeGoals) || !Number.isInteger(result.awayGoals)) continue;
       const home = rows.get(match.home);
       const away = rows.get(match.away);
@@ -74,11 +76,27 @@ export function createSeasonEngine(competitionId, savedResults = []) {
 
   function getProgress() {
     const groupStandings = Object.fromEntries(getGroups().filter(group => group.id !== "geral").map(group => [group.id, standings(group.clubIds)]));
-    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: savedResults, finalFormat: rules?.finalDefault ?? "two-legs" });
+    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: matchEngine.getResults(), finalFormat: rules?.finalDefault ?? "two-legs" });
+  }
+
+  function getAvailableMatches() {
+    const firstPhase = getFixtures();
+    const later = getProgress().phases.flatMap(phase => phase.matches ?? []);
+    const unique = new Map([...firstPhase, ...later].map(match => [match.id, match]));
+    return [...unique.values()].map(match => ({ ...match, ...(resultById().has(match.id) ? { ...resultById().get(match.id), status: "played" } : {}) }));
+  }
+
+  function recordMatchResult(matchId, input) {
+    const match = getAvailableMatches().find(item => item.id === matchId);
+    if (!match) return { ok: false, reason: "match-not-available" };
+    return matchEngine.record(match, input);
   }
 
   return Object.freeze({
     getFixtures,
+    getAvailableMatches,
+    recordMatchResult,
+    getResults: () => matchEngine.getResults(),
     getProgress,
     getNationalPlaces: (options = {}) => {
       const progress = getProgress();
