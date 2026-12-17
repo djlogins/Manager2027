@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRosterEngine } from "../js/core/roster-engine.js";
+import { calculateOverall } from "../js/core/player-attributes.js";
 import { vascoRoster } from "../js/data/rosters/vasco.js";
 import { clubsModule } from "../js/modules/clubs/module.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
@@ -110,6 +111,31 @@ test("Vasco midfield pilot ratings follow positional weights and evidence confid
     : p.attributes.pace*.11+p.attributes.shooting*.12+p.attributes.passing*.24+p.attributes.dribbling*.20+p.attributes.defending*.18+p.attributes.physical*.15)));
   assert.equal(p.ratingAssessment.model,"Manager2027-1.0");
   assert.ok(p.potential>=p.overall);
+ }
+ assert.equal(e.getValidationErrors().length,0);
+});
+
+
+test("Vasco attacking pilot ratings match the positional attribute model",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ const expected={
+  "vasco-andres-gomez":78,
+  "vasco-david":72,
+  "vasco-facundo":76,
+  "vasco-bruno-duarte":73,
+  "vasco-brenner":69,
+  "vasco-nuno":70,
+  "vasco-marino":75,
+  "vasco-adson":72,
+  "vasco-spinelli":70,
+  "vasco-loide":69
+ };
+ for(const [id,overall] of Object.entries(expected)){
+  const p=e.getPlayer("vasco",id);
+  assert.equal(p.overall,overall,id);
+  assert.equal(p.overall,calculateOverall(p.position,p.attributes),id);
+  assert.equal(p.ratingAssessment.model,"Manager2027-1.0",id);
+  assert.ok(p.potential>=p.overall,id);
  }
  assert.equal(e.getValidationErrors().length,0);
 });
