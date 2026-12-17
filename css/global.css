@@ -10,3 +10,5 @@
 .match-entry{margin:0 0 10px;border:1px solid #ffffff12;border-radius:9px;background:#0d201b}.match-entry>summary{padding:9px 11px;color:#c9f36b;font-size:10px;font-weight:800;cursor:pointer}.match-entry[open]{padding-bottom:10px}.match-entry .match-result-form{margin:0 9px;border:0;padding:8px 2px 0;background:transparent}
 
 .match-result-form details .score-inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.match-result-form details .score-inputs label{display:grid;gap:4px;color:#9eb3a7;font-size:10px}.match-result-form details .score-inputs input{min-height:34px;font-size:12px}
+
+.match-events{margin:7px 0;padding:9px 11px;border:1px solid #ffffff16;border-radius:9px;background:#0b1d17;color:#c6d5cd;font-size:10px}.match-events summary{color:#c9f36b;font-weight:800;cursor:pointer}.match-events ol{display:grid;gap:6px;padding-left:24px;line-height:1.45}.match-events li strong{color:#c9f36b}.simulate-match-button{width:100%;margin:3px 0 7px;min-height:38px}
