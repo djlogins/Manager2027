@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRosterEngine } from "../js/core/roster-engine.js";
+import { vascoRoster } from "../js/data/rosters/vasco.js";
 
 const validRoster = {
   clubId: "vasco",
@@ -11,6 +12,16 @@ const validRoster = {
     { id: "vasco-2", name: "Goleiro Teste", age: 29, position: "GOL", overall: 80, status: "registered", shirtNumber: 1 }
   ]
 };
+
+test("Vasco snapshot contains only match-sheet names and keeps 2027 market separate", () => {
+  const engine = createRosterEngine([vascoRoster]);
+  assert.equal(engine.getValidationErrors().length, 0);
+  assert.equal(engine.getRoster("vasco").asOf, "2026-12-02");
+  assert.equal(engine.getRoster("vasco").players.length, 19);
+  assert.equal(engine.getRoster("vasco").marketUpdatesAsOf, "2026-12-17");
+  assert.ok(engine.getRoster("vasco").marketUpdates.departures.some(item => item.name === "Jair"));
+  assert.ok(engine.getRoster("vasco").marketUpdates.arrivals.some(item => item.name === "Henry Mosquera"));
+});
 
 test("loads a dated club roster and returns independent copies", () => {
   const engine = createRosterEngine([validRoster]);
