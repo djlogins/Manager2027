@@ -193,8 +193,8 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("flamengo").players.length,36);
  assert.equal(e.getSelectablePlayers("flamengo").length,34);
- assert.equal(e.getSquadSummary("flamengo").candidateCount,31);
- assert.equal(e.getSquadSummary("flamengo").youthCount,3);
+ assert.equal(e.getSquadSummary("flamengo").candidateCount,32);
+ assert.equal(e.getSquadSummary("flamengo").youthCount,2);
  assert.equal(e.getSquadSummary("flamengo").loanedOutCount,1);
  assert.equal(e.getSquadSummary("flamengo").departedCount,1);
  assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,36);
