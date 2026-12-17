@@ -25,7 +25,8 @@ export function scheduleFixtures(fixtures, options = {}) {
   const rounds = [...new Set(fixtures.map(match => match.round))].sort((a,b) => a-b);
   const scheduled = [];
   let cursor = startDate;
-  for (let roundIndex = 0; roundIndex < rounds.length; roundIndex++) {\n    const round = rounds[roundIndex];
+  for (let roundIndex = 0; roundIndex < rounds.length; roundIndex++) {
+    const round = rounds[roundIndex];
     const roundMatches = fixtures.filter(match => match.round === round);
     let attempts = 0;
     while (attempts < 120) {
