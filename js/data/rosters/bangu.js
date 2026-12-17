@@ -7,7 +7,8 @@ export const banguRoster = Object.freeze({
   sources: [
     "https://soccersportsrio.wordpress.com/2026/11/18/com-tecnico-flavio-tinoco-a-frente-bangu-divulga-elenco-profissional-para-a-disputa-do-campeonato-carioca/",
     "https://minutelab.com.br/clubes/bangu-rj/profissional",
-    "https://bid.cbf.com.br/"
+    "https://bid.cbf.com.br/",
+    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/01/vasco-oficializa-emprestimo-de-walace-falcao-ao-bangu.ghtml"
   ],
   players: [
   {
@@ -148,10 +149,10 @@ export const banguRoster = Object.freeze({
     "overall": null,
     "shirtNumber": null,
     "status": "legacy",
-    "contractStatus": "candidate",
+    "contractStatus": "confirmed",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Empréstimo do Vasco ao Bangu oficializado até setembro de 2027; cadastro individual no BID ainda não conferido."
   },
   {
     "id": "bangu-edmario",
