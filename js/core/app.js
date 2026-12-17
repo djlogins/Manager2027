@@ -5,7 +5,7 @@ import { runDiagnostics } from "./diagnostics.js";
 import { systemHealthModule } from "../modules/system-health/module.js";
 import { navigationModule } from "../modules/navigation/module.js";
 import { careerModule } from "../modules/career/module.js";
-const APP_VERSION = "0.8.0";
+const APP_VERSION = "0.9.0";
 const registry=createRegistry(),events=createEventBus(),gameState=createGameState();
 const context=Object.freeze({registry,events,gameState});
 registry.register(systemHealthModule.id,systemHealthModule);
