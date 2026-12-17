@@ -309,5 +309,5 @@ test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Fluminense • base preliminar/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(53 jogadores\)/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(20 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(22 jogadores\)/);
 });
