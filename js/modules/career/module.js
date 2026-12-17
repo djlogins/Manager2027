@@ -214,7 +214,7 @@ export const careerModule = {
       };
       const saved = season.recordMatchResult(form.dataset.matchResult, payload);
       if (!saved.ok) {
-        window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : "Confira o placar e os dados informados.");
+        window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : saved.reason === "penalties-not-allowed" ? "Pênaltis só podem ser registrados nas fases eliminatórias." : "Confira o placar e os dados informados.");
         return;
       }
       const updatedCareer = { ...career, matchResults: saved.results, updatedAt: new Date().toISOString() };
