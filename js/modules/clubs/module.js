@@ -27,7 +27,7 @@ export const clubsModule = {
       const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
       const clubList = (items) => items.map(club => {
         const hasRoster = club.id === "vasco";
-        return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${hasRoster ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${hasRoster ? "46 candidatos" : "Em breve"}</span></article>`;
+        return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${hasRoster ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${hasRoster ? "50 nomes mapeados" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
         `<li><span>${escapeHtml(player.name)}</span><small> • Vínculo e registro ainda não confirmados</small></li>`
