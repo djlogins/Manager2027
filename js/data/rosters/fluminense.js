@@ -44,7 +44,7 @@ export const fluminenseRoster=Object.freeze({
   ratedPlayer("fluminense-juan-freytes","Juan Freytes",26,"ZAG",22,{pace:75,shooting:48,passing:76,dribbling:68,defending:82,physical:80},84,"21 partidas e 1.809 minutos; presença defensiva e boa saída de bola.","high"),
   ratedPlayer("fluminense-julian-millan","Julián Millán",28,"ZAG",29,{pace:72,shooting:48,passing:70,dribbling:64,defending:78,physical:78},80,"10 partidas e 789 minutos na Série A; amostra intermediária.","medium"),
   player("fluminense-gorgulho","Gorgulho",19,"ZAG",33,"youth"),
-  player("fluminense-kaio","Kaio",19,"ZAG",46,"youth"),
+  player("fluminense-kaio","Kaio",19,"ZAG",null,"youth"),
   player("fluminense-breno","Breno",19,"ZAG",52,"youth"),
   player("fluminense-gabriel-fuentes","Gabriel Fuentes",29,"LE",null,"loaned-out","Empréstimo ao Fortaleza prorrogado após lesão grave; indisponível no início de 2027."),
   player("fluminense-richard-wendel","Richard Wendel",17,"LE",null,"youth"),
