@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createRosterEngine } from "../js/core/roster-engine.js";
 import { vascoRoster } from "../js/data/rosters/vasco.js";
+import { clubsModule } from "../js/modules/clubs/module.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
 const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players:[player]};
@@ -55,4 +56,13 @@ test("Vasco arrivals pending do not enter selection, while integrated youth rema
   assert.equal(e.getPlayer("vasco",id).contractStatus,"youth");
   assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id===id),true);
  }
+});
+
+test("clubs screen renders the available Vasco roster with age and position",()=>{
+ const root={innerHTML:""};
+ clubsModule.init().render(root);
+ assert.match(root.innerHTML,/Ver elenco disponível para escalação \(41\)/);
+ assert.match(root.innerHTML,/Léo Jardim/);
+ assert.match(root.innerHTML,/Goleiro/);
+ assert.match(root.innerHTML,/Permanência confirmada/);
 });
