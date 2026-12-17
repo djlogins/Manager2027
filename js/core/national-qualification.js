@@ -1,14 +1,15 @@
 // Distribuição de vagas nacionais conforme os regulamentos estaduais 2027.
 // A classificação final é fornecida pela progressão da competição.
-// nationalStatusByClub: { [clubId]: { brazilianSeries: ["A"|"B"|"C"|"D"], copaDoBrasil2028: boolean, hasAnyNationalCompetition: boolean } }
+// nationalStatusByClub: { [clubId]: { series2027: ["A"|"B"|"C"|"D"], series2028: ["A"|"B"|"C"|"D"], copaDoBrasil2028: boolean, hasAnyNationalCompetition2027: boolean } }
 function statusOf(map, clubId) { return map?.[clubId] ?? {}; }
-function hasSeries(map, clubId, excluded) {
-  const series=statusOf(map,clubId).brazilianSeries ?? [];
+function hasSeries(map, clubId, excluded, season=2028) {
+  const status=statusOf(map,clubId);
+  const series=status[`series${season}`] ?? status.brazilianSeries ?? [];
   return series.some(item=>excluded.includes(item));
 }
 function hasAnyNational(map, clubId) {
   const status=statusOf(map,clubId);
-  return Boolean(status.hasAnyNationalCompetition || status.copaDoBrasil2028 || (status.brazilianSeries??[]).length);
+  return Boolean(status.hasAnyNationalCompetition2027 ?? status.hasAnyNationalCompetition ?? (status.series2027??status.brazilianSeries??[]).length>0);
 }
 function uniqueByClub(items) {
   const seen=new Set();
@@ -47,20 +48,20 @@ export function allocateNationalPlaces({
     };
   }
   if(competitionId==="paulista-a1-2027"){
-    const serieDInitial=takeEligible(finalRanking,3,clubId=>!hasSeries(nationalStatusByClub,clubId,["A","B","C","D"]));
+    const serieDInitial=takeEligible(finalRanking,3,clubId=>!hasSeries(nationalStatusByClub,clubId,["A","B","C","D"],2027));
     const serieD=[...serieDInitial];
     if(serieD.length<3){
       const extraA1=takeEligible(finalRanking,3-serieD.length,clubId=>!serieD.includes(clubId)&&!hasAnyNational(nationalStatusByClub,clubId));
       serieD.push(...extraA1);
       if(serieD.length<3&&finalRanking.every(row=>hasAnyNational(nationalStatusByClub,row.clubId))){
-        serieD.push(...takeEligible(paulistaA2Ranking,3-serieD.length,clubId=>!hasSeries(nationalStatusByClub,clubId,["A","B","C","D"])));
+        serieD.push(...takeEligible(paulistaA2Ranking,3-serieD.length,clubId=>!hasSeries(nationalStatusByClub,clubId,["A","B","C","D"],2027)));
       }
     }
-    const copaInitial=takeEligible(finalRanking,5,clubId=>!hasSeries(nationalStatusByClub,clubId,["A"]));
+    const copaInitial=takeEligible(finalRanking,5,clubId=>!hasSeries(nationalStatusByClub,clubId,["A"],2028));
     const copa=[...copaInitial];
-    const allA1HaveCopa=finalRanking.every(row=>hasSeries(nationalStatusByClub,row.clubId,["A"])||statusOf(nationalStatusByClub,row.clubId).copaDoBrasil2028||copa.includes(row.clubId));
+    const allA1HaveCopa=finalRanking.every(row=>hasSeries(nationalStatusByClub,row.clubId,["A"],2028)||statusOf(nationalStatusByClub,row.clubId).copaDoBrasil2028||copa.includes(row.clubId));
     if(copa.length<5&&allA1HaveCopa){
-      copa.push(...takeEligible(paulistaA2Ranking,5-copa.length,clubId=>!copa.includes(clubId)&&!hasSeries(nationalStatusByClub,clubId,["A"])&&!statusOf(nationalStatusByClub,clubId).copaDoBrasil2028));
+      copa.push(...takeEligible(paulistaA2Ranking,5-copa.length,clubId=>!copa.includes(clubId)&&!hasSeries(nationalStatusByClub,clubId,["A"],2028)&&!statusOf(nationalStatusByClub,clubId).copaDoBrasil2028));
     }
     return {
       status:"determined-with-current-national-status",
