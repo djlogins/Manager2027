@@ -10,8 +10,34 @@ export const vascoRoster = Object.freeze({
   sources: [
     "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/vasco-da-gama-saf-x-vitoria/832262?view=escalacao",
     "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/02/ultima-rodada-do-brasileirao-marca-possiveis-despedidas-no-vasco-veja-situacoes.ghtml",
-    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/11/vasco-anuncia-renovacao-de-contrato-de-quatro-jogadores-veja-a-lista.ghtml"
+    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/11/vasco-anuncia-renovacao-de-contrato-de-quatro-jogadores-veja-a-lista.ghtml",
+    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/04/contratacoes-do-vasco-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
+    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/16/vasco-acerta-contratacao-de-henry-mosquera.ghtml"
   ],
+  marketUpdatesAsOf: "2026-12-17",
+  marketUpdates: {
+    arrivals: [
+      { name: "Carlos Vinícius", status: "pre-contract-signed", note: "Pré-contrato assinado para 2027." },
+      { name: "Henry Mosquera", status: "agreement-reached-medicals-pending", note: "Acordo fechado; exames e assinatura ainda pendentes na notícia de 16/12." },
+      { name: "Lucas Rodrigues", status: "negotiation-advanced", note: "Contratação encaminhada, não tratada aqui como registro concluído." },
+      { name: "Robert Renan", status: "permanent-purchase-confirmed", note: "Compra em definitivo confirmada." },
+      { name: "Cuiabano", status: "purchase-agreement-reported", note: "Acordo de compra reportado; acompanhar confirmação final." }
+    ],
+    departures: [
+      { name: "Tchê Tchê", status: "confirmed" },
+      { name: "Jair", status: "confirmed" },
+      { name: "Daniel Fuzato", status: "confirmed" },
+      { name: "Carlos Cuesta", status: "confirmed" },
+      { name: "Johan Rojas", status: "confirmed" },
+      { name: "Walace Falcão", status: "loan-to-Bangu-2027" }
+    ],
+    underNegotiationOrEvaluation: [
+      { name: "Loide Augusto", status: "negotiable" },
+      { name: "Nuno Moreira", status: "negotiable" },
+      { name: "Adson", status: "negotiable" },
+      { name: "Claudio Spinelli", status: "negotiable" }
+    ]
+  },
   players: [
     { id: "vasco-leo-jardim", name: "Léo Jardim", shirtNumber: 1, age: null, position: "UNK", overall: null, status: "registered" },
     { id: "vasco-puma-rodriguez", name: "Puma Rodríguez", shirtNumber: 2, age: null, position: "UNK", overall: null, status: "registered" },
