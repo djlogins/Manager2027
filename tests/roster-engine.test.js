@@ -89,3 +89,27 @@ test("Vasco goalkeeper pilot ratings use the positional attribute model",()=>{
  }
  assert.equal(e.getValidationErrors().length,0);
 });
+
+
+test("Vasco midfield pilot ratings follow positional weights and evidence confidence",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ const expected={
+  "vasco-thiago-mendes":78,
+  "vasco-sosa":74,
+  "vasco-barros":69,
+  "vasco-lescano":77,
+  "vasco-ramon-rique":64
+ };
+ for(const [id,overall] of Object.entries(expected)){
+  const p=e.getPlayer("vasco",id);
+  assert.equal(p.overall,overall);
+  assert.equal(p.overall,Math.round((p.position==="VOL"
+   ? p.attributes.pace*.10+p.attributes.shooting*.06+p.attributes.passing*.20+p.attributes.dribbling*.12+p.attributes.defending*.30+p.attributes.physical*.22
+   : p.position==="MEI"
+    ? p.attributes.pace*.12+p.attributes.shooting*.18+p.attributes.passing*.24+p.attributes.dribbling*.28+p.attributes.defending*.05+p.attributes.physical*.13
+    : p.attributes.pace*.11+p.attributes.shooting*.12+p.attributes.passing*.24+p.attributes.dribbling*.20+p.attributes.defending*.18+p.attributes.physical*.15)));
+  assert.equal(p.ratingAssessment.model,"Manager2027-1.0");
+  assert.ok(p.potential>=p.overall);
+ }
+ assert.equal(e.getValidationErrors().length,0);
+});
