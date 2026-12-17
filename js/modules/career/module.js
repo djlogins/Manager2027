@@ -75,8 +75,6 @@ export const careerModule = {
         }).join("")}</div>`;
       }).join("");
       const progress = season?.getProgress() ?? null;
-      const savedResultById = new Map((currentCareer?.matchResults ?? []).map(result => [result.matchId, result]));
-      const resultForm = match => `<form class="match-result-form" data-match-result="${escapeHtml(match.id)}"><label>Placar</label><div class="score-inputs"><input name="homeGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Gols do mandante" required><span>x</span><input name="awayGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Gols do visitante" required></div><details><summary>Desempate por pênaltis (se necessário)</summary><div class="score-inputs"><input name="homePenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Pênaltis do mandante"><span>x</span><input name="awayPenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Pênaltis do visitante"></div></details><button class="secondary-button" type="submit">Salvar resultado</button></form>`;
       const progressHtml = progress ? progress.phases.map(phase => {
         const stateLabel = phase.state === "completed" ? "Concluída" : phase.state === "in-progress" ? "Em andamento" : phase.state === "awaiting-tiebreak" ? "Aguardando desempate" : phase.matches.length ? "Programada" : "Aguardando fase anterior";
         const matches = phase.matches.map(match => {
