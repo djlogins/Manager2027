@@ -71,7 +71,7 @@ export const fluminenseRoster=Object.freeze({
   player("fluminense-soteldo","Yeferson Soteldo",29,"PE",30,"candidate","Nome citado em notícias de mercado como possível negociação; sem saída confirmada no snapshot."),
   player("fluminense-isack","Isack",19,"ATA",38,"youth"),
   player("fluminense-keven-samuel","Keven Samuel",19,"ATA",39,"youth"),
-  player("fluminense-joao-lourenco","João Lourenço",21,"ATA",42,"candidate","Uma partida pelo profissional em 2026; incluído no grupo principal preliminar."),
+  player("fluminense-joao-lourenco","João Lourenço",21,"ATA",42,"candidate","Já havia estreado pelo profissional antes da pré-temporada de 2026; incluído no grupo principal preliminar."),
   player("fluminense-enzo","Enzo Munerato",21,"ATA",49,"youth"),
   ratedPlayer("fluminense-kevin-serna","Kevin Serna",29,"PE",90,{pace:88,shooting:78,passing:74,dribbling:84,defending:42,physical:74},82,"37 partidas e 1.801 minutos; 8 participações em gols na Série A.","high"),
   ratedPlayer("fluminense-hulk","Hulk",40,"ATA",7,{pace:72,shooting:90,passing:84,dribbling:84,defending:42,physical:82},83,"30 partidas e 2.062 minutos; 14 participações em gols, líder ofensivo do time.","high"),
