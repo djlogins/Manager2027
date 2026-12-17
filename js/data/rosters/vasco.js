@@ -1,20 +1,61 @@
-// Lista preliminar de atletas relacionados em súmula oficial do Vasco em 02/12/2026.
-// ATENÇÃO: súmula comprova participação/relacionamento na partida, não substitui a conferência individual no BID.
-// Todos ficam pendentes até a consulta do registro atual da CBF.
+// Base oficial de atletas do Vasco na Série A 2026, conforme página de atletas da CBF.
+// A CBF identifica "Clube Atual" como Vasco da Gama SAF; isso é uma lista de candidatos,
+// NÃO comprova por si só a situação contratual individual no BID na data do jogo.
+// Todos permanecem pendentes até validação individual do registro profissional no BID.
 export const vascoRoster = Object.freeze({
-  clubId: "vasco", asOf: "2026-12-02", snapshotType: "official-match-sheet-pending-bid",
-  note: "Base preliminar de atletas relacionados. Nenhum jogador está marcado como registrado/confirmado no BID neste arquivo.",
+  clubId: "vasco", asOf: "2026-12-17", snapshotType: "cbf-serie-a-2026-current-club-pending-bid",
+  note: "46 atletas listados pela CBF na Série A 2026 com clube atual Vasco da Gama SAF. Base de conferência, não elenco definitivo nem comprovação BID.",
   bidSource: "https://bid.cbf.com.br/", bidVerificationAsOf: null,
   sources: [
-    "https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/vasco-da-gama-saf-x-vitoria/832262?view=escalacao",
+    "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/60646?tab=atletas",
     "https://bid.cbf.com.br/"
   ],
   players: [
-    ["vasco-leo-jardim","Léo Jardim",1],["vasco-puma-rodriguez","Puma Rodríguez",2],["vasco-paulo-henrique","Paulo Henrique",96],
-    ["vasco-santiago-sosa","Santiago Sosa",5],["vasco-marino-hinestroza","Marino Hinestroza",18],["vasco-loide-augusto","Loide Augusto",45],
-    ["vasco-bruno-duarte","Bruno Duarte",19],["vasco-brenner","Brenner",20],["vasco-alan-lescano","Alan Lescano",22],
-    ["vasco-thiago-mendes","Thiago Mendes",23],["vasco-mateus-carvalho","Mateus Carvalho",85],["vasco-robert-renan","Robert Renan",30],
-    ["vasco-cuiabano","Cuiabano",66],["vasco-lucas-piton","Lucas Piton",6],["vasco-jair","Jair",8],
-    ["vasco-facundo","Facundo",9],["vasco-adson","Adson",28],["vasco-phillipe-gabriel","Phillipe Gabriel",40],["vasco-ramon-rique","Ramon Rique",83]
-  ].map(([id,name,shirtNumber]) => ({ id, name, shirtNumber, age:null, position:"UNK", overall:null, status:"pending-bid", bid:null }))
+    { id: "vasco-pablo-de-paula", name: "Pablo de Paula", fullName: "Pablo de Paula Cardoso", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-spinelli", name: "Spinelli", fullName: "Claudio Paul Spinelli", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-sosa", name: "SOSA", fullName: "SANTIAGO SOSA", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-bruno-duarte", name: "Bruno Duarte", fullName: "Bruno Duarte da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-loide", name: "Loide", fullName: "Loide Antonio Augusto", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-tche-tche", name: "Tche Tche", fullName: "Danilo das Neves Pinheiro", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-puma-rodriguez", name: "Puma Rodriguez", fullName: "Jose Luis Rodriguez Bebanz", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-bruno", name: "Bruno", fullName: "Bruno Lopes Ferreira", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-jair", name: "Jair", fullName: "Jair Rodrigues Junior", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-alan", name: "Alan", fullName: "Alan Gabriel Saldivia Vazquez", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-adson", name: "Adson", fullName: "Adson Ferreira Soares", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-barros", name: "Barros", fullName: "Cauan Lucas Barros da Luz", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-samuel", name: "SAMUEL", fullName: "Samuel de Jesus dos Santos", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-rojas", name: "Rojas", fullName: "Johan Rojas Echavarria", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-lucas-piton", name: "Lucas Piton", fullName: "Lucas Piton Crivellaro", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-daniel-fuzato", name: "Daniel Fuzato", fullName: "Daniel Cerantola Fuzato", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-juninho", name: "Juninho", fullName: "Anderson Júnio Felix do Nascimento", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-mateus-carvalho", name: "Mateus Carvalho", fullName: "Mateus Carvalho dos Santos", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-cuiabano", name: "Cuiabano", fullName: "Luis Eduardo Soares da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-bruno-andre", name: "Bruno André", fullName: "Bruno Andre Azevedo Ribeiro", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-ramon-rique", name: "Ramon Rique", fullName: "Ramon Rique Santos de Souza Barros", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-riquelme-avellar", name: "RIQUELME AVELLAR", fullName: "Riquelme Avellar da Silva Fortes", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-lucas", name: "Lucas", fullName: "Lucas de Freitas Molarinho Chagas", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-lescano", name: "LESCANO", fullName: "ALAN HERNAN LESCANO", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-euder", name: "Euder", fullName: "Euder Galdino da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-breno-sales", name: "Breno Sales", fullName: "Breno Sales do Nascimento", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-diego-minete", name: "Diego Minete", fullName: "Diego Campos Minete", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-andrey", name: "Andrey", fullName: "Andrey Fernandes de Oliveira Nunes", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-paulo", name: "PAULO", fullName: "Paulo Ricardo Alves Ibelli", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-joao-vitor", name: "João Vitor", fullName: "João Vitor Fonseca da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-paulo-henrique", name: "Paulo Henrique", fullName: "Paulo Henrique de Oliveira Alves", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-phillipe-gabriel", name: "Phillipe Gabriel", fullName: "Phillipe Gabriel Pires de Oliveira", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-guilherme-estrella", name: "Guilherme Estrella", fullName: "Guilherme Estrella de Paiva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-lukas", name: "Lukas", fullName: "Lukas Rocha Zuccarello", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-david", name: "David", fullName: "David Correa da Fonseca", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-cuesta", name: "Cuesta", fullName: "Carlos Eccehomo Cuesta Figueroa", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-thiago-mendes", name: "Thiago Mendes", fullName: "Thiago Henrique Santos Mendes", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-gabriel-santos", name: "Gabriel Santos", fullName: "Gabriel Pereira Magalhães dos Santos", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-nuno", name: "Nuno", fullName: "Nuno Gonçalo Rocha Moreira", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-hinestroza", name: "Hinestroza", fullName: "Carlos Andres Gomez Hinestroza", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-marino", name: "Marino", fullName: "Marino Hinestroza Angulo", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-brenner", name: "Brenner", fullName: "Brenner Souza da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-marcos", name: "Marcos", fullName: "Marcos Emanuel Soares Cardoso", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-robert-renan", name: "Robert Renan", fullName: "Robert Renan Alves Barbosa", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-facundo", name: "FACUNDO", fullName: "FACUNDO COLIDIO", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null },
+    { id: "vasco-leo-jardim", name: "Léo Jardim", fullName: "Leonardo Cesar Jardim", age: null, position: "UNK", overall: null, shirtNumber: null, status: "pending-bid", bid: null }
+  ]
 });
