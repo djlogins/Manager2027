@@ -449,7 +449,8 @@ test("data quality summary exposes missing information without inventing values"
  assert.equal(e.getDataQualitySummary("clube-inexistente"),null);
 });
 
-\ntest("clubs screen shows data quality review for all twelve Carioca clubs",()=>{
+
+test("clubs screen shows data quality review for all twelve Carioca clubs",()=>{
  const root={innerHTML:""};
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Conferência da base de jogadores/);

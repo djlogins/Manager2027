@@ -217,7 +217,8 @@ export const clubsModule = {
           </details>
         </section>
         <section class="system-panel">
-        ${qualityPanel}\n          <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>
+        ${qualityPanel}
+          <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>
           <div class="saved-career-list">${clubList(carioca)}</div>
         </section>
         <section class="system-panel">
