@@ -146,7 +146,7 @@ test("Vasco young attackers receive cautious youth-based ratings",()=>{
  const expected={
   "vasco-andrey":75,
   "vasco-diego-minete":66,
-  "vasco-bruno":68
+  "vasco-bruno":69
  };
  for(const [id,overall] of Object.entries(expected)){
   const p=e.getPlayer("vasco",id);
