@@ -506,6 +506,7 @@ export const americanoRoster = Object.freeze({
     "registrationStatus": "unverified",
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos."
+  },
   {
     "id": "americano-daniel-amorim",
     "name": "Daniel Amorim",
@@ -557,7 +558,6 @@ export const americanoRoster = Object.freeze({
     "registrationStatus": "unverified",
     "bid": null,
     "note": "Lateral-direito anunciado como 15º reforço do Americano para 2027; idade não informada na fonte consultada. Cadastro individual no BID ainda não conferido."
-  },
   }
 ]
 });
