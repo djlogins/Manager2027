@@ -3,6 +3,7 @@ import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
 import { scheduleFixtures } from "./calendar-engine.js";
+import { buildCompetitionProgress } from "./competition-progress.js";
 
 function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
@@ -70,8 +71,14 @@ export function createSeasonEngine(competitionId, savedResults = []) {
     ];
   }
 
+  function getProgress() {
+    const groupStandings = Object.fromEntries(getGroups().filter(group => group.id !== "geral").map(group => [group.id, standings(group.clubIds)]));
+    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: savedResults });
+  }
+
   return Object.freeze({
     getFixtures,
+    getProgress,
     getGroups,
     getRules: () => rules,
     getStandings: groupId => {
