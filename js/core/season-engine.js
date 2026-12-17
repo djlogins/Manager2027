@@ -102,10 +102,18 @@ export function createSeasonEngine(competitionId, savedResults = []) {
     if (!match) return { ok: false, reason: "match-not-available" };
     const previous = resultById().get(matchId);
     if (previous) {
-      const phases = getProgress().phases;
-      const currentPhaseIndex = phases.findIndex(phase => phase.matches.some(item => item.id === matchId));
-      const laterPhaseIds = new Set(phases.slice(currentPhaseIndex + 1).flatMap(phase => phase.matches.map(item => item.id)));
-      if ([...laterPhaseIds].some(id => resultById().has(id))) {
+      const dependentPhases = {
+        "taça-guanabara": ["grupo-x","quartas","semifinal","taca-rio","final","taca-rio-final"],
+        first: ["quartas","semifinal","final"],
+        quartas: ["semifinal","taca-rio","final","taca-rio-final"],
+        semifinal: ["final"],
+        "taca-rio": ["taca-rio-final"]
+      };
+      const dependentPhaseNames = new Set(dependentPhases[match.phase] ?? []);
+      const laterMatchIds = getAvailableMatches()
+        .filter(item => dependentPhaseNames.has(item.phase))
+        .map(item => item.id);
+      if (laterMatchIds.some(id => resultById().has(id))) {
         return { ok: false, reason: "dependent-results-exist" };
       }
     }
