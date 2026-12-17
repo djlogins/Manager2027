@@ -10,7 +10,8 @@ const APP_SHELL = [
   "./js/core/game-state.js",
   "./js/core/diagnostics.js",
   "./js/modules/system-health/module.js",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./icons/manager2027.svg"
 ];
 
 self.addEventListener("install", event => {
