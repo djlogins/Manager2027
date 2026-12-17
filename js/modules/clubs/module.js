@@ -36,13 +36,13 @@ export const clubsModule = {
         <section class="welcome-card">
           <p class="eyebrow">CLUBES • TEMPORADA 2027</p>
           <h1>Clubes e elencos</h1>
-          <p class="intro">Estamos montando os elencos clube por clube. Uma coisa é estar no elenco; outra é ter o registro confirmado para disputar a competição.</p>
+          <p class="intro">Estamos montando os elencos clube por clube. A escalação considera a disponibilidade no elenco; a situação no BID é apenas informativa e não bloqueia o jogador.</p>
           <div class="status-row"><span class="status-dot"></span><span>Base de dados em construção • Atualização de referência: 17/12/2026</span></div>
         </section>
         <section class="system-panel">
           <div class="section-heading"><h2>Vasco da Gama • base preliminar</h2></div>
-          <p><strong>${confirmed.length} permanências identificadas</strong> no levantamento de mercado; <strong>${summary.candidateCount} nomes em apuração</strong>; <strong>${departures.length} saídas noticiadas</strong> e <strong>${loaned.length} empréstimo(s)</strong>.</p>
-          <p class="career-muted">A base inicial da CBF continha 46 nomes. Foram acrescentados três nomes ligados ao planejamento de 2027 e um empréstimo. Carlos Vinícius tem pré-contrato; Lucas Rodrigues e Henry Mosquera seguem em apuração até a conclusão formal das etapas de contratação.</p>
+          <p><strong>${summary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>${confirmed.length} permanências identificadas</strong> no levantamento de mercado; <strong>${summary.candidateCount} nomes em apuração</strong>; <strong>${departures.length} saídas noticiadas</strong> e <strong>${loaned.length} empréstimo(s)</strong>.</p>
+          <p class="career-muted">A base inicial da CBF continha 46 nomes. Foram acrescentados três nomes ligados ao planejamento de 2027 e um empréstimo. Carlos Vinícius tem pré-contrato; Lucas Rodrigues e Henry Mosquera seguem como chegadas pendentes e ainda não ficam disponíveis para escalação. A conferência do BID é exibida separadamente e não bloqueia atletas que já integram o elenco ou têm permanência provável.</p>
           <details class="match-entry"><summary>Ver permanências e saídas já classificadas</summary>
             <p><strong>Permanências:</strong> ${confirmed.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
             <p><strong>Saídas:</strong> ${departures.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
