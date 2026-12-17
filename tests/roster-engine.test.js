@@ -188,6 +188,9 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,36);
  assert.equal(e.getPlayer("flamengo","flamengo-dyogo").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("flamengo","flamengo-allan").position,"VOL");
+ assert.equal(e.getPlayer("flamengo","flamengo-joao-victor").shirtNumber,61);
+ assert.equal(e.getPlayer("flamengo","flamengo-paqueta").shirtNumber,11);
+ assert.equal(e.getPlayer("flamengo","flamengo-anthony-valencia").position,"PD");
  assert.equal(e.getPlayer("flamengo","flamengo-matias-vina").position,"LE");
  assert.equal(e.getPlayer("flamengo","flamengo-matias-vina").age,29);
  assert.equal(e.getPlayer("flamengo","flamengo-josmar").age,18);
