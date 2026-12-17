@@ -20,7 +20,7 @@ export const competitions = Object.freeze([
     },
     groups: {
       A: ["flamengo", "vasco", "bangu", "sampaio-correa-rj", "volta-redonda", "nova-iguacu"],
-      B: ["fluminense", "botafogo-rj", "madureira", "portuguesa-rj", "boavista", "amer icano".replace(" ", "-")]
+      B: ["fluminense", "botafogo-rj", "madureira", "portuguesa-rj", "boavista", "americano"]
     },
     rulesStatus: "published-review-pending",
     officialSource: "FERJ — regulamento específico e notícia oficial de 27/11/2026"
