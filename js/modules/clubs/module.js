@@ -23,6 +23,9 @@ export const clubsModule = {
       const candidates = rosterEngine.getCandidates("vasco");
       const youth = roster.players.filter(player => player.contractStatus === "youth");
       const roster = rosterEngine.getRoster("vasco");
+      const selectablePlayers = rosterEngine.getSelectablePlayers("vasco");
+      const positionLabels = { GOL:"Goleiro", ZAG:"Zagueiro", LE:"Lateral-esquerdo", LD:"Lateral-direito", VOL:"Volante", MC:"Meio-campista", MEI:"Meia ofensivo", PE:"Ponta esquerda", PD:"Ponta direita", ATA:"Atacante", UNK:"Posição em conferência" };
+      const statusLabels = { confirmed:"Permanência confirmada", candidate:"Situação em apuração", youth:"Jogador da base" };
       const departures = roster.players.filter(player => player.contractStatus === "departed");
       const confirmed = roster.players.filter(player => player.contractStatus === "confirmed" && player.selectionStatus === "available");
       const pendingArrivals = roster.players.filter(player => player.selectionStatus === "pending-arrival");
@@ -45,6 +48,9 @@ export const clubsModule = {
           <div class="section-heading"><h2>Vasco da Gama • base preliminar</h2></div>
           <p><strong>${summary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>${confirmed.length} permanências identificadas</strong> no levantamento de mercado; <strong>${summary.candidateCount} nomes em apuração</strong>; <strong>${youth.length} jovens da base</strong>; <strong>${departures.length} saídas noticiadas</strong> e <strong>${loaned.length} empréstimo(s)</strong>.</p>
           <p class="career-muted">A base inicial da CBF continha 46 nomes. Foram acrescentados três nomes ligados ao planejamento de 2027 e um empréstimo. Chegadas pendentes (ainda não disponíveis para escalação): ${pendingArrivals.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}. A conferência do BID é exibida separadamente e não bloqueia atletas que já integram o elenco ou têm permanência provável.</p>
+          <details class="match-entry"><summary>Ver elenco disponível para escalação (${selectablePlayers.length})</summary>
+            <ol class="roster-candidate-list">${selectablePlayers.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${statusLabels[player.contractStatus] || "Em conferência"}</small></li>`).join("")}</ol>
+          </details>
           <details class="match-entry"><summary>Ver permanências, jovens e saídas já classificadas</summary>
             <p><strong>Jovens da base:</strong> ${youth.map(player => escapeHtml(player.name)).join(", ") || "Nenhum"}</p>
             <p><strong>Permanências:</strong> ${confirmed.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
