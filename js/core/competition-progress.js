@@ -112,19 +112,27 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
     if(qfW.every(Boolean)){
       const byId=Object.fromEntries(qf.map((m,i)=>[m.id,qfW[i]]));
       const semi=[["G",byId["carioca-2027-qf-C"].winner,byId["carioca-2027-qf-E"].winner],["H",byId["carioca-2027-qf-D"].winner,byId["carioca-2027-qf-F"].winner]].flatMap(([key,h,a],i)=>[
-        fixture(`carioca-2027-semi-${key}-1`,"semifinal",1,h,a,addDays(baseDate,5)),
-        fixture(`carioca-2027-semi-${key}-2`,"semifinal",2,a,h,addDays(baseDate,9),2)
+        fixture(`carioca-2027-semi-${key}-1`,"semifinal",1,a,h,addDays(baseDate,5)),
+        fixture(`carioca-2027-semi-${key}-2`,"semifinal",2,h,a,addDays(baseDate,9),2)
       ]);
       const rio=[["J",byId["carioca-2027-qf-C"].loser,byId["carioca-2027-qf-E"].loser],["K",byId["carioca-2027-qf-D"].loser,byId["carioca-2027-qf-F"].loser]].flatMap(([key,h,a])=>[
-        fixture(`carioca-2027-rio-${key}-1`,"taca-rio",1,h,a,addDays(baseDate,5)),
-        fixture(`carioca-2027-rio-${key}-2`,"taca-rio",2,a,h,addDays(baseDate,9),2)
+        fixture(`carioca-2027-rio-${key}-1`,"taca-rio",1,a,h,addDays(baseDate,5)),
+        fixture(`carioca-2027-rio-${key}-2`,"taca-rio",2,h,a,addDays(baseDate,9),2)
       ]);
       const semiW=["G","H"].map(key=>twoLegWinner(semi.find(m=>m.id===`carioca-2027-semi-${key}-1`),semi.find(m=>m.id===`carioca-2027-semi-${key}-2`),resultById));
       const rioW=["J","K"].map(key=>twoLegWinner(rio.find(m=>m.id===`carioca-2027-rio-${key}-1`),rio.find(m=>m.id===`carioca-2027-rio-${key}-2`),resultById));
       addPhase("semifinals","Semifinais do Carioca",semi,{state:phaseState(semi,resultById,()=>semiW.every(Boolean))});
       addPhase("taca-rio-semifinals","Semifinais da Taça Rio",rio,{state:phaseState(rio,resultById,()=>rioW.every(Boolean))});
       if(semiW.every(Boolean)){
-        const final=[fixture("carioca-2027-final","final",1,semiW[0].winner,semiW[1].winner,addDays(baseDate,13))];
+        const groupRank = clubId => {
+          const rowA=A.findIndex(row=>row.clubId===clubId), rowB=B.findIndex(row=>row.clubId===clubId);
+          return rowA>=0?{place:rowA+1,row:A[rowA]}:{place:rowB+1,row:B[rowB]};
+        };
+        const finalists=[semiW[0].winner,semiW[1].winner].sort((x,y)=>{
+          const rx=groupRank(x),ry=groupRank(y);
+          return rx.place-ry.place || ry.row.points-rx.row.points || ry.row.wins-rx.row.wins || ry.row.goalDifference-rx.row.goalDifference || ry.row.goalsFor-rx.row.goalsFor;
+        });
+        const final=[fixture("carioca-2027-final","final",1,finalists[0],finalists[1],addDays(baseDate,13))];
         addPhase("final","Final do Carioca",final,{state:phaseState(final,resultById,()=>Boolean(singleWinner(final[0],resultById))),champion:singleWinner(final[0],resultById)?.winner??null});
       } else addPhase("final","Final do Carioca",[]);
       if(rioW.every(Boolean)){
