@@ -1,8 +1,8 @@
 // Estrutura de consulta e validação dos elencos do Manager2027.
-// Cada clube terá um retrato datado do elenco, com fontes registradas.
-// Somente atletas confirmados como integrantes do elenco entram na lista principal.
+// Dados incompletos podem ser cadastrados sem inventar idade, posição ou nota.
+// "UNK" identifica posição ainda não confirmada; null indica dado pendente.
 
-const VALID_POSITIONS = new Set(["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD","ATA"]);
+const VALID_POSITIONS = new Set(["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD","ATA","UNK"]);
 
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
@@ -21,10 +21,11 @@ function validateRoster(roster) {
     if (!player || typeof player.id !== "string" || !player.id.trim() || ids.has(player.id)) return "invalid-player-id";
     ids.add(player.id);
     if (typeof player.name !== "string" || !player.name.trim()) return "invalid-player-name";
-    if (!Number.isInteger(player.age) || player.age < 15 || player.age > 50) return "invalid-player-age";
+    if (player.age !== null && (!Number.isInteger(player.age) || player.age < 15 || player.age > 50)) return "invalid-player-age";
     if (!VALID_POSITIONS.has(player.position)) return "invalid-player-position";
-    if (!Number.isInteger(player.overall) || player.overall < 1 || player.overall > 100) return "invalid-player-overall";
+    if (player.overall !== null && (!Number.isInteger(player.overall) || player.overall < 1 || player.overall > 100)) return "invalid-player-overall";
     if (player.status !== "registered") return "unconfirmed-player-status";
+    if (player.shirtNumber !== null && (!Number.isInteger(player.shirtNumber) || player.shirtNumber < 1 || player.shirtNumber > 99)) return "invalid-shirt-number";
   }
   return null;
 }
@@ -68,13 +69,15 @@ export function createRosterEngine(initialRosters = []) {
     if (!roster) return null;
     const byPosition = Object.fromEntries([...VALID_POSITIONS].map(position => [position, 0]));
     for (const player of roster.players) byPosition[player.position] += 1;
-    const averageOverall = roster.players.length
-      ? Math.round(roster.players.reduce((sum, player) => sum + player.overall, 0) / roster.players.length)
+    const ratedPlayers = roster.players.filter(player => Number.isInteger(player.overall));
+    const averageOverall = ratedPlayers.length
+      ? Math.round(ratedPlayers.reduce((sum, player) => sum + player.overall, 0) / ratedPlayers.length)
       : null;
     return {
       clubId,
       asOf: roster.asOf,
       playerCount: roster.players.length,
+      ratedPlayerCount: ratedPlayers.length,
       averageOverall,
       byPosition
     };
