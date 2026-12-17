@@ -21,6 +21,10 @@ export const clubsModule = {
       const paulista = clubs.filter(club => club.competitionIds.includes("paulista-a1-2027"));
       const summary = rosterEngine.getSquadSummary("vasco");
       const candidates = rosterEngine.getCandidates("vasco");
+      const roster = rosterEngine.getRoster("vasco");
+      const departures = roster.players.filter(player => player.contractStatus === "departed");
+      const confirmed = roster.players.filter(player => player.contractStatus === "confirmed");
+      const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
       const clubList = (items) => items.map(club => {
         const hasRoster = club.id === "vasco";
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${hasRoster ? "Lista inicial de candidatos" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${hasRoster ? "46 candidatos" : "Em breve"}</span></article>`;
@@ -37,9 +41,15 @@ export const clubsModule = {
         </section>
         <section class="system-panel">
           <div class="section-heading"><h2>Vasco da Gama • base preliminar</h2></div>
-          <p><strong>${summary.candidateCount} candidatos</strong> identificados na página oficial de atletas da CBF da Série A 2026 com clube atual Vasco.</p>
+          <p><strong>${confirmed.length} permanências identificadas</strong> no levantamento de mercado; <strong>${summary.candidateCount} nomes em apuração</strong>; <strong>${departures.length} saídas noticiadas</strong> e <strong>${loaned.length} empréstimo(s)</strong>.</p>
+          <p class="career-muted">A base inicial da CBF continha 46 nomes. Foram acrescentados três possíveis reforços para 2027 e um empréstimo noticiado, sem tratá-los como contratações já integradas.</p>
+          <details class="match-entry"><summary>Ver permanências e saídas já classificadas</summary>
+            <p><strong>Permanências:</strong> ${confirmed.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
+            <p><strong>Saídas:</strong> ${departures.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
+            <p><strong>Empréstimos:</strong> ${loaned.map(player => escapeHtml(player.name)).join(", ") || "Nenhum"}</p>
+          </details>
           <p class="career-muted">Isso não comprova que todos continuam no clube ou estão registrados para 2027. Vínculo com o clube e situação no BID serão conferidos separadamente. Nenhum candidato está liberado para escalação nesta versão.</p>
-          <p class="career-muted">As movimentações de mercado noticiadas até 16/12/2026 também estão sendo cruzadas. Negociação, saída provável e contratação encaminhada não serão tratadas como confirmação definitiva sem evidência adequada.</p>
+          <p class="career-muted">Referência do mercado: ge, atualizado em 16/12/2026. Contratação encaminhada, pré-contrato e negociação permanecem como candidatos; só serão promovidos a permanência confirmada quando houver evidência suficiente. A liberação para jogar continua dependendo da conferência do registro.</p>
           <details class="match-entry"><summary>Ver os ${candidates.length} nomes em conferência</summary><ol class="roster-candidate-list">${candidateList}</ol></details>
         </section>
         <section class="system-panel">
