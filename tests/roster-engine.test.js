@@ -65,6 +65,7 @@ test("clubs screen renders the available Vasco roster with age and position",()=
  assert.match(root.innerHTML,/Léo Jardim/);
  assert.match(root.innerHTML,/Goleiro/);
  assert.match(root.innerHTML,/Permanência confirmada/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais/);
 });
 
 test("Andrés Gómez and Marino Hinestroza are separate players",()=>{
