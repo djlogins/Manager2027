@@ -10,6 +10,10 @@ test("candidate pool is retained without treating candidates as signed or BID-cl
  assert.equal(e.getRoster("vasco").players.length,50);assert.equal(e.getEligiblePlayers("vasco").length,0);
  assert.equal(e.getCandidates("vasco").length,37);assert.equal(e.getSquadSummary("vasco").candidateCount,37);
  assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,5);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);
+ assert.equal(e.getPlayer("vasco","vasco-euder").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("vasco","vasco-phillipe-gabriel").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("vasco","vasco-carlos-vinicius").registrationStatus,"unverified");
+ assert.equal(e.getPlayer("vasco","vasco-henry-mosquera").contractStatus,"candidate");
 });
 test("only confirmed club links with verified BID evidence are eligible",()=>{
  const e=createRosterEngine([roster]);assert.equal(e.getEligiblePlayers("vasco").length,1);
