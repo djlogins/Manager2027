@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "manager2027-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const APP_SHELL = [
   "./js/core/game-state.js",
   "./js/core/diagnostics.js",
   "./js/modules/system-health/module.js",
+  "./js/modules/navigation/module.js",
   "./manifest.webmanifest",
   "./icons/manager2027.svg"
 ];
