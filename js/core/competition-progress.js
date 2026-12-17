@@ -103,6 +103,22 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
   if(competitionId==="carioca-2027"){
     const A=groupStandings.A??[],B=groupStandings.B??[];
     const topA=A.slice(0,4),topB=B.slice(0,4),bottom=[...A.slice(4),...B.slice(4)];
+    const leaderA=A[0],leaderB=B[0];
+    let tacaGuanabaraChampion=null;
+    if(leaderA&&leaderB){
+      let comparison=leaderB.points-leaderA.points||leaderB.wins-leaderA.wins||leaderB.goalDifference-leaderA.goalDifference||leaderB.goalsFor-leaderA.goalsFor;
+      if(!comparison){
+        const direct=firstPhaseFixtures.find(match=>[match.home,match.away].includes(leaderA.clubId)&&[match.home,match.away].includes(leaderB.clubId));
+        const directResult=direct?resultById.get(direct.id):null;
+        if(directResult&&directResult.homeGoals!==directResult.awayGoals){
+          const aGoals=direct.home===leaderA.clubId?directResult.homeGoals:directResult.awayGoals;
+          const bGoals=direct.home===leaderB.clubId?directResult.homeGoals:directResult.awayGoals;
+          comparison=bGoals-aGoals;
+        }
+      }
+      if(!comparison) comparison=(leaderA.yellowCards+leaderA.redCards*3)-(leaderB.yellowCards+leaderB.redCards*3)||leaderA.redCards-leaderB.redCards;
+      tacaGuanabaraChampion=comparison<0?leaderA.clubId:comparison>0?leaderB.clubId:leaderA.clubId;
+    }
     const qf=[
       fixture("carioca-2027-qf-C","quartas",1,topA[0]?.clubId,topA[3]?.clubId,baseDate),
       fixture("carioca-2027-qf-D","quartas",1,topB[0]?.clubId,topB[3]?.clubId,baseDate),
@@ -179,7 +195,7 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
     const relegated=groupXComplete?groupXStandings[groupXStandings.length-1]?.clubId??null:null;
     const groupXPhase=phases.find(phase=>phase.id==="grupo-x");
     if(groupXPhase)groupXPhase.standings=groupXStandings;
-    return {phases,firstPhaseComplete:true,qualified:[...topA.slice(0,4),...topB.slice(0,4)].map(x=>x.clubId),groupXClubs:groupXRows,groupXStandings,relegated,champion:phases.find(p=>p.id==="final")?.champion??null};
+    return {phases,firstPhaseComplete:true,qualified:[...topA.slice(0,4),...topB.slice(0,4)].map(x=>x.clubId),groupXClubs:groupXRows,groupXStandings,relegated,tacaGuanabaraChampion,tacaRioChampion:phases.find(p=>p.id==="taca-rio-final")?.champion??null,champion:phases.find(p=>p.id==="final")?.champion??null};
   }
   const table=overallStandings;
   const qualified=table.slice(0,8);
