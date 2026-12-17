@@ -139,3 +139,22 @@ test("Vasco attacking pilot ratings match the positional attribute model",()=>{
  }
  assert.equal(e.getValidationErrors().length,0);
 });
+
+
+test("Vasco young attackers receive cautious youth-based ratings",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ const expected={
+  "vasco-andrey":75,
+  "vasco-diego-minete":66,
+  "vasco-bruno":68
+ };
+ for(const [id,overall] of Object.entries(expected)){
+  const p=e.getPlayer("vasco",id);
+  assert.equal(p.overall,overall,id);
+  assert.equal(p.overall,calculateOverall(p.position,p.attributes),id);
+  assert.equal(p.ratingAssessment.model,"Manager2027-1.0",id);
+  assert.ok(p.ratingAssessment.confidence==="low"||p.ratingAssessment.confidence==="medium",id);
+  assert.ok(p.potential>=p.overall,id);
+ }
+ assert.equal(e.getValidationErrors().length,0);
+});
