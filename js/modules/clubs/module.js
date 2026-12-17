@@ -1,5 +1,6 @@
 import { clubs } from "../../data/clubs.js";
 import { vascoRoster } from "../../data/rosters/vasco.js";
+import { flamengoRoster } from "../../data/rosters/flamengo.js";
 import { createRosterEngine } from "../../core/roster-engine.js";
 
 function escapeHtml(value) {
@@ -8,7 +9,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-const rosterEngine = createRosterEngine([vascoRoster]);
+const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster]);
 
 export const clubsModule = {
   id: "clubs",
@@ -20,6 +21,8 @@ export const clubsModule = {
       const carioca = clubs.filter(club => club.competitionIds.includes("carioca-2027"));
       const paulista = clubs.filter(club => club.competitionIds.includes("paulista-a1-2027"));
       const summary = rosterEngine.getSquadSummary("vasco");
+      const flamengoSummary = rosterEngine.getSquadSummary("flamengo");
+      const flamengoRosterData = rosterEngine.getRoster("flamengo");
       const candidates = rosterEngine.getCandidates("vasco");
       const roster = rosterEngine.getRoster("vasco");
       const youth = roster.players.filter(player => player.contractStatus === "youth");
@@ -62,6 +65,15 @@ export const clubsModule = {
           <p class="career-muted">Os jogadores classificados como disponíveis podem ser escalados mesmo quando a situação no BID ainda não foi conferida. O BID permanece como informação complementar, sem bloquear a escalação.</p>
           <p class="career-muted">Referência do mercado: ge e Lance, atualizada em 17/12/2026. Os candidatos disponíveis representam atletas mantidos na base de trabalho do clube ou cuja permanência segue em apuração; contratações ainda não concluídas ficam separadas como chegada pendente.</p>
           <details class="match-entry"><summary>Ver os ${candidates.length} nomes em conferência</summary><ol class="roster-candidate-list">${candidateList}</ol></details>
+        </section>
+        <section class="system-panel">
+          <div class="section-heading"><h2>Flamengo • base preliminar</h2></div>
+          <p><strong>${flamengoSummary.selectableCount} jogadores mapeados para conferência</strong>; <strong>${flamengoSummary.candidateCount} situações contratuais em apuração</strong>.</p>
+          <p class="career-muted">Lista inicial do grupo profissional de 2026 cruzada com a relação da CBF. Idades, avaliações e movimentações contratuais serão conferidas antes de fechar o elenco de 2027.</p>
+          <details class="match-entry"><summary>Ver elenco inicial (${flamengoRosterData.players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${flamengoRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Situação em apuração</small></li>`).join("")}</ol>
+          </details>
+          <p class="career-muted">Referência do elenco principal: outubro de 2026; conferência de clube atual na CBF em 17/12/2026. Ainda não é uma confirmação de contrato ou permanência para 2027.</p>
         </section>
         <section class="system-panel">
           <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>
