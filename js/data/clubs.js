@@ -1,7 +1,7 @@
 // Catálogo inicial de participantes das competições estaduais de 2027.
 // Escudos oficiais serão adicionados somente após validação de origem e uso autorizado.
 export const clubs = Object.freeze([
-  { id: "amer icano".replace(" ", "-"), name: "Americano", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
+  { id: "americano", name: "Americano", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
   { id: "bangu", name: "Bangu", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
   { id: "boavista", name: "Boavista", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
   { id: "botafogo-rj", name: "Botafogo", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
@@ -28,7 +28,7 @@ export const clubs = Object.freeze([
   { id: "primavera", name: "Primavera", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
   { id: "red-bull-bragantino", name: "Red Bull Bragantino", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
   { id: "santos", name: "Santos", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "sao-bento-sao-bernardo-placeholder", name: "São Bernardo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
+  { id: "sao-bernardo", name: "São Bernardo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
   { id: "sao-paulo", name: "São Paulo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null }
 ]);
 
