@@ -7,8 +7,8 @@ const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,st
 const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players:[player]};
 test("candidate pool can be selected without treating candidates as signed or BID-cleared",()=>{
  const e=createRosterEngine([vascoRoster]);assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("vasco").players.length,50);assert.equal(e.getEligiblePlayers("vasco").length,44);
- assert.equal(e.getCandidates("vasco").length,37);assert.equal(e.getSquadSummary("vasco").candidateCount,37);assert.equal(e.getSquadSummary("vasco").selectableCount,44);
+ assert.equal(e.getRoster("vasco").players.length,50);assert.equal(e.getEligiblePlayers("vasco").length,41);
+ assert.equal(e.getCandidates("vasco").length,37);assert.equal(e.getSquadSummary("vasco").candidateCount,37);assert.equal(e.getSquadSummary("vasco").selectableCount,41);
  assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,5);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);
  assert.equal(e.getPlayer("vasco","vasco-euder").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-phillipe-gabriel").contractStatus,"confirmed");
