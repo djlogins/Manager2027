@@ -39,6 +39,7 @@ export const clubsModule = {
           <div class="section-heading"><h2>Vasco da Gama • base preliminar</h2></div>
           <p><strong>${summary.candidateCount} candidatos</strong> identificados na página oficial de atletas da CBF da Série A 2026 com clube atual Vasco.</p>
           <p class="career-muted">Isso não comprova que todos continuam no clube ou estão registrados para 2027. Vínculo com o clube e situação no BID serão conferidos separadamente. Nenhum candidato está liberado para escalação nesta versão.</p>
+          <p class="career-muted">As movimentações de mercado noticiadas até 16/12/2026 também estão sendo cruzadas. Negociação, saída provável e contratação encaminhada não serão tratadas como confirmação definitiva sem evidência adequada.</p>
           <details class="match-entry"><summary>Ver os ${candidates.length} nomes em conferência</summary><ol class="roster-candidate-list">${candidateList}</ol></details>
         </section>
         <section class="system-panel">
