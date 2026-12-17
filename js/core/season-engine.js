@@ -63,7 +63,7 @@ export function createSeasonEngine(competitionId, savedResults = []) {
   }
 
   function getFixtures() {
-    return fixtures.map(match => ({ ...match, ...(resultById.has(match.id) ? { ...resultById.get(match.id), status: "played" } : {}) }));
+    return fixtures.map(match => ({ ...match, ...(resultById().has(match.id) ? { ...resultById().get(match.id), status: "played" } : {}) }));
   }
 
   function getGroups() {
