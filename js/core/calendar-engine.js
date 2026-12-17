@@ -11,7 +11,7 @@ function dayDifference(a, b) {
 }
 
 export function scheduleFixtures(fixtures, options = {}) {
-  const { startDate, intervalDays = 4, minRestDays = 3, reservedDates = [], existingFixtures = [] } = options;
+  const { startDate, intervalDays = 4, roundIntervals = [], minRestDays = 3, reservedDates = [], existingFixtures = [] } = options;
   if (!startDate || !Array.isArray(fixtures)) return fixtures.map(match => ({ ...match }));
   const occupied = new Map();
   for (const match of existingFixtures) {
@@ -25,7 +25,7 @@ export function scheduleFixtures(fixtures, options = {}) {
   const rounds = [...new Set(fixtures.map(match => match.round))].sort((a,b) => a-b);
   const scheduled = [];
   let cursor = startDate;
-  for (const round of rounds) {
+  for (let roundIndex = 0; roundIndex < rounds.length; roundIndex++) {\n    const round = rounds[roundIndex];
     const roundMatches = fixtures.filter(match => match.round === round);
     let attempts = 0;
     while (attempts < 120) {
@@ -46,7 +46,7 @@ export function scheduleFixtures(fixtures, options = {}) {
         occupied.set(clubId,dates);
       }
     }
-    cursor = addDays(cursor,intervalDays);
+    cursor = addDays(cursor,roundIntervals[roundIndex] ?? intervalDays);
   }
   return scheduled;
 }
