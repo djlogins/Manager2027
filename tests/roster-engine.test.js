@@ -426,3 +426,25 @@ test("clubs screen renders all eight Carioca clubs with roster data",()=>{
  assert.match(root.innerHTML,/Portuguesa-RJ • base preliminar 2027/);
  assert.match(root.innerHTML,/Sampaio Corrêa-RJ • base preliminar 2027/);
 });
+
+
+test("data quality summary exposes missing information without inventing values",()=>{
+ const e=createRosterEngine([flamengoRoster,americanoRoster,fluminenseRoster]);
+ const flamengo=e.getDataQualitySummary("flamengo");
+ assert.equal(flamengo.totalPlayers,36);
+ assert.equal(flamengo.selectableCount,34);
+ assert.equal(flamengo.ratedCount,34);
+ assert.equal(flamengo.unratedCount,0);
+ assert.equal(flamengo.missingAgeCount,0);
+ assert.equal(flamengo.unknownPositionCount,0);
+ assert.equal(flamengo.missingShirtNumberCount,4);
+ const americano=e.getDataQualitySummary("americano");
+ assert.equal(americano.totalPlayers,38);
+ assert.equal(americano.selectableCount,38);
+ assert.equal(americano.ratedCount,0);
+ assert.equal(americano.unratedCount,38);
+ assert.equal(americano.missingAgeCount,27);
+ assert.equal(americano.missingShirtNumberCount,38);
+ assert.equal(e.getDataQualitySummary("fluminense").pendingArrivalCount,4);
+ assert.equal(e.getDataQualitySummary("clube-inexistente"),null);
+});

@@ -72,8 +72,33 @@ export function createRosterEngine(initialRosters = []) {
       selectableCount:selectable.length, bidVerifiedCount:bidVerified.length, ratedPlayerCount:rated.length,
       averageOverall:rated.length?Math.round(rated.reduce((s,p)=>s+p.overall,0)/rated.length):null };
   }
+  function getDataQualitySummary(clubId) {
+    const roster = rosters.get(clubId);
+    if (!roster) return null;
+    const selectable = roster.players.filter(p =>
+      ["confirmed", "candidate", "youth"].includes(p.contractStatus) &&
+      p.selectionStatus === "available"
+    );
+    const rated = selectable.filter(p => Number.isInteger(p.overall));
+    const countMissing = (field) => selectable.filter(p => p[field] === null || p[field] === undefined).length;
+    return {
+      clubId,
+      asOf: roster.asOf,
+      totalPlayers: roster.players.length,
+      selectableCount: selectable.length,
+      unavailableCount: roster.players.filter(p => p.selectionStatus === "unavailable").length,
+      pendingArrivalCount: roster.players.filter(p => p.selectionStatus === "pending-arrival").length,
+      ratedCount: rated.length,
+      unratedCount: selectable.length - rated.length,
+      lowConfidenceRatingCount: rated.filter(p => p.ratingAssessment?.confidence === "low").length,
+      missingAgeCount: countMissing("age"),
+      unknownPositionCount: selectable.filter(p => p.position === "UNK").length,
+      missingShirtNumberCount: countMissing("shirtNumber"),
+      unverifiedRegistrationCount: selectable.filter(p => p.registrationStatus !== "verified").length
+    };
+  }
   return Object.freeze({
-    getRoster, getPlayer, getSquadSummary,
+    getRoster, getPlayer, getSquadSummary, getDataQualitySummary,
     getSelectablePlayers(clubId) { return (rosters.get(clubId)?.players??[]).filter(p=>["confirmed","candidate","youth"].includes(p.contractStatus) && p.selectionStatus==="available").map(copyPlayer); },
     // Compatibilidade: elegibilidade esportiva no jogo não depende do BID.
     getEligiblePlayers(clubId) { return (rosters.get(clubId)?.players??[]).filter(p=>["confirmed","candidate","youth"].includes(p.contractStatus) && p.selectionStatus==="available").map(copyPlayer); },
