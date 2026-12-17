@@ -71,7 +71,8 @@ export const careerModule = {
           const away = getClubById(match.away)?.name ?? match.away;
           return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>`;
         }).join("")}</div>`;
-      }).join("");      const progress = season?.getProgress() ?? null;
+      }).join("");
+      const progress = season?.getProgress() ?? null;
       const savedResultById = new Map((currentCareer?.matchResults ?? []).map(result => [result.matchId, result]));
       const progressHtml = progress ? progress.phases.map(phase => {
         const stateLabel = phase.state === "completed" ? "Concluída" : phase.state === "in-progress" ? "Em andamento" : phase.state === "awaiting-tiebreak" ? "Aguardando desempate" : phase.matches.length ? "Programada" : "Aguardando fase anterior";
@@ -85,8 +86,11 @@ export const careerModule = {
           const date = match.date ? new Date(`${match.date}T12:00:00`).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) : "";
           return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${score}</strong><span>${escapeHtml(away)}</span></div><small class="career-muted">${date ? `Data simulada: ${date}` : ""}${match.leg ? ` • Jogo ${match.leg}` : ""}</small>`;
         }).join("");
-        return `<div class="fixture-round"><h3>${escapeHtml(phase.name)} <small>• ${stateLabel}</small></h3>${matches || `<p class="career-muted">${escapeHtml(phase.note ?? "Os participantes serão definidos automaticamente quando a fase anterior terminar.")}</p>`}</div>`;
+        const groupXTable = phase.standings ? `<div class="standings-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Clube</th><th>J</th><th>Pts</th></tr></thead><tbody>${phase.standings.map((row,index)=>`<tr><td>${index+1}</td><td>${escapeHtml(getClubById(row.clubId)?.name??row.clubName)}</td><td>${row.played}</td><td><strong>${row.points}</strong></td></tr>`).join("")}</tbody></table></div>` : "";
+        const champion = phase.champion ? `<p class="career-muted">Campeão: <strong>${escapeHtml(getClubById(phase.champion)?.name??phase.champion)}</strong></p>` : "";
+        return `<div class="fixture-round"><h3>${escapeHtml(phase.name)} <small>• ${stateLabel}</small></h3>${matches || `<p class="career-muted">${escapeHtml(phase.note ?? "Os participantes serão definidos automaticamente quando a fase anterior terminar.")}</p>`}${groupXTable}${champion}</div>`;
       }).join("") : "";
+      const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
 
       root.innerHTML = `
         <section class="welcome-card">
@@ -105,7 +109,7 @@ export const careerModule = {
             <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
             <p class="career-muted">Sua temporada foi preparada. A classificação segue os critérios de desempate cadastrados para cada competição. As datas são programadas pelo calendário do jogo.</p>
             <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
-            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados.</p></section>
+            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados.</p></section>
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
           <section class="system-panel">
