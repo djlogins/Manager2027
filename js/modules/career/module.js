@@ -69,11 +69,12 @@ export const careerModule = {
         return `<div class="fixture-round"><h3>Rodada ${group.round} ${dateLabel ? `• ${dateLabel}` : ""}</h3>${group.matches.map(match => {
           const home = getClubById(match.home)?.name ?? match.home;
           const away = getClubById(match.away)?.name ?? match.away;
-          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>`;
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${match.status === "played" ? "" : resultForm(match)}`;
         }).join("")}</div>`;
       }).join("");
       const progress = season?.getProgress() ?? null;
       const savedResultById = new Map((currentCareer?.matchResults ?? []).map(result => [result.matchId, result]));
+      const resultForm = match => `<form class="match-result-form" data-match-result="${escapeHtml(match.id)}"><label>Placar</label><div class="score-inputs"><input name="homeGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Gols do mandante" required><span>x</span><input name="awayGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Gols do visitante" required></div><details><summary>Desempate por pênaltis (se necessário)</summary><div class="score-inputs"><input name="homePenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Pênaltis do mandante"><span>x</span><input name="awayPenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Pênaltis do visitante"></div></details><button class="secondary-button" type="submit">Salvar resultado</button></form>`;
       const progressHtml = progress ? progress.phases.map(phase => {
         const stateLabel = phase.state === "completed" ? "Concluída" : phase.state === "in-progress" ? "Em andamento" : phase.state === "awaiting-tiebreak" ? "Aguardando desempate" : phase.matches.length ? "Programada" : "Aguardando fase anterior";
         const matches = phase.matches.map(match => {
@@ -84,7 +85,7 @@ export const careerModule = {
             ? `${result.homeGoals} x ${result.awayGoals}${Number.isInteger(result.homePenalties) ? ` (pênaltis ${result.homePenalties} x ${result.awayPenalties})` : ""}`
             : "x";
           const date = match.date ? new Date(`${match.date}T12:00:00`).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) : "";
-          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${score}</strong><span>${escapeHtml(away)}</span></div><small class="career-muted">${date ? `Data simulada: ${date}` : ""}${match.round ? ` • Rodada ${match.round}` : ""}${match.leg ? ` • Jogo ${match.leg}` : ""}</small>`;
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${score}</strong><span>${escapeHtml(away)}</span></div>${result ? "" : resultForm(match)}<small class="career-muted">${date ? `Data simulada: ${date}` : ""}${match.round ? ` • Rodada ${match.round}` : ""}${match.leg ? ` • Jogo ${match.leg}` : ""}</small>`;
         }).join("");
         const groupXTable = phase.standings ? `<div class="standings-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Clube</th><th>J</th><th>Pts</th></tr></thead><tbody>${phase.standings.map((row,index)=>`<tr><td>${index+1}</td><td>${escapeHtml(getClubById(row.clubId)?.name??row.clubName)}</td><td>${row.played}</td><td><strong>${row.points}</strong></td></tr>`).join("")}</tbody></table></div>` : "";
         const champion = phase.champion ? `<p class="career-muted">Campeão: <strong>${escapeHtml(getClubById(phase.champion)?.name??phase.champion)}</strong></p>` : "";
@@ -193,6 +194,36 @@ export const careerModule = {
       }
       selectedCareerId = career.id;
       gameState.setCareer(career);
+      render();
+    });
+
+
+    root.addEventListener("submit", event => {
+      const form = event.target.closest("[data-match-result]");
+      if (!form) return;
+      event.preventDefault();
+      const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+      if (!career) return;
+      const data = new FormData(form);
+      const season = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+      const payload = {
+        homeGoals: Number(data.get("homeGoals")),
+        awayGoals: Number(data.get("awayGoals")),
+        ...(data.get("homePenalties") !== "" ? { homePenalties: Number(data.get("homePenalties")) } : {}),
+        ...(data.get("awayPenalties") !== "" ? { awayPenalties: Number(data.get("awayPenalties")) } : {})
+      };
+      const saved = season.recordMatchResult(form.dataset.matchResult, payload);
+      if (!saved.ok) {
+        window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : "Confira o placar e os dados informados.");
+        return;
+      }
+      const updatedCareer = { ...career, matchResults: saved.results, updatedAt: new Date().toISOString() };
+      const persisted = storage.save(updatedCareer);
+      if (!persisted.ok) {
+        window.alert("Não foi possível salvar o resultado neste aparelho.");
+        return;
+      }
+      gameState.setCareer(updatedCareer);
       render();
     });
 
