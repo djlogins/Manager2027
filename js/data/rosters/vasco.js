@@ -73,6 +73,6 @@ export const vascoRoster = Object.freeze({
     { id: "vasco-carlos-vinicius", name: "Carlos Vinícius", fullName: "Carlos Vinícius Alves Morais", age: 31, position: "ATA", overall: null, shirtNumber: null, status: "legacy", contractStatus: "confirmed", selectionStatus: "pending-arrival", registrationStatus: "unverified", bid: null },
     { id: "vasco-lucas-rodrigues", name: "Lucas Rodrigues", fullName: null, age: 19, position: "VOL", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", selectionStatus: "pending-arrival", registrationStatus: "unverified", bid: null },
     { id: "vasco-henry-mosquera", name: "Henry Mosquera", fullName: "Henry David Mosquera", age: 25, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", selectionStatus: "pending-arrival", registrationStatus: "unverified", bid: null },
-    { id: "vasco-walace-falcao", name: "Walace Falcão", fullName: null, age: null, position: "ZAG", overall: null, shirtNumber: null, status: "legacy", contractStatus: "loaned-out", registrationStatus: "unknown", bid: null }
+    { id: "vasco-walace-falcao", name: "Walace Falcão", fullName: null, age: 21, position: "ZAG", overall: null, shirtNumber: null, status: "legacy", contractStatus: "loaned-out", registrationStatus: "unknown", bid: null }
   ]
 });
