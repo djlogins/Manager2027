@@ -211,7 +211,7 @@ test("clubs screen shows the updated preliminary Flamengo squad",()=>{
  const root={innerHTML:""};
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Flamengo • base preliminar/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(31 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(36 jogadores\)/);
  assert.match(root.innerHTML,/Agustín Rossi/);
  assert.match(root.innerHTML,/Lucas Paquetá/);
  assert.match(root.innerHTML,/Allan/);
