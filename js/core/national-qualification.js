@@ -28,6 +28,7 @@ export function allocateNationalPlaces({
   paulistaA2Ranking = []
 }) {
   if(!Array.isArray(finalRanking)||!finalRanking.length) return { status:"awaiting-final-ranking", places:{} };
+  const hasNationalStatus=Object.keys(nationalStatusByClub??{}).length>0;
   finalRanking=finalRanking.map((row,index)=>typeof row==="string"?{clubId:row,position:index+1}:row);
   paulistaA2Ranking=paulistaA2Ranking.map((row,index)=>typeof row==="string"?{clubId:row,position:index+1}:row);
   priorCariocaCopaDoBrasilRanking=priorCariocaCopaDoBrasilRanking.map((row,index)=>typeof row==="string"?{clubId:row,position:index+1}:row);
@@ -40,7 +41,7 @@ export function allocateNationalPlaces({
         ]).map(row=>row.clubId)
       : [];
     return {
-      status:"partially-determined",
+      status:hasNationalStatus?"partially-determined":"provisional-awaiting-national-status",
       places:{
         brasileiraoSerieD2028:{clubs:serieD,required:2,source:"Carioca 2027 — classificação geral; excluídos clubes das Séries A, B e C de 2028"},
         copaDoBrasil2028:{clubs:copa,required:5,status:copa.length?"determined":"awaiting-2026-carioca-results",source:"REC FERJ 2027, art. 31, II: quatro melhores do Carioca 2026 e campeão da Taça Rio 2026"}
@@ -64,7 +65,7 @@ export function allocateNationalPlaces({
       copa.push(...takeEligible(paulistaA2Ranking,5-copa.length,clubId=>!copa.includes(clubId)&&!hasSeries(nationalStatusByClub,clubId,["A"],2028)&&!statusOf(nationalStatusByClub,clubId).copaDoBrasil2028));
     }
     return {
-      status:"determined-with-current-national-status",
+      status:hasNationalStatus?"determined-with-current-national-status":"provisional-awaiting-national-status",
       places:{
         brasileiraoSerieD2028:{clubs:uniqueByClub(serieD.map(clubId=>({clubId}))).map(row=>row.clubId),required:3,source:"Paulistão A1 2027 — três melhores classificados elegíveis; regras de preenchimento dos arts. 71, §§1º e 2º"},
         copaDoBrasil2028:{clubs:uniqueByClub(copa.map(clubId=>({clubId}))).map(row=>row.clubId),required:5,source:"Paulistão A1 2027 — cinco melhores classificados, excluídos clubes da Série A de 2028; art. 72"}
