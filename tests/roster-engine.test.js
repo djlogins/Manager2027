@@ -1,0 +1,47 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRosterEngine } from "../js/core/roster-engine.js";
+
+const validRoster = {
+  clubId: "vasco",
+  asOf: "2026-12-17",
+  sources: ["Fonte oficial do clube"],
+  players: [
+    { id: "vasco-1", name: "Jogador Teste", age: 24, position: "ATA", overall: 78, status: "registered" },
+    { id: "vasco-2", name: "Goleiro Teste", age: 29, position: "GOL", overall: 80, status: "registered" }
+  ]
+};
+
+test("loads a dated club roster and returns independent copies", () => {
+  const engine = createRosterEngine([validRoster]);
+  const roster = engine.getRoster("vasco");
+  assert.equal(roster.asOf, "2026-12-17");
+  assert.equal(roster.players.length, 2);
+  roster.players[0].name = "Alteração externa";
+  assert.equal(engine.getPlayer("vasco", "vasco-1").name, "Jogador Teste");
+});
+
+test("summarizes squad size, average rating and positions", () => {
+  const engine = createRosterEngine([validRoster]);
+  const summary = engine.getSquadSummary("vasco");
+  assert.equal(summary.playerCount, 2);
+  assert.equal(summary.averageOverall, 79);
+  assert.equal(summary.byPosition.GOL, 1);
+  assert.equal(summary.byPosition.ATA, 1);
+});
+
+test("rejects unconfirmed players and invalid squad data", () => {
+  const announced = { ...validRoster, players: [{ ...validRoster.players[0], status: "announced" }] };
+  const invalid = { ...validRoster, clubId: "flamengo", asOf: "17/12/2026" };
+  const engine = createRosterEngine([announced, invalid]);
+  assert.deepEqual(engine.listClubIds(), []);
+  assert.equal(engine.getValidationErrors().length, 2);
+  assert.equal(engine.getValidationErrors()[0].reason, "unconfirmed-player-status");
+  assert.equal(engine.getValidationErrors()[1].reason, "invalid-snapshot-date");
+});
+
+test("rejects duplicate player identifiers within a club", () => {
+  const duplicate = { ...validRoster, players: [validRoster.players[0], validRoster.players[0]] };
+  const engine = createRosterEngine([duplicate]);
+  assert.equal(engine.getValidationErrors()[0].reason, "invalid-player-id");
+});
