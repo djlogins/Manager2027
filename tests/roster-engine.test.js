@@ -4,6 +4,7 @@ import { createRosterEngine } from "../js/core/roster-engine.js";
 import { calculateOverall } from "../js/core/player-attributes.js";
 import { vascoRoster } from "../js/data/rosters/vasco.js";
 import { flamengoRoster } from "../js/data/rosters/flamengo.js";
+import { botafogoRoster } from "../js/data/rosters/botafogo.js";
 import { clubsModule } from "../js/modules/clubs/module.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
@@ -245,4 +246,31 @@ test("all selectable Flamengo players have valid Manager2027 positional ratings"
   assert.ok(["low","medium","high"].includes(p.ratingAssessment.confidence),p.id);
  }
  assert.equal(e.getValidationErrors().length,0);
+});
+
+
+test("Botafogo preliminary 2027 squad validates candidates, youth and departures",()=>{
+ const e=createRosterEngine([botafogoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("botafogo-rj").players.length,51);
+ assert.equal(e.getSelectablePlayers("botafogo-rj").length,50);
+ assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,25);
+ assert.equal(e.getSquadSummary("botafogo-rj").youthCount,25);
+ assert.equal(e.getSquadSummary("botafogo-rj").departedCount,1);
+ assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,38);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"unavailable");
+ for(const p of e.getSelectablePlayers("botafogo-rj").filter(x=>x.overall!==null)){
+  assert.equal(p.overall,calculateOverall(p.position,p.attributes),p.id);
+  assert.ok(p.potential>=p.overall,p.id);
+  assert.equal(p.ratingAssessment.model,"Manager2027-1.0",p.id);
+ }
+});
+
+test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
+ const root={innerHTML:""};clubsModule.init().render(root);
+ assert.match(root.innerHTML,/Botafogo • base preliminar/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(38 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(51 jogadores\)/);
+ assert.match(root.innerHTML,/Danilo dos Santos/);
+ assert.match(root.innerHTML,/Álvaro Montoro/);
 });
