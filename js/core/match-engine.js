@@ -1,0 +1,51 @@
+// Registro validado de resultados do Manager2027.
+// A simulação jogável em campo será integrada em etapa própria; este módulo
+// recebe placares concluídos e mantém um histórico consistente por partida.
+function isNonNegativeInteger(value) {
+  return Number.isInteger(value) && value >= 0;
+}
+
+export function createMatchEngine(initialResults = []) {
+  let results = Array.isArray(initialResults) ? initialResults.map(item => ({ ...item })) : [];
+
+  function record(match, input) {
+    if (!match?.id || !match.home || !match.away || match.home === match.away) {
+      return { ok: false, reason: "invalid-match" };
+    }
+    const { homeGoals, awayGoals, homePenalties, awayPenalties } = input ?? {};
+    if (!isNonNegativeInteger(homeGoals) || !isNonNegativeInteger(awayGoals)) {
+      return { ok: false, reason: "invalid-score" };
+    }
+    const hasHomePenalties = homePenalties !== undefined && homePenalties !== null && homePenalties !== "";
+    const hasAwayPenalties = awayPenalties !== undefined && awayPenalties !== null && awayPenalties !== "";
+    if (hasHomePenalties !== hasAwayPenalties) return { ok: false, reason: "incomplete-penalties" };
+    if (hasHomePenalties && (!isNonNegativeInteger(Number(homePenalties)) || !isNonNegativeInteger(Number(awayPenalties)))) {
+      return { ok: false, reason: "invalid-penalties" };
+    }
+    if (hasHomePenalties && (homeGoals !== awayGoals || Number(homePenalties) === Number(awayPenalties))) {
+      return { ok: false, reason: "invalid-penalty-decision" };
+    }
+    const cardFields = ["homeYellowCards","awayYellowCards","homeRedCards","awayRedCards"];
+    const cards = {};
+    for (const field of cardFields) {
+      const value = input?.[field] ?? 0;
+      if (!isNonNegativeInteger(value)) return { ok: false, reason: "invalid-cards" };
+      cards[field] = value;
+    }
+    const result = {
+      matchId: match.id, homeGoals, awayGoals, ...cards,
+      ...(hasHomePenalties ? { homePenalties: Number(homePenalties), awayPenalties: Number(awayPenalties) } : {}),
+      recordedAt: new Date().toISOString()
+    };
+    const index = results.findIndex(item => item.matchId === match.id);
+    if (index >= 0) results[index] = result;
+    else results.push(result);
+    return { ok: true, result, results: getResults() };
+  }
+
+  function getResults() {
+    return results.map(item => ({ ...item }));
+  }
+
+  return Object.freeze({ record, getResults });
+}
