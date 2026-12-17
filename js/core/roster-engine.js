@@ -1,80 +1,80 @@
-// Estrutura de consulta e validação dos elencos do Manager2027.
-// Jogadores sem confirmação no BID ficam pendentes e não são considerados aptos.
+// Vínculo com o clube e registro federativo são dimensões independentes.
 const VALID_POSITIONS = new Set(["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD","ATA","UNK"]);
-const VALID_STATUSES = new Set(["registered","pending-bid","loaned-out","released","youth"]);
-
+const CONTRACT_STATUSES = new Set(["confirmed","candidate","loaned-out","departed","youth"]);
+const REGISTRATION_STATUSES = new Set(["verified","unverified","not-required","unknown"]);
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const timestamp = Date.parse(value + "T00:00:00Z");
   return !Number.isNaN(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
 }
-
 function isOfficialBidUrl(value) {
-  try { return new URL(value).hostname === "bid.cbf.com.br" && new URL(value).protocol === "https:"; }
+  try { const url = new URL(value); return url.hostname === "bid.cbf.com.br" && url.protocol === "https:"; }
   catch { return false; }
 }
-
+function normalizePlayer(player) {
+  if (player.contractStatus) return { ...player };
+  const map = { registered:["confirmed","verified"], "pending-bid":["candidate","unverified"], "loaned-out":["loaned-out","unknown"], released:["departed","unknown"], youth:["youth","unknown"] };
+  const [contractStatus, registrationStatus] = map[player.status] ?? ["candidate","unknown"];
+  return { ...player, contractStatus, registrationStatus };
+}
 function validateRoster(roster) {
   if (!roster || typeof roster.clubId !== "string" || !roster.clubId.trim()) return "invalid-club";
   if (!isValidDate(roster.asOf)) return "invalid-snapshot-date";
   if (!Array.isArray(roster.players)) return "invalid-players";
   if (!Array.isArray(roster.sources) || roster.sources.some(source => typeof source !== "string" || !source.trim())) return "invalid-sources";
   const ids = new Set();
-  for (const player of roster.players) {
+  for (const raw of roster.players) {
+    const player = normalizePlayer(raw);
     if (!player || typeof player.id !== "string" || !player.id.trim() || ids.has(player.id)) return "invalid-player-id";
     ids.add(player.id);
     if (typeof player.name !== "string" || !player.name.trim()) return "invalid-player-name";
-    if (player.age !== null && (!Number.isInteger(player.age) || player.age < 15 || player.age > 50)) return "invalid-player-age";
+    if (player.age !== null && player.age !== undefined && (!Number.isInteger(player.age) || player.age < 15 || player.age > 50)) return "invalid-player-age";
     if (!VALID_POSITIONS.has(player.position)) return "invalid-player-position";
-    if (player.overall !== null && (!Number.isInteger(player.overall) || player.overall < 1 || player.overall > 100)) return "invalid-player-overall";
-    if (!VALID_STATUSES.has(player.status)) return "invalid-player-status";
-    if (player.shirtNumber !== null && (!Number.isInteger(player.shirtNumber) || player.shirtNumber < 1 || player.shirtNumber > 99)) return "invalid-shirt-number";
-    if (player.bid !== null && player.bid !== undefined) {
+    if (player.overall !== null && player.overall !== undefined && (!Number.isInteger(player.overall) || player.overall < 1 || player.overall > 99)) return "invalid-player-overall";
+    if (!CONTRACT_STATUSES.has(player.contractStatus)) return "invalid-contract-status";
+    if (!REGISTRATION_STATUSES.has(player.registrationStatus)) return "invalid-registration-status";
+    if (player.shirtNumber !== null && player.shirtNumber !== undefined && (!Number.isInteger(player.shirtNumber) || player.shirtNumber < 1 || player.shirtNumber > 99)) return "invalid-shirt-number";
+    if (player.bid) {
       if (typeof player.bid !== "object" || player.bid.status !== "confirmed" || !isValidDate(player.bid.checkedAt) || !isOfficialBidUrl(player.bid.sourceUrl)) return "invalid-bid-evidence";
-      if (player.bid.publicationDate !== undefined && player.bid.publicationDate !== null && !isValidDate(player.bid.publicationDate)) return "invalid-bid-publication-date";
-      if (player.bid.publicationDate && player.bid.checkedAt < player.bid.publicationDate) return "invalid-bid-date-order";
-      if (player.bid.clubName !== undefined && player.bid.clubName !== null && (typeof player.bid.clubName !== "string" || !player.bid.clubName.trim())) return "invalid-bid-club";
+      if (!isValidDate(player.bid.publicationDate)) return "invalid-bid-publication-date";
+      if (player.bid.checkedAt < player.bid.publicationDate) return "invalid-bid-date-order";
+      if (typeof player.bid.clubName !== "string" || !player.bid.clubName.trim()) return "invalid-bid-club";
     }
-    if (player.status === "registered" && (!player.bid || player.bid.status !== "confirmed" || !player.bid.publicationDate || !player.bid.clubName)) return "missing-bid-proof";
+    if (player.registrationStatus === "verified" && !player.bid) return "missing-bid-proof";
   }
   return null;
 }
-
+function copyPlayer(player) { return { ...player, bid: player.bid ? { ...player.bid } : null, attributes: player.attributes ? { ...player.attributes } : null }; }
 export function createRosterEngine(initialRosters = []) {
-  const rosters = new Map();
-  const errors = [];
+  const rosters = new Map(), errors = [];
   for (const roster of Array.isArray(initialRosters) ? initialRosters : []) {
     const error = validateRoster(roster);
     if (error) { errors.push({ clubId: roster?.clubId ?? null, reason: error }); continue; }
     if (rosters.has(roster.clubId)) { errors.push({ clubId: roster.clubId, reason: "duplicate-club-roster" }); continue; }
-    rosters.set(roster.clubId, { ...roster, players: roster.players.map(player => ({ ...player, bid: player.bid ? { ...player.bid } : null })), sources: [...roster.sources] });
+    rosters.set(roster.clubId, { ...roster, players: roster.players.map(p => copyPlayer(normalizePlayer(p))), sources: [...roster.sources] });
   }
-  function copyRoster(roster) {
-    return roster ? { ...roster, players: roster.players.map(player => ({ ...player, bid: player.bid ? { ...player.bid } : null })), sources: [...roster.sources] } : null;
-  }
+  function copyRoster(roster) { return roster ? { ...roster, players: roster.players.map(copyPlayer), sources: [...roster.sources] } : null; }
   function getRoster(clubId) { return copyRoster(rosters.get(clubId)); }
-  function getPlayer(clubId, playerId) {
-    const player = rosters.get(clubId)?.players.find(item => item.id === playerId);
-    return player ? { ...player, bid: player.bid ? { ...player.bid } : null } : null;
-  }
+  function getPlayer(clubId, playerId) { const p=rosters.get(clubId)?.players.find(x=>x.id===playerId); return p ? copyPlayer(p) : null; }
   function getSquadSummary(clubId) {
-    const roster = rosters.get(clubId);
-    if (!roster) return null;
-    const byPosition = Object.fromEntries([...VALID_POSITIONS].map(position => [position, 0]));
-    for (const player of roster.players) byPosition[player.position] += 1;
-    const rated = roster.players.filter(player => player.status === "registered" && Number.isInteger(player.overall));
-    return { clubId, asOf: roster.asOf, playerCount: roster.players.filter(p => p.status === "registered").length,
-      pendingBidCount: roster.players.filter(p => p.status === "pending-bid").length,
-      loanedOutCount: roster.players.filter(p => p.status === "loaned-out").length,
-      releasedCount: roster.players.filter(p => p.status === "released").length,
-      youthCount: roster.players.filter(p => p.status === "youth").length,
-      ratedPlayerCount: rated.length, averageOverall: rated.length ? Math.round(rated.reduce((sum,p) => sum+p.overall,0)/rated.length) : null, byPosition };
+    const roster=rosters.get(clubId); if (!roster) return null;
+    const count = status => roster.players.filter(p=>p.contractStatus===status).length;
+    const eligible = roster.players.filter(p=>p.contractStatus==="confirmed" && p.registrationStatus==="verified");
+    const rated=eligible.filter(p=>Number.isInteger(p.overall));
+    return { clubId, asOf:roster.asOf, playerCount:count("confirmed"), candidateCount:count("candidate"),
+      loanedOutCount:count("loaned-out"), departedCount:count("departed"), youthCount:count("youth"),
+      bidVerifiedCount:eligible.length, ratedPlayerCount:rated.length,
+      averageOverall:rated.length?Math.round(rated.reduce((s,p)=>s+p.overall,0)/rated.length):null };
   }
-  return Object.freeze({ getRoster, getPlayer, getSquadSummary,
-    getEligiblePlayers(clubId) { return (rosters.get(clubId)?.players ?? []).filter(p => p.status === "registered").map(p => ({ ...p, bid: p.bid ? { ...p.bid } : null })); },
-    getPendingPlayers(clubId) { return (rosters.get(clubId)?.players ?? []).filter(p => p.status === "pending-bid").map(p => ({ ...p })); },
+  return Object.freeze({
+    getRoster, getPlayer, getSquadSummary,
+    getEligiblePlayers(clubId) { return (rosters.get(clubId)?.players??[]).filter(p=>p.contractStatus==="confirmed" && p.registrationStatus==="verified").map(copyPlayer); },
+    getCandidates(clubId) { return (rosters.get(clubId)?.players??[]).filter(p=>p.contractStatus==="candidate").map(copyPlayer); },
+    getPendingRegistration(clubId) { return (rosters.get(clubId)?.players??[]).filter(p=>p.contractStatus==="confirmed" && p.registrationStatus!=="verified").map(copyPlayer); },
     listClubIds() { return [...rosters.keys()]; },
-    getValidationErrors() { return errors.map(error => ({ ...error })); }
+    getValidationErrors() { return errors.map(e=>({...e})); }
   });
 }
-export const rosterPositions = Object.freeze([...VALID_POSITIONS]);
+export const rosterPositions=Object.freeze([...VALID_POSITIONS]);
+export const rosterContractStatuses=Object.freeze([...CONTRACT_STATUSES]);
+export const rosterRegistrationStatuses=Object.freeze([...REGISTRATION_STATUSES]);
