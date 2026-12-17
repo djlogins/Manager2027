@@ -9,7 +9,7 @@ const WEIGHTS = {
  MEI:{pace:.12,shooting:.18,passing:.24,dribbling:.28,defending:.05,physical:.13},
  PE:{pace:.22,shooting:.20,passing:.14,dribbling:.28,defending:.03,physical:.13},
  PD:{pace:.22,shooting:.20,passing:.14,dribbling:.28,defending:.03,physical:.13},
- ATA:{pace:.16,shooting:.38,passing:.10,dribbling:.20,defending:.02,physical:.19}
+ ATA:{pace:.16,shooting:.38,passing:.10,dribbling:.20,defending:.02,physical:.14}
 };
 const GK = ["diving","handling","kicking","reflexes","speed","positioning"];
 function validScore(value){return Number.isInteger(value)&&value>=1&&value<=99;}
