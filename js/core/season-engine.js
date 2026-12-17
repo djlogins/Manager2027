@@ -97,8 +97,18 @@ export function createSeasonEngine(competitionId, savedResults = []) {
   }
 
   function recordMatchResult(matchId, input) {
-    const match = getAvailableMatches().find(item => item.id === matchId);
+    const available = getAvailableMatches();
+    const match = available.find(item => item.id === matchId);
     if (!match) return { ok: false, reason: "match-not-available" };
+    const previous = resultById().get(matchId);
+    if (previous) {
+      const phases = getProgress().phases;
+      const currentPhaseIndex = phases.findIndex(phase => phase.matches.some(item => item.id === matchId));
+      const laterPhaseIds = new Set(phases.slice(currentPhaseIndex + 1).flatMap(phase => phase.matches.map(item => item.id)));
+      if ([...laterPhaseIds].some(id => resultById().has(id))) {
+        return { ok: false, reason: "dependent-results-exist" };
+      }
+    }
     return matchEngine.record(match, input);
   }
 
