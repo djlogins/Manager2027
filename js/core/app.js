@@ -18,7 +18,7 @@ registry.register(careerModule.id, careerModule);
 events.on("system:module-ready", ({ name }) => {
   document.title = "Manager 2027";
   const version = document.querySelector("#app-version");
-  if (version) version.textContent = "0.3.0";
+  if (version) version.textContent = "0.4.0";
   document.documentElement.dataset.systemStatus = name ? "ready" : "starting";
 });
 
