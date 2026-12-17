@@ -1,13 +1,32 @@
 import { getClubsForCompetition } from "../data/clubs.js";
-import { fixtures2027 } from "../data/fixtures-2027.js";
+import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
+import { getCompetitionRules } from "../data/competition-rules.js";
 
 function emptyRow(club) {
-  return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 };
+  return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
+}
+
+function compareByCriteria(a, b, criteria, competitionId) {
+  for (const criterion of criteria) {
+    let difference = 0;
+    if (criterion === "wins") difference = b.wins - a.wins;
+    if (criterion === "goalDifference") difference = b.goalDifference - a.goalDifference;
+    if (criterion === "goalsFor") difference = b.goalsFor - a.goalsFor;
+    if (criterion === "redCards") difference = a.redCards - b.redCards;
+    if (criterion === "yellowCards") difference = a.yellowCards - b.yellowCards;
+    if (criterion === "fairPlayYellowPoints") {
+      const redValue = getCompetitionRules(competitionId)?.discipline?.redCardYellowEquivalent ?? 0;
+      difference = (a.yellowCards + a.redCards * redValue) - (b.yellowCards + b.redCards * redValue);
+    }
+    if (difference) return difference;
+  }
+  return a.clubName.localeCompare(b.clubName, "pt-BR");
 }
 
 export function createSeasonEngine(competitionId, savedResults = []) {
   const clubs = getClubsForCompetition(competitionId);
   const fixtures = (fixtures2027[competitionId] ?? []).map(match => ({ ...match }));
+  const rules = getCompetitionRules(competitionId);
   const resultById = new Map(savedResults.map(result => [result.matchId, result]));
 
   function standings(clubIds = clubs.map(club => club.id)) {
@@ -22,12 +41,18 @@ export function createSeasonEngine(competitionId, savedResults = []) {
       home.played++; away.played++;
       home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals;
       away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
+      home.yellowCards += Number(result.homeYellowCards ?? 0);
+      away.yellowCards += Number(result.awayYellowCards ?? 0);
+      home.redCards += Number(result.homeRedCards ?? 0);
+      away.redCards += Number(result.awayRedCards ?? 0);
       if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
       else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
       else { home.draws++; away.draws++; home.points++; away.points++; }
     }
-    return [...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst }))
-      .sort((a,b) => b.points-a.points || b.wins-a.wins || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || a.clubName.localeCompare(b.clubName, "pt-BR"));
+    const criteria = rules?.tiebreakers ?? ["wins","goalDifference","goalsFor"];
+    return [...rows.values()]
+      .map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst }))
+      .sort((a,b) => b.points-a.points || compareByCriteria(a,b,criteria,competitionId));
   }
 
   function getFixtures() {
@@ -45,12 +70,11 @@ export function createSeasonEngine(competitionId, savedResults = []) {
   return Object.freeze({
     getFixtures,
     getGroups,
+    getRules: () => rules,
     getStandings: groupId => {
       const group = getGroups().find(item => item.id === groupId);
       return standings(group?.clubIds);
     },
-    getCoverage: () => competitionId === "carioca-2027"
-      ? "A tabela oficial completa ainda será conferida. Por enquanto, somente a rodada de abertura está cadastrada."
-      : "Primeira fase: 8 rodadas oficiais cadastradas. O mata-mata será gerado conforme a classificação."
+    getCoverage: () => fixtureCoverage[competitionId] ?? "Calendário em preparação."
   });
 }
