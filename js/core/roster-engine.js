@@ -16,7 +16,7 @@ function normalizePlayer(player) {
   if (player.contractStatus) return { ...player, selectionStatus: player.selectionStatus ?? (["departed","loaned-out"].includes(player.contractStatus) ? "unavailable" : "available") };
   const map = { registered:["confirmed","verified"], "pending-bid":["candidate","unverified"], "loaned-out":["loaned-out","unknown"], released:["departed","unknown"], youth:["youth","unknown"] };
   const [contractStatus, registrationStatus] = map[player.status] ?? ["candidate","unknown"];
-  return { ...player, contractStatus, registrationStatus };
+  return { ...player, contractStatus, registrationStatus, selectionStatus: ["departed","loaned-out"].includes(contractStatus) ? "unavailable" : "available" };
 }
 function validateRoster(roster) {
   if (!roster || typeof roster.clubId !== "string" || !roster.clubId.trim()) return "invalid-club";
