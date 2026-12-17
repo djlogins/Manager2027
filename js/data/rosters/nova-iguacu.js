@@ -629,6 +629,51 @@ export const novaIguacuRoster = Object.freeze({
       "selectionStatus": "available",
       "bid": null,
       "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido."
+    },
+    {
+      "id": "nova-iguacu-rian-pereira",
+      "name": "Rian Pereira",
+      "age": 19,
+      "position": "LE",
+      "overall": null,
+      "potential": null,
+      "shirtNumber": null,
+      "status": "legacy",
+      "contractStatus": "candidate",
+      "registrationStatus": "unverified",
+      "selectionStatus": "available",
+      "bid": null,
+      "note": "Rian Pereira da Silva Santana; 9 jogos profissionais na Série D, 8 na Copa Rio e amistoso profissional em 2026; integrado ao grupo principal após estreia profissional. Também atuou pelo Sub-20."
+    },
+    {
+      "id": "nova-iguacu-geovani",
+      "name": "Geovani",
+      "age": 20,
+      "position": "MC",
+      "overall": null,
+      "potential": null,
+      "shirtNumber": null,
+      "status": "legacy",
+      "contractStatus": "candidate",
+      "registrationStatus": "unverified",
+      "selectionStatus": "available",
+      "bid": null,
+      "note": "Geovani Lopes de Paula Júnior; estreou pelo profissional em 2026 e disputou 2 partidas da Série D (27 minutos), além de atuar no Sub-20. Integração profissional preliminar; permanência para 2027 ainda não confirmada."
+    },
+    {
+      "id": "nova-iguacu-wdson",
+      "name": "Wdson",
+      "age": 20,
+      "position": "ATA",
+      "overall": null,
+      "potential": null,
+      "shirtNumber": null,
+      "status": "legacy",
+      "contractStatus": "candidate",
+      "registrationStatus": "unverified",
+      "selectionStatus": "available",
+      "bid": null,
+      "note": "Wdson Reis da Silva; estreou pelo profissional em 2026 e disputou 7 partidas da Série D (108 minutos), todas saindo do banco. Integração profissional preliminar; permanência para 2027 ainda não confirmada."
     }
   ]
 });
