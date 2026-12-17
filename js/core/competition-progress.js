@@ -92,7 +92,7 @@ function roundRobinDouble(clubIds, startDate) {
   }
   return rounds;
 }
-export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, overallStandings, groupStandings = {}, results = [] }) {
+export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, overallStandings, groupStandings = {}, results = [], finalFormat = "two-legs" }) {
   const resultById=resultMap(results);
   const lastDate=firstPhaseFixtures.reduce((max,m)=>m.date>max?m.date:max,"2027-01-01");
   const baseDate=addDays(lastDate,4);
@@ -238,10 +238,19 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
       const finalists=semiW.map(x=>x.winner);
       const finalCampaign=rankByCampaign(table.filter(x=>finalists.includes(x.clubId)),[...qf,...semi],resultById);
       const finalHome=finalCampaign[0]?.clubId, finalAway=finalCampaign[1]?.clubId;
-      const final=[fixture("paulista-2027-final-1","final",1,finalAway,finalHome,addDays(baseDate,9))];
-      // O Manager2027 usa ida e volta como configuração padrão enquanto a FPF/CBF não fecha a decisão.
-      final.push(fixture("paulista-2027-final-2","final",2,finalHome,finalAway,addDays(baseDate,13),2));
-      addPhase("final","Final do Paulistão",final,{state:phaseState(final,resultById,()=>Boolean(twoLegWinner(final[0],final[1],resultById,"points-only"))),format:"two-legs-default-configurable",champion:twoLegWinner(final[0],final[1],resultById,"points-only")?.winner??null});
+      const final=finalFormat==="single"
+        ? [fixture("paulista-2027-final-single","final",1,finalHome,finalAway,addDays(baseDate,9))]
+        : [
+            fixture("paulista-2027-final-1","final",1,finalAway,finalHome,addDays(baseDate,9)),
+            fixture("paulista-2027-final-2","final",2,finalHome,finalAway,addDays(baseDate,13),2)
+          ];
+      const finalWinner=finalFormat==="single"
+        ? singleWinner(final[0],resultById)?.winner??null
+        : twoLegWinner(final[0],final[1],resultById,"points-only")?.winner??null;
+      const finalResolved=finalFormat==="single"
+        ? Boolean(singleWinner(final[0],resultById))
+        : Boolean(twoLegWinner(final[0],final[1],resultById,"points-only"));
+      addPhase("final","Final do Paulistão",final,{state:phaseState(final,resultById,()=>finalResolved),format:finalFormat,champion:finalWinner});
     } else addPhase("final","Final do Paulistão",[]);
   } else {
     addPhase("semifinals","Semifinais",[]);
