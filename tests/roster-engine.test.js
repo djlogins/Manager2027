@@ -389,10 +389,12 @@ test("Boavista 2027 preliminary roster validates and separates availability from
  const e=createRosterEngine([boavistaRoster]);
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("boavista").players.length,28);
- assert.equal(e.getSelectablePlayers("boavista").length,26);
+ assert.equal(e.getSelectablePlayers("boavista").length,25);
  assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,0);
  assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("boavista").players.every(p=>p.overall===null));
+ assert.equal(e.getPlayer("boavista","boavista-berê").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("boavista","boavista-andre-rodrigues").selectionStatus,"unavailable");
 });
 
 test("Portuguesa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{

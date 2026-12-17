@@ -617,7 +617,7 @@ export const novaIguacuRoster = Object.freeze({
     {
       "id": "nova-iguacu-tche-tche",
       "name": "Tchê Tchê",
-      "age": 29,
+      "age": null,
       "position": "ATA",
       "overall": null,
       "potential": null,
