@@ -310,6 +310,7 @@ test("Fluminense preliminary roster validates and separates confirmed departures
  assert.equal(e.getPlayer("fluminense","fluminense-matheus-reis").contractStatus,"candidate");
  assert.equal(e.getPlayer("fluminense","fluminense-joao-lourenco").contractStatus,"candidate");
  assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("fluminense","fluminense-jemmes").shirtNumber,44);
  assert.equal(e.getPlayer("fluminense","fluminense-lavega").age,21);
  assert.equal(e.getPlayer("fluminense","fluminense-lima").age,30);
  assert.equal(e.getPlayer("fluminense","fluminense-loiola").age,21);
