@@ -57,11 +57,21 @@ export const careerModule = {
             ${season.getStandings(group.id).map((row, index) => `<tr class="${row.clubId === currentCareer.clubId ? "user-club" : ""}"><td>${index + 1}</td><td>${escapeHtml(row.clubName)}</td><td>${row.played}</td><td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td><td>${row.goalDifference}</td><td><strong>${row.points}</strong></td></tr>`).join("")}
           </tbody></table></div>
         </div>`).join("") : "";
-      const fixtureHtml = season ? season.getFixtures().slice(0, currentCareer.competitionId === "carioca-2027" ? 6 : 8).map(match => {
-        const home = getClubById(match.home)?.name ?? match.home;
-        const away = getClubById(match.away)?.name ?? match.away;
-        return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>`;
-      }).join("") : "";
+      const fixtureGroups = season ? [...new Set(season.getFixtures().map(match => match.round))].map(round => ({
+        round,
+        matches: season.getFixtures().filter(match => match.round === round)
+      })) : [];
+      const fixtureHtml = fixtureGroups.map(group => {
+        const firstMatch = group.matches[0];
+        const dateLabel = firstMatch?.date
+          ? new Date(`${firstMatch.date}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
+          : "";
+        return `<div class="fixture-round"><h3>Rodada ${group.round} ${dateLabel ? `• ${dateLabel}` : ""}</h3>${group.matches.map(match => {
+          const home = getClubById(match.home)?.name ?? match.home;
+          const away = getClubById(match.away)?.name ?? match.away;
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>`;
+        }).join("")}</div>`;
+      }).join("");
 
       root.innerHTML = `
         <section class="welcome-card">
@@ -80,7 +90,7 @@ export const careerModule = {
             <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
             <p class="career-muted">Sua temporada foi preparada. A classificação será atualizada conforme os resultados forem registrados no motor de partidas.</p>
             <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
-            <section class="season-panel"><p class="eyebrow">PRÓXIMOS JOGOS • RODADA 1</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>
+            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
           <section class="system-panel">
