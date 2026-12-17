@@ -398,6 +398,8 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
  assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,0);
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.overall===null));
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-joao-pedro").position,"ATA");
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-rickelme").position,"ATA");
 });
 
 test("Madureira 2027 preliminary roster validates and separates availability from BID",()=>{
