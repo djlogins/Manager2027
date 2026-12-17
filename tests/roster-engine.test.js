@@ -5,30 +5,35 @@ import { vascoRoster } from "../js/data/rosters/vasco.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
 const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players:[player]};
-test("candidate pool is retained without treating candidates as signed or BID-cleared",()=>{
+test("candidate pool can be selected without treating candidates as signed or BID-cleared",()=>{
  const e=createRosterEngine([vascoRoster]);assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("vasco").players.length,50);assert.equal(e.getEligiblePlayers("vasco").length,0);
- assert.equal(e.getCandidates("vasco").length,37);assert.equal(e.getSquadSummary("vasco").candidateCount,37);
+ assert.equal(e.getRoster("vasco").players.length,50);assert.equal(e.getEligiblePlayers("vasco").length,44);
+ assert.equal(e.getCandidates("vasco").length,37);assert.equal(e.getSquadSummary("vasco").candidateCount,37);assert.equal(e.getSquadSummary("vasco").selectableCount,44);
  assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,5);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);
  assert.equal(e.getPlayer("vasco","vasco-euder").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-phillipe-gabriel").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-carlos-vinicius").registrationStatus,"unverified");
  assert.equal(e.getPlayer("vasco","vasco-henry-mosquera").contractStatus,"candidate");
 });
-test("only confirmed club links with verified BID evidence are eligible",()=>{
- const e=createRosterEngine([roster]);assert.equal(e.getEligiblePlayers("vasco").length,1);
- assert.equal(e.getSquadSummary("vasco").playerCount,1);assert.equal(e.getSquadSummary("vasco").bidVerifiedCount,1);
+test("BID verification is informational and does not block selection",()=>{
+ const unverified={...player,registrationStatus:"unverified",bid:null};
+ const e=createRosterEngine([{...roster,players:[unverified]}]);
+ assert.equal(e.getEligiblePlayers("vasco").length,1);
+ assert.equal(e.getSelectablePlayers("vasco").length,1);
+ assert.equal(e.getBidVerifiedPlayers("vasco").length,0);
+ assert.equal(e.getSquadSummary("vasco").selectableCount,1);
+ assert.equal(e.getSquadSummary("vasco").bidVerifiedCount,0);
 });
-test("confirmed player can be listed before BID verification but is not eligible",()=>{
+test("confirmed player can be selected before BID verification",()=>{
  const p={...player,registrationStatus:"unverified",bid:null};const e=createRosterEngine([{...roster,players:[p]}]);
- assert.equal(e.getPendingRegistration("vasco").length,1);assert.equal(e.getEligiblePlayers("vasco").length,0);
+ assert.equal(e.getPendingRegistration("vasco").length,1);assert.equal(e.getEligiblePlayers("vasco").length,1);
 });
-test("rejects verified registration without official BID evidence",()=>{
+test("rejects false BID verification without official BID evidence",()=>{
  const e=createRosterEngine([{...roster,players:[{...player,bid:null}]}]);assert.equal(e.getValidationErrors()[0].reason,"missing-bid-proof");
 });
-test("loaned, departed and youth statuses are not eligible",()=>{
+test("loaned and departed players are unavailable; integrated youth can be selected",()=>{
  const players=["loaned-out","departed","youth"].map((contractStatus,i)=>({...player,id:String(i),contractStatus,registrationStatus:"unknown",bid:null}));
- const e=createRosterEngine([{...roster,players}]);assert.equal(e.getEligiblePlayers("vasco").length,0);
+ const e=createRosterEngine([{...roster,players}]);assert.equal(e.getEligiblePlayers("vasco").length,1);
  const s=e.getSquadSummary("vasco");assert.equal(s.loanedOutCount,1);assert.equal(s.departedCount,1);assert.equal(s.youthCount,1);
 });
 test("rejects non-official BID URL and malformed dates",()=>{
