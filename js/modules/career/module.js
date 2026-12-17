@@ -12,7 +12,7 @@ function escapeHtml(value) {
 export const careerModule = {
   id: "career",
   name: "Modo carreira",
-  version: "0.4.0",
+  version: "0.5.0",
   init({ gameState }) {
     const root = document.querySelector("#app");
     if (!root) throw new Error("Área principal não encontrada.");
@@ -78,7 +78,7 @@ export const careerModule = {
           <p class="eyebrow">MODO CARREIRA • TEMPORADA 2027</p>
           <h1>${currentCareer ? "Sua jornada está criada." : "Comece sua trajetória."}</h1>
           <p class="intro">${currentCareer
-            ? "Sua carreira foi salva neste aparelho. A estrutura da temporada e parte do calendário já estão disponíveis; elenco e partidas virão nas próximas etapas."
+            ? "Sua carreira foi salva neste aparelho. A temporada usa os regulamentos oficiais e um calendário próprio do Manager2027; elenco e partidas jogáveis serão desenvolvidos nas próximas etapas."
             : "Escolha a competição, defina seu nome como treinador e assuma um dos clubes participantes."}</p>
           <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
         </section>
@@ -88,7 +88,7 @@ export const careerModule = {
             <h2>${escapeHtml(currentCareer.managerName)}</h2>
             <p><strong>Clube:</strong> ${escapeHtml(selectedClub?.name ?? "Não encontrado")}</p>
             <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
-            <p class="career-muted">Sua temporada foi preparada. A classificação será atualizada conforme os resultados forem registrados no motor de partidas.</p>
+            <p class="career-muted">Sua temporada foi preparada. A classificação segue os critérios de desempate cadastrados para cada competição. As datas são programadas pelo calendário do jogo.</p>
             <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
             <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
