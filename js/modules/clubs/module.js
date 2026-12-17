@@ -27,7 +27,7 @@ export const clubsModule = {
       const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
       const clubList = (items) => items.map(club => {
         const hasRoster = club.id === "vasco";
-        return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${hasRoster ? "Lista inicial de candidatos" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${hasRoster ? "46 candidatos" : "Em breve"}</span></article>`;
+        return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${hasRoster ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${hasRoster ? "46 candidatos" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
         `<li><span>${escapeHtml(player.name)}</span><small> • Vínculo e registro ainda não confirmados</small></li>`
@@ -42,14 +42,14 @@ export const clubsModule = {
         <section class="system-panel">
           <div class="section-heading"><h2>Vasco da Gama • base preliminar</h2></div>
           <p><strong>${confirmed.length} permanências identificadas</strong> no levantamento de mercado; <strong>${summary.candidateCount} nomes em apuração</strong>; <strong>${departures.length} saídas noticiadas</strong> e <strong>${loaned.length} empréstimo(s)</strong>.</p>
-          <p class="career-muted">A base inicial da CBF continha 46 nomes. Foram acrescentados três possíveis reforços para 2027 e um empréstimo noticiado, sem tratá-los como contratações já integradas.</p>
+          <p class="career-muted">A base inicial da CBF continha 46 nomes. Foram acrescentados três nomes ligados ao planejamento de 2027 e um empréstimo. Carlos Vinícius tem pré-contrato; Lucas Rodrigues e Henry Mosquera seguem em apuração até a conclusão formal das etapas de contratação.</p>
           <details class="match-entry"><summary>Ver permanências e saídas já classificadas</summary>
             <p><strong>Permanências:</strong> ${confirmed.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
             <p><strong>Saídas:</strong> ${departures.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
             <p><strong>Empréstimos:</strong> ${loaned.map(player => escapeHtml(player.name)).join(", ") || "Nenhum"}</p>
           </details>
           <p class="career-muted">Isso não comprova que todos continuam no clube ou estão registrados para 2027. Vínculo com o clube e situação no BID serão conferidos separadamente. Nenhum candidato está liberado para escalação nesta versão.</p>
-          <p class="career-muted">Referência do mercado: ge, atualizado em 16/12/2026. Contratação encaminhada, pré-contrato e negociação permanecem como candidatos; só serão promovidos a permanência confirmada quando houver evidência suficiente. A liberação para jogar continua dependendo da conferência do registro.</p>
+          <p class="career-muted">Referência do mercado: ge e Lance, atualizada em 17/12/2026. Contratação encaminhada, pré-contrato e negociação permanecem como candidatos; só serão promovidos a permanência confirmada quando houver evidência suficiente. A liberação para jogar continua dependendo da conferência do registro.</p>
           <details class="match-entry"><summary>Ver os ${candidates.length} nomes em conferência</summary><ol class="roster-candidate-list">${candidateList}</ol></details>
         </section>
         <section class="system-panel">
