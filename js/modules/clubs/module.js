@@ -26,6 +26,7 @@ export const clubsModule = {
       const flamengoSelectable = rosterEngine.getSelectablePlayers("flamengo");
       const flamengoYouth = flamengoRosterData.players.filter(player => player.contractStatus === "youth");
       const flamengoDepartures = flamengoRosterData.players.filter(player => player.contractStatus === "departed");
+      const flamengoLoaned = flamengoRosterData.players.filter(player => player.contractStatus === "loaned-out");
       const candidates = rosterEngine.getCandidates("vasco");
       const roster = rosterEngine.getRoster("vasco");
       const youth = roster.players.filter(player => player.contractStatus === "youth");
@@ -71,12 +72,12 @@ export const clubsModule = {
         </section>
         <section class="system-panel">
           <div class="section-heading"><h2>Flamengo • base preliminar</h2></div>
-          <p><strong>${flamengoSummary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>${flamengoSummary.candidateCount} situações em apuração</strong>; <strong>${flamengoYouth.length} jovens em avaliação</strong>; <strong>${flamengoDepartures.length} saída(s) sinalizada(s)</strong>.</p>
+          <p><strong>${flamengoSummary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>${flamengoSummary.candidateCount} situações em apuração</strong>; <strong>${flamengoYouth.length} jovens em avaliação</strong>; <strong>${flamengoDepartures.length} saída(s) sinalizada(s)</strong>; <strong>${flamengoLoaned.length} empréstimo(s)</strong>.</p>
           <p class="career-muted">A base combina o grupo profissional de 2026 com retornos de empréstimo e jovens anunciados para avaliação em 2027. Os candidatos continuam selecionáveis quando sua chegada ou permanência não está pendente; situações incertas ficam identificadas.</p>
           <details class="match-entry"><summary>Ver elenco e situação individual (${flamengoRosterData.players.length} jogadores)</summary>
             <ol class="roster-candidate-list">${flamengoRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Fora da escalação 2027" : player.contractStatus === "youth" ? "Base em avaliação" : "Situação em apuração"}</small></li>`).join("")}</ol>
           </details>
-          <p class="career-muted">Dyogo Alves foi separado da escalação de 2027 após notícia de não renovação. Allan e Matías Viña aparecem como retornos em avaliação. Pedro Henrique e Josmar entram como jovens a serem observados, sem receber avaliação geral antecipada.</p>
+          <p class="career-muted">Dyogo Alves foi separado da escalação de 2027 após notícia de não renovação. Gusttavo está emprestado ao Estoril até junho de 2027. Allan e Matías Viña aparecem como retornos em avaliação. Pedro Henrique, Josmar, Léo Nannetti, Daniel Sales, Caio Joshua e Johnny Góes entram como jovens da base com níveis diferentes de experiência, sem receber avaliação geral antecipada.</p>
           <p class="career-muted">Referências: elenco principal de outubro de 2026 e notícias publicadas até 17/12/2026. Ainda não é uma confirmação definitiva de todos os vínculos para 2027.</p>
         </section>
         <section class="system-panel">
