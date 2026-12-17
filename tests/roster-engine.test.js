@@ -448,3 +448,13 @@ test("data quality summary exposes missing information without inventing values"
  assert.equal(e.getDataQualitySummary("fluminense").pendingArrivalCount,4);
  assert.equal(e.getDataQualitySummary("clube-inexistente"),null);
 });
+
+\ntest("clubs screen shows data quality review for all twelve Carioca clubs",()=>{
+ const root={innerHTML:""};
+ clubsModule.init().render(root);
+ assert.match(root.innerHTML,/Conferência da base de jogadores/);
+ for(const name of ["Vasco","Flamengo","Botafogo","Fluminense","Americano","Bangu","Volta Redonda","Nova Iguaçu","Madureira","Boavista","Portuguesa-RJ","Sampaio Corrêa-RJ"]){
+  assert.ok(root.innerHTML.includes(name),name);
+ }
+ assert.match(root.innerHTML,/BID não verificado/);
+});

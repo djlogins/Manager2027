@@ -63,6 +63,22 @@ export const clubsModule = {
       const confirmed = roster.players.filter(player => player.contractStatus === "confirmed" && player.selectionStatus === "available");
       const pendingArrivals = roster.players.filter(player => player.selectionStatus === "pending-arrival");
       const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
+      const qualityClubNames = {
+        vasco:"Vasco", flamengo:"Flamengo", "botafogo-rj":"Botafogo", fluminense:"Fluminense",
+        americano:"Americano", bangu:"Bangu", "volta-redonda":"Volta Redonda",
+        "nova-iguacu":"Nova Iguaçu", madureira:"Madureira", boavista:"Boavista",
+        "portuguesa-rj":"Portuguesa-RJ", "sampaio-correa-rj":"Sampaio Corrêa-RJ"
+      };
+      const qualityRows = rosterEngine.listClubIds().map(clubId => {
+        const q = rosterEngine.getDataQualitySummary(clubId);
+        return { name: qualityClubNames[clubId] || clubId, ...q };
+      });
+      const qualityPanel = `<section class="system-panel">
+        <div class="section-heading"><h2>Conferência da base de jogadores</h2></div>
+        <p class="career-muted">Resumo automático da qualidade cadastral. Campos pendentes permanecem identificados; não são completados por estimativa.</p>
+        <div class="saved-career-list">${qualityRows.map(q => `<article class="saved-career"><div><strong>${escapeHtml(q.name)}</strong><p>${q.selectableCount} disponíveis • ${q.ratedCount} avaliados</p></div><span class="career-muted">${q.missingAgeCount} idades • ${q.unknownPositionCount} posições • ${q.missingShirtNumberCount} camisas pendentes</span></article>`).join("")}</div>
+        <p class="career-muted">BID não verificado: ${qualityRows.reduce((sum,q)=>sum+q.unverifiedRegistrationCount,0)} jogador(es) disponível(is). Isso não impede a escalação no jogo.</p>
+      </section>`;
       const clubList = (items) => items.map(club => {
         const rosterCount = rosterEngine.getRoster(club.id)?.players.length ?? null;
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${rosterCount ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${rosterCount ? rosterCount + " nomes mapeados" : "Em breve"}</span></article>`;
@@ -201,7 +217,7 @@ export const clubsModule = {
           </details>
         </section>
         <section class="system-panel">
-          <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>
+        ${qualityPanel}\n          <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>
           <div class="saved-career-list">${clubList(carioca)}</div>
         </section>
         <section class="system-panel">
