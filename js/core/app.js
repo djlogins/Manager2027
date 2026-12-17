@@ -4,6 +4,7 @@ import { createGameState } from "./game-state.js";
 import { runDiagnostics } from "./diagnostics.js";
 import { systemHealthModule } from "../modules/system-health/module.js";
 import { navigationModule } from "../modules/navigation/module.js";
+import { careerModule } from "../modules/career/module.js";
 
 const registry = createRegistry();
 const events = createEventBus();
@@ -16,7 +17,7 @@ registry.register(navigationModule.id, navigationModule);
 events.on("system:module-ready", ({ name }) => {
   document.title = "Manager 2027";
   const version = document.querySelector("#app-version");
-  if (version) version.textContent = "0.2.0";
+  if (version) version.textContent = "0.3.0";
   document.documentElement.dataset.systemStatus = name ? "ready" : "starting";
 });
 
@@ -27,7 +28,8 @@ for (const id of registry.list()) {
 }
 
 const diagnostics = runDiagnostics({ registry, events });
-navigationModule.init({ registry, diagnostics });
+const careerController = careerModule.init({ gameState });
+navigationModule.init({ registry, diagnostics, careerController });
 gameState.setStatus(diagnostics.every(item => item.passed) ? "ready" : "degraded");
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
