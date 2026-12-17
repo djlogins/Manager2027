@@ -71,7 +71,22 @@ export const careerModule = {
           const away = getClubById(match.away)?.name ?? match.away;
           return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>`;
         }).join("")}</div>`;
-      }).join("");
+      }).join("");      const progress = season?.getProgress() ?? null;
+      const savedResultById = new Map((currentCareer?.matchResults ?? []).map(result => [result.matchId, result]));
+      const progressHtml = progress ? progress.phases.map(phase => {
+        const stateLabel = phase.state === "completed" ? "Concluída" : phase.state === "in-progress" ? "Em andamento" : phase.state === "awaiting-tiebreak" ? "Aguardando desempate" : phase.matches.length ? "Programada" : "Aguardando fase anterior";
+        const matches = phase.matches.map(match => {
+          const home = getClubById(match.home)?.name ?? match.home;
+          const away = getClubById(match.away)?.name ?? match.away;
+          const result = savedResultById.get(match.id);
+          const score = result && Number.isInteger(result.homeGoals) && Number.isInteger(result.awayGoals)
+            ? `${result.homeGoals} x ${result.awayGoals}${Number.isInteger(result.homePenalties) ? ` (pênaltis ${result.homePenalties} x ${result.awayPenalties})` : ""}`
+            : "x";
+          const date = match.date ? new Date(`${match.date}T12:00:00`).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) : "";
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${score}</strong><span>${escapeHtml(away)}</span></div><small class="career-muted">${date ? `Data simulada: ${date}` : ""}${match.leg ? ` • Jogo ${match.leg}` : ""}</small>`;
+        }).join("");
+        return `<div class="fixture-round"><h3>${escapeHtml(phase.name)} <small>• ${stateLabel}</small></h3>${matches || `<p class="career-muted">${escapeHtml(phase.note ?? "Os participantes serão definidos automaticamente quando a fase anterior terminar.")}</p>`}</div>`;
+      }).join("") : "";
 
       root.innerHTML = `
         <section class="welcome-card">
@@ -90,7 +105,7 @@ export const careerModule = {
             <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
             <p class="career-muted">Sua temporada foi preparada. A classificação segue os critérios de desempate cadastrados para cada competição. As datas são programadas pelo calendário do jogo.</p>
             <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
-            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>
+            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados.</p></section>
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
           <section class="system-panel">
