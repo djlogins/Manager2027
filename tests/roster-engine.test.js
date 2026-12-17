@@ -393,7 +393,7 @@ test("Boavista 2027 preliminary roster validates and separates availability from
  assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,0);
  assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("boavista").players.every(p=>p.overall===null));
- assert.equal(e.getPlayer("boavista","boavista-berê").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("boavista","boavista-bere").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("boavista","boavista-andre-rodrigues").selectionStatus,"unavailable");
 });
 
