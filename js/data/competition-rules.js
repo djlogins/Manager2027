@@ -20,7 +20,7 @@ export const competitionRules = Object.freeze({
     knockout: { quarterFinal: "single", semiFinal: "single", final: "configurable-single-or-two-legs", penaltiesOnDraw: true },
     finalDefault: "two-legs",
     nationalQualification: {
-      serieD: { places: 3, excludeNationalSeries: ["A","B","C","D"], season: 2028, fillFromA1WithoutNationalPlace: true, fallbackToA2: true },
+      serieD: { places: 3, excludeNationalSeries: ["A","B","C","D"], excludeSeason: 2027, season: 2028, fillFromA1WithoutNationalPlace: true, fallbackToA2: true },
       copaDoBrasil: { places: 5, excludeNationalSeries: ["A"], season: 2028, fallbackToA2WhenAllA1Qualified: true }
     }
   }
