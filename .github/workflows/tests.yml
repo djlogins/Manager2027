@@ -1,4 +1,4 @@
-name: Manager2027 tests
+name: Manager2027 tests # inclui validação dos dados de elencos
 on:
   push:
     branches:
