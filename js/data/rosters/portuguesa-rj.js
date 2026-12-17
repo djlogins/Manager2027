@@ -160,11 +160,11 @@ export const portuguesaRjRoster = Object.freeze({
       "potential": null,
       "shirtNumber": null,
       "status": "legacy",
-      "contractStatus": "candidate",
+      "contractStatus": "confirmed",
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Anderson Rosa renovou contrato com a Portuguesa-RJ para a temporada 2027, conforme anúncio de 18/11/2026."
     },
     {
       "id": "portuguesa-rj-henrique-rocha-santos-pereira",
