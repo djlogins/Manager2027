@@ -92,11 +92,7 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
   const phases=[];
   const addPhase=(id,name,matches,extra={})=>phases.push({id,name,matches,state:matches.length?phaseState(matches,resultById):"pending",...extra});
   if(!firstComplete){
-    if(competitionId==="carioca-2027"){
-      const groupXClubs=Object.values(groupStandings).flatMap(rows=>rows.slice(4).map(row=>row.clubId));
-      const groupX=groupXClubs.length===4?roundRobinDouble(groupXClubs,baseDate):[];
-      addPhase("grupo-x","Grupo X",groupX,{note:"Os quatro clubes de 5º e 6º lugares entram após a Taça Guanabara."});
-    }
+    if(competitionId==="carioca-2027") addPhase("grupo-x","Grupo X",[],{note:"Os quatro clubes de 5º e 6º lugares serão definidos ao fim da Taça Guanabara."});
     addPhase("quarterfinals","Quartas de final",[],{note:"Aguardando o encerramento da primeira fase."});
     return { phases, firstPhaseComplete:false, relegated:null, champion:null };
   }
