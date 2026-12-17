@@ -1,0 +1,171 @@
+import { competitions, getCompetitionById } from "../data/competitions.js";
+import { getClubsForCompetition, getClubById } from "../data/clubs.js";
+import { createCareerStorage } from "../core/career-storage.js";
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+export const careerModule = {
+  id: "career",
+  name: "Modo carreira",
+  version: "0.3.0",
+  init({ gameState }) {
+    const root = document.querySelector("#app");
+    if (!root) throw new Error("Área principal não encontrada.");
+    const storage = createCareerStorage();
+    let selectedCareerId = null;
+
+    const competitionOptions = competitions.map(item =>
+      `<option value="${item.id}">${escapeHtml(item.name)} ${item.season}</option>`
+    ).join("");
+
+    function clubOptions(competitionId) {
+      return getClubsForCompetition(competitionId).map(club =>
+        `<option value="${club.id}">${escapeHtml(club.name)}</option>`
+      ).join("");
+    }
+
+    function renderSavedCareers() {
+      const careers = storage.list();
+      if (!careers.length) {
+        return `<section class="system-panel"><div class="section-heading"><h2>Carreiras salvas</h2></div><p class="career-muted">Você ainda não criou nenhuma carreira neste aparelho.</p></section>`;
+      }
+      return `<section class="system-panel"><div class="section-heading"><h2>Carreiras salvas</h2></div><div class="saved-career-list">${careers.map(career => {
+        const competition = getCompetitionById(career.competitionId);
+        const club = getClubById(career.clubId);
+        return `<article class="saved-career">
+          <div><strong>${escapeHtml(career.managerName)}</strong><p>${escapeHtml(club?.name ?? "Clube não encontrado")} • ${escapeHtml(competition?.shortName ?? "Competição")} 2027</p></div>
+          <button type="button" class="secondary-button" data-continue-career="${escapeHtml(career.id)}">Abrir</button>
+        </article>`;
+      }).join("")}</div></section>`;
+    }
+
+    function render() {
+      const currentCareer = selectedCareerId ? storage.get(selectedCareerId) : null;
+      const selectedCompetition = currentCareer ? getCompetitionById(currentCareer.competitionId) : null;
+      const selectedClub = currentCareer ? getClubById(currentCareer.clubId) : null;
+
+      root.innerHTML = `
+        <section class="welcome-card">
+          <p class="eyebrow">MODO CARREIRA • TEMPORADA 2027</p>
+          <h1>${currentCareer ? "Sua jornada está criada." : "Comece sua trajetória."}</h1>
+          <p class="intro">${currentCareer
+            ? "Sua carreira foi salva neste aparelho. As próximas etapas vão adicionar elenco, calendário e partidas."
+            : "Escolha a competição, defina seu nome como treinador e assuma um dos clubes participantes."}</p>
+          <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
+        </section>
+        ${currentCareer ? `
+          <section class="system-panel career-summary">
+            <p class="eyebrow">CARREIRA ATUAL</p>
+            <h2>${escapeHtml(currentCareer.managerName)}</h2>
+            <p><strong>Clube:</strong> ${escapeHtml(selectedClub?.name ?? "Não encontrado")}</p>
+            <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
+            <p class="career-muted">A carreira está salva. O motor da temporada e as partidas serão implementados nas próximas etapas.</p>
+            <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
+          </section>` : `
+          <section class="system-panel">
+            <div class="section-heading"><p class="eyebrow">NOVA JORNADA</p><h2>Configurar carreira</h2></div>
+            <form id="career-form" class="career-form">
+              <label for="manager-name">Nome do treinador</label>
+              <input id="manager-name" name="managerName" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="name" required>
+              <label for="competition-choice">Escolha o campeonato</label>
+              <select id="competition-choice" name="competitionId">${competitionOptions}</select>
+              <div class="competition-hint" id="competition-hint"></div>
+              <label for="club-choice">Escolha seu clube</label>
+              <select id="club-choice" name="clubId">${clubOptions(competitions[0].id)}</select>
+              <p class="career-muted">Os escudos oficiais serão inseridos após a validação dos arquivos e das fontes. Nenhum escudo genérico será apresentado como oficial.</p>
+              <p class="career-error" id="career-error" role="alert"></p>
+              <button type="submit" class="primary-button">Criar minha carreira</button>
+            </form>
+          </section>`}
+        ${renderSavedCareers()}
+      `;
+
+      document.querySelectorAll("[data-route]").forEach(button => {
+        const active = button.dataset.route === "career";
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-current", active ? "page" : "false");
+      });
+
+      const competitionSelect = root.querySelector("#competition-choice");
+      if (competitionSelect) updateCompetitionHint(competitionSelect.value);
+    }
+
+    function updateCompetitionHint(competitionId) {
+      const competition = getCompetitionById(competitionId);
+      const hint = root.querySelector("#competition-hint");
+      if (!competition || !hint) return;
+      hint.textContent = competition.id === "carioca-2027"
+        ? "12 clubes • Dois grupos • Início previsto: 13 de janeiro de 2027."
+        : "16 clubes • Oito jogos na primeira fase • Início previsto: 10 de janeiro de 2027.";
+    }
+
+    root.addEventListener("change", event => {
+      if (event.target.id === "competition-choice") {
+        const clubSelect = root.querySelector("#club-choice");
+        if (clubSelect) clubSelect.innerHTML = clubOptions(event.target.value);
+        updateCompetitionHint(event.target.value);
+      }
+    });
+
+    root.addEventListener("submit", event => {
+      if (event.target.id !== "career-form") return;
+      event.preventDefault();
+      const form = event.target;
+      const managerName = String(new FormData(form).get("managerName") ?? "").trim();
+      const competitionId = String(new FormData(form).get("competitionId") ?? "");
+      const clubId = String(new FormData(form).get("clubId") ?? "");
+      const competition = getCompetitionById(competitionId);
+      const club = getClubById(clubId);
+      const error = root.querySelector("#career-error");
+
+      if (managerName.length < 2) {
+        error.textContent = "Digite um nome de treinador com pelo menos 2 caracteres.";
+        return;
+      }
+      if (!competition || !club || !club.competitionIds.includes(competitionId)) {
+        error.textContent = "Confira o campeonato e o clube escolhidos.";
+        return;
+      }
+
+      const career = {
+        id: globalThis.crypto?.randomUUID?.() ?? `career-${Date.now()}`,
+        managerName,
+        competitionId,
+        clubId,
+        season: 2027,
+        createdAt: new Date().toISOString(),
+        status: "created"
+      };
+      const result = storage.save(career);
+      if (!result.ok) {
+        error.textContent = "Não foi possível salvar. Verifique o armazenamento do navegador e tente novamente.";
+        return;
+      }
+      selectedCareerId = career.id;
+      gameState.setCareer(career);
+      render();
+    });
+
+    root.addEventListener("click", event => {
+      const continueButton = event.target.closest("[data-continue-career]");
+      if (continueButton) {
+        const career = storage.get(continueButton.dataset.continueCareer);
+        if (career) {
+          selectedCareerId = career.id;
+          gameState.setCareer(career);
+          render();
+        }
+      }
+      if (event.target.closest("#new-career-button")) {
+        selectedCareerId = null;
+        render();
+      }
+    });
+
+    render();
+  }
+};
