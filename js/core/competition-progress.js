@@ -125,11 +125,11 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
       const rioW=["J","K"].map(key=>twoLegWinner(rio.find(m=>m.id===`carioca-2027-rio-${key}-1`),rio.find(m=>m.id===`carioca-2027-rio-${key}-2`),resultById));
       if(semiW.every(Boolean)){
         const final=[fixture("carioca-2027-final","final",1,semiW[0].winner,semiW[1].winner,addDays(baseDate,13))];
-        addPhase("final","Final do Carioca",final,{champion:singleWinner(final[0],resultById)?.winner??null});
+        addPhase("final","Final do Carioca",final,{state:phaseState(final,resultById,()=>Boolean(singleWinner(final[0],resultById))),champion:singleWinner(final[0],resultById)?.winner??null});
       } else addPhase("final","Final do Carioca",[]);
       if(rioW.every(Boolean)){
         const final=[fixture("carioca-2027-rio-final","taca-rio-final",1,rioW[0].winner,rioW[1].winner,addDays(baseDate,13))];
-        addPhase("taca-rio-final","Final da Taça Rio",final,{champion:singleWinner(final[0],resultById)?.winner??null});
+        addPhase("taca-rio-final","Final da Taça Rio",final,{state:phaseState(final,resultById,()=>Boolean(singleWinner(final[0],resultById))),champion:singleWinner(final[0],resultById)?.winner??null});
       } else addPhase("taca-rio-final","Final da Taça Rio",[]);
     } else {
       addPhase("semifinals","Semifinais do Carioca",[]);
