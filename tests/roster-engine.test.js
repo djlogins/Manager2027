@@ -207,8 +207,10 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(e.getPlayer("flamengo","flamengo-matias-vina").age,29);
  assert.equal(e.getPlayer("flamengo","flamengo-josmar").age,18);
  assert.equal(e.getPlayer("flamengo","flamengo-pedro-henrique").contractStatus,"youth");
+ assert.equal(e.getPlayer("flamengo","flamengo-leo-nannetti").contractStatus,"candidate");
  assert.equal(e.getPlayer("flamengo","flamengo-josmar").contractStatus,"youth");
  assert.equal(e.getPlayer("flamengo","flamengo-leo-nannetti").age,19);
+ assert.equal(e.getPlayer("flamengo","flamengo-leo-nannetti").contractStatus,"candidate");
  assert.equal(e.getPlayer("flamengo","flamengo-daniel-sales").age,20);
  assert.equal(e.getPlayer("flamengo","flamengo-caio-joshua").age,19);
  assert.equal(e.getPlayer("flamengo","flamengo-johnny-goes").age,19);
@@ -305,6 +307,7 @@ test("Fluminense preliminary roster validates and separates confirmed departures
  assert.equal(e.getPlayer("fluminense","fluminense-joao-neto").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("fluminense","fluminense-cano").contractStatus,"confirmed");
  assert.equal(e.getPlayer("fluminense","fluminense-wesley-nata").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("fluminense","fluminense-matheus-reis").contractStatus,"candidate");
  assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").contractStatus,"confirmed");
  assert.equal(e.getPlayer("fluminense","fluminense-lavega").age,21);
  assert.equal(e.getPlayer("fluminense","fluminense-lima").age,30);

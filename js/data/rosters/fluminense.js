@@ -67,7 +67,7 @@ export const fluminenseRoster=Object.freeze({
   player("fluminense-riquelme","Riquelme",19,"PD",28,"candidate"),
   player("fluminense-wesley-nata","Wesley Natã",18,"PD",34,"confirmed","Contrato renovado até 2030; jovem integrado ao profissional."),
   ratedPlayer("fluminense-savarino","Jefferson Savarino",30,"MEI",11,{pace:82,shooting:78,passing:82,dribbling:84,defending:46,physical:70},82,"27 partidas e 1.637 minutos; 9 participações em gols na Série A.","high"),
-  player("fluminense-matheus-reis","Matheus Reis",19,"PE",15,"youth"),
+  player("fluminense-matheus-reis","Matheus Reis",19,"PE",15,"candidate","Quatro partidas pelo profissional no Brasileirão 2026; mantido no grupo principal preliminar."),
   player("fluminense-soteldo","Yeferson Soteldo",29,"PE",30,"candidate","Nome citado em notícias de mercado como possível negociação; sem saída confirmada no snapshot."),
   player("fluminense-isack","Isack",19,"ATA",38,"youth"),
   player("fluminense-keven-samuel","Keven Samuel",19,"ATA",39,"youth"),
