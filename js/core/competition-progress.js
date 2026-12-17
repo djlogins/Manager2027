@@ -119,8 +119,8 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
         fixture(`carioca-2027-rio-${key}-1`,"taca-rio",1,h,a,addDays(baseDate,5)),
         fixture(`carioca-2027-rio-${key}-2`,"taca-rio",2,a,h,addDays(baseDate,9),2)
       ]);
-      addPhase("semifinals","Semifinais do Carioca",semi,{state:phaseState(semi,resultById)});
-      addPhase("taca-rio-semifinals","Semifinais da Taça Rio",rio,{state:phaseState(rio,resultById)});
+      addPhase("semifinals","Semifinais do Carioca",semi,{state:phaseState(semi,resultById,()=>semiW.every(Boolean))});
+      addPhase("taca-rio-semifinals","Semifinais da Taça Rio",rio,{state:phaseState(rio,resultById,()=>rioW.every(Boolean))});
       const semiW=["G","H"].map(key=>twoLegWinner(semi.find(m=>m.id===`carioca-2027-semi-${key}-1`),semi.find(m=>m.id===`carioca-2027-semi-${key}-2`),resultById));
       const rioW=["J","K"].map(key=>twoLegWinner(rio.find(m=>m.id===`carioca-2027-rio-${key}-1`),rio.find(m=>m.id===`carioca-2027-rio-${key}-2`),resultById));
       if(semiW.every(Boolean)){
@@ -168,7 +168,7 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
       const final=[fixture("paulista-2027-final-1","final",1,finalAway,finalHome,addDays(baseDate,9))];
       // O Manager2027 usa ida e volta como configuração padrão enquanto a FPF/CBF não fecha a decisão.
       final.push(fixture("paulista-2027-final-2","final",2,finalHome,finalAway,addDays(baseDate,13),2));
-      addPhase("final","Final do Paulistão",final,{format:"two-legs-default-configurable",champion:twoLegWinner(final[0],final[1],resultById,"points-only")?.winner??null});
+      addPhase("final","Final do Paulistão",final,{state:phaseState(final,resultById,()=>Boolean(twoLegWinner(final[0],final[1],resultById,"points-only"))),format:"two-legs-default-configurable",champion:twoLegWinner(final[0],final[1],resultById,"points-only")?.winner??null});
     } else addPhase("final","Final do Paulistão",[]);
   } else {
     addPhase("semifinals","Semifinais",[]);
