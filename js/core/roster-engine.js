@@ -26,8 +26,8 @@ function validateRoster(roster) {
     if (player.shirtNumber !== null && (!Number.isInteger(player.shirtNumber) || player.shirtNumber < 1 || player.shirtNumber > 99)) return "invalid-shirt-number";
     if (player.bid !== null && player.bid !== undefined) {
       if (typeof player.bid !== "object" || player.bid.status !== "confirmed" || !isValidDate(player.bid.checkedAt) || typeof player.bid.sourceUrl !== "string" || !player.bid.sourceUrl.startsWith("https://")) return "invalid-bid-evidence";
-      if (player.bid.publicationDate !== undefined && !isValidDate(player.bid.publicationDate)) return "invalid-bid-publication-date";
-      if (player.bid.clubName !== undefined && (typeof player.bid.clubName !== "string" || !player.bid.clubName.trim())) return "invalid-bid-club";
+      if (player.bid.publicationDate !== undefined && player.bid.publicationDate !== null && !isValidDate(player.bid.publicationDate)) return "invalid-bid-publication-date";
+      if (player.bid.clubName !== undefined && player.bid.clubName !== null && (typeof player.bid.clubName !== "string" || !player.bid.clubName.trim())) return "invalid-bid-club";
     }
     if (player.status === "registered" && (!player.bid || player.bid.status !== "confirmed" || !player.bid.publicationDate || !player.bid.clubName)) return "missing-bid-proof";
   }
