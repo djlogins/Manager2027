@@ -10,6 +10,7 @@ export const competitions = Object.freeze([
     tier: "Estadual",
     participantCount: 12,
     startDate: "2027-01-13",
+    gameCalendar: { roundIntervals: [3,4,4,7,7], minRestDays: 3 },
     format: {
       firstPhase: "Dois grupos de seis; cada clube enfrenta os seis clubes do grupo oposto.",
       qualifiedPerGroup: 4,
@@ -35,6 +36,7 @@ export const competitions = Object.freeze([
     tier: "Série A1",
     participantCount: 16,
     startDate: "2027-01-10",
+    gameCalendar: { roundIntervals: [3,4,3,4,7,6,8], minRestDays: 3 },
     format: {
       firstPhase: "Tabela geral; oito partidas por clube, com adversários definidos por sorteio.",
       qualified: 8,
