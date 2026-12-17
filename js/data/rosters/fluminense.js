@@ -37,7 +37,7 @@ export const fluminenseRoster=Object.freeze({
   ratedPlayer("fluminense-guga","Guga",28,"LD",23,{pace:78,shooting:60,passing:76,dribbling:78,defending:75,physical:74},76,"23 partidas e 1.720 minutos; 3 participações em gols na Série A.","high"),
   player("fluminense-julio-fidelis","Júlio Fidelis",20,"LD",46,"candidate"),
   player("fluminense-leo-jance","Léo Jance",21,"LE",null),
-  ratedPlayer("fluminense-jemmes","Jemmes",26,"ZAG",3,{pace:70,shooting:48,passing:68,dribbling:62,defending:79,physical:80},81,"19 partidas e 1.353 minutos na Série A; titularidade frequente no segundo semestre.","medium"),
+  ratedPlayer("fluminense-jemmes","Jemmes",26,"ZAG",44,{pace:70,shooting:48,passing:68,dribbling:62,defending:79,physical:80},81,"19 partidas e 1.353 minutos na Série A; titularidade frequente no segundo semestre.","medium"),
   ratedPlayer("fluminense-thiago-silva","Thiago Silva",42,"ZAG",3,{pace:62,shooting:50,passing:86,dribbling:74,defending:92,physical:82},84,"10 partidas e 830 minutos; qualidade técnica e leitura defensiva. Contrato renovado para 2027.","medium","confirmed"),
   ratedPlayer("fluminense-inacio","Ignácio",30,"ZAG",4,{pace:72,shooting:50,passing:74,dribbling:66,defending:81,physical:80},80,"22 partidas e 1.745 minutos; 4 participações em gols na Série A.","high"),
   ratedPlayer("fluminense-igor-rabello","Igor Rabello",31,"ZAG",21,{pace:66,shooting:48,passing:68,dribbling:62,defending:78,physical:80},79,"6 partidas e 362 minutos; avaliação contida pela amostra reduzida.","low"),
