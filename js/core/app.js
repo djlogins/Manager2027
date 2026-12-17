@@ -3,43 +3,33 @@ import { createEventBus } from "./events.js";
 import { createGameState } from "./game-state.js";
 import { runDiagnostics } from "./diagnostics.js";
 import { systemHealthModule } from "../modules/system-health/module.js";
+import { navigationModule } from "../modules/navigation/module.js";
 
 const registry = createRegistry();
 const events = createEventBus();
 const gameState = createGameState();
 const context = Object.freeze({ registry, events, gameState });
+
 registry.register(systemHealthModule.id, systemHealthModule);
+registry.register(navigationModule.id, navigationModule);
 
 events.on("system:module-ready", ({ name }) => {
-  const status = document.querySelector("#boot-status");
-  if (status) status.textContent = `${name} conectado. Fundação operacional.`;
+  document.title = "Manager 2027";
+  const version = document.querySelector("#app-version");
+  if (version) version.textContent = "0.2.0";
+  document.documentElement.dataset.systemStatus = name ? "ready" : "starting";
 });
 
 for (const id of registry.list()) {
   const module = registry.get(id);
+  if (id === navigationModule.id) continue;
   if (typeof module.init === "function") module.init(context);
 }
 
 const diagnostics = runDiagnostics({ registry, events });
-const diagnosticsList = document.querySelector("#diagnostics");
-diagnosticsList.innerHTML = "";
-for (const check of diagnostics) {
-  const item = document.createElement("li");
-  const mark = document.createElement("strong");
-  mark.className = check.passed ? "ok" : "";
-  mark.textContent = check.passed ? "✓" : "!";
-  item.append(mark, document.createTextNode(check.label));
-  diagnosticsList.append(item);
-}
-const moduleList = document.querySelector("#module-list");
-moduleList.innerHTML = "";
-for (const id of registry.list()) {
-  const chip = document.createElement("span");
-  chip.className = "module-chip";
-  chip.textContent = id;
-  moduleList.append(chip);
-}
+navigationModule.init({ registry, diagnostics });
 gameState.setStatus(diagnostics.every(item => item.passed) ? "ready" : "degraded");
+
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
 }
