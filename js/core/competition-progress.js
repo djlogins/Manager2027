@@ -46,10 +46,14 @@ function twoLegWinner(first, second, results, tieMode = "points-goals") {
   }
   return winner ? { winner, loser: clubs.find(id => id !== winner) } : null;
 }
+function hasScore(results, matchId) {
+  const result=results.get(matchId);
+  return Boolean(result&&Number.isInteger(result.homeGoals)&&Number.isInteger(result.awayGoals));
+}
 function phaseState(matches, results, resolver = null) {
   if (!matches.length) return "pending";
-  if (matches.every(match => results.has(match.id))) return resolver ? (resolver() ? "completed" : "awaiting-tiebreak") : "completed";
-  return matches.some(match => results.has(match.id)) ? "in-progress" : "scheduled";
+  if (matches.every(match => hasScore(results,match.id))) return resolver ? (resolver() ? "completed" : "awaiting-tiebreak") : "completed";
+  return matches.some(match => hasScore(results,match.id)) ? "in-progress" : "scheduled";
 }
 function rankByCampaign(rows, qfMatches, results) {
   const points = new Map(rows.map(row => [row.clubId, row.points]));
@@ -88,7 +92,7 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
   const resultById=resultMap(results);
   const lastDate=firstPhaseFixtures.reduce((max,m)=>m.date>max?m.date:max,"2027-01-01");
   const baseDate=addDays(lastDate,4);
-  const firstComplete=firstPhaseFixtures.length>0&&firstPhaseFixtures.every(match=>resultById.has(match.id));
+  const firstComplete=firstPhaseFixtures.length>0&&firstPhaseFixtures.every(match=>hasScore(resultById,match.id));
   const phases=[];
   const addPhase=(id,name,matches,extra={})=>phases.push({id,name,matches,state:matches.length?phaseState(matches,resultById):"pending",...extra});
   if(!firstComplete){
@@ -171,7 +175,7 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
       }
       return bDirect-aDirect||(a.yellowCards+a.redCards*3)-(b.yellowCards+b.redCards*3)||a.redCards-b.redCards||a.clubName.localeCompare(b.clubName,"pt-BR");
     });
-    const groupXComplete=groupX.every(match=>resultById.has(match.id));
+    const groupXComplete=groupX.every(match=>hasScore(resultById,match.id));
     const relegated=groupXComplete?groupXStandings[groupXStandings.length-1]?.clubId??null:null;
     const groupXPhase=phases.find(phase=>phase.id==="grupo-x");
     if(groupXPhase)groupXPhase.standings=groupXStandings;
