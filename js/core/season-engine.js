@@ -73,7 +73,7 @@ export function createSeasonEngine(competitionId, savedResults = []) {
 
   function getProgress() {
     const groupStandings = Object.fromEntries(getGroups().filter(group => group.id !== "geral").map(group => [group.id, standings(group.clubIds)]));
-    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: savedResults });
+    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: savedResults, finalFormat: rules?.finalDefault ?? "two-legs" });
   }
 
   return Object.freeze({
