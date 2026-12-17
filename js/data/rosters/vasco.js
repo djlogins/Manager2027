@@ -4,11 +4,12 @@
 // A lista é apenas um conjunto de candidatos; vínculo e BID são conferidos separadamente.
 export const vascoRoster = Object.freeze({
   clubId: "vasco", asOf: "2026-12-17", snapshotType: "cbf-serie-a-2026-candidate-pool",
-  note: "46 atletas listados pela CBF na Série A 2026 com clube atual Vasco da Gama SAF. Base de conferência, não elenco definitivo nem comprovação BID.",
+  note: "46 atletas listados na página da CBF da Série A 2026 como candidatos ligados ao Vasco. Não representa o elenco definitivo de 2027. Movimentações de mercado publicadas até 16/12/2026 estão em conferência individual antes de alterar o status de cada jogador.",
   bidSource: "https://bid.cbf.com.br/", bidVerificationAsOf: null,
   sources: [
     "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/60646?tab=atletas",
-    "https://bid.cbf.com.br/"
+    "https://bid.cbf.com.br/",
+    "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/04/contratacoes-do-vasco-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml"
   ],
   players: [
     { id: "vasco-pablo-de-paula", name: "Pablo de Paula", fullName: "Pablo de Paula Cardoso", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
