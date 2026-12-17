@@ -49,8 +49,8 @@ export const clubsModule = {
             <p><strong>Saídas:</strong> ${departures.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
             <p><strong>Empréstimos:</strong> ${loaned.map(player => escapeHtml(player.name)).join(", ") || "Nenhum"}</p>
           </details>
-          <p class="career-muted">Isso não comprova que todos continuam no clube ou estão registrados para 2027. Vínculo com o clube e situação no BID serão conferidos separadamente. Nenhum candidato está liberado para escalação nesta versão.</p>
-          <p class="career-muted">Referência do mercado: ge e Lance, atualizada em 17/12/2026. Contratação encaminhada, pré-contrato e negociação permanecem como candidatos; só serão promovidos a permanência confirmada quando houver evidência suficiente. A liberação para jogar continua dependendo da conferência do registro.</p>
+          <p class="career-muted">Os jogadores classificados como disponíveis podem ser escalados mesmo quando a situação no BID ainda não foi conferida. O BID permanece como informação complementar, sem bloquear a escalação.</p>
+          <p class="career-muted">Referência do mercado: ge e Lance, atualizada em 17/12/2026. Os candidatos disponíveis representam atletas mantidos na base de trabalho do clube ou cuja permanência segue em apuração; contratações ainda não concluídas ficam separadas como chegada pendente.</p>
           <details class="match-entry"><summary>Ver os ${candidates.length} nomes em conferência</summary><ol class="roster-candidate-list">${candidateList}</ol></details>
         </section>
         <section class="system-panel">
