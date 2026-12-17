@@ -10,7 +10,8 @@ export const voltaRedondaRoster = Object.freeze({
   "bidVerificationAsOf": null,
   "sources": [
     "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/10/contratacoes-do-volta-redonda-veja-quem-chega-quem-renova-e-quem-esta-de-saida.ghtml",
-    "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/09/volta-redonda-anuncia-contratacao-do-meia-argentino-pato-nunez-ex-nautico.ghtml"
+    "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/09/volta-redonda-anuncia-contratacao-do-meia-argentino-pato-nunez-ex-nautico.ghtml",
+    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/02/volta-redonda-anuncia-primeiros-reforcos-para-2027.ghtml"
   ],
   "players": [
     {
@@ -56,7 +57,7 @@ export const voltaRedondaRoster = Object.freeze({
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido."
+      "note": "Contrato renovado até o fim do Campeonato Carioca de 2027; continuidade após a competição não está confirmada. BID individual ainda não conferido."
     },
     {
       "id": "volta-redonda-jhonny",
@@ -256,7 +257,7 @@ export const voltaRedondaRoster = Object.freeze({
     {
       "id": "volta-redonda-guty",
       "name": "Guty",
-      "age": null,
+      "age": 23,
       "position": "MC",
       "overall": null,
       "potential": null,
