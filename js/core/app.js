@@ -13,6 +13,7 @@ const context = Object.freeze({ registry, events, gameState });
 
 registry.register(systemHealthModule.id, systemHealthModule);
 registry.register(navigationModule.id, navigationModule);
+registry.register(careerModule.id, careerModule);
 
 events.on("system:module-ready", ({ name }) => {
   document.title = "Manager 2027";
@@ -23,7 +24,7 @@ events.on("system:module-ready", ({ name }) => {
 
 for (const id of registry.list()) {
   const module = registry.get(id);
-  if (id === navigationModule.id) continue;
+  if (id === navigationModule.id || id === careerModule.id) continue;
   if (typeof module.init === "function") module.init(context);
 }
 
