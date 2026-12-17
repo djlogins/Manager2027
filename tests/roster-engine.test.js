@@ -439,13 +439,18 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
 test("Boavista 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([boavistaRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("boavista").players.length,28);
- assert.equal(e.getSelectablePlayers("boavista").length,25);
+ assert.equal(e.getRoster("boavista").players.length,54);
+ assert.equal(e.getSelectablePlayers("boavista").length,39);
  assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,0);
  assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("boavista").players.every(p=>p.overall===null));
  assert.equal(e.getPlayer("boavista","boavista-bere").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("boavista","boavista-andre-rodrigues").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("boavista","boavista-lucas-silva").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("boavista","boavista-manu").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("boavista","boavista-matheus-iacovelli").contractStatus,"confirmed");
+ for(const id of ["boavista-rafael-pascoal","boavista-wellington-manzoli","boavista-thiago-acosta","boavista-grigor"]) assert.equal(e.getPlayer("boavista",id).contractStatus,"confirmed");
+ for(const id of ["boavista-fernando-vinicius","boavista-rodolfo-tito","boavista-bruno-vitor-ribeiro","boavista-wavzinkevicz-ribeiro","boavista-ryan-couto","boavista-kadu","boavista-guilherme-lacerda","boavista-leandrinho","boavista-luis-henrique","boavista-guilherme-sales"]) assert.equal(e.getPlayer("boavista",id).selectionStatus,"unavailable");
 });
 
 test("Portuguesa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
