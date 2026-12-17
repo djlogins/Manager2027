@@ -273,7 +273,7 @@ test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
  assert.match(root.innerHTML,/Botafogo • base preliminar/);
  assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(38 jogadores\)/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(51 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(62 jogadores\)/);
  assert.match(root.innerHTML,/Danilo dos Santos/);
  assert.match(root.innerHTML,/Álvaro Montoro/);
 });
@@ -315,6 +315,6 @@ test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
  const root={innerHTML:""};
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Fluminense • base preliminar/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(53 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(60 jogadores\)/);
  assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(22 jogadores\)/);
 });
