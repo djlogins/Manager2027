@@ -27,6 +27,9 @@ export function allocateNationalPlaces({
   paulistaA2Ranking = []
 }) {
   if(!Array.isArray(finalRanking)||!finalRanking.length) return { status:"awaiting-final-ranking", places:{} };
+  finalRanking=finalRanking.map((row,index)=>typeof row==="string"?{clubId:row,position:index+1}:row);
+  paulistaA2Ranking=paulistaA2Ranking.map((row,index)=>typeof row==="string"?{clubId:row,position:index+1}:row);
+  priorCariocaCopaDoBrasilRanking=priorCariocaCopaDoBrasilRanking.map((row,index)=>typeof row==="string"?{clubId:row,position:index+1}:row);
   if(competitionId==="carioca-2027"){
     const serieD=takeEligible(finalRanking,2,clubId=>!hasSeries(nationalStatusByClub,clubId,["A","B","C"]));
     const copa=priorCariocaCopaDoBrasilRanking.length
