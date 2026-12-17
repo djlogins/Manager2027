@@ -1,4 +1,4 @@
-// Estado em memória da sessão. Persistência de carreira será um módulo próprio.
+// Estado em memória da sessão. Os dados persistentes das carreiras ficam em career-storage.js.
 export function createGameState() {
   let state = Object.freeze({ status: "booting", career: null });
   return Object.freeze({
