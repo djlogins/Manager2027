@@ -193,6 +193,9 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(e.getPlayer("flamengo","flamengo-pedro-henrique").contractStatus,"youth");
  assert.equal(e.getPlayer("flamengo","flamengo-josmar").contractStatus,"youth");
  assert.ok(flamengoRoster.players.every(p=>p.overall===null));
+ const expectedAges={"flamengo-rossi":31,"flamengo-andrew":25,"flamengo-dyogo":22,"flamengo-leo-ortiz":30,"flamengo-leo-pereira":30,"flamengo-danilo":35,"flamengo-vitao":26,"flamengo-joao-victor":19,"flamengo-varela":33,"flamengo-ayrton-lucas":29,"flamengo-emerson-royal":27,"flamengo-alex-sandro":35,"flamengo-pulgar":32,"flamengo-saul":32,"flamengo-arrascaeta":32,"flamengo-carrascal":28,"flamengo-de-la-cruz":29,"flamengo-paqueta":29,"flamengo-jorginho":34,"flamengo-evertton":23,"flamengo-luiz-araujo":30,"flamengo-pedro":29,"flamengo-anthony-valencia":23,"flamengo-samuel-lino":26,"flamengo-gonzalo-plata":26,"flamengo-bruno-henrique":35,"flamengo-joaquin-freitas":20};
+ for(const [id,age] of Object.entries(expectedAges)) assert.equal(e.getPlayer("flamengo",id).age,age,id);
+ assert.equal(e.getRoster("flamengo").ageAsOf,"2026-12-17");
 });
 test("clubs screen shows the updated preliminary Flamengo squad",()=>{
  const root={innerHTML:""};
