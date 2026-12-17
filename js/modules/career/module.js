@@ -2,6 +2,7 @@ import { competitions, getCompetitionById } from "../../data/competitions.js";
 import { getClubsForCompetition, getClubById } from "../../data/clubs.js";
 import { createCareerStorage } from "../../core/career-storage.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
+import { simulateMatch } from "../../core/match-simulation.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -12,7 +13,7 @@ function escapeHtml(value) {
 export const careerModule = {
   id: "career",
   name: "Modo carreira",
-  version: "0.9.0",
+  version: "0.10.0",
   init({ gameState }) {
     const root = document.querySelector("#app");
     if (!root) throw new Error("Área principal não encontrada.");
@@ -67,7 +68,12 @@ export const careerModule = {
         return `<div class="fixture-round"><h3>Rodada ${group.round} ${dateLabel ? `• ${dateLabel}` : ""}</h3>${group.matches.map(match => {
           const home = getClubById(match.home)?.name ?? match.home;
           const away = getClubById(match.away)?.name ?? match.away;
-          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${resultForm(match, savedResultById.get(match.id) ?? null)}`;
+          const result = savedResultById.get(match.id) ?? null;
+          const eventsHtml = result?.simulation?.events?.length
+            ? `<details class="match-events"><summary>Ver lances da partida</summary><ol>${result.simulation.events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("")}</ol><p class="career-muted">Finalizações: ${result.simulation.stats.homeShots} x ${result.simulation.stats.awayShots} • No alvo: ${result.simulation.stats.homeShotsOnTarget} x ${result.simulation.stats.awayShotsOnTarget}</p></details>`
+            : "";
+          const simulateLabel = result?.simulation ? "Simular novamente" : result ? "Gerar simulação (substitui placar)" : "Simular partida";
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${eventsHtml}<button type="button" class="secondary-button simulate-match-button" data-simulate-match="${escapeHtml(match.id)}">${simulateLabel}</button>${resultForm(match, result)}`;
         }).join("")}</div>`;
       }).join("");
       const progress = season?.getProgress() ?? null;
@@ -228,6 +234,38 @@ export const careerModule = {
     });
 
     root.addEventListener("click", event => {
+      const simulateButton = event.target.closest("[data-simulate-match]");
+      if (simulateButton) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const activeSeason = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+        const matchId = simulateButton.dataset.simulateMatch;
+        const match = activeSeason.getFixtures().find(item => item.id === matchId);
+        if (!match) return;
+        const previous = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        if (previous && !window.confirm("Esta ação vai substituir o resultado atual por uma nova simulação. Deseja continuar?")) return;
+        const home = getClubById(match.home)?.name ?? match.home;
+        const away = getClubById(match.away)?.name ?? match.away;
+        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: 70, awayStrength: 70 });
+        if (!simulated.ok) {
+          window.alert("Não foi possível simular esta partida.");
+          return;
+        }
+        const saved = activeSeason.recordMatchResult(matchId, simulated);
+        if (!saved.ok) {
+          window.alert(saved.reason === "dependent-results-exist" ? "Esta partida não pode ser alterada porque já existem resultados registrados em fases posteriores." : "Não foi possível registrar o resultado da simulação.");
+          return;
+        }
+        const updatedCareer = { ...career, matchResults: saved.results, updatedAt: new Date().toISOString() };
+        const persisted = storage.save(updatedCareer);
+        if (!persisted.ok) {
+          window.alert("A simulação foi concluída, mas não foi possível salvar o resultado neste aparelho.");
+          return;
+        }
+        gameState.setCareer(updatedCareer);
+        render();
+        return;
+      }
       const deleteButton = event.target.closest("[data-delete-career]");
       if (deleteButton) {
         const careerId = deleteButton.dataset.deleteCareer;
