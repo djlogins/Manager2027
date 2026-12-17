@@ -12,9 +12,9 @@ const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,st
 const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players:[player]};
 test("candidate pool can be selected without treating candidates as signed or BID-cleared",()=>{
  const e=createRosterEngine([vascoRoster]);assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("vasco").players.length,50);assert.equal(e.getEligiblePlayers("vasco").length,41);
+ assert.equal(e.getRoster("vasco").players.length,51);assert.equal(e.getEligiblePlayers("vasco").length,41);
  assert.equal(e.getCandidates("vasco").length,34);assert.equal(e.getSquadSummary("vasco").candidateCount,34);assert.equal(e.getSquadSummary("vasco").selectableCount,41);
- assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,5);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);assert.equal(e.getSquadSummary("vasco").youthCount,3);
+ assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,6);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);assert.equal(e.getSquadSummary("vasco").youthCount,3);
  assert.equal(e.getPlayer("vasco","vasco-euder").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-phillipe-gabriel").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-carlos-vinicius").registrationStatus,"unverified");
@@ -253,13 +253,15 @@ test("all selectable Flamengo players have valid Manager2027 positional ratings"
 test("Botafogo preliminary 2027 squad validates candidates, youth and departures",()=>{
  const e=createRosterEngine([botafogoRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("botafogo-rj").players.length,51);
- assert.equal(e.getSelectablePlayers("botafogo-rj").length,50);
- assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,25);
+ assert.equal(e.getRoster("botafogo-rj").players.length,62);
+ assert.equal(e.getSelectablePlayers("botafogo-rj").length,51);
+ assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,26);
  assert.equal(e.getSquadSummary("botafogo-rj").youthCount,25);
- assert.equal(e.getSquadSummary("botafogo-rj").departedCount,1);
+ assert.equal(e.getSquadSummary("botafogo-rj").departedCount,2);
  assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,38);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-lindes").selectionStatus,"available");
+ for(const id of ["botafogo-adriano-foguete","botafogo-chris-ramos","botafogo-jeffinho","botafogo-kaiky","botafogo-kayke-queiroz","botafogo-leo-linck","botafogo-nathan-fernandes","botafogo-rwan-cruz"]) assert.equal(e.getPlayer("botafogo-rj",id).selectionStatus,"unavailable");
  for(const p of e.getSelectablePlayers("botafogo-rj").filter(x=>x.overall!==null)){
   assert.equal(p.overall,calculateOverall(p.position,p.attributes),p.id);
   assert.ok(p.potential>=p.overall,p.id);
@@ -280,7 +282,7 @@ test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
 test("Fluminense preliminary roster validates and separates confirmed departures and loans",()=>{
  const e=createRosterEngine([fluminenseRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("fluminense").players.length,53);
+ assert.equal(e.getRoster("fluminense").players.length,60);
  assert.equal(e.getSelectablePlayers("fluminense").length,48);
  assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,22);
  for(const id of ["fluminense-ganso","fluminense-alisson","fluminense-facundo-bernal"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"unavailable");
@@ -289,6 +291,8 @@ test("Fluminense preliminary roster validates and separates confirmed departures
   assert.equal(e.getPlayer("fluminense",id).selectionStatus,"unavailable");
  }
  for(const id of ["fluminense-lavega","fluminense-lima","fluminense-loiola"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"available");
+ for(const id of ["fluminense-ruben-lezcano","fluminense-terans","fluminense-kayky-almeida","fluminense-gustavo-dohmann"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"pending-arrival");
+ assert.equal(e.getPlayer("fluminense","fluminense-joao-neto").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("fluminense","fluminense-cano").contractStatus,"confirmed");
  assert.equal(e.getPlayer("fluminense","fluminense-wesley-nata").contractStatus,"confirmed");
  assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").contractStatus,"confirmed");

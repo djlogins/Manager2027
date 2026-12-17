@@ -56,7 +56,7 @@ export const clubsModule = {
       const pendingArrivals = roster.players.filter(player => player.selectionStatus === "pending-arrival");
       const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
       const clubList = (items) => items.map(club => {
-        const rosterCount = club.id === "vasco" ? 50 : club.id === "flamengo" ? 36 : club.id === "botafogo-rj" ? 51 : club.id === "fluminense" ? 53 : null;
+        const rosterCount = club.id === "vasco" ? 51 : club.id === "flamengo" ? 36 : club.id === "botafogo-rj" ? 62 : club.id === "fluminense" ? 60 : null;
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${rosterCount ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${rosterCount ? rosterCount + " nomes mapeados" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
