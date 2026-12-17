@@ -8,8 +8,8 @@ const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players
 test("candidate pool is retained without treating candidates as signed or BID-cleared",()=>{
  const e=createRosterEngine([vascoRoster]);assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("vasco").players.length,50);assert.equal(e.getEligiblePlayers("vasco").length,0);
- assert.equal(e.getCandidates("vasco").length,41);assert.equal(e.getSquadSummary("vasco").candidateCount,41);
- assert.equal(e.getSquadSummary("vasco").playerCount,3);assert.equal(e.getSquadSummary("vasco").departedCount,5);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);
+ assert.equal(e.getCandidates("vasco").length,37);assert.equal(e.getSquadSummary("vasco").candidateCount,37);
+ assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,5);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);
 });
 test("only confirmed club links with verified BID evidence are eligible",()=>{
  const e=createRosterEngine([roster]);assert.equal(e.getEligiblePlayers("vasco").length,1);
