@@ -11,7 +11,8 @@ export const novaIguacuRoster = Object.freeze({
   "sources": [
     "https://www.fferj.com.br/noticias/nova-iguacu-comeca-a-preparacao-para-o-carioca-2027",
     "https://nifc.com.br/",
-    "https://classificacaogeral.com.br/clube/7782/nova-iguacu"
+    "https://classificacaogeral.com.br/clube/7782/nova-iguacu",
+    "https://minutelab.com.br/clubes/nova-iguacu-fc-rj/profissional"
   ],
   "players": [
     {
@@ -423,7 +424,7 @@ export const novaIguacuRoster = Object.freeze({
       "id": "nova-iguacu-rickelme",
       "name": "Rickelme",
       "age": 24,
-      "position": "MEI",
+      "position": "ATA",
       "overall": null,
       "potential": null,
       "shirtNumber": null,
@@ -432,13 +433,13 @@ export const novaIguacuRoster = Object.freeze({
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Atuou em 16 partidas do profissional em 2026; classificado como atacante nas súmulas compiladas pelo Minutelab. Permanência contratual para 2027 ainda não confirmada."
     },
     {
       "id": "nova-iguacu-joao-pedro",
       "name": "João Pedro",
       "age": 22,
-      "position": "MC",
+      "position": "ATA",
       "overall": null,
       "potential": null,
       "shirtNumber": null,
@@ -447,7 +448,7 @@ export const novaIguacuRoster = Object.freeze({
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Atuou em 20 partidas do profissional em 2026; classificado como atacante nas súmulas compiladas pelo Minutelab. Permanência contratual para 2027 ainda não confirmada."
     },
     {
       "id": "nova-iguacu-joao-paulo",
