@@ -369,7 +369,7 @@ test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
 test("clubs screen renders Americano and Bangu preliminary squads",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
  assert.match(root.innerHTML,/Americano • base preliminar 2027/);
- assert.match(root.innerHTML,/Ver elenco preliminar do Americano \(38 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco preliminar do Americano \(42 jogadores\)/);
  assert.match(root.innerHTML,/Bangu • elenco anunciado para 2027/);
  assert.match(root.innerHTML,/Ver elenco anunciado do Bangu \(26 jogadores\)/);
 });
