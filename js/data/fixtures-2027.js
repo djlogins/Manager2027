@@ -8,7 +8,7 @@ const cariocaRounds = [
   [["botafogo-rj","flamengo"],["americano","vasco"],["fluminense","bangu"],["madureira","sampaio-correa-rj"],["portuguesa-rj","volta-redonda"],["boavista","nova-iguacu"]],
   [["flamengo","fluminense"],["vasco","portuguesa-rj"],["bangu","americano"],["sampaio-correa-rj","boavista"],["volta-redonda","botafogo-rj"],["madureira","nova-iguacu"]]
 ];
-const cariocaGameDates = ["2027-01-13","2027-01-17","2027-01-21","2027-01-24","2027-01-31","2027-02-07"];
+const cariocaGameDates = ["2027-01-13","2027-01-16","2027-01-20","2027-01-24","2027-01-31","2027-02-07"];
 
 export const fixtures2027 = Object.freeze({
   "paulista-a1-2027": [
