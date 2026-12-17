@@ -1,3 +1,4 @@
+import { calculateOverall, validateAttributes } from "./player-attributes.js";
 // Vínculo com o clube e registro federativo são dimensões independentes.
 const VALID_POSITIONS = new Set(["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD","ATA","UNK"]);
 const CONTRACT_STATUSES = new Set(["confirmed","candidate","loaned-out","departed","youth"]);
@@ -32,6 +33,8 @@ function validateRoster(roster) {
     if (player.age !== null && player.age !== undefined && (!Number.isInteger(player.age) || player.age < 15 || player.age > 50)) return "invalid-player-age";
     if (!VALID_POSITIONS.has(player.position)) return "invalid-player-position";
     if (player.overall !== null && player.overall !== undefined && (!Number.isInteger(player.overall) || player.overall < 1 || player.overall > 99)) return "invalid-player-overall";
+    if (player.attributes) { const attributeError = validateAttributes(player.position, player.attributes); if (attributeError) return "invalid-player-attributes"; if (player.overall !== calculateOverall(player.position, player.attributes)) return "player-overall-mismatch"; }
+    if (player.potential !== null && player.potential !== undefined && (!Number.isInteger(player.potential) || player.potential < 1 || player.potential > 99)) return "invalid-player-potential";
     if (!CONTRACT_STATUSES.has(player.contractStatus)) return "invalid-contract-status";
     if (!REGISTRATION_STATUSES.has(player.registrationStatus)) return "invalid-registration-status";
     if (!SELECTION_STATUSES.has(player.selectionStatus)) return "invalid-selection-status";
@@ -46,7 +49,7 @@ function validateRoster(roster) {
   }
   return null;
 }
-function copyPlayer(player) { return { ...player, bid: player.bid ? { ...player.bid } : null, attributes: player.attributes ? { ...player.attributes } : null }; }
+function copyPlayer(player) { return { ...player, bid: player.bid ? { ...player.bid } : null, attributes: player.attributes ? { ...player.attributes } : null, ratingAssessment: player.ratingAssessment ? { ...player.ratingAssessment } : null }; }
 export function createRosterEngine(initialRosters = []) {
   const rosters = new Map(), errors = [];
   for (const roster of Array.isArray(initialRosters) ? initialRosters : []) {
