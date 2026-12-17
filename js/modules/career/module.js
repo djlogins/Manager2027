@@ -1,6 +1,6 @@
-import { competitions, getCompetitionById } from "../data/competitions.js";
-import { getClubsForCompetition, getClubById } from "../data/clubs.js";
-import { createCareerStorage } from "../core/career-storage.js";
+import { competitions, getCompetitionById } from "../../data/competitions.js";
+import { getClubsForCompetition, getClubById } from "../../data/clubs.js";
+import { createCareerStorage } from "../../core/career-storage.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
