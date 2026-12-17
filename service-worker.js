@@ -13,8 +13,10 @@ const APP_SHELL = [
   "./js/modules/navigation/module.js",
   "./js/modules/career/module.js",
   "./js/core/career-storage.js",
+  "./js/core/season-engine.js",
   "./js/data/clubs.js",
   "./js/data/competitions.js",
+  "./js/data/fixtures-2027.js",
   "./manifest.webmanifest",
   "./icons/manager2027.svg"
 ];
