@@ -7,8 +7,8 @@ const validRoster = {
   asOf: "2026-12-17",
   sources: ["Fonte oficial do clube"],
   players: [
-    { id: "vasco-1", name: "Jogador Teste", age: 24, position: "ATA", overall: 78, status: "registered" },
-    { id: "vasco-2", name: "Goleiro Teste", age: 29, position: "GOL", overall: 80, status: "registered" }
+    { id: "vasco-1", name: "Jogador Teste", age: 24, position: "ATA", overall: 78, status: "registered", shirtNumber: 9 },
+    { id: "vasco-2", name: "Goleiro Teste", age: 29, position: "GOL", overall: 80, status: "registered", shirtNumber: 1 }
   ]
 };
 
@@ -25,9 +25,21 @@ test("summarizes squad size, average rating and positions", () => {
   const engine = createRosterEngine([validRoster]);
   const summary = engine.getSquadSummary("vasco");
   assert.equal(summary.playerCount, 2);
+  assert.equal(summary.ratedPlayerCount, 2);
   assert.equal(summary.averageOverall, 79);
   assert.equal(summary.byPosition.GOL, 1);
   assert.equal(summary.byPosition.ATA, 1);
+});
+
+test("accepts confirmed players while leaving unverified attributes blank", () => {
+  const roster = {
+    ...validRoster,
+    players: [{ id: "vasco-unknown", name: "Atleta relacionado", age: null, position: "UNK", overall: null, status: "registered", shirtNumber: 44 }]
+  };
+  const engine = createRosterEngine([roster]);
+  assert.equal(engine.getValidationErrors().length, 0);
+  assert.equal(engine.getSquadSummary("vasco").averageOverall, null);
+  assert.equal(engine.getSquadSummary("vasco").byPosition.UNK, 1);
 });
 
 test("rejects unconfirmed players and invalid squad data", () => {
