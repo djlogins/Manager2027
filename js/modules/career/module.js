@@ -71,7 +71,7 @@ export const careerModule = {
         return `<div class="fixture-round"><h3>Rodada ${group.round} ${dateLabel ? `• ${dateLabel}` : ""}</h3>${group.matches.map(match => {
           const home = getClubById(match.home)?.name ?? match.home;
           const away = getClubById(match.away)?.name ?? match.away;
-          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${resultForm(match)}`;
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${resultForm(match, savedResultById.get(match.id) ?? null)}`;
         }).join("")}</div>`;
       }).join("");
       const progress = season?.getProgress() ?? null;
