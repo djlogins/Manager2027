@@ -1,7 +1,7 @@
 // Estrutura de consulta e validação dos elencos do Manager2027.
 // Jogadores sem confirmação no BID ficam pendentes e não são considerados aptos.
 const VALID_POSITIONS = new Set(["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD","ATA","UNK"]);
-const VALID_STATUSES = new Set(["registered","pending-bid"]);
+const VALID_STATUSES = new Set(["registered","pending-bid","loaned-out","released","youth"]);
 
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -24,7 +24,12 @@ function validateRoster(roster) {
     if (player.overall !== null && (!Number.isInteger(player.overall) || player.overall < 1 || player.overall > 100)) return "invalid-player-overall";
     if (!VALID_STATUSES.has(player.status)) return "invalid-player-status";
     if (player.shirtNumber !== null && (!Number.isInteger(player.shirtNumber) || player.shirtNumber < 1 || player.shirtNumber > 99)) return "invalid-shirt-number";
-    if (player.status === "registered" && (!player.bid || player.bid.status !== "confirmed" || !player.bid.checkedAt || !player.bid.sourceUrl)) return "missing-bid-proof";
+    if (player.bid !== null && player.bid !== undefined) {
+      if (typeof player.bid !== "object" || player.bid.status !== "confirmed" || !isValidDate(player.bid.checkedAt) || typeof player.bid.sourceUrl !== "string" || !player.bid.sourceUrl.startsWith("https://")) return "invalid-bid-evidence";
+      if (player.bid.publicationDate !== undefined && !isValidDate(player.bid.publicationDate)) return "invalid-bid-publication-date";
+      if (player.bid.clubName !== undefined && (typeof player.bid.clubName !== "string" || !player.bid.clubName.trim())) return "invalid-bid-club";
+    }
+    if (player.status === "registered" && (!player.bid || player.bid.status !== "confirmed" || !player.bid.publicationDate || !player.bid.clubName)) return "missing-bid-proof";
   }
   return null;
 }
