@@ -12,7 +12,7 @@ function escapeHtml(value) {
 export const careerModule = {
   id: "career",
   name: "Modo carreira",
-  version: "0.3.0",
+  version: "0.4.0",
   init({ gameState }) {
     const root = document.querySelector("#app");
     if (!root) throw new Error("Área principal não encontrada.");
@@ -68,7 +68,7 @@ export const careerModule = {
           <p class="eyebrow">MODO CARREIRA • TEMPORADA 2027</p>
           <h1>${currentCareer ? "Sua jornada está criada." : "Comece sua trajetória."}</h1>
           <p class="intro">${currentCareer
-            ? "Sua carreira foi salva neste aparelho. As próximas etapas vão adicionar elenco, calendário e partidas."
+            ? "Sua carreira foi salva neste aparelho. A estrutura da temporada e parte do calendário já estão disponíveis; elenco e partidas virão nas próximas etapas."
             : "Escolha a competição, defina seu nome como treinador e assuma um dos clubes participantes."}</p>
           <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
         </section>
