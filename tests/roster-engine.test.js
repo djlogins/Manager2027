@@ -59,3 +59,15 @@ test("rejects malformed BID evidence dates", () => {
  const engine=createRosterEngine([invalid]);
  assert.equal(engine.getValidationErrors()[0].reason,"invalid-bid-evidence");
 });
+
+test("rejects evidence links outside the official CBF BID domain", () => {
+ const invalid={...validRoster,players:[{...registered,bid:{...registered.bid,sourceUrl:"https://example.com/fake-bid"}}]};
+ const engine=createRosterEngine([invalid]);
+ assert.equal(engine.getValidationErrors()[0].reason,"invalid-bid-evidence");
+});
+
+test("rejects a BID verification date earlier than the publication date", () => {
+ const invalid={...validRoster,players:[{...registered,bid:{...registered.bid,checkedAt:"2026-12-15",publicationDate:"2026-12-16"}}]};
+ const engine=createRosterEngine([invalid]);
+ assert.equal(engine.getValidationErrors()[0].reason,"invalid-bid-date-order");
+});
