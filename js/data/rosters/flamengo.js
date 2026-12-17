@@ -7,7 +7,7 @@ export const flamengoRoster = Object.freeze({
   asOf: "2026-12-17",
   ageAsOf: "2026-12-17",
   snapshotType: "professional-squad-2027-preliminary-pool",
-  note: "Grupo principal de 2026 revisado com movimentações noticiadas até 17/12/2026. Allan, Matías Viña, Pedro Henrique e Josmar foram incluídos como opções em avaliação; Dyogo Alves foi separado da escalação de 2027 após notícia de não renovação. Idades conferidas para a data de referência de 17/12/2026 a partir de datas de nascimento publicadas; avaliações técnicas seguem pendentes. A lista não substitui confirmação oficial de contrato ou inscrição.",
+  note: "Grupo principal de 2026 revisado com movimentações noticiadas até 17/12/2026. Allan, Matías Viña, Pedro Henrique e Josmar foram incluídos como opções em avaliação; Dyogo Alves foi separado da escalação de 2027 após notícia de não renovação. Idades conferidas para 17/12/2026 a partir de datas de nascimento publicadas. Jovens com minutos no profissional foram acrescentados separadamente; empréstimos e saídas não ficam disponíveis para escalação. Avaliações técnicas seguem pendentes. A lista não substitui confirmação oficial de contrato ou inscrição.",
   marketStatusAsOf: "2026-12-17",
   bidSource: "https://bid.cbf.com.br/",
   bidVerificationAsOf: null,
@@ -21,7 +21,12 @@ export const flamengoRoster = Object.freeze({
     "https://www.lance.com.br/flamengo/allan-retornara-ao-flamengo-e-tera-futuro-avaliado-por-joaquin-papa.html",
     "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20/2026/712568",
     "https://www.footballsquads.co.uk/brazil/2026/seriea/flamengo.htm",
-    "https://sporradar.com/pt/team/flamengo/squad"
+    "https://sporradar.com/pt/team/flamengo/squad",
+    "https://minutelab.com.br/clubes/flamengo-rj/profissional",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/675349",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/726033",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/673275",
+    "https://www.flamengo.com.br/flamengo/noticias/futebol-de-base/gusttavo-sousa-e-emprestado-ao-estoril-de-portugal"
   ],
   players: [
     { id: "flamengo-rossi", name: "Agustín Rossi", fullName: "Agustin Daniel Rossi", age: 31, position: "GOL", overall: null, shirtNumber: 1, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
@@ -54,6 +59,11 @@ export const flamengoRoster = Object.freeze({
     { id: "flamengo-allan", name: "Allan", fullName: "Allan Rodrigues de Souza", age: 29, position: "VOL", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null, note: "Retorno de empréstimo ao Corinthians; futuro será avaliado pela comissão técnica." },
     { id: "flamengo-matias-vina", name: "Matías Viña", fullName: "Matias Nicolas Vina Susperreguy", age: 29, position: "LE", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null, note: "Previsão de retorno após empréstimo ao Cruzeiro; permanência no grupo será avaliada." },
     { id: "flamengo-pedro-henrique", name: "Pedro Henrique", fullName: "Pedro Henrique", age: 18, position: "VOL", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Contratado junto ao Paysandu; anunciado para treinar com o profissional na pré-temporada de 2027." },
-    { id: "flamengo-josmar", name: "Josmar", fullName: "Josmar Silva Miranda", age: 18, position: "ATA", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Atacante da base; será avaliado no profissional em 2027." }
+    { id: "flamengo-josmar", name: "Josmar", fullName: "Josmar Silva Miranda", age: 18, position: "ATA", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Atacante da base; será avaliado no profissional em 2027." },
+    { id: "flamengo-leo-nannetti", name: "Léo Nannetti", fullName: "Leonardo Nannetti Lopes", age: 19, position: "GOL", overall: null, shirtNumber: 58, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Goleiro da base com experiência anterior em jogos do profissional; opção de desenvolvimento." },
+    { id: "flamengo-daniel-sales", name: "Daniel Sales", fullName: "Daniel dos Santos Sales", age: 20, position: "LD", overall: null, shirtNumber: 51, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Lateral com quatro jogos e 313 minutos pelo profissional em 2026." },
+    { id: "flamengo-caio-joshua", name: "Caio Joshua", fullName: "Caio Joshua Lana de Andrade", age: 19, position: "MEI", overall: null, shirtNumber: 79, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Meia ofensivo/ponta com quatro jogos e 260 minutos pelo profissional em 2026." },
+    { id: "flamengo-johnny-goes", name: "Johnny Góes", fullName: "Johnny Monteiro Goes", age: 19, position: "ZAG", overall: null, shirtNumber: 77, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Defensor com três jogos e 142 minutos pelo profissional em 2026." },
+    { id: "flamengo-gusttavo", name: "Gusttavo", fullName: "Gusttavo de Sousa Oliveira", age: 20, position: "LD", overall: null, shirtNumber: 74, status: "loaned-out", contractStatus: "loaned-out", selectionStatus: "unavailable", registrationStatus: "unknown", bid: null, note: "Lateral emprestado ao Estoril até junho de 2027; não disponível para escalação no início da temporada." }
   ]
 });
