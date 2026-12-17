@@ -1,6 +1,7 @@
 import { clubs } from "../../data/clubs.js";
 import { vascoRoster } from "../../data/rosters/vasco.js";
 import { flamengoRoster } from "../../data/rosters/flamengo.js";
+import { botafogoRoster } from "../../data/rosters/botafogo.js";
 import { createRosterEngine } from "../../core/roster-engine.js";
 
 function escapeHtml(value) {
@@ -9,7 +10,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster]);
+const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster, botafogoRoster]);
 
 export const clubsModule = {
   id: "clubs",
@@ -21,6 +22,13 @@ export const clubsModule = {
       const carioca = clubs.filter(club => club.competitionIds.includes("carioca-2027"));
       const paulista = clubs.filter(club => club.competitionIds.includes("paulista-a1-2027"));
       const summary = rosterEngine.getSquadSummary("vasco");
+      const botafogoSummary = rosterEngine.getSquadSummary("botafogo-rj");
+      const botafogoRosterData = rosterEngine.getRoster("botafogo-rj");
+      const botafogoSelectable = rosterEngine.getSelectablePlayers("botafogo-rj");
+      const botafogoRated = botafogoSelectable.filter(player => Number.isInteger(player.overall));
+      const botafogoYouth = botafogoRosterData.players.filter(player => player.contractStatus === "youth");
+      const botafogoDepartures = botafogoRosterData.players.filter(player => player.contractStatus === "departed");
+      const botafogoLoaned = botafogoRosterData.players.filter(player => player.contractStatus === "loaned-out");
       const flamengoSummary = rosterEngine.getSquadSummary("flamengo");
       const flamengoRosterData = rosterEngine.getRoster("flamengo");
       const flamengoSelectable = rosterEngine.getSelectablePlayers("flamengo");
@@ -40,8 +48,8 @@ export const clubsModule = {
       const pendingArrivals = roster.players.filter(player => player.selectionStatus === "pending-arrival");
       const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
       const clubList = (items) => items.map(club => {
-        const hasRoster = club.id === "vasco";
-        return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${hasRoster ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${hasRoster ? "50 nomes mapeados" : "Em breve"}</span></article>`;
+        const rosterCount = club.id === "vasco" ? 50 : club.id === "flamengo" ? 36 : club.id === "botafogo-rj" ? 51 : null;
+        return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${rosterCount ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${rosterCount ? rosterCount + " nomes mapeados" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
         `<li><span>${escapeHtml(player.name)}</span><small> • ${player.selectionStatus === "pending-arrival" ? "Chegada pendente; ainda não disponível para escalação" : "Disponível para escalação; permanência em apuração"}</small></li>`
@@ -71,7 +79,20 @@ export const clubsModule = {
           <p class="career-muted">Referência do mercado: ge e Lance, atualizada em 17/12/2026. Os candidatos disponíveis representam atletas mantidos na base de trabalho do clube ou cuja permanência segue em apuração; contratações ainda não concluídas ficam separadas como chegada pendente.</p>
           <details class="match-entry"><summary>Ver os ${candidates.length} nomes em conferência</summary><ol class="roster-candidate-list">${candidateList}</ol></details>
         </section>
-        <section class="system-panel">
+                <section class="system-panel">
+          <div class="section-heading"><h2>Botafogo • base preliminar</h2></div>
+          <p><strong>\${botafogoSummary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>\${botafogoSummary.candidateCount} situações contratuais em apuração</strong>; <strong>\${botafogoYouth.length} jovens</strong>; <strong>\${botafogoDepartures.length} saída(s) noticiada(s)</strong>.</p>
+          <p class="career-muted">O levantamento parte dos atletas listados pela CBF na Série A de 2026 e cruza posições e minutos do FotMob com notícias de mercado até 17/12/2026. O clube foi rebaixado à Série B e está em reformulação. Candidatos não significam permanência confirmada; o BID ainda não foi conferido individualmente.</p>
+          <details class="match-entry"><summary>Ver avaliações iniciais do Botafogo (\${botafogoRated.length} jogadores)</summary>
+            <p class="career-muted">Notas estimadas pelo modelo próprio do Manager2027, considerando posição, participação em 2026 e confiança da amostra. Potencial é separado da nota atual.</p>
+            <ol class="roster-candidate-list">\${botafogoRated.map(player => \`<li><span>\${escapeHtml(player.name)}</span><small> • \${positionLabels[player.position] || "Posição em conferência"} • Geral \${player.overall} • Potencial \${player.potential ?? "em avaliação"} • Confiança \${player.ratingAssessment?.confidence === "high" ? "alta" : player.ratingAssessment?.confidence === "medium" ? "média" : "baixa"}</small></li>\`).join("")}</ol>
+          </details>
+          <details class="match-entry"><summary>Ver elenco e situação individual (\${botafogoRosterData.players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">\${botafogoRosterData.players.map(player => \`<li><span>\${escapeHtml(player.name)}</span><small> • \${positionLabels[player.position] || "Posição em conferência"} • \${player.age ?? "idade pendente"} anos • \${player.selectionStatus === "unavailable" ? "Fora da escalação 2027" : player.contractStatus === "youth" ? "Base em avaliação" : "Permanência em apuração"}</small></li>\`).join("")}</ol>
+          </details>
+          <p class="career-muted">A lista inclui atletas do profissional e jovens. Jogadores com minutagem insuficiente permanecem sem nota, em vez de receberem uma avaliação artificial. O mercado de 2027 ainda pode alterar bastante este elenco.</p>
+        </section>
+<section class="system-panel">
           <div class="section-heading"><h2>Flamengo • base preliminar</h2></div>
           <p><strong>${flamengoSummary.selectableCount} jogadores disponíveis para escalação</strong>; <strong>${flamengoSummary.candidateCount} situações em apuração</strong>; <strong>${flamengoYouth.length} jovens em avaliação</strong>; <strong>${flamengoDepartures.length} saída(s) sinalizada(s)</strong>; <strong>${flamengoLoaned.length} empréstimo(s)</strong>.</p>
           <p class="career-muted">A base combina o grupo profissional de 2026 com retornos de empréstimo e jovens anunciados para avaliação em 2027. Os candidatos continuam selecionáveis quando sua chegada ou permanência não está pendente; situações incertas ficam identificadas.</p>
