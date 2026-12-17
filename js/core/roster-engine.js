@@ -9,6 +9,11 @@ function isValidDate(value) {
   return !Number.isNaN(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
 }
 
+function isOfficialBidUrl(value) {
+  try { return new URL(value).hostname === "bid.cbf.com.br" && new URL(value).protocol === "https:"; }
+  catch { return false; }
+}
+
 function validateRoster(roster) {
   if (!roster || typeof roster.clubId !== "string" || !roster.clubId.trim()) return "invalid-club";
   if (!isValidDate(roster.asOf)) return "invalid-snapshot-date";
@@ -25,8 +30,9 @@ function validateRoster(roster) {
     if (!VALID_STATUSES.has(player.status)) return "invalid-player-status";
     if (player.shirtNumber !== null && (!Number.isInteger(player.shirtNumber) || player.shirtNumber < 1 || player.shirtNumber > 99)) return "invalid-shirt-number";
     if (player.bid !== null && player.bid !== undefined) {
-      if (typeof player.bid !== "object" || player.bid.status !== "confirmed" || !isValidDate(player.bid.checkedAt) || typeof player.bid.sourceUrl !== "string" || !player.bid.sourceUrl.startsWith("https://")) return "invalid-bid-evidence";
+      if (typeof player.bid !== "object" || player.bid.status !== "confirmed" || !isValidDate(player.bid.checkedAt) || !isOfficialBidUrl(player.bid.sourceUrl)) return "invalid-bid-evidence";
       if (player.bid.publicationDate !== undefined && player.bid.publicationDate !== null && !isValidDate(player.bid.publicationDate)) return "invalid-bid-publication-date";
+      if (player.bid.publicationDate && player.bid.checkedAt < player.bid.publicationDate) return "invalid-bid-date-order";
       if (player.bid.clubName !== undefined && player.bid.clubName !== null && (typeof player.bid.clubName !== "string" || !player.bid.clubName.trim())) return "invalid-bid-club";
     }
     if (player.status === "registered" && (!player.bid || player.bid.status !== "confirmed" || !player.bid.publicationDate || !player.bid.clubName)) return "missing-bid-proof";
