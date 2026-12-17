@@ -44,17 +44,27 @@ export function createSeasonEngine(competitionId, savedResults = []) {
       if (!result || !Number.isInteger(result.homeGoals) || !Number.isInteger(result.awayGoals)) continue;
       const home = rows.get(match.home);
       const away = rows.get(match.away);
-      if (!home || !away) continue;
-      home.played++; away.played++;
-      home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals;
-      away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
-      home.yellowCards += Number(result.homeYellowCards ?? 0);
-      away.yellowCards += Number(result.awayYellowCards ?? 0);
-      home.redCards += Number(result.homeRedCards ?? 0);
-      away.redCards += Number(result.awayRedCards ?? 0);
-      if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
-      else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
-      else { home.draws++; away.draws++; home.points++; away.points++; }
+      if (!home && !away) continue;
+      if (home) {
+        home.played++;
+        home.goalsFor += result.homeGoals;
+        home.goalsAgainst += result.awayGoals;
+        home.yellowCards += Number(result.homeYellowCards ?? 0);
+        home.redCards += Number(result.homeRedCards ?? 0);
+        if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; }
+        else if (result.homeGoals < result.awayGoals) home.losses++;
+        else { home.draws++; home.points++; }
+      }
+      if (away) {
+        away.played++;
+        away.goalsFor += result.awayGoals;
+        away.goalsAgainst += result.homeGoals;
+        away.yellowCards += Number(result.awayYellowCards ?? 0);
+        away.redCards += Number(result.awayRedCards ?? 0);
+        if (result.awayGoals > result.homeGoals) { away.wins++; away.points += 3; }
+        else if (result.awayGoals < result.homeGoals) away.losses++;
+        else { away.draws++; away.points++; }
+      }
     }
     const criteria = rules?.tiebreakers ?? ["wins","goalDifference","goalsFor"];
     return [...rows.values()]
