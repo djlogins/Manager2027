@@ -22,6 +22,8 @@ export function createMatchEngine(initialResults = []) {
     if (hasHomePenalties && (!isNonNegativeInteger(Number(homePenalties)) || !isNonNegativeInteger(Number(awayPenalties)))) {
       return { ok: false, reason: "invalid-penalties" };
     }
+    const penaltyPhases = ["quartas", "semifinal", "final", "taca-rio", "taca-rio-final"];
+    if (hasHomePenalties && !penaltyPhases.includes(match.phase)) return { ok: false, reason: "penalties-not-allowed" };
     if (hasHomePenalties && (homeGoals !== awayGoals || Number(homePenalties) === Number(awayPenalties))) {
       return { ok: false, reason: "invalid-penalty-decision" };
     }
