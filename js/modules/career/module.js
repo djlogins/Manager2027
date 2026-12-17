@@ -1,6 +1,7 @@
 import { competitions, getCompetitionById } from "../../data/competitions.js";
 import { getClubsForCompetition, getClubById } from "../../data/clubs.js";
 import { createCareerStorage } from "../../core/career-storage.js";
+import { createSeasonEngine } from "../../core/season-engine.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -47,6 +48,20 @@ export const careerModule = {
       const currentCareer = selectedCareerId ? storage.get(selectedCareerId) : null;
       const selectedCompetition = currentCareer ? getCompetitionById(currentCareer.competitionId) : null;
       const selectedClub = currentCareer ? getClubById(currentCareer.clubId) : null;
+      const season = currentCareer ? createSeasonEngine(currentCareer.competitionId, currentCareer.matchResults ?? []) : null;
+      const groups = season?.getGroups() ?? [];
+      const standingsHtml = season ? groups.map(group => `
+        <div class="standings-group">
+          <h3>${escapeHtml(group.name)}</h3>
+          <div class="standings-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Pts</th></tr></thead><tbody>
+            ${season.getStandings(group.id).map((row, index) => `<tr class="${row.clubId === currentCareer.clubId ? "user-club" : ""}"><td>${index + 1}</td><td>${escapeHtml(row.clubName)}</td><td>${row.played}</td><td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td><td>${row.goalDifference}</td><td><strong>${row.points}</strong></td></tr>`).join("")}
+          </tbody></table></div>
+        </div>`).join("") : "";
+      const fixtureHtml = season ? season.getFixtures().slice(0, currentCareer.competitionId === "carioca-2027" ? 6 : 8).map(match => {
+        const home = getClubById(match.home)?.name ?? match.home;
+        const away = getClubById(match.away)?.name ?? match.away;
+        return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>`;
+      }).join("") : "";
 
       root.innerHTML = `
         <section class="welcome-card">
@@ -63,7 +78,9 @@ export const careerModule = {
             <h2>${escapeHtml(currentCareer.managerName)}</h2>
             <p><strong>Clube:</strong> ${escapeHtml(selectedClub?.name ?? "Não encontrado")}</p>
             <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
-            <p class="career-muted">A carreira está salva. O motor da temporada e as partidas serão implementados nas próximas etapas.</p>
+            <p class="career-muted">Sua temporada foi preparada. A classificação será atualizada conforme os resultados forem registrados no motor de partidas.</p>
+            <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
+            <section class="season-panel"><p class="eyebrow">PRÓXIMOS JOGOS • RODADA 1</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
           <section class="system-panel">
