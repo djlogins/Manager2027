@@ -59,6 +59,9 @@ export function createRosterEngine(initialRosters = []) {
     const rated = roster.players.filter(player => player.status === "registered" && Number.isInteger(player.overall));
     return { clubId, asOf: roster.asOf, playerCount: roster.players.filter(p => p.status === "registered").length,
       pendingBidCount: roster.players.filter(p => p.status === "pending-bid").length,
+      loanedOutCount: roster.players.filter(p => p.status === "loaned-out").length,
+      releasedCount: roster.players.filter(p => p.status === "released").length,
+      youthCount: roster.players.filter(p => p.status === "youth").length,
       ratedPlayerCount: rated.length, averageOverall: rated.length ? Math.round(rated.reduce((sum,p) => sum+p.overall,0)/rated.length) : null, byPosition };
   }
   return Object.freeze({ getRoster, getPlayer, getSquadSummary,
