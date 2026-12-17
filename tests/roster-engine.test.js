@@ -282,7 +282,7 @@ test("Fluminense preliminary roster validates and separates confirmed departures
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("fluminense").players.length,53);
  assert.equal(e.getSelectablePlayers("fluminense").length,48);
- assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,20);
+ assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,22);
  for(const id of ["fluminense-ganso","fluminense-alisson","fluminense-facundo-bernal"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"unavailable");
  for(const id of ["fluminense-gabriel-fuentes","fluminense-santi-moreno"]){
   assert.equal(e.getPlayer("fluminense",id).contractStatus,"loaned-out");
