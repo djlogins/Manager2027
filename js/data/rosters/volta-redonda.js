@@ -13,7 +13,8 @@ export const voltaRedondaRoster = Object.freeze({
     "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/09/volta-redonda-anuncia-contratacao-do-meia-argentino-pato-nunez-ex-nautico.ghtml",
     "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/02/volta-redonda-anuncia-primeiros-reforcos-para-2027.ghtml",
     "https://ge.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/11/volta-redonda-acerta-renovacao-de-contrato-do-lateral-esquerdo-jean-victor.ghtml",
-    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/noticia/2026/12/11/vitinho-lopes-retorna-ao-voltaco-para-a-temporada-de-2027.ghtml"
+    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/noticia/2026/12/11/vitinho-lopes-retorna-ao-voltaco-para-a-temporada-de-2027.ghtml",
+    "https://home.turangga.workers.dev/read-https-ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/11/18/volta-redonda-inicia-pre-temporada-com-retorno-de-rodrigo-santana-e-reapresentacao-do-elenco.ghtml"
   ],
   "players": [
     {

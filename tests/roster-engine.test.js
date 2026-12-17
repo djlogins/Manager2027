@@ -379,8 +379,12 @@ test("clubs screen renders Americano and Bangu preliminary squads",()=>{
 test("Volta Redonda 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([voltaRedondaRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("volta-redonda").players.length,31);
- assert.equal(e.getSelectablePlayers("volta-redonda").length,31);
+ assert.equal(e.getRoster("volta-redonda").players.length,32);
+ assert.equal(e.getSelectablePlayers("volta-redonda").length,32);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-vitinho-lopes").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-juninho-ramos").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-ygor-catatau").contractStatus,"confirmed");
  assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,0);
  assert.ok(e.getRoster("volta-redonda").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("volta-redonda").players.every(p=>p.overall===null));
