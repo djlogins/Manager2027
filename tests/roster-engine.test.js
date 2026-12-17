@@ -439,8 +439,8 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
 test("Boavista 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([boavistaRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("boavista").players.length,54);
- assert.equal(e.getSelectablePlayers("boavista").length,39);
+ assert.equal(e.getRoster("boavista").players.length,55);
+ assert.equal(e.getSelectablePlayers("boavista").length,41);
  assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,0);
  assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("boavista").players.every(p=>p.overall===null));
