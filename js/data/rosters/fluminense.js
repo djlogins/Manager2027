@@ -55,7 +55,7 @@ export const fluminenseRoster=Object.freeze({
   ratedPlayer("fluminense-hercules","Hércules",26,"VOL",35,{pace:78,shooting:70,passing:78,dribbling:76,defending:82,physical:84},85,"33 partidas e 1.987 minutos; 6 participações em gols na Série A.","high"),
   player("fluminense-otavio","Otávio",32,"VOL",94),
   player("fluminense-stiven-jimenez","Stiven Jimenez",19,"MC",null,"youth"),
-  player("fluminense-ruan-sales","Ruan Sales",18,"MC",41,"youth"),
+  player("fluminense-ruan-sales","Ruan Sales",18,"MC",41,"candidate"),
   player("fluminense-paulo-guilherme","Paulo Guilherme",18,"MC",47,"youth"),
   player("fluminense-peter","Peter",18,"MC",48,"youth"),
   player("fluminense-naara","Naarã",18,"MC",58,"youth"),
