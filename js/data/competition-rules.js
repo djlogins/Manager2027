@@ -9,8 +9,8 @@ export const competitionRules = Object.freeze({
     knockout: { quarterFinal: "single", semiFinal: "two-legs", final: "single", penaltiesOnDraw: true },
     relegation: { group: "X", clubs: 4, rounds: 6, format: "double-round-robin", relegated: 1 },
     nationalQualification: {
-      serieD: { places: 2, excludeNationalSeries: ["A","B","C"], season: 2028 },
-      copaDoBrasil: { pendingValidation: true, note: "O art. 31, II, do REC 2027 remete às colocações do Estadual de 2026. A distribuição para 2028 exige confirmação formal antes de automatizar." }
+      serieD: { places: 2, excludeNationalSeries: ["A","B","C"], season: 2028, ranking: "classificacao-geral-do-estadual" },
+      copaDoBrasil: { places: 5, priorSeason: 2026, season: 2028, rule: "quatro melhores do Carioca 2026 e campeão da Taça Rio 2026", pendingHistoricalData: true }
     }
   },
   "paulista-a1-2027": {
@@ -20,8 +20,8 @@ export const competitionRules = Object.freeze({
     knockout: { quarterFinal: "single", semiFinal: "single", final: "configurable-single-or-two-legs", penaltiesOnDraw: true },
     finalDefault: "two-legs",
     nationalQualification: {
-      serieD: { pendingOfficialCriteria: true },
-      copaDoBrasil: { pendingOfficialCriteria: true }
+      serieD: { places: 3, excludeNationalSeries: ["A","B","C","D"], season: 2028, fillFromA1WithoutNationalPlace: true, fallbackToA2: true },
+      copaDoBrasil: { places: 5, excludeNationalSeries: ["A"], season: 2028, fallbackToA2WhenAllA1Qualified: true }
     }
   }
 });
