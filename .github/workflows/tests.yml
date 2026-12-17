@@ -4,6 +4,7 @@ on:
     branches:
       - etapa-04-calendario-regras-integradas
       - etapa-05-cinco-slots-carreira
+      - etapa-06-motor-partidas
   pull_request:
   workflow_dispatch:
 permissions:
