@@ -468,11 +468,13 @@ test("Portuguesa-RJ 2027 preliminary roster validates and separates availability
 test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([sampaioCorreaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("sampaio-correa-rj").players.length,32);
- assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,32);
+ assert.equal(e.getRoster("sampaio-correa-rj").players.length,47);
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,47);
  assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,0);
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.overall===null));
+ for(const id of ["sampaio-correa-rj-carlos-miranda","sampaio-correa-rj-rodrigo-andrade-silva","sampaio-correa-rj-lucas-araujo-sousa","sampaio-correa-rj-magno-ribeiro-ferreira","sampaio-correa-rj-matheus-carvalho-resende","sampaio-correa-rj-silvio-alan-batista","sampaio-correa-rj-ryan-da-silva-padilha","sampaio-correa-rj-alexander-lecaros","sampaio-correa-rj-marcello-sa-fernandes","sampaio-correa-rj-paulo-henrique-pimentel","sampaio-correa-rj-brayan-rocha-araujo","sampaio-correa-rj-higor-santos-pires","sampaio-correa-rj-matheus-felipe-iacovelli","sampaio-correa-rj-natan-lima-e-silva","sampaio-correa-rj-carlos-emanuel-souza"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"candidate",id);
+ for(const id of ["sampaio-correa-rj-gustavo-bochecha","sampaio-correa-rj-gustavo-tonoli","sampaio-correa-rj-eduardo-thurram","sampaio-correa-rj-alison-matheus","sampaio-correa-rj-rodrigo-carioca"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"confirmed",id);
 });
 
 test("clubs screen renders all eight Carioca clubs with roster data",()=>{
