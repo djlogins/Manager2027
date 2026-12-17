@@ -11,7 +11,9 @@ export const voltaRedondaRoster = Object.freeze({
   "sources": [
     "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/10/contratacoes-do-volta-redonda-veja-quem-chega-quem-renova-e-quem-esta-de-saida.ghtml",
     "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/09/volta-redonda-anuncia-contratacao-do-meia-argentino-pato-nunez-ex-nautico.ghtml",
-    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/02/volta-redonda-anuncia-primeiros-reforcos-para-2027.ghtml"
+    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/02/volta-redonda-anuncia-primeiros-reforcos-para-2027.ghtml",
+    "https://ge.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/11/volta-redonda-acerta-renovacao-de-contrato-do-lateral-esquerdo-jean-victor.ghtml",
+    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/noticia/2026/12/11/vitinho-lopes-retorna-ao-voltaco-para-a-temporada-de-2027.ghtml"
   ],
   "players": [
     {
@@ -233,11 +235,11 @@ export const voltaRedondaRoster = Object.freeze({
       "potential": null,
       "shirtNumber": null,
       "status": "legacy",
-      "contractStatus": "candidate",
+      "contractStatus": "confirmed",
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Contrato renovado até o fim de 2027, conforme informação do ge sobre a reapresentação do elenco."
     },
     {
       "id": "volta-redonda-victor-feitosa",
@@ -248,11 +250,11 @@ export const voltaRedondaRoster = Object.freeze({
       "potential": null,
       "shirtNumber": null,
       "status": "legacy",
-      "contractStatus": "candidate",
+      "contractStatus": "confirmed",
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Retorna ao elenco após empréstimo ao Londrina, conforme apuração do ge em novembro de 2026."
     },
     {
       "id": "volta-redonda-guty",
@@ -368,11 +370,11 @@ export const voltaRedondaRoster = Object.freeze({
       "potential": null,
       "shirtNumber": null,
       "status": "legacy",
-      "contractStatus": "candidate",
+      "contractStatus": "confirmed",
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Retorna ao elenco após passagem pelo CRB, conforme apuração do ge em novembro de 2026."
     },
     {
       "id": "volta-redonda-marquinhos",
