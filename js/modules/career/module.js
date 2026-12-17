@@ -12,7 +12,7 @@ function escapeHtml(value) {
 export const careerModule = {
   id: "career",
   name: "Modo carreira",
-  version: "0.6.0",
+  version: "0.7.0",
   init({ gameState }) {
     const root = document.querySelector("#app");
     if (!root) throw new Error("Área principal não encontrada.");
@@ -110,7 +110,7 @@ export const careerModule = {
             <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
             <p class="career-muted">Sua temporada foi preparada. A classificação segue os critérios de desempate cadastrados para cada competição. As datas são programadas pelo calendário do jogo.</p>
             <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
-            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados.</p></section>
+            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados. Por enquanto, os placares são lançados manualmente para validar a temporada; a simulação jogável das partidas será desenvolvida depois.</p></section>
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
           <section class="system-panel">
