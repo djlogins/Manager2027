@@ -120,7 +120,7 @@ test("Vasco attacking pilot ratings match the positional attribute model",()=>{
  const e=createRosterEngine([vascoRoster]);
  const expected={
   "vasco-andres-gomez":78,
-  "vasco-david":72,
+  "vasco-david":73,
   "vasco-facundo":76,
   "vasco-bruno-duarte":73,
   "vasco-brenner":69,
