@@ -28,7 +28,7 @@ function compareByCriteria(a, b, criteria, competitionId) {
 export function createSeasonEngine(competitionId, savedResults = []) {
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);
-  const fixtures = scheduleFixtures(fixtures2027[competitionId] ?? [], { startDate: competition?.startDate, intervalDays: 4, roundIntervals: competition?.gameCalendar?.roundIntervals ?? [], minRestDays: competition?.gameCalendar?.minRestDays ?? 3 });
+  const fixtures = scheduleFixtures(fixtures2027[competitionId] ?? [], { startDate: competition?.startDate, intervalDays: 4, roundIntervals: competition?.gameCalendar?.roundIntervals ?? [], minRestDays: competition?.gameCalendar?.minRestDays ?? 3, reservedDates: competition?.gameCalendar?.reservedDates ?? [] });
   const rules = getCompetitionRules(competitionId);
   const resultById = new Map(savedResults.map(result => [result.matchId, result]));
 
