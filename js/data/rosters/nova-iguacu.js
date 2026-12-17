@@ -17,8 +17,8 @@ export const novaIguacuRoster = Object.freeze({
   "players": [
     {
       "id": "nova-iguacu-mota",
-      "name": "Mota",
-      "age": null,
+      "name": "Willis Mota",
+      "age": 41,
       "position": "GOL",
       "overall": null,
       "potential": null,
@@ -28,7 +28,7 @@ export const novaIguacuRoster = Object.freeze({
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Willis Mota Moreira; disputou 32 partidas e 2.922 minutos pelo profissional em 2026. Posição de goleiro confirmada pelo Minutelab. Permanência contratual para 2027 ainda não confirmada."
     },
     {
       "id": "nova-iguacu-matheus-miranda",
@@ -272,7 +272,7 @@ export const novaIguacuRoster = Object.freeze({
     },
     {
       "id": "nova-iguacu-gilberto",
-      "name": "Gilberto",
+      "name": "Jhonatas Gilberto",
       "age": 30,
       "position": "ZAG",
       "overall": null,
@@ -283,7 +283,7 @@ export const novaIguacuRoster = Object.freeze({
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Jhonatas Gilberto da Silva; defensor, 22 partidas e 1.897 minutos pelo profissional em 2026. Permanência contratual para 2027 ainda não confirmada."
     },
     {
       "id": "nova-iguacu-lucas-cirilo",
@@ -303,7 +303,7 @@ export const novaIguacuRoster = Object.freeze({
     {
       "id": "nova-iguacu-iago-lacerda",
       "name": "Iago Lacerda",
-      "age": null,
+      "age": 20,
       "position": "VOL",
       "overall": null,
       "potential": null,
@@ -334,7 +334,7 @@ export const novaIguacuRoster = Object.freeze({
       "id": "nova-iguacu-leo-rafael",
       "name": "Léo Rafael",
       "age": null,
-      "position": "VOL",
+      "position": "ATA",
       "overall": null,
       "potential": null,
       "shirtNumber": null,
@@ -343,7 +343,7 @@ export const novaIguacuRoster = Object.freeze({
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Leonardo Rafael dos Santos; atacante, 15 partidas e 1.140 minutos pelo profissional em 2026. Permanência contratual para 2027 ainda não confirmada."
     },
     {
       "id": "nova-iguacu-jorge-pedra",
@@ -392,9 +392,9 @@ export const novaIguacuRoster = Object.freeze({
     },
     {
       "id": "nova-iguacu-alexandre",
-      "name": "Alexandre",
-      "age": 21,
-      "position": "MEI",
+      "name": "Alexandre Junio",
+      "age": 29,
+      "position": "ATA",
       "overall": null,
       "potential": null,
       "shirtNumber": null,
@@ -403,7 +403,7 @@ export const novaIguacuRoster = Object.freeze({
       "registrationStatus": "unverified",
       "selectionStatus": "available",
       "bid": null,
-      "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada."
+      "note": "Alexandre Junio Santos da Silva; atacante, 32 partidas e 2.832 minutos pelo profissional em 2026. Permanência contratual para 2027 ainda não confirmada."
     },
     {
       "id": "nova-iguacu-pedro-silva",
@@ -453,7 +453,7 @@ export const novaIguacuRoster = Object.freeze({
     {
       "id": "nova-iguacu-joao-paulo",
       "name": "João Paulo",
-      "age": 32,
+      "age": 33,
       "position": "MC",
       "overall": null,
       "potential": null,

@@ -393,13 +393,19 @@ test("Volta Redonda 2027 preliminary roster validates and separates availability
 test("Nova Iguaçu 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([novaIguacuRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("nova-iguacu").players.length,41);
- assert.equal(e.getSelectablePlayers("nova-iguacu").length,41);
+ assert.equal(e.getRoster("nova-iguacu").players.length,44);
+ assert.equal(e.getSelectablePlayers("nova-iguacu").length,44);
  assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,0);
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.overall===null));
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-joao-pedro").position,"ATA");
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-rickelme").position,"ATA");
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-mota").name,"Willis Mota");
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-alexandre").position,"ATA");
+ for(const id of ["nova-iguacu-rian-pereira","nova-iguacu-geovani","nova-iguacu-wdson"]){
+  assert.equal(e.getPlayer("nova-iguacu",id).contractStatus,"candidate",id);
+  assert.equal(e.getPlayer("nova-iguacu",id).selectionStatus,"available",id);
+ }
 });
 
 test("Madureira 2027 preliminary roster validates and separates availability from BID",()=>{
