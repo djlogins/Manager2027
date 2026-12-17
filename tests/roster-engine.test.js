@@ -271,6 +271,10 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
  assert.equal(e.getSquadSummary("botafogo-rj").youthCount,18);
  assert.equal(e.getSquadSummary("botafogo-rj").departedCount,2);
  assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,38);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-danilo-santos").shirtNumber,null);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-alvaro-montoro").shirtNumber,null);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-felipe-januario").shirtNumber,null);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-toledo").shirtNumber,null);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-lindes").selectionStatus,"available");
  for(const id of ["botafogo-adriano-foguete","botafogo-chris-ramos","botafogo-jeffinho","botafogo-kaiky","botafogo-kayke-queiroz","botafogo-leo-linck","botafogo-nathan-fernandes","botafogo-rwan-cruz"]) assert.equal(e.getPlayer("botafogo-rj",id).selectionStatus,"unavailable");
