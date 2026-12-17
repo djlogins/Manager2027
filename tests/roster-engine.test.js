@@ -203,7 +203,7 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(e.getPlayer("flamengo","flamengo-gusttavo").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("flamengo","flamengo-gusttavo").contractStatus,"loaned-out");
  const rated={"flamengo-rossi":80,"flamengo-leo-ortiz":83,"flamengo-pulgar":81,"flamengo-arrascaeta":83,"flamengo-pedro":80};
- assert.equal(e.getSquadSummary("flamengo").ratedPlayerCount,5);
+ assert.equal(e.getSquadSummary("flamengo").ratedPlayerCount,34);
  for(const [id,overall] of Object.entries(rated)){
   const p=e.getPlayer("flamengo",id);
   assert.equal(p.overall,overall,id);
@@ -211,7 +211,7 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
   assert.equal(p.ratingAssessment.model,"Manager2027-1.0",id);
   assert.ok(p.potential>=p.overall,id);
  }
- assert.ok(flamengoRoster.players.filter(p=>!Object.keys(rated).includes(p.id)).every(p=>p.overall===null));
+ assert.ok(flamengoRoster.players.filter(p=>p.selectionStatus!=="unavailable" && p.contractStatus!=="departed" && p.contractStatus!=="loaned-out").every(p=>p.overall!==null && p.attributes && p.ratingAssessment?.model==="Manager2027-1.0"));
  const expectedAges={"flamengo-rossi":31,"flamengo-andrew":25,"flamengo-dyogo":22,"flamengo-leo-ortiz":30,"flamengo-leo-pereira":30,"flamengo-danilo":35,"flamengo-vitao":26,"flamengo-joao-victor":19,"flamengo-varela":33,"flamengo-ayrton-lucas":29,"flamengo-emerson-royal":27,"flamengo-alex-sandro":35,"flamengo-pulgar":32,"flamengo-saul":32,"flamengo-arrascaeta":32,"flamengo-carrascal":28,"flamengo-de-la-cruz":29,"flamengo-paqueta":29,"flamengo-jorginho":34,"flamengo-evertton":23,"flamengo-luiz-araujo":30,"flamengo-pedro":29,"flamengo-anthony-valencia":23,"flamengo-samuel-lino":26,"flamengo-gonzalo-plata":26,"flamengo-bruno-henrique":35,"flamengo-joaquin-freitas":20};
  for(const [id,age] of Object.entries(expectedAges)) assert.equal(e.getPlayer("flamengo",id).age,age,id);
  assert.equal(e.getRoster("flamengo").ageAsOf,"2026-12-17");
@@ -221,7 +221,7 @@ test("clubs screen shows the updated preliminary Flamengo squad",()=>{
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Flamengo • base preliminar/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(36 jogadores\)/);
- assert.ok(root.innerHTML.includes("Ver avaliações iniciais do Flamengo (5 jogadores)"));
+ assert.ok(root.innerHTML.includes("Ver avaliações iniciais do Flamengo (34 jogadores)"));
  assert.match(root.innerHTML,/Geral 83/);
  assert.match(root.innerHTML,/Agustín Rossi/);
  assert.match(root.innerHTML,/Lucas Paquetá/);
@@ -229,4 +229,20 @@ test("clubs screen shows the updated preliminary Flamengo squad",()=>{
  assert.match(root.innerHTML,/Josmar/);
  assert.match(root.innerHTML,/Daniel Sales/);
  assert.match(root.innerHTML,/Gusttavo/);
+});
+
+
+test("all selectable Flamengo players have valid Manager2027 positional ratings",()=>{
+ const e=createRosterEngine([flamengoRoster]);
+ const selectable=e.getSelectablePlayers("flamengo");
+ assert.equal(selectable.length,34);
+ assert.equal(e.getSquadSummary("flamengo").ratedPlayerCount,34);
+ for(const p of selectable){
+  assert.ok(p.attributes,p.id);
+  assert.equal(p.overall,calculateOverall(p.position,p.attributes),p.id);
+  assert.ok(p.potential>=p.overall,p.id);
+  assert.equal(p.ratingAssessment?.model,"Manager2027-1.0",p.id);
+  assert.ok(["low","medium","high"].includes(p.ratingAssessment.confidence),p.id);
+ }
+ assert.equal(e.getValidationErrors().length,0);
 });
