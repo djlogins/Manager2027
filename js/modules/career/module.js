@@ -62,7 +62,7 @@ export const careerModule = {
         matches: season.getFixtures().filter(match => match.round === round)
       })) : [];
       const savedResultById = new Map((currentCareer?.matchResults ?? []).map(result => [result.matchId, result]));
-      const resultForm = (match, result = null) => `<details class="match-entry"><summary>${result ? "Editar placar" : "Registrar placar"}</summary><form class="match-result-form" data-match-result="${escapeHtml(match.id)}"><label>Placar da partida</label><div class="score-inputs"><input name="homeGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Gols do mandante" value="${result?.homeGoals ?? match.homeGoals ?? ""}" required><span>x</span><input name="awayGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Gols do visitante" value="${result?.awayGoals ?? match.awayGoals ?? ""}" required></div><details><summary>Pênaltis (somente em caso de empate)</summary><div class="score-inputs"><input name="homePenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Pênaltis do mandante" value="${result?.homePenalties ?? ""}"><span>x</span><input name="awayPenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Pênaltis do visitante" value="${result?.awayPenalties ?? ""}"></div></details><button class="secondary-button" type="submit">${result ? "Atualizar resultado" : "Salvar resultado"}</button></form></details>`;
+      const resultForm = (match, result = null) => `<details class="match-entry"><summary>${result ? "Editar placar" : "Registrar placar"}</summary><form class="match-result-form" data-match-result="${escapeHtml(match.id)}"><label>Placar da partida</label><div class="score-inputs"><input name="homeGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Gols do mandante" value="${result?.homeGoals ?? match.homeGoals ?? ""}" required><span>x</span><input name="awayGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Gols do visitante" value="${result?.awayGoals ?? match.awayGoals ?? ""}" required></div><details><summary>Pênaltis (somente em caso de empate)</summary><div class="score-inputs"><input name="homePenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Pênaltis do mandante" value="${result?.homePenalties ?? ""}"><span>x</span><input name="awayPenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Pênaltis do visitante" value="${result?.awayPenalties ?? ""}"></div></details><details><summary>Cartões da partida (opcional)</summary><div class="score-inputs"><label>Amarelos casa<input name="homeYellowCards" type="number" min="0" max="30" value="${result?.homeYellowCards ?? 0}"></label><label>Amarelos fora<input name="awayYellowCards" type="number" min="0" max="30" value="${result?.awayYellowCards ?? 0}"></label><label>Vermelhos casa<input name="homeRedCards" type="number" min="0" max="10" value="${result?.homeRedCards ?? 0}"></label><label>Vermelhos fora<input name="awayRedCards" type="number" min="0" max="10" value="${result?.awayRedCards ?? 0}"></label></div></details><button class="secondary-button" type="submit">${result ? "Atualizar resultado" : "Salvar resultado"}</button></form></details>`;
       const fixtureHtml = fixtureGroups.map(group => {
         const firstMatch = group.matches[0];
         const dateLabel = firstMatch?.date
@@ -210,11 +210,15 @@ export const careerModule = {
         homeGoals: Number(data.get("homeGoals")),
         awayGoals: Number(data.get("awayGoals")),
         ...(data.get("homePenalties") !== "" ? { homePenalties: Number(data.get("homePenalties")) } : {}),
-        ...(data.get("awayPenalties") !== "" ? { awayPenalties: Number(data.get("awayPenalties")) } : {})
+        ...(data.get("awayPenalties") !== "" ? { awayPenalties: Number(data.get("awayPenalties")) } : {}),
+        homeYellowCards: Number(data.get("homeYellowCards") ?? 0),
+        awayYellowCards: Number(data.get("awayYellowCards") ?? 0),
+        homeRedCards: Number(data.get("homeRedCards") ?? 0),
+        awayRedCards: Number(data.get("awayRedCards") ?? 0)
       };
       const saved = season.recordMatchResult(form.dataset.matchResult, payload);
       if (!saved.ok) {
-        window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : saved.reason === "penalties-not-allowed" ? "Pênaltis só podem ser registrados nas fases eliminatórias." : "Confira o placar e os dados informados.");
+        window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : saved.reason === "penalties-not-allowed" ? "Pênaltis só podem ser registrados nas fases eliminatórias." : saved.reason === "dependent-results-exist" ? "Este placar não pode ser alterado porque já existem resultados registrados em fases posteriores. Para preservar a chave, conclua a competição sem alterar esta partida." : "Confira o placar e os dados informados.");
         return;
       }
       const updatedCareer = { ...career, matchResults: saved.results, updatedAt: new Date().toISOString() };
