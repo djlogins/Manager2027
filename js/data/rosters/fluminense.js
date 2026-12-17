@@ -81,6 +81,13 @@ export const fluminenseRoster=Object.freeze({
   player("fluminense-lavega","Joaquín Lavega",21,"PE",null,"candidate","Retorno esperado após o Coritiba não exercer a opção de compra."),
   player("fluminense-lima","Lima",30,"MC",null,"candidate","Retorno confirmado para reapresentação; há tendência de negociação, mas sem destino concluído no snapshot."),
   player("fluminense-loiola","João Loiola",21,"ZAG",null,"candidate","Retornou do empréstimo ao New York City e já treinou no Fluminense."),
-  player("fluminense-santi-moreno","Santi Moreno",26,"PD",null,"loaned-out","Empréstimo ao FC Dallas prorrogado; não disponível para escalação.")
+  player("fluminense-santi-moreno","Santi Moreno",26,"PD",null,"loaned-out","Empréstimo ao FC Dallas prorrogado; não disponível para escalação."),
+  {...player("fluminense-ruben-lezcano","Rubén Lezcano",null,"MEI",null,"candidate","Empréstimo ao Olimpia termina em dezembro de 2026; retorno ou novo destino ainda não confirmado."),selectionStatus:"pending-arrival"},
+  {...player("fluminense-terans","David Terans",null,"MEI",null,"candidate","Empréstimo ao Atlético-GO terminou em novembro de 2026; situação contratual para 2027 precisa ser confirmada."),selectionStatus:"pending-arrival"},
+  {...player("fluminense-kayky-almeida","Kayky Almeida",null,"ZAG",null,"candidate","Empréstimo ao Sport terminou em novembro de 2026; situação para 2027 pendente de confirmação."),selectionStatus:"pending-arrival"},
+  {...player("fluminense-gustavo-dohmann","Gustavo Dohmann",null,"MC",null,"candidate","Empréstimo ao Houston Dynamo previsto até o fim de dezembro de 2026; retorno ou novo destino pendente."),selectionStatus:"pending-arrival"},
+  player("fluminense-joao-neto","João Neto",null,"ATA",null,"loaned-out","Empréstimo ao CRB foi estendido; indisponível enquanto durar a cessão."),
+  player("fluminense-keno","Keno",null,"PE",null,"departed","Vínculo com o Fluminense termina em dezembro de 2026; não integra a base disponível para 2027."),
+  player("fluminense-everaldo","Everaldo",null,"ATA",null,"departed","Vínculo com o Fluminense termina em dezembro de 2026; não integra a base disponível para 2027.")
  ]
 });
