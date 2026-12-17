@@ -21,8 +21,8 @@ const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players
 test("candidate pool can be selected without treating candidates as signed or BID-cleared",()=>{
  const e=createRosterEngine([vascoRoster]);assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("vasco").players.length,51);assert.equal(e.getEligiblePlayers("vasco").length,41);
- assert.equal(e.getCandidates("vasco").length,34);assert.equal(e.getSquadSummary("vasco").candidateCount,34);assert.equal(e.getSquadSummary("vasco").selectableCount,41);
- assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,6);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);assert.equal(e.getSquadSummary("vasco").youthCount,3);
+ assert.equal(e.getCandidates("vasco").length,36);assert.equal(e.getSquadSummary("vasco").candidateCount,36);assert.equal(e.getSquadSummary("vasco").selectableCount,41);
+ assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,6);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);assert.equal(e.getSquadSummary("vasco").youthCount,1);
  assert.equal(e.getPlayer("vasco","vasco-euder").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-phillipe-gabriel").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-carlos-vinicius").registrationStatus,"unverified");
@@ -64,10 +64,12 @@ test("Vasco arrivals pending do not enter selection, while integrated youth rema
   assert.equal(e.getPlayer("vasco",id).selectionStatus,"pending-arrival");
   assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id===id),false);
  }
- for (const id of ["vasco-andrey","vasco-diego-minete","vasco-breno-sales"]) {
-  assert.equal(e.getPlayer("vasco",id).contractStatus,"youth");
+ for (const id of ["vasco-andrey","vasco-diego-minete"]) {
+  assert.equal(e.getPlayer("vasco",id).contractStatus,"candidate");
   assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id===id),true);
  }
+ assert.equal(e.getPlayer("vasco","vasco-breno-sales").contractStatus,"youth");
+ assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id==="vasco-breno-sales"),true);
 });
 
 test("clubs screen renders the available Vasco roster with age and position",()=>{
@@ -263,8 +265,8 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("botafogo-rj").players.length,62);
  assert.equal(e.getSelectablePlayers("botafogo-rj").length,51);
- assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,26);
- assert.equal(e.getSquadSummary("botafogo-rj").youthCount,25);
+ assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,27);
+ assert.equal(e.getSquadSummary("botafogo-rj").youthCount,24);
  assert.equal(e.getSquadSummary("botafogo-rj").departedCount,2);
  assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,38);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"unavailable");
