@@ -1,29 +1,33 @@
 // Elenco principal do Flamengo usado como base inicial para a temporada 2027.
-// Lista de 27 atletas do grupo profissional publicada em outubro de 2026,
+// Lista-base do grupo profissional de 2026, atualizada com retornos e jovens anunciados para 2027,
 // cruzada com a relação "Clube Atual" da CBF na Série A 2026.
 // Não representa confirmação de renovação ou permanência contratual para 2027.
 export const flamengoRoster = Object.freeze({
   clubId: "flamengo",
   asOf: "2026-12-17",
-  snapshotType: "professional-squad-2026-candidate-pool",
-  note: "Grupo principal de 27 atletas identificado em publicação de outubro de 2026 e cruzado com a página da CBF de atletas da Série A 2026. Idades e avaliações individuais serão preenchidas após conferência. A lista não comprova vínculo contratual para 2027.",
+  snapshotType: "professional-squad-2027-preliminary-pool",
+  note: "Grupo principal de 2026 revisado com movimentações noticiadas até 17/12/2026. Allan, Matías Viña, Pedro Henrique e Josmar foram incluídos como opções em avaliação; Dyogo Alves foi separado da escalação de 2027 após notícia de não renovação. Idades e avaliações ainda serão preenchidas após conferência. A lista não substitui confirmação oficial de contrato ou inscrição.",
   marketStatusAsOf: "2026-12-17",
   bidSource: "https://bid.cbf.com.br/",
   bidVerificationAsOf: null,
   sources: [
     "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20016",
     "https://flavoz.com.br/elenco-flamengo-2026/",
-    "https://minutelab.com.br/clubes/flamengo-rj/profissional"
+    "https://minutelab.com.br/clubes/flamengo-rj/profissional",
+    "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/16/satisfeito-com-o-elenco-flamengo-evita-loucuras-e-planeja-a-janela-de-olho-em-oportunidades-de-mercado.ghtml",
+    "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/15/joia-contratada-junto-ao-paysandu-vai-treinar-com-os-profissionais-do-flamengo-na-pre-temporada.ghtml",
+    "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/08/flamengo-acerta-renovacao-de-contrato-com-josmar-artilheiro-da-base.ghtml",
+    "https://www.lance.com.br/flamengo/allan-retornara-ao-flamengo-e-tera-futuro-avaliado-por-joaquin-papa.html"
   ],
   players: [
     { id: "flamengo-rossi", name: "Agustín Rossi", fullName: "Agustin Daniel Rossi", age: null, position: "GOL", overall: null, shirtNumber: 1, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-andrew", name: "Andrew", fullName: "Andrew da Silva Ventura", age: null, position: "GOL", overall: null, shirtNumber: 42, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "flamengo-dyogo", name: "Dyogo Alves", fullName: "Francisco Dyogo Bento Alves", age: null, position: "GOL", overall: null, shirtNumber: 49, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "flamengo-dyogo", name: "Dyogo Alves", fullName: "Francisco Dyogo Bento Alves", age: null, position: "GOL", overall: null, shirtNumber: 49, status: "released", contractStatus: "departed", selectionStatus: "unavailable", registrationStatus: "unverified", bid: null },
     { id: "flamengo-leo-ortiz", name: "Léo Ortiz", fullName: "Leonardo Rech Ortiz", age: null, position: "ZAG", overall: null, shirtNumber: 3, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-leo-pereira", name: "Léo Pereira", fullName: "Leonardo Pereira", age: null, position: "ZAG", overall: null, shirtNumber: 4, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-danilo", name: "Danilo", fullName: "Danilo Luiz da Silva", age: null, position: "ZAG", overall: null, shirtNumber: 13, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-vitao", name: "Vitão", fullName: "Vitor Eduardo da Silva Matos", age: null, position: "ZAG", overall: null, shirtNumber: 44, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "flamengo-joao-victor", name: "João Victor", fullName: "Joao Victor de Souza Cunha", age: null, position: "ZAG", overall: null, shirtNumber: 61, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "flamengo-joao-victor", name: "João Victor", fullName: "Joao Victor de Souza Cunha", age: null, position: "ZAG", overall: null, shirtNumber: 71, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-varela", name: "Guillermo Varela", fullName: "Guillermo Varela Olivera", age: null, position: "LD", overall: null, shirtNumber: 2, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-ayrton-lucas", name: "Ayrton Lucas", fullName: "Ayrton Lucas Dantas de Medeiros", age: null, position: "LE", overall: null, shirtNumber: 6, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-emerson-royal", name: "Emerson Royal", fullName: "Emerson Aparecido Leite de Souza Junior", age: null, position: "LD", overall: null, shirtNumber: 22, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
@@ -42,6 +46,10 @@ export const flamengoRoster = Object.freeze({
     { id: "flamengo-samuel-lino", name: "Samuel Lino", fullName: "Samuel Dias Lino", age: null, position: "PE", overall: null, shirtNumber: 16, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-gonzalo-plata", name: "Gonzalo Plata", fullName: "Gonzalo Jordy Plata Jimenez", age: null, position: "PD", overall: null, shirtNumber: 19, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-bruno-henrique", name: "Bruno Henrique", fullName: "Bruno Henrique Pinto", age: null, position: "PE", overall: null, shirtNumber: 27, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "flamengo-joaquin-freitas", name: "Joaquín Freitas", fullName: "Joaquin Freitas", age: null, position: "ATA", overall: null, shirtNumber: 30, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null }
+    { id: "flamengo-joaquin-freitas", name: "Joaquín Freitas", fullName: "Joaquin Freitas", age: null, position: "ATA", overall: null, shirtNumber: 30, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "flamengo-allan", name: "Allan", fullName: "Allan Rodrigues de Souza", age: 29, position: "VOL", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null, note: "Retorno de empréstimo ao Corinthians; futuro será avaliado pela comissão técnica." },
+    { id: "flamengo-matias-vina", name: "Matías Viña", fullName: "Matias Nicolas Vina Susperreguy", age: 28, position: "LE", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null, note: "Previsão de retorno após empréstimo ao Cruzeiro; permanência no grupo será avaliada." },
+    { id: "flamengo-pedro-henrique", name: "Pedro Henrique", fullName: "Pedro Henrique", age: 18, position: "VOL", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Contratado junto ao Paysandu; anunciado para treinar com o profissional na pré-temporada de 2027." },
+    { id: "flamengo-josmar", name: "Josmar", fullName: "Josmar", age: 19, position: "ATA", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Atacante da base; será avaliado no profissional em 2027." }
   ]
 });
