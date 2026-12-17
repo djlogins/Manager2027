@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { simulateMatch } from "../js/core/match-simulation.js";
+import { createMatchEngine } from "../js/core/match-engine.js";
 
 const match = { id: "teste-1", home: "vasco", away: "flamengo", phase: "taça-guanabara" };
 
@@ -27,4 +28,14 @@ test("records only valid event categories and non-negative statistics", () => {
   assert.ok(result.simulation.events.every(event => categories.has(event.type)));
   assert.ok(Object.values(result.simulation.stats).every(value => Number.isInteger(value) && value >= 0));
   assert.ok(result.homeYellowCards >= 0 && result.awayYellowCards >= 0);
+});
+
+test("stores the simulated score, event log and statistics as a match result", () => {
+  const simulated = simulateMatch({ match, homeName: "Vasco", awayName: "Flamengo", seed: "persistencia" });
+  const engine = createMatchEngine();
+  const saved = engine.record(match, simulated);
+  assert.equal(saved.ok, true);
+  assert.equal(saved.result.homeGoals, simulated.homeGoals);
+  assert.deepEqual(saved.result.simulation, simulated.simulation);
+  assert.equal(engine.getResults()[0].simulation.duration, 90);
 });
