@@ -10,10 +10,10 @@ const validRoster = { clubId:"vasco", asOf:"2026-12-17", sources:["BID CBF"], pl
 test("Vasco players from match sheet remain pending until BID verification", () => {
  const engine=createRosterEngine([vascoRoster]);
  assert.equal(engine.getValidationErrors().length,0);
- assert.equal(engine.getRoster("vasco").players.length,19);
+ assert.equal(engine.getRoster("vasco").players.length,46);
  assert.equal(engine.getEligiblePlayers("vasco").length,0);
- assert.equal(engine.getPendingPlayers("vasco").length,19);
- assert.equal(engine.getSquadSummary("vasco").pendingBidCount,19);
+ assert.equal(engine.getPendingPlayers("vasco").length,46);
+ assert.equal(engine.getSquadSummary("vasco").pendingBidCount,46);
 });
 
 test("only players with explicit BID proof are eligible", () => {
