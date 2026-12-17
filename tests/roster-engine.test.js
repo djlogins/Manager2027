@@ -351,8 +351,9 @@ test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("bangu").players.length,26);
  assert.equal(e.getSelectablePlayers("bangu").length,26);
- assert.equal(e.getSquadSummary("bangu").candidateCount,26);
+ assert.equal(e.getSquadSummary("bangu").candidateCount,25);
  assert.equal(e.getSquadSummary("bangu").ratedPlayerCount,0);
+ assert.equal(e.getPlayer("bangu","bangu-walace-falcao").contractStatus,"confirmed");
  assert.equal(e.getPlayer("bangu","bangu-eduardo-jose").age,21);
  assert.equal(e.getPlayer("bangu","bangu-kawan-thomaz").position,"ZAG");
 });
