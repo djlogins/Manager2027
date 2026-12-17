@@ -1,5 +1,5 @@
-// Dados estruturais baseados nos regulamentos publicados pelas federações.
-// Tabelas completas, critérios detalhados e calendários serão incorporados após conferência integral.
+// Estrutura das competições baseada nos regulamentos oficiais publicados.
+// As datas de calendário são programadas pelo Manager2027 e não substituem a tabela oficial das federações.
 export const competitions = Object.freeze([
   {
     id: "carioca-2027",
