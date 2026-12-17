@@ -179,12 +179,13 @@ test("Vasco young attackers receive cautious youth-based ratings",()=>{
 test("Flamengo preliminary 2027 squad separates candidates, youth and departure",()=>{
  const e=createRosterEngine([flamengoRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("flamengo").players.length,31);
- assert.equal(e.getSelectablePlayers("flamengo").length,30);
+ assert.equal(e.getRoster("flamengo").players.length,36);
+ assert.equal(e.getSelectablePlayers("flamengo").length,34);
  assert.equal(e.getSquadSummary("flamengo").candidateCount,28);
- assert.equal(e.getSquadSummary("flamengo").youthCount,2);
+ assert.equal(e.getSquadSummary("flamengo").youthCount,6);
+ assert.equal(e.getSquadSummary("flamengo").loanedOutCount,1);
  assert.equal(e.getSquadSummary("flamengo").departedCount,1);
- assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,31);
+ assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,36);
  assert.equal(e.getPlayer("flamengo","flamengo-dyogo").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("flamengo","flamengo-allan").position,"VOL");
  assert.equal(e.getPlayer("flamengo","flamengo-matias-vina").position,"LE");
@@ -192,6 +193,12 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(e.getPlayer("flamengo","flamengo-josmar").age,18);
  assert.equal(e.getPlayer("flamengo","flamengo-pedro-henrique").contractStatus,"youth");
  assert.equal(e.getPlayer("flamengo","flamengo-josmar").contractStatus,"youth");
+ assert.equal(e.getPlayer("flamengo","flamengo-leo-nannetti").age,19);
+ assert.equal(e.getPlayer("flamengo","flamengo-daniel-sales").age,20);
+ assert.equal(e.getPlayer("flamengo","flamengo-caio-joshua").age,19);
+ assert.equal(e.getPlayer("flamengo","flamengo-johnny-goes").age,19);
+ assert.equal(e.getPlayer("flamengo","flamengo-gusttavo").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("flamengo","flamengo-gusttavo").contractStatus,"loaned-out");
  assert.ok(flamengoRoster.players.every(p=>p.overall===null));
  const expectedAges={"flamengo-rossi":31,"flamengo-andrew":25,"flamengo-dyogo":22,"flamengo-leo-ortiz":30,"flamengo-leo-pereira":30,"flamengo-danilo":35,"flamengo-vitao":26,"flamengo-joao-victor":19,"flamengo-varela":33,"flamengo-ayrton-lucas":29,"flamengo-emerson-royal":27,"flamengo-alex-sandro":35,"flamengo-pulgar":32,"flamengo-saul":32,"flamengo-arrascaeta":32,"flamengo-carrascal":28,"flamengo-de-la-cruz":29,"flamengo-paqueta":29,"flamengo-jorginho":34,"flamengo-evertton":23,"flamengo-luiz-araujo":30,"flamengo-pedro":29,"flamengo-anthony-valencia":23,"flamengo-samuel-lino":26,"flamengo-gonzalo-plata":26,"flamengo-bruno-henrique":35,"flamengo-joaquin-freitas":20};
  for(const [id,age] of Object.entries(expectedAges)) assert.equal(e.getPlayer("flamengo",id).age,age,id);
@@ -206,4 +213,6 @@ test("clubs screen shows the updated preliminary Flamengo squad",()=>{
  assert.match(root.innerHTML,/Lucas Paquetá/);
  assert.match(root.innerHTML,/Allan/);
  assert.match(root.innerHTML,/Josmar/);
+ assert.match(root.innerHTML,/Daniel Sales/);
+ assert.match(root.innerHTML,/Gusttavo/);
 });
