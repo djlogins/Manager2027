@@ -2,13 +2,15 @@
 // Situação de BID não conferida; nomes e posições refletem o anúncio público disponível.
 export const banguRoster = Object.freeze({
   clubId: "bangu", asOf: "2026-12-17", snapshotType: "2027-announced-squad",
-  note: "Elenco anunciado para 2027. Atletas listados como candidatos até a conferência de contratos individuais e do BID. Idades não publicadas foram mantidas como null.",
+  note: "Elenco anunciado para 2027, com ajustes de empréstimos já confirmados. Atletas sem confirmação individual de vínculo permanecem como candidatos; idades não publicadas foram mantidas como null.",
   marketStatusAsOf: "2026-12-17", bidSource: "https://bid.cbf.com.br/", bidVerificationAsOf: null,
   sources: [
     "https://soccersportsrio.wordpress.com/2026/11/18/com-tecnico-flavio-tinoco-a-frente-bangu-divulga-elenco-profissional-para-a-disputa-do-campeonato-carioca/",
     "https://minutelab.com.br/clubes/bangu-rj/profissional",
     "https://bid.cbf.com.br/",
-    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/01/vasco-oficializa-emprestimo-de-walace-falcao-ao-bangu.ghtml"
+    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/01/vasco-oficializa-emprestimo-de-walace-falcao-ao-bangu.ghtml",
+    "https://ge.globo.com/google/amp/ac/futebol/times/humaita/noticia/2026/12/10/humaita-acerta-contratacao-de-dupla-do-bangu-e-volante-ex-porto-velho-para-acreano-2027.ghtml",
+    "https://ge.globo.com/google/amp/am/futebol/times/nacional-am/noticia/2026/11/12/nacional-am-anuncia-fabian-volpi-ex-amazonas-e-empresta-atacante-vitinho-ao-bangu.ghtml"
   ],
   players: [
   {
@@ -188,10 +190,10 @@ export const banguRoster = Object.freeze({
     "overall": null,
     "shirtNumber": null,
     "status": "legacy",
-    "contractStatus": "candidate",
+    "contractStatus": "loaned-out",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Emprestado pelo Bangu ao Humaitá para a temporada 2027; não disponível no elenco do Bangu durante o empréstimo."
   },
   {
     "id": "bangu-kauan-guilherme",
@@ -331,10 +333,10 @@ export const banguRoster = Object.freeze({
     "overall": null,
     "shirtNumber": null,
     "status": "legacy",
-    "contractStatus": "candidate",
+    "contractStatus": "confirmed",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Empréstimo do Nacional-AM ao Bangu anunciado para 2027; cadastro individual no BID ainda não conferido."
   },
   {
     "id": "bangu-sibito",
