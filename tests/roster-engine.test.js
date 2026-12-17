@@ -8,6 +8,12 @@ import { botafogoRoster } from "../js/data/rosters/botafogo.js";
 import { fluminenseRoster } from "../js/data/rosters/fluminense.js";
 import { americanoRoster } from "../js/data/rosters/americano.js";
 import { banguRoster } from "../js/data/rosters/bangu.js";
+import { voltaRedondaRoster } from "../js/data/rosters/volta-redonda.js";
+import { novaIguacuRoster } from "../js/data/rosters/nova-iguacu.js";
+import { madureiraRoster } from "../js/data/rosters/madureira.js";
+import { boavistaRoster } from "../js/data/rosters/boavista.js";
+import { portuguesaRjRoster } from "../js/data/rosters/portuguesa-rj.js";
+import { sampaioCorreaRjRoster } from "../js/data/rosters/sampaio-correa-rj.js";
 import { clubsModule } from "../js/modules/clubs/module.js";
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
@@ -347,4 +353,74 @@ test("clubs screen renders Americano and Bangu preliminary squads",()=>{
  assert.match(root.innerHTML,/Ver elenco preliminar do Americano \(38 jogadores\)/);
  assert.match(root.innerHTML,/Bangu • elenco anunciado para 2027/);
  assert.match(root.innerHTML,/Ver elenco anunciado do Bangu \(26 jogadores\)/);
+});
+
+test("Volta Redonda 2027 preliminary roster validates and separates availability from BID",()=>{
+ const e=createRosterEngine([voltaRedondaRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("volta-redonda").players.length,31);
+ assert.equal(e.getSelectablePlayers("volta-redonda").length,31);
+ assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,0);
+ assert.ok(e.getRoster("volta-redonda").players.every(p=>p.registrationStatus==="unverified"));
+ assert.ok(e.getRoster("volta-redonda").players.every(p=>p.overall===null));
+});
+
+test("Nova Iguaçu 2027 preliminary roster validates and separates availability from BID",()=>{
+ const e=createRosterEngine([novaIguacuRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("nova-iguacu").players.length,41);
+ assert.equal(e.getSelectablePlayers("nova-iguacu").length,41);
+ assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,0);
+ assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
+ assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.overall===null));
+});
+
+test("Madureira 2027 preliminary roster validates and separates availability from BID",()=>{
+ const e=createRosterEngine([madureiraRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("madureira").players.length,36);
+ assert.equal(e.getSelectablePlayers("madureira").length,36);
+ assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,0);
+ assert.ok(e.getRoster("madureira").players.every(p=>p.registrationStatus==="unverified"));
+ assert.ok(e.getRoster("madureira").players.every(p=>p.overall===null));
+});
+
+test("Boavista 2027 preliminary roster validates and separates availability from BID",()=>{
+ const e=createRosterEngine([boavistaRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("boavista").players.length,28);
+ assert.equal(e.getSelectablePlayers("boavista").length,26);
+ assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,0);
+ assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
+ assert.ok(e.getRoster("boavista").players.every(p=>p.overall===null));
+});
+
+test("Portuguesa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
+ const e=createRosterEngine([portuguesaRjRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("portuguesa-rj").players.length,20);
+ assert.equal(e.getSelectablePlayers("portuguesa-rj").length,20);
+ assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,0);
+ assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.registrationStatus==="unverified"));
+ assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.overall===null));
+});
+
+test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
+ const e=createRosterEngine([sampaioCorreaRjRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getRoster("sampaio-correa-rj").players.length,32);
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,32);
+ assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,0);
+ assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.registrationStatus==="unverified"));
+ assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.overall===null));
+});
+
+test("clubs screen renders all eight Carioca clubs with roster data",()=>{
+ const root={innerHTML:""};clubsModule.init().render(root);
+ assert.match(root.innerHTML,/Volta Redonda • base preliminar 2027/);
+ assert.match(root.innerHTML,/Nova Iguaçu • base preliminar 2027/);
+ assert.match(root.innerHTML,/Madureira • base preliminar 2027/);
+ assert.match(root.innerHTML,/Boavista • base preliminar 2027/);
+ assert.match(root.innerHTML,/Portuguesa-RJ • base preliminar 2027/);
+ assert.match(root.innerHTML,/Sampaio Corrêa-RJ • base preliminar 2027/);
 });

@@ -5,6 +5,12 @@ import { botafogoRoster } from "../../data/rosters/botafogo.js";
 import { fluminenseRoster } from "../../data/rosters/fluminense.js";
 import { americanoRoster } from "../../data/rosters/americano.js";
 import { banguRoster } from "../../data/rosters/bangu.js";
+import { voltaRedondaRoster } from "../../data/rosters/volta-redonda.js";
+import { novaIguacuRoster } from "../../data/rosters/nova-iguacu.js";
+import { madureiraRoster } from "../../data/rosters/madureira.js";
+import { boavistaRoster } from "../../data/rosters/boavista.js";
+import { portuguesaRjRoster } from "../../data/rosters/portuguesa-rj.js";
+import { sampaioCorreaRjRoster } from "../../data/rosters/sampaio-correa-rj.js";
 import { createRosterEngine } from "../../core/roster-engine.js";
 
 function escapeHtml(value) {
@@ -13,7 +19,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster, botafogoRoster, fluminenseRoster, americanoRoster, banguRoster]);
+const rosterEngine = createRosterEngine([vascoRoster, flamengoRoster, botafogoRoster, fluminenseRoster, americanoRoster, banguRoster, voltaRedondaRoster, novaIguacuRoster, madureiraRoster, boavistaRoster, portuguesaRjRoster, sampaioCorreaRjRoster]);
 
 export const clubsModule = {
   id: "clubs",
@@ -144,6 +150,54 @@ export const clubsModule = {
           <p class="career-muted">Baseada no elenco divulgado em novembro de 2026 para a temporada 2027. Todos permanecem como candidatos até a conferência dos vínculos e do BID. Não foram aproveitados automaticamente os nomes de elencos antigos de 2026.</p>
           <details class="match-entry"><summary>Ver elenco anunciado do Bangu (${rosterEngine.getRoster("bangu").players.length} jogadores)</summary>
             <ol class="roster-candidate-list">${rosterEngine.getRoster("bangu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Situação em apuração</small></li>`).join("")}</ol>
+          </details>
+        </section>
+<section class="system-panel">
+          <div class="section-heading"><h2>Volta Redonda • base preliminar 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("volta-redonda").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("volta-redonda").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("volta-redonda").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("volta-redonda").loanedOutCount} empréstimo(s).</p>
+          <p class="career-muted">Baseada no elenco atualizado pelo ge em 10/12/2026, com contratações, renovações e saídas. Situações contratuais listadas pelo clube/imprensa para 2027 foram marcadas como confirmadas; atletas da base de trabalho sem confirmação individual permanecem como candidatos.</p>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("volta-redonda").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("volta-redonda").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          </details>
+        </section>
+<section class="system-panel">
+          <div class="section-heading"><h2>Nova Iguaçu • base preliminar 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("nova-iguacu").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("nova-iguacu").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("nova-iguacu").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("nova-iguacu").loanedOutCount} empréstimo(s).</p>
+          <p class="career-muted">Base de trabalho combinando nomes do elenco de 2026, reapresentação para a temporada 2027 e atualizações publicadas no site oficial. Só renovações e anúncios expressos foram marcados como confirmados; demais nomes permanecem candidatos até revisão individual.</p>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("nova-iguacu").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("nova-iguacu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          </details>
+        </section>
+<section class="system-panel">
+          <div class="section-heading"><h2>Madureira • base preliminar 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("madureira").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("madureira").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("madureira").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("madureira").loanedOutCount} empréstimo(s).</p>
+          <p class="career-muted">Base de 2026 complementada com reforços anunciados oficialmente pelo Madureira para 2027. Os anúncios de contratação foram marcados como confirmados; nomes do grupo anterior seguem candidatos até checagem de vínculo e BID.</p>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("madureira").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("madureira").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          </details>
+        </section>
+<section class="system-panel">
+          <div class="section-heading"><h2>Boavista • base preliminar 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("boavista").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("boavista").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("boavista").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("boavista").loanedOutCount} empréstimo(s).</p>
+          <p class="career-muted">Base preliminar do elenco de 2026 combinada com reforços e renovações anunciados pelo clube para 2027. Atletas com empréstimo para outro clube foram mantidos como indisponíveis quando a informação está explícita.</p>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("boavista").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("boavista").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          </details>
+        </section>
+<section class="system-panel">
+          <div class="section-heading"><h2>Portuguesa-RJ • base preliminar 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("portuguesa-rj").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("portuguesa-rj").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("portuguesa-rj").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("portuguesa-rj").loanedOutCount} empréstimo(s).</p>
+          <p class="career-muted">Elenco-base do profissional de 2026 segundo listagem estatística atualizada em 13/12/2026. A Portuguesa-RJ é a equipe da Ilha do Governador; não confundir com a Portuguesa de Desportos de São Paulo. Permanência individual para 2027 ainda requer confirmação.</p>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("portuguesa-rj").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("portuguesa-rj").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          </details>
+        </section>
+<section class="system-panel">
+          <div class="section-heading"><h2>Sampaio Corrêa-RJ • base preliminar 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("sampaio-correa-rj").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("sampaio-correa-rj").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("sampaio-correa-rj").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("sampaio-correa-rj").loanedOutCount} empréstimo(s).</p>
+          <p class="career-muted">Elenco do Sampaio Corrêa de Saquarema (RJ), o Galinho da Serra. A base de 2026 foi cruzada com anúncios de contratação para 2027. Não se trata do Sampaio Corrêa Futebol Clube do Maranhão.</p>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("sampaio-correa-rj").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("sampaio-correa-rj").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
           </details>
         </section>
         <section class="system-panel">
