@@ -30,7 +30,7 @@ export const clubsModule = {
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${hasRoster ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${hasRoster ? "50 nomes mapeados" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
-        `<li><span>${escapeHtml(player.name)}</span><small> • Vínculo e registro ainda não confirmados</small></li>`
+        `<li><span>${escapeHtml(player.name)}</span><small> • Situação no elenco de 2027 em apuração</small></li>`
       ).join("");
       root.innerHTML = `
         <section class="welcome-card">
