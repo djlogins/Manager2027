@@ -166,6 +166,6 @@ export const careerModule = {
       }
     });
 
-    render();
+    return { render };
   }
 };
