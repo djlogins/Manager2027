@@ -44,3 +44,15 @@ test("returns defensive copies",()=>{
  const e=createRosterEngine([roster]);const copy=e.getRoster("vasco");copy.players[0].bid.status="changed";
  assert.equal(e.getPlayer("vasco","p1").bid.status,"confirmed");
 });
+
+test("Vasco arrivals pending do not enter selection, while integrated youth remain selectable",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ for (const id of ["vasco-carlos-vinicius","vasco-lucas-rodrigues","vasco-henry-mosquera"]) {
+  assert.equal(e.getPlayer("vasco",id).selectionStatus,"pending-arrival");
+  assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id===id),false);
+ }
+ for (const id of ["vasco-andrey","vasco-diego-minete","vasco-breno-sales"]) {
+  assert.equal(e.getPlayer("vasco",id).contractStatus,"youth");
+  assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id===id),true);
+ }
+});
