@@ -193,8 +193,8 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("flamengo").players.length,36);
  assert.equal(e.getSelectablePlayers("flamengo").length,34);
- assert.equal(e.getSquadSummary("flamengo").candidateCount,28);
- assert.equal(e.getSquadSummary("flamengo").youthCount,6);
+ assert.equal(e.getSquadSummary("flamengo").candidateCount,31);
+ assert.equal(e.getSquadSummary("flamengo").youthCount,3);
  assert.equal(e.getSquadSummary("flamengo").loanedOutCount,1);
  assert.equal(e.getSquadSummary("flamengo").departedCount,1);
  assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,36);
@@ -265,8 +265,8 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("botafogo-rj").players.length,62);
  assert.equal(e.getSelectablePlayers("botafogo-rj").length,51);
- assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,27);
- assert.equal(e.getSquadSummary("botafogo-rj").youthCount,24);
+ assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,33);
+ assert.equal(e.getSquadSummary("botafogo-rj").youthCount,18);
  assert.equal(e.getSquadSummary("botafogo-rj").departedCount,2);
  assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,38);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"unavailable");
