@@ -188,6 +188,8 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  assert.equal(e.getPlayer("flamengo","flamengo-dyogo").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("flamengo","flamengo-allan").position,"VOL");
  assert.equal(e.getPlayer("flamengo","flamengo-matias-vina").position,"LE");
+ assert.equal(e.getPlayer("flamengo","flamengo-matias-vina").age,29);
+ assert.equal(e.getPlayer("flamengo","flamengo-josmar").age,18);
  assert.equal(e.getPlayer("flamengo","flamengo-pedro-henrique").contractStatus,"youth");
  assert.equal(e.getPlayer("flamengo","flamengo-josmar").contractStatus,"youth");
  assert.ok(flamengoRoster.players.every(p=>p.overall===null));
