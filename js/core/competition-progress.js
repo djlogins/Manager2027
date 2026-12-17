@@ -146,9 +146,36 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
       addPhase("taca-rio-final","Final da Taça Rio",[]);
     }
     const groupXRows=bottom.map(row=>row.clubId);
-    const groupXResults=groupX.filter(m=>resultById.has(m.id));
-    const relegated=null;
-    return {phases,firstPhaseComplete:true,qualified:[...topA.slice(0,4),...topB.slice(0,4)].map(x=>x.clubId),groupXClubs:groupXRows,relegated,champion:phases.find(p=>p.id==="final")?.champion??null};
+    const groupXTable=new Map(bottom.map(row=>[row.clubId,{clubId:row.clubId,clubName:row.clubName,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,yellowCards:0,redCards:0,points:0}]));
+    for(const match of groupX){
+      const result=resultById.get(match.id);
+      if(!result||!Number.isInteger(result.homeGoals)||!Number.isInteger(result.awayGoals)) continue;
+      const h=groupXTable.get(match.home),a=groupXTable.get(match.away);
+      if(!h||!a) continue;
+      h.played++;a.played++;h.goalsFor+=result.homeGoals;h.goalsAgainst+=result.awayGoals;a.goalsFor+=result.awayGoals;a.goalsAgainst+=result.homeGoals;
+      h.yellowCards+=Number(result.homeYellowCards??0);a.yellowCards+=Number(result.awayYellowCards??0);
+      h.redCards+=Number(result.homeRedCards??0);a.redCards+=Number(result.awayRedCards??0);
+      if(result.homeGoals>result.awayGoals){h.wins++;h.points+=3;a.losses++;}
+      else if(result.homeGoals<result.awayGoals){a.wins++;a.points+=3;h.losses++;}
+      else{h.draws++;a.draws++;h.points++;a.points++;}
+    }
+    const groupXStandings=[...groupXTable.values()].map(row=>({...row,goalDifference:row.goalsFor-row.goalsAgainst})).sort((a,b)=>{
+      const basic=b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor;
+      if(basic)return basic;
+      const direct=groupX.filter(match=>[match.home,match.away].includes(a.clubId)&&[match.home,match.away].includes(b.clubId));
+      let aDirect=0,bDirect=0;
+      for(const match of direct){const result=resultById.get(match.id);if(!result)continue;
+        const aGoals=match.home===a.clubId?result.homeGoals:result.awayGoals;
+        const bGoals=match.home===b.clubId?result.homeGoals:result.awayGoals;
+        if(aGoals>bGoals)aDirect+=3;else if(aGoals<bGoals)bDirect+=3;else{aDirect++;bDirect++;}
+      }
+      return bDirect-aDirect||(a.yellowCards+a.redCards*3)-(b.yellowCards+b.redCards*3)||a.redCards-b.redCards||a.clubName.localeCompare(b.clubName,"pt-BR");
+    });
+    const groupXComplete=groupX.every(match=>resultById.has(match.id));
+    const relegated=groupXComplete?groupXStandings[groupXStandings.length-1]?.clubId??null:null;
+    const groupXPhase=phases.find(phase=>phase.id==="grupo-x");
+    if(groupXPhase)groupXPhase.standings=groupXStandings;
+    return {phases,firstPhaseComplete:true,qualified:[...topA.slice(0,4),...topB.slice(0,4)].map(x=>x.clubId),groupXClubs:groupXRows,groupXStandings,relegated,champion:phases.find(p=>p.id==="final")?.champion??null};
   }
   const table=overallStandings;
   const qualified=table.slice(0,8);
