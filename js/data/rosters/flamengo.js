@@ -17,7 +17,8 @@ export const flamengoRoster = Object.freeze({
     "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/16/satisfeito-com-o-elenco-flamengo-evita-loucuras-e-planeja-a-janela-de-olho-em-oportunidades-de-mercado.ghtml",
     "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/15/joia-contratada-junto-ao-paysandu-vai-treinar-com-os-profissionais-do-flamengo-na-pre-temporada.ghtml",
     "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/08/flamengo-acerta-renovacao-de-contrato-com-josmar-artilheiro-da-base.ghtml",
-    "https://www.lance.com.br/flamengo/allan-retornara-ao-flamengo-e-tera-futuro-avaliado-por-joaquin-papa.html"
+    "https://www.lance.com.br/flamengo/allan-retornara-ao-flamengo-e-tera-futuro-avaliado-por-joaquin-papa.html",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20/2026/712568"
   ],
   players: [
     { id: "flamengo-rossi", name: "Agustín Rossi", fullName: "Agustin Daniel Rossi", age: null, position: "GOL", overall: null, shirtNumber: 1, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
@@ -48,8 +49,8 @@ export const flamengoRoster = Object.freeze({
     { id: "flamengo-bruno-henrique", name: "Bruno Henrique", fullName: "Bruno Henrique Pinto", age: null, position: "PE", overall: null, shirtNumber: 27, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-joaquin-freitas", name: "Joaquín Freitas", fullName: "Joaquin Freitas", age: null, position: "ATA", overall: null, shirtNumber: 30, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "flamengo-allan", name: "Allan", fullName: "Allan Rodrigues de Souza", age: 29, position: "VOL", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null, note: "Retorno de empréstimo ao Corinthians; futuro será avaliado pela comissão técnica." },
-    { id: "flamengo-matias-vina", name: "Matías Viña", fullName: "Matias Nicolas Vina Susperreguy", age: 28, position: "LE", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null, note: "Previsão de retorno após empréstimo ao Cruzeiro; permanência no grupo será avaliada." },
+    { id: "flamengo-matias-vina", name: "Matías Viña", fullName: "Matias Nicolas Vina Susperreguy", age: 29, position: "LE", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null, note: "Previsão de retorno após empréstimo ao Cruzeiro; permanência no grupo será avaliada." },
     { id: "flamengo-pedro-henrique", name: "Pedro Henrique", fullName: "Pedro Henrique", age: 18, position: "VOL", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Contratado junto ao Paysandu; anunciado para treinar com o profissional na pré-temporada de 2027." },
-    { id: "flamengo-josmar", name: "Josmar", fullName: "Josmar", age: 19, position: "ATA", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Atacante da base; será avaliado no profissional em 2027." }
+    { id: "flamengo-josmar", name: "Josmar", fullName: "Josmar Silva Miranda", age: 18, position: "ATA", overall: null, shirtNumber: null, status: "youth", contractStatus: "youth", registrationStatus: "unknown", bid: null, note: "Atacante da base; será avaliado no profissional em 2027." }
   ]
 });
