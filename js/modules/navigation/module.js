@@ -1,8 +1,8 @@
 export const navigationModule = {
   id: "navigation",
   name: "Navegação principal",
-  version: "0.2.0",
-  init({ registry, diagnostics }) {
+  version: "0.3.0",
+  init({ registry, diagnostics, careerController }) {
     const root = document.querySelector("#app");
     if (!root) throw new Error("Área principal não encontrada.");
     let currentRoute = "home";
@@ -46,6 +46,10 @@ export const navigationModule = {
 
     function render(route) {
       currentRoute = pages[route] ? route : "home";
+      if (currentRoute === "career" && careerController) {
+        careerController.render();
+        return;
+      }
       const page = pages[currentRoute];
       const cards = page.cards.map(([title, description, status]) => `
         <article class="feature-card">
