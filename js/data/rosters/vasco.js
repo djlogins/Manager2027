@@ -4,12 +4,14 @@
 // A lista é apenas um conjunto de candidatos; vínculo e BID são conferidos separadamente.
 export const vascoRoster = Object.freeze({
   clubId: "vasco", asOf: "2026-12-17", snapshotType: "cbf-serie-a-2026-candidate-pool",
-  note: "46 atletas listados na página da CBF da Série A 2026 como candidatos ligados ao Vasco. Não representa o elenco definitivo de 2027. Movimentações de mercado publicadas até 16/12/2026 estão em conferência individual antes de alterar o status de cada jogador.",
+  note: "Base de atletas da CBF Série A 2026 cruzada com o quadro de mercado do ge atualizado em 16/12/2026. Status descreve a situação noticiada para o planejamento de 2027; não substitui anúncio oficial, contrato publicado ou conferência no BID.",
+  marketStatusAsOf: "2026-12-16",
   bidSource: "https://bid.cbf.com.br/", bidVerificationAsOf: null,
   sources: [
     "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/60646?tab=atletas",
     "https://bid.cbf.com.br/",
-    "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/04/contratacoes-do-vasco-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml"
+    "https://ge.globo.com/google/amp/futebol/times/vasco/noticia/2026/12/04/contratacoes-do-vasco-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
+    "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/12/com-novo-patamar-financeiro-vasco-blinda-saidas-de-titulares-e-planeja-manter-principais-ativos-em-2027.ghtml"
   ],
   players: [
     { id: "vasco-pablo-de-paula", name: "Pablo de Paula", fullName: "Pablo de Paula Cardoso", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
@@ -17,20 +19,20 @@ export const vascoRoster = Object.freeze({
     { id: "vasco-sosa", name: "SOSA", fullName: "SANTIAGO SOSA", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-bruno-duarte", name: "Bruno Duarte", fullName: "Bruno Duarte da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-loide", name: "Loide", fullName: "Loide Antonio Augusto", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-tche-tche", name: "Tche Tche", fullName: "Danilo das Neves Pinheiro", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "vasco-tche-tche", name: "Tche Tche", fullName: "Danilo das Neves Pinheiro", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "departed", registrationStatus: "unverified", bid: null },
     { id: "vasco-puma-rodriguez", name: "Puma Rodriguez", fullName: "Jose Luis Rodriguez Bebanz", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-bruno", name: "Bruno", fullName: "Bruno Lopes Ferreira", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-jair", name: "Jair", fullName: "Jair Rodrigues Junior", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "vasco-jair", name: "Jair", fullName: "Jair Rodrigues Junior", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "departed", registrationStatus: "unverified", bid: null },
     { id: "vasco-alan", name: "Alan", fullName: "Alan Gabriel Saldivia Vazquez", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-adson", name: "Adson", fullName: "Adson Ferreira Soares", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-barros", name: "Barros", fullName: "Cauan Lucas Barros da Luz", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-samuel", name: "SAMUEL", fullName: "Samuel de Jesus dos Santos", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-rojas", name: "Rojas", fullName: "Johan Rojas Echavarria", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "vasco-rojas", name: "Rojas", fullName: "Johan Rojas Echavarria", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "departed", registrationStatus: "unverified", bid: null },
     { id: "vasco-lucas-piton", name: "Lucas Piton", fullName: "Lucas Piton Crivellaro", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-daniel-fuzato", name: "Daniel Fuzato", fullName: "Daniel Cerantola Fuzato", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "vasco-daniel-fuzato", name: "Daniel Fuzato", fullName: "Daniel Cerantola Fuzato", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "departed", registrationStatus: "unverified", bid: null },
     { id: "vasco-juninho", name: "Juninho", fullName: "Anderson Júnio Felix do Nascimento", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-mateus-carvalho", name: "Mateus Carvalho", fullName: "Mateus Carvalho dos Santos", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-cuiabano", name: "Cuiabano", fullName: "Luis Eduardo Soares da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "vasco-mateus-carvalho", name: "Mateus Carvalho", fullName: "Mateus Carvalho dos Santos", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "confirmed", registrationStatus: "unverified", bid: null },
+    { id: "vasco-cuiabano", name: "Cuiabano", fullName: "Luis Eduardo Soares da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "confirmed", registrationStatus: "unverified", bid: null },
     { id: "vasco-bruno-andre", name: "Bruno André", fullName: "Bruno Andre Azevedo Ribeiro", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-ramon-rique", name: "Ramon Rique", fullName: "Ramon Rique Santos de Souza Barros", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-riquelme-avellar", name: "RIQUELME AVELLAR", fullName: "Riquelme Avellar da Silva Fortes", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
@@ -47,7 +49,7 @@ export const vascoRoster = Object.freeze({
     { id: "vasco-guilherme-estrella", name: "Guilherme Estrella", fullName: "Guilherme Estrella de Paiva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-lukas", name: "Lukas", fullName: "Lukas Rocha Zuccarello", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-david", name: "David", fullName: "David Correa da Fonseca", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-cuesta", name: "Cuesta", fullName: "Carlos Eccehomo Cuesta Figueroa", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "vasco-cuesta", name: "Cuesta", fullName: "Carlos Eccehomo Cuesta Figueroa", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "departed", registrationStatus: "unverified", bid: null },
     { id: "vasco-thiago-mendes", name: "Thiago Mendes", fullName: "Thiago Henrique Santos Mendes", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-gabriel-santos", name: "Gabriel Santos", fullName: "Gabriel Pereira Magalhães dos Santos", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-nuno", name: "Nuno", fullName: "Nuno Gonçalo Rocha Moreira", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
@@ -55,7 +57,7 @@ export const vascoRoster = Object.freeze({
     { id: "vasco-marino", name: "Marino", fullName: "Marino Hinestroza Angulo", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-brenner", name: "Brenner", fullName: "Brenner Souza da Silva", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-marcos", name: "Marcos", fullName: "Marcos Emanuel Soares Cardoso", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
-    { id: "vasco-robert-renan", name: "Robert Renan", fullName: "Robert Renan Alves Barbosa", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
+    { id: "vasco-robert-renan", name: "Robert Renan", fullName: "Robert Renan Alves Barbosa", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "confirmed", registrationStatus: "unverified", bid: null },
     { id: "vasco-facundo", name: "FACUNDO", fullName: "FACUNDO COLIDIO", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null },
     { id: "vasco-leo-jardim", name: "Léo Jardim", fullName: "Leonardo Cesar Jardim", age: null, position: "UNK", overall: null, shirtNumber: null, status: "legacy", contractStatus: "candidate", registrationStatus: "unverified", bid: null }
   ]
