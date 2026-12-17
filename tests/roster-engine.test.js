@@ -176,20 +176,29 @@ test("Vasco young attackers receive cautious youth-based ratings",()=>{
  assert.equal(e.getValidationErrors().length,0);
 });
 
-test("Flamengo initial professional squad has 27 unique and valid players",()=>{
+test("Flamengo preliminary 2027 squad separates candidates, youth and departure",()=>{
  const e=createRosterEngine([flamengoRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("flamengo").players.length,27);
- assert.equal(e.getSelectablePlayers("flamengo").length,27);
- assert.equal(e.getSquadSummary("flamengo").candidateCount,27);
- assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,27);
- assert.ok(flamengoRoster.players.every(p=>p.overall===null && p.age===null));
+ assert.equal(e.getRoster("flamengo").players.length,31);
+ assert.equal(e.getSelectablePlayers("flamengo").length,30);
+ assert.equal(e.getSquadSummary("flamengo").candidateCount,28);
+ assert.equal(e.getSquadSummary("flamengo").youthCount,2);
+ assert.equal(e.getSquadSummary("flamengo").departedCount,1);
+ assert.equal(new Set(flamengoRoster.players.map(p=>p.id)).size,31);
+ assert.equal(e.getPlayer("flamengo","flamengo-dyogo").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("flamengo","flamengo-allan").position,"VOL");
+ assert.equal(e.getPlayer("flamengo","flamengo-matias-vina").position,"LE");
+ assert.equal(e.getPlayer("flamengo","flamengo-pedro-henrique").contractStatus,"youth");
+ assert.equal(e.getPlayer("flamengo","flamengo-josmar").contractStatus,"youth");
+ assert.ok(flamengoRoster.players.every(p=>p.overall===null));
 });
-test("clubs screen shows the preliminary Flamengo squad",()=>{
+test("clubs screen shows the updated preliminary Flamengo squad",()=>{
  const root={innerHTML:""};
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Flamengo • base preliminar/);
- assert.match(root.innerHTML,/Ver elenco inicial \(27 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(31 jogadores\)/);
  assert.match(root.innerHTML,/Agustín Rossi/);
  assert.match(root.innerHTML,/Lucas Paquetá/);
+ assert.match(root.innerHTML,/Allan/);
+ assert.match(root.innerHTML,/Josmar/);
 });
