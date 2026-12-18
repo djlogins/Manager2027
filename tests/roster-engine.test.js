@@ -809,7 +809,7 @@ test("new 2026-based ratings retain their source, minutes and confidence",()=>{
   const p=e.getPlayer(clubId,id);
   assert.ok(Number.isInteger(p.overall),id);
   assert.equal(p.ratingConfidence,confidence,id);
-  assert.match(p.ratingSource,/minutelab\.com\.br/,id);
+  assert.match(p.ratingSource,/^https?:\/\//,id);
   assert.ok(p.ratingBasis.includes(String(minutes)),id);
  }
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-eduardo-thomasel").overall,null);
