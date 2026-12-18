@@ -420,9 +420,10 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("madureira").players.length,52);
  assert.equal(e.getSelectablePlayers("madureira").length,47);
- assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,23);
+ assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,24);
  assert.equal(e.getPlayer("madureira","madureira-geovane-maranhao").age,37);
  assert.equal(e.getPlayer("madureira","madureira-geovane-maranhao").overall,67);
+ assert.equal(e.getPlayer("madureira","madureira-vinicius-balotelli").overall,67);
  assert.ok(e.getRoster("madureira").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("madureira").filter(p=>p.overall!==null).length,e.getSquadSummary("madureira").ratedPlayerCount);
  for(const [id,age,position] of [
