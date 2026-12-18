@@ -20,9 +20,9 @@ const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,st
 const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players:[player]};
 test("candidate pool can be selected without treating candidates as signed or BID-cleared",()=>{
  const e=createRosterEngine([vascoRoster]);assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("vasco").players.length,51);assert.equal(e.getEligiblePlayers("vasco").length,41);
- assert.equal(e.getCandidates("vasco").length,36);assert.equal(e.getSquadSummary("vasco").candidateCount,36);assert.equal(e.getSquadSummary("vasco").selectableCount,41);
- assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,6);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);assert.equal(e.getSquadSummary("vasco").youthCount,1);
+ assert.equal(e.getRoster("vasco").players.length,51);assert.equal(e.getEligiblePlayers("vasco").length,42);
+ assert.equal(e.getCandidates("vasco").length,37);assert.equal(e.getSquadSummary("vasco").candidateCount,37);assert.equal(e.getSquadSummary("vasco").selectableCount,42);
+ assert.equal(e.getSquadSummary("vasco").playerCount,7);assert.equal(e.getSquadSummary("vasco").departedCount,5);assert.equal(e.getSquadSummary("vasco").loanedOutCount,1);assert.equal(e.getSquadSummary("vasco").youthCount,1);
  assert.equal(e.getPlayer("vasco","vasco-euder").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-phillipe-gabriel").contractStatus,"confirmed");
  assert.equal(e.getPlayer("vasco","vasco-carlos-vinicius").registrationStatus,"unverified");
@@ -75,7 +75,7 @@ test("Vasco arrivals pending do not enter selection, while integrated youth rema
 test("clubs screen renders the available Vasco roster with age and position",()=>{
  const root={innerHTML:""};
  clubsModule.init().render(root);
- assert.match(root.innerHTML,/Ver elenco disponível para escalação \(41\)/);
+ assert.match(root.innerHTML,/Ver elenco disponível para escalação \(42\)/);
  assert.match(root.innerHTML,/Léo Jardim/);
  assert.match(root.innerHTML,/Goleiro/);
  assert.match(root.innerHTML,/Permanência confirmada/);
@@ -404,7 +404,7 @@ test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  assert.ok(e.getRoster("bangu").players.every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)&&p.potential>=p.overall));
  assert.equal(e.getRoster("bangu").players.filter(p=>p.ratingConfidence==="low").length,24);
  assert.equal(e.getSelectablePlayers("bangu").filter(p=>Number.isInteger(p.overall)).length,25);
- assert.equal(e.getPlayer("bangu","bangu-walace-falcao").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("bangu","vasco-walace-falcao").contractStatus,"confirmed");
  assert.equal(e.getPlayer("bangu","bangu-eduardo-jose").age,21);
  assert.equal(e.getPlayer("bangu","bangu-kawan-thomaz").position,"ZAG");
 });
@@ -920,7 +920,7 @@ test("squad category defaults to professional and exposes the academy separately
   "vasco-breno-sales","vasco-bruno-andre","vasco-juninho","vasco-marcos"
  ]);
  assert.equal(e.getPlayersBySquadCategory("vasco","sub17").length,0);
- assert.equal(e.getSelectablePlayers("vasco").length,41);
+ assert.equal(e.getSelectablePlayers("vasco").length,42);
  assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id==="vasco-breno-sales"),true);
 });
 
