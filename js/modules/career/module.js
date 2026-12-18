@@ -147,6 +147,7 @@ export const careerModule = {
         ? renderCareerMarketPanel({
             career: currentCareer,
             engine: activeMarketEngine,
+            market: activeCareerMarket,
             transactions: activeCareerMarket?.getTransactions() ?? [],
             getClubName: clubId => getClubById(clubId)?.name ?? clubId
           })
@@ -277,6 +278,54 @@ export const careerModule = {
 
 
     root.addEventListener("submit", event => {
+      const marketForm = event.target.closest("[data-market-operation]");
+      if (marketForm) {
+        event.preventDefault();
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career || !activeCareerMarket) return;
+        const data = new FormData(marketForm);
+        const operation = marketForm.dataset.marketOperation;
+        const playerId = String(data.get("playerId") ?? "");
+        const destinationClubId = String(data.get("destinationClubId") ?? career.clubId);
+        const date = String(data.get("date") ?? "");
+        const fee = Number(data.get("fee"));
+        const loanEndDate = String(data.get("loanEndDate") ?? "");
+        const player = activeMarketEngine?.getPlayer(playerId);
+        if (!player) { window.alert("Selecione um jogador válido."); return; }
+        const actionLabel = operation === "sell" ? "venda" : operation === "loan" ? "empréstimo" : "contratação";
+        const feeLabel = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(fee || 0);
+        if (!window.confirm(`Confirmar ${actionLabel} de ${player.name} por ${feeLabel}?`)) return;
+        let result;
+        if (operation === "buy") {
+          result = player.marketStatus === "free-agent"
+            ? activeCareerMarket.signFreeAgent(playerId, career.clubId, date, fee)
+            : activeCareerMarket.transfer(playerId, career.clubId, date, fee);
+        } else if (operation === "sell") {
+          result = activeCareerMarket.transfer(playerId, destinationClubId, date, fee);
+        } else if (operation === "loan") {
+          result = activeCareerMarket.loan(playerId, destinationClubId, date, loanEndDate, fee);
+        } else {
+          return;
+        }
+        if (!result.ok) {
+          const messages = {
+            "insufficient-balance": "O caixa do clube não é suficiente para esta negociação.",
+            "insufficient-transfer-budget": "O orçamento de transferências não comporta este valor.",
+            "invalid-fee": "Informe um valor válido para a negociação.",
+            "player-not-at-owning-club": "Este jogador não está disponível para empréstimo pelo seu clube.",
+            "not-free-agent": "Este jogador não está mais sem clube.",
+            "player-not-available": "Este jogador não está disponível para transferência.",
+            "storage-unavailable": "Não foi possível salvar a negociação neste aparelho."
+          };
+          window.alert(messages[result.reason] ?? "Não foi possível concluir a negociação. Confira os dados e tente novamente.");
+          return;
+        }
+        activeCareerFinance?.refreshCareer(result.career);
+        gameState.setCareer(result.career);
+        render();
+        window.alert("Negociação registrada e salva nesta carreira.");
+        return;
+      }
       const monthForm = event.target.closest("[data-finance-process-month]");
       if (monthForm) {
         event.preventDefault();
@@ -354,6 +403,17 @@ export const careerModule = {
         const result = activeCareerFinance.terminateContract(terminateContract.dataset.financeTerminate, new Date().toISOString().slice(0, 10));
         if (!result.ok) window.alert("Não foi possível encerrar este contrato.");
         else { gameState.setCareer(result.career); render(); }
+        return;
+      }
+      const returnLoanButton = event.target.closest("[data-market-return-loan]");
+      if (returnLoanButton && activeCareerMarket) {
+        const player = activeMarketEngine?.getPlayer(returnLoanButton.dataset.marketReturnLoan);
+        if (!player || !window.confirm(`Registrar o retorno de ${player.name} ao seu clube?`)) return;
+        const result = activeCareerMarket.returnFromLoan(player.id, new Date().toISOString().slice(0, 10));
+        if (!result.ok) { window.alert("Não foi possível registrar o retorno do empréstimo."); return; }
+        activeCareerFinance?.refreshCareer(result.career);
+        gameState.setCareer(result.career);
+        render();
         return;
       }
       const marketTab = event.target.closest("[data-career-market-tab]");

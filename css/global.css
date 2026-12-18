@@ -51,3 +51,19 @@
 .finance-expense{color:#ffb29f}
 .finance-ledger li{flex-wrap:wrap}
 @media(max-width:390px){.finance-summary strong{font-size:12px}.finance-summary .finance-main strong{font-size:21px}}
+
+.market-actions{display:grid;gap:9px;margin:14px 0;padding-top:13px;border-top:1px solid #ffffff18}
+.market-actions>h3{margin:0;color:#dce9e1;font-size:14px}
+.market-action{border:1px solid #ffffff18;border-radius:11px;background:#0b1d17;overflow:hidden}
+.market-action>summary{padding:12px;color:#c9f36b;font-size:12px;font-weight:800;cursor:pointer}
+.market-action[open]{padding-bottom:10px}
+.market-operation-form{display:grid;gap:9px;padding:0 11px 4px}
+.market-operation-form label{display:grid;gap:5px;color:#c6d5cd;font-size:10px;font-weight:700}
+.market-operation-form input,.market-operation-form select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #ffffff25;border-radius:9px;background:#081712;color:#eef5f1;font:inherit;font-size:13px}
+.market-operation-form label small{color:#91a79a;font-size:9px;font-weight:400}
+.market-operation-form .primary-button:disabled{opacity:.45}
+.market-action>.career-muted{padding:0 11px}
+.market-operation-form .primary-button{width:100%}
+.market-panel .roster-candidate-list li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.market-panel .roster-candidate-list li>span{min-width:0}
+.market-panel .roster-candidate-list li button{flex-shrink:0;min-height:34px;padding:6px 8px;font-size:9px}
