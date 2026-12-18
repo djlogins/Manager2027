@@ -45,6 +45,13 @@ test("only selectable players are considered in team strength", () => {
 });
 
 
+test("clubes sem elenco cadastrado mantêm força neutra mesmo com atletas transferidos", () => {
+  const result = calculateTeamStrength("sao-paulo");
+  assert.equal(result.strength, DEFAULT_TEAM_STRENGTH);
+  assert.equal(result.playersUsed, 0);
+  assert.equal(result.source, "neutral-fallback");
+});
+
 test("all 12 Carioca clubs produce a valid XI strength breakdown", () => {
   for (const clubId of rosterEngine.listClubIds()) {
     const result = calculateTeamStrength(clubId);

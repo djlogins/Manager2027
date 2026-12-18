@@ -20,6 +20,7 @@ function validDate(value) {
 export function createPlayerMarketEngine(initialRosters = []) {
   const players = new Map();
   const clubs = new Set();
+  const rosterClubIds = new Set();
   const errors = [];
 
   // Registra primeiro todos os clubes para resolver destinos mesmo quando aparecem depois na lista.
@@ -273,6 +274,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
       return [...players.values()].filter(record => record.marketStatus === "pending-arrival" && record.destinationClubId === clubId).map(snapshot);
     },
     listClubIds() { return [...clubs]; },
+    hasRoster(clubId) { return rosterClubIds.has(clubId); },
     getValidationErrors() { return errors.map(error => ({ ...error })); },
     registerTransfer,
     registerLoan,
