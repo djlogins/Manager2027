@@ -1,5 +1,4 @@
 // Núcleo financeiro por carreira. Valores monetários em reais inteiros.
-// Os parâmetros iniciais vêm de perfis financeiros pesquisados; não há valores fictícios embutidos.
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -15,6 +14,11 @@ export function createClubFinance(initialState = {}) {
     balance: initialState.balance ?? null,
     transferBudget: initialState.transferBudget ?? null,
     wageBudgetMonthly: initialState.wageBudgetMonthly ?? null,
+    monthlyRevenueEstimate: initialState.monthlyRevenueEstimate ?? null,
+    monthlyExpenseEstimate: initialState.monthlyExpenseEstimate ?? null,
+    debtLevel: initialState.debtLevel ?? null,
+    dataQuality: initialState.dataQuality ?? null,
+    notes: initialState.notes ?? "",
     contracts: Array.isArray(initialState.contracts) ? clone(initialState.contracts) : [],
     ledger: Array.isArray(initialState.ledger) ? clone(initialState.ledger) : []
   };
@@ -75,6 +79,11 @@ export function createClubFinance(initialState = {}) {
       balance: state.balance,
       transferBudget: state.transferBudget,
       wageBudgetMonthly: state.wageBudgetMonthly,
+      monthlyRevenueEstimate: state.monthlyRevenueEstimate,
+      monthlyExpenseEstimate: state.monthlyExpenseEstimate,
+      debtLevel: state.debtLevel,
+      dataQuality: state.dataQuality,
+      notes: state.notes,
       monthlyWageBill,
       wageBudgetAvailable: validMoney(state.wageBudgetMonthly) ? state.wageBudgetMonthly - monthlyWageBill : null,
       configured: requireConfigured("balance", "transferBudget", "wageBudgetMonthly")

@@ -7,6 +7,8 @@ import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
 import { createPlayerMarketEngine } from "../../core/player-market-engine.js";
 import { createCareerMarket } from "../../core/career-market.js";
+import { createClubFinance } from "../../core/club-finance.js";
+import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
 
 function escapeHtml(value) {
@@ -31,13 +33,14 @@ export const careerModule = {
     function activateCareerWorld(career) {
       if (!career) return null;
       let savedCareer = career;
-      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1) {
+      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState) {
         // Migração segura: carreiras antigas recebem uma fotografia única ao serem abertas.
         savedCareer = {
           ...savedCareer,
           worldVersion: 1,
           rosterSnapshotAt: savedCareer.createdAt ?? new Date().toISOString(),
-          playerMarketState: playerMarketEngine.exportState()
+          playerMarketState: savedCareer.playerMarketState ?? playerMarketEngine.exportState(),
+          clubFinanceState: savedCareer.clubFinanceState ?? createClubFinance(getClubFinanceProfile(savedCareer.clubId) ?? { clubId: savedCareer.clubId }).exportState()
         };
         const migrated = storage.save(savedCareer);
         if (migrated.ok) savedCareer = migrated.career;
@@ -238,7 +241,8 @@ export const careerModule = {
         status: "created",
         worldVersion: 1,
         rosterSnapshotAt: new Date().toISOString(),
-        playerMarketState: playerMarketEngine.exportState()
+        playerMarketState: playerMarketEngine.exportState(),
+        clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState()
       };
       const result = storage.save(career);
       if (!result.ok) {
