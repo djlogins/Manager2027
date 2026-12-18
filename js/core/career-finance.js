@@ -64,7 +64,7 @@ export function createCareerFinance({ career, storage }) {
     const entries = [
       { type: "income", category: "monthly-revenue", amount: summary.monthlyRevenueEstimate, description: "Receitas mensais estimadas" },
       { type: "expense", category: "operating-costs", amount: summary.monthlyExpenseEstimate, description: "Despesas operacionais estimadas" },
-      { type: "expense", category: "wages", amount: summary.monthlyWageBill, description: "Folha salarial mensal" }
+      { type: "expense", category: "wages", amount: candidate.getWageBillForMonth(month), description: "Folha salarial mensal" }
     ].filter(entry => Number.isSafeInteger(entry.amount) && entry.amount > 0);
 
     for (const entry of entries) {

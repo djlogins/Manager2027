@@ -72,7 +72,7 @@ export function createClubFinance(initialState = {}) {
   }
 
   function getWageBillForMonth(month) {
-    if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(month)) return null;
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return null;
     const [year, monthNumber] = month.split("-").map(Number);
     const firstDay = `${month}-01`;
     const lastDay = new Date(Date.UTC(year, monthNumber, 0)).toISOString().slice(0, 10);
