@@ -20,7 +20,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/masculino/2024/462956",
     "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-b/2016/172110",
     "https://www.transfermarkt.com/gustavo-nunes/profil/spieler/1497928",
-    "https://www.minutelab.com.br/clubes/sampaio-correa-rj/profissional",
+    "https://minutelab.com.br/clubes/sampaio-correa-rj/profissional",
     "https://www.cbf.com.br/futebol-brasileiro/times/copa-do-brasil/profissional/2026/32387",
     "https://minutelab.com.br/clubes/sampaio-correa-rj/profissional",
     "https://classificacaogeral.com.br/clube/13115/sampaio-correa-rj",

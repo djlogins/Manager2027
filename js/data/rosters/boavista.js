@@ -9,10 +9,7 @@ export const boavistaRoster = Object.freeze({
   "bidSource": "https://bid.cbf.com.br/",
   "bidVerificationAsOf": null,
   "sources": [
-    "https://www.americafc.com.br/noticias/boavista-acerta-retorno-de-manu",
-    "https://www.pontepreta.com.br/noticias/futebol/felipe-di-mauro-e-reforco-para-2027",
     "https://www.transfermarkt.com.br/juan-batista/profil/spieler/1192881",
-    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-d/2026/777777",
     "https://www.transfermarkt.com.br/matheus-iacovelli/profil/spieler/744094",
     "https://www.sofascore.com/pt-pt/football/player/prates-rodrigues-junior-andre-fausto/1143546",
     "https://ahoradosul.com.br/conteudos/2026/11/25/xavante-anuncia-centroavante-revelado-na-base-do-atletico-mineiro/",
