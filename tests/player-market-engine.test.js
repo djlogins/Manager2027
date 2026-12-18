@@ -64,6 +64,9 @@ test("cadastro global deduplica transferências entre elencos e reconhece os clu
  assert.ok(engine.getSelectablePlayers("primavera").some(player=>player.id==="boavista-guilherme-lacerda"));
  assert.ok(engine.getSelectablePlayers("portuguesa-rj").some(player=>player.id==="botafogo-adriano-foguete"));
  assert.ok(engine.getClubRoster("vasco").some(player=>player.id==="vasco-walace-falcao"&&!player.selectable));
+ assert.ok(engine.getClubRoster("portuguesa-rj").some(player=>player.id==="botafogo-adriano-foguete"&&player.selectable));
+ assert.ok(engine.getClubRoster("madureira").some(player=>player.id==="portuguesa-rj-wallace-camilo"&&player.selectable));
+ assert.equal(engine.getClubRoster("madureira").some(player=>player.id==="madureira-robson-tosta"),false);
  assert.ok(engine.getClubRoster("bangu").some(player=>player.id==="vasco-walace-falcao"&&player.selectable));
 });
 

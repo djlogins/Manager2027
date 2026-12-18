@@ -31,46 +31,52 @@ export const clubsModule = {
       if (!root) return;
       const carioca = clubs.filter(club => club.competitionIds.includes("carioca-2027"));
       const paulista = clubs.filter(club => club.competitionIds.includes("paulista-a1-2027"));
+      const currentRoster = (clubId) => playerMarketEngine.getClubRoster(clubId);
       const summary = rosterEngine.getSquadSummary("vasco");
       const botafogoSummary = rosterEngine.getSquadSummary("botafogo-rj");
       const botafogoRosterData = rosterEngine.getRoster("botafogo-rj");
-      const botafogoSelectable = rosterEngine.getSelectablePlayers("botafogo-rj");
+      const botafogoCurrentRoster = currentRoster("botafogo-rj");
+      const botafogoSelectable = playerMarketEngine.getSelectablePlayers("botafogo-rj");
       const botafogoRated = botafogoSelectable.filter(player => Number.isInteger(player.overall));
-      const botafogoYouth = botafogoRosterData.players.filter(player => player.contractStatus === "youth");
+      const botafogoYouth = botafogoCurrentRoster.filter(player => player.contractStatus === "youth");
       const botafogoDepartures = botafogoRosterData.players.filter(player => player.contractStatus === "departed");
-      const botafogoLoaned = botafogoRosterData.players.filter(player => player.contractStatus === "loaned-out");
+      const botafogoLoaned = botafogoCurrentRoster.filter(player => player.rosterRole === "owner");
       const flamengoSummary = rosterEngine.getSquadSummary("flamengo");
       const flamengoRosterData = rosterEngine.getRoster("flamengo");
-      const flamengoSelectable = rosterEngine.getSelectablePlayers("flamengo");
-      const flamengoYouth = flamengoRosterData.players.filter(player => player.contractStatus === "youth");
+      const flamengoCurrentRoster = currentRoster("flamengo");
+      const flamengoSelectable = playerMarketEngine.getSelectablePlayers("flamengo");
+      const flamengoYouth = flamengoCurrentRoster.filter(player => player.contractStatus === "youth");
       const flamengoDepartures = flamengoRosterData.players.filter(player => player.contractStatus === "departed");
-      const flamengoLoaned = flamengoRosterData.players.filter(player => player.contractStatus === "loaned-out");
-      const flamengoRatedPlayers = flamengoRosterData.players.filter(player => Number.isInteger(player.overall));
+      const flamengoLoaned = flamengoCurrentRoster.filter(player => player.rosterRole === "owner");
+      const flamengoRatedPlayers = flamengoCurrentRoster.filter(player => Number.isInteger(player.overall));
       const fluminenseSummary = rosterEngine.getSquadSummary("fluminense");
       const fluminenseRosterData = rosterEngine.getRoster("fluminense");
-      const fluminenseSelectable = rosterEngine.getSelectablePlayers("fluminense");
+      const fluminenseCurrentRoster = currentRoster("fluminense");
+      const fluminenseSelectable = playerMarketEngine.getSelectablePlayers("fluminense");
       const fluminenseRated = fluminenseSelectable.filter(player => Number.isInteger(player.overall));
-      const fluminenseYouth = fluminenseRosterData.players.filter(player => player.contractStatus === "youth");
+      const fluminenseYouth = fluminenseCurrentRoster.filter(player => player.contractStatus === "youth");
       const fluminenseDepartures = fluminenseRosterData.players.filter(player => player.contractStatus === "departed");
-      const fluminenseLoaned = fluminenseRosterData.players.filter(player => player.contractStatus === "loaned-out");
+      const fluminenseLoaned = fluminenseCurrentRoster.filter(player => player.rosterRole === "owner");
       const americanoSummary = rosterEngine.getSquadSummary("americano");
       const americanoRosterData = rosterEngine.getRoster("americano");
-      const americanoSelectable = rosterEngine.getSelectablePlayers("americano");
+      const americanoCurrentRoster = currentRoster("americano");
+      const americanoSelectable = playerMarketEngine.getSelectablePlayers("americano");
       const americanoRated = americanoSelectable.filter(player => Number.isInteger(player.overall));
-      const americanoYouth = americanoRosterData.players.filter(player => player.squadCategory === "sub20" || player.squadCategory === "sub17");
+      const americanoYouth = americanoCurrentRoster.filter(player => player.squadCategory === "sub20" || player.squadCategory === "sub17");
       const americanoDepartures = americanoRosterData.players.filter(player => player.contractStatus === "departed");
-      const americanoLoaned = americanoRosterData.players.filter(player => player.contractStatus === "loaned-out");
-      const candidates = rosterEngine.getCandidates("vasco");
+      const americanoLoaned = americanoCurrentRoster.filter(player => player.rosterRole === "owner");
       const roster = rosterEngine.getRoster("vasco");
-      const youth = roster.players.filter(player => player.contractStatus === "youth");
-      const selectablePlayers = rosterEngine.getSelectablePlayers("vasco");
+      const vascoCurrentRoster = currentRoster("vasco");
+      const candidates = vascoCurrentRoster.filter(player => player.contractStatus === "candidate" && player.selectable);
+      const youth = vascoCurrentRoster.filter(player => player.contractStatus === "youth");
+      const selectablePlayers = playerMarketEngine.getSelectablePlayers("vasco");
       const ratedPlayers = selectablePlayers.filter(player => Number.isInteger(player.overall));
       const positionLabels = { GOL:"Goleiro", ZAG:"Zagueiro", LE:"Lateral-esquerdo", LD:"Lateral-direito", VOL:"Volante", MC:"Meio-campista", MEI:"Meia ofensivo", PE:"Ponta esquerda", PD:"Ponta direita", ATA:"Atacante", UNK:"Posição em conferência" };
       const statusLabels = { confirmed:"Permanência confirmada", candidate:"Situação em apuração", youth:"Jogador da base" };
       const departures = roster.players.filter(player => player.contractStatus === "departed");
-      const confirmed = roster.players.filter(player => player.contractStatus === "confirmed" && player.selectionStatus === "available");
-      const pendingArrivals = roster.players.filter(player => player.selectionStatus === "pending-arrival");
-      const loaned = roster.players.filter(player => player.contractStatus === "loaned-out");
+      const confirmed = vascoCurrentRoster.filter(player => player.contractStatus === "confirmed" && player.selectionStatus === "available");
+      const pendingArrivals = playerMarketEngine.getPendingArrivals("vasco");
+      const loaned = vascoCurrentRoster.filter(player => player.rosterRole === "owner");
       const qualityClubNames = {
         vasco:"Vasco", flamengo:"Flamengo", "botafogo-rj":"Botafogo", fluminense:"Fluminense",
         americano:"Americano", bangu:"Bangu", "volta-redonda":"Volta Redonda",
@@ -79,7 +85,17 @@ export const clubsModule = {
       };
       const qualityRows = rosterEngine.listClubIds().map(clubId => {
         const q = rosterEngine.getDataQualitySummary(clubId);
-        return { name: qualityClubNames[clubId] || clubId, ...q };
+        const current = currentRoster(clubId);
+        const selectable = playerMarketEngine.getSelectablePlayers(clubId);
+        return {
+          name: qualityClubNames[clubId] || clubId, ...q,
+          totalPlayers: current.length, selectableCount: selectable.length,
+          ratedCount: current.filter(player => Number.isInteger(player.overall)).length,
+          missingAgeCount: current.filter(player => player.age == null).length,
+          unknownPositionCount: current.filter(player => player.position === "UNK").length,
+          missingShirtNumberCount: current.filter(player => !Number.isInteger(player.shirtNumber)).length,
+          unverifiedRegistrationCount: current.filter(player => player.registrationStatus !== "verified").length
+        };
       });
       const qualityPanel = `<section class="system-panel">
         <div class="section-heading"><h2>Conferência da base de jogadores</h2></div>
@@ -128,7 +144,7 @@ export const clubsModule = {
         </details>
       </section>`;
       const clubList = (items) => items.map(club => {
-        const rosterCount = rosterEngine.getRoster(club.id)?.players.length ?? null;
+        const rosterCount = currentRoster(club.id).length;
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${rosterCount ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${rosterCount ? rosterCount + " nomes mapeados" : "Em breve"}</span></article>`;
       }).join("");
       const candidateList = candidates.map(player =>
@@ -165,8 +181,8 @@ export const clubsModule = {
             <p class="career-muted">Notas estimadas pelo modelo próprio do Manager2027, considerando posição, participação em 2026 e confiança da amostra. Potencial é separado da nota atual.</p>
             <ol class="roster-candidate-list">${botafogoRated.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall} • Potencial ${player.potential ?? "em avaliação"} • Confiança ${player.ratingAssessment?.confidence === "high" ? "alta" : player.ratingAssessment?.confidence === "medium" ? "média" : "baixa"}</small></li>`).join("")}</ol>
           </details>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${botafogoRosterData.players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${botafogoRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Fora da escalação 2027" : player.contractStatus === "youth" ? "Base em avaliação" : "Permanência em apuração"}</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${botafogoCurrentRoster.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${botafogoCurrentRoster.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Fora da escalação 2027" : player.contractStatus === "youth" ? "Base em avaliação" : "Permanência em apuração"}</small></li>`).join("")}</ol>
           </details>
           <p class="career-muted">A lista inclui atletas do profissional e jovens. Jogadores com minutagem insuficiente permanecem sem nota, em vez de receberem uma avaliação artificial. O mercado de 2027 ainda pode alterar bastante este elenco.</p>
         </section>
@@ -178,8 +194,8 @@ export const clubsModule = {
             <p class="career-muted">Notas provisórias do Manager2027, calculadas pelo modelo próprio de atributos. Potencial separado da capacidade atual; avaliações ainda serão ampliadas ao restante do elenco.</p>
             <ol class="roster-candidate-list">${flamengoRatedPlayers.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall} • Potencial ${player.potential ?? "em avaliação"} • Confiança ${player.ratingAssessment?.confidence === "high" ? "alta" : player.ratingAssessment?.confidence === "medium" ? "média" : "baixa"}</small></li>`).join("")}</ol>
           </details>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${flamengoRosterData.players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${flamengoRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Fora da escalação 2027" : player.contractStatus === "youth" ? "Base em avaliação" : "Situação em apuração"}</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${flamengoCurrentRoster.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${flamengoCurrentRoster.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Fora da escalação 2027" : player.contractStatus === "youth" ? "Base em avaliação" : "Situação em apuração"}</small></li>`).join("")}</ol>
           </details>
           <p class="career-muted">Dyogo Alves foi separado da escalação de 2027 após notícia de não renovação. Gusttavo está emprestado ao Estoril até junho de 2027. Allan e Matías Viña aparecem como retornos em avaliação. Pedro Henrique, Josmar, Léo Nannetti, Daniel Sales, Caio Joshua e Johnny Góes entram como jovens da base com níveis diferentes de experiência, sem receber avaliação geral antecipada.</p>
           <p class="career-muted">Referências: elenco principal de outubro de 2026 e notícias publicadas até 17/12/2026. Ainda não é uma confirmação definitiva de todos os vínculos para 2027.</p>
@@ -192,8 +208,8 @@ export const clubsModule = {
             <p class="career-muted">Notas estimadas pelo modelo próprio do Manager2027 com base em participação na Série A de 2026. Potencial separado da nota atual; avaliações de baixa amostra têm confiança reduzida.</p>
             <ol class="roster-candidate-list">${fluminenseRated.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall} • Potencial ${player.potential ?? "em avaliação"} • Confiança ${player.ratingAssessment?.confidence === "high" ? "alta" : player.ratingAssessment?.confidence === "medium" ? "média" : "baixa"}</small></li>`).join("")}</ol>
           </details>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${fluminenseRosterData.players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${fluminenseRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "youth" ? "Base em avaliação" : player.contractStatus === "confirmed" ? "Vínculo confirmado" : "Situação em apuração"}</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${fluminenseCurrentRoster.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${fluminenseCurrentRoster.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "youth" ? "Base em avaliação" : player.contractStatus === "confirmed" ? "Vínculo confirmado" : "Situação em apuração"}</small></li>`).join("")}</ol>
           </details>
           <p class="career-muted">A lista é preliminar, não uma confirmação de todos os contratos nem de registros no BID. Os jogadores retornando de empréstimo permanecem selecionáveis, mas identificados como candidatos. O BID segue informativo e não bloqueia a escalação.</p>
         </section>
@@ -214,59 +230,59 @@ export const clubsModule = {
           <div class="section-heading"><h2>Bangu • avaliações iniciais 2027</h2></div>
           <p><strong>${rosterEngine.getSquadSummary("bangu").selectableCount} jogadores disponíveis para escalação</strong>; ${rosterEngine.getSquadSummary("bangu").candidateCount} situações em apuração; ${rosterEngine.getSquadSummary("bangu").loanedOutCount} empréstimo ativo.</p>
           <p class="career-muted">Elenco anunciado para 2027, com avaliação inicial própria do Manager2027. Geral representa a capacidade atual; potencial é uma projeção separada. As notas são estimativas conservadoras, com confiança baixa quando faltam dados individuais completos. O empréstimo e a situação de vínculo continuam independentes da avaliação.</p>
-          <details class="match-entry"><summary>Ver avaliações iniciais do Bangu (${rosterEngine.getRoster("bangu").players.filter(player => Number.isInteger(player.overall)).length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("bangu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Emprestado; indisponível" : player.ratingConfidence === "medium" ? "Confiança média" : "Confiança baixa"}</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver avaliações iniciais do Bangu (${currentRoster("bangu").filter(player => Number.isInteger(player.overall)).length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("bangu").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Emprestado; indisponível" : player.ratingConfidence === "medium" ? "Confiança média" : "Confiança baixa"}</small></li>`).join("")}</ol>
           </details>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("bangu").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("bangu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Emprestado; indisponível" : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${currentRoster("bangu").length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("bangu").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Emprestado; indisponível" : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
           <div class="section-heading"><h2>Volta Redonda • avaliações iniciais 2027</h2></div>
           <p><strong>${rosterEngine.getSquadSummary("volta-redonda").selectableCount} jogadores disponíveis para escalação</strong>; ${rosterEngine.getSquadSummary("volta-redonda").playerCount} atletas no cadastro, entre vínculos confirmados e candidatos.</p>
           <p class="career-muted">Elenco atualizado com as movimentações divulgadas até dezembro de 2026. Geral representa a capacidade atual; potencial é uma projeção separada. As notas são avaliações próprias e conservadoras do Manager2027, com confiança baixa quando faltam dados individuais completos. BID permanece como verificação independente.</p>
-          <details class="match-entry"><summary>Ver avaliações iniciais do Volta Redonda (${rosterEngine.getRoster("volta-redonda").players.filter(player => Number.isInteger(player.overall)).length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("volta-redonda").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.ratingConfidence === "medium" ? "Confiança média" : "Confiança baixa"}</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver avaliações iniciais do Volta Redonda (${currentRoster("volta-redonda").filter(player => Number.isInteger(player.overall)).length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("volta-redonda").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.ratingConfidence === "medium" ? "Confiança média" : "Confiança baixa"}</small></li>`).join("")}</ol>
           </details>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("volta-redonda").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("volta-redonda").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${currentRoster("volta-redonda").length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("volta-redonda").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
           <div class="section-heading"><h2>Nova Iguaçu • avaliações iniciais 2027</h2></div>
-          <p><strong>${rosterEngine.getSelectablePlayers("nova-iguacu").length} jogadores disponíveis</strong>; ${rosterEngine.getRoster("nova-iguacu").players.filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. As notas são estimativas próprias e conservadoras; potencial não representa a força atual.</p>
-          <details class="match-entry"><summary>Ver avaliações e elenco completo (${rosterEngine.getRoster("nova-iguacu").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("nova-iguacu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Saída/indisponível" : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.squadCategory === "sub20" ? "Sub-20" : player.academyCategories?.includes("sub20") ? "Profissional • histórico Sub-20" : "Profissional"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
+          <p><strong>${playerMarketEngine.getSelectablePlayers("nova-iguacu").length} jogadores disponíveis</strong>; ${currentRoster("nova-iguacu").filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. As notas são estimativas próprias e conservadoras; potencial não representa a força atual.</p>
+          <details class="match-entry"><summary>Ver avaliações e elenco completo (${currentRoster("nova-iguacu").length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("nova-iguacu").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Saída/indisponível" : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.squadCategory === "sub20" ? "Sub-20" : player.academyCategories?.includes("sub20") ? "Profissional • histórico Sub-20" : "Profissional"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
           <div class="section-heading"><h2>Madureira • avaliações iniciais 2027</h2></div>
-          <p><strong>${rosterEngine.getSelectablePlayers("madureira").length} jogadores disponíveis</strong>; ${rosterEngine.getRoster("madureira").players.filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. As notas são estimativas próprias; potencial não representa a força atual.</p>
-          <details class="match-entry"><summary>Ver avaliações e elenco completo (${rosterEngine.getRoster("madureira").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("madureira").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Saída/indisponível" : player.contractStatus === "confirmed" ? "Contratação/permanência anunciada" : "Disponível; vínculo em apuração"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
+          <p><strong>${playerMarketEngine.getSelectablePlayers("madureira").length} jogadores disponíveis</strong>; ${currentRoster("madureira").filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. As notas são estimativas próprias; potencial não representa a força atual.</p>
+          <details class="match-entry"><summary>Ver avaliações e elenco completo (${currentRoster("madureira").length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("madureira").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Saída/indisponível" : player.contractStatus === "confirmed" ? "Contratação/permanência anunciada" : "Disponível; vínculo em apuração"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
           <div class="section-heading"><h2>Boavista • avaliações iniciais 2027</h2></div>
-          <p><strong>${rosterEngine.getSelectablePlayers("boavista").length} jogadores disponíveis para escalação</strong>; ${rosterEngine.getRoster("boavista").players.filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. Geral representa a capacidade atual; potencial é uma projeção separada.</p>
+          <p><strong>${playerMarketEngine.getSelectablePlayers("boavista").length} jogadores disponíveis para escalação</strong>; ${currentRoster("boavista").filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. Geral representa a capacidade atual; potencial é uma projeção separada.</p>
           <p class="career-muted">Elenco atualizado com as contratações e renovações anunciadas para 2027. As notas são avaliações próprias e conservadoras do Manager2027; atletas Sub-20 recebem notas compatíveis com a categoria, sem equiparar desempenho de base ao profissional. Empréstimos e BID permanecem independentes da avaliação.</p>
-          <details class="match-entry"><summary>Ver avaliações e elenco completo (${rosterEngine.getRoster("boavista").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("boavista").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.squadCategory === "sub20" ? "Sub-20" : player.academyCategories?.includes("sub20") ? "Profissional • histórico Sub-20" : "Profissional"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver avaliações e elenco completo (${currentRoster("boavista").length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("boavista").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.squadCategory === "sub20" ? "Sub-20" : player.academyCategories?.includes("sub20") ? "Profissional • histórico Sub-20" : "Profissional"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
           <div class="section-heading"><h2>Portuguesa-RJ • avaliações iniciais 2027</h2></div>
-          <p><strong>${rosterEngine.getSelectablePlayers("portuguesa-rj").length} jogadores disponíveis para escalação</strong>; ${rosterEngine.getRoster("portuguesa-rj").players.filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. Geral representa a capacidade atual; potencial é uma projeção separada.</p>
+          <p><strong>${playerMarketEngine.getSelectablePlayers("portuguesa-rj").length} jogadores disponíveis para escalação</strong>; ${currentRoster("portuguesa-rj").filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. Geral representa a capacidade atual; potencial é uma projeção separada.</p>
           <p class="career-muted">Portuguesa da Ilha do Governador. Elenco de 2026 revisado com as movimentações confirmadas para 2027, incluindo a chegada de Rodolfo e a saída de Patrick. As notas são avaliações próprias e conservadoras; BID e situação contratual permanecem independentes da avaliação.</p>
-          <details class="match-entry"><summary>Ver avaliações e elenco completo (${rosterEngine.getRoster("portuguesa-rj").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("portuguesa-rj").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver avaliações e elenco completo (${currentRoster("portuguesa-rj").length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("portuguesa-rj").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? (player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível") : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
           </details>
 <section class="system-panel">
           <div class="section-heading"><h2>Sampaio Corrêa-RJ • avaliações iniciais 2027</h2></div>
-          <p><strong>${rosterEngine.getSelectablePlayers("sampaio-correa-rj").length} jogadores disponíveis • ${rosterEngine.getSelectablePlayers("sampaio-correa-rj").filter(player => Number.isInteger(player.overall)).length} avaliados</strong> de ${rosterEngine.getRoster("sampaio-correa-rj").players.length} cadastrados; ${rosterEngine.getSquadSummary("sampaio-correa-rj").playerCount} vínculo(s) confirmado(s), ${rosterEngine.getSquadSummary("sampaio-correa-rj").candidateCount} candidato(s), ${rosterEngine.getSquadSummary("sampaio-correa-rj").loanedOutCount} empréstimo(s) e ${rosterEngine.getSquadSummary("sampaio-correa-rj").departedCount} saídas.</p>
+          <p><strong>${playerMarketEngine.getSelectablePlayers("sampaio-correa-rj").length} jogadores disponíveis • ${playerMarketEngine.getSelectablePlayers("sampaio-correa-rj").filter(player => Number.isInteger(player.overall)).length} avaliados</strong> de ${currentRoster("sampaio-correa-rj").length} cadastrados; ${rosterEngine.getSquadSummary("sampaio-correa-rj").playerCount} vínculo(s) confirmado(s), ${rosterEngine.getSquadSummary("sampaio-correa-rj").candidateCount} candidato(s), ${rosterEngine.getSquadSummary("sampaio-correa-rj").loanedOutCount} empréstimo(s) e ${rosterEngine.getSquadSummary("sampaio-correa-rj").departedCount} saídas.</p>
           <p class="career-muted">Elenco do Sampaio Corrêa de Saquarema (RJ), o Galinho da Serra. Avaliações iniciais próprias para 2027; overall representa o nível atual e potencial é uma projeção separada. Não se trata do Sampaio Corrêa do Maranhão.</p>
-          <details class="match-entry"><summary>Ver avaliações e situação individual (${rosterEngine.getRoster("sampaio-correa-rj").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("sampaio-correa-rj").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Overall ${Number.isInteger(player.overall) ? player.overall : "—"} • Potencial ${Number.isInteger(player.potential) ? player.potential : "—"} • ${player.selectionStatus === "available" ? "Disponível" : player.selectionStatus === "pending-arrival" ? "Chegada pendente" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"} • BID não conferido</small></li>`).join("")}</ol>
+          <details class="match-entry"><summary>Ver avaliações e situação individual (${currentRoster("sampaio-correa-rj").length} jogadores)</summary>
+            <ol class="roster-candidate-list">${currentRoster("sampaio-correa-rj").map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Overall ${Number.isInteger(player.overall) ? player.overall : "—"} • Potencial ${Number.isInteger(player.potential) ? player.potential : "—"} • ${player.selectionStatus === "available" ? "Disponível" : player.selectionStatus === "pending-arrival" ? "Chegada pendente" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Saída; indisponível"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"} • BID não conferido</small></li>`).join("")}</ol>
           </details>
         </section>
         <section class="system-panel">

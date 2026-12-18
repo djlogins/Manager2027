@@ -254,7 +254,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
         .filter(record => record.currentClubId === clubId || (record.ownershipClubId === clubId && record.movementType === "loan"))
         .map(record => {
           const rosterRole = record.currentClubId === clubId ? "current" : "owner";
-          return { ...snapshot(record), shirtNumber: record.shirtNumbersByClub[clubId] ?? record.player.shirtNumber ?? null, selectionStatus: rosterRole === "current" ? "available" : "unavailable", rosterRole, selectable: rosterRole === "current" };
+          return { ...snapshot(record), shirtNumber: Object.prototype.hasOwnProperty.call(record.shirtNumbersByClub, clubId) ? record.shirtNumbersByClub[clubId] : null, selectionStatus: rosterRole === "current" ? "available" : "unavailable", rosterRole, selectable: rosterRole === "current" };
         });
     },
     getSelectablePlayers(clubId) {
