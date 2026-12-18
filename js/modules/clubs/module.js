@@ -172,11 +172,14 @@ export const clubsModule = {
           <p class="career-muted">Rhayan permanece na categoria Sub-20, com histórico preservado. Cláudio de Souza Raul Militão mantém histórico de formação Sub-20 e categoria profissional. BID não verificado não impede a escalação dos jogadores disponíveis.</p>
         </section>
         <section class="system-panel">
-          <div class="section-heading"><h2>Bangu • elenco anunciado para 2027</h2></div>
-          <p><strong>${rosterEngine.getSquadSummary("bangu").selectableCount} jogadores cadastrados</strong>; posições e idades pendentes permanecem sinalizadas.</p>
-          <p class="career-muted">Baseada no elenco divulgado em novembro de 2026 para a temporada 2027. Todos permanecem como candidatos até a conferência dos vínculos e do BID. Não foram aproveitados automaticamente os nomes de elencos antigos de 2026.</p>
-          <details class="match-entry"><summary>Ver elenco anunciado do Bangu (${rosterEngine.getRoster("bangu").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("bangu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Situação em apuração</small></li>`).join("")}</ol>
+          <div class="section-heading"><h2>Bangu • avaliações iniciais 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("bangu").selectableCount} jogadores disponíveis para escalação</strong>; ${rosterEngine.getSquadSummary("bangu").candidateCount} situações em apuração; ${rosterEngine.getSquadSummary("bangu").loanedOutCount} empréstimo ativo.</p>
+          <p class="career-muted">Elenco anunciado para 2027, com avaliação inicial própria do Manager2027. Geral representa a capacidade atual; potencial é uma projeção separada. As notas são estimativas conservadoras, com confiança baixa quando faltam dados individuais completos. O empréstimo e a situação de vínculo continuam independentes da avaliação.</p>
+          <details class="match-entry"><summary>Ver avaliações iniciais do Bangu (${rosterEngine.getRoster("bangu").players.filter(player => Number.isInteger(player.overall)).length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("bangu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Emprestado; indisponível" : player.ratingConfidence === "medium" ? "Confiança média" : "Confiança baixa"}</small></li>`).join("")}</ol>
+          </details>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("bangu").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("bangu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.selectionStatus === "unavailable" ? "Emprestado; indisponível" : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
