@@ -361,7 +361,7 @@ export const boavistaRoster = Object.freeze({
     "name": "Cassiano",
     "age": 25,
     "position": "ATA",
-    "overall": null,
+    "overall": 72,
     "potential": null,
     "shirtNumber": 57,
     "status": "legacy",
@@ -371,7 +371,10 @@ export const boavistaRoster = Object.freeze({
     "bid": null,
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "ratingConfidence": "medium",
+    "ratingSource": "https://www.ogol.com.br/jogador/cassiano/879229",
+    "ratingBasis": "Avaliação multiciclo: em 2026, América-RN e Santa Cruz somaram 37 jogos, 2.283 minutos, 7 gols e 3 assistências; em 2024/25, pelo CSKA 1948, 38 jogos e 7 assistências; em 2023/24, 28 jogos e 7 gols pelo Chernomorets Balchik; em 2022/23, 28 jogos e 2 gols no São Lourenço do Douro. Histórico inclui Portugal e Bulgária. Nota própria ponderando produção recente, continuidade e nível das competições."
   },
   {
     "id": "boavista-matheus-iacovelli",
@@ -503,7 +506,7 @@ export const boavistaRoster = Object.freeze({
     "name": "Júnior Fialho",
     "age": 28,
     "position": "ATA",
-    "overall": null,
+    "overall": 70,
     "potential": null,
     "shirtNumber": 62,
     "status": "legacy",
@@ -513,7 +516,10 @@ export const boavistaRoster = Object.freeze({
     "bid": null,
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "ratingConfidence": "medium",
+    "ratingSource": "https://www.ogol.com.br/jogador/junior-fialho/717670?edicao_id=150061",
+    "ratingBasis": "Avaliação multiciclo: 2026 — 20 jogos, 2 gols e 1 assistência somando Boavista, Betim e Retrô; 2025 — 32 jogos; 2024 — 24 jogos e 4 gols, incluindo passagem pelo Cong An Nhan Dan do Vietnã; 2023 — 11 jogos e 3 gols; 2022 — 28 jogos e 7 gols. Histórico de participação regular em diferentes clubes e competições. Nota própria conservadora, ponderando produção, regularidade e nível competitivo."
   },
   {
     "id": "boavista-bere",

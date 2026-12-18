@@ -403,7 +403,7 @@ export const madureiraRoster = Object.freeze({
     "name": "Vinicius Balotelli",
     "age": 28,
     "position": "ATA",
-    "overall": 67,
+    "overall": null,
     "potential": null,
     "shirtNumber": 58,
     "status": "legacy",
@@ -414,10 +414,7 @@ export const madureiraRoster = Object.freeze({
     "note": "Vinicius Dias de Novais; disputou 11 partidas pelo profissional da Madureira em 2026, com 530 minutos e 1 gol.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned",
-    "fullName": "Vinicius Dias de Novais",
-    "ratingConfidence": "medium",
-    "ratingSource": "https://www.fotmob.com/en-GB/players/1614731/vinicius-balotelli",
-    "ratingBasis": "Avaliação multiciclo: em 2026 pelo Madureira, 11 jogos, 530 minutos e 1 gol; em 2025 pelo River-PI, 8 jogos e 1 gol; em 2024, passagens por Hercílio Luz e Uberlândia somaram 15 jogos e 1 gol. Histórico anterior inclui Resende (2022/23), Cascavel e Santa Cruz (2021), além de Rio Branco (2020). Nota própria conservadora, considerando a sequência de temporadas, a variedade de clubes e a minutagem recente moderada."
+    "fullName": "Vinicius Dias de Novais"
   },
   {
     "id": "madureira-everton",
