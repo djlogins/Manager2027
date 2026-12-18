@@ -183,11 +183,14 @@ export const clubsModule = {
           </details>
         </section>
 <section class="system-panel">
-          <div class="section-heading"><h2>Volta Redonda • base preliminar 2027</h2></div>
-          <p><strong>${rosterEngine.getSquadSummary("volta-redonda").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("volta-redonda").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("volta-redonda").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("volta-redonda").loanedOutCount} empréstimo(s).</p>
-          <p class="career-muted">Baseada no elenco atualizado pelo ge em 10/12/2026, com contratações, renovações e saídas. Situações contratuais listadas pelo clube/imprensa para 2027 foram marcadas como confirmadas; atletas da base de trabalho sem confirmação individual permanecem como candidatos.</p>
+          <div class="section-heading"><h2>Volta Redonda • avaliações iniciais 2027</h2></div>
+          <p><strong>${rosterEngine.getSquadSummary("volta-redonda").selectableCount} jogadores disponíveis para escalação</strong>; ${rosterEngine.getSquadSummary("volta-redonda").playerCount} atletas no cadastro, entre vínculos confirmados e candidatos.</p>
+          <p class="career-muted">Elenco atualizado com as movimentações divulgadas até dezembro de 2026. Geral representa a capacidade atual; potencial é uma projeção separada. As notas são avaliações próprias e conservadoras do Manager2027, com confiança baixa quando faltam dados individuais completos. BID permanece como verificação independente.</p>
+          <details class="match-entry"><summary>Ver avaliações iniciais do Volta Redonda (${rosterEngine.getRoster("volta-redonda").players.filter(player => Number.isInteger(player.overall)).length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("volta-redonda").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.ratingConfidence === "medium" ? "Confiança média" : "Confiança baixa"}</small></li>`).join("")}</ol>
+          </details>
           <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("volta-redonda").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("volta-redonda").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("volta-redonda").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">

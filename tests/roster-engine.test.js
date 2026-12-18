@@ -427,7 +427,9 @@ test("Volta Redonda 2027 preliminary roster validates and separates availability
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-juninho-ramos").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-ygor-catatau").contractStatus,"confirmed");
- assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,15);
+ assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,31);
+  assert.ok(e.getRoster("volta-redonda").players.every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)&&p.potential>=p.overall));
+  assert.equal(e.getSelectablePlayers("volta-redonda").filter(p=>Number.isInteger(p.overall)).length,31);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-bruno-barra").age,40);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-bruno-barra").overall,71);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-pato-nunez").overall,66);
@@ -537,7 +539,9 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
 
 test("clubs screen renders all eight Carioca clubs with roster data",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
- assert.match(root.innerHTML,/Volta Redonda • base preliminar 2027/);
+ assert.match(root.innerHTML,/Volta Redonda • avaliações iniciais 2027/);
+  assert.match(root.innerHTML,/Ver avaliações iniciais do Volta Redonda \\(31 jogadores\\)/);
+  assert.match(root.innerHTML,/Ver elenco e situação individual \\(31 jogadores\\)/);
  assert.match(root.innerHTML,/Nova Iguaçu • base preliminar 2027/);
  assert.match(root.innerHTML,/Madureira • base preliminar 2027/);
  assert.match(root.innerHTML,/Boavista • base preliminar 2027/);
