@@ -2,9 +2,21 @@
 // Situação de BID não conferida; nomes e posições refletem o anúncio público disponível.
 export const banguRoster = Object.freeze({
   clubId: "bangu", asOf: "2026-12-17", snapshotType: "2027-announced-squad",
-  note: "Elenco anunciado para 2027, com ajustes de empréstimos já confirmados. Atletas sem confirmação individual de vínculo permanecem como candidatos; idades não publicadas foram mantidas como null.",
+  note: "Elenco anunciado para 2027, com ajustes de empréstimos já confirmados. Atletas sem confirmação individual de vínculo permanecem como candidatos; idades sem confirmação direta foram marcadas como estimadas.",
   marketStatusAsOf: "2026-12-17", bidSource: "https://bid.cbf.com.br/", bidVerificationAsOf: null,
   sources: [
+    "https://www.maricarj.com.br/noticias-de-marica/destaques-do-carioca-reforcam-o-marica-f-c-para-a-temporada/",
+    "https://www.transfermarkt.com.br/kauan-guilherme/profil/spieler/1124552",
+    "https://static.superplacar.com.br/jogador/67459/dioguinho/",
+    "https://www.365scores.com/pt-br/football/player/dioguinho-230935",
+    "https://www.transfermarkt.com.br/digao/profil/spieler/742130",
+    "https://www.fferj.com.br/noticias/luizinho-e-anunciado-pelo-bangu",
+    "https://www.fferj.com.br/noticias/volante-do-atletico-mg-vai-disputar-o-estadual-pelo-bangu",
+    "https://www.fferj.com.br/noticias/alvirrubro-divulga-pacotao-de-jogadores",
+    "https://sporradar.com/pt/team/bangu/squad",
+    "https://rodadadofut.com.br/time/bangu",
+    "https://www.ferj360.com.br/carioca/uploads/sumula_fechada_12208_3587.pdf",
+    "https://www.fferj.com.br/noticias/bangu-apresenta-o-elenco-para-2027",
     "https://soccersportsrio.wordpress.com/2026/11/18/com-tecnico-flavio-tinoco-a-frente-bangu-divulga-elenco-profissional-para-a-disputa-do-campeonato-carioca/",
     "https://minutelab.com.br/clubes/bangu-rj/profissional",
     "https://bid.cbf.com.br/",
@@ -16,28 +28,32 @@ export const banguRoster = Object.freeze({
   {
     "id": "bangu-leandro",
     "name": "Leandro",
-    "age": null,
+    "age": 28,
     "position": "GOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 50,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "estimated",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-pedro-henrique",
     "name": "Pedro Henrique",
-    "age": null,
+    "age": 22,
     "position": "GOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 51,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "estimated",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-eduardo-jose",
@@ -45,25 +61,29 @@ export const banguRoster = Object.freeze({
     "age": 21,
     "position": "GOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 52,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-dudu",
     "name": "Dudu",
-    "age": null,
+    "age": 26,
     "position": "LD",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 2,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "official"
   },
   {
     "id": "bangu-betao",
@@ -71,12 +91,14 @@ export const banguRoster = Object.freeze({
     "age": 27,
     "position": "LD",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 53,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-ricardo-sena",
@@ -84,51 +106,59 @@ export const banguRoster = Object.freeze({
     "age": 34,
     "position": "LE",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 16,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "official"
   },
   {
     "id": "bangu-digao",
     "name": "Digão",
-    "age": null,
+    "age": 30,
     "position": "LE",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 54,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-hugo",
     "name": "Hugo",
-    "age": null,
+    "age": 27,
     "position": "ZAG",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 55,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "estimated",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-patrick",
     "name": "Patrick",
-    "age": null,
+    "age": 25,
     "position": "ZAG",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 4,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "official"
   },
   {
     "id": "bangu-kawan-thomaz",
@@ -136,12 +166,14 @@ export const banguRoster = Object.freeze({
     "age": 23,
     "position": "ZAG",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 56,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-walace-falcao",
@@ -149,12 +181,14 @@ export const banguRoster = Object.freeze({
     "age": 21,
     "position": "ZAG",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 57,
     "status": "legacy",
     "contractStatus": "confirmed",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Empréstimo do Vasco ao Bangu oficializado até setembro de 2027; cadastro individual no BID ainda não conferido."
+    "note": "Empréstimo do Vasco ao Bangu oficializado até setembro de 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-edmario",
@@ -162,51 +196,59 @@ export const banguRoster = Object.freeze({
     "age": 38,
     "position": "ZAG",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 58,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-dioguinho",
     "name": "Dioguinho",
-    "age": null,
+    "age": 25,
     "position": "VOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 14,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "official"
   },
   {
     "id": "bangu-dudu-bizoni",
     "name": "Dudu Bizoni",
-    "age": null,
+    "age": 26,
     "position": "VOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 59,
     "status": "legacy",
     "contractStatus": "loaned-out",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Emprestado pelo Bangu ao Humaitá para a temporada 2027; não disponível no elenco do Bangu durante o empréstimo."
+    "note": "Emprestado pelo Bangu ao Humaitá para a temporada 2027; não disponível no elenco do Bangu durante o empréstimo.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-kauan-guilherme",
     "name": "Kauan Guilherme",
-    "age": null,
+    "age": 21,
     "position": "VOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 22,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "official"
   },
   {
     "id": "bangu-matheus-lira",
@@ -214,12 +256,14 @@ export const banguRoster = Object.freeze({
     "age": 28,
     "position": "VOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 60,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-henrique-silva",
@@ -227,12 +271,14 @@ export const banguRoster = Object.freeze({
     "age": 32,
     "position": "VOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 61,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-marcao",
@@ -240,12 +286,14 @@ export const banguRoster = Object.freeze({
     "age": 21,
     "position": "VOL",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 62,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-carlos-bahia",
@@ -253,25 +301,29 @@ export const banguRoster = Object.freeze({
     "age": 22,
     "position": "MC",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 63,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-luizinho",
     "name": "Luizinho",
-    "age": null,
+    "age": 30,
     "position": "MEI",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 17,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "official"
   },
   {
     "id": "bangu-bruno-mota",
@@ -279,12 +331,14 @@ export const banguRoster = Object.freeze({
     "age": 31,
     "position": "MC",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 64,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-canhota",
@@ -292,12 +346,14 @@ export const banguRoster = Object.freeze({
     "age": 24,
     "position": "MEI",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 65,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-felipe-augusto",
@@ -305,12 +361,14 @@ export const banguRoster = Object.freeze({
     "age": 31,
     "position": "ATA",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 66,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-rhyan",
@@ -318,12 +376,14 @@ export const banguRoster = Object.freeze({
     "age": 25,
     "position": "ATA",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 67,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-vitinho",
@@ -331,12 +391,14 @@ export const banguRoster = Object.freeze({
     "age": 24,
     "position": "ATA",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 68,
     "status": "legacy",
     "contractStatus": "confirmed",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Empréstimo do Nacional-AM ao Bangu anunciado para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Empréstimo do Nacional-AM ao Bangu anunciado para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "assigned"
   },
   {
     "id": "bangu-sibito",
@@ -344,12 +406,14 @@ export const banguRoster = Object.freeze({
     "age": 29,
     "position": "ATA",
     "overall": null,
-    "shirtNumber": null,
+    "shirtNumber": 11,
     "status": "legacy",
     "contractStatus": "candidate",
     "registrationStatus": "unverified",
     "bid": null,
-    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido."
+    "note": "Integrante do elenco divulgado pelo clube para 2027; cadastro individual no BID ainda não conferido.",
+    "ageConfidence": "verified",
+    "shirtNumberSource": "official"
   }
 ]
 });

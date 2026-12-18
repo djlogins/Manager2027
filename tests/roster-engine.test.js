@@ -634,3 +634,22 @@ test("Americano roster has complete unique shirt numbers and ages with confidenc
  assert.equal(e.getPlayer("americano","americano-valdeci-inacio-de-oliveira-filho").shirtNumber,1);
  assert.equal(e.getPlayer("americano","americano-vitinho-santana").ageConfidence,"estimated");
 });
+
+
+test("Bangu roster has complete unique shirt numbers and age confidence",()=>{
+ const e=createRosterEngine([banguRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("bangu").players;
+ assert.equal(players.length,26);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,26);
+ assert.equal(players.filter(p=>p.ageConfidence==="verified").length,23);
+ assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,3);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,7);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,19);
+ assert.equal(e.getPlayer("bangu","bangu-dudu").shirtNumber,2);
+ assert.equal(e.getPlayer("bangu","bangu-sibito").shirtNumber,11);
+ assert.equal(e.getPlayer("bangu","bangu-dudu-bizoni").age,26);
+ assert.equal(e.getPlayer("bangu","bangu-dudu-bizoni").selectionStatus,"unavailable");
+});
