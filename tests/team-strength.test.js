@@ -19,9 +19,14 @@ test("calculates a deterministic strength from the best available positional XI"
 });
 
 test("unrated players use a visible neutral baseline and teams without rosters keep the fallback", () => {
-  const bangu = calculateTeamStrength("bangu");
-  assert.equal(bangu.strength, DEFAULT_TEAM_STRENGTH);
-  assert.equal(bangu.estimatedPlayers, 11);
+  const neutralRoster = {
+    getSelectablePlayers: () => Array.from({ length: 11 }, (_, index) => ({
+      id: `unrated-${index}`, position: "MC", overall: null
+    }))
+  };
+  const unrated = calculateTeamStrength("unrated-test", neutralRoster);
+  assert.equal(unrated.strength, DEFAULT_TEAM_STRENGTH);
+  assert.equal(unrated.estimatedPlayers, 11);
   const paulista = calculateTeamStrength("palmeiras");
   assert.equal(paulista.strength, DEFAULT_TEAM_STRENGTH);
   assert.equal(paulista.source, "neutral-fallback");

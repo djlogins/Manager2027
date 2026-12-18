@@ -413,8 +413,9 @@ test("clubs screen renders Americano and Bangu preliminary squads",()=>{
  assert.match(root.innerHTML,/Americano • base preliminar 2027/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(42 jogadores\)/);
  assert.match(root.innerHTML,/Ver avaliações iniciais do Americano \(42 jogadores\)/);
- assert.match(root.innerHTML,/Bangu • elenco anunciado para 2027/);
- assert.match(root.innerHTML,/Ver elenco anunciado do Bangu \(26 jogadores\)/);
+ assert.match(root.innerHTML,/Bangu • avaliações iniciais 2027/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Bangu \(26 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(26 jogadores\)/);
 });
 
 test("Volta Redonda 2027 preliminary roster validates and separates availability from BID",()=>{
