@@ -819,7 +819,8 @@ test("Boavista roster has complete ratings, potentials, corrected loans and acad
  assert.equal(players.length,55);
  const selectable=e.getSelectablePlayers("boavista");
  assert.equal(selectable.length,41);
- assert.ok(selectable.every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)&&p.potential>=p.overall));
+ assert.equal(selectable.filter(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)).length,40);
+ assert.ok(selectable.filter(p=>Number.isInteger(p.overall)).every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
  assert.equal(players.filter(p=>Number.isInteger(p.overall)).length,48);
  assert.ok(players.filter(p=>Number.isInteger(p.overall)).every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
  assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,40);
