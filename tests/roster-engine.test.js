@@ -359,7 +359,7 @@ test("Americano 2027 candidate pool includes 2026 professionals and announced re
  assert.equal(e.getSelectablePlayers("americano").length,42);
  assert.equal(e.getSquadSummary("americano").candidateCount,39);
  assert.equal(e.getSquadSummary("americano").playerCount,3);
- assert.equal(e.getSquadSummary("americano").ratedPlayerCount,25);
+ assert.equal(e.getSquadSummary("americano").ratedPlayerCount,42);
  for (const id of ["americano-pedro-henrique-malacarne-zanette","americano-ifeanyi-valentine-onwudiwe","americano-michel-celestino-pires-chaves"]) {
   assert.equal(e.getPlayer("americano",id).contractStatus,"confirmed");
  }
@@ -370,6 +370,27 @@ test("Americano 2027 candidate pool includes 2026 professionals and announced re
  assert.equal(e.getPlayer("americano","americano-fernando-costa").position,"GOL");
  assert.equal(e.getPlayer("americano","americano-vitinho-santana").position,"LD");
  assert.equal(e.getPlayer("americano","americano-vitinho-santana").age,25);
+});
+test("Americano ratings cover the candidate pool and preserve academy history",()=>{
+ const e=createRosterEngine([americanoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getSquadSummary("americano").ratedPlayerCount,42);
+ assert.equal(e.getPlayersBySquadCategory("americano","sub20").length,1);
+ assert.equal(e.getPlayersBySquadCategory("americano","professional").length,41);
+ const rhayan=e.getPlayer("americano","americano-rhayan-dos-santos-hilario-de-oliveira");
+ assert.equal(rhayan.overall,63);
+ assert.equal(rhayan.potential,77);
+ assert.equal(rhayan.squadCategory,"sub20");
+ assert.deepEqual(rhayan.academyCategories,["sub20"]);
+ const claudio=e.getPlayer("americano","americano-claudio-de-souza-raul-militao");
+ assert.equal(claudio.squadCategory,"professional");
+ assert.deepEqual(claudio.academyCategories,["sub20"]);
+ for(const p of e.getSelectablePlayers("americano")){
+  assert.ok(Number.isInteger(p.overall),p.id);
+  assert.ok(Number.isInteger(p.potential),p.id);
+  assert.ok(p.potential>=p.overall,p.id);
+  assert.match(p.ratingSource,/^https?:\/\//,p.id);
+ }
 });
 test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  const e=createRosterEngine([banguRoster]);

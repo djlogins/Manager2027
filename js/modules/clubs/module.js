@@ -52,6 +52,13 @@ export const clubsModule = {
       const fluminenseYouth = fluminenseRosterData.players.filter(player => player.contractStatus === "youth");
       const fluminenseDepartures = fluminenseRosterData.players.filter(player => player.contractStatus === "departed");
       const fluminenseLoaned = fluminenseRosterData.players.filter(player => player.contractStatus === "loaned-out");
+      const americanoSummary = rosterEngine.getSquadSummary("americano");
+      const americanoRosterData = rosterEngine.getRoster("americano");
+      const americanoSelectable = rosterEngine.getSelectablePlayers("americano");
+      const americanoRated = americanoSelectable.filter(player => Number.isInteger(player.overall));
+      const americanoYouth = americanoRosterData.players.filter(player => player.squadCategory === "sub20" || player.squadCategory === "sub17");
+      const americanoDepartures = americanoRosterData.players.filter(player => player.contractStatus === "departed");
+      const americanoLoaned = americanoRosterData.players.filter(player => player.contractStatus === "loaned-out");
       const candidates = rosterEngine.getCandidates("vasco");
       const roster = rosterEngine.getRoster("vasco");
       const youth = roster.players.filter(player => player.contractStatus === "youth");
@@ -154,11 +161,15 @@ export const clubsModule = {
 
         <section class="system-panel">
           <div class="section-heading"><h2>Americano • base preliminar 2027</h2></div>
-          <p><strong>${rosterEngine.getSquadSummary("americano").selectableCount} jogadores na base de trabalho</strong>; todos classificados como candidatos até conferência individual.</p>
-          <p class="career-muted">A lista reúne atletas que atuaram pelo profissional em 2026 e os 11 reforços anunciados em dezembro para o Carioca 2027. Atuação em 2026 não comprova permanência; os reforços anunciados também aguardam conferência documental. Nenhum atleta recebeu nota geral sem avaliação suficiente.</p>
-          <details class="match-entry"><summary>Ver elenco preliminar do Americano (${rosterEngine.getRoster("americano").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("americano").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • Situação em apuração</small></li>`).join("")}</ol>
+          <p><strong>${americanoSummary.selectableCount} jogadores disponíveis na base</strong>; <strong>${americanoSummary.playerCount} permanências/contratações confirmadas</strong>; <strong>${americanoSummary.candidateCount} situações em apuração</strong>; <strong>${americanoYouth.length} atleta(s) Sub-20/Sub-17</strong>; <strong>${americanoDepartures.length} saídas</strong> e <strong>${americanoLoaned.length} empréstimo(s)</strong>.</p>
+          <p class="career-muted">Levantamento atualizado em 18/12/2026: elenco profissional de 2026, renovações e 15 reforços anunciados para 2027. Atuação em 2026 ou anúncio de contratação não substituem confirmação individual do vínculo nem registro no BID. A avaliação geral é uma estimativa inicial do Manager2027; potencial separado da capacidade atual.</p>
+          <details class="match-entry"><summary>Ver avaliações iniciais do Americano (${americanoRated.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${americanoRated.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall} • Potencial ${player.potential ?? "em avaliação"} • Confiança ${player.ratingConfidence === "medium" ? "média" : player.ratingConfidence === "high" ? "alta" : "baixa"}</small></li>`).join("")}</ol>
           </details>
+          <details class="match-entry"><summary>Ver elenco e situação individual (${americanoRosterData.players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${americanoRosterData.players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.squadCategory === "sub20" ? "Sub-20" : player.contractStatus === "confirmed" ? "Permanência/contratação confirmada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : player.contractStatus === "departed" ? "Saída; indisponível" : "Situação em apuração"}</small></li>`).join("")}</ol>
+          </details>
+          <p class="career-muted">Rhayan permanece na categoria Sub-20, com histórico preservado. Cláudio de Souza Raul Militão mantém histórico de formação Sub-20 e categoria profissional. BID não verificado não impede a escalação dos jogadores disponíveis.</p>
         </section>
         <section class="system-panel">
           <div class="section-heading"><h2>Bangu • elenco anunciado para 2027</h2></div>

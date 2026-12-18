@@ -2,9 +2,9 @@
 // Os atletas do grupo de 2026 são candidatos históricos; reforços anunciados em dezembro/2026
 // são candidatos de mercado. Nenhum registro no BID foi presumido.
 export const americanoRoster = Object.freeze({
-  clubId: "americano", asOf: "2026-12-17", snapshotType: "2026-squad-plus-2027-announced-recruits",
+  clubId: "americano", asOf: "2026-12-18", snapshotType: "2026-squad-plus-2027-announced-recruits",
   note: "Base de trabalho para 2027. Atuação em 2026 ou anúncio de contratação não substituem confirmação contratual individual nem registro no BID.",
-  marketStatusAsOf: "2026-12-17", bidSource: "https://bid.cbf.com.br/", bidVerificationAsOf: null,
+  marketStatusAsOf: "2026-12-18", bidSource: "https://bid.cbf.com.br/", bidVerificationAsOf: null,
   sources: [
     "https://www.livesoccertv.com/pt/player/mateus/378672/",
     "https://www.gfesporte.com.br/noticias/futebol/rhayan-zagueiro-de-19-anos-defende-o-americano-na-ta-a-santos-dumont-sub-20/29930",
@@ -40,7 +40,12 @@ export const americanoRoster = Object.freeze({
     "https://ge.globo.com/google/amp/rj/serra-lagos-norte/noticia/2026/12/03/americano-rj-anuncia-pacotao-com-11-reforcos-para-o-campeonato-carioca.ghtml",
     "https://fferj.com.br/clubes/americano-fc",
     "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
-    "https://bid.cbf.com.br/"
+    "https://bid.cbf.com.br/",
+    "https://minutelab.com.br/jogadores/rhayan-dos-santos-hilario-de-oliveira-54bba6",
+    "https://minutelab.com.br/jogadores/claudio-de-souza-raul-militao-9c533e",
+    "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "https://www.gfesporte.com.br/noticias/futebol/americano-acerta-a-contrata-o-do-atacante-andrey-dias-para-a-temporada-de-2027/",
+    "https://www.ocuriosodofutebol.com.br/2026/12/lucas-bessa-americano-reforco-campeonato-carioca-2027.html"
   ],
   players: [
   {
@@ -59,7 +64,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Renovação para 2027 anunciada pelo clube; cadastro individual no BID ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 70
   },
   {
     "id": "americano-valdeci-inacio-de-oliveira-filho",
@@ -77,7 +83,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 67
   },
   {
     "id": "americano-ifeanyi-valentine-onwudiwe",
@@ -95,7 +102,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Renovação para 2027 anunciada pelo clube; cadastro individual no BID ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 74
   },
   {
     "id": "americano-ricardo-alexandre-ribeiro-de-souza-junior",
@@ -113,7 +121,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 72
   },
   {
     "id": "americano-sanderson-cardoso-francisco",
@@ -131,7 +140,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 69
   },
   {
     "id": "americano-guilherme-figueiredo-gomes",
@@ -149,7 +159,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 70
   },
   {
     "id": "americano-marcio-alexandre-pereira-da-costa",
@@ -167,7 +178,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 70
   },
   {
     "id": "americano-marcelo-costa-olegario",
@@ -185,7 +197,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 69
   },
   {
     "id": "americano-andre-ricardo-de-oliveira-santos",
@@ -203,7 +216,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 68
   },
   {
     "id": "americano-ruan-de-sousa-rosario",
@@ -221,7 +235,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 67
   },
   {
     "id": "americano-michael-rangel-dos-santos",
@@ -239,14 +254,15 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 68
   },
   {
     "id": "americano-rhayan-dos-santos-hilario-de-oliveira",
     "name": "Rhayan dos Santos Hilário de Oliveira",
     "age": 20,
     "position": "ZAG",
-    "overall": null,
+    "overall": 63,
     "shirtNumber": 4,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -254,7 +270,15 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 77,
+    "ratingConfidence": "low",
+    "ratingSource": "https://minutelab.com.br/jogadores/rhayan-dos-santos-hilario-de-oliveira-54bba6",
+    "ratingBasis": "12 partidas em 2026, 1.050 minutos e 4 gols entre Sub-20 e profissional; uma atuação profissional. Nota inicial conservadora de zagueiro jovem.",
+    "squadCategory": "sub20",
+    "academyCategories": [
+      "sub20"
+    ]
   },
   {
     "id": "americano-sidney-castro-alves",
@@ -272,7 +296,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 70
   },
   {
     "id": "americano-gustavo-henrique-da-silva-lima",
@@ -290,7 +315,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Participação profissional em 2026 registrada; avaliação individual baseada em utilização e produção na temporada.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 73
   },
   {
     "id": "americano-michel-celestino-pires-chaves",
@@ -308,7 +334,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Renovação para 2027 anunciada pelo clube; cadastro individual no BID ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 70
   },
   {
     "id": "americano-victor-leonardo-rodrigues-andrelino",
@@ -326,7 +353,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 69
   },
   {
     "id": "americano-lucas-gabriel-souza-de-andrade",
@@ -344,7 +372,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 75
   },
   {
     "id": "americano-gabriel-couto-caetano-de-melo",
@@ -362,7 +391,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Participação profissional em 2026 registrada; avaliação individual baseada em utilização e produção na temporada.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 72
   },
   {
     "id": "americano-victor-da-silva-aquino",
@@ -380,7 +410,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "estimated",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "potential": 76
   },
   {
     "id": "americano-daniel-lopes-de-andrade",
@@ -398,7 +429,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 70
   },
   {
     "id": "americano-kaique-fonseca-da-silva",
@@ -416,7 +448,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 71
   },
   {
     "id": "americano-mateus-francisco-heitor-silva",
@@ -434,7 +467,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 73
   },
   {
     "id": "americano-anderson-dos-santos-de-oliveira",
@@ -452,7 +486,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 69
   },
   {
     "id": "americano-alax-carvalho-delgado",
@@ -470,7 +505,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 72
   },
   {
     "id": "americano-vinicius-rodolfo-de-souza-oliveira",
@@ -488,7 +524,8 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 65
   },
   {
     "id": "americano-wallace-fernandes-do-monte",
@@ -506,14 +543,15 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 63
   },
   {
     "id": "americano-claudio-de-souza-raul-militao",
     "name": "Claudio de Souza Raul Militao",
     "age": 21,
     "position": "ATA",
-    "overall": null,
+    "overall": 64,
     "shirtNumber": 66,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -521,14 +559,21 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Atuou pelo profissional em 2026; permanência para 2027 ainda precisa de confirmação.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 72,
+    "ratingConfidence": "low",
+    "ratingSource": "https://minutelab.com.br/jogadores/claudio-de-souza-raul-militao-9c533e",
+    "ratingBasis": "11 partidas profissionais em 2026, 428 minutos e 1 gol; nota conservadora pela amostra e nível das competições.",
+    "academyCategories": [
+      "sub20"
+    ]
   },
   {
     "id": "americano-italo-silva",
     "name": "Ítalo Silva",
     "age": 35,
     "position": "LE",
-    "overall": null,
+    "overall": 68,
     "shirtNumber": 67,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -536,14 +581,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 68,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Lateral experiente, com passagens por Amazonas, Nova Iguaçu e título nacional na Jordânia; avaliação compatível com experiência em estaduais e Série C."
   },
   {
     "id": "americano-robert-dias",
     "name": "Robert Dias",
     "age": 22,
     "position": "LD",
-    "overall": null,
+    "overall": 64,
     "shirtNumber": 68,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -551,14 +600,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 75,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Lateral de 22 anos com formação em Palmeiras, Santos e Bahia e passagem por seleções brasileiras de base; nota atual conservadora."
   },
   {
     "id": "americano-paulo-cesar",
     "name": "Paulo César",
     "age": 27,
     "position": "ZAG",
-    "overall": null,
+    "overall": 67,
     "shirtNumber": 69,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -566,14 +619,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 68,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Zagueiro de 27 anos com formação no Botafogo e passagens por Ceará, CSA, Santa Cruz e ABC."
   },
   {
     "id": "americano-felipe-camargo",
     "name": "Felipe Camargo",
     "age": 27,
     "position": "ZAG",
-    "overall": null,
+    "overall": 66,
     "shirtNumber": 70,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -581,14 +638,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 69,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Zagueiro de 27 anos formado no São Paulo, com passagem pelo Avaí e futebol regional recente."
   },
   {
     "id": "americano-vinicius-poz",
     "name": "Vinicius Poz",
     "age": 23,
     "position": "ZAG",
-    "overall": null,
+    "overall": 65,
     "shirtNumber": 71,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -596,14 +657,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 72,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Zagueiro de 23 anos com passagens por Boavista, Ituano, Chapecoense e São Bento; potencial moderado."
   },
   {
     "id": "americano-robinho-ferreira",
     "name": "Robinho Ferreira",
     "age": 32,
     "position": "VOL",
-    "overall": null,
+    "overall": 68,
     "shirtNumber": 72,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -611,14 +676,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 68,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Volante/meio-campista de 32 anos com experiência nas Séries B e C por Londrina, Operário, Remo e Sampaio Corrêa."
   },
   {
     "id": "americano-lucas-bessa",
     "name": "Lucas Bessa",
     "age": 27,
     "position": "MC",
-    "overall": null,
+    "overall": 68,
     "shirtNumber": 73,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -626,14 +695,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 72,
+    "ratingConfidence": "low",
+    "ratingSource": "https://www.ocuriosodofutebol.com.br/2026/12/lucas-bessa-americano-reforco-campeonato-carioca-2027.html",
+    "ratingBasis": "Volante de 27 anos com formação em Criciúma, Internacional e Ceará; destaque recente por Itabaiana e experiência de acesso nacional."
   },
   {
     "id": "americano-alex-santos",
     "name": "Alex Santos",
     "age": 27,
     "position": "MEI",
-    "overall": null,
+    "overall": 66,
     "shirtNumber": 74,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -641,14 +714,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 69,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Meia-atacante de 27 anos com experiência no futebol carioca por Cabofriense, Olaria e Portuguesa."
   },
   {
     "id": "americano-andrey-dias",
     "name": "Andrey Dias",
     "age": 25,
     "position": "ATA",
-    "overall": null,
+    "overall": 70,
     "shirtNumber": 75,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -656,14 +733,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 75,
+    "ratingConfidence": "low",
+    "ratingSource": "https://www.gfesporte.com.br/noticias/futebol/americano-acerta-a-contrata-o-do-atacante-andrey-dias-para-a-temporada-de-2027/",
+    "ratingBasis": "Atacante de 25 anos eleito melhor atacante do Campeonato Sergipano de 2026 e com passagem pelo Volta Redonda na Série C."
   },
   {
     "id": "americano-joao-bom",
     "name": "João Bom",
     "age": 21,
     "position": "ATA",
-    "overall": null,
+    "overall": 64,
     "shirtNumber": 76,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -671,14 +752,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 77,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Centroavante de 21 anos com passagens por Vila Nova, Volta Redonda, Chapecoense e Felgueiras; nota atual conservadora e potencial de desenvolvimento."
   },
   {
     "id": "americano-felipe-muranga",
     "name": "Felipe Muranga",
     "age": 25,
     "position": "ATA",
-    "overall": null,
+    "overall": 65,
     "shirtNumber": 77,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -686,14 +771,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027 em 03/12/2026; cadastro e situação federativa ainda serão conferidos.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 72,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Ponta de 25 anos que passou pela base do Palmeiras e atuou pelo Ituano; avaliação inicial conservadora."
   },
   {
     "id": "americano-daniel-amorim",
     "name": "Daniel Amorim",
     "age": 37,
     "position": "ATA",
-    "overall": null,
+    "overall": 69,
     "shirtNumber": 78,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -701,14 +790,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027; idade e posição informadas em matéria de 12/12/2026. Cadastro individual no BID ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 69,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Centroavante experiente de 37 anos, com passagens por Vasco, Londrina, Operário, CRB e São Bernardo."
   },
   {
     "id": "americano-philipe-guimaraes",
     "name": "Philipe Guimarães",
     "age": 35,
     "position": "VOL",
-    "overall": null,
+    "overall": 66,
     "shirtNumber": 79,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -716,14 +809,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027; volante de 35 anos, emprestado pelo Amazonas. Cadastro individual no BID ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 66,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Volante de 35 anos com passagem recente por Nacional-AM; chega por empréstimo do Amazonas."
   },
   {
     "id": "americano-fernando-costa",
     "name": "Fernando Costa",
     "age": 22,
     "position": "GOL",
-    "overall": null,
+    "overall": 63,
     "shirtNumber": 80,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -731,14 +828,18 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Reforço anunciado para a temporada 2027; goleiro de 22 anos. Cadastro individual no BID ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "potential": 75,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Goleiro de 22 anos com formação/ligação ao Red Bull Bragantino; avaliação inicial conservadora."
   },
   {
     "id": "americano-vitinho-santana",
     "name": "Vitinho Santana",
     "age": 25,
     "position": "LD",
-    "overall": null,
+    "overall": 64,
     "shirtNumber": 81,
     "status": "legacy",
     "contractStatus": "candidate",
@@ -746,7 +847,12 @@ export const americanoRoster = Object.freeze({
     "bid": null,
     "note": "Lateral-direito anunciado como 15º reforço do Americano para 2027; idade não informada na fonte consultada. Cadastro individual no BID ainda não conferido.",
     "ageConfidence": "estimated",
-    "shirtNumberSource": "assigned"
-  }
+    "shirtNumberSource": "assigned",
+    "potential": 69,
+    "ratingConfidence": "low",
+    "ratingSource": "https://radioaurora.com.br/com-direito-a-atacante-com-passagem-pelo-vasco-americano-ja-oficializou-14-reforcos-para-a-temporada/",
+    "ratingBasis": "Lateral-direito anunciado como 15º reforço; nota inicial conservadora por haver poucas referências públicas de desempenho."
+  },
+
 ]
 });
