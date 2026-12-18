@@ -444,17 +444,17 @@ test("Boavista 2027 preliminary roster validates and separates availability from
  const e=createRosterEngine([boavistaRoster]);
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("boavista").players.length,55);
- assert.equal(e.getSelectablePlayers("boavista").length,41);
+ assert.equal(e.getSelectablePlayers("boavista").length,40);
  assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,0);
  assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("boavista").players.every(p=>p.overall===null));
  assert.equal(e.getPlayer("boavista","boavista-bere").selectionStatus,"unavailable");
- assert.equal(e.getPlayer("boavista","boavista-andre-rodrigues").selectionStatus,"unavailable");
- assert.equal(e.getPlayer("boavista","boavista-lucas-silva").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("boavista","boavista-andre-rodrigues").selectionStatus,"available");
+ assert.equal(e.getPlayer("boavista","boavista-lucas-silva").selectionStatus,"available");
  assert.equal(e.getPlayer("boavista","boavista-manu").contractStatus,"confirmed");
- assert.equal(e.getPlayer("boavista","boavista-matheus-iacovelli").contractStatus,"confirmed");
+ assert.equal(e.getPlayer("boavista","boavista-matheus-iacovelli").contractStatus,"departed");
  for(const id of ["boavista-rafael-pascoal","boavista-wellington-manzoli","boavista-thiago-acosta","boavista-grigor"]) assert.equal(e.getPlayer("boavista",id).contractStatus,"confirmed");
- for(const id of ["boavista-fernando-vinicius","boavista-rodolfo-tito","boavista-bruno-vitor-ribeiro","boavista-wavzinkevicz-ribeiro","boavista-ryan-couto","boavista-kadu","boavista-guilherme-lacerda","boavista-leandrinho","boavista-luis-henrique","boavista-guilherme-sales"]) assert.equal(e.getPlayer("boavista",id).selectionStatus,"unavailable");
+ for(const id of ["boavista-juan-batista-lemes","boavista-sandro-diego","boavista-matheus-iacovelli","boavista-fernando-vinicius","boavista-rodolfo-tito","boavista-bruno-vitor-ribeiro","boavista-wavzinkevicz-ribeiro","boavista-ryan-couto","boavista-kadu","boavista-guilherme-lacerda","boavista-leandrinho","boavista-luis-henrique","boavista-guilherme-sales"]) assert.equal(e.getPlayer("boavista",id).selectionStatus,"unavailable");
 });
 
 test("Portuguesa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
@@ -712,4 +712,28 @@ test("Madureira roster has complete unique shirt numbers and age confidence",()=
   assert.equal(e.getPlayer("madureira",id).contractStatus,"departed",id);
   assert.equal(e.getPlayer("madureira",id).selectionStatus,"unavailable",id);
  }
+});
+
+
+test("Boavista roster has complete unique shirt numbers, ages and current loan status",()=>{
+ const e=createRosterEngine([boavistaRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("boavista").players;
+ assert.equal(players.length,55);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,55);
+ assert.ok(players.every(p=>p.ageConfidence==="verified"));
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,18);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,37);
+ for(const id of ["boavista-lucas-silva","boavista-gabriel-pereira-de-azevedo-richvicki","boavista-andre-rodrigues"]){
+  assert.notEqual(e.getPlayer("boavista",id).selectionStatus,"unavailable",id);
+ }
+ for(const id of ["boavista-bere","boavista-matheus-iacovelli","boavista-juan-batista-lemes","boavista-sandro-diego","boavista-felipe-di-mauro"]){
+  assert.equal(e.getPlayer("boavista",id).selectionStatus,"unavailable",id);
+ }
+ assert.equal(e.getPlayer("boavista","boavista-felipe-di-mauro").contractStatus,"loaned-out");
+ assert.equal(e.getPlayer("boavista","boavista-manu").selectionStatus,"available");
+ assert.equal(e.getPlayer("boavista","boavista-emanuel-jesus-dos-santos").age,22);
+ assert.equal(e.getPlayer("boavista","boavista-kauan-costa").age,20);
 });
