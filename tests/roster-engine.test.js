@@ -398,7 +398,7 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
  const e=createRosterEngine([novaIguacuRoster]);
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("nova-iguacu").players.length,44);
- assert.equal(e.getSelectablePlayers("nova-iguacu").length,44);
+ assert.equal(e.getSelectablePlayers("nova-iguacu").length,37);
  assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,0);
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.overall===null));
@@ -670,4 +670,25 @@ test("Volta Redonda roster has complete unique shirt numbers and verified ages",
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-leandro").age,20);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-marquinhos").shirtNumber,7);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-matheus-regis").shirtNumberSource,"assigned");
+});
+
+
+test("Nova Iguaçu roster has complete unique shirt numbers, ages and confirmed exits unavailable",()=>{
+ const e=createRosterEngine([novaIguacuRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("nova-iguacu").players;
+ assert.equal(players.length,44);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,44);
+ assert.equal(players.filter(p=>p.ageConfidence==="verified").length,43);
+ assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,1);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,23);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,21);
+ for(const id of ["nova-iguacu-pedro-zanette","nova-iguacu-yan-silva","nova-iguacu-jorge-pedra","nova-iguacu-pedro-ouriques","nova-iguacu-eduardo-thomasel","nova-iguacu-vinicius-charopem","nova-iguacu-philippe-costa"]){
+  assert.equal(e.getPlayer("nova-iguacu",id).contractStatus,"departed",id);
+  assert.equal(e.getPlayer("nova-iguacu",id).selectionStatus,"unavailable",id);
+ }
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-matheus-miranda").age,28);
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-isaque-santanna").age,22);
 });
