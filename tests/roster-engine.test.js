@@ -472,12 +472,12 @@ test("Portuguesa-RJ 2027 preliminary roster validates and separates availability
 test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([sampaioCorreaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("sampaio-correa-rj").players.length,47);
- assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,47);
+ assert.equal(e.getRoster("sampaio-correa-rj").players.length,45);
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,36);
  assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,0);
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.overall===null));
- for(const id of ["sampaio-correa-rj-carlos-miranda","sampaio-correa-rj-rodrigo-andrade-silva","sampaio-correa-rj-lucas-araujo-sousa","sampaio-correa-rj-magno-ribeiro-ferreira","sampaio-correa-rj-matheus-carvalho-resende","sampaio-correa-rj-silvio-alan-batista","sampaio-correa-rj-ryan-da-silva-padilha","sampaio-correa-rj-alexander-lecaros","sampaio-correa-rj-marcello-sa-fernandes","sampaio-correa-rj-paulo-henrique-pimentel","sampaio-correa-rj-brayan-rocha-araujo","sampaio-correa-rj-higor-santos-pires","sampaio-correa-rj-matheus-felipe-iacovelli","sampaio-correa-rj-natan-lima-e-silva","sampaio-correa-rj-carlos-emanuel-souza"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"candidate",id);
+ for(const id of ["sampaio-correa-rj-rodrigo-andrade-silva","sampaio-correa-rj-magno-ribeiro-ferreira","sampaio-correa-rj-silvio-alan-batista","sampaio-correa-rj-paulo-henrique-pimentel","sampaio-correa-rj-higor-santos-pires","sampaio-correa-rj-natan-lima-e-silva","sampaio-correa-rj-carlos-emanuel-souza"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"candidate",id);
  for(const id of ["sampaio-correa-rj-gustavo-bochecha","sampaio-correa-rj-gustavo-tonoli","sampaio-correa-rj-eduardo-thurram","sampaio-correa-rj-alison-matheus","sampaio-correa-rj-rodrigo-carioca"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"confirmed",id);
 });
 
@@ -760,4 +760,27 @@ test("Portuguesa-RJ roster has complete unique shirt numbers, ages and updated a
  assert.equal(players.some(p=>p.id==="portuguesa-rj-robson-tosta"),false);
  assert.equal(players.some(p=>p.id==="portuguesa-rj-kaue-dias-fernandes"),false);
  assert.equal(players.some(p=>p.id==="portuguesa-rj-wellington-ceza-cezar"),false);
+});
+
+
+test("Sampaio Corrêa-RJ roster has complete unique shirt numbers, ages and availability",()=>{
+ const e=createRosterEngine([sampaioCorreaRjRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("sampaio-correa-rj").players;
+ assert.equal(players.length,45);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,45);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,22);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,23);
+ assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,3);
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,36);
+ for(const id of ["sampaio-correa-rj-lucas-araujo-sousa","sampaio-correa-rj-ewerton-potiguar","sampaio-correa-rj-matheus-carvalho-resende","sampaio-correa-rj-ryan-da-silva-padilha","sampaio-correa-rj-alexander-lecaros","sampaio-correa-rj-marcello-sa-fernandes","sampaio-correa-rj-brayan-rocha-araujo","sampaio-correa-rj-matheus-felipe-iacovelli"]){
+  assert.equal(e.getPlayer("sampaio-correa-rj",id).selectionStatus,"unavailable",id);
+ }
+ assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gregory").contractStatus,"loaned-out");
+ assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-ryan-da-silva-padilha").age,25);
+ assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-jose-carlos-miranda").shirtNumber,1);
+ assert.equal(players.some(p=>p.id==="sampaio-correa-rj-carlos-miranda"),false);
+ assert.equal(players.some(p=>p.id==="sampaio-correa-rj-ryan"),false);
 });
