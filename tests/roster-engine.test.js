@@ -15,6 +15,25 @@ import { boavistaRoster } from "../js/data/rosters/boavista.js";
 import { portuguesaRjRoster } from "../js/data/rosters/portuguesa-rj.js";
 import { sampaioCorreaRjRoster } from "../js/data/rosters/sampaio-correa-rj.js";
 import { clubsModule } from "../js/modules/clubs/module.js";
+
+function createClubsRoot() {
+ const listeners={};
+ return {innerHTML:"",listeners,addEventListener(type,callback){listeners[type]=callback;}};
+}
+function clickClubAction(root,action,value) {
+ root.listeners.click({target:{closest:selector=>selector==="[data-club-action]"?{dataset:{clubAction:action,value}}:null}});
+}
+function renderClubRoster(clubId,competitionId="carioca-2027") {
+ const root=createClubsRoot();
+ const controller=clubsModule.init();
+ controller.setNavigationHandler(route=>controller.render(root,route));
+ controller.render(root);
+ clickClubAction(root,"continent","south-america");
+ clickClubAction(root,"country","brazil");
+ clickClubAction(root,"competition",competitionId);
+ clickClubAction(root,"club",clubId);
+ return root.innerHTML;
+}
 const bid={status:"confirmed",checkedAt:"2026-12-17",publicationDate:"2026-12-16",clubName:"Vasco da Gama SAF",sourceUrl:"https://bid.cbf.com.br/"};
 const player={id:"p1",name:"Jogador Teste",age:24,position:"ATA",overall:null,status:"legacy",contractStatus:"confirmed",registrationStatus:"verified",shirtNumber:9,bid};
 const roster={clubId:"vasco",asOf:"2026-12-17",sources:["Fonte oficial"],players:[player]};
@@ -72,19 +91,13 @@ test("Vasco arrivals pending do not enter selection, while integrated youth rema
  assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id==="vasco-breno-sales"),true);
 });
 
-test("clubs screen renders the available Vasco roster with age and position",()=>{
- const root={innerHTML:""};
- clubsModule.init().render(root);
- assert.match(root.innerHTML,/Ver elenco disponível para escalação \(42\)/);
- assert.match(root.innerHTML,/Léo Jardim/);
- assert.match(root.innerHTML,/Goleiro/);
- assert.match(root.innerHTML,/Permanência confirmada/);
- assert.match(root.innerHTML,/Ver avaliações iniciais/);
- assert.match(root.innerHTML,/Mercado de jogadores • cadastro global/);
- assert.match(root.innerHTML,/Ver área Sem Clube \(\d+\)/);
- assert.match(root.innerHTML,/Ver empréstimos ativos \(\d+\)/);
- assert.match(root.innerHTML,/Gusttavo/);
- assert.match(root.innerHTML,/Walace Falcão/);
+test("tela de Clubes e Elencos abre o elenco individual do Vasco",()=>{
+ const html=renderClubRoster("vasco");
+ assert.match(html,/Léo Jardim/);
+ assert.match(html,/Goleiro/);
+ assert.match(html,/GERAL/);
+ assert.match(html,/POT\./);
+ assert.match(html,/Disponível para escalação/);
 });
 
 test("Andrés Gómez and Marino Hinestroza are separate players",()=>{
@@ -235,19 +248,12 @@ test("Flamengo preliminary 2027 squad separates candidates, youth and departure"
  for(const [id,age] of Object.entries(expectedAges)) assert.equal(e.getPlayer("flamengo",id).age,age,id);
  assert.equal(e.getRoster("flamengo").ageAsOf,"2026-12-17");
 });
-test("clubs screen shows the updated preliminary Flamengo squad",()=>{
- const root={innerHTML:""};
- clubsModule.init().render(root);
- assert.match(root.innerHTML,/Flamengo • base preliminar/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(35 jogadores\)/);
- assert.ok(root.innerHTML.includes("Ver avaliações iniciais do Flamengo (34 jogadores)"));
- assert.match(root.innerHTML,/Geral 83/);
- assert.match(root.innerHTML,/Agustín Rossi/);
- assert.match(root.innerHTML,/Lucas Paquetá/);
- assert.match(root.innerHTML,/Allan/);
- assert.match(root.innerHTML,/Josmar/);
- assert.match(root.innerHTML,/Daniel Sales/);
- assert.match(root.innerHTML,/Gusttavo/);
+test("tela de Clubes e Elencos abre o elenco individual do Flamengo",()=>{
+ const html=renderClubRoster("flamengo");
+ assert.match(html,/Agustín Rossi/);
+ assert.match(html,/Lucas Paquetá/);
+ assert.match(html,/GERAL/);
+ assert.match(html,/POT\./);
 });
 
 
@@ -290,13 +296,11 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
  }
 });
 
-test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
- const root={innerHTML:""};clubsModule.init().render(root);
- assert.match(root.innerHTML,/Botafogo • base preliminar/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(52 jogadores\)/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(61 jogadores\)/);
- assert.match(root.innerHTML,/Danilo dos Santos/);
- assert.match(root.innerHTML,/Álvaro Montoro/);
+test("tela de Clubes e Elencos abre o elenco individual do Botafogo",()=>{
+ const html=renderClubRoster("botafogo-rj");
+ assert.match(html,/Álvaro Montoro/);
+ assert.match(html,/Danilo dos Santos/);
+ assert.match(html,/GERAL/);
 });
 
 
@@ -349,12 +353,11 @@ test("Fluminense player ratings follow the Manager2027 positional model",()=>{
  assert.equal(e.getValidationErrors().length,0);
 });
 
-test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
- const root={innerHTML:""};
- clubsModule.init().render(root);
- assert.match(root.innerHTML,/Fluminense • base preliminar/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(51 jogadores\)/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(48 jogadores\)/);
+test("tela de Clubes e Elencos abre o elenco individual do Fluminense",()=>{
+ const html=renderClubRoster("fluminense");
+ assert.match(html,/ELENCO DO CLUBE/);
+ assert.match(html,/GERAL/);
+ assert.match(html,/POT\./);
 });
 
 test("Americano 2027 candidate pool includes 2026 professionals and announced reinforcements",()=>{
@@ -413,14 +416,13 @@ test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  assert.equal(e.getPlayer("bangu","bangu-eduardo-jose").age,21);
  assert.equal(e.getPlayer("bangu","bangu-kawan-thomaz").position,"ZAG");
 });
-test("clubs screen renders Americano and Bangu preliminary squads",()=>{
- const root={innerHTML:""};clubsModule.init().render(root);
- assert.match(root.innerHTML,/Americano • base preliminar 2027/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(42 jogadores\)/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Americano \(42 jogadores\)/);
- assert.match(root.innerHTML,/Bangu • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Bangu \(26 jogadores\)/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(26 jogadores\)/);
+test("tela de Clubes e Elencos abre os elencos do Americano e do Bangu",()=>{
+ const americano=renderClubRoster("americano");
+ const bangu=renderClubRoster("bangu");
+ assert.match(americano,/ELENCO DO CLUBE/);
+ assert.match(americano,/jogadores no cadastro atual/);
+ assert.match(bangu,/ELENCO DO CLUBE/);
+ assert.match(bangu,/jogadores no cadastro atual/);
 });
 
 test("Volta Redonda 2027 preliminary roster validates and separates availability from BID",()=>{
@@ -546,20 +548,13 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
  for(const id of ["sampaio-correa-rj-gustavo-bochecha","sampaio-correa-rj-gustavo-tonoli","sampaio-correa-rj-eduardo-thurram","sampaio-correa-rj-alison-matheus","sampaio-correa-rj-rodrigo-carioca"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"confirmed",id);
 });
 
-test("clubs screen renders all eight Carioca clubs with roster data",()=>{
- const root={innerHTML:""};clubsModule.init().render(root);
- assert.match(root.innerHTML,/Volta Redonda • avaliações iniciais 2027/);
-  assert.match(root.innerHTML,/Ver avaliações iniciais do Volta Redonda \(31 jogadores\)/);
-  assert.match(root.innerHTML,/Ver elenco e situação individual \(31 jogadores\)/);
- assert.match(root.innerHTML,/Nova Iguaçu • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Madureira • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Boavista • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Emprestado a outro clube; indisponível/);
- assert.match(root.innerHTML,/Empréstimo recebido; disponível/);
- assert.match(root.innerHTML,/Portuguesa-RJ • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Sampaio Corrêa-RJ • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Ver avaliações e situação individual \(38 jogadores\)/);
- assert.match(root.innerHTML,/38 jogadores disponíveis • 37 avaliados/);
+test("a navegação permite abrir individualmente os doze clubes do Carioca",()=>{
+ const ids=["vasco","flamengo","botafogo-rj","fluminense","americano","bangu","volta-redonda","nova-iguacu","madureira","boavista","portuguesa-rj","sampaio-correa-rj"];
+ for(const id of ids){
+  const html=renderClubRoster(id);
+  assert.match(html,/ELENCO DO CLUBE/,id);
+  assert.match(html,/jogadores no cadastro atual/,id);
+ }
 });
 
 
@@ -585,14 +580,15 @@ test("data quality summary exposes missing information without inventing values"
 });
 
 
-test("clubs screen shows data quality review for all twelve Carioca clubs",()=>{
- const root={innerHTML:""};
+test("a tela inicial de Clubes e Elencos apresenta os continentes sem sobrecarga",()=>{
+ const root=createClubsRoot();
  clubsModule.init().render(root);
- assert.match(root.innerHTML,/Conferência da base de jogadores/);
- for(const name of ["Vasco","Flamengo","Botafogo","Fluminense","Americano","Bangu","Volta Redonda","Nova Iguaçu","Madureira","Boavista","Portuguesa-RJ","Sampaio Corrêa-RJ"]){
-  assert.ok(root.innerHTML.includes(name),name);
- }
- assert.match(root.innerHTML,/BID não verificado/);
+ assert.match(root.innerHTML,/Clubes e elencos/);
+ assert.match(root.innerHTML,/África/);
+ assert.match(root.innerHTML,/América Central/);
+ assert.match(root.innerHTML,/América do Norte/);
+ assert.match(root.innerHTML,/América do Sul/);
+ assert.doesNotMatch(root.innerHTML,/Conferência da base de jogadores/);
 });
 
 
