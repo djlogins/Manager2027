@@ -208,11 +208,11 @@ export const clubsModule = {
           </details>
         </section>
 <section class="system-panel">
-          <div class="section-heading"><h2>Boavista • base preliminar 2027</h2></div>
-          <p><strong>${rosterEngine.getSquadSummary("boavista").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("boavista").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("boavista").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("boavista").loanedOutCount} empréstimo(s).</p>
-          <p class="career-muted">Base preliminar do elenco de 2026 combinada com reforços e renovações anunciados pelo clube para 2027. Atletas com empréstimo para outro clube foram mantidos como indisponíveis quando a informação está explícita.</p>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("boavista").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("boavista").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          <div class="section-heading"><h2>Boavista • avaliações iniciais 2027</h2></div>
+          <p><strong>${rosterEngine.getSelectablePlayers("boavista").length} jogadores disponíveis para escalação</strong>; ${rosterEngine.getRoster("boavista").players.filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. Geral representa a capacidade atual; potencial é uma projeção separada.</p>
+          <p class="career-muted">Elenco atualizado com as contratações e renovações anunciadas para 2027. As notas são avaliações próprias e conservadoras do Manager2027; atletas Sub-20 recebem notas compatíveis com a categoria, sem equiparar desempenho de base ao profissional. Empréstimos e BID permanecem independentes da avaliação.</p>
+          <details class="match-entry"><summary>Ver avaliações e elenco completo (${rosterEngine.getRoster("boavista").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("boavista").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Emprestado/indisponível" : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.squadCategory === "sub20" ? "Sub-20" : player.academyCategories?.includes("sub20") ? "Profissional • histórico Sub-20" : "Profissional"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
