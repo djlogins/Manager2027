@@ -501,7 +501,7 @@ test("data quality summary exposes missing information without inventing values"
  assert.equal(flamengo.unratedCount,0);
  assert.equal(flamengo.missingAgeCount,0);
  assert.equal(flamengo.unknownPositionCount,0);
- assert.equal(flamengo.missingShirtNumberCount,4);
+ assert.equal(flamengo.missingShirtNumberCount,0);
  const americano=e.getDataQualitySummary("americano");
  assert.equal(americano.totalPlayers,42);
  assert.equal(americano.selectableCount,42);

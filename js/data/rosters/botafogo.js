@@ -8,7 +8,7 @@ export const botafogoRoster = Object.freeze({
   sources: [
     "https://www.transfermarkt.com.br/kauan-lindes/profil/spieler/1222625",
     "https://www.zerozero.pt/jogador/kaiky/969267?epoca_id=155",
-    "https://www.botafogo.com.br/noticias/segovinha-e-do-coelhao",
+    "https://www.americafc.com.br/segovinha-e-do-coelhao",
     "https://www.estrelamadora.pt/jogador/leo-linck/",
     "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/profissional/2026/716661",
     "https://www.cbf.com.br/futebol-brasileiro/atletas/undefined/botafogo-x-america-saf/825807/716375",
