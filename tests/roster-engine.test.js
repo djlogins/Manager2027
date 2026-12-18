@@ -433,9 +433,10 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
   assert.equal(p.registrationStatus,"unverified",id);
  }
  assert.equal(e.getPlayer("madureira","madureira-rodrigo-lindoso").contractStatus,"confirmed");
- for(const id of ["madureira-fuba","madureira-michael-fashanu","madureira-leandro-candido","madureira-marcos-eduardo-costa","madureira-vinicius-balotelli","madureira-werley-capanema","madureira-matheus-juliao","madureira-jose-luiz","madureira-juan-gilbert","madureira-isaias-pereira","madureira-rodrigo-andrade","madureira-guilherme-cabo","madureira-edilson-barbosa"]){
+ for(const id of ["madureira-fuba","madureira-michael-fashanu","madureira-leandro-candido","madureira-marcos-eduardo-costa","madureira-vinicius-balotelli","madureira-werley-capanema","madureira-jose-luiz","madureira-juan-gilbert","madureira-isaias-pereira","madureira-rodrigo-andrade","madureira-guilherme-cabo","madureira-edilson-barbosa"]){
   assert.equal(e.getPlayer("madureira",id).contractStatus,"candidate",id);
  }
+  assert.equal(e.getPlayer("madureira","madureira-matheus-juliao").contractStatus,"departed");
  assert.equal(e.getPlayer("madureira","madureira-robson-tosta").contractStatus,"departed");
   assert.equal(e.getPlayer("madureira","madureira-neguete").contractStatus,"confirmed");
  assert.equal(e.getPlayer("madureira","madureira-neguete").age,36);
@@ -467,7 +468,8 @@ test("Portuguesa-RJ 2027 preliminary roster validates and separates availability
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.overall===null));
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-anderson-indalencio-da-rosa").contractStatus,"confirmed");
- for(const id of ["portuguesa-rj-carlos-henrique-batista","portuguesa-rj-bruno-rodrigues-fernandes","portuguesa-rj-rhuan-silveira-castro","portuguesa-rj-elic ley-soares".replace(" ",""),"portuguesa-rj-robson-tosta","portuguesa-rj-wallace-camilo"]) assert.equal(e.getPlayer("portuguesa-rj",id).contractStatus,"candidate",id);
+  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-carlos-henrique-batista").contractStatus,"candidate");
+  for(const id of ["portuguesa-rj-bruno-rodrigues-fernandes","portuguesa-rj-rhuan-silveira-castro","portuguesa-rj-elicley-soares","portuguesa-rj-juninho","portuguesa-rj-wallace-camilo"]) assert.equal(e.getPlayer("portuguesa-rj",id).selectionStatus,"unavailable",id);
 });
 
 test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
