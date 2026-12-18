@@ -53,7 +53,7 @@ export function createCareerFinance({ career, storage }) {
   }
 
   function processMonth(month) {
-    if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(month)) return { ok: false, reason: "invalid-month" };
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return { ok: false, reason: "invalid-month" };
     const latest = storage.get(currentCareer.id) ?? currentCareer;
     const processed = Array.isArray(latest.processedFinanceMonths) ? latest.processedFinanceMonths : [];
     if (processed.includes(month)) return { ok: false, reason: "month-already-processed" };
