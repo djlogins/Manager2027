@@ -32,6 +32,7 @@ export const careerModule = {
     let activeMarketEngine = null;
     let activeCareerMarket = null;
     let activeCareerFinance = null;
+    let navigationHandler = null;
 
     function activateCareerWorld(career) {
       if (!career) return null;
@@ -81,7 +82,7 @@ export const careerModule = {
 
     function renderSavedCareers() {
       const careers = storage.list();
-      return `<section class="system-panel"><div class="section-heading"><h2>Minhas carreiras • 5 espaços</h2></div><div class="saved-career-list">${[1,2,3,4,5].map(slot => {
+      return `<section class="system-panel" id="saved-careers-panel"><div class="section-heading"><h2>Minhas carreiras • 5 espaços</h2></div><div class="saved-career-list">${[1,2,3,4,5].map(slot => {
         const career = careers.find(item => item.slot === slot);
         if (!career) return `<article class="saved-career"><div><strong>Espaço ${slot} • Disponível</strong><p>Crie uma nova carreira neste espaço.</p></div><span class="career-muted">Vazio</span></article>`;
         const competition = getCompetitionById(career.competitionId);
@@ -90,7 +91,7 @@ export const careerModule = {
       }).join("")}</div><p class="career-muted">Cada espaço guarda uma carreira independente neste aparelho.</p></section>`;
     }
 
-    function render() {
+    function render(view = "active") {
       const currentCareer = selectedCareerId ? storage.get(selectedCareerId) : null;
       const selectedCompetition = currentCareer ? getCompetitionById(currentCareer.competitionId) : null;
       const selectedClub = currentCareer ? getClubById(currentCareer.clubId) : null;
@@ -168,7 +169,7 @@ export const careerModule = {
           <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
         </section>
         ${currentCareer ? `
-          <section class="system-panel career-summary">
+          <section class="system-panel career-summary" id="career-active-panel">
             <p class="eyebrow">CARREIRA ATUAL</p>
             <h2>${escapeHtml(currentCareer.managerName)}</h2>
             <p><strong>Clube:</strong> ${escapeHtml(selectedClub?.name ?? "Não encontrado")}</p>
@@ -180,7 +181,7 @@ export const careerModule = {
             ${financePanel}
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
-          <section class="system-panel">
+          <section class="system-panel" id="career-creation-panel">
             <div class="section-heading"><p class="eyebrow">NOVA JORNADA</p><h2>Configurar carreira</h2></div>
             <form id="career-form" class="career-form">
               <label for="manager-name">Nome do treinador</label>
@@ -197,6 +198,13 @@ export const careerModule = {
           </section>`}
         ${renderSavedCareers()}
       `;
+
+      const creationPanel = root.querySelector("#career-creation-panel");
+      const activePanel = root.querySelector("#career-active-panel");
+      const savedPanel = root.querySelector("#saved-careers-panel");
+      if (creationPanel) creationPanel.hidden = view !== "create";
+      if (activePanel) activePanel.hidden = view !== "active";
+      if (savedPanel) savedPanel.hidden = view !== "load";
 
       document.querySelectorAll("[data-route]").forEach(button => {
         const active = button.dataset.route === "career";
@@ -273,7 +281,8 @@ export const careerModule = {
       activeMarketEngine = activeCareerMarket.getEngine();
       activeCareerFinance = createCareerFinance({ career: result.career, storage });
       gameState.setCareer(result.career);
-      render();
+      if (navigationHandler) navigationHandler("career-active");
+      else render();
     });
 
 
@@ -493,7 +502,8 @@ export const careerModule = {
           const activatedCareer = activateCareerWorld(career);
           selectedCareerId = activatedCareer.id;
           gameState.setCareer(activatedCareer);
-          render();
+          if (navigationHandler) navigationHandler("career-active");
+          else render();
         }
       }
       if (event.target.closest("#new-career-button")) {
@@ -502,12 +512,19 @@ export const careerModule = {
         activeMarketEngine = null;
         activeCareerMarket = null;
         activeCareerFinance = null;
-        render();
+        if (navigationHandler) navigationHandler("career-new");
+        else renderCreate();
       }
     });
 
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; render("create"); }
+    function renderSaved() { render("load"); }
+
     return {
       render,
+      renderCreate,
+      renderSaved,
+      setNavigationHandler(handler) { navigationHandler = handler; },
       getCareerMarket() { return activeCareerMarket; }
     };
   }

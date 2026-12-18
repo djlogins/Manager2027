@@ -2,6 +2,10 @@ const PAGE_TITLES = {
   home: "Painel inicial",
   about: "Sobre o jogo",
   career: "Modo Carreira",
+  "career-menu": "Modo Carreira",
+  "career-new": "Nova Carreira",
+  "career-load": "Carregar Carreira",
+  "career-active": "Minha Carreira",
   clubs: "Clubes e elencos",
   competitions: "Competições",
   more: "Central do Manager"
@@ -19,6 +23,7 @@ export const navigationModule = {
 
     let currentRoute = "home";
     const history = [];
+    careerController?.setNavigationHandler?.(route => render(route, { push: true }));
 
     const pages = {
       home: {
@@ -26,10 +31,19 @@ export const navigationModule = {
         title: "O futebol está nas suas mãos.",
         description: "Escolha por onde começar sua jornada no Manager2027.",
         cards: [
-          ["MODO CARREIRA", "Crie seu treinador, escolha um clube e construa sua história.", "career", "PRINCIPAL"],
+          ["MODO CARREIRA", "Crie seu treinador, escolha um clube e construa sua história.", "career-menu", "PRINCIPAL"],
           ["SOBRE O JOGO", "Conheça o projeto, sua proposta e o que estamos construindo.", "about", "INFORMAÇÕES"],
           ["CLUBES E ELENCOS", "Consulte os clubes e os jogadores cadastrados.", "clubs", "FUTEBOL"],
           ["COMPETIÇÕES", "Acompanhe os campeonatos e as temporadas do jogo.", "competitions", "TEMPORADAS"]
+        ]
+      },
+      "career-menu": {
+        eyebrow: "MODO CARREIRA",
+        title: "Como deseja começar?",
+        description: "Crie uma nova trajetória ou continue uma carreira que já está salva neste aparelho.",
+        cards: [
+          ["NOVA CARREIRA", "Configure seu treinador, escolha a competição e assuma um clube.", "career-new", "COMEÇAR"],
+          ["CARREGAR CARREIRA", "Acesse seus cinco espaços de salvamento e continue de onde parou.", "career-load", "MEUS SAVES"]
         ]
       },
       about: {
@@ -64,7 +78,11 @@ export const navigationModule = {
       if (push && nextRoute !== currentRoute) history.push(currentRoute);
       currentRoute = nextRoute;
 
-      if (currentRoute === "career" && careerController) {
+      if (currentRoute === "career-new" && careerController) {
+        careerController.renderCreate();
+      } else if (currentRoute === "career-load" && careerController) {
+        careerController.renderSaved();
+      } else if (currentRoute === "career-active" && careerController) {
         careerController.render();
       } else if (currentRoute === "clubs" && clubsController) {
         clubsController.render(root);
