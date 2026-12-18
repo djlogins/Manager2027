@@ -488,8 +488,9 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("sampaio-correa-rj").players.length,45);
  assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,36);
- assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,23);
+ assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,24);
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gustavo-tonoli").overall,73);
+ assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gustavo-bochecha").overall,68);
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("sampaio-correa-rj").filter(p=>p.overall!==null).length,e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount);
  for(const id of ["sampaio-correa-rj-rodrigo-andrade-silva","sampaio-correa-rj-magno-ribeiro-ferreira","sampaio-correa-rj-silvio-alan-batista","sampaio-correa-rj-paulo-henrique-pimentel","sampaio-correa-rj-higor-santos-pires","sampaio-correa-rj-natan-lima-e-silva","sampaio-correa-rj-carlos-emanuel-souza"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"candidate",id);

@@ -539,7 +539,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "name": "Gustavo Bochecha",
     "age": 30,
     "position": "VOL",
-    "overall": null,
+    "overall": 68,
     "potential": null,
     "shirtNumber": 58,
     "status": "legacy",
@@ -549,7 +549,10 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "bid": null,
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "ratingConfidence": "low",
+    "ratingSource": "https://scoutingstats.ai/player/gustavo-bochecha-221324/",
+    "ratingBasis": "Avaliação multiciclo: 2026 — 17 jogos somando Paulista A2 e Série C pela Inter de Limeira; 2025 — temporada prejudicada por cirurgia e recuperação de lesão no ligamento cruzado anterior; 2024 — cerca de 48 jogos e 5 gols somando Inter de Limeira e Botafogo-SP; 2022 — 31 jogos, 2.328 minutos e 2 gols pelo Novorizontino; 2020 — 34 jogos, 2.278 minutos e 5 gols pelo Juventude. Carreira inclui Botafogo, Juventude, Coritiba e Remo. Nota própria conservadora; confiança baixa devido à lesão e à amostra recente limitada."
   },
   {
     "id": "sampaio-correa-rj-gustavo-tonoli",
