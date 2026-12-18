@@ -357,7 +357,7 @@ test("Americano 2027 candidate pool includes 2026 professionals and announced re
  assert.equal(e.getPlayer("americano","americano-philipe-guimaraes").position,"VOL");
  assert.equal(e.getPlayer("americano","americano-fernando-costa").position,"GOL");
  assert.equal(e.getPlayer("americano","americano-vitinho-santana").position,"LD");
- assert.equal(e.getPlayer("americano","americano-vitinho-santana").age,null);
+ assert.equal(e.getPlayer("americano","americano-vitinho-santana").age,25);
 });
 test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  const e=createRosterEngine([banguRoster]);
