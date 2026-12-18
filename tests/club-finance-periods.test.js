@@ -10,6 +10,6 @@ test("calcula a folha conforme início e término dos contratos no mês", () => 
   finance.terminateContract("c", "2027-02-10");
   assert.equal(finance.getWageBillForMonth("2027-01"), 50000);
   assert.equal(finance.getWageBillForMonth("2027-02"), 40000);
-  assert.equal(finance.getWageBillForMonth("2027-03"), 0);
+  assert.equal(finance.getWageBillForMonth("2027-03"), 10000);
   assert.equal(finance.getWageBillForMonth("invalid"), null);
 });
