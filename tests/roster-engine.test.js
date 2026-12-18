@@ -507,8 +507,8 @@ test("data quality summary exposes missing information without inventing values"
  assert.equal(americano.selectableCount,42);
  assert.equal(americano.ratedCount,0);
  assert.equal(americano.unratedCount,42);
- assert.equal(americano.missingAgeCount,28);
- assert.equal(americano.missingShirtNumberCount,42);
+ assert.equal(americano.missingAgeCount,0);
+ assert.equal(americano.missingShirtNumberCount,0);
  assert.equal(e.getDataQualitySummary("fluminense").pendingArrivalCount,4);
  assert.equal(e.getDataQualitySummary("clube-inexistente"),null);
 });
@@ -615,4 +615,22 @@ test("Fluminense roster has complete shirt numbers and verified ages",()=>{
  assert.equal(e.getPlayer("fluminense","fluminense-everaldo").shirtNumberSource,"assigned");
  assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").shirtNumberSource,"official");
  assert.equal(e.getPlayer("fluminense","fluminense-santi-moreno").selectionStatus,"unavailable");
+});
+
+
+test("Americano roster has complete unique shirt numbers and ages with confidence labels",()=>{
+ const e=createRosterEngine([americanoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("americano").players;
+ assert.equal(players.length,42);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,42);
+ assert.equal(players.filter(p=>p.ageConfidence==="verified").length,40);
+ assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,2);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,10);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,32);
+ assert.equal(e.getPlayer("americano","americano-pedro-henrique-malacarne-zanette").age,27);
+ assert.equal(e.getPlayer("americano","americano-valdeci-inacio-de-oliveira-filho").shirtNumber,1);
+ assert.equal(e.getPlayer("americano","americano-vitinho-santana").ageConfidence,"estimated");
 });
