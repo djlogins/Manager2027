@@ -408,7 +408,8 @@ test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
 test("clubs screen renders Americano and Bangu preliminary squads",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
  assert.match(root.innerHTML,/Americano • base preliminar 2027/);
- assert.match(root.innerHTML,/Ver elenco preliminar do Americano \(42 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(42 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Americano \(42 jogadores\)/);
  assert.match(root.innerHTML,/Bangu • elenco anunciado para 2027/);
  assert.match(root.innerHTML,/Ver elenco anunciado do Bangu \(26 jogadores\)/);
 });
@@ -554,8 +555,8 @@ test("data quality summary exposes missing information without inventing values"
  const americano=e.getDataQualitySummary("americano");
  assert.equal(americano.totalPlayers,42);
  assert.equal(americano.selectableCount,42);
- assert.equal(americano.ratedCount,25);
- assert.equal(americano.unratedCount,17);
+ assert.equal(americano.ratedCount,42);
+ assert.equal(americano.unratedCount,0);
  assert.equal(americano.missingAgeCount,0);
  assert.equal(americano.missingShirtNumberCount,0);
  assert.equal(e.getDataQualitySummary("fluminense").pendingArrivalCount,4);
