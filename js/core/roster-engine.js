@@ -114,7 +114,7 @@ export function createRosterEngine(initialRosters = []) {
   return Object.freeze({
     getRoster, getPlayer, getSquadSummary, getDataQualitySummary,
     getPlayersBySquadCategory(clubId, category) { return (rosters.get(clubId)?.players ?? []).filter(p => p.squadCategory === category).map(copyPlayer); },
-    getPlayersWithAcademyHistory(clubId) { return (rosters.get(clubId)?.players ?? []).filter(p => p.academyCategories.length > 0).map(copyPlayer); }
+    getPlayersWithAcademyHistory(clubId) { return (rosters.get(clubId)?.players ?? []).filter(p => p.academyCategories.length > 0).map(copyPlayer); },
     getSelectablePlayers(clubId) { return (rosters.get(clubId)?.players??[]).filter(p=>["confirmed","candidate","youth"].includes(p.contractStatus) && p.selectionStatus==="available").map(copyPlayer); },
     // Compatibilidade: elegibilidade esportiva no jogo não depende do BID.
     getEligiblePlayers(clubId) { return (rosters.get(clubId)?.players??[]).filter(p=>["confirmed","candidate","youth"].includes(p.contractStatus) && p.selectionStatus==="available").map(copyPlayer); },
