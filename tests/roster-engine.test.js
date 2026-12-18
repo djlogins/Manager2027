@@ -731,7 +731,7 @@ test("Volta Redonda roster has complete unique shirt numbers and verified ages",
 });
 
 
-test("Nova Iguaçu roster has complete unique shirt numbers, ages and confirmed exits unavailable",()=>{
+test("Nova Iguaçu roster has complete unique shirt numbers, ages, ratings and confirmed exits unavailable",()=>{
  const e=createRosterEngine([novaIguacuRoster]);
  assert.equal(e.getValidationErrors().length,0);
  const players=e.getRoster("nova-iguacu").players;
@@ -743,12 +743,23 @@ test("Nova Iguaçu roster has complete unique shirt numbers, ages and confirmed 
  assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,1);
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,23);
  assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,21);
+ assert.equal(players.filter(p=>Number.isInteger(p.overall)).length,40);
+ assert.equal(players.filter(p=>Number.isInteger(p.potential)).length,40);
+ const selectable=e.getSelectablePlayers("nova-iguacu");
+ assert.equal(selectable.length,37);
+ assert.ok(selectable.every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)&&p.potential>=p.overall));
  for(const id of ["nova-iguacu-pedro-zanette","nova-iguacu-yan-silva","nova-iguacu-jorge-pedra","nova-iguacu-pedro-ouriques","nova-iguacu-eduardo-thomasel","nova-iguacu-vinicius-charopem","nova-iguacu-philippe-costa"]){
   assert.equal(e.getPlayer("nova-iguacu",id).contractStatus,"departed",id);
   assert.equal(e.getPlayer("nova-iguacu",id).selectionStatus,"unavailable",id);
  }
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-matheus-miranda").age,28);
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-matheus-miranda").overall,70);
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-isaque-santanna").age,22);
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-tche-tche").overall,62);
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-rian-pereira").squadCategory,"professional");
+ assert.deepEqual(e.getPlayer("nova-iguacu","nova-iguacu-rian-pereira").academyCategories,["sub20"]);
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-geovani").squadCategory,"professional");
+ assert.deepEqual(e.getPlayer("nova-iguacu","nova-iguacu-geovani").academyCategories,["sub20"]);
 });
 
 

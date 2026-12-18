@@ -194,11 +194,10 @@ export const clubsModule = {
           </details>
         </section>
 <section class="system-panel">
-          <div class="section-heading"><h2>Nova Iguaçu • base preliminar 2027</h2></div>
-          <p><strong>${rosterEngine.getSquadSummary("nova-iguacu").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("nova-iguacu").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("nova-iguacu").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("nova-iguacu").loanedOutCount} empréstimo(s).</p>
-          <p class="career-muted">Base de trabalho combinando nomes do elenco de 2026, reapresentação para a temporada 2027 e atualizações publicadas no site oficial. Só renovações e anúncios expressos foram marcados como confirmados; demais nomes permanecem candidatos até revisão individual.</p>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("nova-iguacu").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("nova-iguacu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          <div class="section-heading"><h2>Nova Iguaçu • avaliações iniciais 2027</h2></div>
+          <p><strong>${rosterEngine.getSelectablePlayers("nova-iguacu").length} jogadores disponíveis</strong>; ${rosterEngine.getRoster("nova-iguacu").players.filter(player => Number.isInteger(player.overall)).length} avaliados no total. As notas são estimativas próprias e conservadoras; potencial não representa a força atual.</p>
+          <details class="match-entry"><summary>Ver avaliações e elenco completo (${rosterEngine.getRoster("nova-iguacu").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("nova-iguacu").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Saída/indisponível" : player.contractStatus === "confirmed" ? "Vínculo/contratação anunciado" : "Disponível; vínculo em apuração"} • ${player.squadCategory === "sub20" ? "Sub-20" : player.academyCategories?.includes("sub20") ? "Profissional • histórico Sub-20" : "Profissional"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
