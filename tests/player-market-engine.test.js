@@ -117,6 +117,17 @@ test("clube incluído posteriormente recebe automaticamente transferidos e empre
  assert.equal(engine.getClubRoster("vasco").find(p=>p.id==="loan").selectable,false);
 });
 
+test("retorno a clube estrangeiro fica em Sem Clube sem virar agente livre",()=>{
+ const engine=createPlayerMarketEngine(clubs);
+ const rojas=engine.getPlayer("vasco-rojas");
+ assert.equal(rojas.movementType,"loan-return");
+ assert.equal(rojas.ownershipClubId,"monterrey");
+ assert.equal(rojas.marketStatus,"awaiting-club-inclusion");
+ assert.ok(engine.getSemClubePlayers().some(player=>player.id==="vasco-rojas"));
+ assert.deepEqual(engine.registerClub("monterrey").resolvedPlayers,["vasco-rojas"]);
+ assert.equal(engine.getSelectablePlayers("monterrey")[0].id,"vasco-rojas");
+});
+
 test("histórico registra transferência, empréstimo e retorno",()=>{
  const engine=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[])]);
  engine.registerLoan("p1","flamengo",{date:"2026-12-18",loanEndDate:"2027-12-31"});
