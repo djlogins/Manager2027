@@ -598,3 +598,19 @@ test("Botafogo roster has complete unique shirt numbers and verified ages",()=>{
  assert.equal(e.getPlayer("botafogo-rj","botafogo-jeffinho").age,26);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-segovinha").selectionStatus,"unavailable");
 });
+
+
+test("Fluminense roster has complete shirt numbers and verified ages",()=>{
+ const e=createRosterEngine([fluminenseRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("fluminense").players;
+ assert.equal(players.length,60);
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,players.length);
+ assert.ok(players.every(p=>p.ageConfidence==="verified"));
+ assert.equal(e.getPlayer("fluminense","fluminense-ruben-lezcano").age,22);
+ assert.equal(e.getPlayer("fluminense","fluminense-keno").age,37);
+ assert.equal(e.getPlayer("fluminense","fluminense-lavega").shirtNumberSource,"assigned");
+ assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").shirtNumberSource,"official");
+ assert.equal(e.getPlayer("fluminense","fluminense-santi-moreno").selectionStatus,"unavailable");
+});
