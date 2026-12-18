@@ -27,7 +27,12 @@ export const boavistaRoster = Object.freeze({
     "https://minutelab.com.br/clubes/boavista-rj/profissional",
     "https://www.gfesporte.com.br/noticias/futebol/boavista-intensifica-prepara-o-em-saquarema-e-projeta-estreia-contra-o-flamengo-no-carioca-2027/",
     "https://boavistasaf.com.br/",
-    "https://minu[
+    "https://minutelab.com.br/clubes/boavista-rj/sub-20",
+    "https://minutelab.com.br/clubes/boavista-rj/sub-17",
+    "https://www.futebolinterior.com.br/boavista-contrata-promessa-argentina/",
+    "https://boavistasaf.com.br/grigor-reforca-o-boavista-para-2027-penso-em-conquistar-copy"
+  ],
+  "players": [
   {
     "id": "boavista-emanuel-jesus-dos-santos",
     "name": "Emanuel Jesus dos Santos",
@@ -315,7 +320,7 @@ export const boavistaRoster = Object.freeze({
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned",
     "ratingConfidence": "low",
-    "ratingSource": "https://www.futebolinterior.com.br/boavista-rj-anuncia-jogadores-para-reforcar-elenco-em-2027/",
+    "ratingSource": "https://www.futebolinterior.com.br/boavista-prepara-elenco-para-2027/",
     "ratingBasis": "Atacante de 20 anos contratado para 2027; potencial separado sem superestimar a base.",
     "ratingAssessment": {
       "model": "Manager2027-1.0",
@@ -1246,15 +1251,6 @@ export const boavistaRoster = Object.freeze({
       "basis": "Volante de 25 anos, titular importante do Rio Branco-SP e com experiência recente em Série C.",
       "confidence": "medium"
     }
-  }
-]"legacy",
-    "contractStatus": "confirmed",
-    "registrationStatus": "unverified",
-    "selectionStatus": "available",
-    "bid": null,
-    "note": "Volante contratado por empréstimo até o fim da Série D de 2027.",
-    "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
   }
 ]
 });
