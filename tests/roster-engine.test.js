@@ -300,7 +300,7 @@ test("Fluminense preliminary roster validates and separates confirmed departures
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("fluminense").players.length,60);
  assert.equal(e.getSelectablePlayers("fluminense").length,48);
- assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,28);
+ assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,48);
  for(const id of ["fluminense-ganso","fluminense-alisson","fluminense-facundo-bernal"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"unavailable");
  for(const id of ["fluminense-gabriel-fuentes","fluminense-santi-moreno"]){
   assert.equal(e.getPlayer("fluminense",id).contractStatus,"loaned-out");
@@ -322,6 +322,18 @@ test("Fluminense preliminary roster validates and separates confirmed departures
  assert.equal(e.getPlayer("fluminense","fluminense-loiola").age,21);
 });
 
+test("Fluminense academy categories separate Sub-20 players from integrated professionals",()=>{
+ const e=createRosterEngine([fluminenseRoster]);
+ assert.equal(e.getPlayersBySquadCategory("fluminense","sub20").length,12);
+ assert.equal(e.getPlayersBySquadCategory("fluminense","professional").length,48);
+ for(const id of ["fluminense-julio-fidelis","fluminense-riquelme","fluminense-wesley-nata","fluminense-matheus-reis","fluminense-joao-lourenco"]){
+  const p=e.getPlayer("fluminense",id);
+  assert.equal(p.squadCategory,"professional",id);
+  assert.deepEqual(p.academyCategories,["sub20"],id);
+ }
+ assert.equal(e.getPlayersWithAcademyHistory("fluminense").length,17);
+});
+
 test("Fluminense player ratings follow the Manager2027 positional model",()=>{
  const e=createRosterEngine([fluminenseRoster]);
  for(const p of e.getSelectablePlayers("fluminense").filter(x=>x.overall!==null)){
@@ -337,7 +349,7 @@ test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Fluminense • base preliminar/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(60 jogadores\)/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(28 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(48 jogadores\)/);
 });
 
 test("Americano 2027 candidate pool includes 2026 professionals and announced reinforcements",()=>{
