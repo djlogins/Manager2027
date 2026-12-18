@@ -6,6 +6,7 @@ import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
 import { createPlayerMarketEngine } from "../../core/player-market-engine.js";
+import { createCareerMarket } from "../../core/career-market.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -24,6 +25,7 @@ export const careerModule = {
     let selectedCareerId = null;
     let activeMarketCareerId = null;
     let activeMarketEngine = null;
+    let activeCareerMarket = null;
 
     function activateCareerWorld(career) {
       if (!career) return null;
@@ -39,8 +41,13 @@ export const careerModule = {
         const migrated = storage.save(savedCareer);
         if (migrated.ok) savedCareer = migrated.career;
       }
-      if (activeMarketCareerId !== savedCareer.id || !activeMarketEngine) {
-        activeMarketEngine = createPlayerMarketEngine([], savedCareer.playerMarketState);
+      if (activeMarketCareerId !== savedCareer.id || !activeCareerMarket) {
+        activeCareerMarket = createCareerMarket({
+          career: savedCareer,
+          storage,
+          baseMarketEngine: playerMarketEngine
+        });
+        activeMarketEngine = activeCareerMarket.getEngine();
         activeMarketCareerId = savedCareer.id;
       }
       return savedCareer;
@@ -229,7 +236,12 @@ export const careerModule = {
       }
       selectedCareerId = result.career.id;
       activeMarketCareerId = result.career.id;
-      activeMarketEngine = createPlayerMarketEngine([], result.career.playerMarketState);
+      activeCareerMarket = createCareerMarket({
+        career: result.career,
+        storage,
+        baseMarketEngine: playerMarketEngine
+      });
+      activeMarketEngine = activeCareerMarket.getEngine();
       gameState.setCareer(result.career);
       render();
     });
@@ -317,6 +329,7 @@ export const careerModule = {
             selectedCareerId = null;
             activeMarketCareerId = null;
             activeMarketEngine = null;
+            activeCareerMarket = null;
             gameState.setCareer(null);
           }
           render();
@@ -337,10 +350,14 @@ export const careerModule = {
         selectedCareerId = null;
         activeMarketCareerId = null;
         activeMarketEngine = null;
+        activeCareerMarket = null;
         render();
       }
     });
 
-    return { render };
+    return {
+      render,
+      getCareerMarket() { return activeCareerMarket; }
+    };
   }
 };
