@@ -1,0 +1,100 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createPlayerMarketEngine } from "../js/core/player-market-engine.js";
+import { vascoRoster } from "../js/data/rosters/vasco.js";
+import { flamengoRoster } from "../js/data/rosters/flamengo.js";
+import { botafogoRoster } from "../js/data/rosters/botafogo.js";
+import { fluminenseRoster } from "../js/data/rosters/fluminense.js";
+import { americanoRoster } from "../js/data/rosters/americano.js";
+import { banguRoster } from "../js/data/rosters/bangu.js";
+import { voltaRedondaRoster } from "../js/data/rosters/volta-redonda.js";
+import { novaIguacuRoster } from "../js/data/rosters/nova-iguacu.js";
+import { madureiraRoster } from "../js/data/rosters/madureira.js";
+import { boavistaRoster } from "../js/data/rosters/boavista.js";
+import { portuguesaRjRoster } from "../js/data/rosters/portuguesa-rj.js";
+import { sampaioCorreaRjRoster } from "../js/data/rosters/sampaio-correa-rj.js";
+
+const clubs = [vascoRoster,flamengoRoster,botafogoRoster,fluminenseRoster,americanoRoster,banguRoster,voltaRedondaRoster,novaIguacuRoster,madureiraRoster,boavistaRoster,portuguesaRjRoster,sampaioCorreaRjRoster];
+const player = (id, extra={}) => ({id,name:id,age:24,position:"ATA",overall:70,potential:75,contractStatus:"confirmed",selectionStatus:"available",...extra});
+const roster = (clubId, players) => ({clubId,asOf:"2026-12-18",sources:["Teste"],players});
+
+test("centraliza os 12 elencos sem duplicar identidades",()=>{
+ const engine=createPlayerMarketEngine(clubs);
+ assert.equal(engine.getValidationErrors().length,0);
+ const all=engine.getAllPlayers();
+ assert.equal(all.length,clubs.reduce((sum,item)=>sum+item.players.length,0));
+ assert.equal(new Set(all.map(item=>item.id)).size,all.length);
+});
+
+test("saída confirmada deixa o elenco de origem e aguarda destino em Sem Clube",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1",{contractStatus:"departed",selectionStatus:"unavailable"})])]);
+ assert.equal(engine.getClubRoster("vasco").length,0);
+ assert.equal(engine.getSemClubePlayers()[0].id,"p1");
+ assert.equal(engine.getPlayersAwaitingDestination()[0].marketStatus,"awaiting-destination");
+});
+
+test("transferência para clube incluído move o jogador e preserva sua nota",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[])]);
+ engine.registerTransfer("p1","flamengo",{date:"2026-12-18"});
+ assert.equal(engine.getClubRoster("vasco").length,0);
+ assert.equal(engine.getSelectablePlayers("flamengo")[0].overall,70);
+ assert.equal(engine.getPlayer("p1").ownershipClubId,"flamengo");
+});
+
+test("transferência para clube ainda não incluído mantém jogador em Sem Clube com destino",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")])]);
+ engine.registerTransfer("p1","gremio",{date:"2026-12-18"});
+ const pending=engine.getSemClubePlayers()[0];
+ assert.equal(pending.id,"p1");
+ assert.equal(pending.destinationClubId,"gremio");
+ assert.equal(pending.marketStatus,"awaiting-club-inclusion");
+});
+
+test("empréstimo mantém jogador no elenco proprietário indisponível e o libera no destino",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[])]);
+ engine.registerLoan("p1","flamengo",{date:"2026-12-18",loanEndDate:"2027-12-31"});
+ const origin=engine.getClubRoster("vasco")[0];
+ const destination=engine.getClubRoster("flamengo")[0];
+ assert.equal(origin.rosterRole,"owner");
+ assert.equal(origin.selectable,false);
+ assert.equal(destination.rosterRole,"current");
+ assert.equal(destination.selectable,true);
+ assert.equal(engine.getSelectablePlayers("vasco").length,0);
+ assert.equal(engine.getSelectablePlayers("flamengo")[0].id,"p1");
+});
+
+test("fim do empréstimo devolve o jogador ao clube proprietário",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[])]);
+ engine.registerLoan("p1","flamengo",{date:"2026-12-18",loanEndDate:"2027-12-31"});
+ engine.endLoan("p1",{date:"2027-12-31"});
+ assert.equal(engine.getClubRoster("flamengo").length,0);
+ assert.equal(engine.getSelectablePlayers("vasco")[0].id,"p1");
+ assert.equal(engine.getPlayer("p1").marketStatus,"at-club");
+});
+
+test("jogador liberado entra na lista de agentes livres",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")])]);
+ engine.releasePlayer("p1",{date:"2026-12-18"});
+ assert.equal(engine.getClubRoster("vasco").length,0);
+ assert.equal(engine.getSemClubePlayers()[0].marketStatus,"free-agent");
+});
+
+test("chegada ainda pendente não aparece como jogador atual nem selecionável",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1",{selectionStatus:"pending-arrival"})])]);
+ assert.equal(engine.getClubRoster("vasco").length,0);
+ assert.equal(engine.getSelectablePlayers("vasco").length,0);
+ assert.equal(engine.getPendingArrivals("vasco")[0].id,"p1");
+});
+
+test("rejeita empréstimo sem proprietário e datas inválidas",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1",{contractStatus:"departed",selectionStatus:"unavailable"})])]);
+ assert.throws(()=>engine.registerLoan("p1","flamengo",{date:"2026-12-18",loanEndDate:"2027-12-31"}),/proprietário/);
+ assert.throws(()=>engine.registerTransfer("p1","flamengo",{date:"2026-02-31"}),/Data/);
+});
+
+test("cópias devolvidas não alteram o cadastro global",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")])]);
+ const copy=engine.getPlayer("p1"); copy.attributes={pace:1}; copy.name="Alterado";
+ assert.equal(engine.getPlayer("p1").name,"p1");
+ assert.equal(engine.getPlayer("p1").attributes,undefined);
+});
