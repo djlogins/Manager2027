@@ -55,7 +55,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-avelino",
     "name": "Avelino",
@@ -75,7 +75,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Participação profissional em 2026 registrada; avaliação individual baseada em utilização e produção na temporada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-wellington-silva",
     "name": "Wellington Silva",
@@ -95,7 +95,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contrato renovado até o fim do Campeonato Carioca de 2027; continuidade após a competição não está confirmada. BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-jhonny",
     "name": "Jhonny",
@@ -115,7 +115,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-vitor-parana",
     "name": "Vitor Paraná",
@@ -135,7 +135,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-leandro",
     "name": "Leandro",
@@ -155,7 +155,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-joao-victor",
     "name": "João Victor",
@@ -175,7 +175,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-jean-victor",
     "name": "Jean Victor",
@@ -195,7 +195,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-lucas-adell",
     "name": "Lucas Adell",
@@ -215,7 +215,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-joao-valenca",
     "name": "João Valença",
@@ -235,7 +235,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-rafael-castro",
     "name": "Rafael Castro",
@@ -255,7 +255,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-lucas-souza",
     "name": "Lucas Souza",
@@ -275,7 +275,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-fabricio",
     "name": "Fabrício",
@@ -295,7 +295,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-caio-henrique",
     "name": "Caio Henrique",
@@ -315,7 +315,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-juninho-ramos",
     "name": "Juninho Ramos",
@@ -335,7 +335,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contrato renovado até o fim de 2027, conforme informação do ge sobre a reapresentação do elenco.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-victor-feitosa",
     "name": "Victor Feitosa",
@@ -355,7 +355,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Retorna ao elenco após empréstimo ao Londrina, conforme apuração do ge em novembro de 2026.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-guty",
     "name": "Guty",
@@ -375,7 +375,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-alexandre-souza",
     "name": "Alexandre Souza",
@@ -395,7 +395,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-pato-nunez",
     "name": "Pato Núñez",
@@ -415,7 +415,7 @@ export const voltaRedondaRoster = Object.freeze({
     "ratingConfidence": "medium",
     "ratingSource": "https://www.besoccer.com/player/patricio-nunez-905042",
     "ratingBasis": "Temporada 2026 somada em três clubes: Carlos Renaux (6 jogos, 369 min, 2 assistências), Amazonas (20 jogos, 1.222 min, 2 assistências) e Náutico (6 jogos, 147 min); total de 32 jogos e 1.738 minutos. Histórico anterior inclui Deportivo Morón (21 jogos, 727 min em 2023/24) e Universidad César Vallejo (6 jogos, 175 min em 2024/25). Nota própria ponderando trajetória em mais de um país e amostra de 2026."
-  },,
+  },
   {
     "id": "volta-redonda-bruno-barra",
     "name": "Bruno Barra",
@@ -435,7 +435,7 @@ export const voltaRedondaRoster = Object.freeze({
     "ratingConfidence": "medium",
     "ratingSource": "https://pt.besoccer.com/jogador/b-barra-318237",
     "ratingBasis": "Avaliação multiciclo: 2025/26 — 35 jogos e 2.590 minutos; 2024/25 — 30 jogos e 1.871 minutos; 2023/24 — 35 jogos e 2.873 minutos; 2022/23 — 39 jogos e 3.178 minutos. Volante com participação contínua em várias temporadas; nota própria, considerando regularidade, nível das competições e idade atual. Dados históricos de carreira, não apenas do clube em 2026."
-  },,
+  },
   {
     "id": "volta-redonda-wagninho",
     "name": "Wagninho",
@@ -455,7 +455,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Participação profissional em 2026 registrada; avaliação individual baseada em utilização e produção na temporada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-caetano",
     "name": "Caetano",
@@ -475,7 +475,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-adriano",
     "name": "Adriano",
@@ -495,7 +495,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-ygor-catatau",
     "name": "Ygor Catatau",
@@ -515,7 +515,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Retorna ao elenco após passagem pelo CRB, conforme apuração do ge em novembro de 2026.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-marquinhos",
     "name": "Marquinhos",
@@ -535,7 +535,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-wendel",
     "name": "Wendel",
@@ -555,7 +555,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },,
+  },
   {
     "id": "volta-redonda-guilherme-pires",
     "name": "Guilherme Pires",
@@ -575,7 +575,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-matheus-regis",
     "name": "Matheus Régis",
@@ -595,7 +595,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-fellipinho",
     "name": "Fellipinho",
@@ -615,7 +615,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-luiz-filipe",
     "name": "Luiz Filipe",
@@ -635,7 +635,7 @@ export const voltaRedondaRoster = Object.freeze({
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },,
+  },
   {
     "id": "volta-redonda-vitinho-lopes",
     "name": "Vitinho Lopes",
