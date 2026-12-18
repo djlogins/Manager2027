@@ -97,7 +97,7 @@ test("abre o menu do Modo Carreira e separa nova carreira de carregamento", () =
 
 test("encaminha para os módulos existentes de carreira e clubes", () => {
   const app = setup();
-  app.root.listeners.click({ target: { closest: selector => selector === "[data-route]" ? { dataset: { route: "career" } } : null } });
+  app.root.listeners.click({ target: { closest: selector => selector === "[data-route]" ? { dataset: { route: "career-active" } } : null } });
   assert.equal(app.getCareerRenders(), 1);
   app.root.listeners.click({ target: { closest: selector => selector === "[data-route]" ? { dataset: { route: "clubs" } } : null } });
   assert.equal(app.getClubsRenders(), 1);
