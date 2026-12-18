@@ -54,14 +54,16 @@ function setup() {
   let careerRenders = 0;
   let careerCreateRenders = 0;
   let careerSavedRenders = 0;
+  let careerDashboardRenders = 0;
+  let careerAreaRenders = 0;
   let clubsRenders = 0;
   navigationModule.init({
     registry,
     diagnostics,
-    careerController: { render() { careerRenders++; }, renderCreate() { careerCreateRenders++; }, renderSaved() { careerSavedRenders++; }, setNavigationHandler(handler) { this.navigationHandler = handler; } },
+    careerController: { render() { careerRenders++; }, renderCreate() { careerCreateRenders++; }, renderSaved() { careerSavedRenders++; }, render(view) { if (view === "dashboard") careerDashboardRenders++; if (view.startsWith("career-area-")) careerAreaRenders++; }, setNavigationHandler(handler) { this.navigationHandler = handler; } },
     clubsController: { render() { clubsRenders++; } }
   });
-  return { root, navigation, currentLabel, getCareerRenders: () => careerRenders, getCareerCreateRenders: () => careerCreateRenders, getCareerSavedRenders: () => careerSavedRenders, getClubsRenders: () => clubsRenders };
+  return { root, navigation, currentLabel, getCareerRenders: () => careerRenders, getCareerCreateRenders: () => careerCreateRenders, getCareerSavedRenders: () => careerSavedRenders, getCareerDashboardRenders: () => careerDashboardRenders, getCareerAreaRenders: () => careerAreaRenders, getClubsRenders: () => clubsRenders };
 }
 
 test("abre no painel inicial com entrada para Modo Carreira e Sobre o jogo", () => {
@@ -93,6 +95,10 @@ test("abre o menu do Modo Carreira e separa nova carreira de carregamento", () =
   assert.equal(app.getCareerCreateRenders(), 1);
   app.root.listeners.click({ target: { closest: selector => selector === "[data-route]" ? { dataset: { route: "career-load" } } : null } });
   assert.equal(app.getCareerSavedRenders(), 1);
+  app.root.listeners.click({ target: { closest: selector => selector === "[data-route]" ? { dataset: { route: "career-dashboard" } } : null } });
+  assert.equal(app.getCareerDashboardRenders(), 1);
+  app.root.listeners.click({ target: { closest: selector => selector === "[data-route]" ? { dataset: { route: "career-area-market" } } : null } });
+  assert.equal(app.getCareerAreaRenders(), 1);
 });
 
 test("encaminha para os módulos existentes de carreira e clubes", () => {

@@ -171,18 +171,47 @@ export const careerModule = {
           <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
         </section>
         ${currentCareer ? `
-          <section class="system-panel career-summary" id="career-active-panel">
-            <p class="eyebrow">CARREIRA ATUAL</p>
-            <h2>${escapeHtml(currentCareer.managerName)}</h2>
-            <p><strong>Clube:</strong> ${escapeHtml(selectedClub?.name ?? "Não encontrado")}</p>
-            <p><strong>Competição:</strong> ${escapeHtml(selectedCompetition?.name ?? "Não encontrada")} 2027</p>
-            <p class="career-muted">Sua temporada foi preparada. A classificação segue os critérios de desempate cadastrados para cada competição. As datas são programadas pelo calendário do jogo.</p>
-            <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
-            <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados. Por enquanto, os placares são lançados manualmente para validar a temporada; a simulação jogável das partidas será desenvolvida depois.</p></section>
-            ${marketPanel}
-            ${financePanel}
-            <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
-          </section>` : `
+          <section class="career-identity">
+            <div class="career-identity-mark">M</div>
+            <div class="career-identity-copy">
+              <p class="eyebrow">SUA CARREIRA • TEMPORADA 2027</p>
+              <h1>${escapeHtml(selectedClub?.name ?? "Clube não encontrado")}</h1>
+              <p>${escapeHtml(selectedCompetition?.name ?? "Competição não encontrada")} • Treinador: ${escapeHtml(currentCareer.managerName)}</p>
+            </div>
+          </section>
+          ${view === "dashboard" || view === "active" ? `
+            <section class="career-dashboard-intro">
+              <p class="eyebrow">PAINEL DO CLUBE</p>
+              <h2>O que vamos fazer hoje?</h2>
+              <p>Gerencie seu time e acompanhe a temporada em áreas separadas.</p>
+            </section>
+            <section class="career-menu-grid" aria-label="Áreas da carreira">
+              <button class="career-menu-card" type="button" data-route="career-area-overview"><span>⌂</span><strong>VISÃO GERAL</strong><small>Resumo da sua temporada</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-squad"><span>♟</span><strong>MEU ELENCO</strong><small>Jogadores e formação do time</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-market"><span>⇄</span><strong>MERCADO</strong><small>Contratações e negociações</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-finance"><span>R$</span><strong>FINANÇAS</strong><small>Caixa, salários e contratos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-calendar"><span>▦</span><strong>CALENDÁRIO</strong><small>Jogos e compromissos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-competitions"><span>🏆</span><strong>COMPETIÇÕES</strong><small>Tabelas e fases do campeonato</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♜</span><strong>DIRETORIA</strong><small>Expectativas e objetivos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-settings"><span>⚙</span><strong>CONFIGURAÇÕES</strong><small>Preferências desta carreira</small></button>
+            </section>
+          ` : `
+            <section class="career-area-panel">
+              <div class="career-area-heading">
+                <button type="button" class="secondary-button" data-route="career-dashboard">← Painel da carreira</button>
+                <p class="eyebrow">ÁREA DO CLUBE</p>
+                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-board":"Diretoria", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
+              </div>
+              ${view === "career-area-market" ? marketPanel : ""}
+              ${view === "career-area-finance" ? financePanel : ""}
+              ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
+              ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
+              ${view === "career-area-overview" ? `<section class="season-panel"><p class="eyebrow">RESUMO DA TEMPORADA</p><p>Treinador: <strong>${escapeHtml(currentCareer.managerName)}</strong></p><p>Clube: <strong>${escapeHtml(selectedClub?.name ?? "—")}</strong></p><p>Competição: <strong>${escapeHtml(selectedCompetition?.name ?? "—")}</strong></p><p class="career-muted">Consulte o calendário, a classificação, o elenco e a situação financeira nos respectivos painéis.</p></section>` : ""}
+              ${view === "career-area-squad" ? `<section class="season-panel"><p class="eyebrow">ELENCO</p><p>O painel de elenco será organizado na próxima etapa, com os jogadores da sua carreira e suas informações.</p><button type="button" class="secondary-button" data-route="career-area-market">Abrir gestão do elenco e mercado</button></section>` : ""}
+              ${view === "career-area-board" || view === "career-area-settings" ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
+            </section>
+          `}
+        ` : `
           <section class="system-panel" id="career-creation-panel">
             <div class="section-heading"><p class="eyebrow">NOVA JORNADA</p><h2>Configurar carreira</h2></div>
             <form id="career-form" class="career-form">
@@ -209,7 +238,7 @@ export const careerModule = {
       if (savedPanel) savedPanel.hidden = view !== "load";
 
       document.querySelectorAll("[data-route]").forEach(button => {
-        const active = button.dataset.route === "career";
+        const active = button.dataset.route === "career-dashboard";
         button.classList.toggle("active", active);
         button.setAttribute("aria-current", active ? "page" : "false");
       });
@@ -283,7 +312,7 @@ export const careerModule = {
       activeMarketEngine = activeCareerMarket.getEngine();
       activeCareerFinance = createCareerFinance({ career: result.career, storage });
       gameState.setCareer(result.career);
-      if (navigationHandler) navigationHandler("career-active");
+      if (navigationHandler) navigationHandler("career-dashboard");
       else render();
     });
 

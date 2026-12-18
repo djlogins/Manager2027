@@ -6,6 +6,15 @@ const PAGE_TITLES = {
   "career-new": "Nova Carreira",
   "career-load": "Carregar Carreira",
   "career-active": "Minha Carreira",
+  "career-dashboard": "Painel da Carreira",
+  "career-area-overview": "Visão geral",
+  "career-area-squad": "Meu elenco",
+  "career-area-market": "Mercado",
+  "career-area-finance": "Finanças",
+  "career-area-calendar": "Calendário",
+  "career-area-competitions": "Competições",
+  "career-area-board": "Diretoria",
+  "career-area-settings": "Configurações",
   clubs: "Clubes e elencos",
   competitions: "Competições",
   more: "Central do Manager"
@@ -84,6 +93,10 @@ export const navigationModule = {
         careerController.renderSaved();
       } else if (currentRoute === "career-active" && careerController) {
         careerController.render("active");
+      } else if (currentRoute === "career-dashboard" && careerController) {
+        careerController.render("dashboard");
+      } else if (currentRoute.startsWith("career-area-") && careerController) {
+        careerController.render(currentRoute);
       } else if (currentRoute === "clubs" && clubsController) {
         clubsController.render(root);
       } else {
