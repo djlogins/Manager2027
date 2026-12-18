@@ -415,8 +415,8 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
 test("Madureira 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([madureiraRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("madureira").players.length,54);
- assert.equal(e.getSelectablePlayers("madureira").length,54);
+ assert.equal(e.getRoster("madureira").players.length,52);
+ assert.equal(e.getSelectablePlayers("madureira").length,47);
  assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,0);
  assert.ok(e.getRoster("madureira").players.every(p=>p.registrationStatus==="unverified"));
  assert.ok(e.getRoster("madureira").players.every(p=>p.overall===null));
@@ -433,7 +433,7 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
   assert.equal(p.registrationStatus,"unverified",id);
  }
  assert.equal(e.getPlayer("madureira","madureira-rodrigo-lindoso").contractStatus,"confirmed");
- for(const id of ["madureira-joao-vitor","madureira-michael-fashanu","madureira-leandro-candido","madureira-marcos-eduardo-costa","madureira-vinicius-dias-novais","madureira-werley-capanema","madureira-robson-tosta","madureira-matheus-juliao","madureira-jose-luiz","madureira-juan-gilbert","madureira-isaias-pereira","madureira-rodrigo-andrade","madureira-guilherme-cabo","madureira-edilson-barbosa"]){
+ for(const id of ["madureira-fuba","madureira-michael-fashanu","madureira-leandro-candido","madureira-marcos-eduardo-costa","madureira-vinicius-balotelli","madureira-werley-capanema","madureira-robson-tosta","madureira-matheus-juliao","madureira-jose-luiz","madureira-juan-gilbert","madureira-isaias-pereira","madureira-rodrigo-andrade","madureira-guilherme-cabo","madureira-edilson-barbosa"]){
   assert.equal(e.getPlayer("madureira",id).contractStatus,"candidate",id);
  }
  assert.equal(e.getPlayer("madureira","madureira-neguete").contractStatus,"confirmed");
@@ -666,7 +666,7 @@ test("Volta Redonda roster has complete unique shirt numbers and verified ages",
  assert.ok(players.every(p=>p.ageConfidence==="verified"));
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,14);
  assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,17);
- assert.equal(e.getPlayer("volta-redonda","volta-redonda-vitor-feitosa").age,30);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").age,30);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-leandro").age,20);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-marquinhos").shirtNumber,7);
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-matheus-regis").shirtNumberSource,"assigned");
@@ -691,4 +691,25 @@ test("Nova Iguaçu roster has complete unique shirt numbers, ages and confirmed 
  }
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-matheus-miranda").age,28);
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-isaque-santanna").age,22);
+});
+
+
+test("Madureira roster has complete unique shirt numbers and age confidence",()=>{
+ const e=createRosterEngine([madureiraRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("madureira").players;
+ assert.equal(players.length,52);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,52);
+ assert.ok(players.every(p=>p.ageConfidence==="verified"));
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,13);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,39);
+ assert.equal(e.getPlayer("madureira","madureira-fuba").age,23);
+ assert.equal(e.getPlayer("madureira","madureira-fuba").shirtNumber,30);
+ assert.equal(e.getPlayer("madureira","madureira-vinicius-balotelli").age,28);
+ for(const id of ["madureira-julio-cesar","madureira-ricardo-de-sousa-oliveira","madureira-robson-tosta","madureira-matheus-juliao","madureira-isaias-pereira"]){
+  assert.equal(e.getPlayer("madureira",id).contractStatus,"departed",id);
+  assert.equal(e.getPlayer("madureira",id).selectionStatus,"unavailable",id);
+ }
 });
