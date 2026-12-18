@@ -611,6 +611,8 @@ test("Fluminense roster has complete shirt numbers and verified ages",()=>{
  assert.equal(e.getPlayer("fluminense","fluminense-ruben-lezcano").age,22);
  assert.equal(e.getPlayer("fluminense","fluminense-keno").age,37);
  assert.equal(e.getPlayer("fluminense","fluminense-lavega").shirtNumberSource,"assigned");
+ assert.equal(e.getPlayer("fluminense","fluminense-leo-jance").shirtNumberSource,"assigned");
+ assert.equal(e.getPlayer("fluminense","fluminense-everaldo").shirtNumberSource,"assigned");
  assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").shirtNumberSource,"official");
  assert.equal(e.getPlayer("fluminense","fluminense-santi-moreno").selectionStatus,"unavailable");
 });

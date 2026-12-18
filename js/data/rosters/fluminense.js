@@ -44,7 +44,7 @@ export const fluminenseRoster=Object.freeze({
   ratedPlayer("fluminense-samuel-xavier","Samuel Xavier",36,"LD",2,{pace:70,shooting:58,passing:76,dribbling:72,defending:77,physical:73},74,"20 partidas e 1.452 minutos na Série A; contribuição consistente pela direita.","medium"),
   ratedPlayer("fluminense-guga","Guga",28,"LD",23,{pace:78,shooting:60,passing:76,dribbling:78,defending:75,physical:74},76,"23 partidas e 1.720 minutos; 3 participações em gols na Série A.","high"),
   player("fluminense-julio-fidelis","Júlio Fidelis",20,"LD",46,"candidate"),
-  player("fluminense-leo-jance","Léo Jance",21,"LE",5),
+  player("fluminense-leo-jance","Léo Jance",21,"LE",5,"candidate",null,"assigned"),
   ratedPlayer("fluminense-jemmes","Jemmes",26,"ZAG",44,{pace:70,shooting:48,passing:68,dribbling:62,defending:79,physical:80},81,"19 partidas e 1.353 minutos na Série A; titularidade frequente no segundo semestre.","medium"),
   ratedPlayer("fluminense-thiago-silva","Thiago Silva",42,"ZAG",3,{pace:62,shooting:50,passing:86,dribbling:74,defending:92,physical:82},84,"10 partidas e 830 minutos; qualidade técnica e leitura defensiva. Contrato renovado para 2027.","medium","confirmed"),
   ratedPlayer("fluminense-inacio","Ignácio",30,"ZAG",4,{pace:72,shooting:50,passing:74,dribbling:66,defending:81,physical:80},80,"22 partidas e 1.745 minutos; 4 participações em gols na Série A.","high"),
@@ -90,12 +90,12 @@ export const fluminenseRoster=Object.freeze({
   player("fluminense-lima","Lima",30,"MC",36 ,"candidate","Retorno confirmado para reapresentação; há tendência de negociação, mas sem destino concluído no snapshot.","assigned"),
   player("fluminense-loiola","João Loiola",21,"ZAG",37 ,"candidate","Retornou do empréstimo ao New York City e já treinou no Fluminense.","assigned"),
   player("fluminense-santi-moreno","Santi Moreno",26,"PD",40 ,"loaned-out","Empréstimo ao FC Dallas prorrogado; não disponível para escalação.","assigned"),
-  {...player("fluminense-ruben-lezcano","Rubén Lezcano",22,"MEI",43,"candidate","Empréstimo ao Olimpia termina em dezembro de 2026; retorno ou novo destino ainda não confirmado."),selectionStatus:"pending-arrival"},
-  {...player("fluminense-terans","David Terans",32,"MEI",45,"candidate","Empréstimo ao Atlético-GO terminou em novembro de 2026; situação contratual para 2027 precisa ser confirmada."),selectionStatus:"pending-arrival"},
-  {...player("fluminense-kayky-almeida","Kayky Almeida",21,"ZAG",51,"candidate","Empréstimo ao Sport terminou em novembro de 2026; situação para 2027 pendente de confirmação."),selectionStatus:"pending-arrival"},
-  {...player("fluminense-gustavo-dohmann","Gustavo Dohmann",21,"MC",53,"candidate","Empréstimo ao Houston Dynamo previsto até o fim de dezembro de 2026; retorno ou novo destino pendente."),selectionStatus:"pending-arrival"},
+  {...player("fluminense-ruben-lezcano","Rubén Lezcano",22,"MEI",43,"candidate","Empréstimo ao Olimpia termina em dezembro de 2026; retorno ou novo destino ainda não confirmado.","assigned"),selectionStatus:"pending-arrival"},
+  {...player("fluminense-terans","David Terans",32,"MEI",45,"candidate","Empréstimo ao Atlético-GO terminou em novembro de 2026; situação contratual para 2027 precisa ser confirmada.","assigned"),selectionStatus:"pending-arrival"},
+  {...player("fluminense-kayky-almeida","Kayky Almeida",21,"ZAG",51,"candidate","Empréstimo ao Sport terminou em novembro de 2026; situação para 2027 pendente de confirmação.","assigned"),selectionStatus:"pending-arrival"},
+  {...player("fluminense-gustavo-dohmann","Gustavo Dohmann",21,"MC",53,"candidate","Empréstimo ao Houston Dynamo previsto até o fim de dezembro de 2026; retorno ou novo destino pendente.","assigned"),selectionStatus:"pending-arrival"},
   player("fluminense-joao-neto","João Neto",23,"ATA",54 ,"loaned-out","Empréstimo ao CRB foi estendido; indisponível enquanto durar a cessão.","assigned"),
   player("fluminense-keno","Keno",37,"PE",55 ,"departed","Vínculo com o Fluminense termina em dezembro de 2026; não integra a base disponível para 2027.","assigned"),
-  player("fluminense-everaldo","Everaldo",35,"ATA",56,"departed","Vínculo com o Fluminense termina em dezembro de 2026; não integra a base disponível para 2027.")
+  player("fluminense-everaldo","Everaldo",35,"ATA",56,"departed","Vínculo com o Fluminense termina em dezembro de 2026; não integra a base disponível para 2027.","assigned")
  ]
 });
