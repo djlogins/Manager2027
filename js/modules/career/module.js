@@ -7,6 +7,7 @@ import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
 import { createPlayerMarketEngine } from "../../core/player-market-engine.js";
 import { createCareerMarket } from "../../core/career-market.js";
+import { renderCareerMarketPanel } from "./market-view.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -130,6 +131,15 @@ export const careerModule = {
         const champion = phase.champion ? `<p class="career-muted">Campeão: <strong>${escapeHtml(getClubById(phase.champion)?.name??phase.champion)}</strong></p>` : "";
         return `<div class="fixture-round"><h3>${escapeHtml(phase.name)} <small>• ${stateLabel}</small></h3>${matches || `<p class="career-muted">${escapeHtml(phase.note ?? "Os participantes serão definidos automaticamente quando a fase anterior terminar.")}</p>`}${groupXTable}${champion}</div>`;
       }).join("") : "";
+      const marketPanel = currentCareer && activeMarketEngine
+        ? renderCareerMarketPanel({
+            career: currentCareer,
+            engine: activeMarketEngine,
+            transactions: activeCareerMarket?.getTransactions() ?? [],
+            getClubName: clubId => getClubById(clubId)?.name ?? clubId
+          })
+        : "";
+
       const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.tacaGuanabaraChampion ? `<p class="career-muted">Taça Guanabara: <strong>${escapeHtml(getClubById(progress.tacaGuanabaraChampion)?.name??progress.tacaGuanabaraChampion)}</strong>.</p>` : ""}${progress.tacaRioChampion ? `<p class="career-muted">Taça Rio: <strong>${escapeHtml(getClubById(progress.tacaRioChampion)?.name??progress.tacaRioChampion)}</strong>.</p>` : ""}${progress.champion ? `<p class="career-muted">Campeão estadual: <strong>${escapeHtml(getClubById(progress.champion)?.name??progress.champion)}</strong>.</p>` : ""}${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
 
       root.innerHTML = `
@@ -150,6 +160,7 @@ export const careerModule = {
             <p class="career-muted">Sua temporada foi preparada. A classificação segue os critérios de desempate cadastrados para cada competição. As datas são programadas pelo calendário do jogo.</p>
             <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
             <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados. Por enquanto, os placares são lançados manualmente para validar a temporada; a simulação jogável das partidas será desenvolvida depois.</p></section>
+            ${marketPanel}
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
           <section class="system-panel">
@@ -281,6 +292,19 @@ export const careerModule = {
     });
 
     root.addEventListener("click", event => {
+      const marketTab = event.target.closest("[data-career-market-tab]");
+      if (marketTab) {
+        const selectedTab = marketTab.dataset.careerMarketTab;
+        root.querySelectorAll("[data-career-market-tab]").forEach(button => {
+          const active = button.dataset.careerMarketTab === selectedTab;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+        root.querySelectorAll("[data-career-market-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.careerMarketPanel !== selectedTab;
+        });
+        return;
+      }
       const simulateButton = event.target.closest("[data-simulate-match]");
       if (simulateButton) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
