@@ -828,3 +828,49 @@ test("new 2026-based ratings retain their source, minutes and confidence",()=>{
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-hugo-santana-iglesias").overall,null);
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-carlos-emanuel-souza").overall,null);
 });
+
+
+test("squad category defaults to professional and exposes the academy separately",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ assert.equal(e.getPlayersBySquadCategory("vasco","professional").length,47);
+ assert.equal(e.getPlayersBySquadCategory("vasco","sub20").length,4);
+ assert.deepEqual(e.getPlayersBySquadCategory("vasco","sub20").map(p=>p.id).sort(),[
+  "vasco-bruno-andre","vasco-breno-sales","vasco-juninho","vasco-marcos"
+ ]);
+ assert.equal(e.getPlayersBySquadCategory("vasco","sub17").length,0);
+ assert.equal(e.getSelectablePlayers("vasco").length,41);
+ assert.equal(e.getSelectablePlayers("vasco").some(p=>p.id==="vasco-breno-sales"),true);
+});
+
+test("professional players preserve Sub-20 and Sub-17 academy history",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ const andrey=e.getPlayer("vasco","vasco-andrey");
+ const phillipe=e.getPlayer("vasco","vasco-phillipe-gabriel");
+ assert.equal(andrey.squadCategory,"professional");
+ assert.deepEqual(andrey.academyCategories,["sub17","sub20"]);
+ assert.equal(phillipe.squadCategory,"professional");
+ assert.deepEqual(phillipe.academyCategories,["sub20"]);
+ const history=e.getPlayersWithAcademyHistory("vasco");
+ assert.ok(history.some(p=>p.id==="vasco-andrey"));
+ const copy=history.find(p=>p.id==="vasco-andrey");
+ copy.academyCategories.push("sub17");
+ assert.deepEqual(e.getPlayer("vasco","vasco-andrey").academyCategories,["sub17","sub20"]);
+});
+
+test("legacy rosters default to professional category with empty academy history",()=>{
+ const e=createRosterEngine([roster]);
+ const p=e.getPlayer("vasco","p1");
+ assert.equal(p.squadCategory,"professional");
+ assert.deepEqual(p.academyCategories,[]);
+ assert.equal(e.getPlayersBySquadCategory("vasco","professional").length,1);
+});
+
+test("invalid squad and academy categories are rejected",()=>{
+ const badSquad=createRosterEngine([{...roster,players:[{...player,squadCategory:"sub18"}]}]);
+ assert.equal(badSquad.getValidationErrors()[0].reason,"invalid-squad-category");
+ const badHistory=createRosterEngine([{...roster,players:[{...player,academyCategories:["sub19"]}]}]);
+ assert.equal(badHistory.getValidationErrors()[0].reason,"invalid-academy-categories");
+ const duplicateHistory=createRosterEngine([{...roster,players:[{...player,academyCategories:["sub20","sub20"]}]}]);
+ assert.equal(duplicateHistory.getValidationErrors()[0].reason,"invalid-academy-categories");
+});
