@@ -1,6 +1,7 @@
 // Catálogo central dos 12 elencos profissionais do Carioca 2027.
 import { createRosterEngine } from "../../core/roster-engine.js";
 import { createPlayerMarketEngine } from "../../core/player-market-engine.js";
+import { clubs } from "../clubs.js";
 import { vascoRoster } from "./vasco.js";
 import { flamengoRoster } from "./flamengo.js";
 import { botafogoRoster } from "./botafogo.js";
@@ -26,3 +27,6 @@ export const playerMarketEngine = createPlayerMarketEngine([
   americanoRoster, banguRoster, voltaRedondaRoster, novaIguacuRoster,
   madureiraRoster, boavistaRoster, portuguesaRjRoster, sampaioCorreaRjRoster
 ]);
+
+// Reconhece todos os clubes já presentes no jogo, mesmo antes de seus elencos serem cadastrados.
+for (const club of clubs) playerMarketEngine.registerClub(club.id);
