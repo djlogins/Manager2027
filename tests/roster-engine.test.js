@@ -545,6 +545,8 @@ test("clubs screen renders all eight Carioca clubs with roster data",()=>{
  assert.match(root.innerHTML,/Nova Iguaçu • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Madureira • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Boavista • avaliações iniciais 2027/);
+ assert.match(root.innerHTML,/Emprestado; indisponível/);
+ assert.match(root.innerHTML,/Saída; indisponível/);
  assert.match(root.innerHTML,/Portuguesa-RJ • base preliminar 2027/);
  assert.match(root.innerHTML,/Sampaio Corrêa-RJ • base preliminar 2027/);
 });
