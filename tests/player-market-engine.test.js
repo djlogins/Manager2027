@@ -61,7 +61,7 @@ test("centraliza os 12 elencos sem duplicar identidades",()=>{
  const engine=createPlayerMarketEngine(clubs);
  assert.equal(engine.getValidationErrors().length,0);
  const all=engine.getAllPlayers();
- assert.equal(all.length,clubs.reduce((sum,item)=>sum+item.players.length,0)-1);
+ assert.equal(all.length,clubs.reduce((sum,item)=>sum+item.players.length,0)-5);
  assert.equal(new Set(all.map(item=>item.id)).size,all.length);
 });
 
