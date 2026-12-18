@@ -354,7 +354,7 @@ export const voltaRedondaRoster = Object.freeze({
     "position": "VOL",
     "overall": 68,
     "ratingConfidence": "medium",
-    "ratingSource": "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/08/volta-redonda-anuncia-contratacao-do-meio-campo-alexandre-souza-ex-sampaio-correa-rj.ghtml",
+    "ratingSource": "https://minutelab.com.br/jogadores/alexandre-souza-domingues-b18b13",
     "ratingBasis": "Temporada 2026 pelo Sampaio Corrêa-RJ: 21 partidas e 2 gols; contratação confirmada pelo Volta Redonda para 2027. (dados de utilização: 21 jogos, 20 titularidades, 1353 minutos, 2 gols).",
     "potential": null,
     "shirtNumber": 59,
