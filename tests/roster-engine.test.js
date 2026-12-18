@@ -460,7 +460,7 @@ test("Boavista 2027 preliminary roster validates and separates availability from
 test("Portuguesa-RJ 2027 preliminary roster validates and separates availability from BID",()=>{
  const e=createRosterEngine([portuguesaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
- assert.equal(e.getRoster("portuguesa-rj").players.length,47);
+ assert.equal(e.getRoster("portuguesa-rj").players.length,44);
  assert.equal(e.getSelectablePlayers("portuguesa-rj").length,47);
  assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,0);
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.registrationStatus==="unverified"));
@@ -736,4 +736,28 @@ test("Boavista roster has complete unique shirt numbers, ages and current loan s
  assert.equal(e.getPlayer("boavista","boavista-manu").selectionStatus,"available");
  assert.equal(e.getPlayer("boavista","boavista-emanuel-jesus-dos-santos").age,22);
  assert.equal(e.getPlayer("boavista","boavista-kauan-costa").age,20);
+});
+
+
+test("Portuguesa-RJ roster has complete unique shirt numbers, ages and updated availability",()=>{
+ const e=createRosterEngine([portuguesaRjRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("portuguesa-rj").players;
+ assert.equal(players.length,44);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,44);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,25);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,19);
+ assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,1);
+ assert.equal(e.getSelectablePlayers("portuguesa-rj").length,21);
+ for(const id of ["portuguesa-rj-douglas-borges","portuguesa-rj-vinicius-teodoro-barreta-melo","portuguesa-rj-albert-rocha-de-souza","portuguesa-rj-alex-da-silva-lopes-moretti","portuguesa-rj-juninho","portuguesa-rj-wellington-cezar-alves-de-lima","portuguesa-rj-guilherme-da-silva-silveira","portuguesa-rj-matheus-felipe-camargo-iacovelli","portuguesa-rj-uelber-silva-gomes-filho","portuguesa-rj-hugo-santana-iglesias","portuguesa-rj-rhuan-silveira-castro","portuguesa-rj-elicley-soares","portuguesa-rj-bruno-mota-miranda","portuguesa-rj-antonio-gutemberg","portuguesa-rj-leonardo-ferreira-goncalves","portuguesa-rj-joao-paulo-assis-penha","portuguesa-rj-chayene-medeiros","portuguesa-rj-joao-victor-sousa-maciel","portuguesa-rj-kevin-leon-cardoso","portuguesa-rj-wallace-camilo","portuguesa-rj-bruno-rodrigues-fernandes","portuguesa-rj-savio-alves-marchiote"]){
+  assert.equal(e.getPlayer("portuguesa-rj",id).selectionStatus,"unavailable",id);
+ }
+ assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-gustavo-luis-aguiar").contractStatus,"loaned-out");
+ assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-kaue").age,22);
+ assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-romario-costa-barroso").shirtNumber,10);
+ assert.equal(players.some(p=>p.id==="portuguesa-rj-robson-tosta"),false);
+ assert.equal(players.some(p=>p.id==="portuguesa-rj-kaue-dias-fernandes"),false);
+ assert.equal(players.some(p=>p.id==="portuguesa-rj-wellington-ceza-cezar"),false);
 });
