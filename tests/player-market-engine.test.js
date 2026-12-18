@@ -33,11 +33,35 @@ test("vínculos já informados nos elencos são resolvidos depois que todos os c
  assert.equal(engine.getPlayer("transferido").ownershipClubId,"flamengo");
 });
 
+test("empréstimo com o mesmo atleta nos dois elencos gera um único perfil e dois vínculos",()=>{
+ const engine=createPlayerMarketEngine(clubs);
+ assert.equal(engine.getValidationErrors().length,0);
+ const walace=engine.getPlayer("vasco-walace-falcao");
+ assert.equal(walace.ownershipClubId,"vasco");
+ assert.equal(walace.currentClubId,"bangu");
+ assert.equal(walace.overall,64);
+ assert.equal(engine.getClubRoster("vasco").find(p=>p.id==="vasco-walace-falcao").selectable,false);
+ assert.equal(engine.getClubRoster("bangu").find(p=>p.id==="vasco-walace-falcao").selectable,true);
+ assert.equal(engine.getClubRoster("bangu").find(p=>p.id==="vasco-walace-falcao").shirtNumber,57);
+ assert.equal(engine.getClubRoster("vasco").find(p=>p.id==="vasco-walace-falcao").shirtNumber,26);
+});
+
+test("saídas sem novo clube, retornos a clubes externos e retorno do atleta ao Vasco são distintos",()=>{
+ const engine=createPlayerMarketEngine(clubs);
+ assert.equal(engine.getPlayer("vasco-tche-tche").marketStatus,"free-agent");
+ assert.equal(engine.getPlayer("vasco-rojas").ownershipClubId,"monterrey");
+ assert.equal(engine.getPlayer("vasco-rojas").marketStatus,"awaiting-club-inclusion");
+ assert.equal(engine.getPlayer("vasco-cuesta").ownershipClubId,"galatasaray");
+ assert.equal(engine.getPlayer("vasco-benjamin-garre").currentClubId,"vasco");
+ assert.equal(engine.getPlayer("flamengo-dyogo").marketStatus,"free-agent");
+ assert.equal(engine.getPlayer("flamengo-gusttavo").destinationClubId,"estoril");
+});
+
 test("centraliza os 12 elencos sem duplicar identidades",()=>{
  const engine=createPlayerMarketEngine(clubs);
  assert.equal(engine.getValidationErrors().length,0);
  const all=engine.getAllPlayers();
- assert.equal(all.length,clubs.reduce((sum,item)=>sum+item.players.length,0));
+ assert.equal(all.length,clubs.reduce((sum,item)=>sum+item.players.length,0)-1);
  assert.equal(new Set(all.map(item=>item.id)).size,all.length);
 });
 

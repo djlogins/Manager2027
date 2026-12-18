@@ -216,7 +216,7 @@ export const banguRoster = Object.freeze({
     "shirtNumberSource": "assigned"
   },
   {
-    "id": "bangu-walace-falcao",
+    "id": "vasco-walace-falcao",
     "name": "Walace Falcão",
     "age": 21,
     "position": "ZAG",

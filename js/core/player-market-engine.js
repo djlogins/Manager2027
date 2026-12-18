@@ -38,6 +38,21 @@ export function createPlayerMarketEngine(initialRosters = []) {
         continue;
       }
       if (players.has(raw.id)) {
+        const existing = players.get(raw.id);
+        if (existing.movementType === "loan" && existing.destinationClubId === roster.clubId) {
+          existing.currentClubId = roster.clubId;
+          existing.marketStatus = "loaned";
+          existing.player.selectionStatus = "available";
+          existing.shirtNumbersByClub[roster.clubId] = raw.shirtNumber ?? null;
+          if (existing.player.overall == null && Number.isInteger(raw.overall)) {
+            for (const key of ["overall", "potential", "attributes", "ratingConfidence", "ratingSource", "ratingBasis", "ratingAssessment"]) {
+              if (raw[key] !== undefined) existing.player[key] = clone(raw[key]);
+            }
+          }
+          if (existing.player.age == null && raw.age != null) existing.player.age = raw.age;
+          if (existing.player.position === "UNK" && raw.position && raw.position !== "UNK") existing.player.position = raw.position;
+          continue;
+        }
         errors.push({ playerId: raw.id, clubId: roster.clubId, reason: "duplicate-global-player" });
         continue;
       }
@@ -48,25 +63,38 @@ export function createPlayerMarketEngine(initialRosters = []) {
       let currentClubId = roster.clubId;
       let destinationClubId = player.destinationClubId ?? null;
       let marketStatus = "at-club";
+      let movementType = "none";
       const history = [];
+      const shirtNumbersByClub = { [roster.clubId]: player.shirtNumber ?? null };
 
       if (status === "departed") {
-        ownershipClubId = null;
         currentClubId = null;
-        marketStatus = destinationClubId
-          ? (clubs.has(destinationClubId) ? "at-club" : "awaiting-club-inclusion")
-          : "awaiting-destination";
-        if (destinationClubId && clubs.has(destinationClubId)) {
+        if (player.departureType === "free-agent") {
+          ownershipClubId = null;
+          marketStatus = "free-agent";
+          movementType = "free-agent";
+          history.push({ type: "free-agent", fromClubId: roster.clubId, toClubId: null, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null });
+        } else if (destinationClubId) {
           ownershipClubId = destinationClubId;
-          currentClubId = destinationClubId;
-          player.selectionStatus = "available";
+          marketStatus = clubs.has(destinationClubId) ? "at-club" : "awaiting-club-inclusion";
+          movementType = player.departureType === "loan-return" ? "loan-return" : "permanent";
+          if (clubs.has(destinationClubId)) {
+            currentClubId = destinationClubId;
+            player.contractStatus = "confirmed";
+            player.selectionStatus = "available";
+          }
+          history.push({ type: movementType, fromClubId: roster.clubId, toClubId: destinationClubId, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null });
+        } else {
+          ownershipClubId = null;
+          marketStatus = "awaiting-destination";
+          movementType = "exit-unresolved";
+          history.push({ type: "exit-unresolved", fromClubId: roster.clubId, toClubId: null, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null });
         }
-        if (destinationClubId && clubs.has(destinationClubId)) player.contractStatus = "confirmed";
-        history.push({ type: "permanent", fromClubId: roster.clubId, toClubId: destinationClubId, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null });
       } else if (status === "loaned-out") {
         currentClubId = destinationClubId && clubs.has(destinationClubId) ? destinationClubId : null;
         marketStatus = currentClubId ? "loaned" : "loan-destination-pending";
         player.selectionStatus = "available";
+        movementType = "loan";
         history.push({ type: "loan", fromClubId: roster.clubId, toClubId: destinationClubId, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null, loanEndDate: player.loanEndDate ?? null });
       } else if (player.selectionStatus === "pending-arrival") {
         ownershipClubId = null;
@@ -84,7 +112,8 @@ export function createPlayerMarketEngine(initialRosters = []) {
         movementType: status === "loaned-out" ? "loan" : status === "departed" ? (destinationClubId && clubs.has(destinationClubId) ? "permanent" : "exit-unresolved") : "none",
         marketStatus,
         originClubId: roster.clubId,
-        history
+        history,
+        shirtNumbersByClub
       });
     }
   }
@@ -100,7 +129,8 @@ export function createPlayerMarketEngine(initialRosters = []) {
       movementType: record.movementType,
       marketStatus: record.marketStatus,
       originClubId: record.originClubId,
-      history: clone(record.history)
+      history: clone(record.history),
+      shirtNumbersByClub: clone(record.shirtNumbersByClub)
     };
   }
 
@@ -115,7 +145,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
     if (typeof destinationClubId !== "string" || !destinationClubId.trim()) throw new Error("Clube de destino inválido.");
     if (!validDate(options.date)) throw new Error("Data da transferência inválida.");
     const previousClubId = record.currentClubId ?? record.ownershipClubId ?? record.originClubId;
-    record.ownershipClubId = clubs.has(destinationClubId) ? destinationClubId : null;
+    record.ownershipClubId = destinationClubId;
     record.currentClubId = clubs.has(destinationClubId) ? destinationClubId : null;
     record.destinationClubId = destinationClubId;
     record.loanEndDate = null;
@@ -163,6 +193,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
   function releasePlayer(playerId, options = {}) {
     const record = requirePlayer(playerId);
     if (!validDate(options.date)) throw new Error("Data de liberação inválida.");
+    const previousClubId = record.currentClubId ?? record.ownershipClubId ?? record.originClubId;
     record.ownershipClubId = null;
     record.currentClubId = null;
     record.destinationClubId = null;
@@ -171,7 +202,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
     record.marketStatus = "free-agent";
     record.player.contractStatus = "departed";
     record.player.selectionStatus = "unavailable";
-    record.history.push({ type: "free-agent", fromClubId: record.currentClubId ?? record.ownershipClubId ?? record.originClubId, toClubId: null, recordedAt: options.date ?? null, effectiveDate: options.date ?? null });
+    record.history.push({ type: "free-agent", fromClubId: previousClubId, toClubId: null, recordedAt: options.date ?? null, effectiveDate: options.date ?? null });
     return snapshot(record);
   }
 
@@ -186,7 +217,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
         record.currentClubId = clubId;
         record.marketStatus = "loaned";
         record.player.selectionStatus = "available";
-      } else if (record.movementType === "permanent" || record.movementType === "exit-unresolved") {
+      } else if (record.movementType === "permanent" || record.movementType === "loan-return" || record.movementType === "exit-unresolved") {
         record.ownershipClubId = clubId;
         record.currentClubId = clubId;
         record.marketStatus = "at-club";
@@ -208,13 +239,13 @@ export function createPlayerMarketEngine(initialRosters = []) {
         .filter(record => record.currentClubId === clubId || (record.ownershipClubId === clubId && record.movementType === "loan"))
         .map(record => {
           const rosterRole = record.currentClubId === clubId ? "current" : "owner";
-          return { ...snapshot(record), selectionStatus: rosterRole === "current" ? "available" : "unavailable", rosterRole, selectable: rosterRole === "current" };
+          return { ...snapshot(record), shirtNumber: record.shirtNumbersByClub[clubId] ?? record.player.shirtNumber ?? null, selectionStatus: rosterRole === "current" ? "available" : "unavailable", rosterRole, selectable: rosterRole === "current" };
         });
     },
     getSelectablePlayers(clubId) {
       return [...players.values()]
         .filter(record => record.currentClubId === clubId && record.marketStatus !== "pending-arrival" && record.player.selectionStatus === "available")
-        .map(snapshot);
+        .map(record => ({ ...snapshot(record), shirtNumber: record.shirtNumbersByClub[clubId] ?? record.player.shirtNumber ?? null }));
     },
     getSemClubePlayers() {
       return [...players.values()]
@@ -222,7 +253,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
         .map(snapshot);
     },
     getPlayersAwaitingDestination() {
-      return [...players.values()].filter(record => ["awaiting-destination", "loan-destination-pending"].includes(record.marketStatus)).map(snapshot);
+      return [...players.values()].filter(record => ["awaiting-destination", "awaiting-club-inclusion", "loan-destination-pending"].includes(record.marketStatus)).map(snapshot);
     },
     getPendingArrivals(clubId) {
       return [...players.values()].filter(record => record.marketStatus === "pending-arrival" && record.destinationClubId === clubId).map(snapshot);
