@@ -546,3 +546,21 @@ test("rejects unsupported age confidence and shirt number source labels",()=>{
  const b=createRosterEngine([{...roster,players:[{...player,shirtNumberSource:"random"}]}]);
  assert.equal(b.getValidationErrors()[0].reason,"invalid-shirt-number-source");
 });
+
+
+test("Vasco roster has complete, unique shirt numbers and sourced age confidence",()=>{
+ const e=createRosterEngine([vascoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("vasco").players;
+ assert.equal(players.length,51);
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,players.length);
+ assert.ok(players.every(p=>p.ageConfidence==="verified"));
+ assert.equal(e.getPlayer("vasco","vasco-benjamin-garre").age,26);
+ assert.equal(e.getPlayer("vasco","vasco-benjamin-garre").shirtNumberSource,"assigned");
+ assert.equal(e.getPlayer("vasco","vasco-leo-jardim").shirtNumber,1);
+ assert.equal(e.getPlayer("vasco","vasco-leo-jardim").shirtNumberSource,"official");
+ assert.equal(e.getPlayer("vasco","vasco-carlos-vinicius").selectionStatus,"pending-arrival");
+ assert.equal(e.getPlayer("vasco","vasco-lucas-rodrigues").selectionStatus,"pending-arrival");
+ assert.equal(e.getPlayer("vasco","vasco-henry-mosquera").selectionStatus,"pending-arrival");
+});
