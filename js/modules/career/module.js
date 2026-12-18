@@ -22,7 +22,7 @@ function escapeHtml(value) {
 export const careerModule = {
   id: "career",
   name: "Modo carreira",
-  version: "0.10.0",
+  version: "0.11.0",
   init({ gameState }) {
     const root = document.querySelector("#app");
     if (!root) throw new Error("Área principal não encontrada.");
@@ -409,7 +409,7 @@ export const careerModule = {
       if (returnLoanButton && activeCareerMarket) {
         const player = activeMarketEngine?.getPlayer(returnLoanButton.dataset.marketReturnLoan);
         if (!player || !window.confirm(`Registrar o retorno de ${player.name} ao seu clube?`)) return;
-        const result = activeCareerMarket.returnFromLoan(player.id, new Date().toISOString().slice(0, 10));
+        const result = activeCareerMarket.returnFromLoan(player.id, player.loanEndDate ?? "2027-12-31");
         if (!result.ok) { window.alert("Não foi possível registrar o retorno do empréstimo."); return; }
         activeCareerFinance?.refreshCareer(result.career);
         gameState.setCareer(result.career);

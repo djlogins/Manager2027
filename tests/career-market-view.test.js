@@ -14,7 +14,8 @@ function makeEngine() {
     getSelectablePlayers: id => id === "clube-a" ? [players[0]] : [],
     getAllPlayers: () => players,
     getSemClubePlayers: () => [players[3]],
-    getPlayersAwaitingDestination: () => []
+    getPlayersAwaitingDestination: () => [],
+    listClubIds: () => ["clube-a", "clube-b"]
   };
 }
 
@@ -39,4 +40,32 @@ test("escapa nomes de jogadores e clubes no HTML", () => {
   const html = renderCareerMarketPanel({ career:{id:"c1",clubId:"<clube>"}, engine, getClubName:id => id });
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;/);
+});
+
+
+test("renderiza formulários de contratação, venda e empréstimo com destinos disponíveis", () => {
+  const html = renderCareerMarketPanel({
+    career: { id: "c1", clubId: "clube-a" },
+    engine: makeEngine(),
+    transactions: [],
+    getClubName: id => id === "clube-a" ? "Clube A" : "Clube B"
+  });
+  assert.match(html, /data-market-operation="buy"/);
+  assert.match(html, /data-market-operation="sell"/);
+  assert.match(html, /data-market-operation="loan"/);
+  assert.match(html, /Livre D/);
+  assert.match(html, /Clube B/);
+  assert.match(html, /name="loanEndDate"/);
+  assert.match(html, /name="fee"/);
+});
+
+test("oferece retorno de empréstimo apenas para jogador pertencente ao clube", () => {
+  const html = renderCareerMarketPanel({
+    career: { id: "c1", clubId: "clube-a" },
+    engine: makeEngine(),
+    transactions: [],
+    getClubName: id => id
+  });
+  assert.match(html, /data-market-return-loan="p3"/);
+  assert.doesNotMatch(html, /data-market-return-loan="p2"/);
 });
