@@ -460,7 +460,7 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("madureira").players.length,52);
  assert.equal(e.getSelectablePlayers("madureira").length,47);
- assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,24);
+ assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,47);
  assert.equal(e.getPlayer("madureira","madureira-geovane-maranhao").age,37);
  assert.equal(e.getPlayer("madureira","madureira-geovane-maranhao").overall,67);
  assert.equal(e.getPlayer("madureira","madureira-vinicius-balotelli").overall,67);
@@ -543,7 +543,7 @@ test("clubs screen renders all eight Carioca clubs with roster data",()=>{
   assert.match(root.innerHTML,/Ver avaliações iniciais do Volta Redonda \(31 jogadores\)/);
   assert.match(root.innerHTML,/Ver elenco e situação individual \(31 jogadores\)/);
  assert.match(root.innerHTML,/Nova Iguaçu • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Madureira • base preliminar 2027/);
+ assert.match(root.innerHTML,/Madureira • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Boavista • base preliminar 2027/);
  assert.match(root.innerHTML,/Portuguesa-RJ • base preliminar 2027/);
  assert.match(root.innerHTML,/Sampaio Corrêa-RJ • base preliminar 2027/);
@@ -778,8 +778,8 @@ test("Madureira roster has complete unique shirt numbers, age confidence, rating
  assert.equal(selectable.length,47);
  assert.equal(selectable.filter(p=>Number.isInteger(p.overall)).length,47);
  assert.ok(selectable.every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
- assert.equal(players.filter(p=>Number.isInteger(p.overall)).length,47);
- assert.equal(players.filter(p=>Number.isInteger(p.potential)).length,47);
+ assert.equal(players.filter(p=>Number.isInteger(p.overall)).length,51);
+ assert.equal(players.filter(p=>Number.isInteger(p.potential)).length,51);
  assert.equal(e.getPlayer("madureira","madureira-fuba").age,23);
  assert.equal(e.getPlayer("madureira","madureira-fuba").shirtNumber,30);
  assert.equal(e.getPlayer("madureira","madureira-vinicius-balotelli").age,28);
