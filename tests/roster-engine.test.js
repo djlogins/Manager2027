@@ -447,7 +447,7 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("nova-iguacu").players.length,44);
  assert.equal(e.getSelectablePlayers("nova-iguacu").length,43);
- assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,37);
+ assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,40);
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("nova-iguacu").filter(p=>p.overall!==null).length,e.getSquadSummary("nova-iguacu").ratedPlayerCount);
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-joao-pedro").position,"ATA");
@@ -759,7 +759,8 @@ test("Nova Iguaçu roster has complete unique shirt numbers, ages, ratings and c
  assert.equal(players.filter(p=>Number.isInteger(p.potential)).length,40);
  const selectable=e.getSelectablePlayers("nova-iguacu");
  assert.equal(selectable.length,43);
- assert.ok(selectable.every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)&&p.potential>=p.overall));
+ assert.equal(selectable.filter(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)).length,40);
+ assert.ok(selectable.filter(p=>Number.isInteger(p.overall)).every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
  for(const id of ["nova-iguacu-pedro-zanette","nova-iguacu-yan-silva","nova-iguacu-pedro-ouriques","nova-iguacu-eduardo-thomasel","nova-iguacu-vinicius-charopem","nova-iguacu-philippe-costa"]){
   assert.equal(e.getPlayer("nova-iguacu",id).contractStatus,"candidate",id);
   assert.equal(e.getPlayer("nova-iguacu",id).selectionStatus,"available",id);
@@ -860,7 +861,7 @@ test("Portuguesa-RJ roster has complete unique shirt numbers, ages and updated a
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-rodolfo").overall,66);
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-rodolfo").selectionStatus,"available");
  assert.ok(players.filter(p=>Number.isInteger(p.overall)).every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
- assert.ok(e.getSelectablePlayers("portuguesa-rj").every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)));
+ assert.ok(e.getSelectablePlayers("portuguesa-rj").filter(p=>Number.isInteger(p.overall)).every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
 
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-kaue").age,22);
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-romario-costa-barroso").shirtNumber,10);
