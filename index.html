@@ -16,14 +16,12 @@
       <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><div><strong>MANAGER 2027</strong><small>Futebol • Gestão • Estratégia</small></div></div>
       <span class="version" id="app-version">0.11.4</span>
     </header>
-    <main id="app" class="main-content" aria-live="polite"><section class="welcome-card"><p class="eyebrow">CARREGANDO</p><h1>Preparando o Manager2027…</h1></section></main>
-    <nav class="bottom-nav" aria-label="Navegação principal">
-      <button type="button" data-route="home" class="active" aria-current="page"><span>⌂</span><small>Início</small></button>
-      <button type="button" data-route="career"><span>◉</span><small>Carreira</small></button>
-      <button type="button" data-route="clubs"><span>♟</span><small>Clubes</small></button>
-      <button type="button" data-route="competitions"><span>🏆</span><small>Competições</small></button>
-      <button type="button" data-route="more"><span>☰</span><small>Mais</small></button>
+    <nav class="app-navigation" aria-label="Navegação entre telas">
+      <button type="button" data-nav-home aria-label="Ir para a tela inicial">Início</button>
+      <span class="app-navigation-current" id="navigation-current">Painel inicial</span>
+      <button type="button" data-nav-back aria-label="Voltar à tela anterior" disabled>Voltar</button>
     </nav>
+    <main id="app" class="main-content" aria-live="polite"><section class="welcome-card"><p class="eyebrow">CARREGANDO</p><h1>Preparando o Manager2027…</h1></section></main>
     <footer>MANAGER 2027 <span>•</span> Projeto independente</footer>
   </div>
   <script type="module" src="./js/core/app.js"></script>
