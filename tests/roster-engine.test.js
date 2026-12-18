@@ -540,8 +540,8 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
 test("clubs screen renders all eight Carioca clubs with roster data",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
  assert.match(root.innerHTML,/Volta Redonda • avaliações iniciais 2027/);
-  assert.match(root.innerHTML,/Ver avaliações iniciais do Volta Redonda \\(31 jogadores\\)/);
-  assert.match(root.innerHTML,/Ver elenco e situação individual \\(31 jogadores\\)/);
+  assert.match(root.innerHTML,/Ver avaliações iniciais do Volta Redonda \(31 jogadores\)/);
+  assert.match(root.innerHTML,/Ver elenco e situação individual \(31 jogadores\)/);
  assert.match(root.innerHTML,/Nova Iguaçu • base preliminar 2027/);
  assert.match(root.innerHTML,/Madureira • base preliminar 2027/);
  assert.match(root.innerHTML,/Boavista • base preliminar 2027/);
