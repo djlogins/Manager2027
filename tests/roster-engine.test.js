@@ -347,7 +347,7 @@ test("Americano 2027 candidate pool includes 2026 professionals and announced re
  assert.equal(e.getSelectablePlayers("americano").length,42);
  assert.equal(e.getSquadSummary("americano").candidateCount,39);
  assert.equal(e.getSquadSummary("americano").playerCount,3);
- assert.equal(e.getSquadSummary("americano").ratedPlayerCount,12);
+ assert.equal(e.getSquadSummary("americano").ratedPlayerCount,22);
  for (const id of ["americano-pedro-henrique-malacarne-zanette","americano-ifeanyi-valentine-onwudiwe","americano-michel-celestino-pires-chaves"]) {
   assert.equal(e.getPlayer("americano",id).contractStatus,"confirmed");
  }
@@ -367,7 +367,7 @@ test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  assert.equal(e.getPlayer("bangu","bangu-vitinho").contractStatus,"confirmed");
  assert.equal(e.getSelectablePlayers("bangu").length,25);
  assert.equal(e.getSquadSummary("bangu").candidateCount,23);
- assert.equal(e.getSquadSummary("bangu").ratedPlayerCount,1);
+ assert.equal(e.getSquadSummary("bangu").ratedPlayerCount,2);
  assert.equal(e.getPlayer("bangu","bangu-walace-falcao").contractStatus,"confirmed");
  assert.equal(e.getPlayer("bangu","bangu-eduardo-jose").age,21);
  assert.equal(e.getPlayer("bangu","bangu-kawan-thomaz").position,"ZAG");
@@ -389,7 +389,7 @@ test("Volta Redonda 2027 preliminary roster validates and separates availability
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-juninho-ramos").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-ygor-catatau").contractStatus,"confirmed");
- assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,4);
+ assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,8);
  assert.ok(e.getRoster("volta-redonda").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("volta-redonda").filter(p=>p.overall!==null).length,e.getSquadSummary("volta-redonda").ratedPlayerCount);
 });
@@ -399,7 +399,7 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("nova-iguacu").players.length,44);
  assert.equal(e.getSelectablePlayers("nova-iguacu").length,37);
- assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,8);
+ assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,19);
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("nova-iguacu").filter(p=>p.overall!==null).length,e.getSquadSummary("nova-iguacu").ratedPlayerCount);
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-joao-pedro").position,"ATA");
@@ -417,7 +417,7 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("madureira").players.length,52);
  assert.equal(e.getSelectablePlayers("madureira").length,47);
- assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,8);
+ assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,15);
  assert.ok(e.getRoster("madureira").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("madureira").filter(p=>p.overall!==null).length,e.getSquadSummary("madureira").ratedPlayerCount);
  for(const [id,age,position] of [
@@ -448,7 +448,7 @@ test("Boavista 2027 preliminary roster validates and separates availability from
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("boavista").players.length,55);
  assert.equal(e.getSelectablePlayers("boavista").length,40);
- assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,6);
+ assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,12);
  assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("boavista").filter(p=>p.overall!==null).length,e.getSquadSummary("boavista").ratedPlayerCount);
  assert.equal(e.getPlayer("boavista","boavista-bere").selectionStatus,"unavailable");
@@ -465,7 +465,7 @@ test("Portuguesa-RJ 2027 preliminary roster validates and separates availability
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("portuguesa-rj").players.length,44);
  assert.equal(e.getSelectablePlayers("portuguesa-rj").length,21);
- assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,6);
+ assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,13);
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("portuguesa-rj").filter(p=>p.overall!==null).length,e.getSquadSummary("portuguesa-rj").ratedPlayerCount);
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-anderson-indalencio-da-rosa").contractStatus,"confirmed");
@@ -478,7 +478,7 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("sampaio-correa-rj").players.length,45);
  assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,36);
- assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,10);
+ assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,20);
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("sampaio-correa-rj").filter(p=>p.overall!==null).length,e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount);
  for(const id of ["sampaio-correa-rj-rodrigo-andrade-silva","sampaio-correa-rj-magno-ribeiro-ferreira","sampaio-correa-rj-silvio-alan-batista","sampaio-correa-rj-paulo-henrique-pimentel","sampaio-correa-rj-higor-santos-pires","sampaio-correa-rj-natan-lima-e-silva","sampaio-correa-rj-carlos-emanuel-souza"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"candidate",id);
@@ -509,8 +509,8 @@ test("data quality summary exposes missing information without inventing values"
  const americano=e.getDataQualitySummary("americano");
  assert.equal(americano.totalPlayers,42);
  assert.equal(americano.selectableCount,42);
- assert.equal(americano.ratedCount,12);
- assert.equal(americano.unratedCount,30);
+ assert.equal(americano.ratedCount,22);
+ assert.equal(americano.unratedCount,20);
  assert.equal(americano.missingAgeCount,0);
  assert.equal(americano.missingShirtNumberCount,0);
  assert.equal(e.getDataQualitySummary("fluminense").pendingArrivalCount,4);
@@ -787,4 +787,28 @@ test("Sampaio Corrêa-RJ roster has complete unique shirt numbers, ages and avai
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-jose-carlos-miranda").shirtNumber,1);
  assert.equal(players.some(p=>p.id==="sampaio-correa-rj-carlos-miranda"),false);
  assert.equal(players.some(p=>p.id==="sampaio-correa-rj-ryan"),false);
+});
+
+
+test("new 2026-based ratings retain their source, minutes and confidence",()=>{
+ const e=createRosterEngine([americanoRoster,banguRoster,voltaRedondaRoster,novaIguacuRoster,madureiraRoster,boavistaRoster,portuguesaRjRoster,sampaioCorreaRjRoster]);
+ const examples=[
+  ["americano","americano-guilherme-figueiredo-gomes",649,"medium"],
+  ["volta-redonda","volta-redonda-caio-henrique",392,"medium"],
+  ["nova-iguacu","nova-iguacu-leo-rafael",1140,"medium"],
+  ["madureira","madureira-adriano",1386,"medium"],
+  ["boavista","boavista-matheus-rocha",615,"medium"],
+  ["portuguesa-rj","portuguesa-rj-anderson-indalencio-da-rosa",1089,"medium"],
+  ["sampaio-correa-rj","sampaio-correa-rj-joao-martini",768,"medium"]
+ ];
+ for(const [clubId,id,minutes,confidence] of examples){
+  const p=e.getPlayer(clubId,id);
+  assert.ok(Number.isInteger(p.overall),id);
+  assert.equal(p.ratingConfidence,confidence,id);
+  assert.match(p.ratingSource,/minutelab\.com\.br/,id);
+  assert.ok(p.ratingBasis.includes(String(minutes)),id);
+ }
+ assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-eduardo-thomasel").overall,null);
+ assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-hugo-santana-iglesias").overall,null);
+ assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-carlos-emanuel-souza").overall,null);
 });
