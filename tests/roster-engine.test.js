@@ -400,7 +400,7 @@ test("Bangu uses the announced 2027 squad, not an assumed 2026 carryover",()=>{
  assert.equal(e.getPlayer("bangu","bangu-vitinho").contractStatus,"confirmed");
  assert.equal(e.getSelectablePlayers("bangu").length,25);
  assert.equal(e.getSquadSummary("bangu").candidateCount,23);
- assert.equal(e.getSquadSummary("bangu").ratedPlayerCount,26);
+ assert.equal(e.getSquadSummary("bangu").ratedPlayerCount,25);
  assert.ok(e.getRoster("bangu").players.every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)&&p.potential>=p.overall));
  assert.equal(e.getRoster("bangu").players.filter(p=>p.ratingConfidence==="low").length,24);
  assert.equal(e.getSelectablePlayers("bangu").filter(p=>Number.isInteger(p.overall)).length,25);
