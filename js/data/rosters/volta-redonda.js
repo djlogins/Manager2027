@@ -1,5 +1,42 @@
-// Volta Re
-  {
+// Volta Redonda — base preliminar do Carioca 2027.
+// A situação contratual e o BID são campos independentes; dados não confirmados permanecem candidatos.
+export const voltaRedondaRoster = Object.freeze({
+  "clubId": "volta-redonda",
+  "asOf": "2026-12-18",
+  "snapshotType": "2027-current-squad-and-confirmed-signings",
+  "note": "Baseada no elenco atualizado pelo ge em 10/12/2026, com contratações, renovações e saídas. Situações contratuais listadas pelo clube/imprensa para 2027 foram marcadas como confirmadas; atletas da base de trabalho sem confirmação individual permanecem como candidatos.",
+  "marketStatusAsOf": "2026-12-18",
+  "bidSource": "https://bid.cbf.com.br/",
+  "bidVerificationAsOf": null,
+  "sources": [
+    "https://www.transfermarkt.com/marquinhos/profil/spieler/871802",
+    "https://www.sofascore.com/pt/football/player/marquinhos/1032936",
+    "https://www.sofascore.com/pt/football/player/matheus-regis/1067451",
+    "https://www.zerozero.pt/jogador/vitor-parana/1027967",
+    "https://www.ogol.com.br/jogador/joao-victor/1240735",
+    "https://www.ogol.com.br/jogador/leandro/1240733?epoca_id=155",
+    "https://www.londrinasaf.com.br/noticia/2026/9/4/fellipinho-e-o-novo-reforco-do-tubarao",
+    "https://www.londrinasaf.com.br/noticia/2026/9/9/victor-feitosa-e-o-novo-reforco-do-tubarao",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2025/448526",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-17/2026/716346",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/copa-do-brasil/sub-20/2026/666400",
+    "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/sub-20-b/2026/631942",
+    "https://www.fotmob.com/pt-BR/teams/198135/overview/volta-redonda/teams",
+    "https://www.sofascore.com/pt/football/team/volta-redonda/6982",
+    "https://www.voltaco.com.br/time",
+    "https://classificacaogeral.com.br/clube/7814/volta-redonda",
+    "https://www.ferj.com.br/clubes/volta-redonda",
+    "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/10/contratacoes-do-volta-redonda-veja-quem-chega-quem-renova-e-quem-esta-de-saida.ghtml",
+    "https://ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/09/volta-redonda-anuncia-contratacao-do-meia-argentino-pato-nunez-ex-nautico.ghtml",
+    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/02/volta-redonda-anuncia-primeiros-reforcos-para-2027.ghtml",
+    "https://ge.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/11/volta-redonda-acerta-renovacao-de-contrato-do-lateral-esquerdo-jean-victor.ghtml",
+    "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/noticia/2026/12/11/vitinho-lopes-retorna-ao-voltaco-para-a-temporada-de-2027.ghtml",
+    "https://home.turangga.workers.dev/read-https-ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/11/18/volta-redonda-inicia-pre-temporada-com-retorno-de-rodrigo-santana-e-reapresentacao-do-elenco.ghtml",
+    "https://pt.besoccer.com/jogador/b-barra-318237",
+    "https://www.besoccer.com/player/patricio-nunez-905042"
+  ],
+  "players": [
+{
     "id": "volta-redonda-gustavo-furtado",
     "name": "Gustavo Furtado",
     "age": 24,
