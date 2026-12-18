@@ -653,3 +653,21 @@ test("Bangu roster has complete unique shirt numbers and age confidence",()=>{
  assert.equal(e.getPlayer("bangu","bangu-dudu-bizoni").age,26);
  assert.equal(e.getPlayer("bangu","bangu-dudu-bizoni").selectionStatus,"unavailable");
 });
+
+
+test("Volta Redonda roster has complete unique shirt numbers and verified ages",()=>{
+ const e=createRosterEngine([voltaRedondaRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("volta-redonda").players;
+ assert.equal(players.length,31);
+ assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,31);
+ assert.ok(players.every(p=>p.ageConfidence==="verified"));
+ assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,14);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,17);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-vitor-feitosa").age,30);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-leandro").age,20);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-marquinhos").shirtNumber,7);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-matheus-regis").shirtNumberSource,"assigned");
+});
