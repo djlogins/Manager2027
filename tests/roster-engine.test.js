@@ -907,7 +907,7 @@ test("new 2026-based ratings retain their source, minutes and confidence",()=>{
  }
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-eduardo-thomasel").overall,null);
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-hugo-santana-iglesias").overall,null);
- assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-carlos-emanuel-souza").overall,null);
+ assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-carlos-emanuel-souza").overall,62);
 });
 
 

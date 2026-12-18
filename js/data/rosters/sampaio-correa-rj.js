@@ -11,7 +11,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
   "sources": [
     "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2018/410462",
     "https://www.zerozero.pt/jogadores/brasil/masculino?current_team_id=39453",
-    "https://www.gfesporte.com.br/noticias/futebol/sampaio-correa-rj-contrata-atacante-revelado-pelo-fluminense/27380/",
+    "https://www.gfesporte.com.br/noticias/futebol/sampaio-cor-r-aa-refor-a-elenco-e-acelera-prepara-o-em-saquarema-de-olho-no-carioca-2027/30197/",
     "https://minutelab.com.br/jogadores/ryan-da-silva-padilha-2316c2",
     "https://www.zerozero.pt/jogador/ryan-padilha/789501?epoca_id=155",
     "https://www.flashscore.com.br/jogador/ryan/veHTDxvQ/",
@@ -37,7 +37,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
   "sources": [
       "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2018/410462",
       "https://www.zerozero.pt/jogadores/brasil/masculino?current_team_id=39453",
-      "https://www.gfesporte.com.br/noticias/futebol/sampaio-correa-rj-contrata-atacante-revelado-pelo-fluminense/27380/",
+      "https://www.gfesporte.com.br/noticias/futebol/sampaio-cor-r-aa-refor-a-elenco-e-acelera-prepara-o-em-saquarema-de-olho-no-carioca-2027/30197/",
       "https://minutelab.com.br/jogadores/ryan-da-silva-padilha-2316c2",
       "https://www.zerozero.pt/jogador/ryan-padilha/789501?epoca_id=155",
       "https://www.flashscore.com.br/jogador/ryan/veHTDxvQ/",
@@ -662,7 +662,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned",
     "ratingConfidence": "low",
-    "ratingSource": "https://www.gfesporte.com.br/noticias/futebol/sampaio-correa-rj-contrata-atacante-revelado-pelo-fluminense/27380/",
+    "ratingSource": "https://www.gfesporte.com.br/noticias/futebol/sampaio-cor-r-aa-refor-a-elenco-e-acelera-prepara-o-em-saquarema-de-olho-no-carioca-2027/30197/",
     "ratingBasis": "Zagueiro de 29 anos anunciado para 2027 após passagem pelo futebol cambojano; nota inicial conservadora, sem amostra estatística local recente.",
     "ratingAssessment": {
       "model": "Manager2027-1.0",
