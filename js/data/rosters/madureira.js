@@ -34,7 +34,6 @@ export const madureiraRoster = Object.freeze({
     "https://static.superplacar.com.br/jogador/67331/adriano/",
     "https://www.transfermarkt.com.br/everton/profil/spieler/839034",
     "https://static.superplacar.com.br/jogador/67330/julio-cesar/",
-    "https://www.ferj360.com.br/carioca/uploads/sumula_fechada_",
     "https://www.ferj.com.br/clubes/madureira",
     "https://madureiraec.com.br/noticias/madureira-da-inicio-a-pre-temporada",
     "https://madureiraec.com.br/noticias/marquinho-carioca-esta-de-volta-ao-tricolor-suburbano",

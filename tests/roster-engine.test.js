@@ -666,10 +666,10 @@ test("Volta Redonda roster has complete unique shirt numbers and verified ages",
  assert.ok(players.every(p=>p.ageConfidence==="verified"));
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,14);
  assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,17);
- assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").age,30);
- assert.equal(e.getPlayer("volta-redonda","volta-redonda-leandro").age,20);
- assert.equal(e.getPlayer("volta-redonda","volta-redonda-marquinhos").shirtNumber,7);
- assert.equal(e.getPlayer("volta-redonda","volta-redonda-matheus-regis").shirtNumberSource,"assigned");
+ assert.equal(players.find(p=>p.id==="volta-redonda-victor-feitosa").age,30);
+ assert.equal(players.find(p=>p.id==="volta-redonda-leandro").age,20);
+ assert.equal(players.find(p=>p.id==="volta-redonda-marquinhos").shirtNumber,7);
+ assert.equal(players.find(p=>p.id==="volta-redonda-matheus-regis").shirtNumberSource,"assigned");
 });
 
 
