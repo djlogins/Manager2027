@@ -80,6 +80,11 @@ test("clubs screen renders the available Vasco roster with age and position",()=
  assert.match(root.innerHTML,/Goleiro/);
  assert.match(root.innerHTML,/Permanência confirmada/);
  assert.match(root.innerHTML,/Ver avaliações iniciais/);
+ assert.match(root.innerHTML,/Mercado de jogadores • cadastro global/);
+ assert.match(root.innerHTML,/Ver área Sem Clube \(7\)/);
+ assert.match(root.innerHTML,/Ver empréstimos ativos \(2\)/);
+ assert.match(root.innerHTML,/Gusttavo/);
+ assert.match(root.innerHTML,/Walace Falcão/);
 });
 
 test("Andrés Gómez and Marino Hinestroza are separate players",()=>{
