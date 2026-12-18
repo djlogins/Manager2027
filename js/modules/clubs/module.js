@@ -95,7 +95,18 @@ export const clubsModule = {
         americano:"Americano", bangu:"Bangu", "volta-redonda":"Volta Redonda",
         "nova-iguacu":"Nova Iguaçu", madureira:"Madureira", boavista:"Boavista",
         "portuguesa-rj":"Portuguesa-RJ", "sampaio-correa-rj":"Sampaio Corrêa-RJ",
-        monterrey:"Monterrey", galatasaray:"Galatasaray", estoril:"Estoril Praia"
+        "sao-paulo":"São Paulo", primavera:"Primavera", noroeste:"Noroeste",
+        monterrey:"Monterrey", galatasaray:"Galatasaray", estoril:"Estoril Praia",
+        "real-oviedo":"Real Oviedo", "america-rn":"América-RN", "kawasaki-frontale":"Kawasaki Frontale",
+        "estrela-amadora":"Estrela Amadora", ludogorets:"Ludogorets", "fc-dallas":"FC Dallas",
+        fortaleza:"Fortaleza", crb:"CRB", "real-betis":"Real Betis", humaita:"Humaitá",
+        marica:"Maricá", "serrano-rj":"Serrano-RJ", avai:"Avaí", amazonas:"Amazonas",
+        figueirense:"Figueirense", campinense:"Campinense", sktfc:"SKTFC",
+        "sao-cristovao":"São Cristóvão", "agua-santa":"Água Santa", "sao-jose-rs":"São José",
+        "al-ittifaq":"Al-Ittifaq", confianca:"Confiança", "elettra-marconia":"Elettra Marconia",
+        "virtus-akragas":"Virtus Akragas", "monte-azul":"Monte Azul", acp:"ACP",
+        "petropolis-goncalense":"Petrópolis Gonçalense", "sahel-sc":"Sahel SC",
+        "univassouras-artsul":"Univassouras Artsul", "fonte-nova":"Fonte Nova"
       }[id] || id || "Destino não confirmado");
       const semClubeLabel = (player) => player.marketStatus === "free-agent"
         ? "Agente livre"

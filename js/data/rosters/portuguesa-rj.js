@@ -43,9 +43,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 69,
     "shirtNumber": 1,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Anderson Rosa renovou contrato com a Portuguesa-RJ para a temporada 2027, conforme anúncio do clube em 18/11/2026.",
     "ageConfidence": "verified",
@@ -67,7 +67,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "figueirense" },
   {
     "id": "portuguesa-rj-alex-reinaldo-da-silva-vieira",
     "name": "Alex Reinaldo da Silva Vieira",
@@ -168,7 +168,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Transferência confirmada para o Campinense na temporada 2027; permanece no cadastro histórico, mas não está disponível para o elenco da Portuguesa-RJ.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "campinense" },
   {
     "id": "portuguesa-rj-albert-rocha-de-souza",
     "name": "Albert Rocha de Souza",
@@ -181,9 +181,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 65,
     "shirtNumber": 25,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -201,9 +201,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 65,
     "shirtNumber": 6,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -250,7 +250,7 @@ export const portuguesaRjRoster = Object.freeze({
     "shirtNumberSource": "official"
   },
   {
-    "id": "portuguesa-rj-juninho",
+    "id": "madureira-robson-tosta",
     "name": "Juninho",
     "age": 25,
     "position": "MEI",
@@ -266,7 +266,7 @@ export const portuguesaRjRoster = Object.freeze({
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned",
     "fullName": "Robson Tosta Silva Junior"
-  },
+  , "departureType": "permanent" , "destinationClubId": "amazonas" , "movementDate": "2027-01-01" },
   {
     "id": "portuguesa-rj-lenon-fernandes-ribeiro",
     "name": "Lenon Fernandes Ribeiro",
@@ -307,7 +307,7 @@ export const portuguesaRjRoster = Object.freeze({
     "ageConfidence": "verified",
     "shirtNumberSource": "official",
     "fullName": "Wellington Cezar Alves de Lima"
-  },
+  , "departureType": "permanent" , "destinationClubId": "serrano-rj" },
   {
     "id": "portuguesa-rj-willian-soares-dos-santos",
     "name": "Willian Soares dos Santos",
@@ -340,9 +340,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 69,
     "shirtNumber": 11,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Participação profissional em 2026 registrada; avaliação individual baseada em utilização e produção na temporada.",
     "ageConfidence": "verified",
@@ -369,7 +369,7 @@ export const portuguesaRjRoster = Object.freeze({
     "shirtNumberSource": "assigned"
   },
   {
-    "id": "portuguesa-rj-matheus-felipe-camargo-iacovelli",
+    "id": "boavista-matheus-iacovelli",
     "name": "Matheus Felipe Camargo Iacovelli",
     "age": 28,
     "position": "ATA",
@@ -387,7 +387,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "boavista" },
   {
     "id": "portuguesa-rj-romario-costa-barroso",
     "name": "Romário Costa Barroso",
@@ -420,9 +420,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 69,
     "shirtNumber": 9,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Participação profissional em 2026 registrada; avaliação individual baseada em utilização e produção na temporada.",
     "ageConfidence": "verified",
@@ -467,7 +467,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "serrano-rj" },
   {
     "id": "portuguesa-rj-rhuan-silveira-castro",
     "name": "Rhuan da Silveira Castro",
@@ -487,7 +487,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "sktfc" },
   {
     "id": "portuguesa-rj-elicley-soares",
     "name": "Elicley Soares",
@@ -507,9 +507,9 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "noroeste" },
   {
-    "id": "portuguesa-rj-bruno-mota-miranda",
+    "id": "bangu-bruno-mota",
     "name": "Bruno da Mota Miranda",
     "age": 31,
     "position": "ATA",
@@ -527,7 +527,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "bangu" },
   {
     "id": "portuguesa-rj-antonio-gutemberg",
     "name": "Antonio Gutemberg Martins de Sousa",
@@ -540,9 +540,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 68,
     "shirtNumber": 53,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -560,9 +560,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 65,
     "shirtNumber": 54,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -580,9 +580,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 66,
     "shirtNumber": 55,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -600,9 +600,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 65,
     "shirtNumber": 8,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -677,9 +677,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": null,
     "shirtNumber": 15,
     "status": "legacy",
-    "contractStatus": "loaned-out",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -697,9 +697,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": 63,
     "shirtNumber": 59,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "estimated",
@@ -734,9 +734,9 @@ export const portuguesaRjRoster = Object.freeze({
     "potential": null,
     "shirtNumber": 61,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -758,7 +758,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "serrano-rj" },
   {
     "id": "portuguesa-rj-alexandro-clemente",
     "name": "Alexandro Clemente Santos de Andrade",
@@ -853,7 +853,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "sao-cristovao" },
   {
     "id": "portuguesa-rj-wallace-camilo",
     "name": "Wallace Camilo dos Santos Leandro",
@@ -870,7 +870,7 @@ export const portuguesaRjRoster = Object.freeze({
     "note": "Atuação profissional documentada pela súmula/estatística de 2026. Permanência individual para a temporada 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "madureira" },
   {
     "id": "portuguesa-rj-miguel-vinicius-souza",
     "name": "Miguel Vinicius Souza da Silva",

@@ -179,14 +179,14 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "potential": 65,
     "shirtNumber": 21,
     "status": "legacy",
-    "contractStatus": "loaned-out",
+    "contractStatus": "departed",
     "registrationStatus": "unverified",
     "selectionStatus": "unavailable",
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "petropolis-goncalense" },
   {
     "id": "sampaio-correa-rj-guilherme-dos-santos-souza",
     "name": "Guilherme dos Santos Souza",
@@ -531,9 +531,9 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "potential": 64,
     "shirtNumber": 56,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -762,7 +762,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "note": "Atuação profissional registrada em súmulas de 2026. Permanência no Sampaio Corrêa-RJ para 2027 ainda não confirmada.",
     "ageConfidence": "estimated",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "sahel-sc" },
   {
     "id": "sampaio-correa-rj-magno-ribeiro-ferreira",
     "name": "Magno Ribeiro Ferreira",
@@ -802,7 +802,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "note": "Atuação profissional registrada em súmulas de 2026. Permanência no Sampaio Corrêa-RJ para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "univassouras-artsul" },
   {
     "id": "sampaio-correa-rj-silvio-alan-batista",
     "name": "Silvio Alan Batista dos Santos",
@@ -843,7 +843,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned",
     "fullName": "Ryan da Silva Padilha"
-  },
+  , "departureType": "loan-return" , "destinationClubId": "fonte-nova" , "movementDate": "2026-12-01" },
   {
     "id": "sampaio-correa-rj-alexander-lecaros",
     "name": "Alexander Lecaros Aragon",
@@ -856,9 +856,9 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "potential": 62,
     "shirtNumber": 66,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional registrada em súmulas de 2026. Permanência no Sampaio Corrêa-RJ para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -873,9 +873,9 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "potential": null,
     "shirtNumber": 67,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional registrada em súmulas de 2026. Permanência no Sampaio Corrêa-RJ para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -916,9 +916,9 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "potential": null,
     "shirtNumber": 69,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional registrada em súmulas de 2026. Permanência no Sampaio Corrêa-RJ para 2027 ainda não confirmada.",
     "ageConfidence": "estimated",
@@ -951,7 +951,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     }
   },
   {
-    "id": "sampaio-correa-rj-matheus-felipe-iacovelli",
+    "id": "boavista-matheus-iacovelli",
     "name": "Matheus Felipe Camargo Iacovelli",
     "age": 28,
     "position": "ATA",
@@ -966,7 +966,7 @@ export const sampaioCorreaRjRoster = Object.freeze({
     "note": "Atuação profissional registrada em súmulas de 2026. Permanência no Sampaio Corrêa-RJ para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "boavista" },
   {
     "id": "sampaio-correa-rj-natan-lima-e-silva",
     "name": "Natan da Silva Lima E Silva",
