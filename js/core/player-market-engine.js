@@ -25,7 +25,10 @@ export function createPlayerMarketEngine(initialRosters = []) {
 
   // Registra primeiro todos os clubes para resolver destinos mesmo quando aparecem depois na lista.
   for (const roster of initialRosters) {
-    if (roster && typeof roster.clubId === "string" && roster.clubId.trim()) clubs.add(roster.clubId);
+    if (roster && typeof roster.clubId === "string" && roster.clubId.trim()) {
+      clubs.add(roster.clubId);
+      rosterClubIds.add(roster.clubId);
+    }
   }
 
   for (const roster of initialRosters) {
@@ -108,7 +111,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
       } else if (status === "loaned-out") {
         currentClubId = destinationClubId && clubs.has(destinationClubId) ? destinationClubId : null;
         marketStatus = currentClubId ? "loaned" : "loan-destination-pending";
-        player.selectionStatus = "available";
+        player.selectionStatus = "unavailable";
         movementType = "loan";
         history.push({ type: "loan", fromClubId: roster.clubId, toClubId: destinationClubId, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null, loanEndDate: player.loanEndDate ?? null });
       } else if (player.selectionStatus === "pending-arrival") {
@@ -116,6 +119,8 @@ export function createPlayerMarketEngine(initialRosters = []) {
         currentClubId = null;
         destinationClubId = roster.clubId;
         marketStatus = "pending-arrival";
+      } else {
+        player.selectionStatus = "available";
       }
 
       players.set(player.id, {
@@ -259,8 +264,12 @@ export function createPlayerMarketEngine(initialRosters = []) {
     },
     getSelectablePlayers(clubId) {
       return [...players.values()]
-        .filter(record => record.currentClubId === clubId && record.marketStatus !== "pending-arrival" && record.player.selectionStatus === "available")
-        .map(record => ({ ...snapshot(record), shirtNumber: record.shirtNumbersByClub[clubId] ?? record.player.shirtNumber ?? null }));
+        .filter(record => record.currentClubId === clubId && record.marketStatus !== "pending-arrival")
+        .map(record => ({
+          ...snapshot(record),
+          shirtNumber: Object.prototype.hasOwnProperty.call(record.shirtNumbersByClub, clubId) ? record.shirtNumbersByClub[clubId] : null,
+          selectionStatus: "available"
+        }));
     },
     getSemClubePlayers() {
       return [...players.values()]

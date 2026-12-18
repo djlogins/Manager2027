@@ -16,9 +16,10 @@ function ratingFor(player) {
   return Number.isInteger(player.overall) ? player.overall : UNRATED_PLAYER_BASELINE;
 }
 
-export function calculateTeamStrength(clubId, source = rosterEngine) {
+export function calculateTeamStrength(clubId, source = playerMarketEngine) {
   const available = source?.getSelectablePlayers?.(clubId) ?? [];
-  if (!available.length) {
+  const hasRoster = typeof source?.hasRoster === "function" ? source.hasRoster(clubId) : true;
+  if (!hasRoster || !available.length) {
     return { clubId, strength: DEFAULT_TEAM_STRENGTH, playersUsed: 0, ratedPlayers: 0, estimatedPlayers: 0, source: "neutral-fallback" };
   }
 
