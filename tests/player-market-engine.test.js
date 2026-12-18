@@ -53,6 +53,9 @@ test("cadastro global deduplica transferências entre elencos e reconhece os clu
  assert.equal(engine.getPlayer("madureira-robson-tosta").destinationClubId,"amazonas");
  assert.equal(engine.getPlayer("boavista-matheus-iacovelli").currentClubId,"boavista");
  assert.equal(engine.getPlayer("bangu-bruno-mota").currentClubId,"bangu");
+ assert.equal(engine.getPlayer("botafogo-cristian-medina").selectionStatus,"available");
+ assert.equal(engine.getPlayer("sampaio-correa-rj-alexander-lecaros").destinationClubId,"deportivo-moquegua");
+ assert.equal(engine.getPlayer("sampaio-correa-rj-marcello-sa-fernandes").destinationClubId,"sao-cristovao");
  assert.ok(engine.listClubIds().includes("sao-paulo"));
  assert.ok(engine.getSelectablePlayers("sao-paulo").some(player=>player.id==="fluminense-alisson"));
  assert.ok(engine.getSelectablePlayers("primavera").some(player=>player.id==="boavista-bruno-vitor-ribeiro"));
