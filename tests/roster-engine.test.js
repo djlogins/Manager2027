@@ -347,7 +347,7 @@ test("Americano 2027 candidate pool includes 2026 professionals and announced re
  assert.equal(e.getSelectablePlayers("americano").length,42);
  assert.equal(e.getSquadSummary("americano").candidateCount,39);
  assert.equal(e.getSquadSummary("americano").playerCount,3);
- assert.equal(e.getSquadSummary("americano").ratedPlayerCount,22);
+ assert.equal(e.getSquadSummary("americano").ratedPlayerCount,24);
  for (const id of ["americano-pedro-henrique-malacarne-zanette","americano-ifeanyi-valentine-onwudiwe","americano-michel-celestino-pires-chaves"]) {
   assert.equal(e.getPlayer("americano",id).contractStatus,"confirmed");
  }
@@ -389,7 +389,7 @@ test("Volta Redonda 2027 preliminary roster validates and separates availability
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-juninho-ramos").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-ygor-catatau").contractStatus,"confirmed");
- assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,8);
+ assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,10);
  assert.ok(e.getRoster("volta-redonda").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("volta-redonda").filter(p=>p.overall!==null).length,e.getSquadSummary("volta-redonda").ratedPlayerCount);
 });
@@ -399,7 +399,7 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("nova-iguacu").players.length,44);
  assert.equal(e.getSelectablePlayers("nova-iguacu").length,37);
- assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,19);
+ assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,20);
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("nova-iguacu").filter(p=>p.overall!==null).length,e.getSquadSummary("nova-iguacu").ratedPlayerCount);
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-joao-pedro").position,"ATA");
@@ -417,7 +417,7 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("madureira").players.length,52);
  assert.equal(e.getSelectablePlayers("madureira").length,47);
- assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,15);
+ assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,19);
  assert.ok(e.getRoster("madureira").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("madureira").filter(p=>p.overall!==null).length,e.getSquadSummary("madureira").ratedPlayerCount);
  for(const [id,age,position] of [
@@ -465,7 +465,7 @@ test("Portuguesa-RJ 2027 preliminary roster validates and separates availability
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("portuguesa-rj").players.length,44);
  assert.equal(e.getSelectablePlayers("portuguesa-rj").length,21);
- assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,13);
+ assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,15);
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("portuguesa-rj").filter(p=>p.overall!==null).length,e.getSquadSummary("portuguesa-rj").ratedPlayerCount);
  assert.equal(e.getPlayer("portuguesa-rj","portuguesa-rj-anderson-indalencio-da-rosa").contractStatus,"confirmed");
@@ -509,8 +509,8 @@ test("data quality summary exposes missing information without inventing values"
  const americano=e.getDataQualitySummary("americano");
  assert.equal(americano.totalPlayers,42);
  assert.equal(americano.selectableCount,42);
- assert.equal(americano.ratedCount,22);
- assert.equal(americano.unratedCount,20);
+ assert.equal(americano.ratedCount,24);
+ assert.equal(americano.unratedCount,18);
  assert.equal(americano.missingAgeCount,0);
  assert.equal(americano.missingShirtNumberCount,0);
  assert.equal(e.getDataQualitySummary("fluminense").pendingArrivalCount,4);
