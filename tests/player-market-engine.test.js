@@ -13,6 +13,7 @@ import { madureiraRoster } from "../js/data/rosters/madureira.js";
 import { boavistaRoster } from "../js/data/rosters/boavista.js";
 import { portuguesaRjRoster } from "../js/data/rosters/portuguesa-rj.js";
 import { sampaioCorreaRjRoster } from "../js/data/rosters/sampaio-correa-rj.js";
+import { playerMarketEngine } from "../js/data/rosters/index.js";
 
 const clubs = [vascoRoster,flamengoRoster,botafogoRoster,fluminenseRoster,americanoRoster,banguRoster,voltaRedondaRoster,novaIguacuRoster,madureiraRoster,boavistaRoster,portuguesaRjRoster,sampaioCorreaRjRoster];
 const player = (id, extra={}) => ({id,name:id,age:24,position:"ATA",overall:70,potential:75,contractStatus:"confirmed",selectionStatus:"available",...extra});
@@ -44,6 +45,21 @@ test("empréstimo com o mesmo atleta nos dois elencos gera um único perfil e do
  assert.equal(engine.getClubRoster("bangu").find(p=>p.id==="vasco-walace-falcao").selectable,true);
  assert.equal(engine.getClubRoster("bangu").find(p=>p.id==="vasco-walace-falcao").shirtNumber,57);
  assert.equal(engine.getClubRoster("vasco").find(p=>p.id==="vasco-walace-falcao").shirtNumber,26);
+});
+
+test("cadastro global deduplica transferências entre elencos e reconhece os clubes já incluídos",()=>{
+ const engine=playerMarketEngine;
+ assert.equal(engine.getValidationErrors().length,0);
+ assert.equal(engine.getPlayer("madureira-robson-tosta").destinationClubId,"amazonas");
+ assert.equal(engine.getPlayer("boavista-matheus-iacovelli").currentClubId,"boavista");
+ assert.equal(engine.getPlayer("bangu-bruno-mota").currentClubId,"bangu");
+ assert.ok(engine.listClubIds().includes("sao-paulo"));
+ assert.ok(engine.getSelectablePlayers("sao-paulo").some(player=>player.id==="fluminense-alisson"));
+ assert.ok(engine.getSelectablePlayers("primavera").some(player=>player.id==="boavista-bruno-vitor-ribeiro"));
+ assert.ok(engine.getSelectablePlayers("primavera").some(player=>player.id==="boavista-guilherme-lacerda"));
+ assert.ok(engine.getSelectablePlayers("portuguesa-rj").some(player=>player.id==="botafogo-adriano-foguete"));
+ assert.ok(engine.getClubRoster("vasco").some(player=>player.id==="vasco-walace-falcao"&&!player.selectable));
+ assert.ok(engine.getClubRoster("bangu").some(player=>player.id==="vasco-walace-falcao"&&player.selectable));
 });
 
 test("saídas sem novo clube, retornos a clubes externos e retorno do atleta ao Vasco são distintos",()=>{
