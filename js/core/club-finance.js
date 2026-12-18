@@ -1,0 +1,93 @@
+// Núcleo financeiro por carreira. Valores monetários em reais inteiros.
+// Os parâmetros iniciais vêm de perfis financeiros pesquisados; não há valores fictícios embutidos.
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function validMoney(value) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+
+export function createClubFinance(initialState = {}) {
+  const state = {
+    clubId: initialState.clubId ?? null,
+    currency: "BRL",
+    balance: initialState.balance ?? null,
+    transferBudget: initialState.transferBudget ?? null,
+    wageBudgetMonthly: initialState.wageBudgetMonthly ?? null,
+    contracts: Array.isArray(initialState.contracts) ? clone(initialState.contracts) : [],
+    ledger: Array.isArray(initialState.ledger) ? clone(initialState.ledger) : []
+  };
+
+  function requireConfigured(...fields) {
+    return fields.every(field => validMoney(state[field]));
+  }
+
+  function postEntry({ type, category, amount, date, description = "", affectsTransferBudget = false }) {
+    if (!["income", "expense"].includes(type) || !validMoney(amount) || amount === 0 || !date || !category) {
+      return { ok: false, reason: "invalid-entry" };
+    }
+    if (!requireConfigured("balance")) return { ok: false, reason: "finance-not-configured" };
+    if (type === "expense" && amount > state.balance) return { ok: false, reason: "insufficient-balance" };
+    if (affectsTransferBudget && (!requireConfigured("transferBudget") || (type === "expense" && amount > state.transferBudget))) {
+      return { ok: false, reason: "insufficient-transfer-budget" };
+    }
+    state.balance += type === "income" ? amount : -amount;
+    if (affectsTransferBudget) state.transferBudget += type === "income" ? amount : -amount;
+    const entry = {
+      id: `finance-${state.ledger.length + 1}`,
+      type, category, amount, date, description: String(description)
+    };
+    state.ledger.push(entry);
+    return { ok: true, entry: clone(entry), summary: getSummary() };
+  }
+
+  function registerContract({ playerId, playerName, monthlyWage, startDate, endDate = null }) {
+    if (!playerId || !playerName || !validMoney(monthlyWage) || !startDate) return { ok: false, reason: "invalid-contract" };
+    if (!requireConfigured("wageBudgetMonthly")) return { ok: false, reason: "finance-not-configured" };
+    if (state.contracts.some(contract => contract.playerId === playerId && contract.active !== false)) {
+      return { ok: false, reason: "active-contract-exists" };
+    }
+    const currentWageBill = state.contracts.filter(contract => contract.active !== false)
+      .reduce((sum, contract) => sum + contract.monthlyWage, 0);
+    if (currentWageBill + monthlyWage > state.wageBudgetMonthly) return { ok: false, reason: "wage-budget-exceeded" };
+    const contract = {
+      id: `contract-${state.contracts.length + 1}`,
+      playerId, playerName, monthlyWage, startDate, endDate, active: true
+    };
+    state.contracts.push(contract);
+    return { ok: true, contract: clone(contract), summary: getSummary() };
+  }
+
+  function terminateContract(playerId, date) {
+    const contract = state.contracts.find(item => item.playerId === playerId && item.active !== false);
+    if (!contract) return { ok: false, reason: "active-contract-not-found" };
+    contract.active = false;
+    contract.terminatedAt = date;
+    return { ok: true, contract: clone(contract), summary: getSummary() };
+  }
+
+  function getSummary() {
+    const activeContracts = state.contracts.filter(contract => contract.active !== false);
+    const monthlyWageBill = activeContracts.reduce((sum, contract) => sum + contract.monthlyWage, 0);
+    return {
+      clubId: state.clubId,
+      balance: state.balance,
+      transferBudget: state.transferBudget,
+      wageBudgetMonthly: state.wageBudgetMonthly,
+      monthlyWageBill,
+      wageBudgetAvailable: validMoney(state.wageBudgetMonthly) ? state.wageBudgetMonthly - monthlyWageBill : null,
+      configured: requireConfigured("balance", "transferBudget", "wageBudgetMonthly")
+    };
+  }
+
+  return Object.freeze({
+    getSummary,
+    getContracts() { return clone(state.contracts); },
+    getLedger() { return clone(state.ledger); },
+    postEntry,
+    registerContract,
+    terminateContract,
+    exportState() { return clone(state); }
+  });
+}
