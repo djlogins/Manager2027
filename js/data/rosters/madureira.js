@@ -361,9 +361,9 @@ export const madureiraRoster = Object.freeze({
   {
     "id": "madureira-geovane-maranhao",
     "name": "Geovane Maranhão",
-    "age": 36,
+    "age": 37,
     "position": "ATA",
-    "overall": null,
+    "overall": 67,
     "potential": null,
     "shirtNumber": 56,
     "status": "legacy",
@@ -373,7 +373,10 @@ export const madureiraRoster = Object.freeze({
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "ratingConfidence": "medium",
+    "ratingSource": "https://www.ogol.com.br/jogador/geovane-maranhao/122241?epoca_id=154",
+    "ratingBasis": "Avaliação com histórico: em 2026 pelo Madureira, 24 jogos, 1.718 minutos e 4 gols; em 2025, 7 jogos. Carreira inclui passagens por clubes no Brasil, Portugal, Sudão e Kuwait, com registros anteriores de gols no Al-Hilal Omdurman. Nota própria ponderando a temporada recente, idade e experiência internacional; estatísticas antigas fora do Brasil têm cobertura incompleta."
   },
   {
     "id": "madureira-jacozinho",

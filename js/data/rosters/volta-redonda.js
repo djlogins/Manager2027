@@ -31,7 +31,9 @@ export const voltaRedondaRoster = Object.freeze({
     "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/12/02/volta-redonda-anuncia-primeiros-reforcos-para-2027.ghtml",
     "https://ge.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/11/volta-redonda-acerta-renovacao-de-contrato-do-lateral-esquerdo-jean-victor.ghtml",
     "https://ge.globo.com/google/amp/rj/sul-do-rio-costa-verde/noticia/2026/12/11/vitinho-lopes-retorna-ao-voltaco-para-a-temporada-de-2027.ghtml",
-    "https://home.turangga.workers.dev/read-https-ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/11/18/volta-redonda-inicia-pre-temporada-com-retorno-de-rodrigo-santana-e-reapresentacao-do-elenco.ghtml"
+    "https://home.turangga.workers.dev/read-https-ge.globo.com/rj/sul-do-rio-costa-verde/futebol/times/volta-redonda/noticia/2026/11/18/volta-redonda-inicia-pre-temporada-com-retorno-de-rodrigo-santana-e-reapresentacao-do-elenco.ghtml",
+    "https://pt.besoccer.com/jogador/b-barra-318237",
+    "https://www.besoccer.com/player/patricio-nunez-905042"
   ],
   "players": [
   {
@@ -372,7 +374,7 @@ export const voltaRedondaRoster = Object.freeze({
     "name": "Pato Núñez",
     "age": 27,
     "position": "MEI",
-    "overall": null,
+    "overall": 66,
     "potential": null,
     "shirtNumber": 60,
     "status": "legacy",
@@ -382,14 +384,17 @@ export const voltaRedondaRoster = Object.freeze({
     "bid": null,
     "note": "Contratação, renovação ou vínculo para 2027 informado em fonte pública; BID individual ainda não conferido.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "assigned"
+    "shirtNumberSource": "assigned",
+    "ratingConfidence": "medium",
+    "ratingSource": "https://www.besoccer.com/player/patricio-nunez-905042",
+    "ratingBasis": "Temporada 2026 somada em três clubes: Carlos Renaux (6 jogos, 369 min, 2 assistências), Amazonas (20 jogos, 1.222 min, 2 assistências) e Náutico (6 jogos, 147 min); total de 32 jogos e 1.738 minutos. Histórico anterior inclui Deportivo Morón (21 jogos, 727 min em 2023/24) e Universidad César Vallejo (6 jogos, 175 min em 2024/25). Nota própria ponderando trajetória em mais de um país e amostra de 2026."
   },
   {
     "id": "volta-redonda-bruno-barra",
     "name": "Bruno Barra",
-    "age": 39,
+    "age": 40,
     "position": "VOL",
-    "overall": null,
+    "overall": 71,
     "potential": null,
     "shirtNumber": 5,
     "status": "legacy",
@@ -399,7 +404,10 @@ export const voltaRedondaRoster = Object.freeze({
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
-    "shirtNumberSource": "official"
+    "shirtNumberSource": "official",
+    "ratingConfidence": "medium",
+    "ratingSource": "https://pt.besoccer.com/jogador/b-barra-318237",
+    "ratingBasis": "Avaliação multiciclo: 2025/26 — 35 jogos e 2.590 minutos; 2024/25 — 30 jogos e 1.871 minutos; 2023/24 — 35 jogos e 2.873 minutos; 2022/23 — 39 jogos e 3.178 minutos. Volante com participação contínua em várias temporadas; nota própria, considerando regularidade, nível das competições e idade atual. Dados históricos de carreira, não apenas do clube em 2026."
   },
   {
     "id": "volta-redonda-wagninho",
