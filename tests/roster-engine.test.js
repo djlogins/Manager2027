@@ -389,7 +389,10 @@ test("Volta Redonda 2027 preliminary roster validates and separates availability
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-juninho-ramos").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-ygor-catatau").contractStatus,"confirmed");
- assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,13);
+ assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,15);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-bruno-barra").age,40);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-bruno-barra").overall,71);
+ assert.equal(e.getPlayer("volta-redonda","volta-redonda-pato-nunez").overall,66);
  assert.ok(e.getRoster("volta-redonda").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("volta-redonda").filter(p=>p.overall!==null).length,e.getSquadSummary("volta-redonda").ratedPlayerCount);
 });
@@ -417,7 +420,9 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("madureira").players.length,52);
  assert.equal(e.getSelectablePlayers("madureira").length,47);
- assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,22);
+ assert.equal(e.getSquadSummary("madureira").ratedPlayerCount,23);
+ assert.equal(e.getPlayer("madureira","madureira-geovane-maranhao").age,37);
+ assert.equal(e.getPlayer("madureira","madureira-geovane-maranhao").overall,67);
  assert.ok(e.getRoster("madureira").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("madureira").filter(p=>p.overall!==null).length,e.getSquadSummary("madureira").ratedPlayerCount);
  for(const [id,age,position] of [
