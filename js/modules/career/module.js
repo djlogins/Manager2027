@@ -10,6 +10,8 @@ import { createCareerMarket } from "../../core/career-market.js";
 import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
+import { createCareerFinance } from "../../core/career-finance.js";
+import { renderCareerFinancePanel } from "./finance-view.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -29,6 +31,7 @@ export const careerModule = {
     let activeMarketCareerId = null;
     let activeMarketEngine = null;
     let activeCareerMarket = null;
+    let activeCareerFinance = null;
 
     function activateCareerWorld(career) {
       if (!career) return null;
@@ -53,6 +56,11 @@ export const careerModule = {
         });
         activeMarketEngine = activeCareerMarket.getEngine();
         activeMarketCareerId = savedCareer.id;
+      }
+      if (!activeCareerFinance || activeCareerFinance.getCareer().id !== savedCareer.id) {
+        activeCareerFinance = createCareerFinance({ career: savedCareer, storage });
+      } else {
+        activeCareerFinance.refreshCareer(savedCareer);
       }
       return savedCareer;
     }
@@ -134,6 +142,7 @@ export const careerModule = {
         const champion = phase.champion ? `<p class="career-muted">Campeão: <strong>${escapeHtml(getClubById(phase.champion)?.name??phase.champion)}</strong></p>` : "";
         return `<div class="fixture-round"><h3>${escapeHtml(phase.name)} <small>• ${stateLabel}</small></h3>${matches || `<p class="career-muted">${escapeHtml(phase.note ?? "Os participantes serão definidos automaticamente quando a fase anterior terminar.")}</p>`}${groupXTable}${champion}</div>`;
       }).join("") : "";
+      if (currentCareer && (!activeCareerFinance || activeCareerFinance.getCareer().id !== currentCareer.id)) activateCareerWorld(currentCareer);
       const marketPanel = currentCareer && activeMarketEngine
         ? renderCareerMarketPanel({
             career: currentCareer,
@@ -141,6 +150,9 @@ export const careerModule = {
             transactions: activeCareerMarket?.getTransactions() ?? [],
             getClubName: clubId => getClubById(clubId)?.name ?? clubId
           })
+        : "";
+      const financePanel = currentCareer && activeCareerFinance
+        ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
 
       const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.tacaGuanabaraChampion ? `<p class="career-muted">Taça Guanabara: <strong>${escapeHtml(getClubById(progress.tacaGuanabaraChampion)?.name??progress.tacaGuanabaraChampion)}</strong>.</p>` : ""}${progress.tacaRioChampion ? `<p class="career-muted">Taça Rio: <strong>${escapeHtml(getClubById(progress.tacaRioChampion)?.name??progress.tacaRioChampion)}</strong>.</p>` : ""}${progress.champion ? `<p class="career-muted">Campeão estadual: <strong>${escapeHtml(getClubById(progress.champion)?.name??progress.champion)}</strong>.</p>` : ""}${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
@@ -164,6 +176,7 @@ export const careerModule = {
             <section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>
             <section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section><section class="season-panel"><p class="eyebrow">MATA-MATAS E FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div><p class="career-muted">Os confrontos são gerados automaticamente conforme os resultados forem registrados. Por enquanto, os placares são lançados manualmente para validar a temporada; a simulação jogável das partidas será desenvolvida depois.</p></section>
             ${marketPanel}
+            ${financePanel}
             <button type="button" class="secondary-button" id="new-career-button">Criar outra carreira</button>
           </section>` : `
           <section class="system-panel">
@@ -257,12 +270,35 @@ export const careerModule = {
         baseMarketEngine: playerMarketEngine
       });
       activeMarketEngine = activeCareerMarket.getEngine();
+      activeCareerFinance = createCareerFinance({ career: result.career, storage });
       gameState.setCareer(result.career);
       render();
     });
 
 
     root.addEventListener("submit", event => {
+      const financeForm = event.target.closest("[data-finance-contract]");
+      if (financeForm) {
+        event.preventDefault();
+        const data = new FormData(financeForm);
+        const playerId = String(data.get("playerId") ?? "");
+        const player = activeMarketEngine?.getPlayer(playerId);
+        if (!player || !activeCareerFinance) return;
+        const result = activeCareerFinance.registerContract({
+          playerId,
+          playerName: player.name,
+          monthlyWage: Number(data.get("monthlyWage")),
+          startDate: String(data.get("startDate") ?? "")
+        });
+        if (!result.ok) {
+          const message = result.reason === "wage-budget-exceeded" ? "Esse salário ultrapassa o limite mensal da folha." : result.reason === "active-contract-exists" ? "Este jogador já possui contrato cadastrado." : "Não foi possível registrar o contrato. Confira os dados e tente novamente.";
+          window.alert(message);
+          return;
+        }
+        gameState.setCareer(result.career);
+        render();
+        return;
+      }
       const form = event.target.closest("[data-match-result]");
       if (!form) return;
       event.preventDefault();
@@ -291,11 +327,19 @@ export const careerModule = {
         window.alert("Não foi possível salvar o resultado neste aparelho.");
         return;
       }
-      gameState.setCareer(updatedCareer);
+      activeCareerFinance?.refreshCareer(persisted.career);
+      gameState.setCareer(persisted.career);
       render();
     });
 
     root.addEventListener("click", event => {
+      const terminateContract = event.target.closest("[data-finance-terminate]");
+      if (terminateContract && activeCareerFinance) {
+        const result = activeCareerFinance.terminateContract(terminateContract.dataset.financeTerminate, new Date().toISOString().slice(0, 10));
+        if (!result.ok) window.alert("Não foi possível encerrar este contrato.");
+        else { gameState.setCareer(result.career); render(); }
+        return;
+      }
       const marketTab = event.target.closest("[data-career-market-tab]");
       if (marketTab) {
         const selectedTab = marketTab.dataset.careerMarketTab;
@@ -340,7 +384,8 @@ export const careerModule = {
           window.alert("A simulação foi concluída, mas não foi possível salvar o resultado neste aparelho.");
           return;
         }
-        gameState.setCareer(updatedCareer);
+        activeCareerFinance?.refreshCareer(persisted.career);
+        gameState.setCareer(persisted.career);
         render();
         return;
       }
@@ -358,6 +403,7 @@ export const careerModule = {
             activeMarketCareerId = null;
             activeMarketEngine = null;
             activeCareerMarket = null;
+            activeCareerFinance = null;
             gameState.setCareer(null);
           }
           render();
@@ -379,6 +425,7 @@ export const careerModule = {
         activeMarketCareerId = null;
         activeMarketEngine = null;
         activeCareerMarket = null;
+        activeCareerFinance = null;
         render();
       }
     });
