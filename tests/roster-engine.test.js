@@ -457,6 +457,8 @@ test("Boavista 2027 preliminary roster validates and separates availability from
  assert.equal(e.getSquadSummary("boavista").ratedPlayerCount,19);
  assert.equal(e.getPlayer("boavista","boavista-cassiano").overall,72);
  assert.equal(e.getPlayer("boavista","boavista-junior-fialho").overall,70);
+ assert.equal(e.getPlayer("boavista","boavista-pedro-vitor").overall,69);
+ assert.equal(e.getPlayer("boavista","boavista-karl-cachoeira").overall,69);
  assert.ok(e.getRoster("boavista").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("boavista").filter(p=>p.overall!==null).length,e.getSquadSummary("boavista").ratedPlayerCount);
  assert.equal(e.getPlayer("boavista","boavista-bere").selectionStatus,"unavailable");
