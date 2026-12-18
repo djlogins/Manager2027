@@ -16,6 +16,10 @@ const PAGE_TITLES = {
   "career-area-board": "Diretoria",
   "career-area-settings": "Configurações",
   clubs: "Clubes e elencos",
+  "clubs-country": "Seleção de país",
+  "clubs-competitions": "Competições do país",
+  "clubs-teams": "Clubes participantes",
+  "clubs-roster": "Elenco do clube",
   competitions: "Competições",
   more: "Central do Manager"
 };
@@ -33,6 +37,7 @@ export const navigationModule = {
     let currentRoute = "home";
     const history = [];
     careerController?.setNavigationHandler?.(route => render(route, { push: true }));
+    clubsController?.setNavigationHandler?.(route => render(route, { push: true }));
 
     const pages = {
       home: {
@@ -97,8 +102,8 @@ export const navigationModule = {
         careerController.render("dashboard");
       } else if (currentRoute.startsWith("career-area-") && careerController) {
         careerController.render(currentRoute);
-      } else if (currentRoute === "clubs" && clubsController) {
-        clubsController.render(root);
+      } else if (currentRoute.startsWith("clubs") && clubsController) {
+        clubsController.render(root, currentRoute);
       } else {
         const page = pages[currentRoute] ?? pages.home;
         const cards = page.cards.map(([title, description, target, status]) => `

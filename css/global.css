@@ -104,3 +104,35 @@
 .career-area-heading h2{margin:0;font-size:24px}
 .career-area-panel .season-panel{padding:16px;border:1px solid #ffffff18;border-radius:15px;background:#10231d}
 @media(min-width:650px){.career-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* Catálogo mundial de clubes e elencos */
+.clubs-choice-list{display:grid;gap:9px}
+.clubs-choice-card{display:flex;align-items:center;gap:11px;width:100%;min-height:66px;padding:11px 12px;border:1px solid #ffffff18;border-radius:12px;background:#0b1d17;color:#eef5f1;text-align:left;font:inherit;cursor:pointer}
+.clubs-choice-card:active{border-color:#c9f36b88;transform:scale(.992)}
+.clubs-choice-card:focus-visible{outline:2px solid #c9f36b;outline-offset:3px}
+.clubs-choice-icon{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:10px;background:#c9f36b18;color:#c9f36b;font-size:17px}
+.clubs-choice-copy{display:grid;flex:1;min-width:0;gap:4px}
+.clubs-choice-copy strong{font-size:13px}
+.clubs-choice-copy small{color:#91a79a;font-size:10px;line-height:1.35}
+.clubs-choice-status{display:flex;align-items:center;gap:5px;color:#c9f36b;font-size:9px;font-weight:850;letter-spacing:.04em;text-align:right}
+.clubs-choice-status span{font-size:20px;line-height:1}
+.clubs-breadcrumb{margin:13px 0 0;color:#c9f36b;font-size:10px;line-height:1.5}
+.clubs-roster-summary{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:7px;margin-bottom:14px;padding:12px;border:1px solid #ffffff16;border-radius:11px;background:#0b1d17}
+.clubs-roster-summary strong{color:#c9f36b;font-size:20px}
+.clubs-roster-summary span{color:#9eb3a7;font-size:9px;line-height:1.35}
+.clubs-player-list{display:grid;gap:0}
+.clubs-player-head,.clubs-player-row{display:grid;grid-template-columns:38px minmax(0,1fr) 39px 39px;align-items:center;gap:7px}
+.clubs-player-head{padding:7px 5px;color:#91a79a;font-size:8px;font-weight:800;letter-spacing:.04em}
+.clubs-player-row{min-height:59px;padding:8px 5px;border-top:1px solid #ffffff13}
+.clubs-player-shirt{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:#173d30;color:#c9f36b;font-size:11px;font-weight:850}
+.clubs-player-main{display:grid;min-width:0;gap:3px}
+.clubs-player-main strong{overflow:hidden;color:#e4eee8;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.clubs-player-main small{color:#91a79a;font-size:9px;line-height:1.35}
+.clubs-player-main .clubs-player-status{font-weight:700}
+.clubs-player-status.is-available{color:#c9f36b}
+.clubs-player-status.is-unavailable{color:#ffb29f}
+.clubs-player-ratings{display:grid;justify-items:center;gap:2px}
+.clubs-player-ratings strong{color:#e4eee8;font-size:13px}
+.clubs-player-ratings small{color:#91a79a;font-size:7px;font-weight:800}
+@media(max-width:370px){.clubs-choice-card{gap:8px;padding:10px}.clubs-choice-status{font-size:8px}.clubs-roster-summary{grid-template-columns:auto 1fr auto 1fr;gap:5px}.clubs-roster-summary span{font-size:8px}.clubs-player-head,.clubs-player-row{grid-template-columns:32px minmax(0,1fr) 32px 32px;gap:5px}.clubs-player-main strong{font-size:10px}}
