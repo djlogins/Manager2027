@@ -30,7 +30,8 @@ export function simulateMatch({
   awayName = match?.away ?? "Visitante",
   homeStrength = 70,
   awayStrength = 70,
-  seed
+  seed,
+  teamStrengths = null
 } = {}) {
   if (!match?.id || !match.home || !match.away || match.home === match.away) {
     return { ok: false, reason: "invalid-match" };
@@ -111,8 +112,9 @@ export function simulateMatch({
     awayGoals,
     ...cards,
     simulation: {
-      version: "0.1.0",
+      version: "0.2.0",
       duration: 90,
+      teamStrengths: teamStrengths ? structuredClone(teamStrengths) : { home: { strength: homeStrength, source: "provided" }, away: { strength: awayStrength, source: "provided" } },
       events,
       stats
     }

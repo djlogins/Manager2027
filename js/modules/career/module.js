@@ -3,6 +3,7 @@ import { getClubsForCompetition, getClubById } from "../../data/clubs.js";
 import { createCareerStorage } from "../../core/career-storage.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateMatch } from "../../core/match-simulation.js";
+import { calculateTeamStrength } from "../../core/team-strength.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -70,7 +71,7 @@ export const careerModule = {
           const away = getClubById(match.away)?.name ?? match.away;
           const result = savedResultById.get(match.id) ?? null;
           const eventsHtml = result?.simulation?.events?.length
-            ? `<details class="match-events"><summary>Ver lances da partida</summary><ol>${result.simulation.events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("")}</ol><p class="career-muted">Finalizações: ${result.simulation.stats.homeShots} x ${result.simulation.stats.awayShots} • No alvo: ${result.simulation.stats.homeShotsOnTarget} x ${result.simulation.stats.awayShotsOnTarget}</p></details>`
+            ? `<details class="match-events"><summary>Ver lances da partida</summary><ol>${result.simulation.events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("")}</ol><p class="career-muted">Finalizações: ${result.simulation.stats.homeShots} x ${result.simulation.stats.awayShots} • No alvo: ${result.simulation.stats.homeShotsOnTarget} x ${result.simulation.stats.awayShotsOnTarget}</p><p class="career-muted">Força dos elencos: ${result.simulation.teamStrengths?.home?.strength ?? "—"} x ${result.simulation.teamStrengths?.away?.strength ?? "—"} • Base: melhores 11 disponíveis; jogadores sem nota usam referência provisória 70.</p></details>`
             : "";
           const simulateLabel = result?.simulation ? "Simular novamente" : result ? "Gerar simulação (substitui placar)" : "Simular partida";
           return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${eventsHtml}<button type="button" class="secondary-button simulate-match-button" data-simulate-match="${escapeHtml(match.id)}">${simulateLabel}</button>${resultForm(match, result)}`;
@@ -246,7 +247,9 @@ export const careerModule = {
         if (previous && !window.confirm("Esta ação vai substituir o resultado atual por uma nova simulação. Deseja continuar?")) return;
         const home = getClubById(match.home)?.name ?? match.home;
         const away = getClubById(match.away)?.name ?? match.away;
-        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: 70, awayStrength: 70 });
+        const homeTeamStrength = calculateTeamStrength(match.home);
+        const awayTeamStrength = calculateTeamStrength(match.away);
+        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength } });
         if (!simulated.ok) {
           window.alert("Não foi possível simular esta partida.");
           return;
