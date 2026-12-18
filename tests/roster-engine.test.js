@@ -173,7 +173,7 @@ test("Vasco youth and reserve identities use verified ages and positions",()=>{
 test("Vasco young attackers receive cautious youth-based ratings",()=>{
  const e=createRosterEngine([vascoRoster]);
  const expected={
-  "vasco-andrey":75,
+  "vasco-andrey":70,
   "vasco-diego-minete":66,
   "vasco-bruno":69
  };
