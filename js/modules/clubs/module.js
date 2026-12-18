@@ -12,6 +12,7 @@ import { boavistaRoster } from "../../data/rosters/boavista.js";
 import { portuguesaRjRoster } from "../../data/rosters/portuguesa-rj.js";
 import { sampaioCorreaRjRoster } from "../../data/rosters/sampaio-correa-rj.js";
 import { createRosterEngine } from "../../core/roster-engine.js";
+import { playerMarketEngine } from "../../data/rosters/index.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -86,6 +87,35 @@ export const clubsModule = {
         <div class="saved-career-list">${qualityRows.map(q => `<article class="saved-career"><div><strong>${escapeHtml(q.name)}</strong><p>${q.selectableCount} disponíveis • ${q.ratedCount} avaliados</p></div><span class="career-muted">${q.missingAgeCount} idades • ${q.unknownPositionCount} posições • ${q.missingShirtNumberCount} camisas pendentes</span></article>`).join("")}</div>
         <p class="career-muted">BID não verificado: ${qualityRows.reduce((sum,q)=>sum+q.unverifiedRegistrationCount,0)} jogador(es) disponível(is). Isso não impede a escalação no jogo.</p>
       </section>`;
+      const marketPlayers = playerMarketEngine.getAllPlayers();
+      const semClubePlayers = playerMarketEngine.getSemClubePlayers();
+      const activeLoans = marketPlayers.filter(player => player.movementType === "loan");
+      const marketClubName = (id) => ({
+        vasco:"Vasco", flamengo:"Flamengo", "botafogo-rj":"Botafogo", fluminense:"Fluminense",
+        americano:"Americano", bangu:"Bangu", "volta-redonda":"Volta Redonda",
+        "nova-iguacu":"Nova Iguaçu", madureira:"Madureira", boavista:"Boavista",
+        "portuguesa-rj":"Portuguesa-RJ", "sampaio-correa-rj":"Sampaio Corrêa-RJ",
+        monterrey:"Monterrey", galatasaray:"Galatasaray", estoril:"Estoril Praia"
+      }[id] || id || "Destino não confirmado");
+      const semClubeLabel = (player) => player.marketStatus === "free-agent"
+        ? "Agente livre"
+        : player.movementType === "loan"
+          ? "Emprestado; clube de destino ainda não incluído"
+          : player.movementType === "loan-return"
+            ? "Retorno ao clube proprietário; aguardando inclusão"
+            : player.destinationClubId
+              ? "Transferência confirmada; aguardando inclusão do clube"
+              : "Saída confirmada; destino ainda não informado";
+      const marketPanel = `<section class="system-panel">
+        <div class="section-heading"><h2>Mercado de jogadores • cadastro global</h2></div>
+        <p class="career-muted">${marketPlayers.length} perfis únicos • ${activeLoans.length} empréstimo(s) ativo(s) • ${semClubePlayers.length} jogador(es) aguardando clube no jogo ou sem contrato. Um atleta emprestado mantém seu vínculo com o proprietário, mas só fica disponível no clube que o recebeu.</p>
+        <details class="match-entry"><summary>Ver área Sem Clube (${semClubePlayers.length})</summary>
+          <ol class="roster-candidate-list">${semClubePlayers.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${escapeHtml(semClubeLabel(player))}${player.destinationClubId ? " • Destino: " + escapeHtml(marketClubName(player.destinationClubId)) : ""}</small></li>`).join("") || "<li>Nenhum jogador nesta área.</li>"}</ol>
+        </details>
+        <details class="match-entry"><summary>Ver empréstimos ativos (${activeLoans.length})</summary>
+          <ol class="roster-candidate-list">${activeLoans.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • Pertence a ${escapeHtml(marketClubName(player.ownershipClubId))} • ${player.currentClubId ? "Atua em " + escapeHtml(marketClubName(player.currentClubId)) : "Aguardando inclusão de " + escapeHtml(marketClubName(player.destinationClubId))}${player.loanEndDate ? " • Até " + escapeHtml(player.loanEndDate) : ""}</small></li>`).join("") || "<li>Nenhum empréstimo ativo.</li>"}</ol>
+        </details>
+      </section>`;
       const clubList = (items) => items.map(club => {
         const rosterCount = rosterEngine.getRoster(club.id)?.players.length ?? null;
         return `<article class="saved-career"><div><strong>${escapeHtml(club.name)}</strong><p>${rosterCount ? "Levantamento inicial do elenco" : "Levantamento do elenco pendente"}</p></div><span class="career-muted">${rosterCount ? rosterCount + " nomes mapeados" : "Em breve"}</span></article>`;
@@ -108,11 +138,9 @@ export const clubsModule = {
           <details class="match-entry"><summary>Ver elenco disponível para escalação (${selectablePlayers.length})</summary>
             <ol class="roster-candidate-list">${selectablePlayers.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${statusLabels[player.contractStatus] || "Em conferência"}</small></li>`).join("")}</ol>
           </details>
-          <details class="match-entry"><summary>Ver permanências, jovens e saídas já classificadas</summary>
+          <details class="match-entry"><summary>Ver permanências e jovens do clube</summary>
             <p><strong>Jovens da base:</strong> ${youth.map(player => escapeHtml(player.name)).join(", ") || "Nenhum"}</p>
             <p><strong>Permanências:</strong> ${confirmed.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
-            <p><strong>Saídas:</strong> ${departures.map(player => escapeHtml(player.name)).join(", ") || "Nenhuma"}</p>
-            <p><strong>Empréstimos:</strong> ${loaned.map(player => escapeHtml(player.name)).join(", ") || "Nenhum"}</p>
           </details>
           <p class="career-muted">Os jogadores classificados como disponíveis podem ser escalados mesmo quando a situação no BID ainda não foi conferida. O BID permanece como informação complementar, sem bloquear a escalação.</p>
           <p class="career-muted">Referência do mercado: ge e Lance, atualizada em 17/12/2026. Os candidatos disponíveis representam atletas mantidos na base de trabalho do clube ou cuja permanência segue em apuração; contratações ainda não concluídas ficam separadas como chegada pendente.</p>
@@ -232,6 +260,7 @@ export const clubsModule = {
         </section>
         <section class="system-panel">
         ${qualityPanel}
+          ${marketPanel}
           <div class="section-heading"><h2>Campeonato Carioca 2027</h2></div>
           <div class="saved-career-list">${clubList(carioca)}</div>
         </section>
