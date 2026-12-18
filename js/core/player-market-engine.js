@@ -39,10 +39,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
       }
       if (players.has(raw.id)) {
         const existing = players.get(raw.id);
-        if (existing.movementType === "loan" && existing.destinationClubId === roster.clubId) {
-          existing.currentClubId = roster.clubId;
-          existing.marketStatus = "loaned";
-          existing.player.selectionStatus = "available";
+        const mergeProfile = () => {
           existing.shirtNumbersByClub[roster.clubId] = raw.shirtNumber ?? null;
           if (existing.player.overall == null && Number.isInteger(raw.overall)) {
             for (const key of ["overall", "potential", "attributes", "ratingConfidence", "ratingSource", "ratingBasis", "ratingAssessment"]) {
@@ -51,6 +48,23 @@ export function createPlayerMarketEngine(initialRosters = []) {
           }
           if (existing.player.age == null && raw.age != null) existing.player.age = raw.age;
           if (existing.player.position === "UNK" && raw.position && raw.position !== "UNK") existing.player.position = raw.position;
+        };
+        if (existing.movementType === "loan" && existing.destinationClubId === roster.clubId) {
+          existing.currentClubId = roster.clubId;
+          existing.marketStatus = "loaned";
+          existing.player.selectionStatus = "available";
+          mergeProfile();
+          continue;
+        }
+        if (existing.currentClubId === raw.destinationClubId && existing.ownershipClubId === raw.destinationClubId && raw.contractStatus === "departed") {
+          existing.history.push({ type: "permanent", fromClubId: roster.clubId, toClubId: raw.destinationClubId, recordedAt: roster.asOf, effectiveDate: raw.movementDate ?? null });
+          mergeProfile();
+          continue;
+        }
+        if (["permanent", "loan-return"].includes(existing.movementType) && existing.destinationClubId && existing.destinationClubId === raw.destinationClubId && raw.contractStatus === "departed") {
+          existing.originClubId = roster.clubId;
+          existing.history = [{ type: existing.movementType, fromClubId: roster.clubId, toClubId: raw.destinationClubId, recordedAt: roster.asOf, effectiveDate: raw.movementDate ?? null }];
+          mergeProfile();
           continue;
         }
         errors.push({ playerId: raw.id, clubId: roster.clubId, reason: "duplicate-global-player" });
