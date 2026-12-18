@@ -270,7 +270,7 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
  assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,33);
  assert.equal(e.getSquadSummary("botafogo-rj").youthCount,18);
  assert.equal(e.getSquadSummary("botafogo-rj").departedCount,2);
- assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,38);
+ assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,39);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-danilo-santos").shirtNumber,35);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-alvaro-montoro").shirtNumber,8);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-felipe-januario").shirtNumber,49);
@@ -288,7 +288,7 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
 test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
  assert.match(root.innerHTML,/Botafogo • base preliminar/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(38 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(39 jogadores\)/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(62 jogadores\)/);
  assert.match(root.innerHTML,/Danilo dos Santos/);
  assert.match(root.innerHTML,/Álvaro Montoro/);
@@ -300,7 +300,7 @@ test("Fluminense preliminary roster validates and separates confirmed departures
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("fluminense").players.length,60);
  assert.equal(e.getSelectablePlayers("fluminense").length,48);
- assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,22);
+ assert.equal(e.getSquadSummary("fluminense").ratedPlayerCount,28);
  for(const id of ["fluminense-ganso","fluminense-alisson","fluminense-facundo-bernal"]) assert.equal(e.getPlayer("fluminense",id).selectionStatus,"unavailable");
  for(const id of ["fluminense-gabriel-fuentes","fluminense-santi-moreno"]){
   assert.equal(e.getPlayer("fluminense",id).contractStatus,"loaned-out");
@@ -337,7 +337,7 @@ test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Fluminense • base preliminar/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(60 jogadores\)/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(22 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(28 jogadores\)/);
 });
 
 test("Americano 2027 candidate pool includes 2026 professionals and announced reinforcements",()=>{
