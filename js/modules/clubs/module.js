@@ -111,7 +111,7 @@ export const clubsModule = {
       const semClubeLabel = (player) => player.marketStatus === "free-agent"
         ? "Agente livre"
         : player.movementType === "loan"
-          ? "Emprestado; clube de destino ainda não incluído"
+          ? (player.destinationClubId ? "Emprestado; destino fora do jogo" : "Empréstimo confirmado; destino ainda não informado")
           : player.movementType === "loan-return"
             ? "Retorno ao clube proprietário; aguardando inclusão"
             : player.destinationClubId
