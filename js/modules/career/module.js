@@ -162,6 +162,7 @@ export const careerModule = {
       const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.tacaGuanabaraChampion ? `<p class="career-muted">Taça Guanabara: <strong>${escapeHtml(getClubById(progress.tacaGuanabaraChampion)?.name??progress.tacaGuanabaraChampion)}</strong>.</p>` : ""}${progress.tacaRioChampion ? `<p class="career-muted">Taça Rio: <strong>${escapeHtml(getClubById(progress.tacaRioChampion)?.name??progress.tacaRioChampion)}</strong>.</p>` : ""}${progress.champion ? `<p class="career-muted">Campeão estadual: <strong>${escapeHtml(getClubById(progress.champion)?.name??progress.champion)}</strong>.</p>` : ""}${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
 
       root.innerHTML = `
+        ${currentCareer ? "" : `
         <section class="welcome-card">
           <p class="eyebrow">MODO CARREIRA • TEMPORADA 2027</p>
           <h1>${currentCareer ? "Sua jornada está criada." : "Comece sua trajetória."}</h1>
@@ -169,7 +170,7 @@ export const careerModule = {
             ? "Sua carreira foi salva neste aparelho. A temporada usa os regulamentos oficiais e um calendário próprio do Manager2027; elenco e partidas jogáveis serão desenvolvidos nas próximas etapas."
             : "Escolha a competição, defina seu nome como treinador e assuma um dos clubes participantes."}</p>
           <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
-        </section>
+        </section>` : ""}
         ${currentCareer ? `
           <section class="career-identity">
             <div class="career-identity-mark">M</div>
@@ -228,6 +229,7 @@ export const careerModule = {
             </form>
           </section>`}
         ${renderSavedCareers()}
+        ${currentCareer ? "" : ""}
       `;
 
       const creationPanel = root.querySelector("#career-creation-panel");
@@ -549,7 +551,7 @@ export const careerModule = {
     });
 
     function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; render("create"); }
-    function renderSaved() { render("load"); }
+    function renderSaved() { selectedCareerId = null; render("load"); }
 
     return {
       render,
