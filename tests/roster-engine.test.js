@@ -836,7 +836,7 @@ test("squad category defaults to professional and exposes the academy separately
  assert.equal(e.getPlayersBySquadCategory("vasco","professional").length,47);
  assert.equal(e.getPlayersBySquadCategory("vasco","sub20").length,4);
  assert.deepEqual(e.getPlayersBySquadCategory("vasco","sub20").map(p=>p.id).sort(),[
-  "vasco-bruno-andre","vasco-breno-sales","vasco-juninho","vasco-marcos"
+  "vasco-breno-sales","vasco-bruno-andre","vasco-juninho","vasco-marcos"
  ]);
  assert.equal(e.getPlayersBySquadCategory("vasco","sub17").length,0);
  assert.equal(e.getSelectablePlayers("vasco").length,41);
