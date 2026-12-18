@@ -162,6 +162,16 @@ test("jogador liberado entra na lista de agentes livres",()=>{
  assert.equal(engine.getSemClubePlayers()[0].marketStatus,"free-agent");
 });
 
+test("incluir o clube não confirma uma chegada que ainda está pendente",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[
+  player("incoming",{selectionStatus:"pending-arrival"})
+ ])]);
+ const result=engine.registerClub("vasco-futuro");
+ assert.deepEqual(result.resolvedPlayers,[]);
+ assert.equal(engine.getPendingArrivals("vasco")[0].id,"incoming");
+ assert.equal(engine.getSelectablePlayers("vasco-futuro").length,0);
+});
+
 test("chegada ainda pendente não aparece como jogador atual nem selecionável",()=>{
  const engine=createPlayerMarketEngine([roster("vasco",[player("p1",{selectionStatus:"pending-arrival"})])]);
  assert.equal(engine.getClubRoster("vasco").length,0);

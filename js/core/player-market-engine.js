@@ -212,7 +212,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
     clubs.add(clubId);
     const resolvedPlayers = [];
     for (const record of players.values()) {
-      if (record.destinationClubId !== clubId || record.currentClubId !== null) continue;
+      if (record.destinationClubId !== clubId || record.currentClubId !== null || record.marketStatus === "pending-arrival") continue;
       if (record.movementType === "loan") {
         record.currentClubId = clubId;
         record.marketStatus = "loaned";
