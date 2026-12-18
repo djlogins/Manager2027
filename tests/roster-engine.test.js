@@ -433,10 +433,11 @@ test("Madureira 2027 preliminary roster validates and separates availability fro
   assert.equal(p.registrationStatus,"unverified",id);
  }
  assert.equal(e.getPlayer("madureira","madureira-rodrigo-lindoso").contractStatus,"confirmed");
- for(const id of ["madureira-fuba","madureira-michael-fashanu","madureira-leandro-candido","madureira-marcos-eduardo-costa","madureira-vinicius-balotelli","madureira-werley-capanema","madureira-jose-luiz","madureira-juan-gilbert","madureira-isaias-pereira","madureira-rodrigo-andrade","madureira-guilherme-cabo","madureira-edilson-barbosa"]){
+ for(const id of ["madureira-fuba","madureira-michael-fashanu","madureira-leandro-candido","madureira-marcos-eduardo-costa","madureira-vinicius-balotelli","madureira-werley-capanema","madureira-jose-luiz","madureira-juan-gilbert","madureira-rodrigo-andrade","madureira-guilherme-cabo","madureira-edilson-barbosa"]){
   assert.equal(e.getPlayer("madureira",id).contractStatus,"candidate",id);
  }
   assert.equal(e.getPlayer("madureira","madureira-matheus-juliao").contractStatus,"departed");
+  assert.equal(e.getPlayer("madureira","madureira-isaias-pereira").contractStatus,"departed");
  assert.equal(e.getPlayer("madureira","madureira-robson-tosta").contractStatus,"departed");
   assert.equal(e.getPlayer("madureira","madureira-neguete").contractStatus,"confirmed");
  assert.equal(e.getPlayer("madureira","madureira-neguete").age,36);
