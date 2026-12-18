@@ -218,3 +218,27 @@ test("cópias devolvidas não alteram o cadastro global",()=>{
  assert.equal(engine.getPlayer("p1").name,"p1");
  assert.equal(engine.getPlayer("p1").attributes,undefined);
 });
+
+
+test("exporta e restaura uma fotografia isolada do mundo da carreira",()=>{
+ const base=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[player("p2")])]);
+ const careerSnapshot=base.exportState();
+ const careerWorld=createPlayerMarketEngine([],careerSnapshot);
+ careerWorld.registerTransfer("p1","flamengo",{date:"2027-02-01"});
+ const savedCareerState=careerWorld.exportState();
+ const reopenedCareer=createPlayerMarketEngine([],savedCareerState);
+ assert.equal(reopenedCareer.getSelectablePlayers("flamengo").some(item=>item.id==="p1"),true);
+ assert.equal(reopenedCareer.getSelectablePlayers("vasco").some(item=>item.id==="p1"),false);
+ assert.equal(base.getSelectablePlayers("vasco").some(item=>item.id==="p1"),true);
+ assert.equal(base.getSelectablePlayers("flamengo").some(item=>item.id==="p1"),false);
+});
+
+test("carreiras diferentes podem manter mercados independentes",()=>{
+ const base=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[])]);
+ const first=createPlayerMarketEngine([],base.exportState());
+ const second=createPlayerMarketEngine([],base.exportState());
+ first.registerLoan("p1","flamengo",{date:"2027-02-01",loanEndDate:"2027-12-31"});
+ assert.equal(first.getSelectablePlayers("flamengo").some(item=>item.id==="p1"),true);
+ assert.equal(second.getSelectablePlayers("vasco").some(item=>item.id==="p1"),true);
+ assert.equal(second.getSelectablePlayers("flamengo").some(item=>item.id==="p1"),false);
+});

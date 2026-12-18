@@ -17,7 +17,7 @@ function validDate(value) {
   return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value;
 }
 
-export function createPlayerMarketEngine(initialRosters = []) {
+export function createPlayerMarketEngine(initialRosters = [], savedState = null) {
   const players = new Map();
   const clubs = new Set();
   const rosterClubIds = new Set();
@@ -144,6 +144,33 @@ export function createPlayerMarketEngine(initialRosters = []) {
     }
   }
 
+  // Uma carreira pode reconstruir seu próprio mundo sem consultar novamente os elencos globais.
+  if (savedState?.version === 1 && Array.isArray(savedState.players) && Array.isArray(savedState.clubs)) {
+    players.clear();
+    clubs.clear();
+    rosterClubIds.clear();
+    for (const clubId of savedState.clubs) if (typeof clubId === "string") clubs.add(clubId);
+    for (const clubId of (Array.isArray(savedState.rosterClubIds) ? savedState.rosterClubIds : [])) {
+      if (typeof clubId === "string") rosterClubIds.add(clubId);
+    }
+    for (const item of savedState.players) {
+      if (!item || typeof item.player?.id !== "string") continue;
+      players.set(item.player.id, {
+        player: clone(item.player),
+        ownershipClubId: item.ownershipClubId ?? null,
+        currentClubId: item.currentClubId ?? null,
+        destinationClubId: item.destinationClubId ?? null,
+        loanEndDate: item.loanEndDate ?? null,
+        movementType: item.movementType ?? "none",
+        marketStatus: item.marketStatus ?? "at-club",
+        originClubId: item.originClubId ?? null,
+        history: clone(Array.isArray(item.history) ? item.history : []),
+        sourceRosterClubs: [...new Set(Array.isArray(item.sourceRosterClubs) ? item.sourceRosterClubs : [])],
+        shirtNumbersByClub: clone(item.shirtNumbersByClub ?? {})
+      });
+    }
+  }
+
   function snapshot(record) {
     if (!record) return null;
     return {
@@ -261,6 +288,21 @@ export function createPlayerMarketEngine(initialRosters = []) {
     getTransferHistory(playerId) { return clone(requirePlayer(playerId).history); },
     registerClub,
     getAllPlayers() { return [...players.values()].map(snapshot); },
+    exportState() {
+      return {
+        version: 1,
+        clubs: [...clubs],
+        rosterClubIds: [...rosterClubIds],
+        players: [...players.values()].map(record => ({
+          player: clone(record.player), ownershipClubId: record.ownershipClubId,
+          currentClubId: record.currentClubId, destinationClubId: record.destinationClubId,
+          loanEndDate: record.loanEndDate, movementType: record.movementType,
+          marketStatus: record.marketStatus, originClubId: record.originClubId,
+          history: clone(record.history), sourceRosterClubs: [...record.sourceRosterClubs],
+          shirtNumbersByClub: clone(record.shirtNumbersByClub)
+        }))
+      };
+    },
     getClubRoster(clubId) {
       return [...players.values()]
         .filter(record => record.currentClubId === clubId || (record.ownershipClubId === clubId && record.movementType === "loan"))

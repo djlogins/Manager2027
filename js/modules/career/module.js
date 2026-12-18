@@ -4,6 +4,8 @@ import { createCareerStorage } from "../../core/career-storage.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
+import { playerMarketEngine } from "../../data/rosters/index.js";
+import { createPlayerMarketEngine } from "../../core/player-market-engine.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -20,6 +22,33 @@ export const careerModule = {
     if (!root) throw new Error("Área principal não encontrada.");
     const storage = createCareerStorage();
     let selectedCareerId = null;
+    let activeMarketCareerId = null;
+    let activeMarketEngine = null;
+
+    function activateCareerWorld(career) {
+      if (!career) return null;
+      let savedCareer = career;
+      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1) {
+        // Migração segura: carreiras antigas recebem uma fotografia única ao serem abertas.
+        savedCareer = {
+          ...savedCareer,
+          worldVersion: 1,
+          rosterSnapshotAt: savedCareer.createdAt ?? new Date().toISOString(),
+          playerMarketState: playerMarketEngine.exportState()
+        };
+        const migrated = storage.save(savedCareer);
+        if (migrated.ok) savedCareer = migrated.career;
+      }
+      if (activeMarketCareerId !== savedCareer.id || !activeMarketEngine) {
+        activeMarketEngine = createPlayerMarketEngine([], savedCareer.playerMarketState);
+        activeMarketCareerId = savedCareer.id;
+      }
+      return savedCareer;
+    }
+
+    function careerWorldSnapshot() {
+      return activeMarketEngine?.exportState() ?? playerMarketEngine.exportState();
+    }
 
     const competitionOptions = competitions.map(item =>
       `<option value="${item.id}">${escapeHtml(item.name)} ${item.season}</option>`
@@ -188,7 +217,10 @@ export const careerModule = {
         clubId,
         season: 2027,
         createdAt: new Date().toISOString(),
-        status: "created"
+        status: "created",
+        worldVersion: 1,
+        rosterSnapshotAt: new Date().toISOString(),
+        playerMarketState: playerMarketEngine.exportState()
       };
       const result = storage.save(career);
       if (!result.ok) {
@@ -196,6 +228,8 @@ export const careerModule = {
         return;
       }
       selectedCareerId = result.career.id;
+      activeMarketCareerId = result.career.id;
+      activeMarketEngine = createPlayerMarketEngine([], result.career.playerMarketState);
       gameState.setCareer(result.career);
       render();
     });
@@ -224,7 +258,7 @@ export const careerModule = {
         window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : saved.reason === "penalties-not-allowed" ? "Pênaltis só podem ser registrados nas fases eliminatórias." : saved.reason === "dependent-results-exist" ? "Este placar não pode ser alterado porque já existem resultados registrados em fases posteriores. Para preservar a chave, conclua a competição sem alterar esta partida." : "Confira o placar e os dados informados.");
         return;
       }
-      const updatedCareer = { ...career, matchResults: saved.results, updatedAt: new Date().toISOString() };
+      const updatedCareer = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, updatedAt: new Date().toISOString() };
       const persisted = storage.save(updatedCareer);
       if (!persisted.ok) {
         window.alert("Não foi possível salvar o resultado neste aparelho.");
@@ -247,8 +281,9 @@ export const careerModule = {
         if (previous && !window.confirm("Esta ação vai substituir o resultado atual por uma nova simulação. Deseja continuar?")) return;
         const home = getClubById(match.home)?.name ?? match.home;
         const away = getClubById(match.away)?.name ?? match.away;
-        const homeTeamStrength = calculateTeamStrength(match.home);
-        const awayTeamStrength = calculateTeamStrength(match.away);
+        const careerWorld = activateCareerWorld(career);
+        const homeTeamStrength = calculateTeamStrength(match.home, activeMarketEngine);
+        const awayTeamStrength = calculateTeamStrength(match.away, activeMarketEngine);
         const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength } });
         if (!simulated.ok) {
           window.alert("Não foi possível simular esta partida.");
@@ -259,7 +294,7 @@ export const careerModule = {
           window.alert(saved.reason === "dependent-results-exist" ? "Esta partida não pode ser alterada porque já existem resultados registrados em fases posteriores." : "Não foi possível registrar o resultado da simulação.");
           return;
         }
-        const updatedCareer = { ...career, matchResults: saved.results, updatedAt: new Date().toISOString() };
+        const updatedCareer = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, updatedAt: new Date().toISOString() };
         const persisted = storage.save(updatedCareer);
         if (!persisted.ok) {
           window.alert("A simulação foi concluída, mas não foi possível salvar o resultado neste aparelho.");
@@ -280,6 +315,8 @@ export const careerModule = {
           }
           if (selectedCareerId === careerId) {
             selectedCareerId = null;
+            activeMarketCareerId = null;
+            activeMarketEngine = null;
             gameState.setCareer(null);
           }
           render();
@@ -290,13 +327,16 @@ export const careerModule = {
       if (continueButton) {
         const career = storage.get(continueButton.dataset.continueCareer);
         if (career) {
-          selectedCareerId = career.id;
-          gameState.setCareer(career);
+          const activatedCareer = activateCareerWorld(career);
+          selectedCareerId = activatedCareer.id;
+          gameState.setCareer(activatedCareer);
           render();
         }
       }
       if (event.target.closest("#new-career-button")) {
         selectedCareerId = null;
+        activeMarketCareerId = null;
+        activeMarketEngine = null;
         render();
       }
     });
