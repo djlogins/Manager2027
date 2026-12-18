@@ -109,7 +109,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
         currentClubId,
         destinationClubId,
         loanEndDate: player.loanEndDate ?? null,
-        movementType: status === "loaned-out" ? "loan" : status === "departed" ? (destinationClubId && clubs.has(destinationClubId) ? "permanent" : "exit-unresolved") : "none",
+        movementType,
         marketStatus,
         originClubId: roster.clubId,
         history,
