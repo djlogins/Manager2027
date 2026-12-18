@@ -7,7 +7,8 @@ function makeEngine() {
     { id:"p1", name:"Atacante A", position:"ATA", age:24, overall:75, potential:80, currentClubId:"clube-a", ownershipClubId:"clube-a", movementType:"none", selectionStatus:"available", rosterRole:"current" },
     { id:"p2", name:"Meia B", position:"MC", age:21, overall:70, potential:82, currentClubId:"clube-b", ownershipClubId:"clube-a", movementType:"loan", loanEndDate:"2027-12-31", selectionStatus:"available", rosterRole:"current" },
     { id:"p3", name:"Zagueiro C", position:"ZAG", age:29, overall:68, potential:68, currentClubId:"clube-b", ownershipClubId:"clube-a", movementType:"loan", selectionStatus:"unavailable", rosterRole:"owner" },
-    { id:"p4", name:"Livre D", position:"ATA", marketStatus:"free-agent", currentClubId:null, movementType:"free-agent" }
+    { id:"p4", name:"Livre D", position:"ATA", marketStatus:"free-agent", currentClubId:null, movementType:"free-agent" },
+    { id:"p5", name:"Emprestado E", position:"VOL", currentClubId:"clube-a", ownershipClubId:"clube-b", movementType:"loan", loanEndDate:"2027-10-01" }
   ];
   return {
     getClubRoster: id => id === "clube-a" ? [players[0], players[2]] : [],
@@ -66,6 +67,7 @@ test("oferece retorno de empréstimo apenas para jogador pertencente ao clube", 
     transactions: [],
     getClubName: id => id
   });
+  assert.match(html, /data-market-return-loan="p2"/);
   assert.match(html, /data-market-return-loan="p3"/);
-  assert.doesNotMatch(html, /data-market-return-loan="p2"/);
+  assert.doesNotMatch(html, /data-market-return-loan="p5"/);
 });
