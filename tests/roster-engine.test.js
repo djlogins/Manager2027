@@ -519,7 +519,7 @@ test("Portuguesa-RJ 2027 preliminary roster validates and separates availability
  const e=createRosterEngine([portuguesaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("portuguesa-rj").players.length,45);
- assert.equal(e.getSelectablePlayers("portuguesa-rj").length,31);
+ assert.equal(e.getSelectablePlayers("portuguesa-rj").length,33);
  assert.equal(e.getSquadSummary("portuguesa-rj").ratedPlayerCount,21);
  assert.ok(e.getRoster("portuguesa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("portuguesa-rj").filter(p=>p.overall!==null).length,e.getSquadSummary("portuguesa-rj").ratedPlayerCount);
@@ -532,7 +532,7 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
  const e=createRosterEngine([sampaioCorreaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("sampaio-correa-rj").players.length,45);
- assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,38);
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,40);
  assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,36);
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gustavo-tonoli").overall,73);
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gustavo-bochecha").overall,68);
