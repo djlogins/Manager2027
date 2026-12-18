@@ -763,7 +763,7 @@ test("Nova Iguaçu roster has complete unique shirt numbers, ages, ratings and c
 });
 
 
-test("Madureira roster has complete unique shirt numbers and age confidence",()=>{
+test("Madureira roster has complete unique shirt numbers, age confidence, ratings and potentials",()=>{
  const e=createRosterEngine([madureiraRoster]);
  assert.equal(e.getValidationErrors().length,0);
  const players=e.getRoster("madureira").players;
@@ -774,9 +774,19 @@ test("Madureira roster has complete unique shirt numbers and age confidence",()=
  assert.ok(players.every(p=>p.ageConfidence==="verified"));
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,13);
  assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,39);
+ const selectable=e.getSelectablePlayers("madureira");
+ assert.equal(selectable.length,47);
+ assert.equal(selectable.filter(p=>Number.isInteger(p.overall)).length,47);
+ assert.ok(selectable.every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
+ assert.equal(players.filter(p=>Number.isInteger(p.overall)).length,47);
+ assert.equal(players.filter(p=>Number.isInteger(p.potential)).length,47);
  assert.equal(e.getPlayer("madureira","madureira-fuba").age,23);
  assert.equal(e.getPlayer("madureira","madureira-fuba").shirtNumber,30);
  assert.equal(e.getPlayer("madureira","madureira-vinicius-balotelli").age,28);
+ assert.equal(e.getPlayer("madureira","madureira-octavio").overall,69);
+ assert.equal(e.getPlayer("madureira","madureira-octavio").potential,69);
+ assert.equal(e.getPlayer("madureira","madureira-henrique-rocha").overall,68);
+ assert.equal(e.getPlayer("madureira","madureira-joao-amancio").overall,66);
  for(const id of ["madureira-julio-cesar","madureira-ricardo-de-sousa-oliveira","madureira-robson-tosta","madureira-matheus-juliao","madureira-isaias-pereira"]){
   assert.equal(e.getPlayer("madureira",id).contractStatus,"departed",id);
   assert.equal(e.getPlayer("madureira",id).selectionStatus,"unavailable",id);

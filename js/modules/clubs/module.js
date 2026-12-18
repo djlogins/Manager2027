@@ -201,11 +201,10 @@ export const clubsModule = {
           </details>
         </section>
 <section class="system-panel">
-          <div class="section-heading"><h2>Madureira • base preliminar 2027</h2></div>
-          <p><strong>${rosterEngine.getSquadSummary("madureira").selectableCount} jogadores disponíveis na base</strong>; ${rosterEngine.getSquadSummary("madureira").playerCount} vínculo(s) classificado(s) como confirmado(s), ${rosterEngine.getSquadSummary("madureira").candidateCount} candidato(s) e ${rosterEngine.getSquadSummary("madureira").loanedOutCount} empréstimo(s).</p>
-          <p class="career-muted">Base de 2026 complementada com reforços anunciados oficialmente pelo Madureira para 2027. Os anúncios de contratação foram marcados como confirmados; nomes do grupo anterior seguem candidatos até checagem de vínculo e BID.</p>
-          <details class="match-entry"><summary>Ver elenco e situação individual (${rosterEngine.getRoster("madureira").players.length} jogadores)</summary>
-            <ol class="roster-candidate-list">${rosterEngine.getRoster("madureira").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • ${player.age ?? "idade pendente"} anos • ${player.contractStatus === "confirmed" ? "Contratação/permanência noticiada" : player.contractStatus === "loaned-out" ? "Emprestado; indisponível" : "Situação em apuração"} • BID não conferido</small></li>`).join("")}</ol>
+          <div class="section-heading"><h2>Madureira • avaliações iniciais 2027</h2></div>
+          <p><strong>${rosterEngine.getSelectablePlayers("madureira").length} jogadores disponíveis</strong>; ${rosterEngine.getRoster("madureira").players.filter(player => Number.isInteger(player.overall)).length} avaliados no total. Revisado em 18/12/2026. As notas são estimativas próprias; potencial não representa a força atual.</p>
+          <details class="match-entry"><summary>Ver avaliações e elenco completo (${rosterEngine.getRoster("madureira").players.length} jogadores)</summary>
+            <ol class="roster-candidate-list">${rosterEngine.getRoster("madureira").players.map(player => `<li><span>${escapeHtml(player.name)}</span><small> • ${positionLabels[player.position] || "Posição em conferência"} • Geral ${player.overall ?? "em avaliação"} • Potencial ${player.potential ?? "em avaliação"} • ${player.selectionStatus === "unavailable" ? "Saída/indisponível" : player.contractStatus === "confirmed" ? "Contratação/permanência anunciada" : "Disponível; vínculo em apuração"} • ${player.ratingConfidence === "medium" ? "confiança média" : player.ratingConfidence === "high" ? "confiança alta" : Number.isInteger(player.overall) ? "confiança baixa" : "sem avaliação"}</small></li>`).join("")}</ol>
           </details>
         </section>
 <section class="system-panel">
