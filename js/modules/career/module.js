@@ -170,7 +170,7 @@ export const careerModule = {
             ? "Sua carreira foi salva neste aparelho. A temporada usa os regulamentos oficiais e um calendário próprio do Manager2027; elenco e partidas jogáveis serão desenvolvidos nas próximas etapas."
             : "Escolha a competição, defina seu nome como treinador e assuma um dos clubes participantes."}</p>
           <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
-        </section>` : ""}
+        </section>`}
         ${currentCareer ? `
           <section class="career-identity">
             <div class="career-identity-mark">M</div>
