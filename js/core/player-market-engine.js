@@ -53,7 +53,11 @@ export function createPlayerMarketEngine(initialRosters = []) {
           if (existing.player.age == null && raw.age != null) existing.player.age = raw.age;
           if (existing.player.position === "UNK" && raw.position && raw.position !== "UNK") existing.player.position = raw.position;
         };
+        const addRosterSource = () => {
+          if (!existing.sourceRosterClubs.includes(roster.clubId)) existing.sourceRosterClubs.push(roster.clubId);
+        };
         if (existing.movementType === "loan" && existing.destinationClubId === roster.clubId) {
+          addRosterSource();
           existing.currentClubId = roster.clubId;
           existing.marketStatus = "loaned";
           existing.player.selectionStatus = "available";
@@ -61,11 +65,12 @@ export function createPlayerMarketEngine(initialRosters = []) {
           continue;
         }
         if (existing.currentClubId === raw.destinationClubId && existing.ownershipClubId === raw.destinationClubId && raw.contractStatus === "departed") {
-          existing.history.push({ type: "permanent", fromClubId: roster.clubId, toClubId: raw.destinationClubId, recordedAt: roster.asOf, effectiveDate: raw.movementDate ?? null });
+          addRosterSource();
           mergeProfile();
           continue;
         }
         if (["permanent", "loan-return"].includes(existing.movementType) && existing.destinationClubId && existing.destinationClubId === raw.destinationClubId && raw.contractStatus === "departed") {
+          addRosterSource();
           existing.originClubId = roster.clubId;
           existing.history = [{ type: existing.movementType, fromClubId: roster.clubId, toClubId: raw.destinationClubId, recordedAt: roster.asOf, effectiveDate: raw.movementDate ?? null }];
           mergeProfile();
@@ -133,6 +138,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
         marketStatus,
         originClubId: roster.clubId,
         history,
+        sourceRosterClubs: [roster.clubId],
         shirtNumbersByClub
       });
     }
@@ -150,6 +156,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
       marketStatus: record.marketStatus,
       originClubId: record.originClubId,
       history: clone(record.history),
+      sourceRosterClubs: [...record.sourceRosterClubs],
       shirtNumbersByClub: clone(record.shirtNumbersByClub)
     };
   }
@@ -164,7 +171,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
     const record = requirePlayer(playerId);
     if (typeof destinationClubId !== "string" || !destinationClubId.trim()) throw new Error("Clube de destino inválido.");
     if (!validDate(options.date)) throw new Error("Data da transferência inválida.");
-    const previousClubId = record.currentClubId ?? record.ownershipClubId ?? record.originClubId;
+    const previousClubId = record.movementType === "free-agent" ? null : (record.ownershipClubId ?? record.currentClubId ?? record.originClubId);
     record.ownershipClubId = destinationClubId;
     record.currentClubId = clubs.has(destinationClubId) ? destinationClubId : null;
     record.destinationClubId = destinationClubId;
