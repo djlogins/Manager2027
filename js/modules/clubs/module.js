@@ -106,7 +106,7 @@ export const clubsModule = {
         "al-ittifaq":"Al-Ittifaq", confianca:"Confiança", "elettra-marconia":"Elettra Marconia",
         "virtus-akragas":"Virtus Akragas", "monte-azul":"Monte Azul", acp:"ACP",
         "petropolis-goncalense":"Petrópolis Gonçalense", "sahel-sc":"Sahel SC",
-        "univassouras-artsul":"Univassouras Artsul", "fonte-nova":"Fonte Nova", "deportivo-moquegua":"Deportivo Moquegua"
+        "univassouras-artsul":"Univassouras Artsul", "fonte-nova":"Fonte Nova", "deportivo-moquegua":"Deportivo Moquegua", "deportivo-moquegua":"Deportivo Moquegua"
       }[id] || id || "Destino não confirmado");
       const semClubeLabel = (player) => player.marketStatus === "free-agent"
         ? "Agente livre"

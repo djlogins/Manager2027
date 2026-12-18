@@ -271,16 +271,16 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
  const e=createRosterEngine([botafogoRoster]);
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("botafogo-rj").players.length,62);
- assert.equal(e.getSelectablePlayers("botafogo-rj").length,54);
- assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,36);
+ assert.equal(e.getSelectablePlayers("botafogo-rj").length,55);
+ assert.equal(e.getSquadSummary("botafogo-rj").candidateCount,37);
  assert.equal(e.getSquadSummary("botafogo-rj").youthCount,18);
- assert.equal(e.getSquadSummary("botafogo-rj").departedCount,2);
- assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,51);
+ assert.equal(e.getSquadSummary("botafogo-rj").departedCount,1);
+ assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,52);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-danilo-santos").shirtNumber,35);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-alvaro-montoro").shirtNumber,8);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-felipe-januario").shirtNumber,49);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-toledo").shirtNumber,10);
- assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"available");
  assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-lindes").selectionStatus,"available");
  for(const id of ["botafogo-adriano-foguete","botafogo-chris-ramos","botafogo-kaiky","botafogo-kayke-queiroz","botafogo-leo-linck","botafogo-nathan-fernandes"]) assert.equal(e.getPlayer("botafogo-rj",id).selectionStatus,"unavailable");
  for(const p of e.getSelectablePlayers("botafogo-rj").filter(x=>x.overall!==null)){
@@ -293,7 +293,7 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
 test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
  assert.match(root.innerHTML,/Botafogo • base preliminar/);
- assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(51 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(52 jogadores\)/);
  assert.match(root.innerHTML,/Ver elenco e situação individual \(62 jogadores\)/);
  assert.match(root.innerHTML,/Danilo dos Santos/);
  assert.match(root.innerHTML,/Álvaro Montoro/);
@@ -532,13 +532,14 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
  const e=createRosterEngine([sampaioCorreaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("sampaio-correa-rj").players.length,45);
- assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,40);
- assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,38);
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,38);
+ assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,37);
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gustavo-tonoli").overall,73);
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gustavo-bochecha").overall,68);
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("sampaio-correa-rj").filter(p=>p.overall!==null).length,e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount);
- assert.ok(e.getSelectablePlayers("sampaio-correa-rj").every(p=>Number.isInteger(p.overall)&&Number.isInteger(p.potential)&&p.potential>=p.overall));
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").filter(p=>Number.isInteger(p.overall)).length,37);
+  assert.ok(e.getSelectablePlayers("sampaio-correa-rj").filter(p=>Number.isInteger(p.overall)).every(p=>Number.isInteger(p.potential)&&p.potential>=p.overall));
  assert.equal(e.getRoster("sampaio-correa-rj").players.filter(p=>Number.isInteger(p.overall)).length,42);
  assert.equal(e.getRoster("sampaio-correa-rj").players.filter(p=>Number.isInteger(p.potential)).length,42);
  for(const id of ["sampaio-correa-rj-rodrigo-andrade-silva","sampaio-correa-rj-magno-ribeiro-ferreira","sampaio-correa-rj-silvio-alan-batista","sampaio-correa-rj-paulo-henrique-pimentel","sampaio-correa-rj-higor-santos-pires","sampaio-correa-rj-natan-lima-e-silva","sampaio-correa-rj-carlos-emanuel-souza"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"candidate",id);
@@ -558,7 +559,7 @@ test("clubs screen renders all eight Carioca clubs with roster data",()=>{
  assert.match(root.innerHTML,/Portuguesa-RJ • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Sampaio Corrêa-RJ • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Ver avaliações e situação individual \(45 jogadores\)/);
- assert.match(root.innerHTML,/40 jogadores disponíveis • 38 avaliados/);
+ assert.match(root.innerHTML,/38 jogadores disponíveis • 37 avaliados/);
 });
 
 
@@ -883,8 +884,8 @@ test("Sampaio Corrêa-RJ roster has complete unique shirt numbers, ages and avai
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,22);
  assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,23);
  assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,3);
- assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,40);
- for(const id of ["sampaio-correa-rj-lucas-araujo-sousa","sampaio-correa-rj-matheus-carvalho-resende","sampaio-correa-rj-ryan-da-silva-padilha","sampaio-correa-rj-gregory","boavista-matheus-iacovelli"]){
+ assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,38);
+ for(const id of ["sampaio-correa-rj-lucas-araujo-sousa","sampaio-correa-rj-matheus-carvalho-resende","sampaio-correa-rj-ryan-da-silva-padilha","sampaio-correa-rj-gregory","sampaio-correa-rj-alexander-lecaros","sampaio-correa-rj-marcello-sa-fernandes","boavista-matheus-iacovelli"]){
   assert.equal(e.getPlayer("sampaio-correa-rj",id).selectionStatus,"unavailable",id);
  }
  assert.equal(e.getPlayer("sampaio-correa-rj","sampaio-correa-rj-gregory").contractStatus,"departed");
