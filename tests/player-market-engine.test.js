@@ -65,6 +65,14 @@ test("empréstimo mantém jogador no elenco proprietário indisponível e o libe
  assert.equal(engine.getSelectablePlayers("flamengo")[0].id,"p1");
 });
 
+test("empréstimo para clube ainda não incluído preserva o dono e aguarda o destino em Sem Clube",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")])]);
+ engine.registerLoan("p1","estoril",{date:"2026-12-18",loanEndDate:"2027-06-30"});
+ assert.equal(engine.getClubRoster("vasco")[0].selectable,false);
+ assert.equal(engine.getSemClubePlayers()[0].destinationClubId,"estoril");
+ assert.equal(engine.getPlayersAwaitingDestination()[0].movementType,"loan");
+});
+
 test("fim do empréstimo devolve o jogador ao clube proprietário",()=>{
  const engine=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[])]);
  engine.registerLoan("p1","flamengo",{date:"2026-12-18",loanEndDate:"2027-12-31"});

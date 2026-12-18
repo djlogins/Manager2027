@@ -169,11 +169,11 @@ export function createPlayerMarketEngine(initialRosters = []) {
     },
     getSemClubePlayers() {
       return [...players.values()]
-        .filter(record => record.currentClubId === null && ["awaiting-destination", "awaiting-club-inclusion", "free-agent"].includes(record.marketStatus))
+        .filter(record => record.currentClubId === null && ["awaiting-destination", "awaiting-club-inclusion", "loan-destination-pending", "free-agent"].includes(record.marketStatus))
         .map(snapshot);
     },
     getPlayersAwaitingDestination() {
-      return [...players.values()].filter(record => record.marketStatus === "awaiting-destination").map(snapshot);
+      return [...players.values()].filter(record => ["awaiting-destination", "loan-destination-pending"].includes(record.marketStatus)).map(snapshot);
     },
     getPendingArrivals(clubId) {
       return [...players.values()].filter(record => record.marketStatus === "pending-arrival" && record.destinationClubId === clubId).map(snapshot);
