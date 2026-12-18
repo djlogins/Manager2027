@@ -442,7 +442,7 @@ test("Nova Iguaçu 2027 preliminary roster validates and separates availability 
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("nova-iguacu").players.length,44);
  assert.equal(e.getSelectablePlayers("nova-iguacu").length,37);
- assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,22);
+ assert.equal(e.getSquadSummary("nova-iguacu").ratedPlayerCount,37);
  assert.ok(e.getRoster("nova-iguacu").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("nova-iguacu").filter(p=>p.overall!==null).length,e.getSquadSummary("nova-iguacu").ratedPlayerCount);
  assert.equal(e.getPlayer("nova-iguacu","nova-iguacu-joao-pedro").position,"ATA");
@@ -542,7 +542,7 @@ test("clubs screen renders all eight Carioca clubs with roster data",()=>{
  assert.match(root.innerHTML,/Volta Redonda • avaliações iniciais 2027/);
   assert.match(root.innerHTML,/Ver avaliações iniciais do Volta Redonda \(31 jogadores\)/);
   assert.match(root.innerHTML,/Ver elenco e situação individual \(31 jogadores\)/);
- assert.match(root.innerHTML,/Nova Iguaçu • base preliminar 2027/);
+ assert.match(root.innerHTML,/Nova Iguaçu • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Madureira • base preliminar 2027/);
  assert.match(root.innerHTML,/Boavista • base preliminar 2027/);
  assert.match(root.innerHTML,/Portuguesa-RJ • base preliminar 2027/);
