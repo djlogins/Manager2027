@@ -239,7 +239,7 @@ test("clubs screen shows the updated preliminary Flamengo squad",()=>{
  const root={innerHTML:""};
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Flamengo • base preliminar/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(36 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(35 jogadores\)/);
  assert.ok(root.innerHTML.includes("Ver avaliações iniciais do Flamengo (34 jogadores)"));
  assert.match(root.innerHTML,/Geral 83/);
  assert.match(root.innerHTML,/Agustín Rossi/);
@@ -294,7 +294,7 @@ test("clubs screen displays Botafogo preliminary roster and rating list",()=>{
  const root={innerHTML:""};clubsModule.init().render(root);
  assert.match(root.innerHTML,/Botafogo • base preliminar/);
  assert.match(root.innerHTML,/Ver avaliações iniciais do Botafogo \(52 jogadores\)/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(62 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(61 jogadores\)/);
  assert.match(root.innerHTML,/Danilo dos Santos/);
  assert.match(root.innerHTML,/Álvaro Montoro/);
 });
@@ -353,7 +353,7 @@ test("clubs screen displays the Fluminense preliminary roster and ratings",()=>{
  const root={innerHTML:""};
  clubsModule.init().render(root);
  assert.match(root.innerHTML,/Fluminense • base preliminar/);
- assert.match(root.innerHTML,/Ver elenco e situação individual \(60 jogadores\)/);
+ assert.match(root.innerHTML,/Ver elenco e situação individual \(51 jogadores\)/);
  assert.match(root.innerHTML,/Ver avaliações iniciais do Fluminense \(48 jogadores\)/);
 });
 
@@ -554,11 +554,11 @@ test("clubs screen renders all eight Carioca clubs with roster data",()=>{
  assert.match(root.innerHTML,/Nova Iguaçu • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Madureira • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Boavista • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Emprestado; indisponível/);
+ assert.match(root.innerHTML,/Emprestado a outro clube; indisponível/);
  assert.match(root.innerHTML,/Saída; indisponível/);
  assert.match(root.innerHTML,/Portuguesa-RJ • avaliações iniciais 2027/);
  assert.match(root.innerHTML,/Sampaio Corrêa-RJ • avaliações iniciais 2027/);
- assert.match(root.innerHTML,/Ver avaliações e situação individual \(45 jogadores\)/);
+ assert.match(root.innerHTML,/Ver avaliações e situação individual \(38 jogadores\)/);
  assert.match(root.innerHTML,/38 jogadores disponíveis • 37 avaliados/);
 });
 
