@@ -129,9 +129,9 @@ export const madureiraRoster = Object.freeze({
     "potential": 65,
     "shirtNumber": 16,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -510,9 +510,9 @@ export const madureiraRoster = Object.freeze({
     "potential": 66,
     "shirtNumber": 20,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -957,7 +957,7 @@ export const madureiraRoster = Object.freeze({
     "note": "Robson Tosta Silva Junior; disputou 10 partidas pelo profissional em 2026, com 729 minutos e 1 gol. Permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "amazonas" , "movementDate": "2027-01-01" },
   {
     "id": "madureira-matheus-juliao",
     "name": "Matheus",
@@ -974,7 +974,7 @@ export const madureiraRoster = Object.freeze({
     "note": "Gabriel Matheus Gabriel Julião; disputou 9 partidas do Carioca 2026 pela Madureira, todas como titular, antes de atuar pelo Serrano. Permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "serrano-rj" },
   {
     "id": "madureira-jose-luiz",
     "name": "José Luiz",
@@ -1034,7 +1034,7 @@ export const madureiraRoster = Object.freeze({
     "note": "Isaías Pereira da Silva; disputou 8 partidas pelo profissional em 2026. Permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "avai" },
   {
     "id": "madureira-rodrigo-andrade",
     "name": "Rodrigo Andrade",

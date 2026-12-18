@@ -437,9 +437,9 @@ export const boavistaRoster = Object.freeze({
     "potential": 69,
     "shirtNumber": 56,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Nome relacionado ao elenco profissional de 2026 ou base de trabalho; permanência para 2027 ainda não confirmada.",
     "ageConfidence": "verified",
@@ -695,7 +695,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF 2026 relaciona o atleta atualmente ao ACP; não tratado como disponível para o Boavista em 2027.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "acp" },
   {
     "id": "boavista-rodolfo-tito",
     "name": "Rodolfo Tito de Moraes",
@@ -715,7 +715,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Água Santa; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "agua-santa" },
   {
     "id": "boavista-bruno-vitor-ribeiro",
     "name": "Bruno Vitor Ribeiro Rodrigues",
@@ -735,7 +735,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Primavera; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "primavera" },
   {
     "id": "boavista-wavzinkevicz-ribeiro",
     "name": "Bruno Wavzinkevicz Ribeiro",
@@ -752,7 +752,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao São José; incluído como profissional de 2026, indisponível em 2027.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "sao-jose-rs" },
   {
     "id": "boavista-fellipe-resende",
     "name": "Fellipe da Silva Resende",
@@ -792,7 +792,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Al-Ittifaq; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "al-ittifaq" },
   {
     "id": "boavista-janio-fialho",
     "name": "Jânio Fialho de Aquino Junior",
@@ -825,9 +825,9 @@ export const boavistaRoster = Object.freeze({
     "potential": 68,
     "shirtNumber": 69,
     "status": "legacy",
-    "contractStatus": "departed",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional registrada pelo Boavista em 2026; permanência para 2027 não confirmada.",
     "ageConfidence": "verified",
@@ -892,7 +892,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Confiança; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "confianca" },
   {
     "id": "boavista-marcus-vinicius",
     "name": "Marcus Vinicius da Silva Santos",
@@ -932,7 +932,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Primavera; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "primavera" },
   {
     "id": "boavista-leandrinho",
     "name": "Leandro Alves de Carvalho (Leandrinho)",
@@ -952,7 +952,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Elettra Marconia; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "official"
-  },
+  , "departureType": "permanent" , "destinationClubId": "elettra-marconia" },
   {
     "id": "boavista-igor-franca",
     "name": "Igor França Silva",
@@ -1029,7 +1029,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Virtus Akragas; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "virtus-akragas" },
   {
     "id": "boavista-caio-nalli",
     "name": "Caio Henrique Nalli Paraguai",
@@ -1070,7 +1070,7 @@ export const boavistaRoster = Object.freeze({
     "note": "CBF relaciona o atleta atualmente ao Monte Azul; saída do Boavista.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "departureType": "permanent" , "destinationClubId": "monte-azul" },
   {
     "id": "boavista-kauan-costa",
     "name": "Kauan Costa Ratis",
@@ -1136,9 +1136,9 @@ export const boavistaRoster = Object.freeze({
     "potential": null,
     "shirtNumber": 83,
     "status": "legacy",
-    "contractStatus": "loaned-out",
+    "contractStatus": "candidate",
     "registrationStatus": "unverified",
-    "selectionStatus": "unavailable",
+    "selectionStatus": "available",
     "bid": null,
     "note": "Atuação profissional registrada pelo Boavista em 2026; permanência para 2027 não confirmada.",
     "ageConfidence": "verified",
