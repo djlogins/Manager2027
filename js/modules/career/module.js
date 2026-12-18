@@ -33,6 +33,7 @@ export const careerModule = {
     let activeCareerMarket = null;
     let activeCareerFinance = null;
     let navigationHandler = null;
+    let currentView = "active";
 
     function activateCareerWorld(career) {
       if (!career) return null;
@@ -91,7 +92,8 @@ export const careerModule = {
       }).join("")}</div><p class="career-muted">Cada espaço guarda uma carreira independente neste aparelho.</p></section>`;
     }
 
-    function render(view = "active") {
+    function render(view = currentView) {
+      currentView = view;
       const currentCareer = selectedCareerId ? storage.get(selectedCareerId) : null;
       const selectedCompetition = currentCareer ? getCompetitionById(currentCareer.competitionId) : null;
       const selectedClub = currentCareer ? getClubById(currentCareer.clubId) : null;

@@ -83,7 +83,7 @@ export const navigationModule = {
       } else if (currentRoute === "career-load" && careerController) {
         careerController.renderSaved();
       } else if (currentRoute === "career-active" && careerController) {
-        careerController.render();
+        careerController.render("active");
       } else if (currentRoute === "clubs" && clubsController) {
         clubsController.render(root);
       } else {
