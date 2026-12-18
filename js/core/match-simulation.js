@@ -1,5 +1,5 @@
-// Motor inicial de simulação de partidas do Manager2027.
-// Nesta primeira versão, as equipes usam força neutra até existir um sistema de elencos/atributos.
+// Motor de simulação de partidas do Manager2027.
+// A carreira fornece a força calculada a partir dos elencos; 70 permanece como padrão para chamadas sem força explícita.
 function hashSeed(value) {
   let hash = 2166136261;
   for (const char of String(value)) {
