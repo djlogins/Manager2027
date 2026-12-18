@@ -211,7 +211,7 @@ export const careerModule = {
               ${view === "career-area-squad" ? `<section class="season-panel"><p class="eyebrow">ELENCO</p><p>O painel de elenco será organizado na próxima etapa, com os jogadores da sua carreira e suas informações.</p><button type="button" class="secondary-button" data-route="career-area-market">Abrir gestão do elenco e mercado</button></section>` : ""}
               ${view === "career-area-board" || view === "career-area-settings" ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
-          `}
+          `
         ` : `
           <section class="system-panel" id="career-creation-panel">
             <div class="section-heading"><p class="eyebrow">NOVA JORNADA</p><h2>Configurar carreira</h2></div>
