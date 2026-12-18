@@ -18,6 +18,21 @@ const clubs = [vascoRoster,flamengoRoster,botafogoRoster,fluminenseRoster,americ
 const player = (id, extra={}) => ({id,name:id,age:24,position:"ATA",overall:70,potential:75,contractStatus:"confirmed",selectionStatus:"available",...extra});
 const roster = (clubId, players) => ({clubId,asOf:"2026-12-18",sources:["Teste"],players});
 
+test("vínculos já informados nos elencos são resolvidos depois que todos os clubes são carregados",()=>{
+ const engine=createPlayerMarketEngine([
+  roster("vasco",[
+   player("transferido",{contractStatus:"departed",selectionStatus:"unavailable",destinationClubId:"flamengo"}),
+   player("emprestado",{contractStatus:"loaned-out",selectionStatus:"unavailable",destinationClubId:"flamengo",loanEndDate:"2027-06-30"})
+  ]),
+  roster("flamengo",[])
+ ]);
+ assert.equal(engine.getSelectablePlayers("flamengo").length,2);
+ assert.equal(engine.getClubRoster("vasco").length,1);
+ assert.equal(engine.getClubRoster("vasco")[0].id,"emprestado");
+ assert.equal(engine.getClubRoster("vasco")[0].selectable,false);
+ assert.equal(engine.getPlayer("transferido").ownershipClubId,"flamengo");
+});
+
 test("centraliza os 12 elencos sem duplicar identidades",()=>{
  const engine=createPlayerMarketEngine(clubs);
  assert.equal(engine.getValidationErrors().length,0);

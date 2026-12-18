@@ -59,12 +59,14 @@ export function createPlayerMarketEngine(initialRosters = []) {
         if (destinationClubId && clubs.has(destinationClubId)) {
           ownershipClubId = destinationClubId;
           currentClubId = destinationClubId;
+          player.selectionStatus = "available";
         }
         if (destinationClubId && clubs.has(destinationClubId)) player.contractStatus = "confirmed";
         history.push({ type: "permanent", fromClubId: roster.clubId, toClubId: destinationClubId, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null });
       } else if (status === "loaned-out") {
         currentClubId = destinationClubId && clubs.has(destinationClubId) ? destinationClubId : null;
         marketStatus = currentClubId ? "loaned" : "loan-destination-pending";
+        player.selectionStatus = "available";
         history.push({ type: "loan", fromClubId: roster.clubId, toClubId: destinationClubId, recordedAt: roster.asOf, effectiveDate: player.movementDate ?? null, loanEndDate: player.loanEndDate ?? null });
       } else if (player.selectionStatus === "pending-arrival") {
         ownershipClubId = null;
