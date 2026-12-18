@@ -59,6 +59,8 @@ test("empréstimo mantém jogador no elenco proprietário indisponível e o libe
  assert.equal(origin.selectable,false);
  assert.equal(destination.rosterRole,"current");
  assert.equal(destination.selectable,true);
+ assert.equal(origin.selectionStatus,"unavailable");
+ assert.equal(destination.selectionStatus,"available");
  assert.equal(engine.getSelectablePlayers("vasco").length,0);
  assert.equal(engine.getSelectablePlayers("flamengo")[0].id,"p1");
 });

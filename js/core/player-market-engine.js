@@ -119,7 +119,7 @@ export function createPlayerMarketEngine(initialRosters = []) {
     record.movementType = "loan";
     record.marketStatus = clubs.has(destinationClubId) ? "loaned" : "loan-destination-pending";
     record.player.contractStatus = "loaned-out";
-    record.player.selectionStatus = "unavailable";
+    record.player.selectionStatus = "available";
     return snapshot(record);
   }
 
@@ -157,11 +157,14 @@ export function createPlayerMarketEngine(initialRosters = []) {
     getClubRoster(clubId) {
       return [...players.values()]
         .filter(record => record.currentClubId === clubId || (record.ownershipClubId === clubId && record.movementType === "loan"))
-        .map(record => ({ ...snapshot(record), rosterRole: record.currentClubId === clubId ? "current" : "owner", selectable: record.currentClubId === clubId }));
+        .map(record => {
+          const rosterRole = record.currentClubId === clubId ? "current" : "owner";
+          return { ...snapshot(record), selectionStatus: rosterRole === "current" ? "available" : "unavailable", rosterRole, selectable: rosterRole === "current" };
+        });
     },
     getSelectablePlayers(clubId) {
       return [...players.values()]
-        .filter(record => record.currentClubId === clubId && record.marketStatus !== "pending-arrival")
+        .filter(record => record.currentClubId === clubId && record.marketStatus !== "pending-arrival" && record.player.selectionStatus === "available")
         .map(snapshot);
     },
     getSemClubePlayers() {
