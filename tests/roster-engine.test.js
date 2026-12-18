@@ -581,3 +581,20 @@ test("Flamengo roster has complete unique shirt numbers and verified ages",()=>{
  assert.equal(e.getPlayer("flamengo","flamengo-dyogo").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("flamengo","flamengo-gusttavo").selectionStatus,"unavailable");
 });
+
+
+test("Botafogo roster has complete unique shirt numbers and verified ages",()=>{
+ const e=createRosterEngine([botafogoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("botafogo-rj").players;
+ assert.equal(players.length,62);
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,players.length);
+ assert.ok(players.every(p=>p.ageConfidence==="verified"));
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-danilo-santos").shirtNumber,35);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-alvaro-montoro").shirtNumber,8);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-felipe-januario").shirtNumber,49);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-toledo").shirtNumberSource,"assigned");
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-jeffinho").age,26);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-segovinha").selectionStatus,"unavailable");
+});
