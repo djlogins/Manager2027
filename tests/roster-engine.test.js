@@ -271,10 +271,10 @@ test("Botafogo preliminary 2027 squad validates candidates, youth and departures
  assert.equal(e.getSquadSummary("botafogo-rj").youthCount,18);
  assert.equal(e.getSquadSummary("botafogo-rj").departedCount,2);
  assert.equal(e.getSquadSummary("botafogo-rj").ratedPlayerCount,38);
- assert.equal(e.getPlayer("botafogo-rj","botafogo-danilo-santos").shirtNumber,null);
- assert.equal(e.getPlayer("botafogo-rj","botafogo-alvaro-montoro").shirtNumber,null);
- assert.equal(e.getPlayer("botafogo-rj","botafogo-felipe-januario").shirtNumber,null);
- assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-toledo").shirtNumber,null);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-danilo-santos").shirtNumber,35);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-alvaro-montoro").shirtNumber,8);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-felipe-januario").shirtNumber,49);
+ assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-toledo").shirtNumber,10);
  assert.equal(e.getPlayer("botafogo-rj","botafogo-cristian-medina").selectionStatus,"unavailable");
  assert.equal(e.getPlayer("botafogo-rj","botafogo-kauan-lindes").selectionStatus,"available");
  for(const id of ["botafogo-adriano-foguete","botafogo-chris-ramos","botafogo-jeffinho","botafogo-kaiky","botafogo-kayke-queiroz","botafogo-leo-linck","botafogo-nathan-fernandes","botafogo-rwan-cruz"]) assert.equal(e.getPlayer("botafogo-rj",id).selectionStatus,"unavailable");
@@ -316,7 +316,7 @@ test("Fluminense preliminary roster validates and separates confirmed departures
  assert.equal(e.getPlayer("fluminense","fluminense-thiago-silva").contractStatus,"confirmed");
  assert.equal(e.getPlayer("fluminense","fluminense-jemmes").shirtNumber,44);
  assert.equal(e.getPlayer("fluminense","fluminense-julio-fidelis").shirtNumber,46);
- assert.equal(e.getPlayer("fluminense","fluminense-kaio").shirtNumber,null);
+ assert.equal(e.getPlayer("fluminense","fluminense-kaio").shirtNumber,12);
  assert.equal(e.getPlayer("fluminense","fluminense-lavega").age,21);
  assert.equal(e.getPlayer("fluminense","fluminense-lima").age,30);
  assert.equal(e.getPlayer("fluminense","fluminense-loiola").age,21);
