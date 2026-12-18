@@ -65,6 +65,29 @@ test("empréstimo mantém jogador no elenco proprietário indisponível e o libe
  assert.equal(engine.getSelectablePlayers("flamengo")[0].id,"p1");
 });
 
+test("clube incluído posteriormente recebe automaticamente transferidos e emprestados pendentes",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[
+  player("permanent",{contractStatus:"departed",selectionStatus:"unavailable",destinationClubId:"gremio"}),
+  player("loan",{contractStatus:"loaned-out",selectionStatus:"unavailable",destinationClubId:"estoril",loanEndDate:"2027-06-30"})
+ ])]);
+ assert.equal(engine.getSemClubePlayers().length,2);
+ assert.deepEqual(engine.registerClub("gremio").resolvedPlayers,["permanent"]);
+ assert.deepEqual(engine.registerClub("estoril").resolvedPlayers,["loan"]);
+ assert.equal(engine.getSelectablePlayers("gremio")[0].id,"permanent");
+ assert.equal(engine.getSelectablePlayers("estoril")[0].id,"loan");
+ assert.equal(engine.getClubRoster("vasco").find(p=>p.id==="loan").selectable,false);
+});
+
+test("histórico registra transferência, empréstimo e retorno",()=>{
+ const engine=createPlayerMarketEngine([roster("vasco",[player("p1")]),roster("flamengo",[])]);
+ engine.registerLoan("p1","flamengo",{date:"2026-12-18",loanEndDate:"2027-12-31"});
+ engine.endLoan("p1",{date:"2027-12-31"});
+ const history=engine.getTransferHistory("p1");
+ assert.deepEqual(history.map(item=>item.type),["loan","loan-return"]);
+ assert.equal(history[0].toClubId,"flamengo");
+ assert.equal(history[1].toClubId,"vasco");
+});
+
 test("empréstimo para clube ainda não incluído preserva o dono e aguarda o destino em Sem Clube",()=>{
  const engine=createPlayerMarketEngine([roster("vasco",[player("p1")])]);
  engine.registerLoan("p1","estoril",{date:"2026-12-18",loanEndDate:"2027-06-30"});
