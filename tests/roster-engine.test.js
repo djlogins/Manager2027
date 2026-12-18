@@ -564,3 +564,20 @@ test("Vasco roster has complete, unique shirt numbers and sourced age confidence
  assert.equal(e.getPlayer("vasco","vasco-lucas-rodrigues").selectionStatus,"pending-arrival");
  assert.equal(e.getPlayer("vasco","vasco-henry-mosquera").selectionStatus,"pending-arrival");
 });
+
+
+test("Flamengo roster has complete unique shirt numbers and verified ages",()=>{
+ const e=createRosterEngine([flamengoRoster]);
+ assert.equal(e.getValidationErrors().length,0);
+ const players=e.getRoster("flamengo").players;
+ assert.equal(players.length,36);
+ assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,players.length);
+ assert.ok(players.every(p=>p.ageConfidence==="verified"));
+ assert.equal(e.getPlayer("flamengo","flamengo-pedro-henrique").age,19);
+ assert.equal(e.getPlayer("flamengo","flamengo-pedro-henrique").shirtNumberSource,"assigned");
+ assert.equal(e.getPlayer("flamengo","flamengo-rossi").shirtNumber,1);
+ assert.equal(e.getPlayer("flamengo","flamengo-rossi").shirtNumberSource,"official");
+ assert.equal(e.getPlayer("flamengo","flamengo-dyogo").selectionStatus,"unavailable");
+ assert.equal(e.getPlayer("flamengo","flamengo-gusttavo").selectionStatus,"unavailable");
+});
