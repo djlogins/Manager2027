@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { calculateTeamStrength, DEFAULT_TEAM_STRENGTH } from "../js/core/team-strength.js";
 import { rosterEngine } from "../js/data/rosters/index.js";
+import { simulateMatch } from "../js/core/match-simulation.js";
 
 test("all 12 Carioca rosters load without validation errors", () => {
   assert.deepEqual(rosterEngine.getValidationErrors(), []);
@@ -36,4 +37,31 @@ test("only selectable players are considered in team strength", () => {
   const result = calculateTeamStrength("fake", fake);
   assert.equal(result.playersUsed, 4);
   assert.equal(result.strength, 80);
+});
+
+
+test("all 12 Carioca clubs produce a valid XI strength breakdown", () => {
+  for (const clubId of rosterEngine.listClubIds()) {
+    const result = calculateTeamStrength(clubId);
+    assert.equal(result.source, "roster", clubId);
+    assert.equal(result.playersUsed, 11, clubId);
+    assert.ok(result.strength >= 1 && result.strength <= 99, clubId);
+    assert.equal(result.ratedPlayers + result.estimatedPlayers, 11, clubId);
+  }
+});
+
+test("real roster strengths flow into the match simulation and remain auditable", () => {
+  const match = { id: "forca-real-1", home: "fluminense", away: "bangu", phase: "taça-guanabara" };
+  const home = calculateTeamStrength(match.home);
+  const away = calculateTeamStrength(match.away);
+  const result = simulateMatch({
+    match,
+    homeStrength: home.strength,
+    awayStrength: away.strength,
+    teamStrengths: { home, away },
+    seed: "manager2027-team-strength-integration"
+  });
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.simulation.teamStrengths, { home, away });
+  assert.equal(result.simulation.duration, 90);
 });
