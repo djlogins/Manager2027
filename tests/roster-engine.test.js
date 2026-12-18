@@ -389,7 +389,7 @@ test("Volta Redonda 2027 preliminary roster validates and separates availability
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-juninho-ramos").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-victor-feitosa").contractStatus,"confirmed");
  assert.equal(e.getPlayer("volta-redonda","volta-redonda-ygor-catatau").contractStatus,"confirmed");
- assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,10);
+ assert.equal(e.getSquadSummary("volta-redonda").ratedPlayerCount,13);
  assert.ok(e.getRoster("volta-redonda").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("volta-redonda").filter(p=>p.overall!==null).length,e.getSquadSummary("volta-redonda").ratedPlayerCount);
 });
@@ -478,7 +478,7 @@ test("Sampaio Corrêa-RJ 2027 preliminary roster validates and separates availab
  assert.equal(e.getValidationErrors().length,0);
  assert.equal(e.getRoster("sampaio-correa-rj").players.length,45);
  assert.equal(e.getSelectablePlayers("sampaio-correa-rj").length,36);
- assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,22);
+ assert.equal(e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount,23);
  assert.ok(e.getRoster("sampaio-correa-rj").players.every(p=>p.registrationStatus==="unverified"));
  assert.equal(e.getSelectablePlayers("sampaio-correa-rj").filter(p=>p.overall!==null).length,e.getSquadSummary("sampaio-correa-rj").ratedPlayerCount);
  for(const id of ["sampaio-correa-rj-rodrigo-andrade-silva","sampaio-correa-rj-magno-ribeiro-ferreira","sampaio-correa-rj-silvio-alan-batista","sampaio-correa-rj-paulo-henrique-pimentel","sampaio-correa-rj-higor-santos-pires","sampaio-correa-rj-natan-lima-e-silva","sampaio-correa-rj-carlos-emanuel-souza"]) assert.equal(e.getPlayer("sampaio-correa-rj",id).contractStatus,"candidate",id);
@@ -799,7 +799,11 @@ test("new 2026-based ratings retain their source, minutes and confidence",()=>{
   ["madureira","madureira-adriano",1386,"medium"],
   ["boavista","boavista-matheus-rocha",615,"medium"],
   ["portuguesa-rj","portuguesa-rj-anderson-indalencio-da-rosa",1089,"medium"],
-  ["sampaio-correa-rj","sampaio-correa-rj-joao-martini",768,"medium"]
+  ["sampaio-correa-rj","sampaio-correa-rj-joao-martini",768,"medium"],
+  ["volta-redonda","volta-redonda-rafael-castro",1370,"medium"],
+  ["volta-redonda","volta-redonda-alexandre-souza",1353,"medium"],
+  ["nova-iguacu","nova-iguacu-jorge-pedra",1095,"medium"],
+  ["sampaio-correa-rj","sampaio-correa-rj-eduardo",370,"low"],
  ];
  for(const [clubId,id,minutes,confidence] of examples){
   const p=e.getPlayer(clubId,id);
