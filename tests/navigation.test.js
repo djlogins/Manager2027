@@ -60,7 +60,7 @@ function setup() {
   navigationModule.init({
     registry,
     diagnostics,
-    careerController: { render() { careerRenders++; }, renderCreate() { careerCreateRenders++; }, renderSaved() { careerSavedRenders++; }, render(view) { if (view === "dashboard") careerDashboardRenders++; if (view.startsWith("career-area-")) careerAreaRenders++; }, setNavigationHandler(handler) { this.navigationHandler = handler; } },
+    careerController: { render(view) { if (view === "active") careerRenders++; if (view === "dashboard") careerDashboardRenders++; if (view.startsWith("career-area-")) careerAreaRenders++; }, renderCreate() { careerCreateRenders++; }, renderSaved() { careerSavedRenders++; }, setNavigationHandler(handler) { this.navigationHandler = handler; } },
     clubsController: { render() { clubsRenders++; } }
   });
   return { root, navigation, currentLabel, getCareerRenders: () => careerRenders, getCareerCreateRenders: () => careerCreateRenders, getCareerSavedRenders: () => careerSavedRenders, getCareerDashboardRenders: () => careerDashboardRenders, getCareerAreaRenders: () => careerAreaRenders, getClubsRenders: () => clubsRenders };
