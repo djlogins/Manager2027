@@ -290,7 +290,7 @@ export const banguRoster = Object.freeze({
     "note": "Emprestado pelo Bangu ao Humaitá para a temporada 2027; não disponível no elenco do Bangu durante o empréstimo.",
     "ageConfidence": "verified",
     "shirtNumberSource": "assigned"
-  },
+  , "destinationClubId": "humaita" },
   {
     "id": "bangu-kauan-guilherme",
     "name": "Kauan Guilherme",
