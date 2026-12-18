@@ -707,7 +707,7 @@ test("Bangu roster has complete unique shirt numbers and age confidence",()=>{
  assert.equal(players.filter(p=>p.ageConfidence==="verified").length,23);
  assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,3);
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,7);
- assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,20);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,19);
  assert.equal(e.getPlayer("bangu","bangu-dudu").shirtNumber,2);
  assert.equal(e.getPlayer("bangu","bangu-sibito").shirtNumber,11);
  assert.equal(e.getPlayer("bangu","bangu-dudu-bizoni").age,26);
@@ -737,10 +737,10 @@ test("Nova Iguaçu roster has complete unique shirt numbers, ages, ratings and c
  const e=createRosterEngine([novaIguacuRoster]);
  assert.equal(e.getValidationErrors().length,0);
  const players=e.getRoster("nova-iguacu").players;
- assert.equal(players.length,45);
+ assert.equal(players.length,44);
  assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
  assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
- assert.equal(new Set(players.map(p=>p.shirtNumber)).size,45);
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,44);
  assert.equal(players.filter(p=>p.ageConfidence==="verified").length,43);
  assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,1);
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,23);
@@ -829,12 +829,12 @@ test("Portuguesa-RJ roster has complete unique shirt numbers, ages and updated a
  const e=createRosterEngine([portuguesaRjRoster]);
  assert.equal(e.getValidationErrors().length,0);
  const players=e.getRoster("portuguesa-rj").players;
- assert.equal(players.length,44);
+ assert.equal(players.length,45);
  assert.ok(players.every(p=>Number.isInteger(p.age)&&p.age>=15&&p.age<=50));
  assert.ok(players.every(p=>Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99));
- assert.equal(new Set(players.map(p=>p.shirtNumber)).size,44);
+ assert.equal(new Set(players.map(p=>p.shirtNumber)).size,45);
  assert.equal(players.filter(p=>p.shirtNumberSource==="official").length,25);
- assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,19);
+ assert.equal(players.filter(p=>p.shirtNumberSource==="assigned").length,20);
  assert.equal(players.filter(p=>p.ageConfidence==="estimated").length,1);
  assert.equal(e.getSelectablePlayers("portuguesa-rj").length,21);
  for(const id of ["portuguesa-rj-douglas-borges","portuguesa-rj-vinicius-teodoro-barreta-melo","portuguesa-rj-albert-rocha-de-souza","portuguesa-rj-alex-da-silva-lopes-moretti","portuguesa-rj-juninho","portuguesa-rj-wellington-cezar-alves-de-lima","portuguesa-rj-guilherme-da-silva-silveira","portuguesa-rj-matheus-felipe-camargo-iacovelli","portuguesa-rj-uelber-silva-gomes-filho","portuguesa-rj-hugo-santana-iglesias","portuguesa-rj-rhuan-silveira-castro","portuguesa-rj-elicley-soares","portuguesa-rj-bruno-mota-miranda","portuguesa-rj-antonio-gutemberg","portuguesa-rj-leonardo-ferreira-goncalves","portuguesa-rj-joao-paulo-assis-penha","portuguesa-rj-chayene-medeiros","portuguesa-rj-joao-victor-sousa-maciel","portuguesa-rj-kevin-leon-cardoso","portuguesa-rj-wallace-camilo","portuguesa-rj-bruno-rodrigues-fernandes","portuguesa-rj-savio-alves-marchiote","portuguesa-rj-patrick"]){
