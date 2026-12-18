@@ -37,6 +37,8 @@ export function renderCareerFinancePanel({ career, finance, engine, getClubName 
       <div><small>Limite mensal da folha</small><strong>${money(summary.wageBudgetMonthly)}</strong></div>
       <div><small>Folha contratada</small><strong>${money(summary.monthlyWageBill)}</strong></div>
       <div><small>Disponível na folha</small><strong>${money(summary.wageBudgetAvailable)}</strong></div>
+      <div><small>Receita mensal estimada</small><strong>${money(summary.monthlyRevenueEstimate)}</strong></div>
+      <div><small>Despesas operacionais estimadas</small><strong>${money(summary.monthlyExpenseEstimate)}</strong></div>
       <div><small>Endividamento</small><strong>${debtLabel}</strong></div>
     </div>
     <p class="career-muted">${escapeHtml(qualityLabel)}. ${escapeHtml(summary.notes)}</p>
@@ -50,6 +52,14 @@ export function renderCareerFinancePanel({ career, finance, engine, getClubName 
         <button type="submit" class="primary-button" ${roster.length === 0 ? "disabled" : ""}>Registrar contrato</button>
       </form>
       <ul class="finance-list">${contractsHtml}</ul>
+    </div>
+    <div class="finance-subsection">
+      <h3>Fechamento mensal</h3>
+      <p class="career-muted">Lança as receitas e despesas operacionais estimadas e a folha dos contratos válidos no mês escolhido. Cada mês só pode ser processado uma vez.</p>
+      <form class="finance-month-form" data-finance-process-month>
+        <label>Mês da temporada<input name="month" type="month" value="2027-01" min="2027-01" required></label>
+        <button type="submit" class="secondary-button">Processar mês</button>
+      </form>
     </div>
     <div class="finance-subsection">
       <h3>Movimentações recentes</h3>

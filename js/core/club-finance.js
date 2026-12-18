@@ -71,6 +71,19 @@ export function createClubFinance(initialState = {}) {
     return { ok: true, contract: clone(contract), summary: getSummary() };
   }
 
+  function getWageBillForMonth(month) {
+    if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(month)) return null;
+    const [year, monthNumber] = month.split("-").map(Number);
+    const firstDay = `${month}-01`;
+    const lastDay = new Date(Date.UTC(year, monthNumber, 0)).toISOString().slice(0, 10);
+    return state.contracts.filter(contract => {
+      const startsInTime = !contract.startDate || contract.startDate <= lastDay;
+      const notEndedBefore = !contract.endDate || contract.endDate >= firstDay;
+      const notTerminatedBefore = contract.active !== false || !contract.terminatedAt || contract.terminatedAt >= firstDay;
+      return startsInTime && notEndedBefore && notTerminatedBefore;
+    }).reduce((sum, contract) => sum + contract.monthlyWage, 0);
+  }
+
   function getSummary() {
     const activeContracts = state.contracts.filter(contract => contract.active !== false);
     const monthlyWageBill = activeContracts.reduce((sum, contract) => sum + contract.monthlyWage, 0);
@@ -93,6 +106,7 @@ export function createClubFinance(initialState = {}) {
   return Object.freeze({
     getSummary,
     getContracts() { return clone(state.contracts); },
+    getWageBillForMonth,
     getLedger() { return clone(state.ledger); },
     postEntry,
     registerContract,

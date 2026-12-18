@@ -277,6 +277,22 @@ export const careerModule = {
 
 
     root.addEventListener("submit", event => {
+      const monthForm = event.target.closest("[data-finance-process-month]");
+      if (monthForm) {
+        event.preventDefault();
+        const month = String(new FormData(monthForm).get("month") ?? "");
+        const result = activeCareerFinance?.processMonth(month);
+        if (!result?.ok) {
+          const message = result?.reason === "month-already-processed" ? "Este mês já foi processado nesta carreira." :
+            result?.reason === "insufficient-balance" ? "O caixa não comporta todas as despesas deste mês. Ajuste as finanças antes de tentar novamente." :
+            "Não foi possível processar o mês. Confira o período selecionado.";
+          window.alert(message);
+          return;
+        }
+        gameState.setCareer(result.career);
+        render();
+        return;
+      }
       const financeForm = event.target.closest("[data-finance-contract]");
       if (financeForm) {
         event.preventDefault();
