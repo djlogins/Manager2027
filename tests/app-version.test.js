@@ -17,5 +17,5 @@ test("versão exibida pelo aplicativo acompanha a versão do pacote", () => {
 
 test("arquivo principal recebe identificador de cache e service worker tem cache novo", () => {
   assert.match(index, /\.\/js\/core\/app\.js\?v=20261219-21/);
-  assert.ok(serviceWorker.includes("`${CACHE_PREFIX}v60`"));
+  assert.ok(serviceWorker.includes("`${CACHE_PREFIX}v61`"));
 });
