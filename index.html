@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b24">
+  <meta name="description" content="Manager 2027 — futebol, gestão e estratégia.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/manager2027.svg">
+  <link rel="stylesheet" href="./css/global.css?v=20261219-24">
+  <title>Manager 2027</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><div><strong>MANAGER 2027</strong><small>Futebol • Gestão • Estratégia</small></div></div>
+      <span class="version" id="app-version">0.29.1</span>
+    </header>
+    <nav class="app-navigation" aria-label="Navegação entre telas">
+      <button type="button" data-nav-home aria-label="Ir para a tela inicial">Início</button>
+      <span class="app-navigation-current" id="navigation-current">Painel inicial</span>
+      <button type="button" data-nav-back aria-label="Voltar à tela anterior" disabled>Voltar</button>
+    </nav>
+    <main id="app" class="main-content" aria-live="polite"><section class="welcome-card"><p class="eyebrow">CARREGANDO</p><h1>Preparando o Manager2027…</h1></section></main>
+    <footer>MANAGER 2027 <span>•</span> Projeto independente</footer>
+  </div>
+  <script>
+    (function () {
+      function showBootFailure(message, details) {
+        var root = document.getElementById("app");
+        if (!root || root.dataset.bootFailureShown === "true") return;
+        root.dataset.bootFailureShown = "true";
+        var panel = document.createElement("section");
+        panel.className = "welcome-card";
+        var eyebrow = document.createElement("p");
+        eyebrow.className = "eyebrow";
+        eyebrow.textContent = "ERRO AO CARREGAR O JOGO";
+        var heading = document.createElement("h1");
+        heading.textContent = "Não foi possível iniciar o Manager2027.";
+        var description = document.createElement("p");
+        description.className = "intro";
+        description.textContent = message;
+        var disclosure = document.createElement("details");
+        var summary = document.createElement("summary");
+        summary.textContent = "Ver detalhes técnicos";
+        var pre = document.createElement("pre");
+        pre.style.whiteSpace = "pre-wrap";
+        pre.style.overflowWrap = "anywhere";
+        pre.textContent = details || message;
+        disclosure.append(summary, pre);
+        panel.append(eyebrow, heading, description, disclosure);
+        root.replaceChildren(panel);
+      }
+      window.addEventListener("error", function (event) {
+        if (event.target && event.target.tagName === "SCRIPT") {
+          showBootFailure("O navegador não conseguiu carregar um arquivo JavaScript.", event.target.src || "Arquivo de script sem endereço.");
+        } else if (event.message) {
+          showBootFailure(event.message, event.error && event.error.stack ? event.error.stack : event.message);
+        }
+      }, true);
+      window.addEventListener("unhandledrejection", function (event) {
+        var reason = event.reason;
+        showBootFailure(reason && reason.message ? reason.message : String(reason), reason && reason.stack ? reason.stack : String(reason));
+      });
+      window.setTimeout(function () {
+        var root = document.getElementById("app");
+        if (root && root.textContent.indexOf("Preparando o Manager2027") !== -1) {
+          showBootFailure("O arquivo principal não concluiu a inicialização. Isso pode indicar erro ao carregar um módulo ou falha de rede.", "Versão HTML: " + (document.getElementById("app-version")?.textContent || "desconhecida") + "\nEndereço: " + location.href);
+        }
+      }, 12000);
+    })();
+  </script>
+  <script type="module" src="./js/core/app.js?v=20261219-26"></script>
+</body>
+</html>

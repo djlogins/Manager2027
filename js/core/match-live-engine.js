@@ -1,0 +1,306 @@
+import { createMatchPreparation, getFormationPositionSlots, validateMatchPreparation } from "./match-preparation.js";
+
+const FIELD = Object.freeze({ width: 1000, height: 640 });
+const ROLE_X = Object.freeze({ GOL: 70, DEF: 235, MEI: 440, ATA: 665 });
+const MAX_EVENTS = 40;
+
+function role(position) {
+  const code = String(position ?? "").toUpperCase();
+  if (code === "GOL") return "GOL";
+  if (["ZAG", "LE", "LD"].includes(code)) return "DEF";
+  if (["VOL", "MC", "MEI"].includes(code)) return "MEI";
+  return "ATA";
+}
+function lanePositions(count) {
+  if (count <= 1) return [FIELD.height / 2];
+  const margin = count >= 5 ? 112 : 145;
+  return Array.from({ length: count }, (_, index) => margin + (FIELD.height - margin * 2) * index / (count - 1));
+}
+function buildTeam(team, preparation, side) {
+  if (!team?.id || !Array.isArray(team.players)) throw new Error("Cada equipe precisa de identificação e elenco.");
+  const prep = createMatchPreparation({ players: team.players, formation: preparation?.formation ?? "4-3-3", playerIds: preparation?.playerIds, tactics: preparation?.tactics });
+  const validation = validateMatchPreparation(prep, team.players);
+  if (!validation.ok) throw new Error("Elenco insuficiente para montar os 11 titulares: " + validation.message);
+  const positions = getFormationPositionSlots(prep.formation);
+  const roleCounts = {};
+  positions.forEach(position => { const key = role(position); roleCounts[key] = (roleCounts[key] ?? 0) + 1; });
+  const roleIndexes = {};
+  const direction = side === "home" ? 1 : -1;
+  const players = validation.players.map((player, index) => {
+    const key = role(positions[index]), lane = roleIndexes[key] ?? 0;
+    roleIndexes[key] = lane + 1;
+    const y = lanePositions(roleCounts[key])[lane];
+    const x = side === "home" ? ROLE_X[key] : FIELD.width - ROLE_X[key];
+    return {
+      id: String(player.id),
+      name: player.shirtName || player.popularName || player.displayName || player.name || player.fullName || "Jogador",
+      shirtNumber: player.shirtNumber ?? null,
+      position: String(player.position ?? positions[index]),
+      overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60,
+      side, role: key, x, y, targetX: x, targetY: y, baseX: x, baseY: y, direction
+    };
+  });
+  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players };
+}
+function cloneState(state) {
+  return { ...state, score: { ...state.score }, ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })) })), events: state.events.map(event => ({ ...event })) };
+}
+
+export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
+  if (!match?.id || !homeTeam?.id || !awayTeam?.id || homeTeam.id === awayTeam.id) throw new Error("Partida inválida: informe dois clubes diferentes e um identificador.");
+  const home = buildTeam(homeTeam, homePreparation, "home"), away = buildTeam(awayTeam, awayPreparation, "away");
+  const kickoffPlayer = home.players.find(player => player.role === "MEI") ?? home.players[0];
+  let state = {
+    matchId: String(match.id), status: "playing", elapsedSeconds: 0, minute: 0, paused: false,
+    possession: home.id, score: { home: 0, away: 0 }, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
+    teams: [home, away],
+    events: [{ minute: 0, type: "kickoff", teamId: home.id, description: "Bola rolando! " + home.name + " começa com a posse." }]
+  };
+  let randomSeed = Number(seed) >>> 0, actionCount = 0, nextActionAt = 3.5;
+  function random() { randomSeed = (randomSeed * 1664525 + 1013904223) >>> 0; return randomSeed / 4294967296; }
+  function findPlayer(id) {
+    for (const team of state.teams) { const player = team.players.find(item => item.id === id); if (player) return { player, team }; }
+    return null;
+  }
+  function chooseNextOwner(team, current) {
+    const opponent = state.teams.find(item => item.id !== team.id);
+    const candidates = team.players.filter(player => player.id !== current.id && player.role !== "GOL");
+    const score = player => {
+      const progress = (player.x - current.x) * team.direction;
+      const distance = Math.hypot(player.x - state.ball.x, player.y - state.ball.y);
+      const nearest = opponent.players.reduce((best, rival) =>
+        Math.hypot(rival.x - player.x, rival.y - player.y) < Math.hypot(best.x - player.x, best.y - player.y) ? rival : best
+      , opponent.players[0]);
+      const separation = Math.hypot(nearest.x - player.x, nearest.y - player.y);
+      const wide = ["LE", "LD", "PE", "PD"].includes(String(player.position).toUpperCase());
+      const laneBonus = wide && Math.abs(player.y - FIELD.height / 2) > 115 ? 24 : 0;
+      const style = team.tactics?.style ?? "balanced";
+      const passingPreference = style === "possession" ? -distance * 0.08 : style === "direct" ? progress * 0.18 : 0;
+      return progress * 0.34 - distance * 0.13 + Math.min(150, separation) * 0.19 + laneBonus + passingPreference;
+    };
+    candidates.sort((a, b) => score(b) - score(a));
+    return candidates[0] ?? current;
+  }
+  function setBallOwner(player, team, duration = 0.62) {
+    const fromX = state.ball.x, fromY = state.ball.y;
+    state.ball.ownerId = player.id;
+    state.possession = team.id;
+    state.ball.flight = { fromX, fromY, progress: 0, duration };
+  }
+  function addEvent(type, team, player, description) {
+    state.events.push({ minute: state.minute, type, teamId: team.id, playerId: player.id, description });
+    if (state.events.length > MAX_EVENTS) state.events.shift();
+  }
+  const tacticValues = {
+    mentality: ["defensive", "balanced", "attacking"],
+    pressing: ["low", "medium", "high"],
+    style: ["possession", "balanced", "direct"],
+    tempo: ["slow", "normal", "fast"]
+  };
+  function actionDelay(team, base, spread) {
+    const tempo = team.tactics?.tempo === "fast" ? 0.82 : team.tactics?.tempo === "slow" ? 1.2 : 1;
+    return (base + random() * spread) * tempo;
+  }
+  function nearestOpponent(team, x = state.ball.x, y = state.ball.y) {
+    const opponent = state.teams.find(item => item.id !== team.id);
+    if (!opponent) return null;
+    const fieldPlayers = opponent.players.filter(player => player.role !== "GOL");
+    return fieldPlayers.reduce((best, player) =>
+      Math.hypot(player.x - x, player.y - y) < Math.hypot(best.x - x, best.y - y) ? player : best
+    , fieldPlayers[0] ?? null);
+  }
+  function goalkeeper(team) {
+    return team.players.find(player => player.role === "GOL") ?? team.players[0];
+  }
+  function performBallAction() {
+    const current = findPlayer(state.ball.ownerId);
+    if (!current) return;
+    actionCount += 1;
+    const carrier = current.player, team = current.team;
+    const opponent = state.teams.find(item => item.id !== team.id);
+    if (carrier.role === "GOL") {
+      const outlet = chooseNextOwner(team, carrier);
+      setBallOwner(outlet, team, 0.72);
+      addEvent("pass", team, outlet, carrier.name + " repõe a bola em jogo para " + outlet.name + ".");
+      nextActionAt += actionDelay(team, 2.8, 1.8);
+      return;
+    }
+    const pressure = nearestOpponent(team);
+    const pressureDistance = pressure ? Math.hypot(pressure.x - carrier.x, pressure.y - carrier.y) : 999;
+    const goalDistance = team.direction > 0 ? 950 - state.ball.x : state.ball.x - 50;
+    const mentalityFactor = team.tactics?.mentality === "attacking" ? 1.22 : team.tactics?.mentality === "defensive" ? 0.78 : 1;
+    const shotChance = Math.max(0.06, Math.min(0.68, (0.12 + (320 - goalDistance) / 320 * 0.42 + (carrier.overall - 60) * 0.003) * mentalityFactor));
+    if (goalDistance < 320 && random() < shotChance) {
+      const keeper = goalkeeper(opponent);
+      const onTargetChance = Math.max(0.32, Math.min(0.88, 0.56 + (carrier.overall - 65) * 0.007 - goalDistance * 0.00035));
+      addEvent("shot", team, carrier, carrier.name + " finaliza em direção ao gol!");
+      if (random() < onTargetChance) {
+        const goalChance = Math.max(0.18, Math.min(0.72, 0.40 + (carrier.overall - keeper.overall) * 0.015 - goalDistance * 0.00015));
+        if (random() < goalChance) {
+          state.score[team.side] += 1;
+          state.ball.x = team.direction > 0 ? FIELD.width - 15 : 15;
+          state.ball.y = FIELD.height / 2;
+          const restart = opponent.players.find(player => player.role === "MEI") ?? opponent.players.find(player => player.role !== "GOL") ?? goalkeeper(opponent);
+          setBallOwner(restart, opponent, 0.9);
+          addEvent("goal", team, carrier, "GOOOOL! " + carrier.name + " marca para " + team.name + "!");
+          addEvent("kickoff", opponent, restart, opponent.name + " reinicia a partida no meio-campo.");
+        } else {
+          setBallOwner(keeper, opponent, 0.82);
+          addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
+        }
+      } else {
+        const rebound = opponent.players.find(player => player.role !== "GOL") ?? keeper;
+        setBallOwner(rebound, opponent, 0.9);
+        addEvent("miss", opponent, rebound, "A finalização de " + carrier.name + " vai para fora.");
+      }
+      nextActionAt += actionDelay(team, 3.4, 2.4);
+      return;
+    }
+    const pressingBoost = opponent.tactics?.pressing === "high" ? 0.16 : opponent.tactics?.pressing === "low" ? -0.12 : 0;
+    if (pressure && pressureDistance < 105 && random() < Math.max(0.2, Math.min(0.72, 0.48 + pressingBoost))) {
+      const dribbleChance = Math.max(0.2, Math.min(0.82, 0.48 + (carrier.overall - pressure.overall) * 0.009));
+      if (random() < dribbleChance) {
+        state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
+        addEvent("dribble", team, carrier, carrier.name + " dribla o marcador e avança.");
+      } else {
+        setBallOwner(pressure, opponent, 0.48);
+        addEvent("tackle", opponent, pressure, pressure.name + " desarma " + carrier.name + ".");
+      }
+      nextActionAt += actionDelay(team, 2.8, 2.1);
+      return;
+    }
+    const next = chooseNextOwner(team, carrier);
+    const receiverPressure = nearestOpponent(team, next.x, next.y);
+    const interceptionChance = Math.max(0.06, Math.min(0.34, 0.1 + (receiverPressure ? (125 - Math.hypot(receiverPressure.x - next.x, receiverPressure.y - next.y)) / 500 : 0)));
+    if (random() < interceptionChance) {
+      const interceptor = receiverPressure ?? pressure ?? opponent.players.find(player => player.role !== "GOL") ?? null;
+      if (interceptor) {
+        setBallOwner(interceptor, opponent, 0.58);
+        addEvent("turnover", opponent, interceptor, interceptor.name + " intercepta o passe para " + next.name + ".");
+      } else {
+        setBallOwner(next, team, 0.62);
+        addEvent("pass", team, next, carrier.name + " toca para " + next.name + ".");
+      }
+    } else {
+      setBallOwner(next, team, 0.62);
+      addEvent("pass", team, next, carrier.name + " toca para " + next.name + ".");
+    }
+    nextActionAt += actionDelay(team, 3.0, 2.4);
+  }
+  function updateTargets() {
+    const owner = findPlayer(state.ball.ownerId);
+    if (!owner) return;
+    const carrier = owner.player, teamWithBall = owner.team;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    for (const team of state.teams) {
+      const attacking = team.id === teamWithBall.id;
+      const ballProgress = (state.ball.x - FIELD.width / 2) * team.direction;
+      const advanceShape = clamp(ballProgress * 0.16, -65, 105);
+      const nearestDefenders = team.players
+        .filter(player => player.role !== "GOL")
+        .map(player => ({ player, distance: Math.hypot(player.x - state.ball.x, player.y - state.ball.y) }))
+        .sort((left, right) => left.distance - right.distance)
+        .slice(0, 3)
+        .map(item => item.player.id);
+      for (const player of team.players) {
+        const position = String(player.position).toUpperCase();
+        const wide = ["LE", "LD", "PE", "PD"].includes(position);
+        const upperLane = player.baseY < FIELD.height / 2;
+        const flankOffset = wide ? (upperLane ? -58 : 58) : 0;
+        let targetX = player.baseX;
+        let targetY = player.baseY;
+        if (player.role === "GOL") {
+          targetX = player.baseX + (state.ball.x - player.baseX) * 0.025;
+          targetY = FIELD.height / 2 + (state.ball.y - FIELD.height / 2) * 0.04;
+        } else if (player.id === carrier.id) {
+          targetX = clamp(player.x + team.direction * 92, 45, FIELD.width - 45);
+          targetY = clamp(player.y + (FIELD.height / 2 - player.y) * 0.08, 48, FIELD.height - 48);
+        } else if (attacking) {
+          const ballOffsetX = clamp((state.ball.x - player.x) * 0.18, -70, 95);
+          if (player.role === "ATA") {
+            targetX += team.direction * (advanceShape + 48 + ballOffsetX * 0.45);
+            targetY += (state.ball.y - player.baseY) * 0.2 + flankOffset;
+          } else if (player.role === "MEI") {
+            targetX += team.direction * (advanceShape * 0.72 + ballOffsetX);
+            targetY += (state.ball.y - player.baseY) * 0.3 + flankOffset * 0.65;
+          } else if (player.role === "DEF") {
+            targetX += team.direction * (advanceShape * 0.42 + ballOffsetX * 0.45);
+            targetY += (state.ball.y - player.baseY) * 0.18 + flankOffset * 0.75;
+          } else {
+            targetX += team.direction * clamp((state.ball.x - player.baseX) * 0.035, -18, 24);
+            targetY += (state.ball.y - player.baseY) * 0.12;
+          }
+        } else {
+          const ballShiftX = clamp((state.ball.x - FIELD.width / 2) * 0.13, -82, 82);
+          targetX += ballShiftX;
+          targetY += (state.ball.y - FIELD.height / 2) * (player.role === "DEF" ? 0.25 : 0.19);
+          if (player.role === "GOL") {
+            targetX += (state.ball.x - player.baseX) * 0.035;
+            targetY = FIELD.height / 2 + (state.ball.y - FIELD.height / 2) * 0.13;
+          } else if (nearestDefenders.includes(player.id)) {
+            targetX += (state.ball.x - player.x) * 0.2;
+            targetY += (state.ball.y - player.y) * 0.2;
+          }
+          if (wide && player.role !== "GOL") targetY += flankOffset * 0.45;
+        }
+        player.targetX = clamp(targetX, 35, FIELD.width - 35);
+        player.targetY = clamp(targetY, 42, FIELD.height - 42);
+      }
+    }
+  }
+  function movePlayers(delta) {
+    const smoothing = Math.min(1, delta * 2.5);
+    for (const team of state.teams) for (const player of team.players) {
+      player.x += (player.targetX - player.x) * smoothing;
+      player.y += (player.targetY - player.y) * smoothing;
+    }
+    const owner = findPlayer(state.ball.ownerId)?.player;
+    if (owner && state.ball.flight) {
+      const flight = state.ball.flight;
+      flight.progress = Math.min(1, flight.progress + delta / flight.duration);
+      const eased = flight.progress * flight.progress * (3 - 2 * flight.progress);
+      state.ball.x = flight.fromX + (owner.x - flight.fromX) * eased;
+      state.ball.y = flight.fromY + (owner.y - flight.fromY) * eased;
+      if (flight.progress >= 1) state.ball.flight = null;
+    } else if (owner) {
+      state.ball.x = owner.x;
+      state.ball.y = owner.y;
+    }
+  }
+  function advance(deltaSeconds = 0.25) {
+    const delta = Number(deltaSeconds);
+    if (!Number.isFinite(delta) || delta < 0) throw new Error("O avanço do relógio precisa ser um número não negativo.");
+    if (state.status !== "playing" || state.paused || delta === 0) return getState();
+    let remaining = Math.min(delta, 90);
+    while (remaining > 0 && state.status === "playing") {
+      const untilAction = Math.max(0.01, nextActionAt - state.elapsedSeconds);
+      const step = Math.min(0.25, remaining, untilAction, 90 - state.elapsedSeconds);
+      if (step <= 0) break;
+      state.elapsedSeconds += step;
+      remaining -= step;
+      state.minute = Math.min(90, Math.floor(state.elapsedSeconds));
+      if (state.elapsedSeconds + 1e-9 >= nextActionAt) performBallAction();
+      updateTargets();
+      movePlayers(step);
+      if (state.elapsedSeconds >= 90) {
+        state.status = "finished"; state.minute = 90;
+        state.events.push({ minute: 90, type: "full-time", teamId: null, description: "Fim do tempo regulamentar." });
+      }
+    }
+    return getState();
+  }
+  function getState() { return cloneState(state); }
+  function setPaused(paused) { state.paused = Boolean(paused); return getState(); }
+  function setTactics(teamId, changes = {}) {
+    const team = state.teams.find(item => item.id === String(teamId));
+    if (!team) throw new Error("Equipe não encontrada para aplicar as instruções táticas.");
+    for (const [key, allowed] of Object.entries(tacticValues)) {
+      if (Object.hasOwn(changes, key) && allowed.includes(changes[key])) team.tactics[key] = changes[key];
+    }
+    const coach = team.players.find(player => player.role === "MEI") ?? team.players[0];
+    addEvent("tactic", team, coach, team.name + " altera suas instruções táticas.");
+    return getState();
+  }
+  return Object.freeze({ advance, getState, setPaused, setTactics });
+}
+export const LIVE_MATCH_FIELD = FIELD;

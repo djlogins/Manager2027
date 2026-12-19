@@ -1,0 +1,176 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createLiveMatch, LIVE_MATCH_FIELD } from "../js/core/match-live-engine.js";
+
+const positions = ["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD"];
+function squad(prefix, overall = 70) {
+  return positions.map((position, index) => ({ id: prefix + "-" + index, name: prefix + " Jogador " + index, position, overall: overall + (index % 5), shirtNumber: index + 1 }));
+}
+function createFixture() {
+  return createLiveMatch({ match: { id: "fixture-1" }, homeTeam: { id: "home", name: "Mandante", players: squad("h", 72) }, awayTeam: { id: "away", name: "Visitante", players: squad("a", 68) }, seed: 42 });
+}
+test("cria partida com 22 jogadores autônomos e bola em campo", () => {
+  const state = createFixture().getState();
+  assert.equal(state.status, "playing");
+  assert.equal(state.teams.reduce((sum, team) => sum + team.players.length, 0), 22);
+  assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
+  assert.ok(state.ball.y >= 0 && state.ball.y <= LIVE_MATCH_FIELD.height);
+  assert.equal(state.events[0].type, "kickoff");
+});
+test("respeita a escalação e formação preparadas", () => {
+  const players = squad("h");
+  const engine = createLiveMatch({ match: { id: "fixture-2" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("a") }, homePreparation: { formation: "3-5-2", playerIds: players.map(player => player.id) } });
+  assert.equal(engine.getState().teams[0].formation, "3-5-2");
+});
+test("movimenta jogadores e mantém a posse vinculada a um jogador", () => {
+  const engine = createFixture(), before = engine.getState(), after = engine.advance(25);
+  assert.notDeepEqual(after.teams[0].players.map(player => [player.x, player.y]), before.teams[0].players.map(player => [player.x, player.y]));
+  assert.ok(after.events.some(event => event.type === "pass"));
+  assert.ok(after.teams.flatMap(team => team.players).some(player => player.id === after.ball.ownerId));
+});
+test("relógio avança até 90 minutos e encerra a partida", () => {
+  const engine = createFixture();
+  engine.advance(45);
+  assert.equal(engine.getState().minute, 45);
+  const finished = engine.advance(45);
+  assert.equal(finished.minute, 90);
+  assert.equal(finished.status, "finished");
+  assert.equal(finished.events.at(-1).type, "full-time");
+});
+test("pausa impede avanço e pode ser removida", () => {
+  const engine = createFixture();
+  engine.setPaused(true);
+  assert.equal(engine.advance(10).minute, 0);
+  engine.setPaused(false);
+  assert.equal(engine.advance(2).minute, 2);
+});
+test("rejeita equipes sem elenco suficiente e partida inválida", () => {
+  assert.throws(() => createLiveMatch({ match: { id: "x" }, homeTeam: { id: "a", players: [] }, awayTeam: { id: "b", players: squad("b") } }));
+  assert.throws(() => createLiveMatch({ match: { id: "x" }, homeTeam: { id: "a", players: squad("a") }, awayTeam: { id: "a", players: squad("b") } }));
+});
+
+test("IA produz ações de jogo coerentes e mantém a bola dentro do campo", () => {
+  const engine = createFixture();
+  const state = engine.advance(90);
+  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "shot", "goal", "save", "miss", "full-time"]);
+  assert.ok(state.events.length > 10);
+  assert.ok(state.events.every(event => allowed.has(event.type)));
+  assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
+  assert.ok(state.ball.y >= 0 && state.ball.y <= LIVE_MATCH_FIELD.height);
+});
+
+test("movimentação ocupa corredores laterais e ajusta o bloco sem posse", () => {
+  const players = squad("h");
+  const engine = createLiveMatch({
+    match: { id: "shape-test" },
+    homeTeam: { id: "home", players },
+    awayTeam: { id: "away", players: squad("a") },
+    homePreparation: { formation: "4-3-3", playerIds: players.map(player => player.id) },
+    seed: 2027
+  });
+  const initial = engine.getState();
+  const moving = engine.advance(8);
+  const all = moving.teams.flatMap(team => team.players);
+  assert.ok(all.some(player => Math.abs(player.targetY - player.baseY) > 20));
+  assert.ok(all.some(player => Math.abs(player.targetX - player.baseX) > 25));
+  assert.ok(moving.ball.x >= 35 && moving.ball.x <= LIVE_MATCH_FIELD.width - 35);
+  assert.ok(moving.ball.y >= 42 && moving.ball.y <= LIVE_MATCH_FIELD.height - 42);
+  assert.equal(initial.teams.length, 2);
+});
+
+test("goleiros permanecem protegendo a área e não interceptam passes", () => {
+  const engine = createFixture();
+  const before = engine.getState();
+  const keeperIds = before.teams.map(team => team.players.find(player => player.role === "GOL").id);
+  const after = engine.advance(90);
+  for (const team of after.teams) {
+    const keeper = team.players.find(player => player.role === "GOL");
+    assert.ok(Math.abs(keeper.x - keeper.baseX) < 35, "goleiro não deve avançar como jogador de linha");
+    assert.ok(Math.abs(keeper.y - LIVE_MATCH_FIELD.height / 2) < 40, "goleiro deve proteger o centro da meta");
+  }
+  const interceptions = after.events.filter(event => event.type === "turnover");
+  assert.ok(interceptions.every(event => !keeperIds.includes(event.playerId)), "goleiro não deve interceptar passes no campo");
+  assert.ok(after.events.filter(event => event.type === "tackle").every(event => !keeperIds.includes(event.playerId)), "goleiro não deve desarmar como jogador de linha");
+});
+
+test("bola percorre visualmente o trajeto entre quem passa e quem recebe", () => {
+  const engine = createFixture();
+  const initial = engine.getState();
+  const during = engine.advance(3.7);
+  assert.ok(during.ball.flight, "passe deve criar uma trajetória em andamento");
+  assert.notDeepEqual([during.ball.x, during.ball.y], [initial.ball.x, initial.ball.y]);
+  const moving = engine.advance(0.2);
+  assert.notDeepEqual([moving.ball.x, moving.ball.y], [during.ball.x, during.ball.y], "bola deve continuar avançando durante o passe");
+  assert.ok(moving.ball.flight.progress > during.ball.flight.progress);
+});
+test("bola acompanha o jogador após concluir o passe", () => {
+  const engine = createFixture();
+  engine.advance(3.5);
+  const arrived = engine.advance(1.2);
+  const carrier = arrived.teams.flatMap(team => team.players).find(player => player.id === arrived.ball.ownerId);
+  assert.equal(arrived.ball.flight, null);
+  assert.ok(Math.abs(arrived.ball.x - carrier.x) < 0.001);
+  assert.ok(Math.abs(arrived.ball.y - carrier.y) < 0.001);
+});
+
+test("placar registra gols e corresponde aos eventos de gol", () => {
+  let found = null;
+  for (let seed = 1; seed <= 80 && !found; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "goal-test-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players: squad("h", 88) },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a", 55) },
+      seed
+    });
+    const state = engine.advance(90);
+    if (state.events.some(event => event.type === "goal")) found = state;
+  }
+  assert.ok(found, "ao menos uma partida determinística de teste deve registrar gol");
+  const goals = found.events.filter(event => event.type === "goal");
+  const homeGoals = goals.filter(event => event.teamId === "home").length;
+  const awayGoals = goals.filter(event => event.teamId === "away").length;
+  assert.equal(found.score.home, homeGoals);
+  assert.equal(found.score.away, awayGoals);
+  assert.ok(goals.every(event => event.description.includes("GOOOOL!")));
+});
+
+test("partidas com elencos equilibrados produzem finalizações e gols em uma amostra de jogos", () => {
+  let totalShots = 0, totalGoals = 0;
+  for (let seed = 1; seed <= 24; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "balanced-goals-" + seed },
+      homeTeam: { id: "home", players: squad("h" + seed, 72) },
+      awayTeam: { id: "away", players: squad("a" + seed, 70) },
+      seed
+    });
+    const state = engine.advance(90);
+    totalShots += state.events.filter(event => event.type === "shot").length;
+    totalGoals += state.score.home + state.score.away;
+  }
+  assert.ok(totalShots >= 20, "a amostra deve gerar oportunidades de finalização");
+  assert.ok(totalGoals >= 3, "a amostra deve produzir gols sem tornar todos os chutes em gols");
+});
+
+
+test("comandos táticos do treinador são aplicados somente à equipe escolhida", () => {
+  const engine = createFixture();
+  const before = engine.getState();
+  const updated = engine.setTactics("home", { mentality: "attacking", pressing: "high", style: "direct", tempo: "fast" });
+  const home = updated.teams.find(team => team.id === "home");
+  const away = updated.teams.find(team => team.id === "away");
+  assert.equal(home.tactics.mentality, "attacking");
+  assert.equal(home.tactics.pressing, "high");
+  assert.equal(home.tactics.style, "direct");
+  assert.equal(home.tactics.tempo, "fast");
+  assert.deepEqual(away.tactics, before.teams.find(team => team.id === "away").tactics);
+  assert.ok(updated.events.some(event => event.type === "tactic" && event.teamId === "home"));
+});
+
+test("comando tático rejeita equipe inexistente e ignora valores não permitidos", () => {
+  const engine = createFixture();
+  assert.throws(() => engine.setTactics("unknown", { mentality: "attacking" }));
+  const state = engine.setTactics("home", { mentality: "impossivel", pressing: "high" });
+  const home = state.teams.find(team => team.id === "home");
+  assert.equal(home.tactics.mentality, "balanced");
+  assert.equal(home.tactics.pressing, "high");
+});

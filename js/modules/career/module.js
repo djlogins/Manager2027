@@ -1,0 +1,1163 @@
+import { competitions, getCompetitionById } from "../../data/competitions.js";
+import { footballContinents, getCountriesForContinent, getCountryById, getCompetitionsForCountry } from "../../data/football-geography.js";
+import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../../core/career-selection.js";
+import { getClubsForCompetition, getClubById } from "../../data/clubs.js";
+import { createCareerStorage } from "../../core/career-storage.js";
+import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
+import { createSeasonEngine } from "../../core/season-engine.js";
+import { simulateMatch } from "../../core/match-simulation.js";
+import { calculateTeamStrength } from "../../core/team-strength.js";
+import { playerMarketEngine } from "../../data/rosters/index.js";
+import { createPlayerMarketEngine } from "../../core/player-market-engine.js";
+import { createCareerMarket } from "../../core/career-market.js";
+import { createClubFinance } from "../../core/club-finance.js";
+import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
+import { renderCareerMarketPanel } from "./market-view.js";
+import { createCareerFinance } from "../../core/career-finance.js";
+import { renderCareerFinancePanel } from "./finance-view.js";
+import { renderMatchView } from "./match-view.js";
+import { createLiveMatch } from "../../core/match-live-engine.js";
+import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js";
+import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
+import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function formatCareerDate(value, options = { day: "2-digit", month: "long", year: "numeric" }) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? ""))) return "Data não definida";
+  return new Date(`${value}T12:00:00`).toLocaleDateString("pt-BR", options);
+}
+function formatCareerMoney(value) {
+  return Number.isFinite(Number(value)) ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(Number(value)) : "Não configurado";
+}
+
+export const careerModule = {
+  id: "career",
+  name: "Modo carreira",
+  version: "0.12.0",
+  init({ gameState }) {
+    const root = document.querySelector("#app");
+    if (!root) throw new Error("Área principal não encontrada.");
+    const storage = createCareerStorage();
+    let selectedCareerId = null;
+    let activeMarketCareerId = null;
+    let activeMarketEngine = null;
+    let activeCareerMarket = null;
+    let activeCareerFinance = null;
+    let activeCareerTime = null;
+    let navigationHandler = null;
+    let selectedContinentId = "";
+    let selectedCountryId = "";
+    let selectedCompetitionId = "";
+    let selectedClubId = "";
+    let currentView = "active";
+    let matchPreparationDraft = null;
+    let matchPreparationSelectedPlayerId = null;
+    let activeLiveMatchEngine = null;
+    let activeLiveMatchData = null;
+    let liveMatchController = null;
+
+    function activateCareerWorld(career) {
+      if (!career) return null;
+      let savedCareer = career;
+      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState || !savedCareer.currentDate || !Array.isArray(savedCareer.dayHistory)) {
+        // Migração segura: carreiras antigas recebem uma fotografia única ao serem abertas.
+        savedCareer = {
+          ...savedCareer,
+          worldVersion: 1,
+          rosterSnapshotAt: savedCareer.createdAt ?? new Date().toISOString(),
+          playerMarketState: savedCareer.playerMarketState ?? playerMarketEngine.exportState(),
+          clubFinanceState: savedCareer.clubFinanceState ?? createClubFinance(getClubFinanceProfile(savedCareer.clubId) ?? { clubId: savedCareer.clubId }).exportState(),
+          currentDate: savedCareer.currentDate ?? getCompetitionById(savedCareer.competitionId)?.startDate ?? `${savedCareer.season ?? 2027}-01-01`,
+          dayHistory: Array.isArray(savedCareer.dayHistory) ? savedCareer.dayHistory : [],
+          playerAvailability: savedCareer.playerAvailability && typeof savedCareer.playerAvailability === "object" ? savedCareer.playerAvailability : {}
+        };
+        const migrated = storage.save(savedCareer);
+        if (migrated.ok) savedCareer = migrated.career;
+      }
+      if (activeMarketCareerId !== savedCareer.id || !activeCareerMarket) {
+        activeCareerMarket = createCareerMarket({
+          career: savedCareer,
+          storage,
+          baseMarketEngine: playerMarketEngine
+        });
+        activeMarketEngine = activeCareerMarket.getEngine();
+        activeMarketCareerId = savedCareer.id;
+      }
+      if (!activeCareerFinance || activeCareerFinance.getCareer().id !== savedCareer.id) {
+        activeCareerFinance = createCareerFinance({ career: savedCareer, storage });
+      } else {
+        activeCareerFinance.refreshCareer(savedCareer);
+      }
+      if (!activeCareerTime || activeCareerTime.getCareer().id !== savedCareer.id) {
+        activeCareerTime = createCareerTime({
+          career: savedCareer,
+          storage,
+          getMatches: () => {
+            const latest = storage.get(savedCareer.id) ?? savedCareer;
+            return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
+          }
+        });
+      }
+      return savedCareer;
+    }
+
+
+    function getCareerAvailability(career, matchDate) {
+      const players = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+      return Object.fromEntries(players.map(player => [player.id, getCareerPlayerAvailability(career, player.id, matchDate)]).filter(([, status]) => status));
+    }
+
+    function getMatchUnavailableStarters(career, matchId) {
+      if (!career) return [];
+      const match = createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId);
+      if (!match) return [];
+      const players = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+      const preparation = career.matchPreparations?.[matchId] ?? createMatchPreparation({ players: getAvailableMatchPlayers(players, career, match.date) });
+      return getUnavailableStartingPlayers(preparation, players, career, match.date);
+    }
+
+    function showUnavailableStartersDialog(matchId, unavailable) {
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.unavailableStartersDialog = "true";
+      const rows = unavailable.map(item => '<li class="match-unavailable-item"><strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.position) + ' • GER ' + escapeHtml(item.overall ?? "—") + '</span><small>' + (item.status === "injured" ? "LESÃO" : "SUSPENSÃO") + ' — ' + escapeHtml(item.reason) + '</small></li>').join("");
+      dialog.innerHTML = '<section class="career-time-dialog match-unavailable-dialog" role="dialog" aria-modal="true" aria-labelledby="match-unavailable-title"><p class="eyebrow">ATENÇÃO • ESCALAÇÃO</p><h3 id="match-unavailable-title">Titular(es) indisponível(is)</h3><p>Não é possível iniciar ou simular a partida enquanto houver jogador lesionado ou suspenso entre os 11 titulares.</p><ul class="match-unavailable-list">' + rows + '</ul><p>Faça a substituição manualmente no pré-jogo. Nenhum jogador será trocado automaticamente.</p><div class="career-time-actions"><button type="button" class="primary-button" data-go-match-preparation="' + escapeHtml(matchId) + '">Ir para a preparação</button></div></section>';
+      root.append(dialog);
+    }
+
+    function careerWorldSnapshot() {
+      return activeMarketEngine?.exportState() ?? playerMarketEngine.exportState();
+    }
+
+    function optionList(items, placeholder) {
+      return `<option value="">${escapeHtml(placeholder)}</option>` + items.map(item =>
+        `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`
+      ).join("");
+    }
+
+    function countryOptions(continentId) {
+      return getCountriesForContinent(continentId);
+    }
+
+    function playableCompetitionOptions(countryId) {
+      return getPlayableCompetitionsForCountry(countryId);
+    }
+
+    function clubOptions(competitionId) {
+      return getClubsForCompetition(competitionId);
+    }
+
+    function renderSavedCareers() {
+      const careers = storage.list();
+      return `<section class="system-panel" id="saved-careers-panel"><div class="section-heading"><h2>Minhas carreiras • 5 espaços</h2></div><div class="saved-career-list">${[1,2,3,4,5].map(slot => {
+        const career = careers.find(item => item.slot === slot);
+        if (!career) return `<article class="saved-career"><div><strong>Espaço ${slot} • Disponível</strong><p>Crie uma nova carreira neste espaço.</p></div><span class="career-muted">Vazio</span></article>`;
+        const competition = getCompetitionById(career.competitionId);
+        const club = getClubById(career.clubId);
+        return `<article class="saved-career"><div><strong>Espaço ${slot} • ${escapeHtml(career.managerName)}</strong><p>${escapeHtml(club?.name ?? "Clube não encontrado")} • ${escapeHtml(competition?.shortName ?? "Competição")} 2027</p></div><button type="button" class="secondary-button" data-continue-career="${escapeHtml(career.id)}">Abrir</button><button type="button" class="secondary-button" data-delete-career="${escapeHtml(career.id)}">Apagar</button></article>`;
+      }).join("")}</div><p class="career-muted">Cada espaço guarda uma carreira independente neste aparelho.</p></section>`;
+    }
+
+    function render(view = currentView) {
+      if (view !== "career-live-match" && liveMatchController) { liveMatchController.dispose(); liveMatchController = null; }
+      currentView = view;
+      const currentCareer = selectedCareerId ? storage.get(selectedCareerId) : null;
+      const selectedCompetition = currentCareer ? getCompetitionById(currentCareer.competitionId) : null;
+      const selectedClub = currentCareer ? getClubById(currentCareer.clubId) : null;
+      const season = currentCareer ? createSeasonEngine(currentCareer.competitionId, currentCareer.matchResults ?? []) : null;
+      const groups = season?.getGroups() ?? [];
+      const standingsHtml = season ? groups.map(group => `
+        <div class="standings-group">
+          <h3>${escapeHtml(group.name)}</h3>
+          <div class="standings-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Clube</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th><th>Pts</th></tr></thead><tbody>
+            ${season.getStandings(group.id).map((row, index) => `<tr class="${row.clubId === currentCareer.clubId ? "user-club" : ""}"><td>${index + 1}</td><td>${escapeHtml(row.clubName)}</td><td>${row.played}</td><td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td><td>${row.goalDifference}</td><td><strong>${row.points}</strong></td></tr>`).join("")}
+          </tbody></table></div>
+        </div>`).join("") : "";
+      const fixtureGroups = season ? [...new Set(season.getFixtures().map(match => match.round))].map(round => ({
+        round,
+        matches: season.getFixtures().filter(match => match.round === round)
+      })) : [];
+      const savedResultById = new Map((currentCareer?.matchResults ?? []).map(result => [result.matchId, result]));
+      const resultForm = (match, result = null) => `<details class="match-entry"><summary>${result ? "Editar placar" : "Registrar placar"}</summary><form class="match-result-form" data-match-result="${escapeHtml(match.id)}"><label>Placar da partida</label><div class="score-inputs"><input name="homeGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Gols do mandante" value="${result?.homeGoals ?? match.homeGoals ?? ""}" required><span>x</span><input name="awayGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Gols do visitante" value="${result?.awayGoals ?? match.awayGoals ?? ""}" required></div><details><summary>Pênaltis (somente em caso de empate)</summary><div class="score-inputs"><input name="homePenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Pênaltis do mandante" value="${result?.homePenalties ?? ""}"><span>x</span><input name="awayPenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Pênaltis do visitante" value="${result?.awayPenalties ?? ""}"></div></details><details><summary>Cartões da partida (opcional)</summary><div class="score-inputs"><label>Amarelos casa<input name="homeYellowCards" type="number" min="0" max="30" value="${result?.homeYellowCards ?? 0}"></label><label>Amarelos fora<input name="awayYellowCards" type="number" min="0" max="30" value="${result?.awayYellowCards ?? 0}"></label><label>Vermelhos casa<input name="homeRedCards" type="number" min="0" max="10" value="${result?.homeRedCards ?? 0}"></label><label>Vermelhos fora<input name="awayRedCards" type="number" min="0" max="10" value="${result?.awayRedCards ?? 0}"></label></div></details><button class="secondary-button" type="submit">${result ? "Atualizar resultado" : "Salvar resultado"}</button></form></details>`;
+      const fixtureHtml = fixtureGroups.map(group => {
+        const firstMatch = group.matches[0];
+        const dateLabel = firstMatch?.date
+          ? new Date(`${firstMatch.date}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
+          : "";
+        return `<div class="fixture-round"><h3>Rodada ${group.round} ${dateLabel ? `• ${dateLabel}` : ""}</h3>${group.matches.map(match => {
+          const home = getClubById(match.home)?.name ?? match.home;
+          const away = getClubById(match.away)?.name ?? match.away;
+          const result = savedResultById.get(match.id) ?? null;
+          const eventsHtml = result?.simulation?.events?.length
+            ? `<details class="match-events"><summary>Ver lances da partida</summary><ol>${result.simulation.events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("")}</ol><p class="career-muted">Finalizações: ${result.simulation.stats.homeShots} x ${result.simulation.stats.awayShots} • No alvo: ${result.simulation.stats.homeShotsOnTarget} x ${result.simulation.stats.awayShotsOnTarget}</p><p class="career-muted">Força dos elencos: ${result.simulation.teamStrengths?.home?.strength ?? "—"} x ${result.simulation.teamStrengths?.away?.strength ?? "—"} • Base: melhores 11 disponíveis; jogadores sem nota usam referência provisória 70.</p></details>`
+            : "";
+          const simulateLabel = result?.simulation ? "Simular novamente" : result ? "Gerar simulação (substitui placar)" : "Simular partida";
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${eventsHtml}<button type="button" class="secondary-button simulate-match-button" data-simulate-match="${escapeHtml(match.id)}">${simulateLabel}</button>${resultForm(match, result)}`;
+        }).join("")}</div>`;
+      }).join("");
+      const progress = season?.getProgress() ?? null;
+      const progressHtml = progress ? progress.phases.map(phase => {
+        const stateLabel = phase.state === "completed" ? "Concluída" : phase.state === "in-progress" ? "Em andamento" : phase.state === "awaiting-tiebreak" ? "Aguardando desempate" : phase.matches.length ? "Programada" : "Aguardando fase anterior";
+        const matches = phase.matches.map(match => {
+          const home = getClubById(match.home)?.name ?? match.home;
+          const away = getClubById(match.away)?.name ?? match.away;
+          const result = savedResultById.get(match.id);
+          const score = result && Number.isInteger(result.homeGoals) && Number.isInteger(result.awayGoals)
+            ? `${result.homeGoals} x ${result.awayGoals}${Number.isInteger(result.homePenalties) ? ` (pênaltis ${result.homePenalties} x ${result.awayPenalties})` : ""}`
+            : "x";
+          const date = match.date ? new Date(`${match.date}T12:00:00`).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) : "";
+          return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${score}</strong><span>${escapeHtml(away)}</span></div>${resultForm(match, result)}<small class="career-muted">${date ? `Data simulada: ${date}` : ""}${match.round ? ` • Rodada ${match.round}` : ""}${match.leg ? ` • Jogo ${match.leg}` : ""}</small>`;
+        }).join("");
+        const groupXTable = phase.standings ? `<div class="standings-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Clube</th><th>J</th><th>Pts</th></tr></thead><tbody>${phase.standings.map((row,index)=>`<tr><td>${index+1}</td><td>${escapeHtml(getClubById(row.clubId)?.name??row.clubName)}</td><td>${row.played}</td><td><strong>${row.points}</strong></td></tr>`).join("")}</tbody></table></div>` : "";
+        const champion = phase.champion ? `<p class="career-muted">Campeão: <strong>${escapeHtml(getClubById(phase.champion)?.name??phase.champion)}</strong></p>` : "";
+        return `<div class="fixture-round"><h3>${escapeHtml(phase.name)} <small>• ${stateLabel}</small></h3>${matches || `<p class="career-muted">${escapeHtml(phase.note ?? "Os participantes serão definidos automaticamente quando a fase anterior terminar.")}</p>`}${groupXTable}${champion}</div>`;
+      }).join("") : "";
+      if (currentCareer && (!activeCareerFinance || activeCareerFinance.getCareer().id !== currentCareer.id)) activateCareerWorld(currentCareer);
+      const marketPanel = currentCareer && activeMarketEngine
+        ? renderCareerMarketPanel({
+            career: currentCareer,
+            engine: activeMarketEngine,
+            market: activeCareerMarket,
+            transactions: activeCareerMarket?.getTransactions() ?? [],
+            getClubName: clubId => getClubById(clubId)?.name ?? clubId
+          })
+        : "";
+      const financePanel = currentCareer && activeCareerFinance
+        ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
+        : "";
+
+      const careerDate = currentCareer && activeCareerTime ? activeCareerTime.getCurrentDate() : null;
+      const careerDateLabel = careerDate ? formatCareerDate(careerDate) : "Data não definida";
+      const nextMatch = currentCareer && activeCareerTime ? activeCareerTime.getNextMatch() : null;
+      const nextMatchDateLabel = nextMatch?.date ? formatCareerDate(nextMatch.date, { day: "2-digit", month: "long" }) : "";
+      const nextMatchHome = nextMatch ? (getClubById(nextMatch.home)?.name ?? nextMatch.home) : "";
+      const nextMatchAway = nextMatch ? (getClubById(nextMatch.away)?.name ?? nextMatch.away) : "";
+      const latestDaySummary = currentCareer && activeCareerTime ? activeCareerTime.getDayHistory().slice(-1)[0] : null;
+      const latestSummaryHtml = latestDaySummary && latestDaySummary.date === careerDate
+        ? `<section class="overview-news-card overview-day-summary"><p class="eyebrow">RESUMO DO DIA • ${escapeHtml(formatCareerDate(latestDaySummary.date))}</p><strong>Dia avançado com sucesso</strong><p>${latestDaySummary.eventCount ? `${latestDaySummary.eventCount} acontecimento(s) registrado(s).` : "Nenhum compromisso registrado neste dia."}</p>${(latestDaySummary.events ?? []).map(item => `<p class="career-muted">${escapeHtml(item.title)}${item.home && item.away ? `: ${escapeHtml(getClubById(item.home)?.name ?? item.home)} x ${escapeHtml(getClubById(item.away)?.name ?? item.away)}` : ""}${item.status === "awaiting-result" ? " • aguardando resultado" : ""}</p>`).join("")}</section>`
+        : "";
+      const clubRosterCount = currentCareer && activeMarketEngine ? activeMarketEngine.getClubRoster(currentCareer.clubId).filter(player => player.currentClubId === currentCareer.clubId && player.rosterRole !== "owner").length : null;
+      const financeOverview = currentCareer && activeCareerFinance ? activeCareerFinance.getSummary() : null;
+      const standingsRows = season ? groups.flatMap(group => season.getStandings(group.id)) : [];
+      const clubStandingIndex = standingsRows.findIndex(row => row.clubId === currentCareer?.clubId);
+      const clubStanding = clubStandingIndex >= 0 ? standingsRows[clubStandingIndex] : null;
+      const allCareerMatches = season ? season.getAvailableMatches() : [];
+      const pendingTodayMatches = careerDate ? allCareerMatches.filter(match => match.date === careerDate && match.status !== "played") : [];
+      const upcomingAgenda = season && careerDate ? allCareerMatches.filter(match => (match.home === currentCareer.clubId || match.away === currentCareer.clubId) && match.status !== "played" && match.date > careerDate && match.date <= addCalendarDays(careerDate, 7)).slice(0, 5) : [];
+      const clubForm = clubId => allCareerMatches
+        .filter(match => (match.home === clubId || match.away === clubId) && savedResultById.has(match.id))
+        .map(match => {
+          const result = savedResultById.get(match.id);
+          const isHome = match.home === clubId;
+          const goalsFor = isHome ? result.homeGoals : result.awayGoals;
+          const goalsAgainst = isHome ? result.awayGoals : result.homeGoals;
+          return { date: match.date ?? "", goalsFor, goalsAgainst, outcome: goalsFor > goalsAgainst ? "V" : goalsFor < goalsAgainst ? "D" : "E" };
+        })
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(-5);
+      const formHtml = clubId => {
+        const form = clubForm(clubId);
+        return form.length
+          ? form.map(item => `<span class="coach-form-result is-${item.outcome.toLowerCase()}" aria-label="${item.outcome === "V" ? "Vitória" : item.outcome === "E" ? "Empate" : "Derrota"}: ${item.goalsFor} a ${item.goalsAgainst}">${item.outcome}</span>`).join("")
+          : '<span class="coach-form-empty">Sem resultados</span>';
+      };
+      const clubPosition = clubId => {
+        const group = groups.find(item => item.clubIds.includes(clubId));
+        if (!group) return "";
+        const rows = season.getStandings(group.id);
+        const index = rows.findIndex(row => row.clubId === clubId);
+        return index < 0 ? "" : `${index + 1}º${group.id === "geral" ? "" : ` • Grupo ${group.name}`}`;
+      };
+      const nextOpponentId = nextMatch ? (nextMatch.home === currentCareer.clubId ? nextMatch.away : nextMatch.home) : null;
+      const nextMatchIsToday = Boolean(nextMatch && nextMatch.date === careerDate);
+      const nextMatchPhase = nextMatch
+        ? ({ "taça-guanabara": "Taça Guanabara", first: "Primeira fase", quartas: "Quartas de final", semifinal: "Semifinal", final: "Final", "taca-rio": "Taça Rio", "taca-rio-final": "Final da Taça Rio", "grupo-x": "Grupo X" }[nextMatch.phase] ?? nextMatch.phase ?? "")
+        : "";
+      const nextMatchHasTable = Boolean(nextMatch && ["first", "taça-guanabara"].includes(nextMatch.phase));
+      const positionDetails = nextMatchHasTable && groups.length
+        ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchHome)}: <strong>${escapeHtml(clubPosition(nextMatch.home) || "—")}</strong></span><span>${escapeHtml(nextMatchAway)}: <strong>${escapeHtml(clubPosition(nextMatch.away) || "—")}</strong></span></div>`
+        : nextMatch ? `<div class="coach-match-positions"><span>FASE: <strong>${escapeHtml(nextMatchPhase || "Fase eliminatória")}</strong></span></div>` : "";
+      const teamInitials = clubId => (getClubById(clubId)?.name ?? clubId).split(/\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase();
+      const clubStartingGer = (clubId, match) => {
+        const squad = activeMarketEngine?.getSelectablePlayers(clubId) ?? [];
+        if (!squad.length) return "—";
+        const isManagedClub = clubId === currentCareer.clubId;
+        const availablePlayers = isManagedClub
+          ? getAvailableMatchPlayers(squad, currentCareer, match.date)
+          : squad;
+        const savedPreparation = isManagedClub ? currentCareer.matchPreparations?.[match.id] : null;
+        const preparation = savedPreparation ?? createMatchPreparation({ players: availablePlayers });
+        const validation = validateMatchPreparation(preparation, availablePlayers);
+        if (!validation.ok || validation.players.length !== 11) return "—";
+        const total = validation.players.reduce((sum, player) => sum + Number(player.overall || 0), 0);
+        return Math.round(total / 11);
+      };
+      const homeStartingGer = nextMatch ? clubStartingGer(nextMatch.home, nextMatch) : "—";
+      const awayStartingGer = nextMatch ? clubStartingGer(nextMatch.away, nextMatch) : "—";
+      const centralCommandHtml = nextMatch
+        ? `<section class="coach-command-center" aria-label="Central do treinador">
+            <div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>${nextMatchIsToday ? "É DIA DE JOGO!" : "Próximo compromisso"}</h2></div><span class="coach-command-status ${nextMatchIsToday ? "is-matchday" : "is-upcoming"}">${nextMatchIsToday ? "DIA DE JOGO" : "PRÓXIMO JOGO"}</span></div>
+            <div class="coach-command-date"><span>DATA DE HOJE</span><strong>${escapeHtml(careerDateLabel)}</strong></div>
+            <div class="coach-command-match">
+              <p class="coach-command-competition">${escapeHtml(selectedCompetition?.name ?? "Competição")}${nextMatch.round ? ` • Rodada ${escapeHtml(nextMatch.round)}` : nextMatchPhase ? ` • ${escapeHtml(nextMatchPhase)}` : ""}${nextMatch.leg ? ` • Jogo ${escapeHtml(nextMatch.leg)}` : ""}</p>
+              <div class="coach-command-teams">
+                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchHome)}">${escapeHtml(teamInitials(nextMatch.home))}</span><strong>${escapeHtml(nextMatchHome)}</strong><small>${nextMatch.home === currentCareer.clubId ? "Seu clube • Mandante" : "Mandante"}</small><span class="coach-team-form">${formHtml(nextMatch.home)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(homeStartingGer)}</strong></span></div>
+                <div class="coach-command-vs">VS</div>
+                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchAway)}">${escapeHtml(teamInitials(nextMatch.away))}</span><strong>${escapeHtml(nextMatchAway)}</strong><small>${nextMatch.away === currentCareer.clubId ? "Seu clube • Visitante" : "Visitante"}</small><span class="coach-team-form">${formHtml(nextMatch.away)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(awayStartingGer)}</strong></span></div>
+              </div>
+              <div class="coach-command-match-meta"><span><small>DATA DA PARTIDA</small><strong>${escapeHtml(formatCareerDate(nextMatch.date))}</strong></span><span><small>COMPETIÇÃO / FASE</small><strong>${escapeHtml(nextMatchPhase || (nextMatch.round ? `Rodada ${nextMatch.round}` : "Fase a definir"))}</strong></span></div>
+              ${positionDetails}
+              <p class="coach-crest-note">Escudos oficiais serão adicionados à biblioteca visual dos clubes; os monogramas acima são identificadores provisórios.</p>
+            </div>
+            <div class="coach-command-actions">
+              ${nextMatchIsToday
+                ? `<p class="coach-matchday-notice">Sua equipe tem uma partida hoje. Prepare a escalação e entre em campo.</p><button type="button" class="primary-button" data-open-match-preparation="${escapeHtml(nextMatch.id)}">JOGAR PARTIDA</button><button type="button" class="secondary-button" data-central-simulate="${escapeHtml(nextMatch.id)}">SIMULAR PARTIDA</button><small class="coach-command-footnote">Abra a preparação da partida para conferir o campo e as escalações.</small>`
+                : `<button type="button" class="primary-button" data-advance-day>Avançar dia</button><button type="button" class="secondary-button" data-advance-until-match>Avançar até o dia do jogo</button>` }
+            </div>
+          </section>`
+        : `<section class="coach-command-center" aria-label="Central do treinador"><div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>Temporada em andamento</h2></div><span class="coach-command-status is-upcoming">SEM PARTIDA PENDENTE</span></div><div class="coach-command-date"><span>DATA DE HOJE</span><strong>${escapeHtml(careerDateLabel)}</strong></div><p class="coach-command-empty">Não há partidas futuras cadastradas para o seu clube nesta competição.</p><button type="button" class="primary-button" data-advance-day>Avançar dia</button></section>`;
+      const recentResults = [...(currentCareer?.matchResults ?? [])].filter(result => { const match = allCareerMatches.find(item => item.id === result.matchId); return match && (match.home === currentCareer.clubId || match.away === currentCareer.clubId); }).slice(-4).reverse();
+      const overviewNews = recentResults.length
+        ? recentResults.map(result => { const match = allCareerMatches.find(item => item.id === result.matchId); const home = match ? (getClubById(match.home)?.name ?? match.home) : "Mandante"; const away = match ? (getClubById(match.away)?.name ?? match.away) : "Visitante"; return `<li><strong>${escapeHtml(home)} ${result.homeGoals} x ${result.awayGoals} ${escapeHtml(away)}</strong><small>Resultado registrado na carreira</small></li>`; }).join("")
+        : latestDaySummary?.events?.length ? latestDaySummary.events.map(item => `<li><strong>${escapeHtml(item.title)}</strong><small>${item.home && item.away ? `${escapeHtml(getClubById(item.home)?.name ?? item.home)} x ${escapeHtml(getClubById(item.away)?.name ?? item.away)}` : "Evento registrado"}${item.status === "awaiting-result" ? " • aguardando resultado" : ""}</small></li>`).join("") : "<li><span>Não há notícias ou resultados registrados nesta carreira.</span></li>";
+      const overviewAgenda = upcomingAgenda.length ? upcomingAgenda.map(match => `<li><span><strong>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</strong><small>${escapeHtml(formatCareerDate(match.date, { day: "2-digit", month: "short" }))}</small></span></li>`).join("") : "<li><span>Não há outros compromissos confirmados nos próximos sete dias.</span></li>";
+
+      const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.tacaGuanabaraChampion ? `<p class="career-muted">Taça Guanabara: <strong>${escapeHtml(getClubById(progress.tacaGuanabaraChampion)?.name??progress.tacaGuanabaraChampion)}</strong>.</p>` : ""}${progress.tacaRioChampion ? `<p class="career-muted">Taça Rio: <strong>${escapeHtml(getClubById(progress.tacaRioChampion)?.name??progress.tacaRioChampion)}</strong>.</p>` : ""}${progress.champion ? `<p class="career-muted">Campeão estadual: <strong>${escapeHtml(getClubById(progress.champion)?.name??progress.champion)}</strong>.</p>` : ""}${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
+
+      const matchViewHtml = nextMatchIsToday && nextMatch ? renderMatchView({ match: nextMatch, competitionName: selectedCompetition?.name, homeClub: getClubById(nextMatch.home), awayClub: getClubById(nextMatch.away), homePlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.home) ?? [], awayPlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.away) ?? [], managedClubId: currentCareer.clubId, preparation: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationDraft.settings : currentCareer.matchPreparations?.[nextMatch.id] ?? null, availability: getCareerAvailability(currentCareer, nextMatch.date), selectedPlayerId: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationSelectedPlayerId : null }) : `<section class="season-panel"><p class="career-muted">Não há partida pendente para hoje. Volte à Central do Treinador para consultar o próximo compromisso.</p><button type="button" class="primary-button" data-route="career-dashboard">Voltar à central</button></section>`;
+
+      root.innerHTML = `
+        ${currentCareer ? "" : `
+        <section class="welcome-card">
+          <p class="eyebrow">MODO CARREIRA • TEMPORADA 2027</p>
+          <h1>${currentCareer ? "Sua jornada está criada." : "Comece sua trajetória."}</h1>
+          <p class="intro">${currentCareer
+            ? "Sua carreira foi salva neste aparelho. A temporada usa os regulamentos oficiais e um calendário próprio do Manager2027; elenco e partidas jogáveis serão desenvolvidos nas próximas etapas."
+            : "Escolha a competição, defina seu nome como treinador e assuma um dos clubes participantes."}</p>
+          <div class="status-row"><span class="status-dot"></span><span>Salvamento local neste aparelho</span></div>
+        </section>`}
+        ${currentCareer ? `
+          <section class="career-identity">
+            <div class="career-identity-mark">M</div>
+            <div class="career-identity-copy">
+              <p class="eyebrow">SUA CARREIRA • TEMPORADA 2027</p>
+              <h1>${escapeHtml(selectedClub?.name ?? "Clube não encontrado")}</h1>
+              <p>${escapeHtml(selectedCompetition?.name ?? "Competição não encontrada")} • Treinador: ${escapeHtml(currentCareer.managerName)}</p>
+            </div>
+          </section>
+          ${view === "career-live-match" ? (activeLiveMatchEngine && activeLiveMatchData ? renderLiveMatchScreen({ ...activeLiveMatchData, engine: activeLiveMatchEngine }) : `<section class="season-panel"><p class="career-muted">Não há partida ao vivo ativa.</p><button type="button" class="secondary-button" data-route="career-match">Voltar</button></section>`) : view === "career-match" ? matchViewHtml : view === "dashboard" || view === "active" ? `
+            <section class="career-dashboard-intro">
+              <p class="eyebrow">PAINEL DO CLUBE</p>
+              <h2>O que vamos fazer hoje?</h2>
+              <p>Gerencie seu time e acompanhe a temporada em áreas separadas.</p>
+            </section>
+            ${centralCommandHtml}
+            <section class="career-menu-grid" aria-label="14 áreas de gerenciamento da carreira">
+              <button class="career-menu-card" type="button" data-route="career-area-overview"><span>⌂</span><strong>VISÃO GERAL</strong><small>Resumo do clube e da temporada</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-squad"><span>♟</span><strong>MEU ELENCO</strong><small>Jogadores, posições e contratos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-tactics"><span>▤</span><strong>TÁTICAS E ESCALAÇÃO</strong><small>Formações, titulares e estratégias</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-training"><span>⚽</span><strong>TREINAMENTOS</strong><small>Preparação e evolução da equipe</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-calendar"><span>▦</span><strong>CALENDÁRIO</strong><small>Jogos e compromissos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-competitions"><span>🏆</span><strong>COMPETIÇÕES</strong><small>Tabelas, fases e resultados</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-market"><span>⇄</span><strong>MERCADO</strong><small>Contratações, vendas e empréstimos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-finance"><span>R$</span><strong>FINANÇAS</strong><small>Caixa, salários e orçamento</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-staff"><span>♜</span><strong>COMISSÃO TÉCNICA</strong><small>Profissionais e equipe de apoio</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-scouting"><span>⌕</span><strong>OBSERVAÇÃO E OLHEIROS</strong><small>Busca e avaliação de jogadores</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-youth"><span>★</span><strong>CATEGORIAS DE BASE</strong><small>Sub-20, Sub-17 e jovens talentos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-club"><span>🏟</span><strong>CLUBE</strong><small>Estádio, torcida e estrutura</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♛</span><strong>DIRETORIA</strong><small>Metas, cobranças e confiança</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-inbox"><span>✉</span><strong>CENTRAL DE MENSAGENS</strong><small>Notícias, propostas e comunicados</small></button>
+            </section>
+            <section class="career-settings-entry" aria-label="Configurações da carreira">
+              <p class="eyebrow">AJUSTES DA CARREIRA</p>
+              <button class="career-menu-card career-menu-card-settings" type="button" data-route="career-area-settings"><span>⚙</span><strong>CONFIGURAÇÕES</strong><small>Preferências e opções desta carreira</small></button>
+            </section>
+          ` : `
+            <section class="career-area-panel">
+              <div class="career-area-heading">
+                <button type="button" class="secondary-button" data-route="career-dashboard">← Painel da carreira</button>
+                <p class="eyebrow">ÁREA DO CLUBE</p>
+                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
+              </div>
+              ${view === "career-area-market" ? marketPanel : ""}
+              ${view === "career-area-finance" ? financePanel : ""}
+              ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
+              ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
+              ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
+              ${view === "career-area-squad" ? `<section class="season-panel"><p class="eyebrow">ELENCO</p><p>O painel de elenco será organizado na próxima etapa, com os jogadores da sua carreira e suas informações.</p><button type="button" class="secondary-button" data-route="career-area-market">Abrir gestão do elenco e mercado</button></section>` : ""}
+              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-inbox", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
+            </section>
+          `}
+        ` : `
+          <section class="system-panel" id="career-creation-panel">
+            <div class="section-heading"><p class="eyebrow">NOVA JORNADA</p><h2>Configurar carreira</h2></div>
+            <form id="career-form" class="career-form">
+              <div class="career-selection-step">
+                <span class="career-selection-number">01</span>
+                <div><label for="continent-choice">Continente</label>
+                <select id="continent-choice" name="continentId" required>${optionList(footballContinents, "Selecione o continente")}</select></div>
+              </div>
+              <div class="career-selection-step">
+                <span class="career-selection-number">02</span>
+                <div><label for="country-choice">País</label>
+                <select id="country-choice" name="countryId" required disabled>${optionList([], "Primeiro escolha o continente")}</select></div>
+              </div>
+              <div class="career-selection-step">
+                <span class="career-selection-number">03</span>
+                <div><label for="competition-choice">Competição jogável</label>
+                <select id="competition-choice" name="competitionId" required disabled>${optionList([], "Primeiro escolha o país")}</select></div>
+              </div>
+              <div class="career-selection-step">
+                <span class="career-selection-number">04</span>
+                <div><label for="club-choice">Clube participante</label>
+                <select id="club-choice" name="clubId" required disabled>${optionList([], "Primeiro escolha a competição")}</select></div>
+              </div>
+              <div class="competition-hint" id="competition-hint">Somente competições já implementadas e jogáveis podem iniciar uma carreira.</div>
+              <label for="manager-name">Nome do treinador</label>
+              <input id="manager-name" name="managerName" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="name" required>
+              <p class="career-muted">As opções seguem o catálogo mundial de futebol do Manager2027. Novas ligas e clubes serão liberados conforme forem implementados.</p>
+              <p class="career-error" id="career-error" role="alert"></p>
+              <button type="submit" class="primary-button">Criar minha carreira</button>
+            </form>
+          </section>`}
+        ${renderSavedCareers()}
+        ${currentCareer ? "" : ""}
+      `;
+
+      const creationPanel = root.querySelector("#career-creation-panel");
+      const activePanel = root.querySelector("#career-active-panel");
+      const savedPanel = root.querySelector("#saved-careers-panel");
+      if (creationPanel) creationPanel.hidden = view !== "create";
+      if (activePanel) activePanel.hidden = view !== "active";
+      if (savedPanel) savedPanel.hidden = view !== "load";
+
+      document.querySelectorAll("[data-route]").forEach(button => {
+        const active = button.dataset.route === "career-dashboard";
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-current", active ? "page" : "false");
+      });
+
+      const competitionSelect = root.querySelector("#competition-choice");
+      if (competitionSelect) updateCompetitionHint(competitionSelect.value);
+      if (view === "career-live-match" && activeLiveMatchEngine) liveMatchController = mountLiveMatchView(root, activeLiveMatchEngine, activeLiveMatchData?.managedTeamId);
+    }
+
+    function updateCompetitionHint(competitionId) {
+      const competition = getCompetitionById(competitionId);
+      const hint = root.querySelector("#competition-hint");
+      if (!hint) return;
+      if (!competition) {
+        hint.textContent = "Somente competições já implementadas e jogáveis podem iniciar uma carreira.";
+        return;
+      }
+      const startDate = competition.startDate
+        ? new Date(`${competition.startDate}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "long" })
+        : "data a definir";
+      hint.textContent = `${competition.participantCount} clubes • Início previsto: ${startDate} de ${competition.season}.`;
+    }
+
+    root.addEventListener("change", event => {
+      const target = event.target;
+      const preparationForm = target.closest?.("[data-match-preparation]");
+      if (preparationForm && target.name === "formation") {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const matchId = preparationForm.dataset.matchPreparation;
+        const data = new FormData(preparationForm);
+        const settings = {
+          formation: String(data.get("formation") ?? "4-3-3"),
+          playerIds: Array.from({ length: 11 }, (_, i) => String(data.get("player-" + i) ?? "")),
+          tactics: {
+            mentality: String(data.get("mentality") ?? "balanced"),
+            pressing: String(data.get("pressing") ?? "medium"),
+            style: String(data.get("style") ?? "balanced"),
+            tempo: String(data.get("tempo") ?? "normal"),
+            defensiveLine: String(data.get("defensiveLine") ?? "normal")
+          }
+        };
+        if (career) {
+          matchPreparationDraft = { matchId, settings };
+          matchPreparationSelectedPlayerId = null;
+          render("career-match");
+        }
+        return;
+      }
+      if (target.id === "continent-choice") {
+        selectedContinentId = target.value;
+        selectedCountryId = "";
+        selectedCompetitionId = "";
+        selectedClubId = "";
+        const countrySelect = root.querySelector("#country-choice");
+        const competitionSelect = root.querySelector("#competition-choice");
+        const clubSelect = root.querySelector("#club-choice");
+        countrySelect.innerHTML = optionList(countryOptions(selectedContinentId), "Selecione o país");
+        countrySelect.disabled = !selectedContinentId;
+        competitionSelect.innerHTML = optionList([], "Primeiro escolha o país");
+        competitionSelect.disabled = true;
+        clubSelect.innerHTML = optionList([], "Primeiro escolha a competição");
+        clubSelect.disabled = true;
+        updateCompetitionHint("");
+      } else if (target.id === "country-choice") {
+        selectedCountryId = target.value;
+        selectedCompetitionId = "";
+        selectedClubId = "";
+        const competitionSelect = root.querySelector("#competition-choice");
+        const clubSelect = root.querySelector("#club-choice");
+        const options = playableCompetitionOptions(selectedCountryId);
+        competitionSelect.innerHTML = optionList(options, options.length ? "Selecione a competição" : "Nenhuma competição jogável neste país");
+        competitionSelect.disabled = !options.length;
+        clubSelect.innerHTML = optionList([], "Primeiro escolha a competição");
+        clubSelect.disabled = true;
+        updateCompetitionHint("");
+      } else if (target.id === "competition-choice") {
+        selectedCompetitionId = target.value;
+        selectedClubId = "";
+        const clubSelect = root.querySelector("#club-choice");
+        const options = clubOptions(selectedCompetitionId);
+        clubSelect.innerHTML = optionList(options, "Selecione seu clube");
+        clubSelect.disabled = !options.length;
+        updateCompetitionHint(selectedCompetitionId);
+      } else if (target.id === "club-choice") {
+        selectedClubId = target.value;
+      }
+    });
+
+    root.addEventListener("submit", event => {
+      const form = event.target.closest("[data-match-preparation]");
+      if (!form) return;
+      event.preventDefault();
+
+      const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+      if (!career) return;
+
+      const matchId = form.dataset.matchPreparation;
+      const match = createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId);
+      if (!match || match.date !== career.currentDate || match.status === "played") {
+        window.alert("Esta partida não está disponível para início ao vivo hoje.");
+        return;
+      }
+
+      const data = new FormData(form);
+      const allPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+      const players = getAvailableMatchPlayers(allPlayers, career, career.currentDate);
+      const settings = {
+        formation: String(data.get("formation") ?? "4-3-3"),
+        playerIds: Array.from({ length: 11 }, (_, i) => String(data.get("player-" + i) ?? "")),
+        tactics: {
+          mentality: String(data.get("mentality") ?? "balanced"),
+          pressing: String(data.get("pressing") ?? "medium"),
+          style: String(data.get("style") ?? "balanced"),
+          tempo: String(data.get("tempo") ?? "normal"),
+          defensiveLine: String(data.get("defensiveLine") ?? "normal")
+        }
+      };
+
+      const check = validateMatchPreparation(settings, players);
+      if (!check.ok) {
+        window.alert(check.message);
+        return;
+      }
+
+      const unavailable = getUnavailableStartingPlayers(settings, allPlayers, career, match.date);
+      if (unavailable.length) {
+        showUnavailableStartersDialog(matchId, unavailable);
+        return;
+      }
+
+      const confirmedPreparation = { ...settings, confirmedAt: new Date().toISOString() };
+      const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+      const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+      let liveEngine;
+      try {
+        liveEngine = createLiveMatch({
+          match,
+          homeTeam: { id: match.home, name: getClubById(match.home)?.name ?? match.home, players: homePlayers },
+          awayTeam: { id: match.away, name: getClubById(match.away)?.name ?? match.away, players: awayPlayers },
+          homePreparation: match.home === career.clubId ? confirmedPreparation : null,
+          awayPreparation: match.away === career.clubId ? confirmedPreparation : null
+        });
+      } catch (error) {
+        window.alert(error instanceof Error ? error.message : "Não foi possível montar as equipes para a partida.");
+        return;
+      }
+
+      const saved = storage.save({
+        ...career,
+        matchPreparations: { ...(career.matchPreparations ?? {}), [matchId]: confirmedPreparation },
+        updatedAt: new Date().toISOString()
+      });
+      if (!saved.ok) {
+        window.alert("Não foi possível salvar sua preparação nesta carreira.");
+        return;
+      }
+
+      matchPreparationDraft = null;
+      matchPreparationSelectedPlayerId = null;
+      activeLiveMatchEngine = liveEngine;
+      activeLiveMatchData = {
+        match,
+        managedTeamId: career.clubId,
+        competitionName: getCompetitionById(career.competitionId)?.name,
+        homeClub: getClubById(match.home),
+        awayClub: getClubById(match.away)
+      };
+      gameState.setCareer(saved.career);
+      render("career-live-match");
+    });
+root.addEventListener("submit", event => {
+      if (event.target.id !== "career-form") return;
+      event.preventDefault();
+      const form = event.target;
+      const managerName = String(new FormData(form).get("managerName") ?? "").trim();
+      const formData = new FormData(form);
+      const continentId = String(formData.get("continentId") ?? "");
+      const countryId = String(formData.get("countryId") ?? "");
+      const competitionId = String(formData.get("competitionId") ?? "");
+      const clubId = String(formData.get("clubId") ?? "");
+      const competition = getCompetitionById(competitionId);
+      const club = getClubById(clubId);
+      const error = root.querySelector("#career-error");
+
+      if (managerName.length < 2) {
+        error.textContent = "Digite um nome de treinador com pelo menos 2 caracteres.";
+        return;
+      }
+      if (!isValidCareerSelection({ continentId, countryId, competitionId, clubId })) {
+        error.textContent = "Siga a sequência continente, país, competição e clube. Escolha apenas uma competição jogável e um participante cadastrado.";
+        return;
+      }
+
+      const career = {
+        id: globalThis.crypto?.randomUUID?.() ?? `career-${Date.now()}`,
+        managerName,
+        competitionId,
+        clubId,
+        season: 2027,
+        createdAt: new Date().toISOString(),
+        status: "created",
+        worldVersion: 1,
+        rosterSnapshotAt: new Date().toISOString(),
+        playerMarketState: playerMarketEngine.exportState(),
+        clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState(),
+        currentDate: competition.startDate ?? `${competition.season ?? 2027}-01-01`,
+        dayHistory: [],
+        playerAvailability: {}
+      };
+      const result = storage.save(career);
+      if (!result.ok) {
+        error.textContent = result.reason === "no-free-slot" ? "Os cinco espaços já estão ocupados. Apague uma carreira para liberar um espaço." : "Não foi possível salvar. Verifique o armazenamento do navegador e tente novamente.";
+        return;
+      }
+      selectedCareerId = result.career.id;
+      activeMarketCareerId = result.career.id;
+      activeCareerMarket = createCareerMarket({
+        career: result.career,
+        storage,
+        baseMarketEngine: playerMarketEngine
+      });
+      activeMarketEngine = activeCareerMarket.getEngine();
+      activeCareerFinance = createCareerFinance({ career: result.career, storage });
+      activeCareerTime = createCareerTime({
+        career: result.career,
+        storage,
+        getMatches: () => {
+          const latest = storage.get(result.career.id) ?? result.career;
+          return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
+        }
+      });
+      gameState.setCareer(result.career);
+      if (navigationHandler) navigationHandler("career-dashboard");
+      else render();
+    });
+
+
+    root.addEventListener("submit", event => {
+      const marketForm = event.target.closest("[data-market-operation]");
+      if (marketForm) {
+        event.preventDefault();
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career || !activeCareerMarket) return;
+        const data = new FormData(marketForm);
+        const operation = marketForm.dataset.marketOperation;
+        const playerId = String(data.get("playerId") ?? "");
+        const destinationClubId = String(data.get("destinationClubId") ?? career.clubId);
+        const date = String(data.get("date") ?? "");
+        const fee = Number(data.get("fee"));
+        const loanEndDate = String(data.get("loanEndDate") ?? "");
+        const player = activeMarketEngine?.getPlayer(playerId);
+        if (!player) { window.alert("Selecione um jogador válido."); return; }
+        const actionLabel = operation === "sell" ? "venda" : operation === "loan" ? "empréstimo" : "contratação";
+        const feeLabel = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(fee || 0);
+        if (!window.confirm(`Confirmar ${actionLabel} de ${player.name} por ${feeLabel}?`)) return;
+        let result;
+        if (operation === "buy") {
+          result = player.marketStatus === "free-agent"
+            ? activeCareerMarket.signFreeAgent(playerId, career.clubId, date, fee)
+            : activeCareerMarket.transfer(playerId, career.clubId, date, fee);
+        } else if (operation === "sell") {
+          result = activeCareerMarket.transfer(playerId, destinationClubId, date, fee);
+        } else if (operation === "loan") {
+          result = activeCareerMarket.loan(playerId, destinationClubId, date, loanEndDate, fee);
+        } else {
+          return;
+        }
+        if (!result.ok) {
+          const messages = {
+            "insufficient-balance": "O caixa do clube não é suficiente para esta negociação.",
+            "insufficient-transfer-budget": "O orçamento de transferências não comporta este valor.",
+            "invalid-fee": "Informe um valor válido para a negociação.",
+            "player-not-at-owning-club": "Este jogador não está disponível para empréstimo pelo seu clube.",
+            "not-free-agent": "Este jogador não está mais sem clube.",
+            "player-not-available": "Este jogador não está disponível para transferência.",
+            "storage-unavailable": "Não foi possível salvar a negociação neste aparelho."
+          };
+          window.alert(messages[result.reason] ?? "Não foi possível concluir a negociação. Confira os dados e tente novamente.");
+          return;
+        }
+        activeCareerFinance?.refreshCareer(result.career);
+        gameState.setCareer(result.career);
+        render();
+        window.alert("Negociação registrada e salva nesta carreira.");
+        return;
+      }
+      const monthForm = event.target.closest("[data-finance-process-month]");
+      if (monthForm) {
+        event.preventDefault();
+        const month = String(new FormData(monthForm).get("month") ?? "");
+        const result = activeCareerFinance?.processMonth(month);
+        if (!result?.ok) {
+          const message = result?.reason === "month-already-processed" ? "Este mês já foi processado nesta carreira." :
+            result?.reason === "insufficient-balance" ? "O caixa não comporta todas as despesas deste mês. Ajuste as finanças antes de tentar novamente." :
+            "Não foi possível processar o mês. Confira o período selecionado.";
+          window.alert(message);
+          return;
+        }
+        gameState.setCareer(result.career);
+        render();
+        return;
+      }
+      const financeForm = event.target.closest("[data-finance-contract]");
+      if (financeForm) {
+        event.preventDefault();
+        const data = new FormData(financeForm);
+        const playerId = String(data.get("playerId") ?? "");
+        const player = activeMarketEngine?.getPlayer(playerId);
+        if (!player || !activeCareerFinance) return;
+        const result = activeCareerFinance.registerContract({
+          playerId,
+          playerName: player.name,
+          monthlyWage: Number(data.get("monthlyWage")),
+          startDate: String(data.get("startDate") ?? "")
+        });
+        if (!result.ok) {
+          const message = result.reason === "wage-budget-exceeded" ? "Esse salário ultrapassa o limite mensal da folha." : result.reason === "active-contract-exists" ? "Este jogador já possui contrato cadastrado." : "Não foi possível registrar o contrato. Confira os dados e tente novamente.";
+          window.alert(message);
+          return;
+        }
+        gameState.setCareer(result.career);
+        render();
+        return;
+      }
+      const form = event.target.closest("[data-match-result]");
+      if (!form) return;
+      event.preventDefault();
+      const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+      if (!career) return;
+      const data = new FormData(form);
+      const season = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+      const payload = {
+        homeGoals: Number(data.get("homeGoals")),
+        awayGoals: Number(data.get("awayGoals")),
+        ...(data.get("homePenalties") !== "" ? { homePenalties: Number(data.get("homePenalties")) } : {}),
+        ...(data.get("awayPenalties") !== "" ? { awayPenalties: Number(data.get("awayPenalties")) } : {}),
+        homeYellowCards: Number(data.get("homeYellowCards") ?? 0),
+        awayYellowCards: Number(data.get("awayYellowCards") ?? 0),
+        homeRedCards: Number(data.get("homeRedCards") ?? 0),
+        awayRedCards: Number(data.get("awayRedCards") ?? 0)
+      };
+      const saved = season.recordMatchResult(form.dataset.matchResult, payload);
+      if (!saved.ok) {
+        window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : saved.reason === "penalties-not-allowed" ? "Pênaltis só podem ser registrados nas fases eliminatórias." : saved.reason === "dependent-results-exist" ? "Este placar não pode ser alterado porque já existem resultados registrados em fases posteriores. Para preservar a chave, conclua a competição sem alterar esta partida." : "Confira o placar e os dados informados.");
+        return;
+      }
+      const updatedCareer = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, updatedAt: new Date().toISOString() };
+      const persisted = storage.save(updatedCareer);
+      if (!persisted.ok) {
+        window.alert("Não foi possível salvar o resultado neste aparelho.");
+        return;
+      }
+      activeCareerFinance?.refreshCareer(persisted.career);
+      gameState.setCareer(persisted.career);
+      render();
+    });
+
+    function simulateCareerMatch(matchId) {
+      const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+      if (!career) return { ok: false, reason: "career-not-found" };
+      const activeSeason = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+      const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
+      if (!match || match.date !== career.currentDate || match.status === "played") return { ok: false, reason: "match-not-ready" };
+      const unavailable = getMatchUnavailableStarters(career, matchId);
+      if (unavailable.length) return { ok: false, reason: "unavailable-starters", unavailable };
+      activateCareerWorld(career);
+      const home = getClubById(match.home)?.name ?? match.home;
+      const away = getClubById(match.away)?.name ?? match.away;
+      const homeStrength = calculateTeamStrength(match.home, activeMarketEngine);
+      const awayStrength = calculateTeamStrength(match.away, activeMarketEngine);
+      const savedPreparation = career.matchPreparations?.[matchId] ?? null;
+      const homePreparation = match.home === career.clubId ? savedPreparation : null;
+      const awayPreparation = match.away === career.clubId ? savedPreparation : null;
+      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength }, homePreparation, awayPreparation });
+      if (!simulated.ok) return { ok: false, reason: "simulation-failed" };
+      const saved = activeSeason.recordMatchResult(matchId, simulated);
+      if (!saved.ok) return { ok: false, reason: saved.reason };
+      const updated = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
+      const persisted = storage.save(updated);
+      if (!persisted.ok) return { ok: false, reason: "storage-unavailable" };
+      activeCareerFinance?.refreshCareer(persisted.career);
+      gameState.setCareer(persisted.career);
+      return { ok: true, career: persisted.career, match, result: saved.result };
+    }
+
+    function showSimulationReport(match, result) {
+      const home = getClubById(match.home)?.name ?? match.home;
+      const away = getClubById(match.away)?.name ?? match.away;
+      const stats = result.simulation?.stats ?? {};
+      const events = (result.simulation?.events ?? []).filter(item => ["gol", "cartao-amarelo", "cartao-vermelho"].includes(item.type));
+      const eventHtml = events.length ? events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("") : "<li>Sem gols ou cartões registrados.</li>";
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.matchReportDialog = "true";
+      dialog.innerHTML = `<section class="career-time-dialog coach-match-report" role="dialog" aria-modal="true" aria-labelledby="match-report-title"><p class="eyebrow">APITO FINAL • SIMULAÇÃO CONCLUÍDA</p><h3 id="match-report-title">${escapeHtml(getCompetitionById(storage.get(selectedCareerId)?.competitionId)?.name ?? "Partida")}</h3><div class="coach-report-score"><span>${escapeHtml(home)}</span><strong>${result.homeGoals} x ${result.awayGoals}</strong><span>${escapeHtml(away)}</span></div><h4>Estatísticas da partida</h4><div class="coach-report-stats"><span>Finalizações <strong>${stats.homeShots ?? 0} x ${stats.awayShots ?? 0}</strong></span><span>Finalizações no alvo <strong>${stats.homeShotsOnTarget ?? 0} x ${stats.awayShotsOnTarget ?? 0}</strong></span><span>Escanteios <strong>${stats.homeCorners ?? 0} x ${stats.awayCorners ?? 0}</strong></span><span>Faltas <strong>${stats.homeFouls ?? 0} x ${stats.awayFouls ?? 0}</strong></span></div><h4>Principais acontecimentos</h4><ul class="overview-list">${eventHtml}</ul><button type="button" class="primary-button" data-close-match-report>Continuar</button></section>`;
+      root.append(dialog);
+    }
+
+    function showSimulationLoading(match) {
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.matchLoadingDialog = "true";
+      dialog.innerHTML = `<section class="career-time-dialog coach-simulation-loading" role="status" aria-live="polite"><span class="coach-loading-ball">⚽</span><p class="eyebrow">MOTOR DE PARTIDAS</p><h3>Simulando partida...</h3><p>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</p><div class="coach-loading-track"><span></span></div></section>`;
+      root.append(dialog);
+    }
+
+
+    root.addEventListener("click", event => {
+      if (event.target.closest("[data-live-match-pause]")) { liveMatchController?.togglePause(); return; }
+      if (event.target.closest("[data-live-match-exit]")) { render("career-match"); return; }
+      const startLiveMatchButton = event.target.closest("[data-start-live-match]");
+      if (startLiveMatchButton) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const matchId = startLiveMatchButton.dataset.startLiveMatch;
+        const match = career ? createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId) : null;
+        if (!career || !match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para início ao vivo hoje."); return; }
+        const unavailable = getMatchUnavailableStarters(career, matchId);
+        if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
+        const savedPreparation = career.matchPreparations?.[matchId];
+        if (!savedPreparation?.confirmedAt) { window.alert("Salve a preparação antes de iniciar a partida."); return; }
+        const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+        const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+        try {
+          activeLiveMatchEngine = createLiveMatch({
+            match,
+            homeTeam: { id: match.home, name: getClubById(match.home)?.name ?? match.home, players: homePlayers },
+            awayTeam: { id: match.away, name: getClubById(match.away)?.name ?? match.away, players: awayPlayers },
+            homePreparation: match.home === career.clubId ? savedPreparation : null,
+            awayPreparation: match.away === career.clubId ? savedPreparation : null
+          });
+          activeLiveMatchData = { match, competitionName: getCompetitionById(career.competitionId)?.name, homeClub: getClubById(match.home), awayClub: getClubById(match.away), managedTeamId: career.clubId };
+          render("career-live-match");
+        } catch (error) {
+          window.alert(error instanceof Error ? error.message : "Não foi possível montar as equipes para a partida.");
+        }
+        return;
+      }
+      const openPreparationButton = event.target.closest("[data-open-match-preparation]");
+      if (openPreparationButton) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const matchId = openPreparationButton.dataset.openMatchPreparation;
+        const unavailable = getMatchUnavailableStarters(career, matchId);
+        if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
+        render("career-match");
+        return;
+      }
+      const goPreparationButton = event.target.closest("[data-go-match-preparation]");
+      if (goPreparationButton) {
+        root.querySelector("[data-unavailable-starters-dialog]")?.remove();
+        render("career-match");
+        return;
+      }
+      const matchPlayerButton = event.target.closest("[data-match-player]");
+      if (matchPlayerButton) {
+        const form = matchPlayerButton.closest("[data-match-preparation]");
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!form || !career) return;
+        const matchId = form.dataset.matchPreparation;
+        const allPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+        const players = getAvailableMatchPlayers(allPlayers, career, career.currentDate);
+        const data = new FormData(form);
+        const settings = {
+          formation: String(data.get("formation") ?? "4-3-3"),
+          playerIds: Array.from({ length: 11 }, (_, i) => String(data.get("player-" + i) ?? "")),
+          tactics: {
+            mentality: String(data.get("mentality") ?? "balanced"),
+            pressing: String(data.get("pressing") ?? "medium"),
+            style: String(data.get("style") ?? "balanced"),
+            tempo: String(data.get("tempo") ?? "normal"),
+            defensiveLine: String(data.get("defensiveLine") ?? "normal")
+          }
+        };
+        const tappedId = matchPlayerButton.dataset.matchPlayer;
+        if (!matchPreparationSelectedPlayerId || matchPreparationSelectedPlayerId === tappedId) {
+          matchPreparationSelectedPlayerId = matchPreparationSelectedPlayerId === tappedId ? null : tappedId;
+          matchPreparationDraft = { matchId, settings };
+          render("career-match");
+          return;
+        }
+        const firstId = matchPreparationSelectedPlayerId;
+        const firstKnown = allPlayers.some(player => player.id === firstId);
+        const secondKnown = allPlayers.some(player => player.id === tappedId);
+        const firstUnavailableStarter = settings.playerIds.includes(firstId) && !players.some(player => player.id === firstId);
+        const secondUnavailableStarter = settings.playerIds.includes(tappedId) && !players.some(player => player.id === tappedId);
+        const firstIsAvailable = players.some(player => player.id === firstId) || firstUnavailableStarter;
+        const secondIsAvailable = players.some(player => player.id === tappedId) || secondUnavailableStarter;
+        if (!firstKnown || !secondKnown || !firstIsAvailable || !secondIsAvailable) {
+          matchPreparationSelectedPlayerId = tappedId;
+          matchPreparationDraft = { matchId, settings };
+          render("career-match");
+          return;
+        }
+        const firstStarter = settings.playerIds.includes(firstId);
+        const secondStarter = settings.playerIds.includes(tappedId);
+        if (!firstStarter && !secondStarter) {
+          matchPreparationSelectedPlayerId = tappedId;
+          matchPreparationDraft = { matchId, settings };
+          render("career-match");
+          return;
+        }
+        const updated = swapMatchPreparationPlayers(settings, firstId, tappedId);
+        const check = validateMatchPreparation(updated, allPlayers);
+        if (!check.ok) {
+          window.alert(check.message);
+          matchPreparationSelectedPlayerId = null;
+          return;
+        }
+        matchPreparationDraft = { matchId, settings: updated };
+        matchPreparationSelectedPlayerId = null;
+        render("career-match");
+        return;
+      }
+      const centralSimulateButton = event.target.closest("[data-central-simulate]");
+      if (centralSimulateButton) {
+        const matchId = centralSimulateButton.dataset.centralSimulate;
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const match = career ? createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId) : null;
+        if (!match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para simulação hoje."); return; }
+        const unavailable = getMatchUnavailableStarters(career, matchId);
+        if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
+        const dialog = document.createElement("div");
+        dialog.className = "career-time-backdrop";
+        dialog.dataset.centralSimulationConfirm = "true";
+        dialog.innerHTML = `<section class="career-time-dialog" role="dialog" aria-modal="true" aria-labelledby="central-sim-title"><p class="eyebrow">CONFIRMAÇÃO</p><h3 id="central-sim-title">Simular esta partida?</h3><p>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</p><p>A máquina calculará o placar, os acontecimentos e as estatísticas. O resultado será salvo nesta carreira.</p><div class="career-time-actions"><button type="button" class="secondary-button" data-cancel-central-sim>Cancelar</button><button type="button" class="primary-button" data-confirm-central-sim="${escapeHtml(matchId)}">Confirmar simulação</button></div></section>`;
+        root.append(dialog);
+        return;
+      }
+      if (event.target.closest("[data-cancel-central-sim]")) { root.querySelector("[data-central-simulation-confirm]")?.remove(); return; }
+      const confirmCentralSimulation = event.target.closest("[data-confirm-central-sim]");
+      if (confirmCentralSimulation) {
+        const matchId = confirmCentralSimulation.dataset.confirmCentralSim;
+        root.querySelector("[data-central-simulation-confirm]")?.remove();
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const match = career ? createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId) : null;
+        if (!match || match.date !== career.currentDate) { window.alert("A data da partida mudou. Confira o calendário."); return; }
+        const unavailable = getMatchUnavailableStarters(career, matchId);
+        if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
+        showSimulationLoading(match);
+        window.setTimeout(() => {
+          const outcome = simulateCareerMatch(matchId);
+          root.querySelector("[data-match-loading-dialog]")?.remove();
+          if (!outcome.ok) { if (outcome.reason === "unavailable-starters") { showUnavailableStartersDialog(matchId, outcome.unavailable); return; } window.alert(outcome.reason === "storage-unavailable" ? "A simulação terminou, mas não foi possível salvar o resultado." : "Não foi possível concluir a simulação."); return; }
+          render(currentView);
+          showSimulationReport(outcome.match, outcome.result);
+        }, 420);
+        return;
+      }
+      if (event.target.closest("[data-close-match-report]")) { root.querySelector("[data-match-report-dialog]")?.remove(); render(currentView); return; }
+      const advanceUntilButton = event.target.closest("[data-advance-until-match]");
+      if (advanceUntilButton && activeCareerTime) {
+        const preview = activeCareerTime.advanceUntilNextMatch();
+        if (preview.reason !== "confirmation-required") { window.alert(preview.reason === "no-upcoming-match" ? "Não há próximo jogo cadastrado." : "Não é possível avançar até o próximo jogo. Resolva primeiro qualquer partida pendente."); return; }
+        const match = preview.preview.match;
+        const dialog = document.createElement("div");
+        dialog.className = "career-time-backdrop";
+        dialog.dataset.advanceUntilDialog = "true";
+        dialog.innerHTML = `<section class="career-time-dialog" role="dialog" aria-modal="true" aria-labelledby="advance-until-title"><p class="eyebrow">CONFIRMAÇÃO DE AVANÇO</p><h3 id="advance-until-title">Avançar até o dia do jogo?</h3><p>Data atual: <strong>${escapeHtml(formatCareerDate(preview.preview.fromDate))}</strong>.</p><p>O calendário chegará a <strong>${escapeHtml(formatCareerDate(preview.preview.toDate))}</strong>.</p><p>Próxima partida: <strong>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</strong>.</p><p>Todos os dias serão registrados individualmente. Nenhum resultado será simulado durante o avanço.</p><div class="career-time-actions"><button type="button" class="secondary-button" data-cancel-advance-until>Cancelar</button><button type="button" class="primary-button" data-confirm-advance-until>Confirmar avanço</button></div></section>`;
+        root.append(dialog);
+        return;
+      }
+      if (event.target.closest("[data-cancel-advance-until]")) { root.querySelector("[data-advance-until-dialog]")?.remove(); return; }
+      if (event.target.closest("[data-confirm-advance-until]") && activeCareerTime) {
+        const result = activeCareerTime.advanceUntilNextMatch({ confirmed: true });
+        root.querySelector("[data-advance-until-dialog]")?.remove();
+        if (!result.ok) { window.alert(result.reason === "storage-unavailable" ? "Não foi possível salvar o avanço. A data não foi alterada." : "O calendário encontrou uma partida pendente. Nenhum dia foi avançado."); return; }
+        gameState.setCareer(result.career);
+        render(currentView);
+        return;
+      }
+
+      const advanceDayButton = event.target.closest("[data-advance-day]");
+      if (advanceDayButton && activeCareerTime) {
+        const preview = activeCareerTime.getDayPreview();
+        const eventsHtml = preview.events.length ? preview.events.map(item => `<li><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(getClubById(item.home)?.name ?? item.home)} x ${escapeHtml(getClubById(item.away)?.name ?? item.away)}</span><small>${item.round ? `Rodada ${escapeHtml(item.round)} • ` : ""}Resultado ainda não registrado</small></li>`).join("") : "<li><strong>Dia sem compromissos programados</strong><span>Nenhuma partida consta no calendário para esta data.</span></li>";
+        const dialog = document.createElement("div");
+        dialog.className = "career-time-backdrop";
+        dialog.dataset.careerTimeDialog = "true";
+        dialog.innerHTML = `<section class="career-time-dialog" role="dialog" aria-modal="true" aria-labelledby="career-time-title"><button type="button" class="career-time-close" data-time-cancel aria-label="Fechar">×</button><p class="eyebrow">CONFIRMAÇÃO DE AVANÇO</p><h3 id="career-time-title">Avançar um dia?</h3><p>Você está em <strong>${escapeHtml(formatCareerDate(preview.fromDate))}</strong>. A próxima data será <strong>${escapeHtml(formatCareerDate(preview.toDate))}</strong>.</p><h4>Acontecimentos previstos</h4><ul class="overview-list">${eventsHtml}</ul><p class="career-muted">Nenhum resultado será simulado automaticamente. Você poderá registrar ou simular partidas depois.</p><div class="career-time-actions"><button type="button" class="secondary-button" data-time-cancel>Cancelar</button><button type="button" class="primary-button" data-time-confirm>Confirmar avanço</button></div></section>`;
+        root.append(dialog);
+        dialog.querySelector("[data-time-cancel]")?.focus();
+        return;
+      }
+      if (event.target.closest("[data-time-cancel]")) { root.querySelector("[data-career-time-dialog]")?.remove(); return; }
+      if (event.target.closest("[data-time-confirm]") && activeCareerTime) {
+        const result = activeCareerTime.advanceDay({ confirmed: true });
+        root.querySelector("[data-career-time-dialog]")?.remove();
+        if (!result.ok) { window.alert(result.reason === "storage-unavailable" ? "Não foi possível salvar o avanço do dia neste aparelho. A data não foi alterada." : "Não foi possível avançar a data."); return; }
+        gameState.setCareer(result.career);
+        render(currentView);
+        return;
+      }
+      const terminateContract = event.target.closest("[data-finance-terminate]");
+      if (terminateContract && activeCareerFinance) {
+        const result = activeCareerFinance.terminateContract(terminateContract.dataset.financeTerminate, new Date().toISOString().slice(0, 10));
+        if (!result.ok) window.alert("Não foi possível encerrar este contrato.");
+        else { gameState.setCareer(result.career); render(); }
+        return;
+      }
+      const returnLoanButton = event.target.closest("[data-market-return-loan]");
+      if (returnLoanButton && activeCareerMarket) {
+        const player = activeMarketEngine?.getPlayer(returnLoanButton.dataset.marketReturnLoan);
+        if (!player || !window.confirm(`Registrar o retorno de ${player.name} ao seu clube?`)) return;
+        const result = activeCareerMarket.returnFromLoan(player.id, player.loanEndDate ?? "2027-12-31");
+        if (!result.ok) { window.alert("Não foi possível registrar o retorno do empréstimo."); return; }
+        activeCareerFinance?.refreshCareer(result.career);
+        gameState.setCareer(result.career);
+        render();
+        return;
+      }
+      const marketTab = event.target.closest("[data-career-market-tab]");
+      if (marketTab) {
+        const selectedTab = marketTab.dataset.careerMarketTab;
+        root.querySelectorAll("[data-career-market-tab]").forEach(button => {
+          const active = button.dataset.careerMarketTab === selectedTab;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+        root.querySelectorAll("[data-career-market-panel]").forEach(panel => {
+          panel.hidden = panel.dataset.careerMarketPanel !== selectedTab;
+        });
+        return;
+      }
+      const simulateButton = event.target.closest("[data-simulate-match]");
+      if (simulateButton) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const activeSeason = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+        const matchId = simulateButton.dataset.simulateMatch;
+        const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
+        if (!match) return;
+        if (match.home === career.clubId || match.away === career.clubId) {
+          const unavailable = getMatchUnavailableStarters(career, matchId);
+          if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
+        }
+        const previous = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        if (previous && !window.confirm("Esta ação vai substituir o resultado atual por uma nova simulação. Deseja continuar?")) return;
+        const home = getClubById(match.home)?.name ?? match.home;
+        const away = getClubById(match.away)?.name ?? match.away;
+        const careerWorld = activateCareerWorld(career);
+        const homeTeamStrength = calculateTeamStrength(match.home, activeMarketEngine);
+        const awayTeamStrength = calculateTeamStrength(match.away, activeMarketEngine);
+        const savedPreparation = career.matchPreparations?.[matchId] ?? null;
+        const homePreparation = match.home === career.clubId ? savedPreparation : null;
+        const awayPreparation = match.away === career.clubId ? savedPreparation : null;
+        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength }, homePreparation, awayPreparation });
+        if (!simulated.ok) {
+          window.alert("Não foi possível simular esta partida.");
+          return;
+        }
+        const saved = activeSeason.recordMatchResult(matchId, simulated);
+        if (!saved.ok) {
+          window.alert(saved.reason === "dependent-results-exist" ? "Esta partida não pode ser alterada porque já existem resultados registrados em fases posteriores." : "Não foi possível registrar o resultado da simulação.");
+          return;
+        }
+        const updatedCareer = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, updatedAt: new Date().toISOString() };
+        const persisted = storage.save(updatedCareer);
+        if (!persisted.ok) {
+          window.alert("A simulação foi concluída, mas não foi possível salvar o resultado neste aparelho.");
+          return;
+        }
+        activeCareerFinance?.refreshCareer(persisted.career);
+        gameState.setCareer(persisted.career);
+        render();
+        return;
+      }
+      const deleteButton = event.target.closest("[data-delete-career]");
+      if (deleteButton) {
+        const careerId = deleteButton.dataset.deleteCareer;
+        const career = storage.get(careerId);
+        if (career && window.confirm(`Apagar definitivamente a carreira de ${career.managerName}? Esta ação não pode ser desfeita.`)) {
+          if (!storage.remove(careerId)) {
+            window.alert("Não foi possível apagar esta carreira.");
+            return;
+          }
+          if (selectedCareerId === careerId) {
+            selectedCareerId = null;
+            activeMarketCareerId = null;
+            activeMarketEngine = null;
+            activeCareerMarket = null;
+            activeCareerFinance = null;
+            activeCareerTime = null;
+            gameState.setCareer(null);
+          }
+          render();
+        }
+        return;
+      }
+      const continueButton = event.target.closest("[data-continue-career]");
+      if (continueButton) {
+        const career = storage.get(continueButton.dataset.continueCareer);
+        if (career) {
+          const activatedCareer = activateCareerWorld(career);
+          selectedCareerId = activatedCareer.id;
+          gameState.setCareer(activatedCareer);
+          if (navigationHandler) navigationHandler("career-active");
+          else render();
+        }
+      }
+      if (event.target.closest("#new-career-button")) {
+        selectedCareerId = null;
+        activeMarketCareerId = null;
+        activeMarketEngine = null;
+        activeCareerMarket = null;
+        activeCareerFinance = null;
+        activeCareerTime = null;
+        if (navigationHandler) navigationHandler("career-new");
+        else renderCreate();
+      }
+    });
+
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeCareerTime = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
+    function renderSaved() { selectedCareerId = null; activeCareerTime = null; render("load"); }
+
+    return {
+      render,
+      renderCreate,
+      renderSaved,
+      setNavigationHandler(handler) { navigationHandler = handler; },
+      getCareerMarket() { return activeCareerMarket; },
+      getCareerTime() { return activeCareerTime; }
+    };
+  }
+};
