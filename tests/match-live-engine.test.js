@@ -133,3 +133,20 @@ test("placar registra gols e corresponde aos eventos de gol", () => {
   assert.equal(found.score.away, awayGoals);
   assert.ok(goals.every(event => event.description.includes("GOOOOL!")));
 });
+
+test("partidas com elencos equilibrados produzem finalizações e gols em uma amostra de jogos", () => {
+  let totalShots = 0, totalGoals = 0;
+  for (let seed = 1; seed <= 24; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "balanced-goals-" + seed },
+      homeTeam: { id: "home", players: squad("h" + seed, 72) },
+      awayTeam: { id: "away", players: squad("a" + seed, 70) },
+      seed
+    });
+    const state = engine.advance(90);
+    totalShots += state.events.filter(event => event.type === "shot").length;
+    totalGoals += state.score.home + state.score.away;
+  }
+  assert.ok(totalShots >= 20, "a amostra deve gerar oportunidades de finalização");
+  assert.ok(totalGoals >= 3, "a amostra deve produzir gols sem tornar todos os chutes em gols");
+});

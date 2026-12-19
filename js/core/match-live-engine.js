@@ -116,13 +116,13 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const pressure = nearestOpponent(team);
     const pressureDistance = pressure ? Math.hypot(pressure.x - carrier.x, pressure.y - carrier.y) : 999;
     const goalDistance = team.direction > 0 ? 950 - state.ball.x : state.ball.x - 50;
-    const shotChance = Math.max(0.04, Math.min(0.46, 0.07 + (260 - goalDistance) / 260 * 0.34 + (carrier.overall - 60) * 0.003));
-    if (goalDistance < 260 && random() < shotChance) {
+    const shotChance = Math.max(0.08, Math.min(0.62, 0.12 + (320 - goalDistance) / 320 * 0.42 + (carrier.overall - 60) * 0.003));
+    if (goalDistance < 320 && random() < shotChance) {
       const keeper = goalkeeper(opponent);
-      const onTargetChance = Math.max(0.28, Math.min(0.82, 0.48 + (carrier.overall - 65) * 0.006 - goalDistance * 0.00045));
+      const onTargetChance = Math.max(0.32, Math.min(0.88, 0.56 + (carrier.overall - 65) * 0.007 - goalDistance * 0.00035));
       addEvent("shot", team, carrier, carrier.name + " finaliza em direção ao gol!");
       if (random() < onTargetChance) {
-        const goalChance = Math.max(0.12, Math.min(0.62, 0.34 + (carrier.overall - keeper.overall) * 0.012 - goalDistance * 0.00022));
+        const goalChance = Math.max(0.18, Math.min(0.72, 0.40 + (carrier.overall - keeper.overall) * 0.015 - goalDistance * 0.00015));
         if (random() < goalChance) {
           state.score[team.side] += 1;
           state.ball.x = team.direction > 0 ? FIELD.width - 15 : 15;
