@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createLiveMatch, LIVE_MATCH_FIELD } from "../js/core/match-live-engine.js";
+
+const positions = ["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD"];
+function squad(prefix, overall = 70) {
+  return positions.map((position, index) => ({ id: prefix + "-" + index, name: prefix + " Jogador " + index, position, overall: overall + (index % 5), shirtNumber: index + 1 }));
+}
+function createFixture() {
+  return createLiveMatch({ match: { id: "fixture-1" }, homeTeam: { id: "home", name: "Mandante", players: squad("h", 72) }, awayTeam: { id: "away", name: "Visitante", players: squad("a", 68) }, seed: 42 });
+}
+test("cria partida com 22 jogadores autônomos e bola em campo", () => {
+  const state = createFixture().getState();
+  assert.equal(state.status, "playing");
+  assert.equal(state.teams.reduce((sum, team) => sum + team.players.length, 0), 22);
+  assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
+  assert.ok(state.ball.y >= 0 && state.ball.y <= LIVE_MATCH_FIELD.height);
+  assert.equal(state.events[0].type, "kickoff");
+});
+test("respeita a escalação e formação preparadas", () => {
+  const players = squad("h");
+  const engine = createLiveMatch({ match: { id: "fixture-2" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("a") }, homePreparation: { formation: "3-5-2", playerIds: players.map(player => player.id) } });
+  assert.equal(engine.getState().teams[0].formation, "3-5-2");
+});
+test("movimenta jogadores e circula a posse com eventos", () => {
+  const engine = createFixture(), before = engine.getState(), after = engine.advance(15);
+  assert.notDeepEqual(after.teams[0].players.map(player => [player.x, player.y]), before.teams[0].players.map(player => [player.x, player.y]));
+  assert.ok(after.events.some(event => event.type === "pass"));
+  assert.ok(after.events.some(event => event.type === "turnover"));
+});
+test("relógio avança até 90 minutos e encerra a partida", () => {
+  const engine = createFixture();
+  engine.advance(45);
+  assert.equal(engine.getState().minute, 45);
+  const finished = engine.advance(45);
+  assert.equal(finished.minute, 90);
+  assert.equal(finished.status, "finished");
+  assert.equal(finished.events.at(-1).type, "full-time");
+});
+test("pausa impede avanço e pode ser removida", () => {
+  const engine = createFixture();
+  engine.setPaused(true);
+  assert.equal(engine.advance(10).minute, 0);
+  engine.setPaused(false);
+  assert.equal(engine.advance(2).minute, 2);
+});
+test("rejeita equipes sem elenco suficiente e partida inválida", () => {
+  assert.throws(() => createLiveMatch({ match: { id: "x" }, homeTeam: { id: "a", players: [] }, awayTeam: { id: "b", players: squad("b") } }));
+  assert.throws(() => createLiveMatch({ match: { id: "x" }, homeTeam: { id: "a", players: squad("a") }, awayTeam: { id: "a", players: squad("b") } }));
+});
