@@ -75,19 +75,68 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     state.events.push({ minute: state.minute, type, teamId: team.id, playerId: player.id, description });
     if (state.events.length > MAX_EVENTS) state.events.shift();
   }
+  function nearestOpponent(team, x = state.ball.x, y = state.ball.y) {
+    const opponent = state.teams.find(item => item.id !== team.id);
+    if (!opponent) return null;
+    return opponent.players.reduce((best, player) =>
+      Math.hypot(player.x - x, player.y - y) < Math.hypot(best.x - x, best.y - y) ? player : best
+    , opponent.players[0]);
+  }
+  function goalkeeper(team) {
+    return team.players.find(player => player.role === "GOL") ?? team.players[0];
+  }
   function performBallAction() {
     const current = findPlayer(state.ball.ownerId);
     if (!current) return;
     actionCount += 1;
-    const turnover = actionCount % 4 === 0;
-    const receivingTeam = turnover ? state.teams.find(team => team.id !== current.team.id) : current.team;
-    const next = turnover
-      ? receivingTeam.players.reduce((best, player) => Math.hypot(player.x - state.ball.x, player.y - state.ball.y) < Math.hypot(best.x - state.ball.x, best.y - state.ball.y) ? player : best)
-      : chooseNextOwner(receivingTeam, current.player);
-    state.possession = receivingTeam.id;
-    state.ball.ownerId = next.id;
-    addEvent(turnover ? "turnover" : "pass", receivingTeam, next, turnover ? next.name + " recupera a bola para " + receivingTeam.name + "." : current.player.name + " toca para " + next.name + ".");
-    nextActionAt += 3.2 + random() * 2.2;
+    const carrier = current.player, team = current.team;
+    const opponent = state.teams.find(item => item.id !== team.id);
+    const pressure = nearestOpponent(team);
+    const pressureDistance = pressure ? Math.hypot(pressure.x - carrier.x, pressure.y - carrier.y) : 999;
+    const goalDistance = team.direction > 0 ? 950 - state.ball.x : state.ball.x - 50;
+    const shotChance = Math.max(0.04, Math.min(0.46, 0.07 + (260 - goalDistance) / 260 * 0.34 + (carrier.overall - 60) * 0.003));
+    if (goalDistance < 260 && random() < shotChance) {
+      const keeper = goalkeeper(opponent);
+      const onTargetChance = Math.max(0.28, Math.min(0.82, 0.48 + (carrier.overall - 65) * 0.006 - goalDistance * 0.00045));
+      addEvent("shot", team, carrier, carrier.name + " finaliza em direção ao gol!");
+      if (random() < onTargetChance) {
+        state.ball.ownerId = keeper.id;
+        state.possession = opponent.id;
+        addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
+      } else {
+        state.ball.ownerId = keeper.id;
+        state.possession = opponent.id;
+        addEvent("miss", opponent, keeper, "A finalização de " + carrier.name + " vai para fora.");
+      }
+      nextActionAt += 3.4 + random() * 2.4;
+      return;
+    }
+    if (pressure && pressureDistance < 105 && random() < 0.48) {
+      const dribbleChance = Math.max(0.2, Math.min(0.82, 0.48 + (carrier.overall - pressure.overall) * 0.009));
+      if (random() < dribbleChance) {
+        state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
+        addEvent("dribble", team, carrier, carrier.name + " dribla o marcador e avança.");
+      } else {
+        state.ball.ownerId = pressure.id;
+        state.possession = opponent.id;
+        addEvent("tackle", opponent, pressure, pressure.name + " desarma " + carrier.name + ".");
+      }
+      nextActionAt += 2.8 + random() * 2.1;
+      return;
+    }
+    const next = chooseNextOwner(team, carrier);
+    const receiverPressure = nearestOpponent(team, next.x, next.y);
+    const interceptionChance = Math.max(0.06, Math.min(0.34, 0.1 + (receiverPressure ? (125 - Math.hypot(receiverPressure.x - next.x, receiverPressure.y - next.y)) / 500 : 0)));
+    if (random() < interceptionChance) {
+      state.ball.ownerId = pressure?.id ?? goalkeeper(opponent).id;
+      state.possession = opponent.id;
+      addEvent("turnover", opponent, findPlayer(state.ball.ownerId).player, findPlayer(state.ball.ownerId).player.name + " intercepta o passe para " + next.name + ".");
+    } else {
+      state.ball.ownerId = next.id;
+      state.possession = team.id;
+      addEvent("pass", team, next, carrier.name + " toca para " + next.name + ".");
+    }
+    nextActionAt += 3.0 + random() * 2.4;
   }
   function updateTargets() {
     const owner = findPlayer(state.ball.ownerId);
@@ -102,9 +151,23 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         const support = player.role === "ATA" ? 0.24 : player.role === "MEI" ? 0.17 : 0.08;
         targetX += (state.ball.x - FIELD.width / 2) * support * team.direction;
         targetY += (state.ball.y - FIELD.height / 2) * support;
-      } else if (Math.hypot(player.x - state.ball.x, player.y - state.ball.y) < 260) {
-        targetX += (state.ball.x - player.x) * 0.28;
-        targetY += (state.ball.y - player.y) * 0.28;
+      } else {
+        const distanceToBall = Math.hypot(player.x - state.ball.x, player.y - state.ball.y);
+        if (distanceToBall < 310) {
+          const pressure = player.role === "DEF" || player.role === "MEI" ? 0.36 : 0.25;
+          targetX += (state.ball.x - player.x) * pressure;
+          targetY += (state.ball.y - player.y) * pressure;
+        } else {
+          const nearestAttacker = teamWithBall.players
+            .filter(attacker => attacker.id !== carrier.id)
+            .reduce((best, attacker) =>
+              Math.hypot(attacker.x - player.x, attacker.y - player.y) < Math.hypot(best.x - player.x, best.y - player.y) ? attacker : best
+            , teamWithBall.players[0]);
+          if (nearestAttacker) {
+            targetX += (nearestAttacker.x - player.x) * 0.08;
+            targetY += (nearestAttacker.y - player.y) * 0.08;
+          }
+        }
       }
       player.targetX = Math.max(35, Math.min(FIELD.width - 35, targetX));
       player.targetY = Math.max(45, Math.min(FIELD.height - 45, targetY));

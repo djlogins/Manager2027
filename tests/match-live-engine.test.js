@@ -48,3 +48,13 @@ test("rejeita equipes sem elenco suficiente e partida inválida", () => {
   assert.throws(() => createLiveMatch({ match: { id: "x" }, homeTeam: { id: "a", players: [] }, awayTeam: { id: "b", players: squad("b") } }));
   assert.throws(() => createLiveMatch({ match: { id: "x" }, homeTeam: { id: "a", players: squad("a") }, awayTeam: { id: "a", players: squad("b") } }));
 });
+
+test("IA produz ações de jogo coerentes e mantém a bola dentro do campo", () => {
+  const engine = createFixture();
+  const state = engine.advance(90);
+  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "shot", "save", "miss", "full-time"]);
+  assert.ok(state.events.length > 10);
+  assert.ok(state.events.every(event => allowed.has(event.type)));
+  assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
+  assert.ok(state.ball.y >= 0 && state.ball.y <= LIVE_MATCH_FIELD.height);
+});
