@@ -92,3 +92,23 @@ test("goleiros permanecem protegendo a área e não interceptam passes", () => {
   assert.ok(interceptions.every(event => !keeperIds.includes(event.playerId)), "goleiro não deve interceptar passes no campo");
   assert.ok(after.events.filter(event => event.type === "tackle").every(event => !keeperIds.includes(event.playerId)), "goleiro não deve desarmar como jogador de linha");
 });
+
+test("bola percorre visualmente o trajeto entre quem passa e quem recebe", () => {
+  const engine = createFixture();
+  const initial = engine.getState();
+  const during = engine.advance(3.7);
+  assert.ok(during.ball.flight, "passe deve criar uma trajetória em andamento");
+  assert.notDeepEqual([during.ball.x, during.ball.y], [initial.ball.x, initial.ball.y]);
+  const moving = engine.advance(0.2);
+  assert.notDeepEqual([moving.ball.x, moving.ball.y], [during.ball.x, during.ball.y], "bola deve continuar avançando durante o passe");
+  assert.ok(moving.ball.flight.progress > during.ball.flight.progress);
+});
+test("bola acompanha o jogador após concluir o passe", () => {
+  const engine = createFixture();
+  engine.advance(3.5);
+  const arrived = engine.advance(1.2);
+  const carrier = arrived.teams.flatMap(team => team.players).find(player => player.id === arrived.ball.ownerId);
+  assert.equal(arrived.ball.flight, null);
+  assert.ok(Math.abs(arrived.ball.x - carrier.x) < 0.001);
+  assert.ok(Math.abs(arrived.ball.y - carrier.y) < 0.001);
+});

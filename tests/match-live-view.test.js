@@ -23,6 +23,7 @@ test("tela ao vivo exibe campo, 22 jogadores, relógio e equipes", () => {
   assert.ok(!html.includes("M500 12V628"), "linha central longitudinal removida conforme solicitado");
   assert.match(html, /live-ball-base/);
   assert.match(html, /live-ball-mark/);
+  assert.match(html, /data-live-ball transform="translate\(/);
 });
 test("nomes de clubes são escapados na tela ao vivo", () => {
   const match = { id: "live-view-escape" };

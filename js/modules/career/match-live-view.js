@@ -59,7 +59,7 @@ export function mountLiveMatchView(root, engine) {
       const player = byId.get(node.getAttribute("data-live-label"));
       if (player) { node.setAttribute("x", player.x.toFixed(1)); node.setAttribute("y", (player.y + 4).toFixed(1)); }
     }
-    if (ball) { ball.setAttribute("cx", state.ball.x.toFixed(1)); ball.setAttribute("cy", state.ball.y.toFixed(1)); }
+    if (ball) ball.setAttribute("transform", "translate(" + state.ball.x.toFixed(1) + " " + state.ball.y.toFixed(1) + ")");
     const latest = state.events.slice(-6);
     const eventKey = latest.map(item => item.minute + ":" + item.type + ":" + item.description).join("|");
     if (eventList && eventKey !== lastEventKey) {
