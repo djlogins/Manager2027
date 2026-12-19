@@ -242,9 +242,10 @@ export const careerModule = {
       const nextMatchPhase = nextMatch
         ? ({ "taça-guanabara": "Taça Guanabara", first: "Primeira fase", quartas: "Quartas de final", semifinal: "Semifinal", final: "Final", "taca-rio": "Taça Rio", "taca-rio-final": "Final da Taça Rio", "grupo-x": "Grupo X" }[nextMatch.phase] ?? nextMatch.phase ?? "")
         : "";
-      const positionDetails = nextMatch && groups.length
+      const nextMatchHasTable = Boolean(nextMatch && ["first", "taça-guanabara"].includes(nextMatch.phase));
+      const positionDetails = nextMatchHasTable && groups.length
         ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchHome)}: <strong>${escapeHtml(clubPosition(nextMatch.home) || "—")}</strong></span><span>${escapeHtml(nextMatchAway)}: <strong>${escapeHtml(clubPosition(nextMatch.away) || "—")}</strong></span></div>`
-        : nextMatch ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchPhase || "Fase eliminatória")}</span></div>` : "";
+        : nextMatch ? `<div class="coach-match-positions"><span>FASE: <strong>${escapeHtml(nextMatchPhase || "Fase eliminatória")}</strong></span></div>` : "";
       const teamInitials = clubId => (getClubById(clubId)?.name ?? clubId).split(/\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase();
       const centralCommandHtml = nextMatch
         ? `<section class="coach-command-center" aria-label="Central do treinador">
