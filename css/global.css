@@ -347,4 +347,4 @@
 /* Bola com identidade visual própria na partida ao vivo */
 .live-ball{pointer-events:none;filter:drop-shadow(0 1px 2px #00150d99)}
 .live-ball-base{fill:#fff;stroke:#101b17;stroke-width:1.8}
-.live-ball-mark{fill:#17211d;stroke:#17211d;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.live-ball-mark{fill:#17211d;stroke:#17211d;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}.live-ball-base{filter:drop-shadow(0 1px 2px #00150d99)}

@@ -90,4 +90,5 @@ test("goleiros permanecem protegendo a área e não interceptam passes", () => {
   }
   const interceptions = after.events.filter(event => event.type === "turnover");
   assert.ok(interceptions.every(event => !keeperIds.includes(event.playerId)), "goleiro não deve interceptar passes no campo");
+  assert.ok(after.events.filter(event => event.type === "tackle").every(event => !keeperIds.includes(event.playerId)), "goleiro não deve desarmar como jogador de linha");
 });
