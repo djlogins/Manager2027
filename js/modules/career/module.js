@@ -277,6 +277,22 @@ export const careerModule = {
         ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchHome)}: <strong>${escapeHtml(clubPosition(nextMatch.home) || "—")}</strong></span><span>${escapeHtml(nextMatchAway)}: <strong>${escapeHtml(clubPosition(nextMatch.away) || "—")}</strong></span></div>`
         : nextMatch ? `<div class="coach-match-positions"><span>FASE: <strong>${escapeHtml(nextMatchPhase || "Fase eliminatória")}</strong></span></div>` : "";
       const teamInitials = clubId => (getClubById(clubId)?.name ?? clubId).split(/\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase();
+      const clubStartingGer = (clubId, match) => {
+        const squad = activeMarketEngine?.getSelectablePlayers(clubId) ?? [];
+        if (!squad.length) return "—";
+        const isManagedClub = clubId === currentCareer.clubId;
+        const availablePlayers = isManagedClub
+          ? getAvailableMatchPlayers(squad, currentCareer, match.date)
+          : squad;
+        const savedPreparation = isManagedClub ? currentCareer.matchPreparations?.[match.id] : null;
+        const preparation = savedPreparation ?? createMatchPreparation({ players: availablePlayers });
+        const validation = validateMatchPreparation(preparation, availablePlayers);
+        if (!validation.ok || validation.players.length !== 11) return "—";
+        const total = validation.players.reduce((sum, player) => sum + Number(player.overall || 0), 0);
+        return Math.round(total / 11);
+      };
+      const homeStartingGer = nextMatch ? clubStartingGer(nextMatch.home, nextMatch) : "—";
+      const awayStartingGer = nextMatch ? clubStartingGer(nextMatch.away, nextMatch) : "—";
       const centralCommandHtml = nextMatch
         ? `<section class="coach-command-center" aria-label="Central do treinador">
             <div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>${nextMatchIsToday ? "É DIA DE JOGO!" : "Próximo compromisso"}</h2></div><span class="coach-command-status ${nextMatchIsToday ? "is-matchday" : "is-upcoming"}">${nextMatchIsToday ? "DIA DE JOGO" : "PRÓXIMO JOGO"}</span></div>
@@ -284,9 +300,9 @@ export const careerModule = {
             <div class="coach-command-match">
               <p class="coach-command-competition">${escapeHtml(selectedCompetition?.name ?? "Competição")}${nextMatch.round ? ` • Rodada ${escapeHtml(nextMatch.round)}` : nextMatchPhase ? ` • ${escapeHtml(nextMatchPhase)}` : ""}${nextMatch.leg ? ` • Jogo ${escapeHtml(nextMatch.leg)}` : ""}</p>
               <div class="coach-command-teams">
-                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchHome)}">${escapeHtml(teamInitials(nextMatch.home))}</span><strong>${escapeHtml(nextMatchHome)}</strong><small>${nextMatch.home === currentCareer.clubId ? "Seu clube • Mandante" : "Mandante"}</small><span class="coach-team-form">${formHtml(nextMatch.home)}</span></div>
+                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchHome)}">${escapeHtml(teamInitials(nextMatch.home))}</span><strong>${escapeHtml(nextMatchHome)}</strong><small>${nextMatch.home === currentCareer.clubId ? "Seu clube • Mandante" : "Mandante"}</small><span class="coach-team-form">${formHtml(nextMatch.home)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(homeStartingGer)}</strong></span></div>
                 <div class="coach-command-vs">VS</div>
-                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchAway)}">${escapeHtml(teamInitials(nextMatch.away))}</span><strong>${escapeHtml(nextMatchAway)}</strong><small>${nextMatch.away === currentCareer.clubId ? "Seu clube • Visitante" : "Visitante"}</small><span class="coach-team-form">${formHtml(nextMatch.away)}</span></div>
+                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchAway)}">${escapeHtml(teamInitials(nextMatch.away))}</span><strong>${escapeHtml(nextMatchAway)}</strong><small>${nextMatch.away === currentCareer.clubId ? "Seu clube • Visitante" : "Visitante"}</small><span class="coach-team-form">${formHtml(nextMatch.away)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(awayStartingGer)}</strong></span></div>
               </div>
               <div class="coach-command-match-meta"><span><small>DATA DA PARTIDA</small><strong>${escapeHtml(formatCareerDate(nextMatch.date))}</strong></span><span><small>COMPETIÇÃO / FASE</small><strong>${escapeHtml(nextMatchPhase || (nextMatch.round ? `Rodada ${nextMatch.round}` : "Fase a definir"))}</strong></span></div>
               ${positionDetails}

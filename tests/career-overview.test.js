@@ -46,3 +46,11 @@ test("Central oferece simulação confirmada em dia de jogo e avanço até a pr�
   assert.ok(source.includes("data-advance-until-match"));
   assert.ok(source.includes("advanceUntilNextMatch({ confirmed: true })"));
 });
+
+test("Central do Treinador compara o GER médio dos 11 titulares dos dois clubes", () => {
+  assert.ok(source.includes("clubStartingGer"));
+  assert.ok(source.includes("homeStartingGer"));
+  assert.ok(source.includes("awayStartingGer"));
+  assert.equal(source.split("GER DOS 11 TITULARES").length - 1, 2);
+  assert.ok(source.includes("Math.round(total / 11)"));
+});

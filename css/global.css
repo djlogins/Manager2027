@@ -222,6 +222,7 @@
 .coach-command-team>small{color:#9eb3a7;font-size:9px}
 .coach-command-vs{align-self:center;padding-top:13px;color:#c9f36b;font-size:12px;font-weight:950;text-align:center}
 .coach-team-form{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;min-height:23px}
+.coach-team-ger{display:grid;justify-items:center;gap:2px;margin-top:2px;padding:6px 10px;border:1px solid #c9f36b45;border-radius:9px;background:#c9f36b0d;min-width:92px}.coach-team-ger small{color:#a8c0b2;font-size:8px;font-weight:900;letter-spacing:.05em}.coach-team-ger strong{color:#c9f36b;font-size:21px;font-weight:950;line-height:1.1}
 .coach-form-result{display:grid;place-items:center;width:21px;height:21px;border-radius:6px;color:#08140e;font-size:10px;font-weight:950}
 .coach-form-result.is-v{background:#8be0a4}
 .coach-form-result.is-e{background:#f4d477}
