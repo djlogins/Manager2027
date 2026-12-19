@@ -967,7 +967,14 @@ test("invalid squad and academy categories are rejected",()=>{
 
 
 test("ficha individual abre ao tocar no jogador e mostra dados existentes",()=>{
- const root=renderClubRoster("flamengo");
+ const root=createClubsRoot();
+ const controller=clubsModule.init();
+ controller.setNavigationHandler(route=>controller.render(root,route));
+ controller.render(root);
+ clickClubAction(root,"continent","south-america");
+ clickClubAction(root,"country","brazil");
+ clickClubAction(root,"competition","carioca-2027");
+ clickClubAction(root,"club","flamengo");
  const playerId="flamengo-rossi";
  const row={dataset:{playerId},closest:selector=>selector==="[data-player-id]"?row:null};
  root.listeners.click({target:row});
