@@ -983,5 +983,8 @@ test("ficha individual abre ao tocar no jogador e mostra dados existentes",()=>{
  assert.match(root.innerHTML,/Agustin Daniel Rossi/);
  assert.match(root.innerHTML,/Reflexos/);
  assert.match(root.innerHTML,/data-portrait-key="flamengo-rossi"/);
+ assert.match(root.innerHTML,/data-portrait-index="\\d+"/);
+ assert.match(root.innerHTML,/--portrait-x:/);
+ assert.match(root.innerHTML,/--portrait-y:/);
  assert.match(root.innerHTML,/preparado para receber sprites ou fotos/);
 });

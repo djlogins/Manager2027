@@ -96,7 +96,14 @@ export const clubsModule = {
 
     const attributeLabels = { pace:"Velocidade",shooting:"Finalização",passing:"Passe",dribbling:"Drible",defending:"Defesa",physical:"Físico",diving:"Defesas",handling:"Manejo",kicking:"Reposição",reflexes:"Reflexos",speed:"Agilidade",positioning:"Posicionamento" };
     const contractLabels = { confirmed:"Contrato confirmado",candidate:"Situação em avaliação",youth:"Jogador da base",departed:"Fora do clube","loaned-out":"Emprestado",free:"Sem contrato" };
-    function initials(name) { return String(name || "Jogador").trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase(); }
+    function portraitCoordinates(key) {
+      const value=String(key||"player");
+      let hash=2166136261;
+      for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}
+      const index=(hash>>>0)%16,column=index%4,row=Math.floor(index/4);
+      return {index,x:column*100/3,y:row*100/3};
+    }
+    function initials(name) { return String(name || "Jogador").trim().split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase(); }
     function renderAttributeGroup(title, entries) {
       if (!entries.length) return "";
       return `<section class="player-profile-attribute-group"><h4>${escapeHtml(title)}</h4><div>${entries.map(([label,value])=>`<span><small>${escapeHtml(label)}</small><strong>${value}</strong></span>`).join("")}</div></section>`;
@@ -116,7 +123,7 @@ export const clubsModule = {
       const statsHtml=stats?`<section class="player-profile-section"><h3>Estatísticas da temporada</h3><div class="player-profile-stats">${statFields.filter(([,k])=>Number.isFinite(stats[k])).map(([label,k])=>`<span><strong>${stats[k]}</strong><small>${label}</small></span>`).join("")}</div></section>`:"";
       return `<div class="player-profile-backdrop" data-player-modal-backdrop><section class="player-profile-modal" role="dialog" aria-modal="true" aria-labelledby="player-profile-name" tabindex="-1">
         <button type="button" class="player-profile-close" data-player-modal-close aria-label="Fechar ficha">×</button>
-        <header class="player-profile-header"><div class="player-profile-avatar" data-portrait-key="${escapeHtml(player.portraitKey||player.id)}" aria-label="Retrato ilustrativo de ${escapeHtml(player.name)}"><span>${escapeHtml(initials(player.name))}</span></div><div><p class="eyebrow">FICHA DO JOGADOR</p><h2 id="player-profile-name">${escapeHtml(player.name)}</h2><p>${escapeHtml(position)} • ${player.age??"Idade pendente"} anos</p><small>${escapeHtml(selectedClub?.name||"Clube não identificado")}</small></div></header>
+        <header class="player-profile-header"><div class="player-profile-avatar" data-portrait-key="${escapeHtml(player.portraitKey||player.id)}" data-portrait-index="${portraitCoordinates(player.portraitKey||player.id).index}" style="--portrait-x:${portraitCoordinates(player.portraitKey||player.id).x}%;--portrait-y:${portraitCoordinates(player.portraitKey||player.id).y}%" role="img" aria-label="Retrato ilustrado de ${escapeHtml(player.name)}"><span>${escapeHtml(initials(player.name))}</span></div><div><p class="eyebrow">FICHA DO JOGADOR</p><h2 id="player-profile-name">${escapeHtml(player.name)}</h2><p>${escapeHtml(position)} • ${player.age??"Idade pendente"} anos</p><small>${escapeHtml(selectedClub?.name||"Clube não identificado")}</small></div></header>
         <div class="player-profile-ratings"><span><strong>${Number.isInteger(player.overall)?player.overall:"—"}</strong><small>GERAL</small></span><span><strong>${Number.isInteger(player.potential)?player.potential:"—"}</strong><small>POTENCIAL</small></span><span><strong>${Number.isInteger(player.shirtNumber)?player.shirtNumber:"—"}</strong><small>CAMISA</small></span></div>
         <p class="player-profile-status">${escapeHtml(contractLabels[player.contractStatus]||"Vínculo em conferência")}</p>
         <section class="player-profile-section"><h3>Informações</h3><div class="player-profile-details"><span><small>Nome completo</small><strong>${escapeHtml(player.fullName||player.name)}</strong></span><span><small>Posição</small><strong>${escapeHtml(position)}</strong></span>${extra.map(([label,value])=>`<span><small>${escapeHtml(label)}</small><strong>${escapeHtml(value)}</strong></span>`).join("")}</div></section>

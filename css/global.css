@@ -146,7 +146,7 @@
 .player-profile-modal{position:relative;width:min(100%,520px);max-height:min(88dvh,760px);overflow:auto;padding:18px;border:1px solid #ffffff24;border-radius:19px;background:#10231d;color:#eef5f1;box-shadow:0 24px 70px #0009;outline:none}
 .player-profile-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff24;border-radius:50%;background:#0b1d17;color:#eef5f1;font-size:24px;cursor:pointer}
 .player-profile-header{display:flex;align-items:center;gap:14px;padding:8px 34px 14px 0}
-.player-profile-avatar{display:grid;place-items:center;flex:0 0 88px;width:88px;height:104px;overflow:hidden;border:1px solid #c9f36b55;border-radius:15px;background:linear-gradient(145deg,#285b45,#0b1d17);color:#c9f36b;font-size:27px;font-weight:900}
+.player-profile-avatar{display:grid;place-items:center;flex:0 0 88px;width:88px;height:104px;overflow:hidden;border:1px solid #c9f36b55;border-radius:15px;background-color:#285b45;background-image:url("../assets/player-portraits.svg");background-repeat:no-repeat;background-size:400% 400%;background-position:var(--portrait-x,0%) var(--portrait-y,0%);color:transparent;font-size:0;font-weight:900}
 .player-profile-header>div:last-child{min-width:0}
 .player-profile-header .eyebrow{margin:0 0 5px;color:#c9f36b;font-size:9px;font-weight:850;letter-spacing:.1em}
 .player-profile-header h2{margin:0;font-size:clamp(18px,5vw,24px);line-height:1.15}
