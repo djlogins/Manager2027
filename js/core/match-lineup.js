@@ -3,5 +3,17 @@ const FORMATION=[{role:"goalkeeper",x:180,y:472},{role:"defender",x:65,y:382},{r
 function roleOf(p){const pos=String(p?.position??"").toUpperCase();return Object.entries(ROLE_RULES).find(([,re])=>re.test(pos))?.[0]??"other";}
 function rate(p){const n=Number(p?.overall??p?.rating??0);return Number.isFinite(n)?n:0;}
 function shirt(p){const n=Number(p?.shirtNumber);return Number.isInteger(n)&&n>0?n:"—";}
-export function selectStartingLineup(players=[]){const pool=(Array.isArray(players)?players:[]).filter(p=>p&&p.selectable!==false&&p.selectionStatus!=="unavailable").sort((a,b)=>rate(b)-rate(a)||String(a.id).localeCompare(String(b.id)));const chosen=[];for(const [role,count] of [["goalkeeper",1],["defender",4],["midfielder",3],["forward",3]])chosen.push(...pool.filter(p=>roleOf(p)===role&&!chosen.some(x=>x.id===p.id)).slice(0,count));chosen.push(...pool.filter(p=>!chosen.some(x=>x.id===p.id)).slice(0,11-chosen.length));return chosen.slice(0,11).map((p,i)=>({id:p.id,name:p.name??p.fullName??"Jogador",position:p.position??"—",shirtNumber:shirt(p),overall:rate(p)||null,role:roleOf(p),...FORMATION[i]}));}
+export function selectStartingLineup(players=[]){
+ const pool=(Array.isArray(players)?players:[]).filter(p=>p&&p.selectable!==false&&p.selectionStatus!=="unavailable").sort((a,b)=>rate(b)-rate(a)||String(a.id).localeCompare(String(b.id)));
+ const assigned=new Map(),used=new Set();
+ for(const [role,count] of [["goalkeeper",1],["defender",4],["midfielder",3],["forward",3]]){
+  const slots=FORMATION.map((slot,index)=>({slot,index})).filter(item=>item.slot.role===role);
+  const picks=pool.filter(p=>roleOf(p)===role&&!used.has(p.id)).slice(0,count);
+  picks.forEach((player,index)=>{assigned.set(slots[index].index,player);used.add(player.id);});
+ }
+ const freeSlots=FORMATION.map((slot,index)=>index).filter(index=>!assigned.has(index));
+ const reserves=pool.filter(p=>!used.has(p.id));
+ reserves.slice(0,freeSlots.length).forEach((player,index)=>assigned.set(freeSlots[index],player));
+ return FORMATION.flatMap((slot,index)=>{const p=assigned.get(index);return p?[{id:p.id,name:p.name??p.fullName??"Jogador",position:p.position??"—",shirtNumber:shirt(p),overall:rate(p)||null,role:roleOf(p),...slot}]:[];});
+}
 export function createMatchLineups(homePlayers=[],awayPlayers=[]){return {home:selectStartingLineup(homePlayers),away:selectStartingLineup(awayPlayers).map(p=>({...p,y:520-p.y})),formation:"4-3-3"};}
