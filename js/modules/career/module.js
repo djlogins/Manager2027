@@ -212,11 +212,63 @@ export const careerModule = {
       const clubStanding = clubStandingIndex >= 0 ? standingsRows[clubStandingIndex] : null;
       const allCareerMatches = season ? season.getAvailableMatches() : [];
       const pendingTodayMatches = careerDate ? allCareerMatches.filter(match => match.date === careerDate && match.status !== "played") : [];
-      const upcomingAgenda = season && careerDate ? allCareerMatches.filter(match => match.status !== "played" && match.date > careerDate && match.date <= addCalendarDays(careerDate, 7)).slice(0, 5) : [];
-      const overviewNextMatchHtml = nextMatch
-        ? `<section class="overview-next-match"><div><p class="eyebrow">PRÓXIMO JOGO</p><strong>${escapeHtml(nextMatchDateLabel)}</strong></div><div class="overview-match-teams"><strong>${escapeHtml(nextMatchHome)}</strong><span>VS</span><strong>${escapeHtml(nextMatchAway)}</strong></div><small>${escapeHtml(selectedCompetition?.shortName ?? selectedCompetition?.name ?? "Competição")}${nextMatch.round ? ` • Rodada ${escapeHtml(nextMatch.round)}` : ""}</small></section>`
-        : `<section class="overview-next-match"><p class="eyebrow">PRÓXIMO JOGO</p><strong>Nenhuma partida pendente no calendário.</strong></section>`;
-      const recentResults = [...(currentCareer?.matchResults ?? [])].slice(-4).reverse();
+      const upcomingAgenda = season && careerDate ? allCareerMatches.filter(match => (match.home === currentCareer.clubId || match.away === currentCareer.clubId) && match.status !== "played" && match.date > careerDate && match.date <= addCalendarDays(careerDate, 7)).slice(0, 5) : [];
+      const clubForm = clubId => allCareerMatches
+        .filter(match => (match.home === clubId || match.away === clubId) && savedResultById.has(match.id))
+        .map(match => {
+          const result = savedResultById.get(match.id);
+          const isHome = match.home === clubId;
+          const goalsFor = isHome ? result.homeGoals : result.awayGoals;
+          const goalsAgainst = isHome ? result.awayGoals : result.homeGoals;
+          return { date: match.date ?? "", goalsFor, goalsAgainst, outcome: goalsFor > goalsAgainst ? "V" : goalsFor < goalsAgainst ? "D" : "E" };
+        })
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(-5);
+      const formHtml = clubId => {
+        const form = clubForm(clubId);
+        return form.length
+          ? form.map(item => `<span class="coach-form-result is-${item.outcome.toLowerCase()}" aria-label="${item.outcome === "V" ? "Vitória" : item.outcome === "E" ? "Empate" : "Derrota"}: ${item.goalsFor} a ${item.goalsAgainst}">${item.outcome}</span>`).join("")
+          : '<span class="coach-form-empty">Sem resultados</span>';
+      };
+      const clubPosition = clubId => {
+        const group = groups.find(item => item.clubIds.includes(clubId));
+        if (!group) return "";
+        const rows = season.getStandings(group.id);
+        const index = rows.findIndex(row => row.clubId === clubId);
+        return index < 0 ? "" : `${index + 1}º${group.id === "geral" ? "" : ` • Grupo ${group.name}`}`;
+      };
+      const nextOpponentId = nextMatch ? (nextMatch.home === currentCareer.clubId ? nextMatch.away : nextMatch.home) : null;
+      const nextMatchIsToday = Boolean(nextMatch && nextMatch.date === careerDate);
+      const nextMatchPhase = nextMatch
+        ? ({ "taça-guanabara": "Taça Guanabara", first: "Primeira fase", quartas: "Quartas de final", semifinal: "Semifinal", final: "Final", "taca-rio": "Taça Rio", "taca-rio-final": "Final da Taça Rio", "grupo-x": "Grupo X" }[nextMatch.phase] ?? nextMatch.phase ?? "")
+        : "";
+      const positionDetails = nextMatch && groups.length
+        ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchHome)}: <strong>${escapeHtml(clubPosition(nextMatch.home) || "—")}</strong></span><span>${escapeHtml(nextMatchAway)}: <strong>${escapeHtml(clubPosition(nextMatch.away) || "—")}</strong></span></div>`
+        : nextMatch ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchPhase || "Fase eliminatória")}</span></div>` : "";
+      const teamInitials = clubId => (getClubById(clubId)?.name ?? clubId).split(/\\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase();
+      const centralCommandHtml = nextMatch
+        ? `<section class="coach-command-center" aria-label="Central do treinador">
+            <div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>${nextMatchIsToday ? "É DIA DE JOGO!" : "Próximo compromisso"}</h2></div><span class="coach-command-status ${nextMatchIsToday ? "is-matchday" : "is-upcoming"}">${nextMatchIsToday ? "DIA DE JOGO" : "PRÓXIMO JOGO"}</span></div>
+            <div class="coach-command-date"><span>DATA DE HOJE</span><strong>${escapeHtml(careerDateLabel)}</strong></div>
+            <div class="coach-command-match">
+              <p class="coach-command-competition">${escapeHtml(selectedCompetition?.name ?? "Competição")}${nextMatch.round ? ` • Rodada ${escapeHtml(nextMatch.round)}` : nextMatchPhase ? ` • ${escapeHtml(nextMatchPhase)}` : ""}${nextMatch.leg ? ` • Jogo ${escapeHtml(nextMatch.leg)}` : ""}</p>
+              <div class="coach-command-teams">
+                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchHome)}">${escapeHtml(teamInitials(nextMatch.home))}</span><strong>${escapeHtml(nextMatchHome)}</strong><small>${nextMatch.home === currentCareer.clubId ? "Seu clube • Mandante" : "Mandante"}</small><span class="coach-team-form">${formHtml(nextMatch.home)}</span></div>
+                <div class="coach-command-vs">VS</div>
+                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchAway)}">${escapeHtml(teamInitials(nextMatch.away))}</span><strong>${escapeHtml(nextMatchAway)}</strong><small>${nextMatch.away === currentCareer.clubId ? "Seu clube • Visitante" : "Visitante"}</small><span class="coach-team-form">${formHtml(nextMatch.away)}</span></div>
+              </div>
+              <div class="coach-command-match-meta"><span><small>DATA DA PARTIDA</small><strong>${escapeHtml(formatCareerDate(nextMatch.date))}</strong></span><span><small>COMPETIÇÃO / FASE</small><strong>${escapeHtml(nextMatchPhase || (nextMatch.round ? `Rodada ${nextMatch.round}` : "Fase a definir"))}</strong></span></div>
+              ${positionDetails}
+              <p class="coach-crest-note">Escudos oficiais serão adicionados à biblioteca visual dos clubes; os monogramas acima são identificadores provisórios.</p>
+            </div>
+            <div class="coach-command-actions">
+              ${nextMatchIsToday
+                ? '<p class="coach-matchday-notice">Sua equipe tem uma partida hoje. O calendário não poderá avançar antes de o jogo ser resolvido.</p><button type="button" class="primary-button" data-route="career-area-calendar">Abrir partida no calendário</button>'
+                : '<button type="button" class="primary-button" data-advance-day>Avançar dia</button>'}
+            </div>
+          </section>`
+        : `<section class="coach-command-center" aria-label="Central do treinador"><div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>Temporada em andamento</h2></div><span class="coach-command-status is-upcoming">SEM PARTIDA PENDENTE</span></div><div class="coach-command-date"><span>DATA DE HOJE</span><strong>${escapeHtml(careerDateLabel)}</strong></div><p class="coach-command-empty">Não há partidas futuras cadastradas para o seu clube nesta competição.</p><button type="button" class="primary-button" data-advance-day>Avançar dia</button></section>`;
+      const recentResults = [...(currentCareer?.matchResults ?? [])].filter(result => { const match = allCareerMatches.find(item => item.id === result.matchId); return match && (match.home === currentCareer.clubId || match.away === currentCareer.clubId); }).slice(-4).reverse();
       const overviewNews = recentResults.length
         ? recentResults.map(result => { const match = allCareerMatches.find(item => item.id === result.matchId); const home = match ? (getClubById(match.home)?.name ?? match.home) : "Mandante"; const away = match ? (getClubById(match.away)?.name ?? match.away) : "Visitante"; return `<li><strong>${escapeHtml(home)} ${result.homeGoals} x ${result.awayGoals} ${escapeHtml(away)}</strong><small>Resultado registrado na carreira</small></li>`; }).join("")
         : latestDaySummary?.events?.length ? latestDaySummary.events.map(item => `<li><strong>${escapeHtml(item.title)}</strong><small>${item.home && item.away ? `${escapeHtml(getClubById(item.home)?.name ?? item.home)} x ${escapeHtml(getClubById(item.away)?.name ?? item.away)}` : "Evento registrado"}${item.status === "awaiting-result" ? " • aguardando resultado" : ""}</small></li>`).join("") : "<li><span>Não há notícias ou resultados registrados nesta carreira.</span></li>";
@@ -249,6 +301,7 @@ export const careerModule = {
               <h2>O que vamos fazer hoje?</h2>
               <p>Gerencie seu time e acompanhe a temporada em áreas separadas.</p>
             </section>
+            ${centralCommandHtml}
             <section class="career-menu-grid" aria-label="14 áreas de gerenciamento da carreira">
               <button class="career-menu-card" type="button" data-route="career-area-overview"><span>⌂</span><strong>VISÃO GERAL</strong><small>Resumo do clube e da temporada</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-squad"><span>♟</span><strong>MEU ELENCO</strong><small>Jogadores, posições e contratos</small></button>
@@ -280,7 +333,7 @@ export const careerModule = {
               ${view === "career-area-finance" ? financePanel : ""}
               ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
-              ${view === "career-area-overview" ? `<section class="overview-date-bar"><span><small>DATA DA CARREIRA</small><strong>${escapeHtml(careerDateLabel)}</strong></span><button type="button" class="primary-button" data-advance-day ${pendingTodayMatches.length ? "disabled" : ""}>${pendingTodayMatches.length ? "Jogue a partida de hoje" : "Avançar dia"}</button></section>${overviewNextMatchHtml}${pendingTodayMatches.length ? `<p class="career-muted">Há ${pendingTodayMatches.length} partida(s) programada(s) para hoje. Registre o resultado antes de avançar a data.</p>` : ""}<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
+              ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
               ${view === "career-area-squad" ? `<section class="season-panel"><p class="eyebrow">ELENCO</p><p>O painel de elenco será organizado na próxima etapa, com os jogadores da sua carreira e suas informações.</p><button type="button" class="secondary-button" data-route="career-area-market">Abrir gestão do elenco e mercado</button></section>` : ""}
               ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-inbox", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
