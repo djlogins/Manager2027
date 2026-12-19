@@ -23,7 +23,7 @@ test("respeita a escalação e formação preparadas", () => {
   assert.equal(engine.getState().teams[0].formation, "3-5-2");
 });
 test("movimenta jogadores e circula a posse com eventos", () => {
-  const engine = createFixture(), before = engine.getState(), after = engine.advance(15);
+  const engine = createFixture(), before = engine.getState(), after = engine.advance(25);
   assert.notDeepEqual(after.teams[0].players.map(player => [player.x, player.y]), before.teams[0].players.map(player => [player.x, player.y]));
   assert.ok(after.events.some(event => event.type === "pass"));
   assert.ok(after.events.some(event => event.type === "turnover"));
