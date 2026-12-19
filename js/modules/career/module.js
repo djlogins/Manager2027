@@ -16,6 +16,8 @@ import { renderCareerMarketPanel } from "./market-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
+import { createLiveMatch } from "../../core/match-live-engine.js";
+import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js";
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
 
@@ -55,6 +57,9 @@ export const careerModule = {
     let currentView = "active";
     let matchPreparationDraft = null;
     let matchPreparationSelectedPlayerId = null;
+    let activeLiveMatchEngine = null;
+    let activeLiveMatchData = null;
+    let liveMatchController = null;
 
     function activateCareerWorld(career) {
       if (!career) return null;
@@ -159,6 +164,7 @@ export const careerModule = {
     }
 
     function render(view = currentView) {
+      if (view !== "career-live-match" && liveMatchController) { liveMatchController.dispose(); liveMatchController = null; }
       currentView = view;
       const currentCareer = selectedCareerId ? storage.get(selectedCareerId) : null;
       const selectedCompetition = currentCareer ? getCompetitionById(currentCareer.competitionId) : null;
@@ -344,7 +350,7 @@ export const careerModule = {
               <p>${escapeHtml(selectedCompetition?.name ?? "Competição não encontrada")} • Treinador: ${escapeHtml(currentCareer.managerName)}</p>
             </div>
           </section>
-          ${view === "career-match" ? matchViewHtml : view === "dashboard" || view === "active" ? `
+          ${view === "career-live-match" ? (activeLiveMatchEngine && activeLiveMatchData ? renderLiveMatchScreen({ ...activeLiveMatchData, engine: activeLiveMatchEngine }) : `<section class="season-panel"><p class="career-muted">Não há partida ao vivo ativa.</p><button type="button" class="secondary-button" data-route="career-match">Voltar</button></section>`) : view === "career-match" ? matchViewHtml : view === "dashboard" || view === "active" ? `
             <section class="career-dashboard-intro">
               <p class="eyebrow">PAINEL DO CLUBE</p>
               <h2>O que vamos fazer hoje?</h2>
@@ -438,6 +444,7 @@ export const careerModule = {
 
       const competitionSelect = root.querySelector("#competition-choice");
       if (competitionSelect) updateCompetitionHint(competitionSelect.value);
+      if (view === "career-live-match" && activeLiveMatchEngine) liveMatchController = mountLiveMatchView(root, activeLiveMatchEngine);
     }
 
     function updateCompetitionHint(competitionId) {
@@ -769,6 +776,35 @@ root.addEventListener("submit", event => {
 
 
     root.addEventListener("click", event => {
+      if (event.target.closest("[data-live-match-pause]")) { liveMatchController?.togglePause(); return; }
+      if (event.target.closest("[data-live-match-exit]")) { render("career-match"); return; }
+      const startLiveMatchButton = event.target.closest("[data-start-live-match]");
+      if (startLiveMatchButton) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const matchId = startLiveMatchButton.dataset.startLiveMatch;
+        const match = career ? createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId) : null;
+        if (!career || !match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para início ao vivo hoje."); return; }
+        const unavailable = getMatchUnavailableStarters(career, matchId);
+        if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
+        const savedPreparation = career.matchPreparations?.[matchId];
+        if (!savedPreparation?.confirmedAt) { window.alert("Salve a preparação antes de iniciar a partida."); return; }
+        const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+        const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+        try {
+          activeLiveMatchEngine = createLiveMatch({
+            match,
+            homeTeam: { id: match.home, name: getClubById(match.home)?.name ?? match.home, players: homePlayers },
+            awayTeam: { id: match.away, name: getClubById(match.away)?.name ?? match.away, players: awayPlayers },
+            homePreparation: match.home === career.clubId ? savedPreparation : null,
+            awayPreparation: match.away === career.clubId ? savedPreparation : null
+          });
+          activeLiveMatchData = { match, competitionName: getCompetitionById(career.competitionId)?.name, homeClub: getClubById(match.home), awayClub: getClubById(match.away) };
+          render("career-live-match");
+        } catch (error) {
+          window.alert(error instanceof Error ? error.message : "Não foi possível montar as equipes para a partida.");
+        }
+        return;
+      }
       const openPreparationButton = event.target.closest("[data-open-match-preparation]");
       if (openPreparationButton) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
