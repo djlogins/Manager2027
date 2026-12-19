@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createLiveMatch } from "../js/core/match-live-engine.js";
+import { renderLiveMatchScreen } from "../js/modules/career/match-live-view.js";
+
+const positions = ["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD"];
+function squad(prefix) {
+  return positions.map((position, index) => ({ id: prefix + "-" + index, name: prefix + " Atleta " + index, position, overall: 70, shirtNumber: index + 1 }));
+}
+test("tela ao vivo exibe campo, 22 jogadores, relógio e equipes", () => {
+  const match = { id: "live-view-test", date: "2027-01-10", round: 1 };
+  const engine = createLiveMatch({
+    match,
+    homeTeam: { id: "home", name: "Mandante", players: squad("h") },
+    awayTeam: { id: "away", name: "Visitante", players: squad("a") }
+  });
+  const html = renderLiveMatchScreen({ match, competitionName: "Carioca 2027", homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, engine });
+  assert.match(html, /JOGO AO VIVO/);
+  assert.match(html, /Carioca 2027/);
+  assert.match(html, /data-live-clock/);
+  assert.match(html, /data-live-ball/);
+  assert.equal((html.match(/data-live-player=/g) ?? []).length, 22);
+});
+test("nomes de clubes são escapados na tela ao vivo", () => {
+  const match = { id: "live-view-escape" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "<script>" }, awayClub: { name: "Visitante" }, engine });
+  assert.ok(html.includes("&lt;script&gt;"));
+  assert.ok(!html.includes("<strong><script></strong>"));
+});

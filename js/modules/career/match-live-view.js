@@ -1,0 +1,91 @@
+import { LIVE_MATCH_FIELD } from "../../core/match-live-engine.js";
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+export function renderLiveMatchScreen({ match, competitionName, homeClub, awayClub, engine }) {
+  const state = engine.getState();
+  const players = state.teams.flatMap(team => team.players);
+  const markers = players.map(player => {
+    const color = player.side === "home" ? "live-player-home" : "live-player-away";
+    return '<g class="live-player-marker"><circle class="' + color + '" data-live-player="' + esc(player.id) + '" cx="' + player.x + '" cy="' + player.y + '" r="17"><title>' + esc(player.name) + '</title></circle><text class="live-player-number" data-live-label="' + esc(player.id) + '" x="' + player.x + '" y="' + (player.y + 4) + '">' + esc(player.shirtNumber ?? "•") + '</text></g>';
+  }).join("");
+  const date = match.date ? new Date(match.date + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "long" }) : "Data a confirmar";
+  return '<section class="live-match-screen" data-live-match-screen>' +
+    '<header class="match-screen-heading"><div><p class="eyebrow">MANAGER2027 • JOGO AO VIVO</p><h2>' + esc(competitionName ?? "Partida") + '</h2><p>' + esc(date) + ' • ' + esc(match.round ? "Rodada " + match.round : match.phase ?? "Confronto") + '</p></div><span class="live-match-status" data-live-status>AO VIVO</span></header>' +
+    '<div class="live-match-scoreboard"><div><strong>' + esc(homeClub?.name ?? state.teams[0].name) + '</strong><small>MANDANTE</small></div><b data-live-score>0&nbsp; x &nbsp;0</b><div><strong>' + esc(awayClub?.name ?? state.teams[1].name) + '</strong><small>VISITANTE</small></div></div>' +
+    '<div class="live-match-clock"><span>RELÓGIO DA PARTIDA</span><strong data-live-clock>0\'</strong><small data-live-possession>Posse: ' + esc(state.teams[0].name) + '</small></div>' +
+    '<div class="live-pitch-wrap"><svg class="live-pitch" viewBox="0 0 ' + LIVE_MATCH_FIELD.width + ' ' + LIVE_MATCH_FIELD.height + '" role="img" aria-label="Campo de futebol com os 22 jogadores em movimento">' +
+    '<rect x="12" y="12" width="976" height="616" rx="8" class="live-pitch-grass"/><path class="live-pitch-lines" d="M500 12V628 M12 320H988 M12 12H988V628H12Z M12 210H150V430H12 M12 255H70V385H12 M988 210H850V430H988 M988 255H930V385H988"/><circle class="live-pitch-lines" cx="500" cy="320" r="92"/><circle class="live-pitch-center" cx="500" cy="320" r="5"/>' +
+    markers + '<circle class="live-ball" data-live-ball cx="' + state.ball.x + '" cy="' + state.ball.y + '" r="9"><title>Bola</title></circle></svg></div>' +
+    '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
+    '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
+    '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
+    '<p class="live-match-footnote">Primeira versão da jogabilidade: movimentação autônoma, circulação da bola e relógio. Gols, finalizações e comandos táticos serão acrescentados nas próximas etapas.</p>' +
+    '</section>';
+}
+
+export function mountLiveMatchView(root, engine) {
+  const pitch = root.querySelector(".live-pitch");
+  if (!pitch) return { togglePause() {}, dispose() {} };
+  const clock = root.querySelector("[data-live-clock]");
+  const status = root.querySelector("[data-live-status]");
+  const possession = root.querySelector("[data-live-possession]");
+  const pauseButton = root.querySelector("[data-live-match-pause]");
+  const eventList = root.querySelector("[data-live-events]");
+  const playerNodes = [...pitch.querySelectorAll("[data-live-player]")];
+  const labelNodes = [...pitch.querySelectorAll("[data-live-label]")];
+  const ball = pitch.querySelector("[data-live-ball]");
+  let frame = 0, lastFrame = 0, lastEventKey = "";
+  let disposed = false;
+
+  function update(state) {
+    if (clock) clock.textContent = state.status === "finished" ? "90' • FIM" : state.minute + "'";
+    if (status) status.textContent = state.status === "finished" ? "FIM DE JOGO" : state.paused ? "PAUSADA" : "AO VIVO";
+    const currentTeam = state.teams.find(team => team.id === state.possession);
+    if (possession) possession.textContent = "Posse: " + (currentTeam?.name ?? "—");
+    if (pauseButton) {
+      pauseButton.textContent = state.paused ? "RETOMAR" : "PAUSAR";
+      pauseButton.disabled = state.status === "finished";
+    }
+    const byId = new Map(state.teams.flatMap(team => team.players).map(player => [player.id, player]));
+    for (const node of playerNodes) {
+      const player = byId.get(node.getAttribute("data-live-player"));
+      if (player) { node.setAttribute("cx", player.x.toFixed(1)); node.setAttribute("cy", player.y.toFixed(1)); }
+    }
+    for (const node of labelNodes) {
+      const player = byId.get(node.getAttribute("data-live-label"));
+      if (player) { node.setAttribute("x", player.x.toFixed(1)); node.setAttribute("y", (player.y + 4).toFixed(1)); }
+    }
+    if (ball) { ball.setAttribute("cx", state.ball.x.toFixed(1)); ball.setAttribute("cy", state.ball.y.toFixed(1)); }
+    const latest = state.events.slice(-6);
+    const eventKey = latest.map(item => item.minute + ":" + item.type + ":" + item.description).join("|");
+    if (eventList && eventKey !== lastEventKey) {
+      lastEventKey = eventKey;
+      eventList.replaceChildren();
+      for (const item of latest.slice().reverse()) {
+        const li = document.createElement("li");
+        const minute = document.createElement("strong");
+        minute.textContent = item.minute + "'";
+        li.append(minute, document.createTextNode(" " + item.description));
+        eventList.append(li);
+      }
+    }
+  }
+  function loop(now) {
+    if (disposed) return;
+    const delta = lastFrame ? Math.min((now - lastFrame) / 1000, 0.25) : 0;
+    lastFrame = now;
+    const state = engine.advance(delta);
+    update(state);
+    if (state.status === "playing") frame = requestAnimationFrame(loop);
+    else frame = 0;
+  }
+  update(engine.getState());
+  frame = requestAnimationFrame(loop);
+  return {
+    togglePause() { const state = engine.getState(); update(engine.setPaused(!state.paused)); },
+    dispose() { disposed = true; if (frame) cancelAnimationFrame(frame); }
+  };
+}
