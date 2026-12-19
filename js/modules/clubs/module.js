@@ -182,7 +182,7 @@ export const clubsModule = {
     }
 
     function handleClick(event) {
-      if (event.target.closest("[data-player-modal-close]") || event.target.matches("[data-player-modal-backdrop]")) { closePlayerProfile(); return; }
+      if (event.target.closest("[data-player-modal-close]") || event.target.classList?.contains("player-profile-backdrop")) { closePlayerProfile(); return; }
       const playerRow=event.target.closest("[data-player-id]");
       if(playerRow) {
         const player=playerMarketEngine.getClubRoster(selectedClub?.id).find(item=>item.id===playerRow.dataset.playerId);
