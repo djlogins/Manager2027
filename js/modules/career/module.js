@@ -3,6 +3,7 @@ import { footballContinents, getCountriesForContinent, getCountryById, getCompet
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../../core/career-selection.js";
 import { getClubsForCompetition, getClubById } from "../../data/clubs.js";
 import { createCareerStorage } from "../../core/career-storage.js";
+import { createCareerTime } from "../../core/career-time.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
@@ -34,6 +35,7 @@ export const careerModule = {
     let activeMarketEngine = null;
     let activeCareerMarket = null;
     let activeCareerFinance = null;
+    let activeCareerTime = null;
     let navigationHandler = null;
     let selectedContinentId = "";
     let selectedCountryId = "";
@@ -44,14 +46,16 @@ export const careerModule = {
     function activateCareerWorld(career) {
       if (!career) return null;
       let savedCareer = career;
-      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState) {
+      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState || !savedCareer.currentDate || !Array.isArray(savedCareer.dayHistory)) {
         // Migração segura: carreiras antigas recebem uma fotografia única ao serem abertas.
         savedCareer = {
           ...savedCareer,
           worldVersion: 1,
           rosterSnapshotAt: savedCareer.createdAt ?? new Date().toISOString(),
           playerMarketState: savedCareer.playerMarketState ?? playerMarketEngine.exportState(),
-          clubFinanceState: savedCareer.clubFinanceState ?? createClubFinance(getClubFinanceProfile(savedCareer.clubId) ?? { clubId: savedCareer.clubId }).exportState()
+          clubFinanceState: savedCareer.clubFinanceState ?? createClubFinance(getClubFinanceProfile(savedCareer.clubId) ?? { clubId: savedCareer.clubId }).exportState(),
+          currentDate: savedCareer.currentDate ?? getCompetitionById(savedCareer.competitionId)?.startDate ?? `${savedCareer.season ?? 2027}-01-01`,
+          dayHistory: Array.isArray(savedCareer.dayHistory) ? savedCareer.dayHistory : []
         };
         const migrated = storage.save(savedCareer);
         if (migrated.ok) savedCareer = migrated.career;
@@ -69,6 +73,16 @@ export const careerModule = {
         activeCareerFinance = createCareerFinance({ career: savedCareer, storage });
       } else {
         activeCareerFinance.refreshCareer(savedCareer);
+      }
+      if (!activeCareerTime || activeCareerTime.getCareer().id !== savedCareer.id) {
+        activeCareerTime = createCareerTime({
+          career: savedCareer,
+          storage,
+          getMatches: () => {
+            const latest = storage.get(savedCareer.id) ?? savedCareer;
+            return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches();
+          }
+        });
       }
       return savedCareer;
     }
@@ -379,7 +393,9 @@ export const careerModule = {
         worldVersion: 1,
         rosterSnapshotAt: new Date().toISOString(),
         playerMarketState: playerMarketEngine.exportState(),
-        clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState()
+        clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState(),
+        currentDate: competition.startDate ?? `${competition.season ?? 2027}-01-01`,
+        dayHistory: []
       };
       const result = storage.save(career);
       if (!result.ok) {
@@ -395,6 +411,14 @@ export const careerModule = {
       });
       activeMarketEngine = activeCareerMarket.getEngine();
       activeCareerFinance = createCareerFinance({ career: result.career, storage });
+      activeCareerTime = createCareerTime({
+        career: result.career,
+        storage,
+        getMatches: () => {
+          const latest = storage.get(result.career.id) ?? result.career;
+          return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches();
+        }
+      });
       gameState.setCareer(result.career);
       if (navigationHandler) navigationHandler("career-dashboard");
       else render();
@@ -604,6 +628,7 @@ export const careerModule = {
             activeMarketEngine = null;
             activeCareerMarket = null;
             activeCareerFinance = null;
+            activeCareerTime = null;
             gameState.setCareer(null);
           }
           render();
@@ -627,20 +652,22 @@ export const careerModule = {
         activeMarketEngine = null;
         activeCareerMarket = null;
         activeCareerFinance = null;
+        activeCareerTime = null;
         if (navigationHandler) navigationHandler("career-new");
         else renderCreate();
       }
     });
 
-    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
-    function renderSaved() { selectedCareerId = null; render("load"); }
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeCareerTime = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
+    function renderSaved() { selectedCareerId = null; activeCareerTime = null; render("load"); }
 
     return {
       render,
       renderCreate,
       renderSaved,
       setNavigationHandler(handler) { navigationHandler = handler; },
-      getCareerMarket() { return activeCareerMarket; }
+      getCareerMarket() { return activeCareerMarket; },
+      getCareerTime() { return activeCareerTime; }
     };
   }
 };

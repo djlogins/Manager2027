@@ -1,0 +1,111 @@
+function isValidDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
+export function addCalendarDays(dateString, days = 1) {
+  if (!isValidDate(dateString) || !Number.isInteger(days)) return null;
+  const date = new Date(dateString + "T12:00:00Z");
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function normalizeEvents(matches, date) {
+  return matches
+    .filter(match => match && match.date === date && match.status !== "played")
+    .map(match => ({
+      id: match.id,
+      type: "match",
+      title: "Partida programada",
+      home: match.homeName ?? match.home ?? "Mandante",
+      away: match.awayName ?? match.away ?? "Visitante",
+      competitionId: match.competitionId ?? null,
+      round: match.round ?? null,
+      status: "awaiting-result"
+    }));
+}
+
+export function createCareerTime({ career, storage, getMatches = () => [] } = {}) {
+  if (!career || typeof career.id !== "string" || !career.id) {
+    throw new TypeError("Uma carreira válida é necessária para criar o motor de tempo.");
+  }
+  if (!storage || typeof storage.get !== "function" || typeof storage.save !== "function") {
+    throw new TypeError("O armazenamento da carreira é obrigatório.");
+  }
+
+  let currentCareer = career;
+
+  function readCareer() {
+    currentCareer = storage.get(currentCareer.id) ?? currentCareer;
+    return currentCareer;
+  }
+
+  function currentDate() {
+    const saved = readCareer();
+    return isValidDate(saved.currentDate) ? saved.currentDate : "2027-01-01";
+  }
+
+  function getMatchesSafely() {
+    const matches = getMatches();
+    return Array.isArray(matches) ? matches : [];
+  }
+
+  function getDayPreview() {
+    const fromDate = currentDate();
+    const toDate = addCalendarDays(fromDate, 1);
+    const events = normalizeEvents(getMatchesSafely(), toDate);
+    return Object.freeze({
+      fromDate,
+      toDate,
+      events,
+      hasEvents: events.length > 0,
+      matchCount: events.filter(event => event.type === "match").length
+    });
+  }
+
+  function getNextMatch() {
+    const today = currentDate();
+    return getMatchesSafely()
+      .filter(match => match && match.status !== "played" && isValidDate(match.date) && match.date >= today)
+      .sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)))[0] ?? null;
+  }
+
+  function advanceDay({ confirmed = false } = {}) {
+    const preview = getDayPreview();
+    if (!confirmed) return { ok: false, reason: "confirmation-required", preview };
+
+    const saved = readCareer();
+    const summary = {
+      date: preview.toDate,
+      events: preview.events.map(event => ({ ...event })),
+      eventCount: preview.events.length,
+      matchCount: preview.matchCount,
+      processedAt: new Date().toISOString()
+    };
+    const updated = {
+      ...saved,
+      currentDate: preview.toDate,
+      lastAdvancedDate: preview.toDate,
+      dayHistory: [...(Array.isArray(saved.dayHistory) ? saved.dayHistory : []), summary],
+      updatedAt: new Date().toISOString()
+    };
+    const result = storage.save(updated);
+    if (!result.ok) return { ok: false, reason: "storage-unavailable", preview };
+    currentCareer = result.career;
+    return { ok: true, career: result.career, summary };
+  }
+
+  return Object.freeze({
+    getCareer: () => readCareer(),
+    getCurrentDate: currentDate,
+    getDayPreview,
+    getNextMatch,
+    getDayHistory: () => {
+      const history = readCareer().dayHistory;
+      return Array.isArray(history) ? [...history] : [];
+    },
+    advanceDay
+  });
+}
