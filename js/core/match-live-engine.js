@@ -43,7 +43,7 @@ function buildTeam(team, preparation, side) {
   return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players };
 }
 function cloneState(state) {
-  return { ...state, ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })) })), events: state.events.map(event => ({ ...event })) };
+  return { ...state, score: { ...state.score }, ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })) })), events: state.events.map(event => ({ ...event })) };
 }
 
 export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
@@ -52,7 +52,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   const kickoffPlayer = home.players.find(player => player.role === "MEI") ?? home.players[0];
   let state = {
     matchId: String(match.id), status: "playing", elapsedSeconds: 0, minute: 0, paused: false,
-    possession: home.id, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
+    possession: home.id, score: { home: 0, away: 0 }, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
     teams: [home, away],
     events: [{ minute: 0, type: "kickoff", teamId: home.id, description: "Bola rolando! " + home.name + " começa com a posse." }]
   };
@@ -122,8 +122,19 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const onTargetChance = Math.max(0.28, Math.min(0.82, 0.48 + (carrier.overall - 65) * 0.006 - goalDistance * 0.00045));
       addEvent("shot", team, carrier, carrier.name + " finaliza em direção ao gol!");
       if (random() < onTargetChance) {
-        setBallOwner(keeper, opponent, 0.82);
-        addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
+        const goalChance = Math.max(0.12, Math.min(0.62, 0.34 + (carrier.overall - keeper.overall) * 0.012 - goalDistance * 0.00022));
+        if (random() < goalChance) {
+          state.score[team.side] += 1;
+          state.ball.x = team.direction > 0 ? FIELD.width - 15 : 15;
+          state.ball.y = FIELD.height / 2;
+          const restart = opponent.players.find(player => player.role === "MEI") ?? opponent.players.find(player => player.role !== "GOL") ?? goalkeeper(opponent);
+          setBallOwner(restart, opponent, 0.9);
+          addEvent("goal", team, carrier, "GOOOOL! " + carrier.name + " marca para " + team.name + "!");
+          addEvent("kickoff", opponent, restart, opponent.name + " reinicia a partida no meio-campo.");
+        } else {
+          setBallOwner(keeper, opponent, 0.82);
+          addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
+        }
       } else {
         const rebound = opponent.players.find(player => player.role !== "GOL") ?? keeper;
         setBallOwner(rebound, opponent, 0.9);

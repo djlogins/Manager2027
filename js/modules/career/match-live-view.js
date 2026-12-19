@@ -14,7 +14,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
   const date = match.date ? new Date(match.date + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "long" }) : "Data a confirmar";
   return '<section class="live-match-screen" data-live-match-screen>' +
     '<header class="match-screen-heading"><div><p class="eyebrow">MANAGER2027 • JOGO AO VIVO</p><h2>' + esc(competitionName ?? "Partida") + '</h2><p>' + esc(date) + ' • ' + esc(match.round ? "Rodada " + match.round : match.phase ?? "Confronto") + '</p></div><span class="live-match-status" data-live-status>AO VIVO</span></header>' +
-    '<div class="live-match-scoreboard"><div><strong>' + esc(homeClub?.name ?? state.teams[0].name) + '</strong><small>MANDANTE</small></div><b data-live-score>0&nbsp; x &nbsp;0</b><div><strong>' + esc(awayClub?.name ?? state.teams[1].name) + '</strong><small>VISITANTE</small></div></div>' +
+    '<div class="live-match-scoreboard"><div><strong>' + esc(homeClub?.name ?? state.teams[0].name) + '</strong><small>MANDANTE</small></div><b data-live-score>0 x 0</b><div><strong>' + esc(awayClub?.name ?? state.teams[1].name) + '</strong><small>VISITANTE</small></div></div>' +
     '<div class="live-match-clock"><span>RELÓGIO DA PARTIDA</span><strong data-live-clock>0\'</strong><small data-live-possession>Posse: ' + esc(state.teams[0].name) + '</small></div>' +
     '<div class="live-pitch-wrap"><svg class="live-pitch" viewBox="0 0 ' + LIVE_MATCH_FIELD.width + ' ' + LIVE_MATCH_FIELD.height + '" role="img" aria-label="Campo de futebol com os 22 jogadores em movimento">' +
     '<rect x="12" y="12" width="976" height="616" rx="8" class="live-pitch-grass"/><path class="live-pitch-lines" d="M12 12H988V628H12Z M12 210H150V430H12 M12 255H70V385H12 M988 210H850V430H988 M988 255H930V385H988"/><circle class="live-pitch-lines" cx="500" cy="320" r="92"/><circle class="live-pitch-center" cx="500" cy="320" r="5"/>' +
@@ -22,7 +22,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
     '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
-    '<p class="live-match-footnote">Primeira versão da jogabilidade: movimentação autônoma, circulação da bola e relógio. Gols, finalizações e comandos táticos serão acrescentados nas próximas etapas.</p>' +
+    '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas e gols. Comandos táticos e registro oficial do resultado serão evoluídos nas próximas etapas.</p>' +
     '</section>';
 }
 
@@ -30,6 +30,7 @@ export function mountLiveMatchView(root, engine) {
   const pitch = root.querySelector(".live-pitch");
   if (!pitch) return { togglePause() {}, dispose() {} };
   const clock = root.querySelector("[data-live-clock]");
+  const score = root.querySelector("[data-live-score]");
   const status = root.querySelector("[data-live-status]");
   const possession = root.querySelector("[data-live-possession]");
   const pauseButton = root.querySelector("[data-live-match-pause]");
@@ -42,6 +43,7 @@ export function mountLiveMatchView(root, engine) {
 
   function update(state) {
     if (clock) clock.textContent = state.status === "finished" ? "90' • FIM" : state.minute + "'";
+    if (score) score.textContent = (state.score?.home ?? 0) + " x " + (state.score?.away ?? 0);
     if (status) status.textContent = state.status === "finished" ? "FIM DE JOGO" : state.paused ? "PAUSADA" : "AO VIVO";
     const currentTeam = state.teams.find(team => team.id === state.possession);
     if (possession) possession.textContent = "Posse: " + (currentTeam?.name ?? "—");

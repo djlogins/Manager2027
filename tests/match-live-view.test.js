@@ -32,3 +32,10 @@ test("nomes de clubes são escapados na tela ao vivo", () => {
   assert.ok(html.includes("&lt;script&gt;"));
   assert.ok(!html.includes("<strong><script></strong>"));
 });
+
+test("placar ao vivo começa com zero a zero e é ligado ao estado da partida", () => {
+  const match = { id: "live-score-test" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, engine });
+  assert.match(html, /data-live-score>0 x 0</);
+});

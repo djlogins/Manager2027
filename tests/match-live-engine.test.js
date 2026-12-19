@@ -112,3 +112,24 @@ test("bola acompanha o jogador após concluir o passe", () => {
   assert.ok(Math.abs(arrived.ball.x - carrier.x) < 0.001);
   assert.ok(Math.abs(arrived.ball.y - carrier.y) < 0.001);
 });
+
+test("placar registra gols e corresponde aos eventos de gol", () => {
+  let found = null;
+  for (let seed = 1; seed <= 80 && !found; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "goal-test-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players: squad("h", 88) },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a", 55) },
+      seed
+    });
+    const state = engine.advance(90);
+    if (state.events.some(event => event.type === "goal")) found = state;
+  }
+  assert.ok(found, "ao menos uma partida determinística de teste deve registrar gol");
+  const goals = found.events.filter(event => event.type === "goal");
+  const homeGoals = goals.filter(event => event.teamId === "home").length;
+  const awayGoals = goals.filter(event => event.teamId === "away").length;
+  assert.equal(found.score.home, homeGoals);
+  assert.equal(found.score.away, awayGoals);
+  assert.ok(goals.every(event => event.description.includes("GOOOOL!")));
+});
