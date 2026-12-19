@@ -600,6 +600,7 @@ export const careerModule = {
       activeLiveMatchEngine = liveEngine;
       activeLiveMatchData = {
         match,
+        managedTeamId: career.clubId,
         competitionName: getCompetitionById(career.competitionId)?.name,
         homeClub: getClubById(match.home),
         awayClub: getClubById(match.away)
