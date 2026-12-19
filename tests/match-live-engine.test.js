@@ -77,3 +77,17 @@ test("movimentação ocupa corredores laterais e ajusta o bloco sem posse", () =
   assert.ok(moving.ball.y >= 42 && moving.ball.y <= LIVE_MATCH_FIELD.height - 42);
   assert.equal(initial.teams.length, 2);
 });
+
+test("goleiros permanecem protegendo a área e não interceptam passes", () => {
+  const engine = createFixture();
+  const before = engine.getState();
+  const keeperIds = before.teams.map(team => team.players.find(player => player.role === "GOL").id);
+  const after = engine.advance(90);
+  for (const team of after.teams) {
+    const keeper = team.players.find(player => player.role === "GOL");
+    assert.ok(Math.abs(keeper.x - keeper.baseX) < 35, "goleiro não deve avançar como jogador de linha");
+    assert.ok(Math.abs(keeper.y - LIVE_MATCH_FIELD.height / 2) < 40, "goleiro deve proteger o centro da meta");
+  }
+  const interceptions = after.events.filter(event => event.type === "turnover");
+  assert.ok(interceptions.every(event => !keeperIds.includes(event.playerId)), "goleiro não deve interceptar passes no campo");
+});

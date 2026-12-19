@@ -343,3 +343,8 @@
 .live-match-events li strong{color:#c9f36b}
 .live-match-footnote{margin:0;padding:10px 12px;border-left:3px solid #c9f36b66;border-radius:0 8px 8px 0;background:#0d201b;color:#91a79a;font-size:10px;line-height:1.5}
 @media(max-width:380px){.live-match-screen{gap:11px}.live-match-screen .match-screen-heading{padding:14px 12px}.live-match-scoreboard{gap:5px;padding:11px 8px}.live-match-scoreboard>b{padding:6px 7px}.live-match-controls button{flex-basis:100%}}
+
+/* Bola com identidade visual própria na partida ao vivo */
+.live-ball{pointer-events:none;filter:drop-shadow(0 1px 2px #00150d99)}
+.live-ball-base{fill:#fff;stroke:#101b17;stroke-width:1.8}
+.live-ball-mark{fill:#17211d;stroke:#17211d;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}

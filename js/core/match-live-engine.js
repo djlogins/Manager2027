@@ -64,7 +64,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   }
   function chooseNextOwner(team, current) {
     const opponent = state.teams.find(item => item.id !== team.id);
-    const candidates = team.players.filter(player => player.id !== current.id);
+    const candidates = team.players.filter(player => player.id !== current.id && player.role !== "GOL");
     const score = player => {
       const progress = (player.x - current.x) * team.direction;
       const distance = Math.hypot(player.x - state.ball.x, player.y - state.ball.y);
@@ -86,9 +86,10 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   function nearestOpponent(team, x = state.ball.x, y = state.ball.y) {
     const opponent = state.teams.find(item => item.id !== team.id);
     if (!opponent) return null;
-    return opponent.players.reduce((best, player) =>
+    const fieldPlayers = opponent.players.filter(player => player.role !== "GOL");
+    return fieldPlayers.reduce((best, player) =>
       Math.hypot(player.x - x, player.y - y) < Math.hypot(best.x - x, best.y - y) ? player : best
-    , opponent.players[0]);
+    , fieldPlayers[0] ?? goalkeeper(opponent));
   }
   function goalkeeper(team) {
     return team.players.find(player => player.role === "GOL") ?? team.players[0];
@@ -99,6 +100,14 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     actionCount += 1;
     const carrier = current.player, team = current.team;
     const opponent = state.teams.find(item => item.id !== team.id);
+    if (carrier.role === "GOL") {
+      const outlet = chooseNextOwner(team, carrier);
+      state.ball.ownerId = outlet.id;
+      state.possession = team.id;
+      addEvent("pass", team, outlet, carrier.name + " repõe a bola em jogo para " + outlet.name + ".");
+      nextActionAt += 2.8 + random() * 1.8;
+      return;
+    }
     const pressure = nearestOpponent(team);
     const pressureDistance = pressure ? Math.hypot(pressure.x - carrier.x, pressure.y - carrier.y) : 999;
     const goalDistance = team.direction > 0 ? 950 - state.ball.x : state.ball.x - 50;
@@ -112,9 +121,10 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         state.possession = opponent.id;
         addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
       } else {
-        state.ball.ownerId = keeper.id;
+        const rebound = opponent.players.find(player => player.role !== "GOL") ?? keeper;
+        state.ball.ownerId = rebound.id;
         state.possession = opponent.id;
-        addEvent("miss", opponent, keeper, "A finalização de " + carrier.name + " vai para fora.");
+        addEvent("miss", opponent, rebound, "A finalização de " + carrier.name + " vai para fora.");
       }
       nextActionAt += 3.4 + random() * 2.4;
       return;
@@ -136,7 +146,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const receiverPressure = nearestOpponent(team, next.x, next.y);
     const interceptionChance = Math.max(0.06, Math.min(0.34, 0.1 + (receiverPressure ? (125 - Math.hypot(receiverPressure.x - next.x, receiverPressure.y - next.y)) / 500 : 0)));
     if (random() < interceptionChance) {
-      const interceptor = receiverPressure ?? pressure ?? goalkeeper(opponent);
+      const interceptor = receiverPressure ?? pressure ?? opponent.players.find(player => player.role !== "GOL") ?? goalkeeper(opponent);
       state.ball.ownerId = interceptor.id;
       state.possession = opponent.id;
       addEvent("turnover", opponent, interceptor, interceptor.name + " intercepta o passe para " + next.name + ".");
@@ -169,7 +179,10 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         const flankOffset = wide ? (upperLane ? -58 : 58) : 0;
         let targetX = player.baseX;
         let targetY = player.baseY;
-        if (player.id === carrier.id) {
+        if (player.role === "GOL") {
+          targetX = player.baseX + (state.ball.x - player.baseX) * 0.025;
+          targetY = FIELD.height / 2 + (state.ball.y - FIELD.height / 2) * 0.04;
+        } else if (player.id === carrier.id) {
           targetX = clamp(player.x + team.direction * 92, 45, FIELD.width - 45);
           targetY = clamp(player.y + (FIELD.height / 2 - player.y) * 0.08, 48, FIELD.height - 48);
         } else if (attacking) {
