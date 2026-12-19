@@ -134,16 +134,16 @@ test("avança até o próximo jogo com confirmação e registra cada dia", () =>
   assert.deepEqual(result.summaries.map(day => day.date), ["2027-01-13", "2027-01-14", "2027-01-15"]);
   assert.equal(time.getNextMatch().id, "next");
 });
-test("não salta partida intermediária ao avançar até o próximo jogo", () => {
+test("não avança até o próximo jogo se houver partida pendente hoje", () => {
   const storage = mockStorage(createFixtureCareer());
-  const matches = [
-    { id: "intermediate", date: "2027-01-13", home: "vasco", away: "bangu", status: "scheduled" },
-    { id: "next", date: "2027-01-15", home: "vasco", away: "flamengo", status: "scheduled" }
-  ];
-  const time = createCareerTime({ career: storage.get("career-time-test"), storage, getMatches: () => matches });
+  const time = createCareerTime({
+    career: storage.get("career-time-test"),
+    storage,
+    getMatches: () => [{ id: "today", date: "2027-01-12", home: "vasco", away: "flamengo", status: "scheduled" }]
+  });
   const result = time.advanceUntilNextMatch({ confirmed: true });
   assert.equal(result.ok, false);
-  assert.equal(result.reason, "pending-intermediate-match");
+  assert.equal(result.reason, "match-is-today");
   assert.equal(time.getCurrentDate(), "2027-01-12");
 });
 test("não altera o save se falhar a gravação do avanço até o jogo", () => {
