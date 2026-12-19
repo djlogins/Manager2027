@@ -93,6 +93,40 @@ export const clubsModule = {
         </section>`;
     }
 
+
+    const attributeLabels = { pace:"Velocidade",shooting:"Finalização",passing:"Passe",dribbling:"Drible",defending:"Defesa",physical:"Físico",diving:"Defesas",handling:"Manejo",kicking:"Reposição",reflexes:"Reflexos",speed:"Agilidade",positioning:"Posicionamento" };
+    const contractLabels = { confirmed:"Contrato confirmado",candidate:"Situação em avaliação",youth:"Jogador da base",departed:"Fora do clube","loaned-out":"Emprestado",free:"Sem contrato" };
+    function initials(name) { return String(name || "Jogador").trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase(); }
+    function renderAttributeGroup(title, entries) {
+      if (!entries.length) return "";
+      return `<section class="player-profile-attribute-group"><h4>${escapeHtml(title)}</h4><div>${entries.map(([label,value])=>`<span><small>${escapeHtml(label)}</small><strong>${value}</strong></span>`).join("")}</div></section>`;
+    }
+    function renderPlayerProfile(player) {
+      if (!player) return "";
+      const position=positionLabels[player.position]||"Posição em conferência";
+      const attrs=player.attributes&&typeof player.attributes==="object"?player.attributes:{};
+      const goalkeeper=player.position==="GOL";
+      const groups=goalkeeper?[["Goleiro",["diving","handling","kicking","reflexes","speed","positioning"]]]:[["Ataque e criação",["shooting","passing","dribbling"]],["Defesa e físico",["defending","physical","pace"]]];
+      const attributeHtml=groups.map(([title,keys])=>renderAttributeGroup(title,keys.filter(k=>Number.isInteger(attrs[k])).map(k=>[attributeLabels[k],attrs[k]]))).join("");
+      const extra=[["Nacionalidade",player.nationality||player.country],["Nascimento",player.birthDate],["Altura",Number.isFinite(player.heightCm)?player.heightCm+" cm":null],["Peso",Number.isFinite(player.weightKg)?player.weightKg+" kg":null],["Pé dominante",player.preferredFoot]].filter(([,v])=>v!=null&&v!=="");
+      const history=Array.isArray(player.history)?player.history:[];
+      const historyHtml=history.length?`<section class="player-profile-section"><h3>Histórico de movimentações</h3><ul>${history.map(item=>`<li>${escapeHtml(item.type||"Movimentação")}${item.effectiveDate?" • "+escapeHtml(item.effectiveDate):""}</li>`).join("")}</ul></section>`:"";
+      const stats=player.seasonStats&&typeof player.seasonStats==="object"?player.seasonStats:null;
+      const statFields=[["Jogos","appearances"],["Gols","goals"],["Assistências","assists"],["Amarelos","yellowCards"],["Vermelhos","redCards"]];
+      const statsHtml=stats?`<section class="player-profile-section"><h3>Estatísticas da temporada</h3><div class="player-profile-stats">${statFields.filter(([,k])=>Number.isFinite(stats[k])).map(([label,k])=>`<span><strong>${stats[k]}</strong><small>${label}</small></span>`).join("")}</div></section>`:"";
+      return `<div class="player-profile-backdrop" data-player-modal-close><section class="player-profile-modal" role="dialog" aria-modal="true" aria-labelledby="player-profile-name" tabindex="-1">
+        <button type="button" class="player-profile-close" data-player-modal-close aria-label="Fechar ficha">×</button>
+        <header class="player-profile-header"><div class="player-profile-avatar" data-portrait-key="${escapeHtml(player.portraitKey||player.id)}" aria-label="Retrato ilustrativo de ${escapeHtml(player.name)}"><span>${escapeHtml(initials(player.name))}</span></div><div><p class="eyebrow">FICHA DO JOGADOR</p><h2 id="player-profile-name">${escapeHtml(player.name)}</h2><p>${escapeHtml(position)} • ${player.age??"Idade pendente"} anos</p><small>${escapeHtml(selectedClub?.name||"Clube não identificado")}</small></div></header>
+        <div class="player-profile-ratings"><span><strong>${Number.isInteger(player.overall)?player.overall:"—"}</strong><small>GERAL</small></span><span><strong>${Number.isInteger(player.potential)?player.potential:"—"}</strong><small>POTENCIAL</small></span><span><strong>${Number.isInteger(player.shirtNumber)?player.shirtNumber:"—"}</strong><small>CAMISA</small></span></div>
+        <p class="player-profile-status">${escapeHtml(contractLabels[player.contractStatus]||"Vínculo em conferência")}</p>
+        <section class="player-profile-section"><h3>Informações</h3><div class="player-profile-details"><span><small>Nome completo</small><strong>${escapeHtml(player.fullName||player.name)}</strong></span><span><small>Posição</small><strong>${escapeHtml(position)}</strong></span>${extra.map(([label,value])=>`<span><small>${escapeHtml(label)}</small><strong>${escapeHtml(value)}</strong></span>`).join("")}</div></section>
+        ${attributeHtml?`<section class="player-profile-section"><h3>Atributos</h3>${attributeHtml}</section>`:'<p class="career-muted">Atributos detalhados ainda não cadastrados para este jogador.</p>'}
+        ${statsHtml}${historyHtml}<p class="player-profile-note">Campos não cadastrados não são inventados. Este espaço está preparado para receber sprites ou fotos individuais.</p>
+      </section></div>`;
+    }
+    function closePlayerProfile() { const modal=activeRoot?.querySelector?.(".player-profile-backdrop"); if(modal) modal.remove(); }
+    function handleProfileKeydown(event) { if(event.key==="Escape") closePlayerProfile(); }
+
     function renderRoster(root) {
       const country = getCountryById(selectedCountry);
       const competition = getCompetitionsForCountry(selectedCountry).find(item => item.id === selectedCompetition);
@@ -105,18 +139,18 @@ export const clubsModule = {
       const breadcrumb = [footballContinents.find(item => item.id === selectedContinent)?.name, country?.name, competition?.name, selectedClub?.name].filter(Boolean).join(" / ");
       const players = ordered.map(player => {
         const available = selectableIds.has(player.id);
-        return `<article class="clubs-player-row">
+        return `<button type="button" class="clubs-player-row" data-player-id="${escapeHtml(player.id)}" aria-haspopup="dialog" aria-label="Abrir ficha de ${escapeHtml(player.name)}">
           <span class="clubs-player-shirt">${Number.isInteger(player.shirtNumber) ? player.shirtNumber : "—"}</span>
           <span class="clubs-player-main"><strong>${escapeHtml(player.name)}</strong><small>${escapeHtml(positionLabels[player.position] || "Posição em conferência")} • ${player.age ?? "Idade pendente"} anos • ${player.squadCategory === "sub20" ? "Sub-20" : player.squadCategory === "sub17" ? "Sub-17" : "Profissional"}</small><small class="clubs-player-status ${available ? "is-available" : "is-unavailable"}">${available ? "Disponível para escalação" : player.contractStatus === "departed" || player.contractStatus === "loaned-out" ? "Fora do elenco atual" : "Em avaliação"}</small></span>
           <span class="clubs-player-ratings"><strong>${Number.isInteger(player.overall) ? player.overall : "—"}</strong><small>GERAL</small></span>
           <span class="clubs-player-ratings"><strong>${Number.isInteger(player.potential) ? player.potential : "—"}</strong><small>POT.</small></span>
-        </article>`;
+        </button>`;
       }).join("");
       root.innerHTML = pageHeader("ELENCO DO CLUBE", selectedClub?.name || "Clube", "Jogadores cadastrados individualmente no Manager2027.", breadcrumb)
         + `<section class="system-panel">
           <div class="clubs-roster-summary"><strong>${roster.length}</strong><span>jogadores no cadastro atual</span><strong>${selectableIds.size}</strong><span>disponíveis para escalação</span></div>
           ${roster.length ? `<div class="clubs-player-list"><div class="clubs-player-head"><span>CAMISA</span><span>JOGADOR / POSIÇÃO</span><span>GERAL</span><span>POT.</span></div>${players}</div>` : '<p class="career-muted">O elenco deste clube ainda não foi cadastrado. O espaço já está preparado para receber os jogadores.</p>'}
-          <p class="career-muted">GERAL representa a capacidade atual do jogador. POT. é uma projeção de potencial, não a nota atual.</p>
+          <p class="career-muted">Toque em um jogador para abrir sua ficha individual. GERAL representa a capacidade atual; POT. é uma projeção de potencial.</p>
         </section>`;
     }
 
@@ -125,6 +159,7 @@ export const clubsModule = {
       activeRoot = root;
       if (!rootListenerAttached) {
         root.addEventListener("click", handleClick);
+        root.addEventListener("keydown", handleProfileKeydown);
         rootListenerAttached = true;
       }
       if (route === "clubs") {
@@ -147,6 +182,13 @@ export const clubsModule = {
     }
 
     function handleClick(event) {
+      if (event.target.closest("[data-player-modal-close]")) { closePlayerProfile(); return; }
+      const playerRow=event.target.closest("[data-player-id]");
+      if(playerRow) {
+        const player=playerMarketEngine.getClubRoster(selectedClub?.id).find(item=>item.id===playerRow.dataset.playerId);
+        if(player) { closePlayerProfile(); activeRoot.insertAdjacentHTML("beforeend",renderPlayerProfile(player)); activeRoot.querySelector(".player-profile-modal")?.focus(); }
+        return;
+      }
       const button = event.target.closest("[data-club-action]");
       if (!button) return;
       const value = button.dataset.value;

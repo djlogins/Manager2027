@@ -964,3 +964,17 @@ test("invalid squad and academy categories are rejected",()=>{
  const duplicateHistory=createRosterEngine([{...roster,players:[{...player,academyCategories:["sub20","sub20"]}]}]);
  assert.equal(duplicateHistory.getValidationErrors()[0].reason,"invalid-academy-categories");
 });
+
+
+test("ficha individual abre ao tocar no jogador e mostra dados existentes",()=>{
+ const root=renderClubRoster("flamengo");
+ const playerId="flamengo-rossi";
+ const row={dataset:{playerId},closest:selector=>selector==="[data-player-id]"?row:null};
+ root.listeners.click({target:row});
+ assert.match(root.innerHTML,/FICHA DO JOGADOR/);
+ assert.match(root.innerHTML,/Agustín Rossi/);
+ assert.match(root.innerHTML,/Agustin Daniel Rossi/);
+ assert.match(root.innerHTML,/Reflexos/);
+ assert.match(root.innerHTML,/data-portrait-key="flamengo-rossi"/);
+ assert.match(root.innerHTML,/preparado para receber sprites ou fotos/);
+});
