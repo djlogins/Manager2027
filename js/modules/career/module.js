@@ -527,17 +527,86 @@ export const careerModule = {
     });
 
     root.addEventListener("submit", event => {
- const form=event.target.closest("[data-match-preparation]");if(!form)return;event.preventDefault();
- const career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;
- const matchId=form.dataset.matchPreparation,match=createSeasonEngine(career.competitionId,career.matchResults??[]).getAvailableMatches().find(item=>item.id===matchId);
- if(!match||match.date!==career.currentDate||match.status==="played"){window.alert("Esta partida não está disponível para preparação.");return;}
- const data=new FormData(form),players=getAvailableMatchPlayers(activeMarketEngine?.getSelectablePlayers(career.clubId)??[],career,career.currentDate);
- const settings={formation:String(data.get("formation")??"4-3-3"),playerIds:Array.from({length:11},(_,i)=>String(data.get("player-"+i)??"")),tactics:{mentality:String(data.get("mentality")??"balanced"),pressing:String(data.get("pressing")??"medium"),style:String(data.get("style")??"balanced"),tempo:String(data.get("tempo")??"normal"),defensiveLine:String(data.get("defensiveLine")??"normal")}};
- const check=validateMatchPreparation(settings,players);if(!check.ok){window.alert(check.message);return;}
- const saved=storage.save({...career,matchPreparations:{...(career.matchPreparations??{}),[matchId]:{...settings,confirmedAt:new Date().toISOString()}},updatedAt:new Date().toISOString()});
- if(!saved.ok){window.alert("Não foi possível salvar sua preparação nesta carreira.");return;}
- matchPreparationDraft=null;matchPreparationSelectedPlayerId=null;gameState.setCareer(saved.career);window.alert("Preparação salva! Formação, titulares e táticas registrados nesta partida.");render("career-match");
-});
+      const form = event.target.closest("[data-match-preparation]");
+      if (!form) return;
+      event.preventDefault();
+
+      const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+      if (!career) return;
+
+      const matchId = form.dataset.matchPreparation;
+      const match = createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId);
+      if (!match || match.date !== career.currentDate || match.status === "played") {
+        window.alert("Esta partida não está disponível para início ao vivo hoje.");
+        return;
+      }
+
+      const data = new FormData(form);
+      const allPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+      const players = getAvailableMatchPlayers(allPlayers, career, career.currentDate);
+      const settings = {
+        formation: String(data.get("formation") ?? "4-3-3"),
+        playerIds: Array.from({ length: 11 }, (_, i) => String(data.get("player-" + i) ?? "")),
+        tactics: {
+          mentality: String(data.get("mentality") ?? "balanced"),
+          pressing: String(data.get("pressing") ?? "medium"),
+          style: String(data.get("style") ?? "balanced"),
+          tempo: String(data.get("tempo") ?? "normal"),
+          defensiveLine: String(data.get("defensiveLine") ?? "normal")
+        }
+      };
+
+      const check = validateMatchPreparation(settings, players);
+      if (!check.ok) {
+        window.alert(check.message);
+        return;
+      }
+
+      const unavailable = getUnavailableStartingPlayers(settings, allPlayers, career, match.date);
+      if (unavailable.length) {
+        showUnavailableStartersDialog(matchId, unavailable);
+        return;
+      }
+
+      const confirmedPreparation = { ...settings, confirmedAt: new Date().toISOString() };
+      const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+      const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+      let liveEngine;
+      try {
+        liveEngine = createLiveMatch({
+          match,
+          homeTeam: { id: match.home, name: getClubById(match.home)?.name ?? match.home, players: homePlayers },
+          awayTeam: { id: match.away, name: getClubById(match.away)?.name ?? match.away, players: awayPlayers },
+          homePreparation: match.home === career.clubId ? confirmedPreparation : null,
+          awayPreparation: match.away === career.clubId ? confirmedPreparation : null
+        });
+      } catch (error) {
+        window.alert(error instanceof Error ? error.message : "Não foi possível montar as equipes para a partida.");
+        return;
+      }
+
+      const saved = storage.save({
+        ...career,
+        matchPreparations: { ...(career.matchPreparations ?? {}), [matchId]: confirmedPreparation },
+        updatedAt: new Date().toISOString()
+      });
+      if (!saved.ok) {
+        window.alert("Não foi possível salvar sua preparação nesta carreira.");
+        return;
+      }
+
+      matchPreparationDraft = null;
+      matchPreparationSelectedPlayerId = null;
+      activeLiveMatchEngine = liveEngine;
+      activeLiveMatchData = {
+        match,
+        competitionName: getCompetitionById(career.competitionId)?.name,
+        homeClub: getClubById(match.home),
+        awayClub: getClubById(match.away)
+      };
+      gameState.setCareer(saved.career);
+      render("career-live-match");
+    });
 root.addEventListener("submit", event => {
       if (event.target.id !== "career-form") return;
       event.preventDefault();
