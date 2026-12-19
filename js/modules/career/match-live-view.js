@@ -32,7 +32,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     tacticsPanel +
     '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
-    '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas e gols. Comandos táticos e registro oficial do resultado serão evoluídos nas próximas etapas.</p>' +
+    '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas, gols e comandos táticos do treinador. O registro oficial do resultado será integrado à carreira em uma próxima etapa.</p>' +
     '</section>';
 }
 
