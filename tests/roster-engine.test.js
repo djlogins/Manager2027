@@ -18,7 +18,7 @@ import { clubsModule } from "../js/modules/clubs/module.js";
 
 function createClubsRoot() {
  const listeners={};
- return {innerHTML:"",listeners,addEventListener(type,callback){listeners[type]=callback;}};
+ return {innerHTML:"",listeners,addEventListener(type,callback){listeners[type]=callback;},insertAdjacentHTML(position,html){this.innerHTML+=html;},querySelector(selector){return selector===".player-profile-modal"?{focus(){}}:null;}};
 }
 function clickClubAction(root,action,value) {
  root.listeners.click({target:{closest:selector=>selector==="[data-club-action]"?{dataset:{clubAction:action,value}}:null}});

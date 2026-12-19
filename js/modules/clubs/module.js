@@ -114,7 +114,7 @@ export const clubsModule = {
       const stats=player.seasonStats&&typeof player.seasonStats==="object"?player.seasonStats:null;
       const statFields=[["Jogos","appearances"],["Gols","goals"],["Assistências","assists"],["Amarelos","yellowCards"],["Vermelhos","redCards"]];
       const statsHtml=stats?`<section class="player-profile-section"><h3>Estatísticas da temporada</h3><div class="player-profile-stats">${statFields.filter(([,k])=>Number.isFinite(stats[k])).map(([label,k])=>`<span><strong>${stats[k]}</strong><small>${label}</small></span>`).join("")}</div></section>`:"";
-      return `<div class="player-profile-backdrop" data-player-modal-close><section class="player-profile-modal" role="dialog" aria-modal="true" aria-labelledby="player-profile-name" tabindex="-1">
+      return `<div class="player-profile-backdrop" data-player-modal-backdrop><section class="player-profile-modal" role="dialog" aria-modal="true" aria-labelledby="player-profile-name" tabindex="-1">
         <button type="button" class="player-profile-close" data-player-modal-close aria-label="Fechar ficha">×</button>
         <header class="player-profile-header"><div class="player-profile-avatar" data-portrait-key="${escapeHtml(player.portraitKey||player.id)}" aria-label="Retrato ilustrativo de ${escapeHtml(player.name)}"><span>${escapeHtml(initials(player.name))}</span></div><div><p class="eyebrow">FICHA DO JOGADOR</p><h2 id="player-profile-name">${escapeHtml(player.name)}</h2><p>${escapeHtml(position)} • ${player.age??"Idade pendente"} anos</p><small>${escapeHtml(selectedClub?.name||"Clube não identificado")}</small></div></header>
         <div class="player-profile-ratings"><span><strong>${Number.isInteger(player.overall)?player.overall:"—"}</strong><small>GERAL</small></span><span><strong>${Number.isInteger(player.potential)?player.potential:"—"}</strong><small>POTENCIAL</small></span><span><strong>${Number.isInteger(player.shirtNumber)?player.shirtNumber:"—"}</strong><small>CAMISA</small></span></div>
@@ -182,7 +182,7 @@ export const clubsModule = {
     }
 
     function handleClick(event) {
-      if (event.target.closest("[data-player-modal-close]")) { closePlayerProfile(); return; }
+      if (event.target.closest("[data-player-modal-close]") || event.target.matches("[data-player-modal-backdrop]")) { closePlayerProfile(); return; }
       const playerRow=event.target.closest("[data-player-id]");
       if(playerRow) {
         const player=playerMarketEngine.getClubRoster(selectedClub?.id).find(item=>item.id===playerRow.dataset.playerId);
