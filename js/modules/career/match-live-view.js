@@ -48,6 +48,7 @@ export function mountLiveMatchView(root, engine) {
     if (pauseButton) {
       pauseButton.textContent = state.paused ? "RETOMAR" : "PAUSAR";
       pauseButton.disabled = state.status === "finished";
+      pauseButton.hidden = state.status === "finished";
     }
     const byId = new Map(state.teams.flatMap(team => team.players).map(player => [player.id, player]));
     for (const node of playerNodes) {

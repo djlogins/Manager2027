@@ -301,3 +301,45 @@
 .match-unavailable-item strong{color:#fff0eb;font-size:13px}
 .match-unavailable-item span{color:#d7c5bd;font-size:10px}
 .match-unavailable-item small{color:#ffb09b;font-size:9px;font-weight:900}
+
+
+/* Partida ao vivo — layout mobile e campo SVG */
+.live-match-screen{display:grid;gap:14px;min-width:0;width:100%;grid-column:1/-1}
+.live-match-screen .match-screen-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 16px;border:1px solid #ffffff18;border-radius:17px;background:linear-gradient(135deg,#102b24,#0b1d17)}
+.live-match-screen .match-screen-heading>div{min-width:0}
+.live-match-screen .match-screen-heading h2{margin:0 0 6px;font-size:clamp(18px,5vw,25px);line-height:1.15}
+.live-match-screen .match-screen-heading>div>p:last-child{margin:0;color:#9eb3a7;font-size:12px}
+.live-match-status{flex-shrink:0;padding:7px 10px;border:1px solid #c9f36b35;border-radius:999px;background:#c9f36b12;color:#d5f58c;font-size:11px;font-weight:900;letter-spacing:.06em}
+.live-match-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px;padding:14px 12px;border:1px solid #ffffff18;border-radius:15px;background:#10231d;text-align:center}
+.live-match-scoreboard>div{display:grid;gap:5px;min-width:0}
+.live-match-scoreboard>div strong{color:#f0f6f2;font-size:clamp(13px,3.8vw,17px);line-height:1.2;overflow-wrap:anywhere}
+.live-match-scoreboard>div small{color:#91a79a;font-size:9px;font-weight:900;letter-spacing:.1em}
+.live-match-scoreboard>b{padding:7px 10px;border-radius:10px;background:#081712;color:#c9f36b;font-size:clamp(20px,6vw,27px);white-space:nowrap}
+.live-match-clock{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:12px 15px;border:1px solid #ffffff16;border-radius:13px;background:#0d201b}
+.live-match-clock>span{color:#9eb3a7;font-size:10px;font-weight:900;letter-spacing:.1em}
+.live-match-clock>strong{grid-column:2;grid-row:1/3;color:#c9f36b;font-size:26px;font-variant-numeric:tabular-nums}
+.live-match-clock>small{color:#dce9e1;font-size:12px}
+.live-pitch-wrap{width:100%;min-width:0;overflow:hidden;border:1px solid #ffffff24;border-radius:15px;background:#17613b;box-shadow:0 12px 30px #0004}
+.live-pitch{display:block;width:100%;height:auto;aspect-ratio:1000/640;background:#17613b}
+.live-pitch-grass{fill:#176b40;stroke:#d9f1d8;stroke-width:3}
+.live-pitch-lines{fill:none;stroke:#e0f2df;stroke-width:4;opacity:.88}
+.live-pitch-center{fill:#e7f4e3}
+.live-player-home{fill:#c9f36b;stroke:#183c27;stroke-width:4}
+.live-player-away{fill:#f2f5f3;stroke:#1b3340;stroke-width:4}
+.live-player-number{fill:#10251b;font-size:13px;font-weight:950;text-anchor:middle;pointer-events:none}
+.live-ball{fill:#ffffff;stroke:#15251d;stroke-width:3}
+.live-match-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 18px;color:#b8cbbf;font-size:11px}
+.live-match-legend>span{display:flex;align-items:center;gap:7px}
+.live-match-legend i{display:inline-block;width:10px;height:10px;border:2px solid #183c27;border-radius:50%;background:#c9f36b}
+.live-match-legend .live-legend-away{border-color:#1b3340;background:#f2f5f3}
+.live-match-controls{display:flex;flex-wrap:wrap;gap:9px}
+.live-match-controls button{margin:0;min-height:46px;flex:1 1 145px}
+.live-match-controls button:disabled{opacity:.5;cursor:not-allowed}
+.live-match-controls button[hidden]{display:none}
+.live-match-events{padding:15px;border:1px solid #ffffff18;border-radius:14px;background:#10231d;min-width:0}
+.live-match-events>.eyebrow{margin-bottom:12px}
+.live-match-events ol{display:grid;gap:9px;margin:0;padding-left:24px;color:#d6e4dc;font-size:13px;line-height:1.45}
+.live-match-events li{padding-left:2px;overflow-wrap:anywhere}
+.live-match-events li strong{color:#c9f36b}
+.live-match-footnote{margin:0;padding:10px 12px;border-left:3px solid #c9f36b66;border-radius:0 8px 8px 0;background:#0d201b;color:#91a79a;font-size:10px;line-height:1.5}
+@media(max-width:380px){.live-match-screen{gap:11px}.live-match-screen .match-screen-heading{padding:14px 12px}.live-match-scoreboard{gap:5px;padding:11px 8px}.live-match-scoreboard>b{padding:6px 7px}.live-match-controls button{flex-basis:100%}}
