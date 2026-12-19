@@ -200,22 +200,32 @@ export const careerModule = {
               <h2>O que vamos fazer hoje?</h2>
               <p>Gerencie seu time e acompanhe a temporada em áreas separadas.</p>
             </section>
-            <section class="career-menu-grid" aria-label="Áreas da carreira">
-              <button class="career-menu-card" type="button" data-route="career-area-overview"><span>⌂</span><strong>VISÃO GERAL</strong><small>Resumo da sua temporada</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-squad"><span>♟</span><strong>MEU ELENCO</strong><small>Jogadores e formação do time</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-market"><span>⇄</span><strong>MERCADO</strong><small>Contratações e negociações</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-finance"><span>R$</span><strong>FINANÇAS</strong><small>Caixa, salários e contratos</small></button>
+            <section class="career-menu-grid" aria-label="14 áreas de gerenciamento da carreira">
+              <button class="career-menu-card" type="button" data-route="career-area-overview"><span>⌂</span><strong>VISÃO GERAL</strong><small>Resumo do clube e da temporada</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-squad"><span>♟</span><strong>MEU ELENCO</strong><small>Jogadores, posições e contratos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-tactics"><span>▤</span><strong>TÁTICAS E ESCALAÇÃO</strong><small>Formações, titulares e estratégias</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-training"><span>⚽</span><strong>TREINAMENTOS</strong><small>Preparação e evolução da equipe</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-calendar"><span>▦</span><strong>CALENDÁRIO</strong><small>Jogos e compromissos</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-competitions"><span>🏆</span><strong>COMPETIÇÕES</strong><small>Tabelas e fases do campeonato</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♜</span><strong>DIRETORIA</strong><small>Expectativas e objetivos</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-settings"><span>⚙</span><strong>CONFIGURAÇÕES</strong><small>Preferências desta carreira</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-competitions"><span>🏆</span><strong>COMPETIÇÕES</strong><small>Tabelas, fases e resultados</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-market"><span>⇄</span><strong>MERCADO</strong><small>Contratações, vendas e empréstimos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-finance"><span>R$</span><strong>FINANÇAS</strong><small>Caixa, salários e orçamento</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-staff"><span>♜</span><strong>COMISSÃO TÉCNICA</strong><small>Profissionais e equipe de apoio</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-scouting"><span>⌕</span><strong>OBSERVAÇÃO E OLHEIROS</strong><small>Busca e avaliação de jogadores</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-youth"><span>★</span><strong>CATEGORIAS DE BASE</strong><small>Sub-20, Sub-17 e jovens talentos</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-club"><span>🏟</span><strong>CLUBE</strong><small>Estádio, torcida e estrutura</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♛</span><strong>DIRETORIA</strong><small>Metas, cobranças e confiança</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-inbox"><span>✉</span><strong>CENTRAL DE MENSAGENS</strong><small>Notícias, propostas e comunicados</small></button>
+            </section>
+            <section class="career-settings-entry" aria-label="Configurações da carreira">
+              <p class="eyebrow">AJUSTES DA CARREIRA</p>
+              <button class="career-menu-card career-menu-card-settings" type="button" data-route="career-area-settings"><span>⚙</span><strong>CONFIGURAÇÕES</strong><small>Preferências e opções desta carreira</small></button>
             </section>
           ` : `
             <section class="career-area-panel">
               <div class="career-area-heading">
                 <button type="button" class="secondary-button" data-route="career-dashboard">← Painel da carreira</button>
                 <p class="eyebrow">ÁREA DO CLUBE</p>
-                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-board":"Diretoria", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
+                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
               </div>
               ${view === "career-area-market" ? marketPanel : ""}
               ${view === "career-area-finance" ? financePanel : ""}
@@ -223,7 +233,7 @@ export const careerModule = {
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
               ${view === "career-area-overview" ? `<section class="season-panel"><p class="eyebrow">RESUMO DA TEMPORADA</p><p>Treinador: <strong>${escapeHtml(currentCareer.managerName)}</strong></p><p>Clube: <strong>${escapeHtml(selectedClub?.name ?? "—")}</strong></p><p>Competição: <strong>${escapeHtml(selectedCompetition?.name ?? "—")}</strong></p><p class="career-muted">Consulte o calendário, a classificação, o elenco e a situação financeira nos respectivos painéis.</p></section>` : ""}
               ${view === "career-area-squad" ? `<section class="season-panel"><p class="eyebrow">ELENCO</p><p>O painel de elenco será organizado na próxima etapa, com os jogadores da sua carreira e suas informações.</p><button type="button" class="secondary-button" data-route="career-area-market">Abrir gestão do elenco e mercado</button></section>` : ""}
-              ${view === "career-area-board" || view === "career-area-settings" ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
+              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-inbox", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
           `}
         ` : `
