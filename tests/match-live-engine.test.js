@@ -22,11 +22,11 @@ test("respeita a escalação e formação preparadas", () => {
   const engine = createLiveMatch({ match: { id: "fixture-2" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("a") }, homePreparation: { formation: "3-5-2", playerIds: players.map(player => player.id) } });
   assert.equal(engine.getState().teams[0].formation, "3-5-2");
 });
-test("movimenta jogadores e circula a posse com eventos", () => {
+test("movimenta jogadores e mantém a posse vinculada a um jogador", () => {
   const engine = createFixture(), before = engine.getState(), after = engine.advance(25);
   assert.notDeepEqual(after.teams[0].players.map(player => [player.x, player.y]), before.teams[0].players.map(player => [player.x, player.y]));
   assert.ok(after.events.some(event => event.type === "pass"));
-  assert.ok(after.events.some(event => event.type === "turnover"));
+  assert.ok(after.teams.flatMap(team => team.players).some(player => player.id === after.ball.ownerId));
 });
 test("relógio avança até 90 minutos e encerra a partida", () => {
   const engine = createFixture();
