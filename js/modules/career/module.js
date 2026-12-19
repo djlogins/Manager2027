@@ -245,7 +245,7 @@ export const careerModule = {
       const positionDetails = nextMatch && groups.length
         ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchHome)}: <strong>${escapeHtml(clubPosition(nextMatch.home) || "—")}</strong></span><span>${escapeHtml(nextMatchAway)}: <strong>${escapeHtml(clubPosition(nextMatch.away) || "—")}</strong></span></div>`
         : nextMatch ? `<div class="coach-match-positions"><span>${escapeHtml(nextMatchPhase || "Fase eliminatória")}</span></div>` : "";
-      const teamInitials = clubId => (getClubById(clubId)?.name ?? clubId).split(/\\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase();
+      const teamInitials = clubId => (getClubById(clubId)?.name ?? clubId).split(/\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase();
       const centralCommandHtml = nextMatch
         ? `<section class="coach-command-center" aria-label="Central do treinador">
             <div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>${nextMatchIsToday ? "É DIA DE JOGO!" : "Próximo compromisso"}</h2></div><span class="coach-command-status ${nextMatchIsToday ? "is-matchday" : "is-upcoming"}">${nextMatchIsToday ? "DIA DE JOGO" : "PRÓXIMO JOGO"}</span></div>
