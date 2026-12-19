@@ -7,6 +7,7 @@ const PAGE_TITLES = {
   "career-load": "Carregar Carreira",
   "career-active": "Minha Carreira",
   "career-dashboard": "Painel da Carreira",
+  "career-match": "Preparação da Partida",
   "career-area-overview": "Visão geral",
   "career-area-squad": "Meu elenco",
   "career-area-tactics": "Táticas e escalação",
@@ -107,6 +108,8 @@ export const navigationModule = {
         careerController.render("active");
       } else if (currentRoute === "career-dashboard" && careerController) {
         careerController.render("dashboard");
+      } else if (currentRoute === "career-match" && careerController) {
+        careerController.render("career-match");
       } else if (currentRoute.startsWith("career-area-") && careerController) {
         careerController.render(currentRoute);
       } else if (currentRoute.startsWith("clubs") && clubsController) {

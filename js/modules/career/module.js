@@ -15,6 +15,7 @@ import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
+import { renderMatchView } from "./match-view.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -264,7 +265,7 @@ export const careerModule = {
             </div>
             <div class="coach-command-actions">
               ${nextMatchIsToday
-                ? `<p class="coach-matchday-notice">Sua equipe tem uma partida hoje. Resolva o jogo antes de avançar o calendário.</p><button type="button" class="primary-button" data-route="career-area-calendar">JOGAR PARTIDA</button><button type="button" class="secondary-button" data-central-simulate="${escapeHtml(nextMatch.id)}">SIMULAR PARTIDA</button><small class="coach-command-footnote">Jogar partida abre o calendário do confronto nesta versão; a experiência interativa em campo será desenvolvida na próxima etapa.</small>`
+                ? `<p class="coach-matchday-notice">Sua equipe tem uma partida hoje. Prepare a escalação e entre em campo.</p><button type="button" class="primary-button" data-route="career-match">JOGAR PARTIDA</button><button type="button" class="secondary-button" data-central-simulate="${escapeHtml(nextMatch.id)}">SIMULAR PARTIDA</button><small class="coach-command-footnote">Abra a preparação da partida para conferir o campo e as escalações.</small>`
                 : `<button type="button" class="primary-button" data-advance-day>Avançar dia</button><button type="button" class="secondary-button" data-advance-until-match>Avançar até o dia do jogo</button>` }
             </div>
           </section>`
@@ -276,6 +277,8 @@ export const careerModule = {
       const overviewAgenda = upcomingAgenda.length ? upcomingAgenda.map(match => `<li><span><strong>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</strong><small>${escapeHtml(formatCareerDate(match.date, { day: "2-digit", month: "short" }))}</small></span></li>`).join("") : "<li><span>Não há outros compromissos confirmados nos próximos sete dias.</span></li>";
 
       const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.tacaGuanabaraChampion ? `<p class="career-muted">Taça Guanabara: <strong>${escapeHtml(getClubById(progress.tacaGuanabaraChampion)?.name??progress.tacaGuanabaraChampion)}</strong>.</p>` : ""}${progress.tacaRioChampion ? `<p class="career-muted">Taça Rio: <strong>${escapeHtml(getClubById(progress.tacaRioChampion)?.name??progress.tacaRioChampion)}</strong>.</p>` : ""}${progress.champion ? `<p class="career-muted">Campeão estadual: <strong>${escapeHtml(getClubById(progress.champion)?.name??progress.champion)}</strong>.</p>` : ""}${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
+
+      const matchViewHtml = nextMatchIsToday && nextMatch ? renderMatchView({ match: nextMatch, competitionName: selectedCompetition?.name, homeClub: getClubById(nextMatch.home), awayClub: getClubById(nextMatch.away), homePlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.home) ?? [], awayPlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.away) ?? [] }) : `<section class="season-panel"><p class="career-muted">Não há partida pendente para hoje. Volte à Central do Treinador para consultar o próximo compromisso.</p><button type="button" class="primary-button" data-route="career-dashboard">Voltar à central</button></section>`;
 
       root.innerHTML = `
         ${currentCareer ? "" : `
@@ -296,7 +299,7 @@ export const careerModule = {
               <p>${escapeHtml(selectedCompetition?.name ?? "Competição não encontrada")} • Treinador: ${escapeHtml(currentCareer.managerName)}</p>
             </div>
           </section>
-          ${view === "dashboard" || view === "active" ? `
+          ${view === "career-match" ? matchViewHtml : view === "dashboard" || view === "active" ? `
             <section class="career-dashboard-intro">
               <p class="eyebrow">PAINEL DO CLUBE</p>
               <h2>O que vamos fazer hoje?</h2>
