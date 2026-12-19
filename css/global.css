@@ -238,3 +238,17 @@
 .coach-command-actions .primary-button{width:100%;margin:0}
 .coach-matchday-notice,.coach-command-empty{margin:0;color:#dce9e1;font-size:11px;line-height:1.5}
 @media(max-width:370px){.coach-command-center{padding:12px}.coach-team-crest{width:54px;height:62px}.coach-match-positions{font-size:9px}}
+
+.coach-command-footnote{color:#9eb3a7;font-size:9px;line-height:1.45;text-align:center}
+.coach-simulation-loading{text-align:center;display:grid;justify-items:center;gap:12px}
+.coach-loading-ball{font-size:42px;animation:coach-ball-spin 1s linear infinite}
+.coach-loading-track{width:100%;height:6px;border-radius:99px;background:#ffffff1c;overflow:hidden}
+.coach-loading-track span{display:block;width:40%;height:100%;border-radius:99px;background:#c9f36b;animation:coach-loading-progress 1s ease-in-out infinite alternate}
+@keyframes coach-ball-spin{to{transform:rotate(360deg)}}
+@keyframes coach-loading-progress{from{transform:translateX(-5%)}to{transform:translateX(155%)}}
+.coach-report-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;padding:16px 8px;border-radius:12px;background:#e9f4eb;color:#102b24;font-weight:800}
+.coach-report-score strong{font-size:28px;white-space:nowrap}
+.coach-report-score span{font-size:11px;overflow-wrap:anywhere}
+.coach-report-stats{display:grid;gap:8px}
+.coach-report-stats span{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:#ffffff0b;color:inherit;font-size:11px}
+.coach-report-stats strong{white-space:nowrap}

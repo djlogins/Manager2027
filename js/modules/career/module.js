@@ -264,8 +264,8 @@ export const careerModule = {
             </div>
             <div class="coach-command-actions">
               ${nextMatchIsToday
-                ? '<p class="coach-matchday-notice">Sua equipe tem uma partida hoje. O calendário não poderá avançar antes de o jogo ser resolvido.</p><button type="button" class="primary-button" data-route="career-area-calendar">Abrir partida no calendário</button>'
-                : '<button type="button" class="primary-button" data-advance-day>Avançar dia</button>'}
+                ? `<p class="coach-matchday-notice">Sua equipe tem uma partida hoje. Resolva o jogo antes de avançar o calendário.</p><button type="button" class="primary-button" data-route="career-area-calendar">JOGAR PARTIDA</button><button type="button" class="secondary-button" data-central-simulate="${escapeHtml(nextMatch.id)}">SIMULAR PARTIDA</button><small class="coach-command-footnote">Jogar partida abre o calendário do confronto nesta versão; a experiência interativa em campo será desenvolvida na próxima etapa.</small>`
+                : `<button type="button" class="primary-button" data-advance-day>Avançar dia</button><button type="button" class="secondary-button" data-advance-until-match>Avançar até o dia do jogo</button>` }
             </div>
           </section>`
         : `<section class="coach-command-center" aria-label="Central do treinador"><div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>Temporada em andamento</h2></div><span class="coach-command-status is-upcoming">SEM PARTIDA PENDENTE</span></div><div class="coach-command-date"><span>DATA DE HOJE</span><strong>${escapeHtml(careerDateLabel)}</strong></div><p class="coach-command-empty">Não há partidas futuras cadastradas para o seu clube nesta competição.</p><button type="button" class="primary-button" data-advance-day>Avançar dia</button></section>`;
@@ -634,7 +634,105 @@ export const careerModule = {
       render();
     });
 
+    function simulateCareerMatch(matchId) {
+      const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+      if (!career) return { ok: false, reason: "career-not-found" };
+      const activeSeason = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+      const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
+      if (!match || match.date !== career.currentDate || match.status === "played") return { ok: false, reason: "match-not-ready" };
+      activateCareerWorld(career);
+      const home = getClubById(match.home)?.name ?? match.home;
+      const away = getClubById(match.away)?.name ?? match.away;
+      const homeStrength = calculateTeamStrength(match.home, activeMarketEngine);
+      const awayStrength = calculateTeamStrength(match.away, activeMarketEngine);
+      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength } });
+      if (!simulated.ok) return { ok: false, reason: "simulation-failed" };
+      const saved = activeSeason.recordMatchResult(matchId, simulated);
+      if (!saved.ok) return { ok: false, reason: saved.reason };
+      const updated = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
+      const persisted = storage.save(updated);
+      if (!persisted.ok) return { ok: false, reason: "storage-unavailable" };
+      activeCareerFinance?.refreshCareer(persisted.career);
+      gameState.setCareer(persisted.career);
+      return { ok: true, career: persisted.career, match, result: saved.result };
+    }
+
+    function showSimulationReport(match, result) {
+      const home = getClubById(match.home)?.name ?? match.home;
+      const away = getClubById(match.away)?.name ?? match.away;
+      const stats = result.simulation?.stats ?? {};
+      const events = (result.simulation?.events ?? []).filter(item => ["gol", "cartao-amarelo", "cartao-vermelho"].includes(item.type));
+      const eventHtml = events.length ? events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("") : "<li>Sem gols ou cartões registrados.</li>";
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.matchReportDialog = "true";
+      dialog.innerHTML = `<section class="career-time-dialog coach-match-report" role="dialog" aria-modal="true" aria-labelledby="match-report-title"><p class="eyebrow">APITO FINAL • SIMULAÇÃO CONCLUÍDA</p><h3 id="match-report-title">${escapeHtml(getCompetitionById(storage.get(selectedCareerId)?.competitionId)?.name ?? "Partida")}</h3><div class="coach-report-score"><span>${escapeHtml(home)}</span><strong>${result.homeGoals} x ${result.awayGoals}</strong><span>${escapeHtml(away)}</span></div><h4>Estatísticas da partida</h4><div class="coach-report-stats"><span>Finalizações <strong>${stats.homeShots ?? 0} x ${stats.awayShots ?? 0}</strong></span><span>Finalizações no alvo <strong>${stats.homeShotsOnTarget ?? 0} x ${stats.awayShotsOnTarget ?? 0}</strong></span><span>Escanteios <strong>${stats.homeCorners ?? 0} x ${stats.awayCorners ?? 0}</strong></span><span>Faltas <strong>${stats.homeFouls ?? 0} x ${stats.awayFouls ?? 0}</strong></span></div><h4>Principais acontecimentos</h4><ul class="overview-list">${eventHtml}</ul><button type="button" class="primary-button" data-close-match-report>Continuar</button></section>`;
+      root.append(dialog);
+    }
+
+    function showSimulationLoading(match) {
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.matchLoadingDialog = "true";
+      dialog.innerHTML = `<section class="career-time-dialog coach-simulation-loading" role="status" aria-live="polite"><span class="coach-loading-ball">⚽</span><p class="eyebrow">MOTOR DE PARTIDAS</p><h3>Simulando partida...</h3><p>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</p><div class="coach-loading-track"><span></span></div></section>`;
+      root.append(dialog);
+    }
+
     root.addEventListener("click", event => {
+      const centralSimulateButton = event.target.closest("[data-central-simulate]");
+      if (centralSimulateButton) {
+        const matchId = centralSimulateButton.dataset.centralSimulate;
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const match = career ? createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId) : null;
+        if (!match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para simulação hoje."); return; }
+        const dialog = document.createElement("div");
+        dialog.className = "career-time-backdrop";
+        dialog.dataset.centralSimulationConfirm = "true";
+        dialog.innerHTML = `<section class="career-time-dialog" role="dialog" aria-modal="true" aria-labelledby="central-sim-title"><p class="eyebrow">CONFIRMAÇÃO</p><h3 id="central-sim-title">Simular esta partida?</h3><p>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</p><p>A máquina calculará o placar, os acontecimentos e as estatísticas. O resultado será salvo nesta carreira.</p><div class="career-time-actions"><button type="button" class="secondary-button" data-cancel-central-sim>Cancelar</button><button type="button" class="primary-button" data-confirm-central-sim="${escapeHtml(matchId)}">Confirmar simulação</button></div></section>`;
+        root.append(dialog);
+        return;
+      }
+      if (event.target.closest("[data-cancel-central-sim]")) { root.querySelector("[data-central-simulation-confirm]")?.remove(); return; }
+      const confirmCentralSimulation = event.target.closest("[data-confirm-central-sim]");
+      if (confirmCentralSimulation) {
+        const matchId = confirmCentralSimulation.dataset.confirmCentralSim;
+        root.querySelector("[data-central-simulation-confirm]")?.remove();
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const match = career ? createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId) : null;
+        if (!match || match.date !== career.currentDate) { window.alert("A data da partida mudou. Confira o calendário."); return; }
+        showSimulationLoading(match);
+        window.setTimeout(() => {
+          const outcome = simulateCareerMatch(matchId);
+          root.querySelector("[data-match-loading-dialog]")?.remove();
+          if (!outcome.ok) { window.alert(outcome.reason === "storage-unavailable" ? "A simulação terminou, mas não foi possível salvar o resultado." : "Não foi possível concluir a simulação."); return; }
+          render(currentView);
+          showSimulationReport(outcome.match, outcome.result);
+        }, 420);
+        return;
+      }
+      if (event.target.closest("[data-close-match-report]")) { root.querySelector("[data-match-report-dialog]")?.remove(); render(currentView); return; }
+      const advanceUntilButton = event.target.closest("[data-advance-until-match]");
+      if (advanceUntilButton && activeCareerTime) {
+        const preview = activeCareerTime.advanceUntilNextMatch();
+        if (preview.reason !== "confirmation-required") { window.alert(preview.reason === "no-upcoming-match" ? "Não há próximo jogo cadastrado." : "Não é possível avançar até o próximo jogo. Resolva primeiro qualquer partida pendente."); return; }
+        const match = preview.preview.match;
+        const dialog = document.createElement("div");
+        dialog.className = "career-time-backdrop";
+        dialog.dataset.advanceUntilDialog = "true";
+        dialog.innerHTML = `<section class="career-time-dialog" role="dialog" aria-modal="true" aria-labelledby="advance-until-title"><p class="eyebrow">CONFIRMAÇÃO DE AVANÇO</p><h3 id="advance-until-title">Avançar até o dia do jogo?</h3><p>Data atual: <strong>${escapeHtml(formatCareerDate(preview.preview.fromDate))}</strong>.</p><p>O calendário chegará a <strong>${escapeHtml(formatCareerDate(preview.preview.toDate))}</strong>.</p><p>Próxima partida: <strong>${escapeHtml(getClubById(match.home)?.name ?? match.home)} x ${escapeHtml(getClubById(match.away)?.name ?? match.away)}</strong>.</p><p>Todos os dias serão registrados individualmente. Nenhum resultado será simulado durante o avanço.</p><div class="career-time-actions"><button type="button" class="secondary-button" data-cancel-advance-until>Cancelar</button><button type="button" class="primary-button" data-confirm-advance-until>Confirmar avanço</button></div></section>`;
+        root.append(dialog);
+        return;
+      }
+      if (event.target.closest("[data-cancel-advance-until]")) { root.querySelector("[data-advance-until-dialog]")?.remove(); return; }
+      if (event.target.closest("[data-confirm-advance-until]") && activeCareerTime) {
+        const result = activeCareerTime.advanceUntilNextMatch({ confirmed: true });
+        root.querySelector("[data-advance-until-dialog]")?.remove();
+        if (!result.ok) { window.alert(result.reason === "storage-unavailable" ? "Não foi possível salvar o avanço. A data não foi alterada." : "O calendário encontrou uma partida pendente. Nenhum dia foi avançado."); return; }
+        gameState.setCareer(result.career);
+        render(currentView);
+        return;
+      }
+
       const advanceDayButton = event.target.closest("[data-advance-day]");
       if (advanceDayButton && activeCareerTime) {
         const preview = activeCareerTime.getDayPreview();
@@ -693,7 +791,7 @@ export const careerModule = {
         if (!career) return;
         const activeSeason = createSeasonEngine(career.competitionId, career.matchResults ?? []);
         const matchId = simulateButton.dataset.simulateMatch;
-        const match = activeSeason.getFixtures().find(item => item.id === matchId);
+        const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
         if (!match) return;
         const previous = (career.matchResults ?? []).find(item => item.matchId === matchId);
         if (previous && !window.confirm("Esta ação vai substituir o resultado atual por uma nova simulação. Deseja continuar?")) return;

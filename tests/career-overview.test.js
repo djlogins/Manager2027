@@ -37,3 +37,12 @@ test("a Visão Geral deixa de concentrar o avanço do calendário", () => {
   assert.doesNotMatch(overview, /data-advance-day/);
   assert.doesNotMatch(overview, /Jogue a partida de hoje/);
 });
+
+test("Central oferece simulação confirmada em dia de jogo e avanço até a próxima partida", () => {
+  assert.ok(source.includes("data-central-simulate"));
+  assert.ok(source.includes("data-confirm-central-sim"));
+  assert.ok(source.includes("showSimulationLoading"));
+  assert.ok(source.includes("showSimulationReport"));
+  assert.ok(source.includes("data-advance-until-match"));
+  assert.ok(source.includes("advanceUntilNextMatch({ confirmed: true })"));
+});

@@ -72,6 +72,32 @@ export function createCareerTime({ career, storage, getMatches = () => [] } = {}
       .sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)))[0] ?? null;
   }
 
+  function advanceUntilNextMatch({ confirmed = false } = {}) {
+    const fromDate = currentDate();
+    const nextMatch = getNextMatch();
+    if (!nextMatch) return { ok: false, reason: "no-upcoming-match" };
+    if (nextMatch.date <= fromDate) return { ok: false, reason: "match-is-today", match: nextMatch };
+    const preview = { fromDate, toDate: nextMatch.date, match: { ...nextMatch } };
+    if (!confirmed) return { ok: false, reason: "confirmation-required", preview };
+    const matches = getMatchesSafely();
+    const summaries = [];
+    let cursor = fromDate;
+    while (cursor < nextMatch.date) {
+      const pending = matches.filter(match => match && match.date === cursor && match.status !== "played");
+      if (pending.length) return { ok: false, reason: "pending-intermediate-match", matches: pending, preview };
+      cursor = addCalendarDays(cursor, 1);
+      if (!cursor) return { ok: false, reason: "invalid-target-date", preview };
+      const events = normalizeEvents(matches, cursor);
+      summaries.push({ date: cursor, events: events.map(event => ({ ...event })), eventCount: events.length, matchCount: events.filter(event => event.type === "match").length, processedAt: new Date().toISOString() });
+    }
+    const saved = readCareer();
+    const updated = { ...saved, currentDate: nextMatch.date, lastAdvancedDate: nextMatch.date, dayHistory: [...(Array.isArray(saved.dayHistory) ? saved.dayHistory : []), ...summaries], updatedAt: new Date().toISOString() };
+    const result = storage.save(updated);
+    if (!result.ok) return { ok: false, reason: "storage-unavailable", preview };
+    currentCareer = result.career;
+    return { ok: true, career: result.career, summaries, daysAdvanced: summaries.length, match: { ...nextMatch } };
+  }
+
   function advanceDay({ confirmed = false } = {}) {
     const preview = getDayPreview();
     const pendingToday = getMatchesSafely().filter(match => match && match.date === preview.fromDate && match.status !== "played");
@@ -108,6 +134,7 @@ export function createCareerTime({ career, storage, getMatches = () => [] } = {}
       const history = readCareer().dayHistory;
       return Array.isArray(history) ? [...history] : [];
     },
-    advanceDay
+    advanceDay,
+    advanceUntilNextMatch
   });
 }

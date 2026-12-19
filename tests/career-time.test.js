@@ -118,3 +118,39 @@ test("impede avançar enquanto houver partida pendente na data atual", () => {
   assert.equal(result.reason, "pending-current-day-match");
   assert.equal(time.getCurrentDate(), "2027-01-12");
 });
+
+test("avança até o próximo jogo com confirmação e registra cada dia", () => {
+  const storage = mockStorage(createFixtureCareer());
+  const matches = [{ id: "next", date: "2027-01-15", home: "vasco", away: "flamengo", status: "scheduled" }];
+  const time = createCareerTime({ career: storage.get("career-time-test"), storage, getMatches: () => matches });
+  const preview = time.advanceUntilNextMatch();
+  assert.equal(preview.reason, "confirmation-required");
+  assert.equal(preview.preview.toDate, "2027-01-15");
+  assert.equal(time.getCurrentDate(), "2027-01-12");
+  const result = time.advanceUntilNextMatch({ confirmed: true });
+  assert.equal(result.ok, true);
+  assert.equal(result.daysAdvanced, 3);
+  assert.equal(result.career.currentDate, "2027-01-15");
+  assert.deepEqual(result.summaries.map(day => day.date), ["2027-01-13", "2027-01-14", "2027-01-15"]);
+  assert.equal(time.getNextMatch().id, "next");
+});
+test("não salta partida intermediária ao avançar até o próximo jogo", () => {
+  const storage = mockStorage(createFixtureCareer());
+  const matches = [
+    { id: "intermediate", date: "2027-01-13", home: "vasco", away: "bangu", status: "scheduled" },
+    { id: "next", date: "2027-01-15", home: "vasco", away: "flamengo", status: "scheduled" }
+  ];
+  const time = createCareerTime({ career: storage.get("career-time-test"), storage, getMatches: () => matches });
+  const result = time.advanceUntilNextMatch({ confirmed: true });
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "pending-intermediate-match");
+  assert.equal(time.getCurrentDate(), "2027-01-12");
+});
+test("não altera o save se falhar a gravação do avanço até o jogo", () => {
+  const storage = mockStorage(createFixtureCareer());
+  const time = createCareerTime({ career: storage.get("career-time-test"), storage, getMatches: () => [{ id: "next", date: "2027-01-15", home: "vasco", away: "flamengo", status: "scheduled" }] });
+  storage.setFailWrites(true);
+  const result = time.advanceUntilNextMatch({ confirmed: true });
+  assert.equal(result.reason, "storage-unavailable");
+  assert.equal(time.getCurrentDate(), "2027-01-12");
+});
