@@ -45,7 +45,7 @@ test("stores the roster-based team strengths used by the simulation", () => {
   const strengths = { home: { clubId: "vasco", strength: 76, playersUsed: 11, ratedPlayers: 9, estimatedPlayers: 2, source: "roster" }, away: { clubId: "flamengo", strength: 78, playersUsed: 11, ratedPlayers: 11, estimatedPlayers: 0, source: "roster" } };
   const result = simulateMatch({ match, homeStrength: 76, awayStrength: 78, teamStrengths: strengths, seed: "forcas" });
   assert.deepEqual(result.simulation.teamStrengths, strengths);
-  assert.equal(result.simulation.version, "0.2.0");
+  assert.equal(result.simulation.version, "0.3.0");
 });
 
 test("aplica efeitos diferentes às formações e instruções táticas",()=>{
