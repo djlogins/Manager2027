@@ -88,7 +88,7 @@ export const careerModule = {
           storage,
           getMatches: () => {
             const latest = storage.get(savedCareer.id) ?? savedCareer;
-            return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches();
+            return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
           }
         });
       }
@@ -451,7 +451,7 @@ export const careerModule = {
         storage,
         getMatches: () => {
           const latest = storage.get(result.career.id) ?? result.career;
-          return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches();
+          return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
         }
       });
       gameState.setCareer(result.career);

@@ -12,3 +12,10 @@ test("a interface impede pular partida programada para a data atual", () => {
   assert.ok(source.includes("pendingTodayMatches"));
   assert.ok(source.includes("Jogue a partida de hoje"));
 });
+
+test("calendário da Visão Geral considera somente partidas do clube comandado", () => {
+  const clubMatchFilter = "match.home === latest.clubId || match.away === latest.clubId";
+  assert.equal(source.split(clubMatchFilter).length - 1, 2);
+  assert.match(source, /getNextMatch\(\)/);
+  assert.match(source, /upcomingAgenda/);
+});
