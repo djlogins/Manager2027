@@ -58,3 +58,22 @@ test("IA produz ações de jogo coerentes e mantém a bola dentro do campo", () 
   assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
   assert.ok(state.ball.y >= 0 && state.ball.y <= LIVE_MATCH_FIELD.height);
 });
+
+test("movimentação ocupa corredores laterais e ajusta o bloco sem posse", () => {
+  const players = squad("h");
+  const engine = createLiveMatch({
+    match: { id: "shape-test" },
+    homeTeam: { id: "home", players },
+    awayTeam: { id: "away", players: squad("a") },
+    homePreparation: { formation: "4-3-3", playerIds: players.map(player => player.id) },
+    seed: 2027
+  });
+  const initial = engine.getState();
+  const moving = engine.advance(8);
+  const all = moving.teams.flatMap(team => team.players);
+  assert.ok(all.some(player => Math.abs(player.targetY - player.baseY) > 20));
+  assert.ok(all.some(player => Math.abs(player.targetX - player.baseX) > 25));
+  assert.ok(moving.ball.x >= 35 && moving.ball.x <= LIVE_MATCH_FIELD.width - 35);
+  assert.ok(moving.ball.y >= 42 && moving.ball.y <= LIVE_MATCH_FIELD.height - 42);
+  assert.equal(initial.teams.length, 2);
+});
