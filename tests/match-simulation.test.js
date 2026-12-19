@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { simulateMatch } from "../js/core/match-simulation.js";
+import { simulateMatch, calculateTacticalEffects } from "../js/core/match-simulation.js";
 import { createMatchEngine } from "../js/core/match-engine.js";
 
 const match = { id: "teste-1", home: "vasco", away: "flamengo", phase: "taça-guanabara" };
@@ -47,3 +47,13 @@ test("stores the roster-based team strengths used by the simulation", () => {
   assert.deepEqual(result.simulation.teamStrengths, strengths);
   assert.equal(result.simulation.version, "0.2.0");
 });
+
+test("aplica efeitos diferentes às formações e instruções táticas",()=>{
+ const balanced=calculateTacticalEffects({formation:"4-4-2"}),attacking=calculateTacticalEffects({formation:"4-3-3",tactics:{mentality:"attacking",pressing:"high",tempo:"fast",defensiveLine:"high"}}),defensive=calculateTacticalEffects({formation:"4-1-4-1",tactics:{mentality:"defensive",pressing:"low",tempo:"slow",defensiveLine:"deep"}});
+ assert.ok(attacking.attackMultiplier>balanced.attackMultiplier);assert.ok(attacking.defensiveVulnerability>balanced.defensiveVulnerability);assert.ok(defensive.attackMultiplier<balanced.attackMultiplier);assert.ok(defensive.defensiveVulnerability<balanced.defensiveVulnerability);assert.ok(attacking.eventRateMultiplier>defensive.eventRateMultiplier);
+});
+test("usa a preparação da equipe na simulação e registra seus efeitos",()=>{
+ const preparation={formation:"4-2-3-1",tactics:{mentality:"attacking",pressing:"high",style:"counter",tempo:"fast",defensiveLine:"high"}},result=simulateMatch({match,homePreparation:preparation,seed:"efeito-tatico"});
+ assert.equal(result.ok,true);assert.equal(result.simulation.tacticalImpact.home.formation,"4-2-3-1");assert.equal(result.simulation.tacticalImpact.home.tactics.mentality,"attacking");assert.notEqual(result.simulation.tacticalImpact.home.attackMultiplier,result.simulation.tacticalImpact.away.attackMultiplier);
+});
+test("mantém o resultado reproduzível com as mesmas táticas e semente",()=>{const options={match,homePreparation:{formation:"3-5-2",tactics:{pressing:"high",tempo:"fast"}},seed:"taticas-reproduziveis"};assert.deepEqual(simulateMatch(options),simulateMatch(options));});

@@ -686,7 +686,10 @@ root.addEventListener("submit", event => {
       const away = getClubById(match.away)?.name ?? match.away;
       const homeStrength = calculateTeamStrength(match.home, activeMarketEngine);
       const awayStrength = calculateTeamStrength(match.away, activeMarketEngine);
-      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength } });
+      const savedPreparation = career.matchPreparations?.[matchId] ?? null;
+      const homePreparation = match.home === career.clubId ? savedPreparation : null;
+      const awayPreparation = match.away === career.clubId ? savedPreparation : null;
+      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength }, homePreparation, awayPreparation });
       if (!simulated.ok) return { ok: false, reason: "simulation-failed" };
       const saved = activeSeason.recordMatchResult(matchId, simulated);
       if (!saved.ok) return { ok: false, reason: saved.reason };
@@ -896,7 +899,10 @@ root.addEventListener("submit", event => {
         const careerWorld = activateCareerWorld(career);
         const homeTeamStrength = calculateTeamStrength(match.home, activeMarketEngine);
         const awayTeamStrength = calculateTeamStrength(match.away, activeMarketEngine);
-        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength } });
+        const savedPreparation = career.matchPreparations?.[matchId] ?? null;
+        const homePreparation = match.home === career.clubId ? savedPreparation : null;
+        const awayPreparation = match.away === career.clubId ? savedPreparation : null;
+        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength }, homePreparation, awayPreparation });
         if (!simulated.ok) {
           window.alert("Não foi possível simular esta partida.");
           return;
