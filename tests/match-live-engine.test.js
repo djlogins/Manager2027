@@ -150,3 +150,27 @@ test("partidas com elencos equilibrados produzem finalizações e gols em uma am
   assert.ok(totalShots >= 20, "a amostra deve gerar oportunidades de finalização");
   assert.ok(totalGoals >= 3, "a amostra deve produzir gols sem tornar todos os chutes em gols");
 });
+
+
+test("comandos táticos do treinador são aplicados somente à equipe escolhida", () => {
+  const engine = createFixture();
+  const before = engine.getState();
+  const updated = engine.setTactics("home", { mentality: "attacking", pressing: "high", style: "direct", tempo: "fast" });
+  const home = updated.teams.find(team => team.id === "home");
+  const away = updated.teams.find(team => team.id === "away");
+  assert.equal(home.tactics.mentality, "attacking");
+  assert.equal(home.tactics.pressing, "high");
+  assert.equal(home.tactics.style, "direct");
+  assert.equal(home.tactics.tempo, "fast");
+  assert.deepEqual(away.tactics, before.teams.find(team => team.id === "away").tactics);
+  assert.ok(updated.events.some(event => event.type === "tactic" && event.teamId === "home"));
+});
+
+test("comando tático rejeita equipe inexistente e ignora valores não permitidos", () => {
+  const engine = createFixture();
+  assert.throws(() => engine.setTactics("unknown", { mentality: "attacking" }));
+  const state = engine.setTactics("home", { mentality: "impossivel", pressing: "high" });
+  const home = state.teams.find(team => team.id === "home");
+  assert.equal(home.tactics.mentality, "balanced");
+  assert.equal(home.tactics.pressing, "high");
+});

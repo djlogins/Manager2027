@@ -74,7 +74,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const separation = Math.hypot(nearest.x - player.x, nearest.y - player.y);
       const wide = ["LE", "LD", "PE", "PD"].includes(String(player.position).toUpperCase());
       const laneBonus = wide && Math.abs(player.y - FIELD.height / 2) > 115 ? 24 : 0;
-      return progress * 0.34 - distance * 0.13 + Math.min(150, separation) * 0.19 + laneBonus;
+      const style = team.tactics?.style ?? "balanced";
+      const passingPreference = style === "possession" ? -distance * 0.08 : style === "direct" ? progress * 0.18 : 0;
+      return progress * 0.34 - distance * 0.13 + Math.min(150, separation) * 0.19 + laneBonus + passingPreference;
     };
     candidates.sort((a, b) => score(b) - score(a));
     return candidates[0] ?? current;
@@ -88,6 +90,16 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   function addEvent(type, team, player, description) {
     state.events.push({ minute: state.minute, type, teamId: team.id, playerId: player.id, description });
     if (state.events.length > MAX_EVENTS) state.events.shift();
+  }
+  const tacticValues = {
+    mentality: ["defensive", "balanced", "attacking"],
+    pressing: ["low", "medium", "high"],
+    style: ["possession", "balanced", "direct"],
+    tempo: ["slow", "normal", "fast"]
+  };
+  function actionDelay(team, base, spread) {
+    const tempo = team.tactics?.tempo === "fast" ? 0.82 : team.tactics?.tempo === "slow" ? 1.2 : 1;
+    return (base + random() * spread) * tempo;
   }
   function nearestOpponent(team, x = state.ball.x, y = state.ball.y) {
     const opponent = state.teams.find(item => item.id !== team.id);
@@ -110,13 +122,14 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const outlet = chooseNextOwner(team, carrier);
       setBallOwner(outlet, team, 0.72);
       addEvent("pass", team, outlet, carrier.name + " repõe a bola em jogo para " + outlet.name + ".");
-      nextActionAt += 2.8 + random() * 1.8;
+      nextActionAt += actionDelay(team, 2.8, 1.8);
       return;
     }
     const pressure = nearestOpponent(team);
     const pressureDistance = pressure ? Math.hypot(pressure.x - carrier.x, pressure.y - carrier.y) : 999;
     const goalDistance = team.direction > 0 ? 950 - state.ball.x : state.ball.x - 50;
-    const shotChance = Math.max(0.08, Math.min(0.62, 0.12 + (320 - goalDistance) / 320 * 0.42 + (carrier.overall - 60) * 0.003));
+    const mentalityFactor = team.tactics?.mentality === "attacking" ? 1.22 : team.tactics?.mentality === "defensive" ? 0.78 : 1;
+    const shotChance = Math.max(0.06, Math.min(0.68, (0.12 + (320 - goalDistance) / 320 * 0.42 + (carrier.overall - 60) * 0.003) * mentalityFactor));
     if (goalDistance < 320 && random() < shotChance) {
       const keeper = goalkeeper(opponent);
       const onTargetChance = Math.max(0.32, Math.min(0.88, 0.56 + (carrier.overall - 65) * 0.007 - goalDistance * 0.00035));
@@ -140,10 +153,11 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         setBallOwner(rebound, opponent, 0.9);
         addEvent("miss", opponent, rebound, "A finalização de " + carrier.name + " vai para fora.");
       }
-      nextActionAt += 3.4 + random() * 2.4;
+      nextActionAt += actionDelay(team, 3.4, 2.4);
       return;
     }
-    if (pressure && pressureDistance < 105 && random() < 0.48) {
+    const pressingBoost = opponent.tactics?.pressing === "high" ? 0.16 : opponent.tactics?.pressing === "low" ? -0.12 : 0;
+    if (pressure && pressureDistance < 105 && random() < Math.max(0.2, Math.min(0.72, 0.48 + pressingBoost))) {
       const dribbleChance = Math.max(0.2, Math.min(0.82, 0.48 + (carrier.overall - pressure.overall) * 0.009));
       if (random() < dribbleChance) {
         state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
@@ -152,7 +166,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         setBallOwner(pressure, opponent, 0.48);
         addEvent("tackle", opponent, pressure, pressure.name + " desarma " + carrier.name + ".");
       }
-      nextActionAt += 2.8 + random() * 2.1;
+      nextActionAt += actionDelay(team, 2.8, 2.1);
       return;
     }
     const next = chooseNextOwner(team, carrier);
@@ -171,7 +185,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       setBallOwner(next, team, 0.62);
       addEvent("pass", team, next, carrier.name + " toca para " + next.name + ".");
     }
-    nextActionAt += 3.0 + random() * 2.4;
+    nextActionAt += actionDelay(team, 3.0, 2.4);
   }
   function updateTargets() {
     const owner = findPlayer(state.ball.ownerId);
@@ -277,6 +291,16 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   }
   function getState() { return cloneState(state); }
   function setPaused(paused) { state.paused = Boolean(paused); return getState(); }
-  return Object.freeze({ advance, getState, setPaused });
+  function setTactics(teamId, changes = {}) {
+    const team = state.teams.find(item => item.id === String(teamId));
+    if (!team) throw new Error("Equipe não encontrada para aplicar as instruções táticas.");
+    for (const [key, allowed] of Object.entries(tacticValues)) {
+      if (Object.hasOwn(changes, key) && allowed.includes(changes[key])) team.tactics[key] = changes[key];
+    }
+    const coach = team.players.find(player => player.role === "MEI") ?? team.players[0];
+    addEvent("tactic", team, coach, team.name + " altera suas instruções táticas.");
+    return getState();
+  }
+  return Object.freeze({ advance, getState, setPaused, setTactics });
 }
 export const LIVE_MATCH_FIELD = FIELD;

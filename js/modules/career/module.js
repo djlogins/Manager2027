@@ -444,7 +444,7 @@ export const careerModule = {
 
       const competitionSelect = root.querySelector("#competition-choice");
       if (competitionSelect) updateCompetitionHint(competitionSelect.value);
-      if (view === "career-live-match" && activeLiveMatchEngine) liveMatchController = mountLiveMatchView(root, activeLiveMatchEngine);
+      if (view === "career-live-match" && activeLiveMatchEngine) liveMatchController = mountLiveMatchView(root, activeLiveMatchEngine, activeLiveMatchData?.managedTeamId);
     }
 
     function updateCompetitionHint(competitionId) {
@@ -867,7 +867,7 @@ root.addEventListener("submit", event => {
             homePreparation: match.home === career.clubId ? savedPreparation : null,
             awayPreparation: match.away === career.clubId ? savedPreparation : null
           });
-          activeLiveMatchData = { match, competitionName: getCompetitionById(career.competitionId)?.name, homeClub: getClubById(match.home), awayClub: getClubById(match.away) };
+          activeLiveMatchData = { match, competitionName: getCompetitionById(career.competitionId)?.name, homeClub: getClubById(match.home), awayClub: getClubById(match.away), managedTeamId: career.clubId };
           render("career-live-match");
         } catch (error) {
           window.alert(error instanceof Error ? error.message : "Não foi possível montar as equipes para a partida.");

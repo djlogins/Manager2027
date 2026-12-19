@@ -4,8 +4,17 @@ function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 }
 
-export function renderLiveMatchScreen({ match, competitionName, homeClub, awayClub, engine }) {
+export function renderLiveMatchScreen({ match, competitionName, homeClub, awayClub, managedTeamId, engine }) {
   const state = engine.getState();
+  const managedTeam = state.teams.find(team => team.id === managedTeamId);
+  const tacticOptions = {
+    mentality: [["defensive","Defensiva"],["balanced","Equilibrada"],["attacking","Ofensiva"]],
+    pressing: [["low","Baixa"],["medium","Média"],["high","Alta"]],
+    style: [["possession","Posse de bola"],["balanced","Equilibrado"],["direct","Direto"]],
+    tempo: [["slow","Lento"],["normal","Normal"],["fast","Rápido"]]
+  };
+  const tacticLabels = { mentality: "Mentalidade", pressing: "Pressão", style: "Estilo de jogo", tempo: "Ritmo" };
+  const tacticsPanel = managedTeam ? '<section class="live-tactics-panel"><div><p class="eyebrow">COMANDO DO TREINADOR</p><h3>Instruções táticas</h3><p>Altere o comportamento da sua equipe durante a partida.</p></div><div class="live-tactics-grid">' + Object.entries(tacticOptions).map(([key, options]) => '<label>' + tacticLabels[key] + '<select data-live-tactic="' + key + '">' + options.map(([value,label]) => '<option value="' + value + '"' + ((managedTeam.tactics?.[key] ?? (key === "pressing" ? "medium" : key === "tempo" ? "normal" : "balanced")) === value ? " selected" : "") + '>' + label + '</option>').join("") + '</select></label>').join("") + '</div><small data-live-tactics-feedback>As instruções são aplicadas imediatamente.</small></section>' : "";
   const players = state.teams.flatMap(team => team.players);
   const markers = players.map(player => {
     const color = player.side === "home" ? "live-player-home" : "live-player-away";
@@ -20,13 +29,14 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     '<rect x="12" y="12" width="976" height="616" rx="8" class="live-pitch-grass"/><path class="live-pitch-lines" d="M12 12H988V628H12Z M12 210H150V430H12 M12 255H70V385H12 M988 210H850V430H988 M988 255H930V385H988"/><circle class="live-pitch-lines" cx="500" cy="320" r="92"/><circle class="live-pitch-center" cx="500" cy="320" r="5"/>' +
     markers + '<g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg></div>' +
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
+    tacticsPanel +
     '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
     '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas e gols. Comandos táticos e registro oficial do resultado serão evoluídos nas próximas etapas.</p>' +
     '</section>';
 }
 
-export function mountLiveMatchView(root, engine) {
+export function mountLiveMatchView(root, engine, managedTeamId) {
   const pitch = root.querySelector(".live-pitch");
   if (!pitch) return { togglePause() {}, dispose() {} };
   const clock = root.querySelector("[data-live-clock]");
@@ -40,6 +50,18 @@ export function mountLiveMatchView(root, engine) {
   const ball = pitch.querySelector("[data-live-ball]");
   let frame = 0, lastFrame = 0, lastEventKey = "";
   let disposed = false;
+  const tacticsPanel = root.querySelector(".live-tactics-panel");
+  const tacticsFeedback = root.querySelector("[data-live-tactics-feedback]");
+  function onTacticsChange(event) {
+    const select = event.target.closest?.("[data-live-tactic]");
+    if (!select || !managedTeamId) return;
+    const controls = [...tacticsPanel.querySelectorAll("[data-live-tactic]")];
+    const tactics = Object.fromEntries(controls.map(control => [control.dataset.liveTactic, control.value]));
+    engine.setTactics(managedTeamId, tactics);
+    if (tacticsFeedback) tacticsFeedback.textContent = "Instruções atualizadas e aplicadas em campo.";
+    update(engine.getState());
+  }
+  tacticsPanel?.addEventListener("change", onTacticsChange);
 
   function update(state) {
     if (clock) clock.textContent = state.status === "finished" ? "90' • FIM" : state.minute + "'";
@@ -89,6 +111,6 @@ export function mountLiveMatchView(root, engine) {
   frame = requestAnimationFrame(loop);
   return {
     togglePause() { const state = engine.getState(); update(engine.setPaused(!state.paused)); },
-    dispose() { disposed = true; if (frame) cancelAnimationFrame(frame); }
+    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); if (frame) cancelAnimationFrame(frame); }
   };
 }
