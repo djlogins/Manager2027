@@ -174,3 +174,36 @@ test("comando tático rejeita equipe inexistente e ignora valores não permitido
   assert.equal(home.tactics.mentality, "balanced");
   assert.equal(home.tactics.pressing, "high");
 });
+
+test("mentalidade ofensiva adianta o bloco em relação à defensiva", () => {
+  const players = squad("shape");
+  const attacking = createLiveMatch({ match: { id: "mentality-attacking" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 91 });
+  const defensive = createLiveMatch({ match: { id: "mentality-defensive" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 91 });
+  attacking.setTactics("home", { mentality: "attacking" });
+  defensive.setTactics("home", { mentality: "defensive" });
+  const attackState = attacking.advance(8), defendState = defensive.advance(8);
+  const mean = state => state.teams[0].players.filter(p => p.role !== "GOL").reduce((sum,p)=>sum+p.targetX,0)/10;
+  assert.ok(mean(attackState) > mean(defendState) + 45, "mentalidade ofensiva deve adiantar o posicionamento coletivo");
+});
+
+test("pressão alta provoca mais desgaste do que pressão baixa", () => {
+  const players = squad("stamina");
+  const high = createLiveMatch({ match: { id: "press-high" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 19 });
+  const low = createLiveMatch({ match: { id: "press-low" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 19 });
+  high.setTactics("home", { pressing: "high" });
+  low.setTactics("home", { pressing: "low" });
+  const highState = high.advance(90), lowState = low.advance(90);
+  const average = state => state.teams[0].players.reduce((sum,p)=>sum+p.stamina,0)/11;
+  assert.ok(average(highState) < average(lowState) - 5, "pressão alta deve consumir mais energia que pressão baixa");
+});
+
+test("estilo direto e posse de bola alteram os critérios de apoio e passe", () => {
+  const players = squad("style");
+  const possession = createLiveMatch({ match: { id: "possession-style" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 202 });
+  const direct = createLiveMatch({ match: { id: "direct-style" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 202 });
+  possession.setTactics("home", { style: "possession" });
+  direct.setTactics("home", { style: "direct" });
+  const possessionState = possession.advance(8), directState = direct.advance(8);
+  const mean = state => state.teams[0].players.filter(p => p.role === "ATA").reduce((sum,p)=>sum+p.targetX,0)/state.teams[0].players.filter(p=>p.role === "ATA").length;
+  assert.ok(mean(directState) > mean(possessionState) + 20, "jogo direto deve projetar mais os atacantes");
+});

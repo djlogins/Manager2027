@@ -37,6 +37,7 @@ function buildTeam(team, preparation, side) {
       shirtNumber: player.shirtNumber ?? null,
       position: String(player.position ?? positions[index]),
       overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60,
+      stamina: 100,
       side, role: key, x, y, targetX: x, targetY: y, baseX: x, baseY: y, direction
     };
   });
@@ -75,7 +76,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const wide = ["LE", "LD", "PE", "PD"].includes(String(player.position).toUpperCase());
       const laneBonus = wide && Math.abs(player.y - FIELD.height / 2) > 115 ? 24 : 0;
       const style = team.tactics?.style ?? "balanced";
-      const passingPreference = style === "possession" ? -distance * 0.08 : style === "direct" ? progress * 0.18 : 0;
+      const passingPreference = style === "possession" ? -distance * 0.2 + Math.min(180, separation) * 0.12 : style === "direct" ? progress * 0.34 + (player.role === "ATA" ? 24 : 0) : 0;
       return progress * 0.34 - distance * 0.13 + Math.min(150, separation) * 0.19 + laneBonus + passingPreference;
     };
     candidates.sort((a, b) => score(b) - score(a));
@@ -156,8 +157,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       nextActionAt += actionDelay(team, 3.4, 2.4);
       return;
     }
-    const pressingBoost = opponent.tactics?.pressing === "high" ? 0.16 : opponent.tactics?.pressing === "low" ? -0.12 : 0;
-    if (pressure && pressureDistance < 105 && random() < Math.max(0.2, Math.min(0.72, 0.48 + pressingBoost))) {
+    const pressingBoost = opponent.tactics?.pressing === "high" ? 0.25 : opponent.tactics?.pressing === "low" ? -0.18 : 0;
+    const pressingReadiness = pressure ? 0.72 + (pressure.stamina ?? 100) / 360 : 1;
+    if (pressure && pressureDistance < 125 && random() < Math.max(0.16, Math.min(0.78, (0.46 + pressingBoost) * pressingReadiness))) {
       const dribbleChance = Math.max(0.2, Math.min(0.82, 0.48 + (carrier.overall - pressure.overall) * 0.009));
       if (random() < dribbleChance) {
         state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
@@ -196,6 +198,10 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const attacking = team.id === teamWithBall.id;
       const ballProgress = (state.ball.x - FIELD.width / 2) * team.direction;
       const advanceShape = clamp(ballProgress * 0.16, -65, 105);
+      const mentalityShift = team.tactics?.mentality === "attacking" ? 42 : team.tactics?.mentality === "defensive" ? -38 : 0;
+      const pressingShift = team.tactics?.pressing === "high" ? 30 : team.tactics?.pressing === "low" ? -22 : 0;
+      const style = team.tactics?.style ?? "balanced";
+      const styleAdvance = style === "direct" ? 38 : style === "possession" ? -16 : 0;
       const nearestDefenders = team.players
         .filter(player => player.role !== "GOL")
         .map(player => ({ player, distance: Math.hypot(player.x - state.ball.x, player.y - state.ball.y) }))
@@ -216,15 +222,15 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           targetX = clamp(player.x + team.direction * 92, 45, FIELD.width - 45);
           targetY = clamp(player.y + (FIELD.height / 2 - player.y) * 0.08, 48, FIELD.height - 48);
         } else if (attacking) {
-          const ballOffsetX = clamp((state.ball.x - player.x) * 0.18, -70, 95);
+          const ballOffsetX = clamp((state.ball.x - player.x) * (style === "possession" ? 0.28 : style === "direct" ? 0.12 : 0.18), -70, 95);
           if (player.role === "ATA") {
-            targetX += team.direction * (advanceShape + 48 + ballOffsetX * 0.45);
+            targetX += team.direction * (advanceShape + 48 + styleAdvance + ballOffsetX * 0.45);
             targetY += (state.ball.y - player.baseY) * 0.2 + flankOffset;
           } else if (player.role === "MEI") {
-            targetX += team.direction * (advanceShape * 0.72 + ballOffsetX);
+            targetX += team.direction * (advanceShape * 0.72 + styleAdvance * 0.45 + ballOffsetX);
             targetY += (state.ball.y - player.baseY) * 0.3 + flankOffset * 0.65;
           } else if (player.role === "DEF") {
-            targetX += team.direction * (advanceShape * 0.42 + ballOffsetX * 0.45);
+            targetX += team.direction * (advanceShape * 0.42 + styleAdvance * 0.2 + ballOffsetX * 0.45);
             targetY += (state.ball.y - player.baseY) * 0.18 + flankOffset * 0.75;
           } else {
             targetX += team.direction * clamp((state.ball.x - player.baseX) * 0.035, -18, 24);
@@ -243,16 +249,31 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           }
           if (wide && player.role !== "GOL") targetY += flankOffset * 0.45;
         }
+        if (player.role !== "GOL") {
+          targetX += team.direction * (mentalityShift + pressingShift + (attacking ? styleAdvance * 0.35 : 0));
+          if (!attacking && team.tactics?.pressing === "high" && nearestDefenders.includes(player.id)) {
+            targetX += (state.ball.x - player.x) * 0.12;
+            targetY += (state.ball.y - player.y) * 0.1;
+          }
+        }
         player.targetX = clamp(targetX, 35, FIELD.width - 35);
         player.targetY = clamp(targetY, 42, FIELD.height - 42);
       }
     }
   }
   function movePlayers(delta) {
-    const smoothing = Math.min(1, delta * 2.5);
-    for (const team of state.teams) for (const player of team.players) {
-      player.x += (player.targetX - player.x) * smoothing;
-      player.y += (player.targetY - player.y) * smoothing;
+    for (const team of state.teams) {
+      const defending = team.id !== state.possession;
+      const pressing = team.tactics?.pressing ?? "medium";
+      const staminaChange = pressing === "high" && defending ? -0.24 : pressing === "medium" && defending ? -0.09 : pressing === "low" ? 0.12 : 0.035;
+      const tempoFactor = team.tactics?.tempo === "fast" ? 1.18 : team.tactics?.tempo === "slow" ? 0.82 : 1;
+      for (const player of team.players) {
+        player.stamina = Math.max(45, Math.min(100, (player.stamina ?? 100) + staminaChange * delta));
+        const staminaFactor = 0.72 + player.stamina / 360;
+        const smoothing = Math.min(1, delta * 2.5 * tempoFactor * staminaFactor);
+        player.x += (player.targetX - player.x) * smoothing;
+        player.y += (player.targetY - player.y) * smoothing;
+      }
     }
     const owner = findPlayer(state.ball.ownerId)?.player;
     if (owner && state.ball.flight) {
