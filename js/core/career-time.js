@@ -74,6 +74,8 @@ export function createCareerTime({ career, storage, getMatches = () => [] } = {}
 
   function advanceDay({ confirmed = false } = {}) {
     const preview = getDayPreview();
+    const pendingToday = getMatchesSafely().filter(match => match && match.date === preview.fromDate && match.status !== "played");
+    if (pendingToday.length) return { ok: false, reason: "pending-current-day-match", matches: pendingToday, preview };
     if (!confirmed) return { ok: false, reason: "confirmation-required", preview };
 
     const saved = readCareer();

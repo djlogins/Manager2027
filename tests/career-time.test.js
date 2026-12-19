@@ -105,3 +105,16 @@ test("cada instância mantém o relógio isolado por carreira", () => {
   assert.equal(timeA.advanceDay({ confirmed: true }).career.currentDate, "2027-01-13");
   assert.equal(timeB.getCurrentDate(), "2027-02-01");
 });
+
+test("impede avançar enquanto houver partida pendente na data atual", () => {
+  const storage = mockStorage(createFixtureCareer());
+  const time = createCareerTime({
+    career: storage.get("career-time-test"),
+    storage,
+    getMatches: () => [{ id: "today", date: "2027-01-12", home: "vasco", away: "flamengo", status: "scheduled" }]
+  });
+  const result = time.advanceDay({ confirmed: true });
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "pending-current-day-match");
+  assert.equal(time.getCurrentDate(), "2027-01-12");
+});
