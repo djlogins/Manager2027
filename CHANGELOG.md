@@ -57,3 +57,9 @@
 ### Corrigido
 - Ajustado o teste assíncrono da tela de jogo ao vivo para validar os controles de velocidade e os avisos de campo.
 - Versão e cache sincronizados com a revisão dos testes.
+
+## [0.37.2] — 2026-12-20
+
+### Corrigido
+- Ajustada a verificação dos tipos de acontecimentos importantes na interface de jogo ao vivo.
+- Versão e cache sincronizados com a revisão dos testes.

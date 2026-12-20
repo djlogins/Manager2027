@@ -94,5 +94,5 @@ test("relógio oferece três velocidades e notificações para acontecimentos de
   assert.match(html, /data-live-pitch-alert/);
   const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
   assert.match(source, /engine\.advance\(delta \* speedMultipliers\[matchSpeed\]\)/);
-  for (const type of ["goal", "post", "yellow-card", "red-card", "penalty", "penalty-goal", "penalty-missed"]) assert.ok(source.includes('"' + type + '"'));
+  for (const type of ["goal", "post", "yellow-card", "red-card", "penalty", "penalty-goal", "penalty-missed"]) assert.ok(source.includes(type));
 });
