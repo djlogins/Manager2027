@@ -143,6 +143,16 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     registerStoppage(type);
     return taker;
   }
+  function restartForGoalKick(team, keeper, description) {
+    const goalX = team.direction > 0 ? 42 : FIELD.width - 42;
+    const goalY = FIELD.height / 2;
+    state.ball.x = goalX;
+    state.ball.y = goalY;
+    setBallOwner(keeper, team, 0.55);
+    addEvent("goal-kick", team, keeper, description);
+    registerStoppage("goal-kick");
+    return keeper;
+  }
   function isPenaltyArea(team, player) {
     const closeToGoal = team.direction > 0 ? player.x >= 790 : player.x <= 210;
     return closeToGoal && player.y >= 130 && player.y <= 510;
@@ -168,10 +178,8 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       addEvent("save", defendingTeam, keeper, keeper.name + " defende a cobrança de pênalti.");
       addEvent("penalty-missed", attackingTeam, activeTaker, "Pênalti defendido por " + keeper.name + ".");
     } else {
-      setBallOwner(keeper, defendingTeam, 0.72);
       addEvent("penalty-missed", attackingTeam, activeTaker, "Pênalti desperdiçado por " + activeTaker.name + ".");
-      addEvent("goal-kick", defendingTeam, keeper, defendingTeam.name + " repõe a bola com tiro de meta após a cobrança para fora.");
-      registerStoppage("goal-kick");
+      restartForGoalKick(defendingTeam, keeper, defendingTeam.name + " repõe a bola com tiro de meta após a cobrança para fora.");
     }
   }
   function performBallAction() {
@@ -200,7 +208,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         const goalChance = Math.max(0.18, Math.min(0.72, 0.40 + (carrier.overall - keeper.overall) * 0.015 - goalDistance * 0.00015));
         if (random() < goalChance) {
           state.score[team.side] += 1;
-          state.ball.x = team.direction > 0 ? FIELD.width - 15 : 15;
+          state.ball.x = FIELD.width / 2;
           state.ball.y = FIELD.height / 2;
           const restart = opponent.players.find(player => player.role === "MEI") ?? opponent.players.find(player => player.role !== "GOL") ?? goalkeeper(opponent);
           setBallOwner(restart, opponent, 0.9);
@@ -219,10 +227,8 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           addEvent("post", team, carrier, carrier.name + " acerta a trave!");
           setBallOwner(keeper, opponent, 0.9);
         } else {
-          setBallOwner(keeper, opponent, 0.9);
           addEvent("miss", team, carrier, "A finalização de " + carrier.name + " vai para fora.");
-          addEvent("goal-kick", opponent, keeper, opponent.name + " cobra o tiro de meta.");
-          registerStoppage("goal-kick");
+          restartForGoalKick(opponent, keeper, opponent.name + " cobra o tiro de meta.");
         }
       }
       nextActionAt += actionDelay(team, 3.4, 2.4);

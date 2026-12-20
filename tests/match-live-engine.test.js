@@ -464,3 +464,51 @@ test("paralisações geradas pela partida efetivam substituições pendentes e c
   }
   assert.ok(verified, "uma paralisação real gerada pelo motor deve efetivar a troca pendente");
 });
+
+
+test("tiros de meta posicionam a bola junto à meta e deixam a reposição com o goleiro", () => {
+  let found = false;
+  for (let seed = 1; seed <= 80 && !found; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "goal-kick-position-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players: squad("h" + seed, 82) },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a" + seed, 65) },
+      seed
+    });
+    for (let step = 0; step < 360 && !found; step++) {
+      const state = engine.advance(0.25);
+      const event = state.events.at(-1);
+      if (event?.type !== "goal-kick") continue;
+      const team = state.teams.find(item => item.id === event.teamId);
+      const keeper = team.players.find(player => player.role === "GOL");
+      const ownGoalX = team.direction > 0 ? 42 : LIVE_MATCH_FIELD.width - 42;
+      assert.equal(state.ball.ownerId, keeper.id);
+      assert.ok(Math.abs(state.ball.x - ownGoalX) < 100, "bola deve permanecer na região da meta durante a reposição");
+      assert.ok(Math.abs(state.ball.y - LIVE_MATCH_FIELD.height / 2) < 90, "tiro de meta deve começar centralizado");
+      found = true;
+    }
+  }
+  assert.ok(found, "a amostra determinística deve produzir ao menos um tiro de meta");
+});
+
+test("após gol em jogada, a saída adversária começa no meio-campo", () => {
+  let found = false;
+  for (let seed = 1; seed <= 80 && !found; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "kickoff-position-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players: squad("h" + seed, 88) },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a" + seed, 55) },
+      seed
+    });
+    for (let step = 0; step < 360 && !found; step++) {
+      const state = engine.advance(0.25);
+      const last = state.events.at(-1);
+      const previous = state.events.at(-2);
+      if (last?.type !== "kickoff" || previous?.type !== "goal") continue;
+      assert.ok(Math.hypot(state.ball.x - LIVE_MATCH_FIELD.width / 2, state.ball.y - LIVE_MATCH_FIELD.height / 2) < 180,
+        "a bola deve permanecer próxima ao círculo central após o gol");
+      found = true;
+    }
+  }
+  assert.ok(found, "a amostra determinística deve produzir ao menos um gol em jogada");
+});

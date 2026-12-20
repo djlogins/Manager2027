@@ -139,3 +139,12 @@
 - Ajustada a validação do placar para comparar gols com as estatísticas acumuladas da partida, sem depender do histórico visual limitado aos últimos acontecimentos.
 - Teste de descrição distingue gols em jogada e pênaltis convertidos.
 - Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.4] — 2026-12-20
+
+### Corrigido
+- Após um gol, a bola passa a ser posicionada no círculo central antes da saída da equipe adversária.
+- Tiros de meta após finalizações para fora e pênaltis desperdiçados passam a iniciar na região da pequena área, com o goleiro como responsável pela reposição.
+- Reposições de tiro de meta continuam registrando a paralisação oficial e podem efetivar substituições pendentes.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
