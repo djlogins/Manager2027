@@ -50,7 +50,7 @@ function buildTeam(team, preparation, side) {
   return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, substitutionsUsed: 0, substitutedOut: [] };
 }
 function cloneState(state) {
-  return { ...state, score: { ...state.score }, ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])] })), events: state.events.map(event => ({ ...event })) };
+  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])] })), events: state.events.map(event => ({ ...event })) };
 }
 
 export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
@@ -58,11 +58,13 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   const home = buildTeam(homeTeam, homePreparation, "home"), away = buildTeam(awayTeam, awayPreparation, "away");
   const kickoffPlayer = home.players.find(player => player.role === "MEI") ?? home.players[0];
   let state = {
-    matchId: String(match.id), status: "playing", elapsedSeconds: 0, minute: 0, paused: false,
-    possession: home.id, score: { home: 0, away: 0 }, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
+    matchId: String(match.id), status: "playing", half: 1, elapsedSeconds: 0, minute: 0, paused: false,
+    possession: home.id, score: { home: 0, away: 0 },
+    stats: { home: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0 }, away: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0 } }, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
     teams: [home, away],
     events: [{ minute: 0, type: "kickoff", teamId: home.id, description: "Bola rolando! " + home.name + " começa com a posse." }]
   };
+  const initialState = cloneState(state);
   let randomSeed = Number(seed) >>> 0, actionCount = 0, nextActionAt = 3.5;
   function random() { randomSeed = (randomSeed * 1664525 + 1013904223) >>> 0; return randomSeed / 4294967296; }
   function findPlayer(id) {
@@ -95,6 +97,12 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     state.ball.flight = { fromX, fromY, progress: 0, duration };
   }
   function addEvent(type, team, player, description) {
+    const totals = state.stats[team.side];
+    if (type === "shot") totals.shots += 1;
+    if (type === "goal") { totals.shotsOnTarget += 1; totals.goals += 1; }
+    if (type === "save") { const attackingTeam = state.teams.find(item => item.id !== team.id); if (attackingTeam) state.stats[attackingTeam.side].shotsOnTarget += 1; }
+    if (type === "pass") totals.passes += 1;
+    if (type === "tackle") totals.tackles += 1;
     state.events.push({ minute: state.minute, type, teamId: team.id, playerId: player.id, description });
     if (state.events.length > MAX_EVENTS) state.events.shift();
   }
@@ -317,24 +325,37 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     if (state.status !== "playing" || state.paused || delta === 0) return getState();
     let remaining = Math.min(delta, 90);
     while (remaining > 0 && state.status === "playing") {
+      const halfEnd = state.half === 1 ? 45 : 90;
       const untilAction = Math.max(0.01, nextActionAt - state.elapsedSeconds);
-      const step = Math.min(0.25, remaining, untilAction, 90 - state.elapsedSeconds);
+      const step = Math.min(0.25, remaining, untilAction, halfEnd - state.elapsedSeconds);
       if (step <= 0) break;
-      state.elapsedSeconds += step;
-      remaining -= step;
+      state.elapsedSeconds += step; remaining -= step;
       state.minute = Math.min(90, Math.floor(state.elapsedSeconds));
       if (state.elapsedSeconds + 1e-9 >= nextActionAt) performBallAction();
-      updateTargets();
-      movePlayers(step);
-      if (state.elapsedSeconds >= 90) {
+      updateTargets(); movePlayers(step);
+      if (state.half === 1 && state.elapsedSeconds >= 45) {
+        state.status = "halftime"; state.minute = 45; state.paused = true;
+        state.events.push({ minute: 45, type: "halftime", teamId: null, description: "Fim do primeiro tempo. O jogo está no intervalo." });
+      } else if (state.half === 2 && state.elapsedSeconds >= 90) {
         state.status = "finished"; state.minute = 90;
         state.events.push({ minute: 90, type: "full-time", teamId: null, description: "Fim do tempo regulamentar." });
       }
     }
     return getState();
   }
+  function startSecondHalf() {
+    if (state.status !== "halftime" || state.half !== 1) throw new Error("O segundo tempo só pode começar após o intervalo.");
+    state.half = 2; state.status = "playing"; state.paused = false;
+    state.events.push({ minute: 45, type: "second-half", teamId: null, description: "Começa o segundo tempo!" });
+    return getState();
+  }
+  function restart() {
+    state = cloneState(initialState);
+    randomSeed = Number(seed) >>> 0; actionCount = 0; nextActionAt = 3.5;
+    return getState();
+  }
   function substitute(teamId, outgoingId, incomingId) {
-    if (state.status !== "playing") throw new Error("As substituições só podem ocorrer durante a partida.");
+    if (!["playing", "halftime"].includes(state.status)) throw new Error("As substituições só podem ocorrer durante a partida ou no intervalo.");
     const team = state.teams.find(item => item.id === String(teamId));
     if (!team) throw new Error("Equipe não encontrada.");
     if (team.substitutionsUsed >= 5) throw new Error("Limite de cinco substituições atingido.");
@@ -359,6 +380,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   function getState() { return cloneState(state); }
   function setPaused(paused) { state.paused = Boolean(paused); return getState(); }
   function setTactics(teamId, changes = {}) {
+    if (!["playing", "halftime"].includes(state.status)) throw new Error("As instruções táticas só podem ser alteradas durante a partida ou no intervalo.");
     const team = state.teams.find(item => item.id === String(teamId));
     if (!team) throw new Error("Equipe não encontrada para aplicar as instruções táticas.");
     for (const [key, allowed] of Object.entries(tacticValues)) {
@@ -368,6 +390,6 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     addEvent("tactic", team, coach, team.name + " altera suas instruções táticas.");
     return getState();
   }
-  return Object.freeze({ advance, getState, setPaused, setTactics, substitute });
+  return Object.freeze({ advance, getState, setPaused, setTactics, substitute, startSecondHalf, restart });
 }
 export const LIVE_MATCH_FIELD = FIELD;

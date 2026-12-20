@@ -9,6 +9,7 @@ function squad(prefix, overall = 70) {
 function createFixture() {
   return createLiveMatch({ match: { id: "fixture-1" }, homeTeam: { id: "home", name: "Mandante", players: squad("h", 72) }, awayTeam: { id: "away", name: "Visitante", players: squad("a", 68) }, seed: 42 });
 }
+function finishMatch(engine) { engine.advance(45); engine.startSecondHalf(); return engine.advance(45); }
 test("cria partida com 22 jogadores autônomos e bola em campo", () => {
   const state = createFixture().getState();
   assert.equal(state.status, "playing");
@@ -32,6 +33,9 @@ test("relógio avança até 90 minutos e encerra a partida", () => {
   const engine = createFixture();
   engine.advance(45);
   assert.equal(engine.getState().minute, 45);
+  assert.equal(engine.getState().status, "halftime");
+  assert.equal(engine.getState().paused, true);
+  engine.startSecondHalf();
   const finished = engine.advance(45);
   assert.equal(finished.minute, 90);
   assert.equal(finished.status, "finished");
@@ -51,8 +55,8 @@ test("rejeita equipes sem elenco suficiente e partida inválida", () => {
 
 test("IA produz ações de jogo coerentes e mantém a bola dentro do campo", () => {
   const engine = createFixture();
-  const state = engine.advance(90);
-  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "shot", "goal", "save", "miss", "full-time"]);
+  const state = finishMatch(engine);
+  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "shot", "goal", "save", "miss", "halftime", "second-half", "full-time"]);
   assert.ok(state.events.length > 10);
   assert.ok(state.events.every(event => allowed.has(event.type)));
   assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
@@ -82,7 +86,7 @@ test("goleiros permanecem protegendo a área e não interceptam passes", () => {
   const engine = createFixture();
   const before = engine.getState();
   const keeperIds = before.teams.map(team => team.players.find(player => player.role === "GOL").id);
-  const after = engine.advance(90);
+  const after = finishMatch(engine);
   for (const team of after.teams) {
     const keeper = team.players.find(player => player.role === "GOL");
     assert.ok(Math.abs(keeper.x - keeper.baseX) < 35, "goleiro não deve avançar como jogador de linha");
@@ -122,7 +126,7 @@ test("placar registra gols e corresponde aos eventos de gol", () => {
       awayTeam: { id: "away", name: "Visitante", players: squad("a", 55) },
       seed
     });
-    const state = engine.advance(90);
+    const state = finishMatch(engine);
     if (state.events.some(event => event.type === "goal")) found = state;
   }
   assert.ok(found, "ao menos uma partida determinística de teste deve registrar gol");
@@ -143,7 +147,7 @@ test("partidas com elencos equilibrados produzem finalizações e gols em uma am
       awayTeam: { id: "away", players: squad("a" + seed, 70) },
       seed
     });
-    const state = engine.advance(90);
+    const state = finishMatch(engine);
     totalShots += state.events.filter(event => event.type === "shot").length;
     totalGoals += state.score.home + state.score.away;
   }
@@ -196,7 +200,7 @@ test("cada uma das quatro dimensões táticas altera o desgaste físico", () => 
       seed: 321
     });
     engine.setTactics("home", changes);
-    return engine.advance(90).teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
+    return finishMatch(engine).teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
   };
   assert.ok(run("mentality-high", { mentality: "attacking" }) < run("mentality-low", { mentality: "defensive" }), "mentalidade ofensiva deve exigir mais energia que a defensiva");
   assert.ok(run("pressing-high", { pressing: "high" }) < run("pressing-low", { pressing: "low" }), "pressão alta deve exigir mais energia que a baixa");
@@ -214,7 +218,7 @@ test("combinação de alta intensidade gera desgaste maior que combinação cons
       seed: 811
     });
     engine.setTactics("home", tactics);
-    return engine.advance(90).teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
+    return finishMatch(engine).teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
   };
   const intense = run("all-intense", { mentality: "attacking", pressing: "high", style: "direct", tempo: "fast" });
   const conservative = run("all-conservative", { mentality: "defensive", pressing: "low", style: "possession", tempo: "slow" });
@@ -222,7 +226,7 @@ test("combinação de alta intensidade gera desgaste maior que combinação cons
 });
 
 test("goleiros acumulam menos desgaste que jogadores de linha", () => {
-  const state = createFixture().advance(90);
+  const state = finishMatch(createFixture());
   for (const team of state.teams) {
     const keeper = team.players.find(player => player.role === "GOL");
     const outfield = team.players.filter(player => player.role !== "GOL");
@@ -246,8 +250,9 @@ test("mudança tática no intervalo só altera o desgaste acumulado dali em dian
   constant.setTactics("home", intense);
   switched.advance(45);
   switched.setTactics("home", { mentality: "defensive", pressing: "low", style: "possession", tempo: "slow" });
+  switched.startSecondHalf();
   switched.advance(45);
-  constant.advance(90);
+  finishMatch(constant);
   const switchedAverage = switched.getState().teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
   const constantAverage = constant.getState().teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
   assert.ok(switchedAverage > constantAverage + 3, "reduzir intensidade no intervalo deve poupar energia no segundo tempo");
@@ -256,7 +261,7 @@ test("mudança tática no intervalo só altera o desgaste acumulado dali em dian
 test("energia individual diminui ao longo da partida e permanece entre 35 e 100", () => {
   const engine = createFixture();
   const initial = engine.getState();
-  const after = engine.advance(90);
+  const after = finishMatch(engine);
   const beforePlayers = new Map(initial.teams.flatMap(team => team.players).map(player => [player.id, player.stamina]));
   const afterPlayers = after.teams.flatMap(team => team.players);
   assert.ok(afterPlayers.some(player => player.stamina < beforePlayers.get(player.id)), "ao menos parte dos atletas deve acumular desgaste");
@@ -276,4 +281,25 @@ test("reserva mantém 100% no banco e entra sem penalidade artificial de energia
   const after = engine.substitute("home", "bench-9", "h-reserve").teams[0];
   assert.equal(after.players.find(player => player.id === "h-reserve").stamina, 100);
   assert.equal(after.bench.length, 0);
+});
+
+test("intervalo pausa aos 45, preserva estatísticas e permite reiniciar a partida", () => {
+  const engine = createFixture();
+  const halftime = engine.advance(90);
+  assert.equal(halftime.minute, 45);
+  assert.equal(halftime.status, "halftime");
+  assert.equal(halftime.paused, true);
+  assert.ok(halftime.events.some(event => event.type === "halftime"));
+  assert.ok(halftime.stats.home.shots >= 0);
+  engine.startSecondHalf();
+  const finished = engine.advance(45);
+  assert.equal(finished.status, "finished");
+  assert.equal(finished.minute, 90);
+  const restarted = engine.restart();
+  assert.equal(restarted.minute, 0);
+  assert.equal(restarted.status, "playing");
+  assert.equal(restarted.score.home, 0);
+  assert.equal(restarted.score.away, 0);
+  assert.equal(restarted.teams[0].substitutionsUsed, 0);
+  assert.equal(restarted.stats.home.shots, 0);
 });
