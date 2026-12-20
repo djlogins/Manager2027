@@ -17,6 +17,7 @@ import { createCareerFinance } from "../../core/career-finance.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
 import { createLiveMatch } from "../../core/match-live-engine.js";
+import { finalizeLiveMatch } from "../../core/live-match-finalization.js";
 import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js";
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
@@ -846,6 +847,36 @@ root.addEventListener("submit", event => {
 
 
     root.addEventListener("click", event => {
+      const finishLiveMatchButton = event.target.closest("[data-live-match-finish]");
+      if (finishLiveMatchButton) {
+        if (finishLiveMatchButton.disabled) return;
+        finishLiveMatchButton.disabled = true;
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const match = activeLiveMatchData?.match ?? null;
+        const state = activeLiveMatchEngine?.getState() ?? null;
+        const outcome = finalizeLiveMatch({ career, match, state, storage, playerMarketState: careerWorldSnapshot() });
+        if (!outcome.ok) {
+          finishLiveMatchButton.disabled = false;
+          const messages = {
+            "career-not-found": "Não foi possível localizar a carreira ativa.",
+            "match-not-found": "Não foi possível localizar a partida que terminou.",
+            "match-not-finished": "A partida ainda não chegou ao apito final.",
+            "storage-unavailable": "O resultado foi calculado, mas não foi possível salvá-lo neste aparelho. Tente novamente.",
+            "invalid-live-result": "O motor não forneceu todos os dados necessários para registrar o resultado."
+          };
+          window.alert(messages[outcome.reason] ?? "Não foi possível encerrar e salvar a partida.");
+          return;
+        }
+        activeCareerFinance?.refreshCareer(outcome.career);
+        gameState.setCareer(outcome.career);
+        liveMatchController?.dispose();
+        liveMatchController = null;
+        activeLiveMatchEngine = null;
+        activeLiveMatchData = null;
+        render("active");
+        showSimulationReport(match, outcome.result);
+        return;
+      }
       if (event.target.closest("[data-live-match-pause]")) { liveMatchController?.togglePause(); return; }
       if (event.target.closest("[data-live-match-exit]")) { render("career-match"); return; }
       const startLiveMatchButton = event.target.closest("[data-start-live-match]");

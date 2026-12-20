@@ -177,3 +177,13 @@
 - O calendário, as fases e a classificação são recalculados a partir do resultado salvo, permitindo avançar para os próximos confrontos.
 - O salvamento só é permitido quando o motor confirma o estado de partida encerrada.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.43.0] — 2026-12-20
+
+### Corrigido
+- Conectado o botão de encerramento da partida ao fluxo real de registro do resultado na carreira.
+- O salvamento valida o apito final, associa o resultado à partida correta e impede registro duplicado.
+- Após salvar, o treinador recebe o relatório da partida com placar, estatísticas, gols, cartões e acontecimentos registrados.
+- Em caso de falha de armazenamento, a partida permanece disponível para nova tentativa.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
