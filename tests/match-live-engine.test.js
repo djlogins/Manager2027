@@ -56,7 +56,7 @@ test("rejeita equipes sem elenco suficiente e partida inválida", () => {
 test("IA produz ações de jogo coerentes e mantém a bola dentro do campo", () => {
   const engine = createFixture();
   const state = finishMatch(engine);
-  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "foul", "shot", "goal", "save", "miss", "goal-kick", "throw-in", "free-kick", "corner", "penalty", "penalty-goal", "penalty-missed", "substitution", "substitution-window", "halftime", "second-half", "full-time"]);
+  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "foul", "shot", "goal", "save", "miss", "goal-kick", "throw-in", "free-kick", "corner", "penalty", "penalty-goal", "penalty-missed", "yellow-card", "red-card", "substitution", "substitution-window", "halftime", "second-half", "full-time"]);
   assert.ok(state.events.length > 10);
   assert.ok(state.events.every(event => allowed.has(event.type)));
   assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
