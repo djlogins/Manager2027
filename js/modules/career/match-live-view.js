@@ -246,7 +246,8 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     const signature = [event.minute, event.type, event.teamId, event.playerId, event.description].join("|");
     if (notifiedEvents.has(signature)) return;
     const definitions = {
-      goal: ["GOL!", event.description],\n      substitution: ["SUBSTITUIÇÃO!", event.description],
+      goal: ["GOL!", event.description],
+      substitution: ["SUBSTITUIÇÃO!", event.description],
       post: ["NA TRAVE!", event.description],
       "yellow-card": ["CARTÃO AMARELO", event.description],
       "red-card": ["CARTÃO VERMELHO", event.description],

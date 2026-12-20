@@ -94,3 +94,10 @@
 - Quando a substituição é efetivamente realizada em uma paralisação oficial ou no intervalo, ela entra no histórico da partida e recebe aviso destacado no campo.
 - O pedido pendente não é anunciado como se a troca já tivesse acontecido; o anúncio ocorre somente na entrada efetiva do jogador.
 - Versão, histórico, cache e testes sincronizados.
+
+
+## [0.38.3] — 2026-12-20
+
+### Corrigido
+- Corrigida a separação da definição do aviso de substituição na interface, garantindo que o módulo de jogo ao vivo seja interpretado corretamente.
+- Versão, histórico, cache e testes sincronizados.
