@@ -187,3 +187,12 @@
 - Após salvar, o treinador recebe o relatório da partida com placar, estatísticas, gols, cartões e acontecimentos registrados.
 - Em caso de falha de armazenamento, a partida permanece disponível para nova tentativa.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.43.1] — 2026-12-20
+
+### Corrigido
+- O botão de encerramento agora recebe seu próprio evento de clique diretamente na tela da partida, sem depender da delegação global da carreira.
+- A finalização informa na própria tela qualquer falha de validação ou salvamento, em vez de falhar silenciosamente.
+- O botão é protegido contra acionamento repetido e sua inscrição é removida ao desmontar a tela.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

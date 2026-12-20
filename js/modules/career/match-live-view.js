@@ -34,7 +34,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     '<rect x="12" y="12" width="976" height="616" rx="8" class="live-pitch-grass"/><path class="live-pitch-lines" d="M12 12H988V628H12Z M12 210H150V430H12 M12 255H70V385H12 M988 210H850V430H988 M988 255H930V385H988"/><circle class="live-pitch-lines" cx="500" cy="320" r="92"/><circle class="live-pitch-center" cx="500" cy="320" r="5"/>' +
     ' <g data-live-player-layer>' + markers + '</g><g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg><div class="live-pitch-alert" data-live-pitch-alert hidden role="status" aria-live="assertive"><strong data-live-alert-title></strong><span data-live-alert-detail></span></div></div>' +
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
-    '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-sub-open>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button><button type="button" class="primary-button" data-live-match-finish hidden>ENCERRAR E SALVAR RESULTADO</button></div>' +
+    '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-sub-open>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button><button type="button" class="primary-button" data-live-match-finish hidden>ENCERRAR E SALVAR RESULTADO</button></div><p class="live-match-footnote" data-live-finish-feedback role="status" aria-live="polite" hidden></p>' +
     tacticsPanel +
     staminaPanel +
     substitutionPanel +
@@ -44,7 +44,18 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     '</section>';
 }
 
-export function mountLiveMatchView(root, engine, managedTeamId) {
+export function bindLiveMatchFinishButton(button, onFinish) {
+  if (!button || typeof onFinish !== "function") return () => {};
+  const handleClick = event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    onFinish(button, event);
+  };
+  button.addEventListener("click", handleClick);
+  return () => button.removeEventListener("click", handleClick);
+}
+
+export function mountLiveMatchView(root, engine, managedTeamId, onFinish = null) {
   const pitch = root.querySelector(".live-pitch");
   if (!pitch) return { togglePause() {}, dispose() {} };
   const clock = root.querySelector("[data-live-clock]");
@@ -61,6 +72,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   const possession = root.querySelector("[data-live-possession]");
   const pauseButton = root.querySelector("[data-live-match-pause]");
   const finishButton = root.querySelector("[data-live-match-finish]");
+  const unbindFinishButton = bindLiveMatchFinishButton(finishButton, onFinish);
   const eventList = root.querySelector("[data-live-events]");
   const playerNodes = [...pitch.querySelectorAll("[data-live-player]")];
   const labelNodes = [...pitch.querySelectorAll("[data-live-label]")];
@@ -369,6 +381,6 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
       update(engine.setPaused(true));
       showHalftimeMenu();
     },
-    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); subModal?.removeEventListener("click", onRosterSelection); subOpenButton?.removeEventListener("click", openSubstitutions); subCloseButton?.removeEventListener("click", closeSubstitutions); halftimeTacticsButton?.removeEventListener("click", openHalftimeTactics); halftimeSubsButton?.removeEventListener("click", openSubstitutions); halftimeStatsButton?.removeEventListener("click", openHalftimeStats); halftimeStatsBackButton?.removeEventListener("click", backToHalftimeMenu); halftimeRestartButton?.removeEventListener("click", restartMatch); secondHalfButton?.removeEventListener("click", beginSecondHalf); resumeButton?.removeEventListener("click", resumeMatch); backHalftimeButton?.removeEventListener("click", returnToHalftime); if (frame) cancelAnimationFrame(frame); }
+    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); subModal?.removeEventListener("click", onRosterSelection); subOpenButton?.removeEventListener("click", openSubstitutions); subCloseButton?.removeEventListener("click", closeSubstitutions); halftimeTacticsButton?.removeEventListener("click", openHalftimeTactics); halftimeSubsButton?.removeEventListener("click", openSubstitutions); halftimeStatsButton?.removeEventListener("click", openHalftimeStats); halftimeStatsBackButton?.removeEventListener("click", backToHalftimeMenu); halftimeRestartButton?.removeEventListener("click", restartMatch); secondHalfButton?.removeEventListener("click", beginSecondHalf); resumeButton?.removeEventListener("click", resumeMatch); backHalftimeButton?.removeEventListener("click", returnToHalftime); if (frame) cancelAnimationFrame(frame); unbindFinishButton(); }
   };
 }

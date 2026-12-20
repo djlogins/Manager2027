@@ -445,7 +445,7 @@ export const careerModule = {
 
       const competitionSelect = root.querySelector("#competition-choice");
       if (competitionSelect) updateCompetitionHint(competitionSelect.value);
-      if (view === "career-live-match" && activeLiveMatchEngine) liveMatchController = mountLiveMatchView(root, activeLiveMatchEngine, activeLiveMatchData?.managedTeamId);
+      if (view === "career-live-match" && activeLiveMatchEngine) liveMatchController = mountLiveMatchView(root, activeLiveMatchEngine, activeLiveMatchData?.managedTeamId, finishActiveLiveMatch);
     }
 
     function updateCompetitionHint(competitionId) {
@@ -824,6 +824,45 @@ root.addEventListener("submit", event => {
       return { ok: true, career: persisted.career, match, result: saved.result };
     }
 
+    function finishActiveLiveMatch(button) {
+      if (button.disabled) return;
+      button.disabled = true;
+      const feedback = root.querySelector("[data-live-finish-feedback]");
+      const showFailure = message => {
+        button.disabled = false;
+        if (feedback) { feedback.textContent = message; feedback.hidden = false; }
+      };
+      try {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const match = activeLiveMatchData?.match ?? null;
+        const state = activeLiveMatchEngine?.getState() ?? null;
+        const outcome = finalizeLiveMatch({ career, match, state, storage, playerMarketState: careerWorldSnapshot() });
+        if (!outcome.ok) {
+          const messages = {
+            "career-not-found": "Não foi possível localizar a carreira ativa.",
+            "match-not-found": "Não foi possível localizar a partida que terminou.",
+            "match-not-finished": "A partida ainda não chegou ao apito final.",
+            "storage-unavailable": "Não foi possível salvar o resultado neste aparelho. Tente novamente.",
+            "invalid-live-result": "O motor não forneceu os dados necessários para registrar o resultado.",
+            "match-not-available": "Esta partida não está disponível no calendário da competição."
+          };
+          showFailure(messages[outcome.reason] ?? ("Não foi possível salvar o resultado: " + outcome.reason));
+          return;
+        }
+        activeCareerFinance?.refreshCareer(outcome.career);
+        gameState.setCareer(outcome.career);
+        liveMatchController?.dispose();
+        liveMatchController = null;
+        activeLiveMatchEngine = null;
+        activeLiveMatchData = null;
+        render("active");
+        showSimulationReport(match, outcome.result);
+      } catch (error) {
+        console.error("Falha ao encerrar partida ao vivo:", error);
+        showFailure("Ocorreu uma falha ao salvar a partida: " + (error instanceof Error ? error.message : String(error)));
+      }
+    }
+
     function showSimulationReport(match, result) {
       const home = getClubById(match.home)?.name ?? match.home;
       const away = getClubById(match.away)?.name ?? match.away;
@@ -847,36 +886,6 @@ root.addEventListener("submit", event => {
 
 
     root.addEventListener("click", event => {
-      const finishLiveMatchButton = event.target.closest("[data-live-match-finish]");
-      if (finishLiveMatchButton) {
-        if (finishLiveMatchButton.disabled) return;
-        finishLiveMatchButton.disabled = true;
-        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
-        const match = activeLiveMatchData?.match ?? null;
-        const state = activeLiveMatchEngine?.getState() ?? null;
-        const outcome = finalizeLiveMatch({ career, match, state, storage, playerMarketState: careerWorldSnapshot() });
-        if (!outcome.ok) {
-          finishLiveMatchButton.disabled = false;
-          const messages = {
-            "career-not-found": "Não foi possível localizar a carreira ativa.",
-            "match-not-found": "Não foi possível localizar a partida que terminou.",
-            "match-not-finished": "A partida ainda não chegou ao apito final.",
-            "storage-unavailable": "O resultado foi calculado, mas não foi possível salvá-lo neste aparelho. Tente novamente.",
-            "invalid-live-result": "O motor não forneceu todos os dados necessários para registrar o resultado."
-          };
-          window.alert(messages[outcome.reason] ?? "Não foi possível encerrar e salvar a partida.");
-          return;
-        }
-        activeCareerFinance?.refreshCareer(outcome.career);
-        gameState.setCareer(outcome.career);
-        liveMatchController?.dispose();
-        liveMatchController = null;
-        activeLiveMatchEngine = null;
-        activeLiveMatchData = null;
-        render("active");
-        showSimulationReport(match, outcome.result);
-        return;
-      }
       if (event.target.closest("[data-live-match-pause]")) { liveMatchController?.togglePause(); return; }
       if (event.target.closest("[data-live-match-exit]")) { render("career-match"); return; }
       const startLiveMatchButton = event.target.closest("[data-start-live-match]");

@@ -154,3 +154,26 @@ test("tela oferece encerramento e salvamento do resultado ao apito final", async
   const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
   assert.match(source, /finishButton\.hidden = state\.status !== "finished"/);
 });
+
+import { bindLiveMatchFinishButton } from "../js/modules/career/match-live-view.js";
+function fakeFinishButton() {
+  const listeners = new Map();
+  return {
+    disabled: false,
+    addEventListener(type, callback) { listeners.set(type, callback); },
+    removeEventListener(type, callback) { if (listeners.get(type) === callback) listeners.delete(type); },
+    click() { listeners.get("click")?.({ preventDefault() {} }); },
+    hasClickListener() { return listeners.has("click"); }
+  };
+}
+test("botão de encerramento chama diretamente a ação de finalização e remove o evento ao desmontar", () => {
+  const button = fakeFinishButton(); let calls = 0;
+  const dispose = bindLiveMatchFinishButton(button, clickedButton => { assert.equal(clickedButton, button); calls++; });
+  assert.equal(button.hasClickListener(), true); button.click(); assert.equal(calls, 1);
+  dispose(); assert.equal(button.hasClickListener(), false);
+});
+test("botão de encerramento ignora acionamento enquanto estiver desabilitado", () => {
+  const button = fakeFinishButton(); let calls = 0;
+  bindLiveMatchFinishButton(button, () => calls++); button.disabled = true; button.click();
+  assert.equal(calls, 0);
+});
