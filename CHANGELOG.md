@@ -63,3 +63,17 @@
 ### Corrigido
 - Ajustada a verificação dos tipos de acontecimentos importantes na interface de jogo ao vivo.
 - Versão e cache sincronizados com a revisão dos testes.
+
+
+## [0.38.0] — 2026-12-20
+
+### Adicionado
+- Substituições solicitadas durante o jogo ficam pendentes até uma paralisação oficial reconhecida pelo motor.
+- Cada equipe possui limite independente de cinco substituições e três oportunidades; várias trocas na mesma paralisação consomem uma oportunidade.
+- Substituições pendentes são aplicadas imediatamente no intervalo, sem consumir oportunidade.
+- Tiros de meta após finalização para fora e reinícios após gol acionam solicitações pendentes.
+- Pausa manual não efetiva nem contabiliza substituições.
+- Versão, histórico, cache e testes sincronizados.
+
+### Observação
+- A integração de laterais, faltas, escanteios e pênaltis depende da implementação desses eventos reais no motor. As solicitações permanecem pendentes até uma paralisação reconhecida, sem simular uma parada inexistente.

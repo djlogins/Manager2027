@@ -47,10 +47,10 @@ function buildTeam(team, preparation, side) {
     shirtNumber: player.shirtNumber ?? null, position: String(player.position ?? "RES"),
     overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, stamina: 100
   }));
-  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, substitutionsUsed: 0, substitutedOut: [] };
+  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
 }
 function cloneState(state) {
-  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])] })), events: state.events.map(event => ({ ...event })) };
+  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])], pendingSubstitutions: (team.pendingSubstitutions ?? []).map(item => ({ ...item })) })), events: state.events.map(event => ({ ...event })) };
 }
 
 export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
@@ -159,6 +159,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           setBallOwner(restart, opponent, 0.9);
           addEvent("goal", team, carrier, "GOOOOL! " + carrier.name + " marca para " + team.name + "!");
           addEvent("kickoff", opponent, restart, opponent.name + " reinicia a partida no meio-campo.");
+          registerStoppage("kickoff");
         } else {
           setBallOwner(keeper, opponent, 0.82);
           addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
@@ -168,9 +169,10 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           addEvent("post", team, carrier, carrier.name + " acerta a trave!");
           setBallOwner(keeper, opponent, 0.9);
         } else {
-          const rebound = opponent.players.find(player => player.role !== "GOL") ?? keeper;
-          setBallOwner(rebound, opponent, 0.9);
-          addEvent("miss", opponent, rebound, "A finalização de " + carrier.name + " vai para fora.");
+          setBallOwner(keeper, opponent, 0.9);
+          addEvent("miss", team, carrier, "A finalização de " + carrier.name + " vai para fora.");
+          addEvent("goal-kick", opponent, keeper, opponent.name + " cobra o tiro de meta.");
+          registerStoppage("goal-kick");
         }
       }
       nextActionAt += actionDelay(team, 3.4, 2.4);
@@ -335,7 +337,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         state.elapsedSeconds = halfEnd;
         state.minute = halfEnd;
         if (state.half === 1) {
-          state.status = "halftime"; state.paused = true;
+          applyPendingAtHalftime(); state.status = "halftime"; state.paused = true;
           state.events.push({ minute: 45, type: "halftime", teamId: null, description: "Fim do primeiro tempo. O jogo está no intervalo." });
         } else {
           state.status = "finished";
@@ -352,7 +354,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       updateTargets(); movePlayers(step);
       if (state.half === 1 && state.elapsedSeconds >= 45 - 1e-6) {
         state.elapsedSeconds = 45;
-        state.status = "halftime"; state.minute = 45; state.paused = true;
+        applyPendingAtHalftime(); state.status = "halftime"; state.minute = 45; state.paused = true;
         state.events.push({ minute: 45, type: "halftime", teamId: null, description: "Fim do primeiro tempo. O jogo está no intervalo." });
       } else if (state.half === 2 && state.elapsedSeconds >= 90 - 1e-6) {
         state.elapsedSeconds = 90;
@@ -373,28 +375,45 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     randomSeed = Number(seed) >>> 0; actionCount = 0; nextActionAt = 3.5;
     return getState();
   }
-  function substitute(teamId, outgoingId, incomingId) {
-    if (!["playing", "halftime"].includes(state.status)) throw new Error("As substituições só podem ocorrer durante a partida ou no intervalo.");
-    const team = state.teams.find(item => item.id === String(teamId));
-    if (!team) throw new Error("Equipe não encontrada.");
-    if (team.substitutionsUsed >= 5) throw new Error("Limite de cinco substituições atingido.");
-    const outgoingIndex = team.players.findIndex(player => player.id === String(outgoingId));
-    const incomingIndex = team.bench.findIndex(player => player.id === String(incomingId));
-    if (outgoingIndex < 0 || incomingIndex < 0) throw new Error("Selecione um titular em campo e um reserva disponível.");
-    const outgoing = team.players[outgoingIndex], incoming = team.bench[incomingIndex];
-    const replacement = { ...incoming, side: team.side, direction: team.direction, role: outgoing.role, position: outgoing.position,
-      x: outgoing.x, y: outgoing.y, targetX: outgoing.targetX, targetY: outgoing.targetY, baseX: outgoing.baseX, baseY: outgoing.baseY,
-      stamina: Math.max(0, Math.min(100, Number(incoming.stamina ?? 100))) };
-    if (state.ball.ownerId === outgoing.id) {
-      const receiver = team.players.find(player => player.id !== outgoing.id && player.role !== "GOL");
-      if (receiver) { state.ball.ownerId = receiver.id; state.possession = team.id; state.ball.flight = null; state.ball.x = receiver.x; state.ball.y = receiver.y; }
+  function applySubstitution(team, outgoingId, incomingId) {
+    const oi=team.players.findIndex(p=>p.id===String(outgoingId)), ii=team.bench.findIndex(p=>p.id===String(incomingId));
+    if(oi<0||ii<0) throw new Error("Selecione um titular em campo e um reserva disponível.");
+    const outgoing=team.players[oi], incoming=team.bench[ii];
+    const replacement={...incoming,side:team.side,direction:team.direction,role:outgoing.role,position:outgoing.position,x:outgoing.x,y:outgoing.y,targetX:outgoing.targetX,targetY:outgoing.targetY,baseX:outgoing.baseX,baseY:outgoing.baseY,stamina:Math.max(0,Math.min(100,Number(incoming.stamina??100)))};
+    if(state.ball.ownerId===outgoing.id){const receiver=team.players.find(p=>p.id!==outgoing.id&&p.role!=="GOL");if(receiver){state.ball.ownerId=receiver.id;state.possession=team.id;state.ball.flight=null;state.ball.x=receiver.x;state.ball.y=receiver.y;}}
+    team.players.splice(oi,1,replacement);team.bench.splice(ii,1);team.substitutedOut.push(outgoing.id);team.substitutionsUsed++;
+    addEvent("substitution",team,replacement,team.name+" substitui "+outgoing.name+" por "+replacement.name+".");
+  }
+  function substitute(teamId,outgoingId,incomingId){
+    if(state.status!=="halftime") throw new Error("Durante o jogo, a substituição deve ser solicitada e aguardar uma paralisação oficial. No intervalo, ela é imediata.");
+    const team=state.teams.find(item=>item.id===String(teamId));if(!team)throw new Error("Equipe não encontrada.");
+    if(team.substitutionsUsed>=5)throw new Error("Limite de cinco substituições atingido.");
+    applySubstitution(team,outgoingId,incomingId);return getState();
+  }
+  function queueSubstitution(teamId,outgoingId,incomingId){
+    if(state.status!=="playing")throw new Error("Solicitações durante o jogo só podem ser feitas com a partida em andamento.");
+    const team=state.teams.find(item=>item.id===String(teamId));if(!team)throw new Error("Equipe não encontrada.");
+    const pending=team.pendingSubstitutions??(team.pendingSubstitutions=[]);
+    if(team.substitutionWindowsUsed>=3)throw new Error("Limite de três oportunidades de substituição atingido.");
+    if(team.substitutionsUsed+pending.length>=5)throw new Error("Limite de cinco substituições atingido.");
+    const outgoing=String(outgoingId),incoming=String(incomingId);
+    if(!team.players.some(p=>p.id===outgoing)||!team.bench.some(p=>p.id===incoming))throw new Error("Selecione um titular em campo e um reserva disponível.");
+    if(pending.some(item=>item.outgoingId===outgoing||item.incomingId===incoming))throw new Error("Esse titular ou reserva já está em uma substituição pendente.");
+    pending.push({outgoingId:outgoing,incomingId:incoming});return getState();
+  }
+  function registerStoppage(type){
+    if(!new Set(["throw-in","free-kick","corner","goal-kick","kickoff","penalty"]).has(type))throw new Error("Tipo de paralisação oficial inválido.");
+    const applied=[];
+    for(const team of state.teams){const pending=team.pendingSubstitutions??[];if(!pending.length)continue;
+      if(team.substitutionWindowsUsed>=3||team.substitutionsUsed+pending.length>5){team.pendingSubstitutions=[];continue;}
+      for(const item of pending)applySubstitution(team,item.outgoingId,item.incomingId);
+      team.pendingSubstitutions=[];team.substitutionWindowsUsed++;applied.push(team.id);
+      state.events.push({minute:state.minute,type:"substitution-window",teamId:team.id,description:team.name+" utiliza uma oportunidade de substituição na paralisação ("+type+")."});
     }
-    team.players.splice(outgoingIndex, 1, replacement);
-    team.bench.splice(incomingIndex, 1);
-    team.substitutedOut.push(outgoing.id);
-    team.substitutionsUsed += 1;
-    addEvent("substitution", team, replacement, team.name + " substitui " + outgoing.name + " por " + replacement.name + ".");
-    return getState();
+    return {state:getState(),appliedTeamIds:applied};
+  }
+  function applyPendingAtHalftime(){
+    for(const team of state.teams){for(const item of team.pendingSubstitutions??[])applySubstitution(team,item.outgoingId,item.incomingId);team.pendingSubstitutions=[];}
   }
   function swapPlayers(teamId, firstId, secondId) {
     if (!["playing", "halftime"].includes(state.status)) throw new Error("A escalação só pode ser ajustada durante a partida ou no intervalo.");
@@ -447,6 +466,6 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     addEvent("tactic", team, coach, team.name + " altera suas instruções táticas.");
     return getState();
   }
-  return Object.freeze({ advance, getState, setPaused, setTactics, setFormation, swapPlayers, substitute, startSecondHalf, restart });
+  return Object.freeze({ advance, getState, setPaused, setTactics, setFormation, swapPlayers, substitute, queueSubstitution, registerStoppage, startSecondHalf, restart });
 }
 export const LIVE_MATCH_FIELD = FIELD;

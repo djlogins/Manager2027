@@ -56,7 +56,7 @@ test("rejeita equipes sem elenco suficiente e partida inválida", () => {
 test("IA produz ações de jogo coerentes e mantém a bola dentro do campo", () => {
   const engine = createFixture();
   const state = finishMatch(engine);
-  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "shot", "goal", "save", "miss", "halftime", "second-half", "full-time"]);
+  const allowed = new Set(["kickoff", "pass", "turnover", "dribble", "tackle", "shot", "goal", "save", "miss", "goal-kick", "substitution", "substitution-window", "halftime", "second-half", "full-time"]);
   assert.ok(state.events.length > 10);
   assert.ok(state.events.every(event => allowed.has(event.type)));
   assert.ok(state.ball.x >= 0 && state.ball.x <= LIVE_MATCH_FIELD.width);
@@ -278,7 +278,9 @@ test("reserva mantém 100% no banco e entra sem penalidade artificial de energia
   });
   const before = engine.getState().teams[0];
   assert.equal(before.bench[0].stamina, 100);
-  const after = engine.substitute("home", "bench-9", "h-reserve").teams[0];
+  engine.queueSubstitution("home", "bench-9", "h-reserve");
+  engine.registerStoppage("goal-kick");
+  const after = engine.getState().teams[0];
   assert.equal(after.players.find(player => player.id === "h-reserve").stamina, 100);
   assert.equal(after.bench.length, 0);
 });
@@ -353,4 +355,31 @@ test("finalização pode registrar bola na trave como acontecimento real", () =>
     found = state.events.some(event => event.type === "post");
   }
   assert.ok(found, "a amostra determinística deve registrar ao menos uma bola na trave");
+});
+
+test("substituições em jogo aguardam paralisação oficial e várias trocas consomem uma oportunidade",()=>{
+ const players=[...squad("h"),{id:"h-r1",name:"Reserva 1",position:"ATA"},{id:"h-r2",name:"Reserva 2",position:"MEI"}];
+ const engine=createLiveMatch({match:{id:"queued-subs"},homeTeam:{id:"home",players},awayTeam:{id:"away",players:squad("a")}});
+ const before=engine.getState().teams[0];engine.queueSubstitution("home",before.players[9].id,"h-r1");engine.queueSubstitution("home",before.players[8].id,"h-r2");
+ assert.equal(engine.getState().teams[0].substitutionsUsed,0);assert.equal(engine.getState().teams[0].substitutionWindowsUsed,0);
+ engine.setPaused(true);engine.advance(10);assert.equal(engine.getState().teams[0].substitutionsUsed,0,"pausa manual não efetiva substituições");
+ engine.registerStoppage("throw-in");const applied=engine.getState().teams[0];
+ assert.equal(applied.substitutionsUsed,2);assert.equal(applied.substitutionWindowsUsed,1);assert.equal(applied.pendingSubstitutions.length,0);
+});
+test("limita três oportunidades por equipe e mantém contadores independentes",()=>{
+ const home=[...squad("h"),...Array.from({length:5},(_,i)=>({id:"hr-"+i,name:"Reserva "+i,position:"ATA"}))];
+ const away=[...squad("a"),...Array.from({length:5},(_,i)=>({id:"ar-"+i,name:"Reserva A "+i,position:"ATA"}))];
+ const engine=createLiveMatch({match:{id:"sub-limits"},homeTeam:{id:"home",players:home},awayTeam:{id:"away",players:away}});
+ for(let i=0;i<3;i++){const team=engine.getState().teams[0];engine.queueSubstitution("home",team.players[10-i].id,"hr-"+i);engine.registerStoppage("free-kick");}
+ assert.equal(engine.getState().teams[0].substitutionWindowsUsed,3);
+ assert.throws(()=>engine.queueSubstitution("home",engine.getState().teams[0].players[0].id,"hr-3"),/três oportunidades/);
+ const awayState=engine.getState().teams[1];engine.queueSubstitution("away",awayState.players[10].id,"ar-0");engine.registerStoppage("corner");
+ assert.equal(engine.getState().teams[1].substitutionWindowsUsed,1);assert.equal(engine.getState().teams[0].substitutionsUsed,3);
+});
+test("substituições pendentes no intervalo são imediatas e não consomem oportunidade; reinício zera tudo",()=>{
+ const players=[...squad("h"),{id:"h-reserve",name:"Reserva",position:"ATA"}];
+ const engine=createLiveMatch({match:{id:"halftime-sub"},homeTeam:{id:"home",players},awayTeam:{id:"away",players:squad("a")}});
+ const team=engine.getState().teams[0];engine.queueSubstitution("home",team.players[10].id,"h-reserve");engine.advance(45);
+ const changed=engine.getState().teams[0];assert.equal(changed.substitutionsUsed,1);assert.equal(changed.substitutionWindowsUsed,0);
+ const reset=engine.restart().teams[0];assert.equal(reset.substitutionsUsed,0);assert.equal(reset.substitutionWindowsUsed,0);assert.equal(reset.pendingSubstitutions.length,0);
 });
