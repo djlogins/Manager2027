@@ -231,20 +231,20 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const pressingBoost = opponent.tactics?.pressing === "high" ? 0.25 : opponent.tactics?.pressing === "low" ? -0.18 : 0;
     const pressingReadiness = pressure ? 0.72 + (pressure.stamina ?? 100) / 360 : 1;
     if (pressure && pressureDistance < 125 && random() < Math.max(0.16, Math.min(0.78, (0.46 + pressingBoost) * pressingReadiness))) {
-      const dribbleChance = Math.max(0.2, Math.min(0.82, 0.48 + (carrier.overall - pressure.overall) * 0.009));
-      if (random() < dribbleChance) {
-        state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
-        addEvent("dribble", team, carrier, carrier.name + " dribla o marcador e avança.");
+      const inPenaltyArea = isPenaltyArea(team, carrier);
+      const foulChance = inPenaltyArea ? 0.38 : 0.22;
+      if (random() < foulChance) {
+        addEvent("foul", opponent, pressure, pressure.name + " comete falta em " + carrier.name + ".");
+        if (inPenaltyArea) {
+          resolvePenalty(team, carrier);
+        } else {
+          restartFor("free-kick", team, carrier.x, carrier.y, "Tiro livre para " + team.name + " após falta de " + pressure.name + " em " + carrier.name + ".");
+        }
       } else {
-        const inPenaltyArea = isPenaltyArea(team, carrier);
-        const foulChance = inPenaltyArea ? 0.30 : Math.min(0.16, 0.10 + (opponent.tactics?.pressing === "high" ? 0.035 : 0));
-        if (random() < foulChance) {
-          addEvent("foul", opponent, pressure, pressure.name + " comete falta em " + carrier.name + ".");
-          if (inPenaltyArea) {
-            resolvePenalty(team, carrier);
-          } else {
-            restartFor("free-kick", team, carrier.x, carrier.y, "Tiro livre para " + team.name + " após falta de " + pressure.name + " em " + carrier.name + ".");
-          }
+        const dribbleChance = Math.max(0.2, Math.min(0.82, 0.48 + (carrier.overall - pressure.overall) * 0.009));
+        if (random() < dribbleChance) {
+          state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
+          addEvent("dribble", team, carrier, carrier.name + " dribla o marcador e avança.");
         } else {
           setBallOwner(pressure, opponent, 0.48);
           addEvent("tackle", opponent, pressure, pressure.name + " desarma " + carrier.name + ".");

@@ -122,3 +122,12 @@
 - Ajustada a área de pênalti ao campo de jogo em escala, para reconhecer faltas dentro da área.
 - Avisos visuais para escanteios e tiros livres e estatísticas de gols de pênalti sincronizadas.
 - Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.2] — 2026-12-20
+
+### Ajustado
+- Faltas passam a ser avaliadas diretamente nas disputas próximas entre jogadores, tornando tiros livres e pênaltis parte efetiva das jogadas.
+- Testes passam a acompanhar os eventos ao longo da partida, incluindo gols de pênalti e o histórico limitado exibido no jogo.
+- Contagem de gols inclui cobranças de pênalti convertidas.
+- Versão, histórico, cache e testes sincronizados.
