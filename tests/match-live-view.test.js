@@ -42,3 +42,16 @@ test("placar ao vivo começa com zero a zero e é ligado ao estado da partida", 
   const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, engine });
   assert.match(html, /data-live-score>0 x 0</);
 });
+
+test("tela de substituições usa botão e janela modal com energia de titulares e reservas", () => {
+  const match = { id: "live-sub-modal" };
+  const players = [...squad("h"), { id: "h-reserve", name: "Reserva", position: "ATA", overall: 70 }];
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
+  assert.match(html, /data-live-sub-open/);
+  assert.match(html, /data-live-sub-modal/);
+  assert.match(html, /data-live-sub-out-energy/);
+  assert.match(html, /data-live-sub-in-energy/);
+  assert.match(html, /EM CAMPO/);
+  assert.match(html, /NO BANCO/);
+});

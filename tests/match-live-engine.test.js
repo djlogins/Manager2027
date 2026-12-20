@@ -263,3 +263,17 @@ test("energia individual diminui ao longo da partida e permanece entre 35 e 100"
   assert.ok(afterPlayers.every(player => player.stamina >= 35 && player.stamina <= 100), "energia deve permanecer dentro dos limites");
 });
 
+
+test("reserva mantém 100% no banco e entra sem penalidade artificial de energia", () => {
+  const players = squad("bench");
+  const engine = createLiveMatch({
+    match: { id: "bench-stamina" },
+    homeTeam: { id: "home", players: [...players, { id: "h-reserve", name: "Reserva", position: "ATA", overall: 70 }] },
+    awayTeam: { id: "away", players: squad("away") }
+  });
+  const before = engine.getState().teams[0];
+  assert.equal(before.bench[0].stamina, 100);
+  const after = engine.substitute("home", "h-9", "h-reserve").teams[0];
+  assert.equal(after.players.find(player => player.id === "h-reserve").stamina, 100);
+  assert.equal(after.bench.length, 0);
+});

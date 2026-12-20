@@ -379,3 +379,21 @@
 .live-stamina-row>b[data-level="low"]{color:#ff9884}
 .live-stamina-panel>p{margin:0;color:#91a79a;font-size:10px;line-height:1.5}
 @media(max-width:360px){.live-stamina-row{grid-template-columns:minmax(0,1fr) 65px 34px;gap:6px}.live-stamina-player{gap:4px}.live-stamina-player span{font-size:9px}.live-stamina-player small{font-size:7px}}
+
+/* Janela de substituições durante a partida */
+.live-substitution-backdrop{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:#020a07d9;backdrop-filter:blur(7px)}
+.live-substitution-backdrop[hidden]{display:none}
+.live-substitution-dialog{display:grid;gap:16px;width:min(100%,620px);max-height:min(88vh,760px);overflow:auto;padding:18px;border:1px solid #c9f36b45;border-radius:19px;background:linear-gradient(145deg,#15372b,#0b1d17);box-shadow:0 24px 80px #0009}
+.live-substitution-dialog>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.live-substitution-dialog h3{margin:0 0 5px;font-size:21px}
+.live-substitution-dialog header small,.live-substitution-note{color:#9eb3a7;font-size:11px;line-height:1.45}
+.live-substitution-dialog header button{flex:0 0 auto;margin:0}
+.live-substitution-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.live-substitution-side{display:grid;align-content:start;gap:10px;min-width:0;padding:13px;border:1px solid #ffffff1c;border-radius:13px;background:#091a13}
+.live-substitution-side>strong{color:#c9f36b;font-size:10px;letter-spacing:.1em}
+.live-substitution-side label{display:grid;gap:7px;color:#dce9e1;font-size:11px;font-weight:750}
+.live-substitution-side select{width:100%;min-width:0;min-height:45px;padding:8px;border:1px solid #ffffff25;border-radius:9px;background:#10251c;color:#f0f6f2;font:inherit;font-size:11px}
+.live-substitution-side>small{color:#c9f36b;font-size:11px;font-weight:800}
+.live-substitution-dialog>[data-live-substitute]{width:100%;margin:0;min-height:48px}
+.live-substitution-note{margin:0}
+@media(max-width:420px){.live-substitution-dialog{padding:14px}.live-substitution-columns{grid-template-columns:1fr}.live-substitution-side{gap:8px}}

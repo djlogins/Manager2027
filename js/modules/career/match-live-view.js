@@ -17,7 +17,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
   const staminaPanel = managedTeam ? '<section class="live-stamina-panel"><div class="live-stamina-heading"><div><p class="eyebrow">DESEMPENHO FÍSICO</p><h3>Condição dos jogadores</h3></div><small>ENERGIA</small></div><div class="live-stamina-list">' + managedTeam.players.map(player => '<div class="live-stamina-row" data-live-stamina-row="' + esc(player.id) + '"><div class="live-stamina-player"><strong>' + esc(player.shirtNumber ?? "•") + '</strong><span>' + esc(player.name) + '</span><small>' + esc(player.position) + '</small></div><div class="live-stamina-meter"><span data-live-stamina-fill="' + esc(player.id) + '" style="width:' + Math.round(player.stamina ?? 100) + '%"></span></div><b data-live-stamina-value="' + esc(player.id) + '">' + Math.round(player.stamina ?? 100) + '%</b></div>').join("") + '</div><p>O desgaste é individual. Ritmo acelerado, mentalidade ofensiva e pressão alta aumentam o consumo; jogadores cansados se movimentam e pressionam com menos intensidade.</p></section>' : "";
   const tacticsPanel = managedTeam ? '<section class="live-tactics-panel"><div><p class="eyebrow">COMANDO DO TREINADOR</p><h3>Instruções táticas</h3><p>Altere o comportamento da sua equipe durante a partida. Pressão alta aumenta o desgaste; posse aproxima os apoios; jogo direto acelera as transições.</p></div><div class="live-tactics-grid">' + Object.entries(tacticOptions).map(([key, options]) => '<label>' + tacticLabels[key] + '<select data-live-tactic="' + key + '">' + options.map(([value,label]) => '<option value="' + value + '"' + ((managedTeam.tactics?.[key] ?? (key === "pressing" ? "medium" : key === "tempo" ? "normal" : "balanced")) === value ? " selected" : "") + '>' + label + '</option>').join("") + '</select></label>').join("") + '</div><small data-live-tactics-feedback>As instruções são aplicadas imediatamente.</small></section>' : "";
   const players = state.teams.flatMap(team => team.players);
-  const substitutionPanel = managedTeam ? '<section class="live-substitution-panel"><p class="eyebrow">BANCO DE RESERVAS</p><h3>Substituições</h3><div class="live-substitution-fields"><label>Sair<select data-live-sub-out>' + managedTeam.players.map(player => '<option value="' + esc(player.id) + '">' + esc(player.shirtNumber ?? "•") + ' • ' + esc(player.name) + '</option>').join("") + '</select></label><label>Entrar<select data-live-sub-in>' + (managedTeam.bench ?? []).map(player => '<option value="' + esc(player.id) + '">' + esc(player.shirtNumber ?? "•") + ' • ' + esc(player.name) + '</option>').join("") + '</select></label></div><button type="button" class="primary-button" data-live-substitute ' + (!(managedTeam.bench ?? []).length ? "disabled" : "") + '>CONFIRMAR SUBSTITUIÇÃO</button><small data-live-sub-feedback>Substituições utilizadas: 0/5.</small></section>' : "";
+  const substitutionPanel = managedTeam ? '<div class="live-substitution-backdrop" data-live-sub-modal hidden><section class="live-substitution-dialog" role="dialog" aria-modal="true" aria-labelledby="live-sub-title"><header><div><p class="eyebrow">COMANDO DO TREINADOR</p><h3 id="live-sub-title">Substituições</h3><small data-live-sub-feedback>Substituições utilizadas: 0/5.</small></div><button type="button" class="secondary-button" data-live-sub-close>FECHAR</button></header><div class="live-substitution-columns"><div class="live-substitution-side"><strong>EM CAMPO</strong><label>Jogador que sai<select data-live-sub-out>' + managedTeam.players.map(player => '<option value="' + esc(player.id) + '">' + esc(player.shirtNumber ?? "•") + ' • ' + esc(player.name) + ' — ' + Math.round(player.stamina ?? 100) + '%</option>').join("") + '</select></label><small data-live-sub-out-energy>Energia: 100%</small></div><div class="live-substitution-side"><strong>NO BANCO</strong><label>Jogador que entra<select data-live-sub-in>' + (managedTeam.bench ?? []).map(player => '<option value="' + esc(player.id) + '">' + esc(player.shirtNumber ?? "•") + ' • ' + esc(player.name) + ' — ' + Math.round(player.stamina ?? 100) + '%</option>').join("") + '</select></label><small data-live-sub-in-energy>Energia: 100%</small></div></div><button type="button" class="primary-button" data-live-substitute ' + (!(managedTeam.bench ?? []).length ? "disabled" : "") + '>CONFIRMAR SUBSTITUIÇÃO</button><p class="live-substitution-note">O jogador que entra preserva a energia acumulada no banco. O desgaste começa quando ele participa da partida.</p></section></div>' : "";
   const markers = players.map(player => {
     const color = player.side === "home" ? "live-player-home" : "live-player-away";
     return '<g class="live-player-marker"><circle class="' + color + '" data-live-player="' + esc(player.id) + '" cx="' + player.x + '" cy="' + player.y + '" r="17"><title>' + esc(player.name) + '</title></circle><text class="live-player-number" data-live-label="' + esc(player.id) + '" x="' + player.x + '" y="' + (player.y + 4) + '">' + esc(player.shirtNumber ?? "•") + '</text></g>';
@@ -33,8 +33,8 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
     tacticsPanel +
     staminaPanel +
+    '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-sub-open>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     substitutionPanel +
-    '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
     '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas, gols e comandos táticos do treinador. O registro oficial do resultado será integrado à carreira em uma próxima etapa.</p>' +
     '</section>';
@@ -61,6 +61,12 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   const subIn = root.querySelector("[data-live-sub-in]");
   const subButton = root.querySelector("[data-live-substitute]");
   const subFeedback = root.querySelector("[data-live-sub-feedback]");
+  const subOpenButton = root.querySelector("[data-live-sub-open]");
+  const subModal = root.querySelector("[data-live-sub-modal]");
+  const subCloseButton = root.querySelector("[data-live-sub-close]");
+  const subOutEnergy = root.querySelector("[data-live-sub-out-energy]");
+  const subInEnergy = root.querySelector("[data-live-sub-in-energy]");
+  let pausedBeforeSubModal = false;
   const playerLayer = root.querySelector("[data-live-player-layer]");
   let markerSignature = playerNodes.map(node => node.getAttribute("data-live-player")).join("|");
   function syncSubs(state) {
@@ -73,6 +79,10 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     if (team.bench.some(player => player.id === oldIn)) subIn.value = oldIn;
     if (subButton) subButton.disabled = !team.bench.length || team.substitutionsUsed >= 5 || state.status !== "playing";
     if (subFeedback) subFeedback.textContent = "Substituições utilizadas: " + team.substitutionsUsed + "/5.";
+    const outgoing = team.players.find(player => player.id === subOut.value);
+    const incoming = team.bench.find(player => player.id === subIn.value);
+    if (subOutEnergy) subOutEnergy.textContent = "Energia: " + Math.round(outgoing?.stamina ?? 100) + "%";
+    if (subInEnergy) subInEnergy.textContent = "Energia: " + Math.round(incoming?.stamina ?? 100) + "%";
   }
   function onSubstitute() {
     if (!managedTeamId || !subOut?.value || !subIn?.value) return;
@@ -100,6 +110,24 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     labelNodes.splice(0, labelNodes.length, ...playerLayer.querySelectorAll("[data-live-label]"));
   }
   subButton?.addEventListener("click", onSubstitute);
+  function openSubstitutions() {
+    if (!subModal || subModal.hidden === false || engine.getState().status !== "playing") return;
+    pausedBeforeSubModal = engine.getState().paused;
+    subModal.hidden = false;
+    update(engine.setPaused(true));
+  }
+  function closeSubstitutions() {
+    if (!subModal || subModal.hidden) return;
+    subModal.hidden = true;
+    if (!pausedBeforeSubModal) update(engine.setPaused(false));
+    else update(engine.getState());
+    lastFrame = 0;
+  }
+  subOpenButton?.addEventListener("click", openSubstitutions);
+  subCloseButton?.addEventListener("click", closeSubstitutions);
+  subModal?.addEventListener("click", event => { if (event.target === subModal) closeSubstitutions(); });
+  subOut?.addEventListener("change", () => syncSubs(engine.getState()));
+  subIn?.addEventListener("change", () => syncSubs(engine.getState()));
   syncSubs(engine.getState());
   function onTacticsChange(event) {
     const select = event.target.closest?.("[data-live-tactic]");
@@ -181,6 +209,6 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   frame = requestAnimationFrame(loop);
   return {
     togglePause() { const state = engine.getState(); update(engine.setPaused(!state.paused)); },
-    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); subButton?.removeEventListener("click", onSubstitute); if (frame) cancelAnimationFrame(frame); }
+    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); subButton?.removeEventListener("click", onSubstitute); subOpenButton?.removeEventListener("click", openSubstitutions); subCloseButton?.removeEventListener("click", closeSubstitutions); if (frame) cancelAnimationFrame(frame); }
   };
 }

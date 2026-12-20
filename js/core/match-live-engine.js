@@ -344,7 +344,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const outgoing = team.players[outgoingIndex], incoming = team.bench[incomingIndex];
     const replacement = { ...incoming, side: team.side, direction: team.direction, role: outgoing.role, position: outgoing.position,
       x: outgoing.x, y: outgoing.y, targetX: outgoing.targetX, targetY: outgoing.targetY, baseX: outgoing.baseX, baseY: outgoing.baseY,
-      stamina: Math.max(70, Number(incoming.stamina ?? 100)) };
+      stamina: Math.max(0, Math.min(100, Number(incoming.stamina ?? 100))) };
     if (state.ball.ownerId === outgoing.id) {
       const receiver = team.players.find(player => player.id !== outgoing.id && player.role !== "GOL");
       if (receiver) { state.ball.ownerId = receiver.id; state.possession = team.id; state.ball.flight = null; state.ball.x = receiver.x; state.ball.y = receiver.y; }
