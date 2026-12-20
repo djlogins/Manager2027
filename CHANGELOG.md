@@ -240,3 +240,12 @@
 - Preparações específicas de cada partida continuam tendo prioridade sobre o padrão da carreira.
 - Antes de iniciar a partida, o jogo confere se os 11 titulares criados pelo motor correspondem exatamente aos escolhidos pelo treinador; em caso de divergência, impede o início e informa o problema.
 - Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.44.5] — 2026-12-20
+
+### Corrigido
+- Snapshots antigos da carreira deixam de substituir OVER e potencial numéricos por descrições textuais; quando inválidos, os valores são recuperados da ficha-base do atleta sem alterar vínculo ou movimentação.
+- Tela de escalação valida o OVER como número inteiro na escala de 1 a 99 antes de exibi-lo.
+- Indicador visual de desenvolvimento restaurado: mostra o OVER atual e a marca do potencial cadastrado, sem simular treinamento ou evolução.
+- Versão, histórico, testes e cache do Service Worker sincronizados.

@@ -144,6 +144,15 @@ export function createPlayerMarketEngine(initialRosters = [], savedState = null)
     }
   }
 
+  // Guarda a ficha-base publicada para recuperar avaliações caso um snapshot antigo
+  // tenha persistido texto de faixa etária no campo numérico de overall/potencial.
+  const canonicalProfiles = new Map();
+  for (const roster of initialRosters) {
+    for (const player of roster?.players ?? []) {
+      if (player?.id && !canonicalProfiles.has(player.id)) canonicalProfiles.set(player.id, clone(player));
+    }
+  }
+
   // Uma carreira pode reconstruir seu próprio mundo sem consultar novamente os elencos globais.
   if (savedState?.version === 1 && Array.isArray(savedState.players) && Array.isArray(savedState.clubs)) {
     players.clear();
@@ -155,8 +164,21 @@ export function createPlayerMarketEngine(initialRosters = [], savedState = null)
     }
     for (const item of savedState.players) {
       if (!item || typeof item.player?.id !== "string") continue;
+      const restoredPlayer = clone(item.player);
+      const canonical = canonicalProfiles.get(item.player.id);
+      const validRating = value => Number.isInteger(value) && value >= 1 && value <= 99;
+      if (canonical) {
+        if (!validRating(restoredPlayer.overall) && validRating(canonical.overall)) {
+          restoredPlayer.overall = canonical.overall;
+          if (canonical.attributes) restoredPlayer.attributes = clone(canonical.attributes);
+          for (const key of ["ratingConfidence", "ratingSource", "ratingBasis", "ratingAssessment"]) {
+            if (canonical[key] !== undefined) restoredPlayer[key] = clone(canonical[key]);
+          }
+        }
+        if (!validRating(restoredPlayer.potential) && validRating(canonical.potential)) restoredPlayer.potential = canonical.potential;
+      }
       players.set(item.player.id, {
-        player: clone(item.player),
+        player: restoredPlayer,
         ownershipClubId: item.ownershipClubId ?? null,
         currentClubId: item.currentClubId ?? null,
         destinationClubId: item.destinationClubId ?? null,
