@@ -148,3 +148,13 @@
 - Tiros de meta após finalizações para fora e pênaltis desperdiçados passam a iniciar na região da pequena área, com o goleiro como responsável pela reposição.
 - Reposições de tiro de meta continuam registrando a paralisação oficial e podem efetivar substituições pendentes.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.40.0] — 2026-12-20
+
+### Adicionado
+- Faltas podem gerar advertência por cartão amarelo ou expulsão direta em infração grave simulada.
+- O segundo cartão amarelo para o mesmo atleta resulta em expulsão.
+- Jogadores expulsos são retirados de campo, registrados no histórico disciplinar da equipe e não podem ser substituídos.
+- Estatísticas da partida passam a contabilizar faltas, cartões amarelos e vermelhos, exibidas no painel do intervalo.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

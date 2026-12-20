@@ -115,3 +115,14 @@ test("substituição efetivada possui notificação de acontecimento importante"
   const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
   assert.match(source, /substitution: \["SUBSTITUIÇÃO!"/);
 });
+
+
+test("tela de estatísticas do intervalo inclui faltas e cartões", () => {
+  const match = { id: "discipline-stats-view" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
+  for (const key of ["fouls", "yellowCards", "redCards"]) {
+    assert.match(html, new RegExp('data-live-stat="home\\.' + key + '"'));
+    assert.match(html, new RegExp('data-live-stat="away\\.' + key + '"'));
+  }
+});

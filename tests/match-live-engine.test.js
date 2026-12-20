@@ -512,3 +512,38 @@ test("após gol em jogada, a saída adversária começa no meio-campo", () => {
   }
   assert.ok(found, "a amostra determinística deve produzir ao menos um gol em jogada");
 });
+
+
+test("faltas podem gerar cartão amarelo e atualizam as estatísticas disciplinares", () => {
+  let verified = false;
+  for (let seed = 1; seed <= 90 && !verified; seed++) {
+    const engine = createLiveMatch({ match: { id: "yellow-card-" + seed }, homeTeam: { id: "home", name: "Mandante", players: squad("h" + seed) }, awayTeam: { id: "away", name: "Visitante", players: squad("a" + seed) }, seed });
+    const state = finishMatch(engine);
+    const card = state.events.find(event => event.type === "yellow-card");
+    if (!card) continue;
+    const team = state.teams.find(item => item.id === card.teamId);
+    const player = team.players.find(item => item.id === card.playerId) ?? team.sentOff.find(item => item.id === card.playerId);
+    assert.ok(player.yellowCards >= 1);
+    assert.ok(state.stats[team.side].yellowCards >= 1);
+    verified = true;
+  }
+  assert.ok(verified, "a amostra determinística deve gerar ao menos uma advertência");
+});
+
+test("expulsão retira o atleta do campo sem contabilizar substituição", () => {
+  let verified = false;
+  for (let seed = 1; seed <= 160 && !verified; seed++) {
+    const engine = createLiveMatch({ match: { id: "red-card-" + seed }, homeTeam: { id: "home", name: "Mandante", players: squad("h" + seed) }, awayTeam: { id: "away", name: "Visitante", players: squad("a" + seed) }, seed });
+    const state = finishMatch(engine);
+    const card = state.events.find(event => event.type === "red-card");
+    if (!card) continue;
+    const team = state.teams.find(item => item.id === card.teamId);
+    assert.equal(team.players.some(player => player.id === card.playerId), false);
+    assert.ok(team.sentOff.some(player => player.id === card.playerId));
+    assert.equal(team.players.length, 10);
+    assert.equal(team.substitutionsUsed, 0);
+    assert.equal(state.stats[team.side].redCards, 1);
+    verified = true;
+  }
+  assert.ok(verified, "a amostra determinística deve produzir uma expulsão");
+});

@@ -37,7 +37,7 @@ function buildTeam(team, preparation, side) {
       shirtNumber: player.shirtNumber ?? null,
       position: String(player.position ?? positions[index]),
       overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60,
-      stamina: 100,
+      stamina: 100, yellowCards: 0,
       side, role: key, x, y, targetX: x, targetY: y, baseX: x, baseY: y, direction
     };
   });
@@ -45,12 +45,12 @@ function buildTeam(team, preparation, side) {
   const bench = team.players.filter(player => !starterIds.has(String(player.id))).map(player => ({
     id: String(player.id), name: player.shirtName || player.popularName || player.displayName || player.name || player.fullName || "Jogador",
     shirtNumber: player.shirtNumber ?? null, position: String(player.position ?? "RES"),
-    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, stamina: 100
+    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, stamina: 100, yellowCards: 0
   }));
-  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
+  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, sentOff: [], substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
 }
 function cloneState(state) {
-  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])], pendingSubstitutions: (team.pendingSubstitutions ?? []).map(item => ({ ...item })) })), events: state.events.map(event => ({ ...event })) };
+  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])], sentOff: (team.sentOff ?? []).map(player => ({ ...player })), pendingSubstitutions: (team.pendingSubstitutions ?? []).map(item => ({ ...item })) })), events: state.events.map(event => ({ ...event })) };
 }
 
 export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
@@ -60,7 +60,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   let state = {
     matchId: String(match.id), status: "playing", half: 1, elapsedSeconds: 0, minute: 0, paused: false,
     possession: home.id, score: { home: 0, away: 0 },
-    stats: { home: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0 }, away: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0 } }, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
+    stats: { home: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0, fouls: 0, yellowCards: 0, redCards: 0 }, away: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0, fouls: 0, yellowCards: 0, redCards: 0 } }, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
     teams: [home, away],
     events: [{ minute: 0, type: "kickoff", teamId: home.id, description: "Bola rolando! " + home.name + " começa com a posse." }]
   };
@@ -103,6 +103,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     if (type === "save") { const attackingTeam = state.teams.find(item => item.id !== team.id); if (attackingTeam) state.stats[attackingTeam.side].shotsOnTarget += 1; }
     if (type === "pass") totals.passes += 1;
     if (type === "tackle") totals.tackles += 1;
+    if (type === "foul") totals.fouls += 1;
+    if (type === "yellow-card") totals.yellowCards += 1;
+    if (type === "red-card") totals.redCards += 1;
     state.events.push({ minute: state.minute, type, teamId: team.id, playerId: player.id, description });
     if (state.events.length > MAX_EVENTS) state.events.shift();
   }
@@ -156,6 +159,26 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   function isPenaltyArea(team, player) {
     const closeToGoal = team.direction > 0 ? player.x >= 790 : player.x <= 210;
     return closeToGoal && player.y >= 130 && player.y <= 510;
+  }
+  function sendOffPlayer(team, player, description) {
+    const index = team.players.findIndex(item => item.id === player.id);
+    if (index < 0) return false;
+    const [dismissed] = team.players.splice(index, 1);
+    team.sentOff.push({ ...dismissed, sentOffMinute: state.minute });
+    team.pendingSubstitutions = (team.pendingSubstitutions ?? []).filter(item => item.outgoingId !== player.id && item.incomingId !== player.id);
+    addEvent("red-card", team, dismissed, description);
+    return true;
+  }
+  function applyDisciplinaryDecision(team, player) {
+    const decision = random();
+    if (decision < 0.025) {
+      sendOffPlayer(team, player, player.name + " é expulso diretamente após uma infração grave.");
+      return;
+    }
+    if (decision >= 0.40) return;
+    player.yellowCards = (player.yellowCards ?? 0) + 1;
+    addEvent("yellow-card", team, player, player.name + " recebe cartão amarelo (" + player.yellowCards + "º aviso).");
+    if (player.yellowCards >= 2) sendOffPlayer(team, player, player.name + " recebe o segundo cartão amarelo e é expulso.");
   }
   function resolvePenalty(attackingTeam, taker) {
     addEvent("penalty", attackingTeam, taker, "Pênalti para " + attackingTeam.name + " após falta dentro da área.");
@@ -241,6 +264,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const foulChance = inPenaltyArea ? 0.38 : 0.22;
       if (random() < foulChance) {
         addEvent("foul", opponent, pressure, pressure.name + " comete falta em " + carrier.name + ".");
+        applyDisciplinaryDecision(opponent, pressure);
         if (inPenaltyArea) {
           resolvePenalty(team, carrier);
         } else {
