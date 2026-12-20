@@ -1,4 +1,4 @@
-import { createMatchPreparation, getFormationPositionSlots, validateMatchPreparation } from "./match-preparation.js";
+import { createMatchPreparation, getFormationPositionSlots, getMatchPreparationFormations, validateMatchPreparation } from "./match-preparation.js";
 
 const FIELD = Object.freeze({ width: 1000, height: 640 });
 const ROLE_X = Object.freeze({ GOL: 70, DEF: 235, MEI: 440, ATA: 665 });
@@ -377,6 +377,33 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     addEvent("substitution", team, replacement, team.name + " substitui " + outgoing.name + " por " + replacement.name + ".");
     return getState();
   }
+  function setFormation(teamId, formation) {
+    if (!["playing", "halftime"].includes(state.status)) throw new Error("A formação só pode ser alterada durante a partida ou no intervalo.");
+    const team = state.teams.find(item => item.id === String(teamId));
+    if (!team) throw new Error("Equipe não encontrada para alterar a formação.");
+    if (!getMatchPreparationFormations().includes(formation)) throw new Error("Formação não disponível.");
+    const positions = getFormationPositionSlots(formation);
+    const counts = {};
+    positions.forEach(position => { const key = role(position); counts[key] = (counts[key] ?? 0) + 1; });
+    const indexes = {};
+    team.players.forEach((player, index) => {
+      const key = role(positions[index]);
+      const lane = indexes[key] ?? 0;
+      indexes[key] = lane + 1;
+      const x = team.side === "home" ? ROLE_X[key] : FIELD.width - ROLE_X[key];
+      const y = lanePositions(counts[key])[lane];
+      player.position = positions[index];
+      player.role = key;
+      player.baseX = x; player.baseY = y;
+      player.targetX = x; player.targetY = y;
+      player.x = x; player.y = y;
+    });
+    team.formation = formation;
+    updateTargets();
+    const coach = team.players.find(player => player.role === "MEI") ?? team.players[0];
+    addEvent("tactic", team, coach, team.name + " altera a formação para " + formation + ".");
+    return getState();
+  }
   function getState() { return cloneState(state); }
   function setPaused(paused) { state.paused = Boolean(paused); return getState(); }
   function setTactics(teamId, changes = {}) {
@@ -390,6 +417,6 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     addEvent("tactic", team, coach, team.name + " altera suas instruções táticas.");
     return getState();
   }
-  return Object.freeze({ advance, getState, setPaused, setTactics, substitute, startSecondHalf, restart });
+  return Object.freeze({ advance, getState, setPaused, setTactics, setFormation, substitute, startSecondHalf, restart });
 }
 export const LIVE_MATCH_FIELD = FIELD;

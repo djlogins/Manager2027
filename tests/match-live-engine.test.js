@@ -303,3 +303,14 @@ test("intervalo pausa aos 45, preserva estatísticas e permite reiniciar a parti
   assert.equal(restarted.teams[0].substitutionsUsed, 0);
   assert.equal(restarted.stats.home.shots, 0);
 });
+
+test("permite trocar a formação durante o intervalo sem perder energia ou substituições", () => {
+  const engine = createFixture();
+  engine.advance(45);
+  const before = engine.getState().teams[0].players.map(player => player.stamina);
+  const changed = engine.setFormation("home", "3-5-2");
+  assert.equal(changed.teams[0].formation, "3-5-2");
+  assert.deepEqual(changed.teams[0].players.map(player => player.stamina), before);
+  assert.equal(changed.teams[0].players.length, 11);
+  assert.throws(() => engine.setFormation("home", "2-2-2"));
+});

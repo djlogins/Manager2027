@@ -397,3 +397,21 @@
 .live-substitution-dialog>[data-live-substitute]{width:100%;margin:0;min-height:48px}
 .live-substitution-note{margin:0}
 @media(max-width:420px){.live-substitution-dialog{padding:14px}.live-substitution-columns{grid-template-columns:1fr}.live-substitution-side{gap:8px}}
+
+/* Intervalo e comandos de gestão da partida */
+.live-halftime-backdrop{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px;background:#020a07e8;backdrop-filter:blur(8px)}
+.live-halftime-backdrop[hidden]{display:none}
+.live-halftime-dialog{display:grid;gap:16px;width:min(100%,480px);max-height:88vh;overflow:auto;padding:22px;border:1px solid #c9f36b55;border-radius:20px;background:linear-gradient(145deg,#173c2d,#0a1b14);box-shadow:0 24px 80px #000b}
+.live-halftime-dialog h3{margin:0;font-size:23px}
+.live-halftime-dialog p:not(.eyebrow){margin:0;color:#a9beb1;font-size:12px;line-height:1.5}
+.live-halftime-score{padding:10px;text-align:center;color:#f3f8f4;font-size:34px;font-weight:900}
+.live-halftime-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.live-halftime-actions button,.live-halftime-dialog>[data-live-halftime-stats-panel] button{min-height:44px;margin:0}
+.live-halftime-dialog>[data-live-halftime-menu]>[data-live-second-half]{width:100%;min-height:50px;margin:0}
+.live-halftime-stats-grid{display:grid;gap:10px}
+.live-halftime-stats-grid span{display:flex;justify-content:space-between;gap:12px;padding:10px;border-radius:9px;background:#ffffff0d;color:#dce9e1;font-size:12px}
+.live-halftime-stats-grid b{color:#c9f36b}
+.live-halftime-stats-grid i{font-style:normal}
+.live-formation-control{display:grid;gap:7px;margin-top:10px;color:#dce9e1;font-size:12px;font-weight:800}
+.live-formation-control select{min-height:44px;padding:8px;border:1px solid #ffffff25;border-radius:9px;background:#10251c;color:#f0f6f2;font:inherit}
+@media(max-width:360px){.live-halftime-dialog{padding:16px}.live-halftime-actions{grid-template-columns:1fr}}

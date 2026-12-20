@@ -55,3 +55,14 @@ test("tela de substituições usa botão e janela modal com energia de titulares
   assert.match(html, /EM CAMPO/);
   assert.match(html, /NO BANCO/);
 });
+
+test("tela ao vivo apresenta o menu do intervalo, estatísticas e formação ajustável", () => {
+  const match = { id: "halftime-view-test" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
+  assert.match(html, /data-live-halftime-modal/);
+  assert.match(html, /data-live-second-half/);
+  assert.match(html, /data-live-halftime-stats/);
+  assert.match(html, /data-live-stat="home\.shots"/);
+  assert.match(html, /data-live-formation/);
+});
