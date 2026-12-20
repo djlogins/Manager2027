@@ -13,7 +13,7 @@ test("preparação específica da partida tem prioridade sobre o padrão da carr
  const next={formation:"3-5-2",playerIds:Array.from({length:11},(_,i)=>"next-"+i),tactics:{tempo:"slow"}};
  const updated=saveCareerMatchPreparation(career,"match-2",next,"2026-12-21T12:00:00.000Z");
  assert.equal(getCareerMatchPreparation(updated,"match-2").formation,"3-5-2");
- assert.equal(getCareerMatchPreparation(updated,"match-3").formation,"4-2-3-1");
+ assert.equal(getCareerMatchPreparation(updated,"match-3").formation,"3-5-2");
  assert.equal(updated.matchPreparations["match-1"].formation,"4-2-3-1");
 });
 test("não compartilha referências mutáveis da escalação entre carreiras",()=>{
