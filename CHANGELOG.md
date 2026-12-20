@@ -207,3 +207,11 @@
 - Consulta de atletas exibe OVER e potencial somente quando cadastrados, sem aplicar evolução fictícia.
 - Processamento confere o resultado, recalcula dados da competição, consulta o elenco e grava um marcador idempotente para impedir processamento duplicado.
 - Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.44.1] — 2026-12-20
+
+### Corrigido
+- Ajustado o teste de resultados da rodada para registrar a simulação com duração oficial de 90 minutos antes de conferir os placares.
+- Indicadores de OVER e potencial não exibem zero artificial quando o cadastro do atleta não contém esses dados.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

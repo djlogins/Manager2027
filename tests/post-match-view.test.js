@@ -7,8 +7,9 @@ function setup() {
   const career={id:"post-match-career",competitionId:"carioca-2027",clubId:"vasco",matchResults:[]};
   const season=createSeasonEngine(career.competitionId,[]);
   const match=season.getAvailableMatches().find(item=>item.home===career.clubId||item.away===career.clubId);
-  const result={homeGoals:2,awayGoals:1,simulation:{stats:{homeShots:8,awayShots:5,homeShotsOnTarget:4,awayShotsOnTarget:2,homePasses:100,awayPasses:90,homeTackles:12,awayTackles:10,homeFouls:7,awayFouls:8,homeYellowCards:1,awayYellowCards:2,homeRedCards:0,awayRedCards:0},events:[{minute:20,type:"goal",playerName:"Atacante",description:"Atacante marcou",teamName:"Vasco"}],matchHighlights:[{minute:20,type:"goal",playerName:"Atacante",description:"Atacante marcou",teamName:"Vasco"}]}};
+  const result={homeGoals:2,awayGoals:1,simulation:{duration:90,stats:{homeShots:8,awayShots:5,homeShotsOnTarget:4,awayShotsOnTarget:2,homePasses:100,awayPasses:90,homeTackles:12,awayTackles:10,homeFouls:7,awayFouls:8,homeYellowCards:1,awayYellowCards:2,homeRedCards:0,awayRedCards:0},events:[{minute:20,type:"goal",playerName:"Atacante",description:"Atacante marcou",teamName:"Vasco"}],matchHighlights:[{minute:20,type:"goal",playerName:"Atacante",description:"Atacante marcou",teamName:"Vasco"}]}};
   const recorded=season.recordMatchResult(match.id,result);
+  assert.equal(recorded.ok,true);
   career.matchResults=recorded.results;
   return {career,match,result,season};
 }
@@ -25,9 +26,9 @@ test("resultados da rodada mostram placares salvos e não inventam resultados fu
 });
 test("desenvolvimento consulta indicadores reais sem aplicar evolução fictícia",()=>{
  const {career,match,result,season}=setup();
- const players=[{id:"p1",name:"Jogador Teste",position:"ATA",overall:72,potential:81}];
+ const players=[{id:"p1",name:"Jogador Teste",position:"ATA",overall:72,potential:81},{id:"p2",name:"Sem potencial",position:"MEI",overall:null,potential:null}];
  const html=renderPostMatchScreen({step:2,match,result,career,competition:{name:"Carioca"},season,players,clubName:"Vasco"});
- assert.match(html,/Jogador Teste/);assert.match(html,/OVER 72/);assert.match(html,/Potencial: 81/);assert.match(html,/Nenhum OVER ou potencial foi modificado/);
+ assert.match(html,/Jogador Teste/);assert.match(html,/OVER 72/);assert.match(html,/Potencial: 81/);assert.match(html,/Sem potencial/);assert.match(html,/Potencial: Não cadastrado/);assert.match(html,/Nenhum OVER ou potencial foi modificado/);
 });
 test("processamento apresenta tarefas reais e começa sem declarar progresso concluído",()=>{
  const {career,match,result,season}=setup();
