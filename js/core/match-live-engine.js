@@ -99,7 +99,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   function addEvent(type, team, player, description) {
     const totals = state.stats[team.side];
     if (type === "shot") totals.shots += 1;
-    if (type === "goal") { totals.shotsOnTarget += 1; totals.goals += 1; }
+    if (type === "goal" || type === "penalty-goal") { totals.shotsOnTarget += 1; totals.goals += 1; }
     if (type === "save") { const attackingTeam = state.teams.find(item => item.id !== team.id); if (attackingTeam) state.stats[attackingTeam.side].shotsOnTarget += 1; }
     if (type === "pass") totals.passes += 1;
     if (type === "tackle") totals.tackles += 1;
@@ -126,6 +126,53 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   }
   function goalkeeper(team) {
     return team.players.find(player => player.role === "GOL") ?? team.players[0];
+  }
+  function nearestFieldPlayer(team, x, y) {
+    const candidates = team.players.filter(player => player.role !== "GOL");
+    return candidates.reduce((best, player) =>
+      Math.hypot(player.x - x, player.y - y) < Math.hypot(best.x - x, best.y - y) ? player : best
+    , candidates[0] ?? goalkeeper(team));
+  }
+  function restartFor(type, team, x, y, description) {
+    const restartX = Math.max(18, Math.min(FIELD.width - 18, x));
+    const restartY = Math.max(18, Math.min(FIELD.height - 18, y));
+    const taker = nearestFieldPlayer(team, restartX, restartY);
+    state.ball.x = restartX; state.ball.y = restartY;
+    setBallOwner(taker, team, 0.48);
+    addEvent(type, team, taker, description);
+    registerStoppage(type);
+    return taker;
+  }
+  function isPenaltyArea(team, player) {
+    const closeToGoal = team.direction > 0 ? player.x >= 790 : player.x <= 210;
+    return closeToGoal && player.y >= 130 && player.y <= 510;
+  }
+  function resolvePenalty(attackingTeam, taker) {
+    addEvent("penalty", attackingTeam, taker, "Pênalti para " + attackingTeam.name + " após falta dentro da área.");
+    registerStoppage("penalty");
+    const defendingTeam = state.teams.find(item => item.id !== attackingTeam.id);
+    const keeper = goalkeeper(defendingTeam);
+    const activeTaker = attackingTeam.players.find(player => player.id === taker.id) ?? nearestFieldPlayer(attackingTeam, taker.x, taker.y);
+    addEvent("shot", attackingTeam, activeTaker, activeTaker.name + " parte para a cobrança de pênalti.");
+    const conversionChance = Math.max(0.58, Math.min(0.86, 0.74 + (activeTaker.overall - keeper.overall) * 0.008));
+    if (random() < conversionChance) {
+      state.score[attackingTeam.side] += 1;
+      const restart = defendingTeam.players.find(player => player.role === "MEI") ?? nearestFieldPlayer(defendingTeam, FIELD.width / 2, FIELD.height / 2);
+      state.ball.x = FIELD.width / 2; state.ball.y = FIELD.height / 2;
+      setBallOwner(restart, defendingTeam, 0.75);
+      addEvent("penalty-goal", attackingTeam, activeTaker, "Pênalti convertido por " + activeTaker.name + "! Gol para " + attackingTeam.name + ".");
+      addEvent("kickoff", defendingTeam, restart, defendingTeam.name + " reinicia a partida no meio-campo.");
+      registerStoppage("kickoff");
+    } else if (random() < 0.62) {
+      setBallOwner(keeper, defendingTeam, 0.62);
+      addEvent("save", defendingTeam, keeper, keeper.name + " defende a cobrança de pênalti.");
+      addEvent("penalty-missed", attackingTeam, activeTaker, "Pênalti defendido por " + keeper.name + ".");
+    } else {
+      setBallOwner(keeper, defendingTeam, 0.72);
+      addEvent("penalty-missed", attackingTeam, activeTaker, "Pênalti desperdiçado por " + activeTaker.name + ".");
+      addEvent("goal-kick", defendingTeam, keeper, defendingTeam.name + " repõe a bola com tiro de meta após a cobrança para fora.");
+      registerStoppage("goal-kick");
+    }
   }
   function performBallAction() {
     const current = findPlayer(state.ball.ownerId);
@@ -160,6 +207,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           addEvent("goal", team, carrier, "GOOOOL! " + carrier.name + " marca para " + team.name + "!");
           addEvent("kickoff", opponent, restart, opponent.name + " reinicia a partida no meio-campo.");
           registerStoppage("kickoff");
+        } else if (random() < 0.22) {
+          const cornerY = random() < 0.5 ? 18 : FIELD.height - 18;
+          restartFor("corner", team, team.direction > 0 ? FIELD.width - 18 : 18, cornerY, keeper.name + " espalma a finalização para escanteio. Escanteio para " + team.name + ".");
         } else {
           setBallOwner(keeper, opponent, 0.82);
           addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
@@ -186,13 +236,32 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
         addEvent("dribble", team, carrier, carrier.name + " dribla o marcador e avança.");
       } else {
-        setBallOwner(pressure, opponent, 0.48);
-        addEvent("tackle", opponent, pressure, pressure.name + " desarma " + carrier.name + ".");
+        const inPenaltyArea = isPenaltyArea(team, carrier);
+        const foulChance = inPenaltyArea ? 0.30 : Math.min(0.16, 0.10 + (opponent.tactics?.pressing === "high" ? 0.035 : 0));
+        if (random() < foulChance) {
+          addEvent("foul", opponent, pressure, pressure.name + " comete falta em " + carrier.name + ".");
+          if (inPenaltyArea) {
+            resolvePenalty(team, carrier);
+          } else {
+            restartFor("free-kick", team, carrier.x, carrier.y, "Tiro livre para " + team.name + " após falta de " + pressure.name + " em " + carrier.name + ".");
+          }
+        } else {
+          setBallOwner(pressure, opponent, 0.48);
+          addEvent("tackle", opponent, pressure, pressure.name + " desarma " + carrier.name + ".");
+        }
       }
       nextActionAt += actionDelay(team, 2.8, 2.1);
       return;
     }
     const next = chooseNextOwner(team, carrier);
+    const nearTouchline = next.y < 210 || next.y > FIELD.height - 210;
+    if (nearTouchline && random() < 0.28) {
+      const restartTeam = opponent;
+      const restartY = next.y < FIELD.height / 2 ? 18 : FIELD.height - 18;
+      restartFor("throw-in", restartTeam, next.x, restartY, "A bola sai pela linha lateral. Arremesso lateral para " + restartTeam.name + ".");
+      nextActionAt += actionDelay(team, 2.8, 2.1);
+      return;
+    }
     const receiverPressure = nearestOpponent(team, next.x, next.y);
     const interceptionChance = Math.max(0.06, Math.min(0.34, 0.1 + (receiverPressure ? (125 - Math.hypot(receiverPressure.x - next.x, receiverPressure.y - next.y)) / 500 : 0)));
     if (random() < interceptionChance) {

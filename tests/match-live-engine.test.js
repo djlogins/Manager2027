@@ -463,3 +463,62 @@ test("paralisações geradas pela partida efetivam substituições pendentes e c
   }
   assert.ok(verified, "uma paralisação real gerada pelo motor deve efetivar a troca pendente");
 });
+
+
+test("motor gera laterais, faltas com tiro livre, escanteios e pênaltis a partir das jogadas", () => {
+  const found = new Set();
+  for (let seed = 1; seed <= 900 && found.size < 4; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "restarts-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players: squad("h", 76) },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a", 70) },
+      seed
+    });
+    engine.advance(45);
+    engine.startSecondHalf();
+    const state = engine.advance(45);
+    for (const event of state.events) if (["throw-in", "free-kick", "corner", "penalty"].includes(event.type)) found.add(event.type);
+  }
+  for (const type of ["throw-in", "free-kick", "corner", "penalty"]) assert.ok(found.has(type), "o motor deve gerar a reposição " + type + " em jogadas simuladas");
+});
+
+test("gol de pênalti atualiza placar e estatísticas de gols", () => {
+  let converted = null;
+  for (let seed = 1; seed <= 900 && !converted; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "penalty-score-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players: squad("h", 90) },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a", 50) },
+      seed
+    });
+    engine.advance(45); engine.startSecondHalf();
+    const state = engine.advance(45);
+    if (state.events.some(event => event.type === "penalty-goal")) converted = state;
+  }
+  assert.ok(converted, "a amostra determinística deve conter ao menos um pênalti convertido");
+  assert.ok(converted.score.home + converted.score.away > 0);
+  assert.ok(converted.stats.home.goals + converted.stats.away.goals > 0);
+});
+
+
+test("paralisações geradas pela partida efetivam substituições pendentes e contam uma janela", () => {
+  let verified = false;
+  for (let seed = 1; seed <= 120; seed++) {
+    const players = [...squad("h"), { id: "h-restart-sub", name: "Reserva de teste", position: "ATA" }];
+    const engine = createLiveMatch({
+      match: { id: "auto-stoppage-sub-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a") },
+      seed
+    });
+    const starter = engine.getState().teams[0].players[10];
+    engine.queueSubstitution("home", starter.id, "h-restart-sub");
+    const state = engine.advance(45);
+    if (state.teams[0].substitutionWindowsUsed > 0) {
+      assert.equal(state.teams[0].substitutionsUsed, 1);
+      assert.equal(state.teams[0].pendingSubstitutions.length, 0);
+      verified = true; break;
+    }
+  }
+  assert.ok(verified, "uma paralisação real gerada pelo motor deve efetivar a troca pendente");
+});

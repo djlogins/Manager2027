@@ -113,3 +113,12 @@
 - Cada reposição gerada pelo motor aciona o registro de paralisação oficial e pode efetivar substituições pendentes.
 - Avisos destacados no campo para tiros livres e escanteios.
 - Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.1] — 2026-12-20
+
+### Corrigido
+- Conectados ao motor os eventos de arremesso lateral, tiro livre, escanteio e pênalti, com reposições e posse coerentes.
+- Ajustada a área de pênalti ao campo de jogo em escala, para reconhecer faltas dentro da área.
+- Avisos visuais para escanteios e tiros livres e estatísticas de gols de pênalti sincronizadas.
+- Versão, histórico, cache e testes sincronizados.

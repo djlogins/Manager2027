@@ -248,6 +248,8 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     const definitions = {
       goal: ["GOL!", event.description],
       substitution: ["SUBSTITUIÇÃO!", event.description],
+      "free-kick": ["FALTA / TIRO LIVRE", event.description],
+      corner: ["ESCANTEIO!", event.description],
       post: ["NA TRAVE!", event.description],
       "yellow-card": ["CARTÃO AMARELO", event.description],
       "red-card": ["CARTÃO VERMELHO", event.description],
