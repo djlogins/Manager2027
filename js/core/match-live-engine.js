@@ -41,10 +41,16 @@ function buildTeam(team, preparation, side) {
       side, role: key, x, y, targetX: x, targetY: y, baseX: x, baseY: y, direction
     };
   });
-  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players };
+  const starterIds = new Set(players.map(player => player.id));
+  const bench = team.players.filter(player => !starterIds.has(String(player.id))).map(player => ({
+    id: String(player.id), name: player.shirtName || player.popularName || player.displayName || player.name || player.fullName || "Jogador",
+    shirtNumber: player.shirtNumber ?? null, position: String(player.position ?? "RES"),
+    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, stamina: 100
+  }));
+  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, substitutionsUsed: 0, substitutedOut: [] };
 }
 function cloneState(state) {
-  return { ...state, score: { ...state.score }, ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })) })), events: state.events.map(event => ({ ...event })) };
+  return { ...state, score: { ...state.score }, ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])] })), events: state.events.map(event => ({ ...event })) };
 }
 
 export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
@@ -327,6 +333,29 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     }
     return getState();
   }
+  function substitute(teamId, outgoingId, incomingId) {
+    if (state.status !== "playing") throw new Error("As substituições só podem ocorrer durante a partida.");
+    const team = state.teams.find(item => item.id === String(teamId));
+    if (!team) throw new Error("Equipe não encontrada.");
+    if (team.substitutionsUsed >= 5) throw new Error("Limite de cinco substituições atingido.");
+    const outgoingIndex = team.players.findIndex(player => player.id === String(outgoingId));
+    const incomingIndex = team.bench.findIndex(player => player.id === String(incomingId));
+    if (outgoingIndex < 0 || incomingIndex < 0) throw new Error("Selecione um titular em campo e um reserva disponível.");
+    const outgoing = team.players[outgoingIndex], incoming = team.bench[incomingIndex];
+    const replacement = { ...incoming, side: team.side, direction: team.direction, role: outgoing.role, position: outgoing.position,
+      x: outgoing.x, y: outgoing.y, targetX: outgoing.targetX, targetY: outgoing.targetY, baseX: outgoing.baseX, baseY: outgoing.baseY,
+      stamina: Math.max(70, Number(incoming.stamina ?? 100)) };
+    if (state.ball.ownerId === outgoing.id) {
+      const receiver = team.players.find(player => player.id !== outgoing.id && player.role !== "GOL");
+      if (receiver) { state.ball.ownerId = receiver.id; state.possession = team.id; state.ball.flight = null; state.ball.x = receiver.x; state.ball.y = receiver.y; }
+    }
+    team.players.splice(outgoingIndex, 1, replacement);
+    team.bench.splice(incomingIndex, 1);
+    team.substitutedOut.push(outgoing.id);
+    team.substitutionsUsed += 1;
+    addEvent("substitution", team, replacement, team.name + " substitui " + outgoing.name + " por " + replacement.name + ".");
+    return getState();
+  }
   function getState() { return cloneState(state); }
   function setPaused(paused) { state.paused = Boolean(paused); return getState(); }
   function setTactics(teamId, changes = {}) {
@@ -339,6 +368,6 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     addEvent("tactic", team, coach, team.name + " altera suas instruções táticas.");
     return getState();
   }
-  return Object.freeze({ advance, getState, setPaused, setTactics });
+  return Object.freeze({ advance, getState, setPaused, setTactics, substitute });
 }
 export const LIVE_MATCH_FIELD = FIELD;

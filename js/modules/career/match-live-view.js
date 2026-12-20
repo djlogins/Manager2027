@@ -17,6 +17,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
   const staminaPanel = managedTeam ? '<section class="live-stamina-panel"><div class="live-stamina-heading"><div><p class="eyebrow">DESEMPENHO FÍSICO</p><h3>Condição dos jogadores</h3></div><small>ENERGIA</small></div><div class="live-stamina-list">' + managedTeam.players.map(player => '<div class="live-stamina-row" data-live-stamina-row="' + esc(player.id) + '"><div class="live-stamina-player"><strong>' + esc(player.shirtNumber ?? "•") + '</strong><span>' + esc(player.name) + '</span><small>' + esc(player.position) + '</small></div><div class="live-stamina-meter"><span data-live-stamina-fill="' + esc(player.id) + '" style="width:' + Math.round(player.stamina ?? 100) + '%"></span></div><b data-live-stamina-value="' + esc(player.id) + '">' + Math.round(player.stamina ?? 100) + '%</b></div>').join("") + '</div><p>O desgaste é individual. Ritmo acelerado, mentalidade ofensiva e pressão alta aumentam o consumo; jogadores cansados se movimentam e pressionam com menos intensidade.</p></section>' : "";
   const tacticsPanel = managedTeam ? '<section class="live-tactics-panel"><div><p class="eyebrow">COMANDO DO TREINADOR</p><h3>Instruções táticas</h3><p>Altere o comportamento da sua equipe durante a partida. Pressão alta aumenta o desgaste; posse aproxima os apoios; jogo direto acelera as transições.</p></div><div class="live-tactics-grid">' + Object.entries(tacticOptions).map(([key, options]) => '<label>' + tacticLabels[key] + '<select data-live-tactic="' + key + '">' + options.map(([value,label]) => '<option value="' + value + '"' + ((managedTeam.tactics?.[key] ?? (key === "pressing" ? "medium" : key === "tempo" ? "normal" : "balanced")) === value ? " selected" : "") + '>' + label + '</option>').join("") + '</select></label>').join("") + '</div><small data-live-tactics-feedback>As instruções são aplicadas imediatamente.</small></section>' : "";
   const players = state.teams.flatMap(team => team.players);
+  const substitutionPanel = managedTeam ? '<section class="live-substitution-panel"><p class="eyebrow">BANCO DE RESERVAS</p><h3>Substituições</h3><div class="live-substitution-fields"><label>Sair<select data-live-sub-out>' + managedTeam.players.map(player => '<option value="' + esc(player.id) + '">' + esc(player.shirtNumber ?? "•") + ' • ' + esc(player.name) + '</option>').join("") + '</select></label><label>Entrar<select data-live-sub-in>' + (managedTeam.bench ?? []).map(player => '<option value="' + esc(player.id) + '">' + esc(player.shirtNumber ?? "•") + ' • ' + esc(player.name) + '</option>').join("") + '</select></label></div><button type="button" class="primary-button" data-live-substitute ' + (!(managedTeam.bench ?? []).length ? "disabled" : "") + '>CONFIRMAR SUBSTITUIÇÃO</button><small data-live-sub-feedback>Substituições utilizadas: 0/5.</small></section>' : "";
   const markers = players.map(player => {
     const color = player.side === "home" ? "live-player-home" : "live-player-away";
     return '<g class="live-player-marker"><circle class="' + color + '" data-live-player="' + esc(player.id) + '" cx="' + player.x + '" cy="' + player.y + '" r="17"><title>' + esc(player.name) + '</title></circle><text class="live-player-number" data-live-label="' + esc(player.id) + '" x="' + player.x + '" y="' + (player.y + 4) + '">' + esc(player.shirtNumber ?? "•") + '</text></g>';
@@ -28,10 +29,11 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     '<div class="live-match-clock"><span>RELÓGIO DA PARTIDA</span><strong data-live-clock>0\'</strong><small data-live-possession>Posse: ' + esc(state.teams[0].name) + '</small></div>' +
     '<div class="live-pitch-wrap"><svg class="live-pitch" viewBox="0 0 ' + LIVE_MATCH_FIELD.width + ' ' + LIVE_MATCH_FIELD.height + '" role="img" aria-label="Campo de futebol com os 22 jogadores em movimento">' +
     '<rect x="12" y="12" width="976" height="616" rx="8" class="live-pitch-grass"/><path class="live-pitch-lines" d="M12 12H988V628H12Z M12 210H150V430H12 M12 255H70V385H12 M988 210H850V430H988 M988 255H930V385H988"/><circle class="live-pitch-lines" cx="500" cy="320" r="92"/><circle class="live-pitch-center" cx="500" cy="320" r="5"/>' +
-    markers + '<g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg></div>' +
+    ' <g data-live-player-layer>' + markers + '</g><g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg></div>' +
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
     tacticsPanel +
     staminaPanel +
+    substitutionPanel +
     '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
     '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas, gols e comandos táticos do treinador. O registro oficial do resultado será integrado à carreira em uma próxima etapa.</p>' +
@@ -55,6 +57,50 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   const tacticsPanel = root.querySelector(".live-tactics-panel");
   const tacticsFeedback = root.querySelector("[data-live-tactics-feedback]");
   const staminaRows = [...root.querySelectorAll("[data-live-stamina-row]")];
+  const subOut = root.querySelector("[data-live-sub-out]");
+  const subIn = root.querySelector("[data-live-sub-in]");
+  const subButton = root.querySelector("[data-live-substitute]");
+  const subFeedback = root.querySelector("[data-live-sub-feedback]");
+  const playerLayer = root.querySelector("[data-live-player-layer]");
+  let markerSignature = playerNodes.map(node => node.getAttribute("data-live-player")).join("|");
+  function syncSubs(state) {
+    const team = state.teams.find(item => item.id === managedTeamId);
+    if (!team || !subOut || !subIn) return;
+    const oldOut = subOut.value, oldIn = subIn.value;
+    subOut.replaceChildren(...team.players.map(player => new Option((player.shirtNumber ?? "•") + " • " + player.name, player.id)));
+    subIn.replaceChildren(...team.bench.map(player => new Option((player.shirtNumber ?? "•") + " • " + player.name, player.id)));
+    if (team.players.some(player => player.id === oldOut)) subOut.value = oldOut;
+    if (team.bench.some(player => player.id === oldIn)) subIn.value = oldIn;
+    if (subButton) subButton.disabled = !team.bench.length || team.substitutionsUsed >= 5 || state.status !== "playing";
+    if (subFeedback) subFeedback.textContent = "Substituições utilizadas: " + team.substitutionsUsed + "/5.";
+  }
+  function onSubstitute() {
+    if (!managedTeamId || !subOut?.value || !subIn?.value) return;
+    try { update(engine.substitute(managedTeamId, subOut.value, subIn.value)); }
+    catch (error) { if (subFeedback) subFeedback.textContent = error.message; }
+  }
+  function rebuildMarkers(state) {
+    if (!playerLayer) return;
+    const ids = state.teams.flatMap(team => team.players).map(player => player.id).join("|");
+    if (ids === markerSignature) return;
+    markerSignature = ids;
+    playerLayer.replaceChildren();
+    for (const team of state.teams) for (const player of team.players) {
+      const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      group.setAttribute("class", "live-player-marker");
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("class", player.side === "home" ? "live-player-home" : "live-player-away");
+      circle.setAttribute("data-live-player", player.id); circle.setAttribute("r", "17");
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("class", "live-player-number"); label.setAttribute("data-live-label", player.id);
+      label.textContent = player.shirtNumber ?? "•";
+      group.append(circle, label); playerLayer.append(group);
+    }
+    playerNodes.splice(0, playerNodes.length, ...playerLayer.querySelectorAll("[data-live-player]"));
+    labelNodes.splice(0, labelNodes.length, ...playerLayer.querySelectorAll("[data-live-label]"));
+  }
+  subButton?.addEventListener("click", onSubstitute);
+  syncSubs(engine.getState());
   function onTacticsChange(event) {
     const select = event.target.closest?.("[data-live-tactic]");
     if (!select || !managedTeamId) return;
@@ -77,6 +123,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
       pauseButton.disabled = state.status === "finished";
       pauseButton.hidden = state.status === "finished";
     }
+    rebuildMarkers(state);
     const byId = new Map(state.teams.flatMap(team => team.players).map(player => [player.id, player]));
     for (const node of playerNodes) {
       const player = byId.get(node.getAttribute("data-live-player"));
@@ -87,6 +134,14 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
       if (player) { node.setAttribute("x", player.x.toFixed(1)); node.setAttribute("y", (player.y + 4).toFixed(1)); }
     }
     if (ball) ball.setAttribute("transform", "translate(" + state.ball.x.toFixed(1) + " " + state.ball.y.toFixed(1) + ")");
+    const managed = state.teams.find(team => team.id === managedTeamId);
+    if (managed) {
+      const list = root.querySelector(".live-stamina-list");
+      if (list && staminaRows.map(row => row.getAttribute("data-live-stamina-row")).join("|") !== managed.players.map(player => player.id).join("|")) {
+        list.innerHTML = managed.players.map(player => '<div class="live-stamina-row" data-live-stamina-row="' + esc(player.id) + '"><div class="live-stamina-player"><strong>' + esc(player.shirtNumber ?? "•") + '</strong><span>' + esc(player.name) + '</span><small>' + esc(player.position) + '</small></div><div class="live-stamina-meter"><span data-live-stamina-fill></span></div><b data-live-stamina-value></b></div>').join("");
+        staminaRows.splice(0, staminaRows.length, ...list.querySelectorAll("[data-live-stamina-row]"));
+      }
+    }
     for (const row of staminaRows) {
       const id = row.getAttribute("data-live-stamina-row");
       const player = byId.get(id);
@@ -98,6 +153,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
       if (fill) { fill.style.width = value + "%"; fill.dataset.level = level; }
       if (label) { label.textContent = value + "%"; label.dataset.level = level; }
     }
+    if (managed) syncSubs(state);
     const latest = state.events.slice(-6);
     const eventKey = latest.map(item => item.minute + ":" + item.type + ":" + item.description).join("|");
     if (eventList && eventKey !== lastEventKey) {
@@ -125,6 +181,6 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   frame = requestAnimationFrame(loop);
   return {
     togglePause() { const state = engine.getState(); update(engine.setPaused(!state.paused)); },
-    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); if (frame) cancelAnimationFrame(frame); }
+    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); subButton?.removeEventListener("click", onSubstitute); if (frame) cancelAnimationFrame(frame); }
   };
 }
