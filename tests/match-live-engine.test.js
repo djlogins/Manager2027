@@ -23,6 +23,29 @@ test("respeita a escalação e formação preparadas", () => {
   const engine = createLiveMatch({ match: { id: "fixture-2" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("a") }, homePreparation: { formation: "3-5-2", playerIds: players.map(player => player.id) } });
   assert.equal(engine.getState().teams[0].formation, "3-5-2");
 });
+test("preserva exatamente os 11 titulares escolhidos pelo treinador, mesmo fora das posições naturais", () => {
+  const players = squad("h");
+  const chosenIds = players.map(player => player.id);
+  [chosenIds[1], chosenIds[5]] = [chosenIds[5], chosenIds[1]];
+  [chosenIds[8], chosenIds[10]] = [chosenIds[10], chosenIds[8]];
+  const preparation = {
+    formation: "4-3-3",
+    playerIds: chosenIds,
+    tactics: { mentality: "attacking", pressing: "high", style: "direct", tempo: "fast", defensiveLine: "high" },
+    confirmedAt: "2026-12-20T12:00:00.000Z"
+  };
+  const engine = createLiveMatch({
+    match: { id: "saved-lineup-test" },
+    homeTeam: { id: "home", players: [...players, { id: "h-reserve", name: "Reserva", position: "ATA", overall: 65 }] },
+    awayTeam: { id: "away", players: squad("a") },
+    homePreparation: preparation
+  });
+  const home = engine.getState().teams[0];
+  assert.deepEqual(home.players.map(player => player.id), chosenIds);
+  assert.equal(home.formation, "4-3-3");
+  assert.deepEqual(home.tactics, preparation.tactics);
+  assert.deepEqual(home.bench.map(player => player.id), ["h-reserve"]);
+});
 test("movimenta jogadores e mantém a posse vinculada a um jogador", () => {
   const engine = createFixture(), before = engine.getState(), after = engine.advance(25);
   assert.notDeepEqual(after.teams[0].players.map(player => [player.x, player.y]), before.teams[0].players.map(player => [player.x, player.y]));

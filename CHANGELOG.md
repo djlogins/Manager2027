@@ -222,3 +222,12 @@
 ### Corrigido
 - Ajustada a expectativa do teste da classificação para considerar os títulos de grupos exibidos em caixa alta na interface.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.3] — 2026-12-20
+
+### Corrigido
+- O motor da partida ao vivo passa a respeitar exatamente os 11 jogadores confirmados no pré-jogo, sem refazer a seleção por posição natural e substituir escolhas do treinador.
+- Formação e instruções táticas confirmadas são preservadas; a sugestão automática continua sendo usada somente quando nenhuma escalação foi fornecida.
+- Acrescentado teste de integração que troca jogadores entre setores, confirma os titulares, a formação, as táticas e o banco de reservas.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

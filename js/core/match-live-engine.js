@@ -18,7 +18,16 @@ function lanePositions(count) {
 }
 function buildTeam(team, preparation, side) {
   if (!team?.id || !Array.isArray(team.players)) throw new Error("Cada equipe precisa de identificação e elenco.");
-  const prep = createMatchPreparation({ players: team.players, formation: preparation?.formation ?? "4-3-3", playerIds: preparation?.playerIds, tactics: preparation?.tactics });
+  const suggested = createMatchPreparation({ players: team.players, formation: preparation?.formation ?? "4-3-3", tactics: preparation?.tactics });
+  // A escalação confirmada é uma decisão do treinador: não reordenar por posição natural.
+  const prep = preparation
+    ? {
+        ...suggested,
+        formation: preparation.formation ?? suggested.formation,
+        playerIds: Array.isArray(preparation.playerIds) ? [...preparation.playerIds] : [],
+        tactics: { ...suggested.tactics, ...(preparation.tactics ?? {}) }
+      }
+    : suggested;
   const validation = validateMatchPreparation(prep, team.players);
   if (!validation.ok) throw new Error("Elenco insuficiente para montar os 11 titulares: " + validation.message);
   const positions = getFormationPositionSlots(prep.formation);
