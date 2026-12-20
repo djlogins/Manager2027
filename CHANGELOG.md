@@ -131,3 +131,11 @@
 - Testes passam a acompanhar os eventos ao longo da partida, incluindo gols de pênalti e o histórico limitado exibido no jogo.
 - Contagem de gols inclui cobranças de pênalti convertidas.
 - Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.3] — 2026-12-20
+
+### Corrigido
+- Ajustada a validação do placar para comparar gols com as estatísticas acumuladas da partida, sem depender do histórico visual limitado aos últimos acontecimentos.
+- Teste de descrição distingue gols em jogada e pênaltis convertidos.
+- Versão, histórico, cache e testes sincronizados.

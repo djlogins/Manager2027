@@ -131,11 +131,9 @@ test("placar registra gols e corresponde aos eventos de gol", () => {
   }
   assert.ok(found, "ao menos uma partida determinística de teste deve registrar gol");
   const goals = found.events.filter(event => event.type === "goal" || event.type === "penalty-goal");
-  const homeGoals = goals.filter(event => event.teamId === "home").length;
-  const awayGoals = goals.filter(event => event.teamId === "away").length;
-  assert.equal(found.score.home, homeGoals);
-  assert.equal(found.score.away, awayGoals);
-  assert.ok(goals.every(event => event.description.includes("GOOOOL!")));
+  assert.equal(found.score.home, found.stats.home.goals);
+  assert.equal(found.score.away, found.stats.away.goals);
+  assert.ok(goals.every(event => event.type === "penalty-goal" ? event.description.includes("Pênalti convertido") : event.description.includes("GOOOOL!")));
 });
 
 test("partidas com elencos equilibrados produzem finalizações e gols em uma amostra de jogos", () => {
