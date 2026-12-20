@@ -273,7 +273,7 @@ test("reserva mantém 100% no banco e entra sem penalidade artificial de energia
   });
   const before = engine.getState().teams[0];
   assert.equal(before.bench[0].stamina, 100);
-  const after = engine.substitute("home", "h-9", "h-reserve").teams[0];
+  const after = engine.substitute("home", "bench-9", "h-reserve").teams[0];
   assert.equal(after.players.find(player => player.id === "h-reserve").stamina, 100);
   assert.equal(after.bench.length, 0);
 });
