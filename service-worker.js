@@ -1,10 +1,10 @@
 const CACHE_PREFIX = "manager2027-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v90`;
+const CACHE_NAME = `${CACHE_PREFIX}v91`;
 const APP_SHELL = [
   "./","./index.html","./css/global.css","./js/core/app.js","./js/core/registry.js",
   "./js/core/events.js","./js/core/game-state.js","./js/core/diagnostics.js",
   "./js/modules/system-health/module.js","./js/modules/navigation/module.js","./js/modules/career/module.js","./js/modules/clubs/module.js",
-  "./js/core/career-storage.js","./js/core/career-time.js","./js/core/career-selection.js","./js/core/match-engine.js","./js/core/match-simulation.js","./js/core/match-lineup.js","./js/core/match-preparation.js","./js/core/match-availability.js","./js/core/match-live-engine.js","./js/core/match-live-result.js","./js/core/live-match-finalization.js","./js/modules/career/match-view.js","./js/modules/career/match-live-view.js","./js/core/season-engine.js","./js/core/calendar-engine.js","./js/core/competition-progress.js","./js/core/national-qualification.js","./js/core/roster-engine.js","./js/core/player-attributes.js",
+  "./js/core/career-storage.js","./js/core/career-time.js","./js/core/career-selection.js","./js/core/match-engine.js","./js/core/match-simulation.js","./js/core/match-lineup.js","./js/core/match-preparation.js","./js/core/match-availability.js","./js/core/match-live-engine.js","./js/core/match-live-result.js","./js/core/live-match-finalization.js","./js/modules/career/match-view.js","./js/modules/career/match-live-view.js","./js/modules/career/post-match-view.js","./js/core/season-engine.js","./js/core/calendar-engine.js","./js/core/competition-progress.js","./js/core/national-qualification.js","./js/core/roster-engine.js","./js/core/player-attributes.js",
   "./js/data/clubs.js","./js/data/football-geography.js","./js/data/rosters/vasco.js","./js/data/rosters/flamengo.js","./js/data/rosters/botafogo.js","./js/data/rosters/fluminense.js","./js/data/rosters/americano.js","./js/data/rosters/bangu.js","./js/data/rosters/volta-redonda.js","./js/data/rosters/nova-iguacu.js","./js/data/rosters/madureira.js","./js/data/rosters/boavista.js","./js/data/rosters/portuguesa-rj.js","./js/data/rosters/sampaio-correa-rj.js","./js/data/competitions.js","./js/data/competition-rules.js","./js/data/fixtures-2027.js",
   "./manifest.webmanifest","./icons/manager2027.svg","./assets/player-portraits.svg"
 ];

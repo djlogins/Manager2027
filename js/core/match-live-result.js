@@ -21,6 +21,6 @@ export function createLiveMatchResult(state) {
     awayYellowCards: stats.awayYellowCards,
     homeRedCards: stats.homeRedCards,
     awayRedCards: stats.awayRedCards,
-    simulation: { duration: 90, events: state.events.map(event => ({ ...event })), stats }
+    simulation: { duration: 90, events: state.events.map(event => ({ ...event })), matchHighlights: (state.matchHighlights ?? []).map(event => ({ ...event })), stats }
   };
 }

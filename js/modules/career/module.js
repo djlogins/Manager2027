@@ -21,6 +21,7 @@ import { finalizeLiveMatch } from "../../core/live-match-finalization.js";
 import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js";
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
+import { renderPostMatchScreen } from "./post-match-view.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -61,6 +62,8 @@ export const careerModule = {
     let activeLiveMatchEngine = null;
     let activeLiveMatchData = null;
     let liveMatchController = null;
+    let postMatchFlow = null;
+    let postMatchProcessing = false;
 
     function activateCareerWorld(career) {
       if (!career) return null;
@@ -864,16 +867,98 @@ root.addEventListener("submit", event => {
     }
 
     function showSimulationReport(match, result) {
-      const home = getClubById(match.home)?.name ?? match.home;
-      const away = getClubById(match.away)?.name ?? match.away;
-      const stats = result.simulation?.stats ?? {};
-      const events = (result.simulation?.events ?? []).filter(item => ["goal", "penalty-goal", "yellow-card", "red-card", "gol", "cartao-amarelo", "cartao-vermelho"].includes(item.type));
-      const eventHtml = events.length ? events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("") : "<li>Sem gols ou cartões registrados.</li>";
+      postMatchFlow = { match, result, step: 0 };
+      postMatchProcessing = false;
+      renderPostMatchFlow();
+    }
+
+    function renderPostMatchFlow() {
+      if (!postMatchFlow) return;
+      const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+      if (!career) return;
+      const season = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+      const players = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+      const competition = getCompetitionById(career.competitionId);
+      const html = renderPostMatchScreen({
+        step: postMatchFlow.step,
+        match: postMatchFlow.match,
+        result: postMatchFlow.result,
+        career,
+        competition,
+        season,
+        players,
+        clubName: getClubById(career.clubId)?.name ?? career.clubId,
+        getClubName: id => getClubById(id)?.name ?? id
+      });
+      root.querySelector("[data-post-match-flow]")?.remove();
       const dialog = document.createElement("div");
-      dialog.className = "career-time-backdrop";
-      dialog.dataset.matchReportDialog = "true";
-      dialog.innerHTML = `<section class="career-time-dialog coach-match-report" role="dialog" aria-modal="true" aria-labelledby="match-report-title"><p class="eyebrow">APITO FINAL • SIMULAÇÃO CONCLUÍDA</p><h3 id="match-report-title">${escapeHtml(getCompetitionById(storage.get(selectedCareerId)?.competitionId)?.name ?? "Partida")}</h3><div class="coach-report-score"><span>${escapeHtml(home)}</span><strong>${result.homeGoals} x ${result.awayGoals}</strong><span>${escapeHtml(away)}</span></div><h4>Estatísticas da partida</h4><div class="coach-report-stats"><span>Finalizações <strong>${stats.homeShots ?? 0} x ${stats.awayShots ?? 0}</strong></span><span>Finalizações no alvo <strong>${stats.homeShotsOnTarget ?? 0} x ${stats.awayShotsOnTarget ?? 0}</strong></span><span>Escanteios <strong>${stats.homeCorners ?? 0} x ${stats.awayCorners ?? 0}</strong></span><span>Faltas <strong>${stats.homeFouls ?? 0} x ${stats.awayFouls ?? 0}</strong></span></div><h4>Principais acontecimentos</h4><ul class="overview-list">${eventHtml}</ul><button type="button" class="primary-button" data-close-match-report>Continuar</button></section>`;
+      dialog.className = "career-time-backdrop post-match-backdrop";
+      dialog.dataset.postMatchFlow = "true";
+      dialog.innerHTML = '<section class="career-time-dialog post-match-dialog" role="dialog" aria-modal="true" aria-labelledby="post-match-title">' + html + '</section>';
       root.append(dialog);
+    }
+
+    function updatePostMatchProgress(percent, message) {
+      const fill = root.querySelector("[data-post-match-progress-fill]");
+      const value = root.querySelector("[data-post-match-progress-value]");
+      const status = root.querySelector("[data-post-match-progress-status]");
+      if (fill) fill.style.width = percent + "%";
+      if (value) value.textContent = percent + "%";
+      if (status) status.textContent = message;
+      root.querySelectorAll("[data-post-match-task]").forEach(item => {
+        const task = Number(item.dataset.postMatchTask);
+        item.dataset.state = task <= percent / 25 ? "complete" : "pending";
+      });
+    }
+
+    async function processPostMatchFlow(button) {
+      if (postMatchProcessing || !postMatchFlow) return;
+      postMatchProcessing = true;
+      button.disabled = true;
+      const waitForPaint = () => new Promise(resolve => window.setTimeout(resolve, 110));
+      try {
+        let career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const matchId = postMatchFlow.match?.id;
+        if (!career || !matchId) throw new Error("Carreira ou partida não encontrada.");
+        const savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        if (!savedResult) throw new Error("O resultado salvo não foi encontrado. Nenhum processamento foi confirmado.");
+        updatePostMatchProgress(25, "Resultado oficial da partida conferido.");
+        await waitForPaint();
+
+        const season = createSeasonEngine(career.competitionId, career.matchResults ?? []);
+        season.getAvailableMatches();
+        season.getGroups().forEach(group => season.getStandings(group.id));
+        updatePostMatchProgress(50, "Calendário e classificação recalculados a partir dos resultados salvos.");
+        await waitForPaint();
+
+        const squadSnapshot = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+        if (!Array.isArray(squadSnapshot)) throw new Error("Não foi possível consultar o elenco.");
+        updatePostMatchProgress(75, "Elenco consultado. Nenhum atributo foi alterado.");
+        await waitForPaint();
+
+        const processedIds = Array.isArray(career.postMatchProcessedMatchIds) ? career.postMatchProcessedMatchIds : [];
+        if (!processedIds.includes(matchId)) {
+          const updated = { ...career, postMatchProcessedMatchIds: [...processedIds, matchId], updatedAt: new Date().toISOString() };
+          const persisted = storage.save(updated);
+          if (!persisted?.ok) throw new Error("Não foi possível confirmar o processamento no armazenamento deste aparelho.");
+          career = persisted.career;
+        }
+        activeCareerFinance?.refreshCareer(career);
+        gameState.setCareer(career);
+        updatePostMatchProgress(100, "Processamento e salvamento concluídos.");
+        await waitForPaint();
+        postMatchFlow = null;
+        postMatchProcessing = false;
+        root.querySelector("[data-post-match-flow]")?.remove();
+        render("active");
+      } catch (error) {
+        postMatchProcessing = false;
+        button.disabled = false;
+        const status = root.querySelector("[data-post-match-progress-status]");
+        if (status) status.textContent = error instanceof Error ? error.message : String(error);
+        const errorBox = root.querySelector("[data-post-match-processing-error]");
+        if (errorBox) errorBox.hidden = false;
+      }
     }
 
     function showSimulationLoading(match) {
@@ -1025,6 +1110,14 @@ root.addEventListener("submit", event => {
         }, 420);
         return;
       }
+      const postMatchNext = event.target.closest("[data-post-match-next]");
+      if (postMatchNext && postMatchFlow && !postMatchProcessing) {
+        postMatchFlow.step = Math.min(3, postMatchFlow.step + 1);
+        renderPostMatchFlow();
+        return;
+      }
+      const processPostMatchButton = event.target.closest("[data-process-post-match]");
+      if (processPostMatchButton) { processPostMatchFlow(processPostMatchButton); return; }
       if (event.target.closest("[data-close-match-report]")) { root.querySelector("[data-match-report-dialog]")?.remove(); render(currentView); return; }
       const advanceUntilButton = event.target.closest("[data-advance-until-match]");
       if (advanceUntilButton && activeCareerTime) {

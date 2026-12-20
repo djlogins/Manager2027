@@ -196,3 +196,14 @@
 - A finalização informa na própria tela qualquer falha de validação ou salvamento, em vez de falhar silenciosamente.
 - O botão é protegido contra acionamento repetido e sua inscrição é removida ao desmontar a tela.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.0] — 2026-12-20
+
+### Adicionado
+- Sequência de quatro telas após o encerramento: relatório da partida, resultados da rodada e classificação, consulta dos indicadores do elenco e processamento final.
+- Relatório apresenta estatísticas e acontecimentos efetivamente registrados, preservando o histórico de gols e cartões do motor.
+- Resultados e classificação são reconstruídos a partir do calendário e dos resultados já salvos; partidas futuras permanecem sem placar.
+- Consulta de atletas exibe OVER e potencial somente quando cadastrados, sem aplicar evolução fictícia.
+- Processamento confere o resultado, recalcula dados da competição, consulta o elenco e grava um marcador idempotente para impedir processamento duplicado.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
