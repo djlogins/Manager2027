@@ -14,7 +14,7 @@ test("tela ao vivo exibe campo, 22 jogadores, relógio e equipes", () => {
     homeTeam: { id: "home", name: "Mandante", players: squad("h") },
     awayTeam: { id: "away", name: "Visitante", players: squad("a") }
   });
-  const html = renderLiveMatchScreen({ match, competitionName: "Carioca 2027", homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, engine });
+  const html = renderLiveMatchScreen({ match, competitionName: "Carioca 2027", homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
   assert.match(html, /JOGO AO VIVO/);
   assert.match(html, /Carioca 2027/);
   assert.match(html, /data-live-clock/);
