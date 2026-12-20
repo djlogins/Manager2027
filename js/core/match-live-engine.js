@@ -326,6 +326,18 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     let remaining = Math.min(delta, 90);
     while (remaining > 0 && state.status === "playing") {
       const halfEnd = state.half === 1 ? 45 : 90;
+      if (state.elapsedSeconds >= halfEnd - 1e-6) {
+        state.elapsedSeconds = halfEnd;
+        state.minute = halfEnd;
+        if (state.half === 1) {
+          state.status = "halftime"; state.paused = true;
+          state.events.push({ minute: 45, type: "halftime", teamId: null, description: "Fim do primeiro tempo. O jogo está no intervalo." });
+        } else {
+          state.status = "finished";
+          state.events.push({ minute: 90, type: "full-time", teamId: null, description: "Fim do tempo regulamentar." });
+        }
+        break;
+      }
       const untilAction = Math.max(0.01, nextActionAt - state.elapsedSeconds);
       const step = Math.min(0.25, remaining, untilAction, halfEnd - state.elapsedSeconds);
       if (step <= 0) break;
@@ -333,11 +345,11 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       state.minute = Math.min(90, Math.floor(state.elapsedSeconds));
       if (state.elapsedSeconds + 1e-9 >= nextActionAt) performBallAction();
       updateTargets(); movePlayers(step);
-      if (state.half === 1 && state.elapsedSeconds >= 45 - 1e-8) {
+      if (state.half === 1 && state.elapsedSeconds >= 45 - 1e-6) {
         state.elapsedSeconds = 45;
         state.status = "halftime"; state.minute = 45; state.paused = true;
         state.events.push({ minute: 45, type: "halftime", teamId: null, description: "Fim do primeiro tempo. O jogo está no intervalo." });
-      } else if (state.half === 2 && state.elapsedSeconds >= 90 - 1e-8) {
+      } else if (state.half === 2 && state.elapsedSeconds >= 90 - 1e-6) {
         state.elapsedSeconds = 90;
         state.status = "finished"; state.minute = 90;
         state.events.push({ minute: 90, type: "full-time", teamId: null, description: "Fim do tempo regulamentar." });
