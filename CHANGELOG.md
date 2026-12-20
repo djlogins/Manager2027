@@ -215,3 +215,10 @@
 - Ajustado o teste de resultados da rodada para registrar a simulação com duração oficial de 90 minutos antes de conferir os placares.
 - Indicadores de OVER e potencial não exibem zero artificial quando o cadastro do atleta não contém esses dados.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.2] — 2026-12-20
+
+### Corrigido
+- Ajustada a expectativa do teste da classificação para considerar os títulos de grupos exibidos em caixa alta na interface.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

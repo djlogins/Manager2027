@@ -21,7 +21,7 @@ test("relatório pós-jogo mostra placar, estatísticas e acontecimentos registr
 test("resultados da rodada mostram placares salvos e não inventam resultados futuros",()=>{
  const {career,match,result,season}=setup();
  const html=renderPostMatchScreen({step:1,match,result,career,competition:{name:"Carioca"},season,players:[],clubName:"Vasco"});
- assert.match(html,/Resultados da rodada/);assert.match(html,/Resultado registrado/);assert.match(html,/Classificação geral|Grupo A|Grupo B/);
+ assert.match(html,/Resultados da rodada/);assert.match(html,/Resultado registrado/);assert.match(html,/CLASSIFICAÇÃO GERAL|GRUPO A|GRUPO B/);
  assert.doesNotMatch(html,/0 x 0/);
 });
 test("desenvolvimento consulta indicadores reais sem aplicar evolução fictícia",()=>{
