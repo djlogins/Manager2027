@@ -391,6 +391,17 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     addEvent("substitution", team, replacement, team.name + " substitui " + outgoing.name + " por " + replacement.name + ".");
     return getState();
   }
+  function swapPlayers(teamId, firstId, secondId) {
+    if (!["playing", "halftime"].includes(state.status)) throw new Error("A escalação só pode ser ajustada durante a partida ou no intervalo.");
+    const team = state.teams.find(item => item.id === String(teamId));
+    if (!team) throw new Error("Equipe não encontrada.");
+    const first = team.players.find(player => player.id === String(firstId));
+    const second = team.players.find(player => player.id === String(secondId));
+    if (!first || !second || first === second) throw new Error("Selecione dois titulares diferentes.");
+    for (const key of ["position", "role", "x", "y", "targetX", "targetY", "baseX", "baseY"]) { const value = first[key]; first[key] = second[key]; second[key] = value; }
+    updateTargets(); addEvent("tactic", team, first, team.name + " troca as posições de " + first.name + " e " + second.name + ".");
+    return getState();
+  }
   function setFormation(teamId, formation) {
     if (!["playing", "halftime"].includes(state.status)) throw new Error("A formação só pode ser alterada durante a partida ou no intervalo.");
     const team = state.teams.find(item => item.id === String(teamId));
@@ -431,6 +442,6 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     addEvent("tactic", team, coach, team.name + " altera suas instruções táticas.");
     return getState();
   }
-  return Object.freeze({ advance, getState, setPaused, setTactics, setFormation, substitute, startSecondHalf, restart });
+  return Object.freeze({ advance, getState, setPaused, setTactics, setFormation, swapPlayers, substitute, startSecondHalf, restart });
 }
 export const LIVE_MATCH_FIELD = FIELD;

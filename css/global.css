@@ -415,3 +415,18 @@
 .live-formation-control{display:grid;gap:7px;margin-top:10px;color:#dce9e1;font-size:12px;font-weight:800}
 .live-formation-control select{min-height:44px;padding:8px;border:1px solid #ffffff25;border-radius:9px;background:#10251c;color:#f0f6f2;font:inherit}
 @media(max-width:360px){.live-halftime-dialog{padding:16px}.live-halftime-actions{grid-template-columns:1fr}}
+
+.live-substitution-dialog-roster{width:min(100%,920px);max-height:90vh}
+.live-roster-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.live-roster-side{display:grid;align-content:start;gap:9px;min-width:0}
+.live-roster-side h4{margin:0;color:#c9f36b;font-size:11px;letter-spacing:.1em}
+.live-roster-list{display:grid;align-content:start;gap:6px;max-height:52vh;overflow:auto;padding:2px}
+.live-roster-player{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;min-width:0;min-height:55px;padding:7px;border:1px solid #ffffff1b;border-radius:10px;background:#091a13;color:#edf5ef;text-align:left;cursor:pointer}
+.live-roster-player.is-selected{border-color:#c9f36b;background:#233d28;box-shadow:0 0 0 1px #c9f36b55}
+.live-roster-shirt{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#ffffff12;color:#c9f36b;font-weight:900;font-size:11px}
+.live-roster-main{display:grid;gap:3px;min-width:0}
+.live-roster-main strong{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+.live-roster-main small,.live-roster-energy small{color:#9eb3a7;font-size:8px}
+.live-roster-energy{display:grid;justify-items:end;gap:2px}
+.live-roster-energy b,.live-roster-counter{color:#c9f36b;font-size:10px;font-weight:850}
+@media(max-width:560px){.live-substitution-dialog-roster{padding:12px;gap:11px}.live-roster-columns{gap:7px}.live-roster-player{grid-template-columns:22px minmax(0,1fr);gap:5px;padding:6px;min-height:62px}.live-roster-shirt{width:21px;height:21px;font-size:9px}.live-roster-main strong{font-size:9px}.live-roster-main small{font-size:7px}.live-roster-energy{grid-column:2;display:flex;justify-content:space-between}.live-roster-list{max-height:50vh}}

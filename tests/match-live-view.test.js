@@ -50,8 +50,11 @@ test("tela de substituições usa botão e janela modal com energia de titulares
   const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
   assert.match(html, /data-live-sub-open/);
   assert.match(html, /data-live-sub-modal/);
-  assert.match(html, /data-live-sub-out-energy/);
-  assert.match(html, /data-live-sub-in-energy/);
+  assert.match(html, /data-live-roster-starters/);
+  assert.match(html, /data-live-roster-bench/);
+  assert.match(html, /data-live-roster-player/);
+  assert.match(html, /OVER/);
+  assert.match(html, /ENERGIA/);
   assert.match(html, /EM CAMPO/);
   assert.match(html, /NO BANCO/);
 });

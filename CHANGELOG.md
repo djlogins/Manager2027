@@ -15,3 +15,13 @@
 ### Processo
 - Cada nova correção ou implementação deverá atualizar a versão, o histórico, os identificadores de cache e os testes na mesma alteração.
 - A versão só será considerada validada após os testes automatizados passarem.
+
+## [0.34.0] — 2026-12-20
+
+### Melhorado
+- Painel de substituições com titulares e reservas em listas paralelas.
+- Cada jogador exibe número, nome, posição, OVER e energia.
+- Dois titulares podem trocar posições sem consumir substituição.
+- Titular e reserva podem ser selecionados para realizar substituição, respeitando o limite de cinco.
+- Botões PAUSAR e SUBSTITUIÇÕES reposicionados abaixo do campo e da legenda das equipes.
+- Versão, histórico, cache do Service Worker e testes atualizados em conjunto.

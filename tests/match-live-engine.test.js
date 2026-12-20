@@ -314,3 +314,14 @@ test("permite trocar a formação durante o intervalo sem perder energia ou subs
   assert.equal(changed.teams[0].players.length, 11);
   assert.throws(() => engine.setFormation("home", "2-2-2"));
 });
+
+test("dois titulares podem trocar de posição sem consumir substituição", () => {
+  const engine = createFixture();
+  const before = engine.getState().teams[0];
+  const first = before.players[1], second = before.players[2];
+  const updated = engine.swapPlayers("home", first.id, second.id);
+  const team = updated.teams[0];
+  assert.equal(team.players[1].position, second.position);
+  assert.equal(team.players[2].position, first.position);
+  assert.equal(team.substitutionsUsed, 0);
+});
