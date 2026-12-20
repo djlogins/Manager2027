@@ -827,7 +827,7 @@ root.addEventListener("submit", event => {
       const home = getClubById(match.home)?.name ?? match.home;
       const away = getClubById(match.away)?.name ?? match.away;
       const stats = result.simulation?.stats ?? {};
-      const events = (result.simulation?.events ?? []).filter(item => ["gol", "cartao-amarelo", "cartao-vermelho"].includes(item.type));
+      const events = (result.simulation?.events ?? []).filter(item => ["goal", "penalty-goal", "yellow-card", "red-card", "gol", "cartao-amarelo", "cartao-vermelho"].includes(item.type));
       const eventHtml = events.length ? events.map(item => `<li><strong>${item.minute}'</strong> ${escapeHtml(item.description)}</li>`).join("") : "<li>Sem gols ou cartões registrados.</li>";
       const dialog = document.createElement("div");
       dialog.className = "career-time-backdrop";

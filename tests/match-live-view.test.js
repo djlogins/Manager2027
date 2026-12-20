@@ -142,3 +142,15 @@ test("motor mantém histórico próprio de gols e cartões separado do registro 
   const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
   assert.deepEqual(engine.getState().matchHighlights, []);
 });
+
+test("tela oferece encerramento e salvamento do resultado ao apito final", async () => {
+  const html = renderLiveMatchScreen({
+    match: { id: "live-finish-test" },
+    homeClub: { name: "Mandante" },
+    awayClub: { name: "Visitante" },
+    engine: createLiveMatch({ match: { id: "live-finish-test" }, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } })
+  });
+  assert.match(html, /data-live-match-finish hidden/);
+  const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
+  assert.match(source, /finishButton\.hidden = state\.status !== "finished"/);
+});

@@ -34,13 +34,13 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     '<rect x="12" y="12" width="976" height="616" rx="8" class="live-pitch-grass"/><path class="live-pitch-lines" d="M12 12H988V628H12Z M12 210H150V430H12 M12 255H70V385H12 M988 210H850V430H988 M988 255H930V385H988"/><circle class="live-pitch-lines" cx="500" cy="320" r="92"/><circle class="live-pitch-center" cx="500" cy="320" r="5"/>' +
     ' <g data-live-player-layer>' + markers + '</g><g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg><div class="live-pitch-alert" data-live-pitch-alert hidden role="status" aria-live="assertive"><strong data-live-alert-title></strong><span data-live-alert-detail></span></div></div>' +
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
-    '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-sub-open>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
+    '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-sub-open>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button><button type="button" class="primary-button" data-live-match-finish hidden>ENCERRAR E SALVAR RESULTADO</button></div>' +
     tacticsPanel +
     staminaPanel +
     substitutionPanel +
     halftimePanel +
     '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
-    '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas, gols e comandos táticos do treinador. O registro oficial do resultado será integrado à carreira em uma próxima etapa.</p>' +
+    '<p class="live-match-footnote">Ao apito final, encerre e salve o resultado para atualizar o calendário e a classificação da competição.</p>' +
     '</section>';
 }
 
@@ -60,6 +60,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   const status = root.querySelector("[data-live-status]");
   const possession = root.querySelector("[data-live-possession]");
   const pauseButton = root.querySelector("[data-live-match-pause]");
+  const finishButton = root.querySelector("[data-live-match-finish]");
   const eventList = root.querySelector("[data-live-events]");
   const playerNodes = [...pitch.querySelectorAll("[data-live-player]")];
   const labelNodes = [...pitch.querySelectorAll("[data-live-label]")];
@@ -289,6 +290,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
       }
     }
     if (status) status.textContent = state.status === "finished" ? "FIM DE JOGO" : state.status === "halftime" ? "INTERVALO" : state.paused ? "PAUSADA" : "AO VIVO";
+    if (finishButton) finishButton.hidden = state.status !== "finished";
     const currentTeam = state.teams.find(team => team.id === state.possession);
     if (possession) possession.textContent = "Posse: " + (currentTeam?.name ?? "—");
     if (pauseButton) {

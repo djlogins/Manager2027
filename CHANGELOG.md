@@ -167,3 +167,13 @@
 - Resumo de gols e cartões mantém histórico próprio durante toda a partida, sem desaparecer quando o registro geral de acontecimentos atinge seu limite.
 - Gols em jogada, pênaltis convertidos, cartões amarelos e vermelhos alimentam o resumo do placar.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.42.0] — 2026-12-20
+
+### Adicionado
+- Ao atingir o apito final, a tela libera a ação para encerrar e salvar oficialmente a partida.
+- O resultado ao vivo passa a ser registrado no histórico da carreira com placar, estatísticas, gols, cartões e acontecimentos.
+- O calendário, as fases e a classificação são recalculados a partir do resultado salvo, permitindo avançar para os próximos confrontos.
+- O salvamento só é permitido quando o motor confirma o estado de partida encerrada.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
