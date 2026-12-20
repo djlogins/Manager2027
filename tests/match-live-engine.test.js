@@ -325,3 +325,17 @@ test("dois titulares podem trocar de posição sem consumir substituição", () 
   assert.equal(team.players[2].position, first.position);
   assert.equal(team.substitutionsUsed, 0);
 });
+
+test("partida pausada não avança relógio nem eventos e retoma do mesmo instante", () => {
+  const engine = createFixture();
+  engine.advance(12);
+  const before = engine.getState();
+  engine.setPaused(true);
+  engine.advance(8);
+  const paused = engine.getState();
+  assert.equal(paused.elapsedSeconds, before.elapsedSeconds);
+  assert.equal(paused.events.length, before.events.length);
+  engine.setPaused(false);
+  engine.advance(1);
+  assert.ok(engine.getState().elapsedSeconds > before.elapsedSeconds);
+});

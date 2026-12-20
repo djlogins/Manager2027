@@ -25,3 +25,12 @@
 - Titular e reserva podem ser selecionados para realizar substituição, respeitando o limite de cinco.
 - Botões PAUSAR e SUBSTITUIÇÕES reposicionados abaixo do campo e da legenda das equipes.
 - Versão, histórico, cache do Service Worker e testes atualizados em conjunto.
+
+## [0.35.0] — 2026-12-20
+
+### Melhorado
+- O botão PAUSAR abre o painel de comando do treinador, compartilhado com o intervalo.
+- Relógio, movimentação, ações e eventos ficam congelados enquanto o painel está aberto.
+- O painel durante a partida oferece RETOMAR PARTIDA; no intervalo permanece INICIAR SEGUNDO TEMPO.
+- Retomar continua do instante exato da pausa, preservando placar, eventos, energia e alterações táticas/substituições.
+- Versão, histórico, cache e testes atualizados em conjunto.

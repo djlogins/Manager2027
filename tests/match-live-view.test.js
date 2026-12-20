@@ -69,3 +69,13 @@ test("tela ao vivo apresenta o menu do intervalo, estatísticas e formação aju
   assert.match(html, /data-live-stat="home\.shots"/);
   assert.match(html, /data-live-formation/);
 });
+
+test("painel de pausa reutiliza o menu do intervalo e oferece retomar partida", () => {
+  const match = { id: "pause-menu-view" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
+  assert.match(html, /data-live-resume/);
+  assert.match(html, /data-live-menu-title/);
+  assert.match(html, /data-live-menu-description/);
+  assert.match(html, /data-live-second-half/);
+});

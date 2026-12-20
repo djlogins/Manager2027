@@ -20,7 +20,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
   const players = state.teams.flatMap(team => team.players);
   const rosterRows = (list, side) => list.map(player => '<button type="button" class="live-roster-player" data-live-roster-player="' + esc(player.id) + '" data-roster-side="' + side + '"><span class="live-roster-shirt">' + esc(player.shirtNumber ?? "•") + '</span><span class="live-roster-main"><strong>' + esc(player.name) + '</strong><small>' + esc(player.position ?? "—") + ' • OVER ' + Math.round(player.overall ?? 0) + '</small></span><span class="live-roster-energy"><b>' + Math.round(player.stamina ?? 100) + '%</b><small>ENERGIA</small></span></button>').join("");
   const substitutionPanel = managedTeam ? '<div class="live-substitution-backdrop" data-live-sub-modal hidden><section class="live-substitution-dialog live-substitution-dialog-roster" role="dialog" aria-modal="true" aria-labelledby="live-sub-title"><header><div><p class="eyebrow">COMANDO DO TREINADOR</p><h3 id="live-sub-title">Escalação e substituições</h3><small data-live-sub-feedback>Selecione um jogador e depois outro para trocar.</small></div><button type="button" class="secondary-button" data-live-sub-close>FECHAR</button></header><div class="live-roster-columns"><section class="live-roster-side"><h4>EM CAMPO (' + managedTeam.players.length + ')</h4><div class="live-roster-list" data-live-roster-starters>' + rosterRows(managedTeam.players, "starter") + '</div></section><section class="live-roster-side"><h4>NO BANCO (' + (managedTeam.bench ?? []).length + ')</h4><div class="live-roster-list" data-live-roster-bench>' + rosterRows(managedTeam.bench ?? [], "bench") + '</div></section></div><p class="live-substitution-note">Selecione dois titulares para trocar suas posições sem gastar substituição. Selecione um titular e um reserva para realizar uma substituição.</p><small class="live-roster-counter" data-live-sub-counter>Substituições utilizadas: ' + (managedTeam.substitutionsUsed ?? 0) + '/5.</small></section></div>' : "";
-  const halftimePanel = '<div class="live-halftime-backdrop" data-live-halftime-modal hidden><section class="live-halftime-dialog" role="dialog" aria-modal="true" aria-labelledby="live-halftime-title"><div data-live-halftime-menu><p class="eyebrow">MANAGER2027 • INTERVALO</p><h3 id="live-halftime-title">Fim do primeiro tempo</h3><p>Confira o desempenho, ajuste sua equipe e prepare o segundo tempo.</p><div class="live-halftime-score" data-live-halftime-score>0 x 0</div><div class="live-halftime-actions"><button type="button" class="secondary-button" data-live-halftime-tactics>TÁTICAS E FORMAÇÕES</button><button type="button" class="secondary-button" data-live-halftime-subs>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-halftime-stats>ESTATÍSTICAS DA PARTIDA</button><button type="button" class="secondary-button" data-live-halftime-restart>REINICIAR PARTIDA</button><button type="button" class="secondary-button" data-live-match-exit>SAIR DA PARTIDA</button></div><button type="button" class="primary-button" data-live-second-half>INICIAR SEGUNDO TEMPO</button></div><div data-live-halftime-stats-panel hidden><p class="eyebrow">NÚMEROS DO JOGO</p><h3>Estatísticas da partida</h3><div class="live-halftime-stats-grid"><span>Finalizações <b><i data-live-stat="home.shots">0</i> x <i data-live-stat="away.shots">0</i></b></span><span>No alvo <b><i data-live-stat="home.shotsOnTarget">0</i> x <i data-live-stat="away.shotsOnTarget">0</i></b></span><span>Gols <b><i data-live-stat="home.goals">0</i> x <i data-live-stat="away.goals">0</i></b></span><span>Passes <b><i data-live-stat="home.passes">0</i> x <i data-live-stat="away.passes">0</i></b></span><span>Desarmes <b><i data-live-stat="home.tackles">0</i> x <i data-live-stat="away.tackles">0</i></b></span></div><button type="button" class="secondary-button" data-live-halftime-stats-back>VOLTAR</button></div></section></div>';
+  const halftimePanel = '<div class="live-halftime-backdrop" data-live-halftime-modal hidden><section class="live-halftime-dialog" role="dialog" aria-modal="true" aria-labelledby="live-halftime-title"><div data-live-halftime-menu><p class="eyebrow" data-live-menu-eyebrow>COMANDO DO TREINADOR</p><h3 id="live-halftime-title" data-live-menu-title>Partida pausada</h3><p data-live-menu-description>O jogo está parado. Faça seus ajustes ou retome quando estiver pronto.</p><div class="live-halftime-score" data-live-halftime-score>0 x 0</div><div class="live-halftime-actions"><button type="button" class="secondary-button" data-live-halftime-tactics>TÁTICAS E FORMAÇÕES</button><button type="button" class="secondary-button" data-live-halftime-subs>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-halftime-stats>ESTATÍSTICAS DA PARTIDA</button><button type="button" class="secondary-button" data-live-halftime-restart>REINICIAR PARTIDA</button><button type="button" class="secondary-button" data-live-match-exit>SAIR DA PARTIDA</button></div><button type="button" class="primary-button" data-live-resume hidden>RETOMAR PARTIDA</button><button type="button" class="primary-button" data-live-second-half>INICIAR SEGUNDO TEMPO</button></div><div data-live-halftime-stats-panel hidden><p class="eyebrow">NÚMEROS DO JOGO</p><h3>Estatísticas da partida</h3><div class="live-halftime-stats-grid"><span>Finalizações <b><i data-live-stat="home.shots">0</i> x <i data-live-stat="away.shots">0</i></b></span><span>No alvo <b><i data-live-stat="home.shotsOnTarget">0</i> x <i data-live-stat="away.shotsOnTarget">0</i></b></span><span>Gols <b><i data-live-stat="home.goals">0</i> x <i data-live-stat="away.goals">0</i></b></span><span>Passes <b><i data-live-stat="home.passes">0</i> x <i data-live-stat="away.passes">0</i></b></span><span>Desarmes <b><i data-live-stat="home.tackles">0</i> x <i data-live-stat="away.tackles">0</i></b></span></div><button type="button" class="secondary-button" data-live-halftime-stats-back>VOLTAR</button></div></section></div>';
   const markers = players.map(player => {
     const color = player.side === "home" ? "live-player-home" : "live-player-away";
     return '<g class="live-player-marker"><circle class="' + color + '" data-live-player="' + esc(player.id) + '" cx="' + player.x + '" cy="' + player.y + '" r="17"><title>' + esc(player.name) + '</title></circle><text class="live-player-number" data-live-label="' + esc(player.id) + '" x="' + player.x + '" y="' + (player.y + 4) + '">' + esc(player.shirtNumber ?? "•") + '</text></g>';
@@ -71,6 +71,10 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   const halftimeStatsBackButton = root.querySelector("[data-live-halftime-stats-back]");
   const halftimeRestartButton = root.querySelector("[data-live-halftime-restart]");
   const secondHalfButton = root.querySelector("[data-live-second-half]");
+  const resumeButton = root.querySelector("[data-live-resume]");
+  const menuTitle = root.querySelector("[data-live-menu-title]");
+  const menuDescription = root.querySelector("[data-live-menu-description]");
+  const menuEyebrow = root.querySelector("[data-live-menu-eyebrow]");
   const backHalftimeButton = root.querySelector("[data-live-back-halftime]");
   const staminaRows = [...root.querySelectorAll("[data-live-stamina-row]")];
   const subFeedback = root.querySelector("[data-live-sub-feedback]");
@@ -147,7 +151,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   function openSubstitutions() {
     const current = engine.getState();
     if (!subModal || subModal.hidden === false || !["playing", "halftime"].includes(current.status)) return;
-    if (current.status === "halftime" && halftimeModal) halftimeModal.hidden = true;
+    if (halftimeModal) halftimeModal.hidden = true;
     pausedBeforeSubModal = engine.getState().paused;
     selectedRosterPlayerId = null;
     subModal.hidden = false;
@@ -159,18 +163,29 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     subModal.hidden = true;
     if (!pausedBeforeSubModal) update(engine.setPaused(false));
     else update(engine.getState());
-    if (engine.getState().status === "halftime" && halftimeModal) halftimeModal.hidden = false;
+    if (halftimeModal && (engine.getState().status === "halftime" || engine.getState().paused)) halftimeModal.hidden = false;
     lastFrame = 0;
   }
   subOpenButton?.addEventListener("click", openSubstitutions);
   subCloseButton?.addEventListener("click", closeSubstitutions);
   subModal?.addEventListener("click", event => { if (event.target === subModal) closeSubstitutions(); });
-  function showHalftimeMenu() { if (halftimeModal) halftimeModal.hidden = false; if (halftimeMenu) halftimeMenu.hidden = false; if (halftimeStatsPanel) halftimeStatsPanel.hidden = true; }
-  function openHalftimeTactics() { if (halftimeModal) halftimeModal.hidden = true; if (backHalftimeButton) backHalftimeButton.hidden = false; tacticsPanel?.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  function showHalftimeMenu() {
+    const state = engine.getState(), isInterval = state.status === "halftime";
+    if (halftimeModal) halftimeModal.hidden = false;
+    if (halftimeMenu) halftimeMenu.hidden = false;
+    if (halftimeStatsPanel) halftimeStatsPanel.hidden = true;
+    if (menuEyebrow) menuEyebrow.textContent = isInterval ? "MANAGER2027 • INTERVALO" : "COMANDO DO TREINADOR";
+    if (menuTitle) menuTitle.textContent = isInterval ? "Fim do primeiro tempo" : "Partida pausada";
+    if (menuDescription) menuDescription.textContent = isInterval ? "Confira o desempenho, ajuste sua equipe e prepare o segundo tempo." : "O jogo está parado. Faça seus ajustes ou retome quando estiver pronto.";
+    if (secondHalfButton) secondHalfButton.hidden = !isInterval;
+    if (resumeButton) resumeButton.hidden = isInterval;
+  }
+  function openHalftimeTactics() { if (halftimeModal) halftimeModal.hidden = true; if (backHalftimeButton) { backHalftimeButton.hidden = false; backHalftimeButton.textContent = engine.getState().status === "halftime" ? "VOLTAR AO INTERVALO" : "VOLTAR AO PAINEL"; } tacticsPanel?.scrollIntoView({ behavior: "smooth", block: "center" }); }
   function returnToHalftime() { if (backHalftimeButton) backHalftimeButton.hidden = true; showHalftimeMenu(); }
   function openHalftimeStats() { if (halftimeMenu) halftimeMenu.hidden = true; if (halftimeStatsPanel) halftimeStatsPanel.hidden = false; }
   function backToHalftimeMenu() { if (halftimeStatsPanel) halftimeStatsPanel.hidden = true; if (halftimeMenu) halftimeMenu.hidden = false; }
   function beginSecondHalf() { const state = engine.startSecondHalf(); if (halftimeModal) halftimeModal.hidden = true; if (backHalftimeButton) backHalftimeButton.hidden = true; lastFrame = 0; update(state); if (!frame) frame = requestAnimationFrame(loop); }
+  function resumeMatch() { const state = engine.setPaused(false); if (halftimeModal) halftimeModal.hidden = true; if (backHalftimeButton) backHalftimeButton.hidden = true; lastFrame = 0; update(state); if (!frame) frame = requestAnimationFrame(loop); }
   function restartMatch() { if (!window.confirm("Reiniciar a partida? O placar, o relógio e as substituições deste jogo serão zerados.")) return; const state = engine.restart(); if (halftimeModal) halftimeModal.hidden = true; if (backHalftimeButton) backHalftimeButton.hidden = true; lastFrame = 0; update(state); if (!frame) frame = requestAnimationFrame(loop); }
   halftimeTacticsButton?.addEventListener("click", openHalftimeTactics);
   halftimeSubsButton?.addEventListener("click", openSubstitutions);
@@ -178,6 +193,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   halftimeStatsBackButton?.addEventListener("click", backToHalftimeMenu);
   halftimeRestartButton?.addEventListener("click", restartMatch);
   secondHalfButton?.addEventListener("click", beginSecondHalf);
+  resumeButton?.addEventListener("click", resumeMatch);
   backHalftimeButton?.addEventListener("click", returnToHalftime);
   if (!subModal?.hidden) renderRoster(engine.getState());
   function onTacticsChange(event) {
@@ -243,7 +259,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     if (halftimeScore) halftimeScore.textContent = (state.score?.home ?? 0) + " x " + (state.score?.away ?? 0);
     for (const node of root.querySelectorAll("[data-live-stat]")) { const [side, key] = node.dataset.liveStat.split("."); node.textContent = String(state.stats?.[side]?.[key] ?? 0); }
     if (halftimeModal && state.status === "halftime" && subModal?.hidden !== false && backHalftimeButton?.hidden !== false) halftimeModal.hidden = false;
-    if (halftimeModal && state.status === "playing") halftimeModal.hidden = true;
+    if (halftimeModal && state.status === "playing" && !state.paused && subModal?.hidden !== false && backHalftimeButton?.hidden !== false) halftimeModal.hidden = true;
     const latest = state.events.slice(-6);
     const eventKey = latest.map(item => item.minute + ":" + item.type + ":" + item.description).join("|");
     if (eventList && eventKey !== lastEventKey) {
@@ -270,7 +286,13 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   update(engine.getState());
   frame = requestAnimationFrame(loop);
   return {
-    togglePause() { const state = engine.getState(); update(engine.setPaused(!state.paused)); },
-    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); subModal?.removeEventListener("click", onRosterSelection); subOpenButton?.removeEventListener("click", openSubstitutions); subCloseButton?.removeEventListener("click", closeSubstitutions); halftimeTacticsButton?.removeEventListener("click", openHalftimeTactics); halftimeSubsButton?.removeEventListener("click", openSubstitutions); halftimeStatsButton?.removeEventListener("click", openHalftimeStats); halftimeStatsBackButton?.removeEventListener("click", backToHalftimeMenu); halftimeRestartButton?.removeEventListener("click", restartMatch); secondHalfButton?.removeEventListener("click", beginSecondHalf); backHalftimeButton?.removeEventListener("click", returnToHalftime); if (frame) cancelAnimationFrame(frame); }
+    togglePause() {
+      const state = engine.getState();
+      if (state.status !== "playing") return;
+      if (state.paused) { resumeMatch(); return; }
+      update(engine.setPaused(true));
+      showHalftimeMenu();
+    },
+    dispose() { disposed = true; tacticsPanel?.removeEventListener("change", onTacticsChange); subModal?.removeEventListener("click", onRosterSelection); subOpenButton?.removeEventListener("click", openSubstitutions); subCloseButton?.removeEventListener("click", closeSubstitutions); halftimeTacticsButton?.removeEventListener("click", openHalftimeTactics); halftimeSubsButton?.removeEventListener("click", openSubstitutions); halftimeStatsButton?.removeEventListener("click", openHalftimeStats); halftimeStatsBackButton?.removeEventListener("click", backToHalftimeMenu); halftimeRestartButton?.removeEventListener("click", restartMatch); secondHalfButton?.removeEventListener("click", beginSecondHalf); resumeButton?.removeEventListener("click", resumeMatch); backHalftimeButton?.removeEventListener("click", returnToHalftime); if (frame) cancelAnimationFrame(frame); }
   };
 }
