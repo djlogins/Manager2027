@@ -51,3 +51,9 @@
 - Notificações sobre o campo para gols, bolas na trave e eventos disciplinares/penalidades quando esses eventos forem registrados pelo motor.
 - A simulação de finalizações agora pode registrar bola na trave.
 - Versão, histórico, cache e testes atualizados em conjunto.
+
+## [0.37.1] — 2026-12-20
+
+### Corrigido
+- Ajustado o teste assíncrono da tela de jogo ao vivo para validar os controles de velocidade e os avisos de campo.
+- Versão e cache sincronizados com a revisão dos testes.

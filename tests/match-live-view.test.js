@@ -86,7 +86,7 @@ test("entrada automática no intervalo configura imediatamente o botão de inici
   assert.match(source, /state\.status === "halftime" && halftimeModal\.hidden[^\n]*showHalftimeMenu\(\)/);
 });
 
-test("relógio oferece três velocidades e notificações para acontecimentos decisivos", () => {
+test("relógio oferece três velocidades e notificações para acontecimentos decisivos", async () => {
   const match = { id: "live-speed-alerts" };
   const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
   const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
