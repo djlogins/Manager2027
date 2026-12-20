@@ -34,3 +34,11 @@
 - O painel durante a partida oferece RETOMAR PARTIDA; no intervalo permanece INICIAR SEGUNDO TEMPO.
 - Retomar continua do instante exato da pausa, preservando placar, eventos, energia e alterações táticas/substituições.
 - Versão, histórico, cache e testes atualizados em conjunto.
+
+## [0.36.0] — 2026-12-20
+
+### Corrigido
+- A entrada automática no intervalo agora configura imediatamente o painel como INTERVALO e exibe INICIAR SEGUNDO TEMPO.
+- O botão RETOMAR PARTIDA fica reservado exclusivamente à pausa manual durante o jogo.
+- Não é necessário abrir táticas, substituições ou estatísticas para liberar o início do segundo tempo.
+- Versão, histórico, cache e testes atualizados em conjunto.

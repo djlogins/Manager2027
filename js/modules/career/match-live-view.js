@@ -258,7 +258,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     if (formationSelect && managed) formationSelect.value = managed.formation;
     if (halftimeScore) halftimeScore.textContent = (state.score?.home ?? 0) + " x " + (state.score?.away ?? 0);
     for (const node of root.querySelectorAll("[data-live-stat]")) { const [side, key] = node.dataset.liveStat.split("."); node.textContent = String(state.stats?.[side]?.[key] ?? 0); }
-    if (halftimeModal && state.status === "halftime" && subModal?.hidden !== false && backHalftimeButton?.hidden !== false) halftimeModal.hidden = false;
+    if (halftimeModal && state.status === "halftime" && halftimeModal.hidden && subModal?.hidden !== false && backHalftimeButton?.hidden !== false) showHalftimeMenu();
     if (halftimeModal && state.status === "playing" && !state.paused && subModal?.hidden !== false && backHalftimeButton?.hidden !== false) halftimeModal.hidden = true;
     const latest = state.events.slice(-6);
     const eventKey = latest.map(item => item.minute + ":" + item.type + ":" + item.description).join("|");

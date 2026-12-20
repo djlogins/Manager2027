@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { createLiveMatch } from "../js/core/match-live-engine.js";
 import { renderLiveMatchScreen } from "../js/modules/career/match-live-view.js";
 
@@ -78,4 +79,9 @@ test("painel de pausa reutiliza o menu do intervalo e oferece retomar partida", 
   assert.match(html, /data-live-menu-title/);
   assert.match(html, /data-live-menu-description/);
   assert.match(html, /data-live-second-half/);
+});
+
+test("entrada automática no intervalo configura imediatamente o botão de iniciar segundo tempo", async () => {
+  const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
+  assert.match(source, /state\.status === "halftime" && halftimeModal\.hidden[^\n]*showHalftimeMenu\(\)/);
 });
