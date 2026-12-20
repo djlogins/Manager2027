@@ -29,10 +29,10 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
   return '<section class="live-match-screen" data-live-match-screen>' +
     '<header class="match-screen-heading"><div><p class="eyebrow">MANAGER2027 • JOGO AO VIVO</p><h2>' + esc(competitionName ?? "Partida") + '</h2><p>' + esc(date) + ' • ' + esc(match.round ? "Rodada " + match.round : match.phase ?? "Confronto") + '</p></div><span class="live-match-status" data-live-status>AO VIVO</span></header>' +
     '<div class="live-match-scoreboard"><div><strong>' + esc(homeClub?.name ?? state.teams[0].name) + '</strong><small>MANDANTE</small></div><b data-live-score>0 x 0</b><div><strong>' + esc(awayClub?.name ?? state.teams[1].name) + '</strong><small>VISITANTE</small></div></div>' +
-    '<div class="live-match-clock"><span>RELÓGIO DA PARTIDA</span><strong data-live-clock>0\'</strong><small data-live-possession>Posse: ' + esc(state.teams[0].name) + '</small></div>' +
+    '<div class="live-match-clock"><span>RELÓGIO DA PARTIDA</span><strong data-live-clock>0\'</strong><small data-live-possession>Posse: ' + esc(state.teams[0].name) + '</small><div class="live-speed-controls" role="group" aria-label="Velocidade da partida"><button type="button" data-live-speed="slow" aria-pressed="false">LENTA</button><button type="button" data-live-speed="normal" aria-pressed="true" class="is-active">NORMAL</button><button type="button" data-live-speed="fast" aria-pressed="false">RÁPIDA</button></div></div>' +
     '<div class="live-pitch-wrap"><svg class="live-pitch" viewBox="0 0 ' + LIVE_MATCH_FIELD.width + ' ' + LIVE_MATCH_FIELD.height + '" role="img" aria-label="Campo de futebol com os 22 jogadores em movimento">' +
     '<rect x="12" y="12" width="976" height="616" rx="8" class="live-pitch-grass"/><path class="live-pitch-lines" d="M12 12H988V628H12Z M12 210H150V430H12 M12 255H70V385H12 M988 210H850V430H988 M988 255H930V385H988"/><circle class="live-pitch-lines" cx="500" cy="320" r="92"/><circle class="live-pitch-center" cx="500" cy="320" r="5"/>' +
-    ' <g data-live-player-layer>' + markers + '</g><g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg></div>' +
+    ' <g data-live-player-layer>' + markers + '</g><g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg><div class="live-pitch-alert" data-live-pitch-alert hidden role="status" aria-live="assertive"><strong data-live-alert-title></strong><span data-live-alert-detail></span></div></div>' +
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
     '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-sub-open>SUBSTITUIÇÕES</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     tacticsPanel +
@@ -48,6 +48,13 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   const pitch = root.querySelector(".live-pitch");
   if (!pitch) return { togglePause() {}, dispose() {} };
   const clock = root.querySelector("[data-live-clock]");
+  const speedButtons = [...root.querySelectorAll("[data-live-speed]")];
+  const pitchAlert = root.querySelector("[data-live-pitch-alert]");
+  const alertTitle = root.querySelector("[data-live-alert-title]");
+  const alertDetail = root.querySelector("[data-live-alert-detail]");
+  const speedMultipliers = { slow: 0.5, normal: 1, fast: 2 };
+  let matchSpeed = "normal", alertTimer = 0;
+  const notifiedEvents = new Set();
   const score = root.querySelector("[data-live-score]");
   const status = root.querySelector("[data-live-status]");
   const possession = root.querySelector("[data-live-possession]");
@@ -213,6 +220,38 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   }
   tacticsPanel?.addEventListener("change", onTacticsChange);
 
+  function setMatchSpeed(speed) {
+    if (!Object.hasOwn(speedMultipliers, speed)) return;
+    matchSpeed = speed;
+    for (const button of speedButtons) {
+      const active = button.dataset.liveSpeed === speed;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+  }
+  function notifyImportantEvent(event) {
+    const signature = [event.minute, event.type, event.teamId, event.playerId, event.description].join("|");
+    if (notifiedEvents.has(signature)) return;
+    const definitions = {
+      goal: ["GOL!", event.description],
+      post: ["NA TRAVE!", event.description],
+      "yellow-card": ["CARTÃO AMARELO", event.description],
+      "red-card": ["CARTÃO VERMELHO", event.description],
+      penalty: ["PÊNALTI!", event.description],
+      "penalty-goal": ["PÊNALTI CONVERTIDO!", event.description],
+      "penalty-missed": ["PÊNALTI DESPERDIÇADO", event.description]
+    };
+    const detail = definitions[event.type];
+    if (!detail || !pitchAlert) return;
+    notifiedEvents.add(signature);
+    if (alertTimer) clearTimeout(alertTimer);
+    pitchAlert.hidden = false;
+    pitchAlert.dataset.eventType = event.type;
+    if (alertTitle) alertTitle.textContent = detail[0];
+    if (alertDetail) alertDetail.textContent = event.minute + "' • " + detail[1];
+    alertTimer = setTimeout(() => { if (pitchAlert) pitchAlert.hidden = true; alertTimer = 0; }, 4200);
+  }
+  for (const button of speedButtons) button.addEventListener("click", () => setMatchSpeed(button.dataset.liveSpeed));
   function update(state) {
     if (clock) clock.textContent = state.status === "finished" ? "90' • FIM" : state.status === "halftime" ? "45' • INTERVALO" : state.minute + "'";
     if (score) score.textContent = (state.score?.home ?? 0) + " x " + (state.score?.away ?? 0);
@@ -260,6 +299,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     for (const node of root.querySelectorAll("[data-live-stat]")) { const [side, key] = node.dataset.liveStat.split("."); node.textContent = String(state.stats?.[side]?.[key] ?? 0); }
     if (halftimeModal && state.status === "halftime" && halftimeModal.hidden && subModal?.hidden !== false && backHalftimeButton?.hidden !== false) showHalftimeMenu();
     if (halftimeModal && state.status === "playing" && !state.paused && subModal?.hidden !== false && backHalftimeButton?.hidden !== false) halftimeModal.hidden = true;
+    for (const item of state.events) notifyImportantEvent(item);
     const latest = state.events.slice(-6);
     const eventKey = latest.map(item => item.minute + ":" + item.type + ":" + item.description).join("|");
     if (eventList && eventKey !== lastEventKey) {
@@ -278,12 +318,13 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     if (disposed) return;
     const delta = lastFrame ? Math.min((now - lastFrame) / 1000, 0.25) : 0;
     lastFrame = now;
-    const state = engine.advance(delta);
+    const state = engine.advance(delta * speedMultipliers[matchSpeed]);
     update(state);
     if (state.status === "playing") frame = requestAnimationFrame(loop);
     else frame = 0;
   }
   update(engine.getState());
+  setMatchSpeed("normal");
   frame = requestAnimationFrame(loop);
   return {
     togglePause() {

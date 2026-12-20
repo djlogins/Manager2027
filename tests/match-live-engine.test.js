@@ -339,3 +339,18 @@ test("partida pausada não avança relógio nem eventos e retoma do mesmo instan
   engine.advance(1);
   assert.ok(engine.getState().elapsedSeconds > before.elapsedSeconds);
 });
+
+test("finalização pode registrar bola na trave como acontecimento real", () => {
+  let found = false;
+  for (let seed = 1; seed <= 120 && !found; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "post-event-" + seed },
+      homeTeam: { id: "home", name: "Mandante", players: squad("h", 90) },
+      awayTeam: { id: "away", name: "Visitante", players: squad("a", 50) },
+      seed
+    });
+    const state = finishMatch(engine);
+    found = state.events.some(event => event.type === "post");
+  }
+  assert.ok(found, "a amostra determinística deve registrar ao menos uma bola na trave");
+});

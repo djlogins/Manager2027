@@ -164,9 +164,14 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
         }
       } else {
-        const rebound = opponent.players.find(player => player.role !== "GOL") ?? keeper;
-        setBallOwner(rebound, opponent, 0.9);
-        addEvent("miss", opponent, rebound, "A finalização de " + carrier.name + " vai para fora.");
+        if (random() < 0.25) {
+          addEvent("post", team, carrier, carrier.name + " acerta a trave!");
+          setBallOwner(keeper, opponent, 0.9);
+        } else {
+          const rebound = opponent.players.find(player => player.role !== "GOL") ?? keeper;
+          setBallOwner(rebound, opponent, 0.9);
+          addEvent("miss", opponent, rebound, "A finalização de " + carrier.name + " vai para fora.");
+        }
       }
       nextActionAt += actionDelay(team, 3.4, 2.4);
       return;

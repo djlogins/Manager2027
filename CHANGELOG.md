@@ -42,3 +42,12 @@
 - O botão RETOMAR PARTIDA fica reservado exclusivamente à pausa manual durante o jogo.
 - Não é necessário abrir táticas, substituições ou estatísticas para liberar o início do segundo tempo.
 - Versão, histórico, cache e testes atualizados em conjunto.
+
+## [0.37.0] — 2026-12-20
+
+### Adicionado
+- Controles de velocidade lenta (0,5x), normal (1x) e rápida (2x) no relógio da partida.
+- A velocidade escolhida acelera ou reduz em conjunto relógio, movimentação e acontecimentos do motor, podendo ser alternada durante o jogo.
+- Notificações sobre o campo para gols, bolas na trave e eventos disciplinares/penalidades quando esses eventos forem registrados pelo motor.
+- A simulação de finalizações agora pode registrar bola na trave.
+- Versão, histórico, cache e testes atualizados em conjunto.

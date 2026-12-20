@@ -85,3 +85,14 @@ test("entrada automática no intervalo configura imediatamente o botão de inici
   const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
   assert.match(source, /state\.status === "halftime" && halftimeModal\.hidden[^\n]*showHalftimeMenu\(\)/);
 });
+
+test("relógio oferece três velocidades e notificações para acontecimentos decisivos", () => {
+  const match = { id: "live-speed-alerts" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, managedTeamId: "home", engine });
+  for (const speed of ["slow", "normal", "fast"]) assert.match(html, new RegExp('data-live-speed="' + speed + '"'));
+  assert.match(html, /data-live-pitch-alert/);
+  const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
+  assert.match(source, /engine\.advance\(delta \* speedMultipliers\[matchSpeed\]\)/);
+  for (const type of ["goal", "post", "yellow-card", "red-card", "penalty", "penalty-goal", "penalty-missed"]) assert.ok(source.includes('"' + type + '"'));
+});
