@@ -158,3 +158,12 @@
 - Jogadores expulsos são retirados de campo, registrados no histórico disciplinar da equipe e não podem ser substituídos.
 - Estatísticas da partida passam a contabilizar faltas, cartões amarelos e vermelhos, exibidas no painel do intervalo.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.41.0] — 2026-12-20
+
+### Melhorado
+- Placar da partida ao vivo passa a exibir, logo abaixo do resultado, os autores dos gols e os jogadores que receberam cartões, com minuto e identificação visual do tipo de ocorrência.
+- Resumo de gols e cartões mantém histórico próprio durante toda a partida, sem desaparecer quando o registro geral de acontecimentos atinge seu limite.
+- Gols em jogada, pênaltis convertidos, cartões amarelos e vermelhos alimentam o resumo do placar.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

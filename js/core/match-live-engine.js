@@ -50,7 +50,7 @@ function buildTeam(team, preparation, side) {
   return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, sentOff: [], substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
 }
 function cloneState(state) {
-  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])], sentOff: (team.sentOff ?? []).map(player => ({ ...player })), pendingSubstitutions: (team.pendingSubstitutions ?? []).map(item => ({ ...item })) })), events: state.events.map(event => ({ ...event })) };
+  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])], sentOff: (team.sentOff ?? []).map(player => ({ ...player })), pendingSubstitutions: (team.pendingSubstitutions ?? []).map(item => ({ ...item })) })), events: state.events.map(event => ({ ...event })), matchHighlights: (state.matchHighlights ?? []).map(event => ({ ...event })) };
 }
 
 export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
@@ -62,7 +62,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     possession: home.id, score: { home: 0, away: 0 },
     stats: { home: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0, fouls: 0, yellowCards: 0, redCards: 0 }, away: { shots: 0, shotsOnTarget: 0, goals: 0, passes: 0, tackles: 0, fouls: 0, yellowCards: 0, redCards: 0 } }, ball: { x: kickoffPlayer.x, y: kickoffPlayer.y, ownerId: kickoffPlayer.id },
     teams: [home, away],
-    events: [{ minute: 0, type: "kickoff", teamId: home.id, description: "Bola rolando! " + home.name + " começa com a posse." }]
+    events: [{ minute: 0, type: "kickoff", teamId: home.id, description: "Bola rolando! " + home.name + " começa com a posse." }], matchHighlights: []
   };
   const initialState = cloneState(state);
   let randomSeed = Number(seed) >>> 0, actionCount = 0, nextActionAt = 3.5;
@@ -106,7 +106,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     if (type === "foul") totals.fouls += 1;
     if (type === "yellow-card") totals.yellowCards += 1;
     if (type === "red-card") totals.redCards += 1;
-    state.events.push({ minute: state.minute, type, teamId: team.id, playerId: player.id, description });
+    const event = { minute: state.minute, type, teamId: team.id, teamName: team.name, playerId: player.id, playerName: player.name, description };
+    state.events.push(event);
+    if (["goal", "penalty-goal", "yellow-card", "red-card"].includes(type)) state.matchHighlights.push({ ...event });
     if (state.events.length > MAX_EVENTS) state.events.shift();
   }
   const tacticValues = {

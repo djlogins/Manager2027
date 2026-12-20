@@ -126,3 +126,19 @@ test("tela de estatísticas do intervalo inclui faltas e cartões", () => {
     assert.match(html, new RegExp('data-live-stat="away\\.' + key + '"'));
   }
 });
+
+
+test("placar reserva uma área para autores dos gols e jogadores advertidos", () => {
+  const match = { id: "live-score-highlights" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const html = renderLiveMatchScreen({ match, homeClub: { name: "Mandante" }, awayClub: { name: "Visitante" }, engine });
+  assert.match(html, /data-live-score-events/);
+  assert.match(html, /data-live-score-events-side="home"/);
+  assert.match(html, /data-live-score-events-side="away"/);
+});
+
+test("motor mantém histórico próprio de gols e cartões separado do registro geral", () => {
+  const match = { id: "live-score-highlights-state" };
+  const engine = createLiveMatch({ match, homeTeam: { id: "home", name: "Mandante", players: squad("h") }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  assert.deepEqual(engine.getState().matchHighlights, []);
+});
