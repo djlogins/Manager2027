@@ -101,3 +101,15 @@
 ### Corrigido
 - Corrigida a separação da definição do aviso de substituição na interface, garantindo que o módulo de jogo ao vivo seja interpretado corretamente.
 - Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.0] — 2026-12-20
+
+### Adicionado
+- O motor passa a gerar arremessos laterais quando um passe sai pela linha lateral, com reposição para a equipe adversária.
+- Disputas pela bola podem resultar em faltas e tiros livres; faltas dentro da área de pênalti podem gerar cobranças de pênalti.
+- Defesas do goleiro podem resultar em escanteio quando a bola é desviada para além da linha de fundo.
+- Cobranças de pênalti passam a ser resolvidas pelo motor, atualizando placar, estatísticas e reinício após gol ou defesa.
+- Cada reposição gerada pelo motor aciona o registro de paralisação oficial e pode efetivar substituições pendentes.
+- Avisos destacados no campo para tiros livres e escanteios.
+- Versão, histórico, cache e testes sincronizados.
