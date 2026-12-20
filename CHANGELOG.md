@@ -249,3 +249,11 @@
 - Tela de escalação valida o OVER como número inteiro na escala de 1 a 99 antes de exibi-lo.
 - Indicador visual de desenvolvimento restaurado: mostra o OVER atual e a marca do potencial cadastrado, sem simular treinamento ou evolução.
 - Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.44.6] — 2026-12-20
+
+### Corrigido
+- Corrigida a duplicação do termo “Grupo” na posição dos clubes exibida na Central do Treinador; o nome do grupo já inclui esse termo.
+- Acrescentado teste para garantir a apresentação correta de posição e grupo.
+- Versão, histórico, testes e cache do Service Worker sincronizados.

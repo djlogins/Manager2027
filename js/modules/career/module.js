@@ -276,7 +276,7 @@ export const careerModule = {
         if (!group) return "";
         const rows = season.getStandings(group.id);
         const index = rows.findIndex(row => row.clubId === clubId);
-        return index < 0 ? "" : `${index + 1}º${group.id === "geral" ? "" : ` • Grupo ${group.name}`}`;
+        return index < 0 ? "" : `${index + 1}º${group.id === "geral" ? "" : ` • ${group.name}`}`;
       };
       const nextOpponentId = nextMatch ? (nextMatch.home === currentCareer.clubId ? nextMatch.away : nextMatch.home) : null;
       const nextMatchIsToday = Boolean(nextMatch && nextMatch.date === careerDate);

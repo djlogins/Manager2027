@@ -47,6 +47,11 @@ test("Central oferece simulação confirmada em dia de jogo e avanço até a pr�
   assert.ok(source.includes("advanceUntilNextMatch({ confirmed: true })"));
 });
 
+test("posição na Central do Treinador não duplica a palavra Grupo", () => {
+  assert.ok(source.includes('` • ${group.name}`'));
+  assert.ok(!source.includes('` • Grupo ${group.name}`'));
+});
+
 test("Central do Treinador compara o GER médio dos 11 titulares dos dois clubes", () => {
   assert.ok(source.includes("clubStartingGer"));
   assert.ok(source.includes("homeStartingGer"));
