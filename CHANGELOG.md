@@ -77,3 +77,10 @@
 
 ### Observação
 - A integração de laterais, faltas, escanteios e pênaltis depende da implementação desses eventos reais no motor. As solicitações permanecem pendentes até uma paralisação reconhecida, sem simular uma parada inexistente.
+
+
+## [0.38.1] — 2026-12-20
+
+### Corrigido
+- Ajustado o teste de substituições no intervalo para solicitar a troca imediatamente antes do apito dos 45 minutos, isolando corretamente a regra de intervalo de paralisações ocorridas durante o primeiro tempo.
+- Versão e cache sincronizados com a revisão.

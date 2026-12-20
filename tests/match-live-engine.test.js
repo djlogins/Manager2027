@@ -379,7 +379,8 @@ test("limita três oportunidades por equipe e mantém contadores independentes",
 test("substituições pendentes no intervalo são imediatas e não consomem oportunidade; reinício zera tudo",()=>{
  const players=[...squad("h"),{id:"h-reserve",name:"Reserva",position:"ATA"}];
  const engine=createLiveMatch({match:{id:"halftime-sub"},homeTeam:{id:"home",players},awayTeam:{id:"away",players:squad("a")}});
- const team=engine.getState().teams[0];engine.queueSubstitution("home",team.players[10].id,"h-reserve");engine.advance(45);
+ engine.advance(44.9);
+ const team=engine.getState().teams[0];engine.queueSubstitution("home",team.players[10].id,"h-reserve");engine.advance(0.1);
  const changed=engine.getState().teams[0];assert.equal(changed.substitutionsUsed,1);assert.equal(changed.substitutionWindowsUsed,0);
  const reset=engine.restart().teams[0];assert.equal(reset.substitutionsUsed,0);assert.equal(reset.substitutionWindowsUsed,0);assert.equal(reset.pendingSubstitutions.length,0);
 });
