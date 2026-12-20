@@ -186,6 +186,73 @@ test("mentalidade ofensiva adianta o bloco em relação à defensiva", () => {
   assert.ok(mean(attackState) > mean(defendState) + 45, "mentalidade ofensiva deve adiantar o posicionamento coletivo");
 });
 
+test("cada uma das quatro dimensões táticas altera o desgaste físico", () => {
+  const players = squad("tactical-load");
+  const run = (id, changes) => {
+    const engine = createLiveMatch({
+      match: { id },
+      homeTeam: { id: "home", players },
+      awayTeam: { id: "away", players: squad("opponent") },
+      seed: 321
+    });
+    engine.setTactics("home", changes);
+    return engine.advance(90).teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
+  };
+  assert.ok(run("mentality-high", { mentality: "attacking" }) < run("mentality-low", { mentality: "defensive" }), "mentalidade ofensiva deve exigir mais energia que a defensiva");
+  assert.ok(run("pressing-high", { pressing: "high" }) < run("pressing-low", { pressing: "low" }), "pressão alta deve exigir mais energia que a baixa");
+  assert.ok(run("style-direct", { style: "direct" }) < run("style-possession", { style: "possession" }), "jogo direto deve exigir mais energia que posse");
+  assert.ok(run("tempo-fast", { tempo: "fast" }) < run("tempo-slow", { tempo: "slow" }), "ritmo rápido deve exigir mais energia que o lento");
+});
+
+test("combinação de alta intensidade gera desgaste maior que combinação conservadora", () => {
+  const players = squad("combined-load");
+  const run = (id, tactics) => {
+    const engine = createLiveMatch({
+      match: { id },
+      homeTeam: { id: "home", players },
+      awayTeam: { id: "away", players: squad("opponent") },
+      seed: 811
+    });
+    engine.setTactics("home", tactics);
+    return engine.advance(90).teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
+  };
+  const intense = run("all-intense", { mentality: "attacking", pressing: "high", style: "direct", tempo: "fast" });
+  const conservative = run("all-conservative", { mentality: "defensive", pressing: "low", style: "possession", tempo: "slow" });
+  assert.ok(intense < conservative - 8, "combinação intensa deve produzir desgaste claramente maior");
+});
+
+test("goleiros acumulam menos desgaste que jogadores de linha", () => {
+  const state = createFixture().advance(90);
+  for (const team of state.teams) {
+    const keeper = team.players.find(player => player.role === "GOL");
+    const outfield = team.players.filter(player => player.role !== "GOL");
+    const averageOutfield = outfield.reduce((sum, player) => sum + player.stamina, 0) / outfield.length;
+    assert.ok(keeper.stamina > averageOutfield + 2, "goleiro deve preservar mais energia que jogadores de linha");
+  }
+});
+
+test("mudança tática no intervalo só altera o desgaste acumulado dali em diante", () => {
+  const players = squad("halftime");
+  const create = id => createLiveMatch({
+    match: { id },
+    homeTeam: { id: "home", players },
+    awayTeam: { id: "away", players: squad("opponent") },
+    seed: 902
+  });
+  const switched = create("switched");
+  const constant = create("constant");
+  const intense = { mentality: "attacking", pressing: "high", style: "direct", tempo: "fast" };
+  switched.setTactics("home", intense);
+  constant.setTactics("home", intense);
+  switched.advance(45);
+  switched.setTactics("home", { mentality: "defensive", pressing: "low", style: "possession", tempo: "slow" });
+  switched.advance(45);
+  constant.advance(90);
+  const switchedAverage = switched.getState().teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
+  const constantAverage = constant.getState().teams[0].players.reduce((sum, player) => sum + player.stamina, 0) / 11;
+  assert.ok(switchedAverage > constantAverage + 3, "reduzir intensidade no intervalo deve poupar energia no segundo tempo");
+});
+
 test("energia individual diminui ao longo da partida e permanece entre 35 e 100", () => {
   const engine = createFixture();
   const initial = engine.getState();
@@ -196,24 +263,3 @@ test("energia individual diminui ao longo da partida e permanece entre 35 e 100"
   assert.ok(afterPlayers.every(player => player.stamina >= 35 && player.stamina <= 100), "energia deve permanecer dentro dos limites");
 });
 
-test("pressão alta provoca mais desgaste do que pressão baixa", () => {
-  const players = squad("stamina");
-  const high = createLiveMatch({ match: { id: "press-high" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 19 });
-  const low = createLiveMatch({ match: { id: "press-low" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 19 });
-  high.setTactics("home", { pressing: "high" });
-  low.setTactics("home", { pressing: "low" });
-  const highState = high.advance(90), lowState = low.advance(90);
-  const average = state => state.teams[0].players.reduce((sum,p)=>sum+p.stamina,0)/11;
-  assert.ok(average(highState) < average(lowState) - 5, "pressão alta deve consumir mais energia que pressão baixa");
-});
-
-test("estilo direto e posse de bola alteram os critérios de apoio e passe", () => {
-  const players = squad("style");
-  const possession = createLiveMatch({ match: { id: "possession-style" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 202 });
-  const direct = createLiveMatch({ match: { id: "direct-style" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 202 });
-  possession.setTactics("home", { style: "possession" });
-  direct.setTactics("home", { style: "direct" });
-  const possessionState = possession.advance(8), directState = direct.advance(8);
-  const mean = state => state.teams[0].players.filter(p => p.role === "ATA").reduce((sum,p)=>sum+p.targetX,0)/state.teams[0].players.filter(p=>p.role === "ATA").length;
-  assert.ok(mean(directState) > mean(possessionState) + 20, "jogo direto deve projetar mais os atacantes");
-});

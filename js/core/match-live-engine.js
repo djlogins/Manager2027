@@ -264,20 +264,30 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
   function movePlayers(delta) {
     for (const team of state.teams) {
       const defending = team.id !== state.possession;
-      const pressing = team.tactics?.pressing ?? "medium";
-      const staminaChange = pressing === "high" && defending ? -0.24 : pressing === "medium" && defending ? -0.09 : pressing === "low" ? 0.12 : 0.035;
-      const tempoFactor = team.tactics?.tempo === "fast" ? 1.18 : team.tactics?.tempo === "slow" ? 0.82 : 1;
+      const tactics = team.tactics ?? {};
+      const mentalityFactor = tactics.mentality === "attacking" ? 1.16 : tactics.mentality === "defensive" ? 0.88 : 1;
+      const pressingFactor = tactics.pressing === "high"
+        ? (defending ? 1.48 : 1.08)
+        : tactics.pressing === "low"
+          ? (defending ? 0.76 : 0.93)
+          : 1;
+      const styleFactor = tactics.style === "direct" ? 1.12 : tactics.style === "possession" ? 0.94 : 1;
+      const tempoFactor = tactics.tempo === "fast" ? 1.22 : tactics.tempo === "slow" ? 0.82 : 1;
+      // Cada fator representa uma decisão tática independente. A combinação multiplicativa
+      // permite que mudanças durante a partida alterem apenas o esforço dos próximos minutos.
+      const tacticalLoad = mentalityFactor * pressingFactor * styleFactor * tempoFactor;
       for (const player of team.players) {
         const effortDistance = Math.hypot(player.targetX - player.x, player.targetY - player.y);
-        const tempoCost = team.tactics?.tempo === "fast" ? 0.055 : team.tactics?.tempo === "slow" ? -0.015 : 0;
-        const mentalityCost = team.tactics?.mentality === "attacking" ? 0.025 : team.tactics?.mentality === "defensive" ? -0.012 : 0;
-        const roleCost = player.role === "ATA" || player.role === "MEI" ? 0.012 : 0;
-        const movementCost = Math.min(0.12, effortDistance * 0.00045);
-        const recovery = pressing === "low" && !defending ? 0.045 : 0;
-        const adjustedChange = staminaChange + tempoCost + mentalityCost + roleCost + movementCost - recovery;
-        player.stamina = Math.max(35, Math.min(100, (player.stamina ?? 100) + adjustedChange * delta));
+        const positionFactor = player.role === "GOL" ? 0.18
+          : player.role === "DEF" ? 0.90
+            : player.role === "MEI" ? 1.18 : 1.08;
+        const movementFactor = 1 + Math.min(0.30, effortDistance / 350);
+        const pressingEffort = tactics.pressing === "high" && defending && player.role !== "GOL" ? 1.08 : 1;
+        const drainPerGameMinute = 0.105 * tacticalLoad * positionFactor * movementFactor * pressingEffort;
+        player.stamina = Math.max(35, Math.min(100, (player.stamina ?? 100) - drainPerGameMinute * delta));
         const staminaFactor = 0.55 + player.stamina / 220;
-        const smoothing = Math.min(1, delta * 2.5 * tempoFactor * staminaFactor);
+        const movementTempoFactor = tempoFactor;
+        const smoothing = Math.min(1, delta * 2.5 * movementTempoFactor * staminaFactor);
         player.x += (player.targetX - player.x) * smoothing;
         player.y += (player.targetY - player.y) * smoothing;
       }
