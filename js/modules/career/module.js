@@ -20,6 +20,7 @@ import { createLiveMatch } from "../../core/match-live-engine.js";
 import { finalizeLiveMatch } from "../../core/live-match-finalization.js";
 import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js";
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
+import { getCareerMatchPreparation, saveCareerMatchPreparation } from "../../core/match-preparation-persistence.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
 import { renderPostMatchScreen } from "./post-match-view.js";
 
@@ -333,7 +334,7 @@ export const careerModule = {
 
       const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.tacaGuanabaraChampion ? `<p class="career-muted">Taça Guanabara: <strong>${escapeHtml(getClubById(progress.tacaGuanabaraChampion)?.name??progress.tacaGuanabaraChampion)}</strong>.</p>` : ""}${progress.tacaRioChampion ? `<p class="career-muted">Taça Rio: <strong>${escapeHtml(getClubById(progress.tacaRioChampion)?.name??progress.tacaRioChampion)}</strong>.</p>` : ""}${progress.champion ? `<p class="career-muted">Campeão estadual: <strong>${escapeHtml(getClubById(progress.champion)?.name??progress.champion)}</strong>.</p>` : ""}${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
 
-      const matchViewHtml = nextMatchIsToday && nextMatch ? renderMatchView({ match: nextMatch, competitionName: selectedCompetition?.name, homeClub: getClubById(nextMatch.home), awayClub: getClubById(nextMatch.away), homePlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.home) ?? [], awayPlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.away) ?? [], managedClubId: currentCareer.clubId, preparation: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationDraft.settings : currentCareer.matchPreparations?.[nextMatch.id] ?? null, availability: getCareerAvailability(currentCareer, nextMatch.date), selectedPlayerId: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationSelectedPlayerId : null }) : `<section class="season-panel"><p class="career-muted">Não há partida pendente para hoje. Volte à Central do Treinador para consultar o próximo compromisso.</p><button type="button" class="primary-button" data-route="career-dashboard">Voltar à central</button></section>`;
+      const matchViewHtml = nextMatchIsToday && nextMatch ? renderMatchView({ match: nextMatch, competitionName: selectedCompetition?.name, homeClub: getClubById(nextMatch.home), awayClub: getClubById(nextMatch.away), homePlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.home) ?? [], awayPlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.away) ?? [], managedClubId: currentCareer.clubId, preparation: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationDraft.settings : getCareerMatchPreparation(currentCareer, nextMatch.id), availability: getCareerAvailability(currentCareer, nextMatch.date), selectedPlayerId: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationSelectedPlayerId : null }) : `<section class="season-panel"><p class="career-muted">Não há partida pendente para hoje. Volte à Central do Treinador para consultar o próximo compromisso.</p><button type="button" class="primary-button" data-route="career-dashboard">Voltar à central</button></section>`;
 
       root.innerHTML = `
         ${currentCareer ? "" : `
@@ -589,11 +590,14 @@ export const careerModule = {
         return;
       }
 
-      const saved = storage.save({
-        ...career,
-        matchPreparations: { ...(career.matchPreparations ?? {}), [matchId]: confirmedPreparation },
-        updatedAt: new Date().toISOString()
-      });
+      const appliedTeam = liveEngine.getState().teams.find(team => team.id === career.clubId);
+      const appliedPlayerIds = appliedTeam?.players.map(player => player.id) ?? [];
+      if (JSON.stringify(appliedPlayerIds) !== JSON.stringify(confirmedPreparation.playerIds)) {
+        window.alert("A escalação escolhida não foi aplicada corretamente. A partida não será iniciada; confira os titulares e tente novamente.");
+        return;
+      }
+
+      const saved = storage.save(saveCareerMatchPreparation(career, matchId, confirmedPreparation));
       if (!saved.ok) {
         window.alert("Não foi possível salvar sua preparação nesta carreira.");
         return;

@@ -231,3 +231,12 @@
 - Formação e instruções táticas confirmadas são preservadas; a sugestão automática continua sendo usada somente quando nenhuma escalação foi fornecida.
 - Acrescentado teste de integração que troca jogadores entre setores, confirma os titulares, a formação, as táticas e o banco de reservas.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.4] — 2026-12-20
+
+### Corrigido
+- A escalação e as instruções táticas confirmadas no pré-jogo passam a ser salvas também como padrão da carreira e reaproveitadas nas partidas seguintes.
+- Preparações específicas de cada partida continuam tendo prioridade sobre o padrão da carreira.
+- Antes de iniciar a partida, o jogo confere se os 11 titulares criados pelo motor correspondem exatamente aos escolhidos pelo treinador; em caso de divergência, impede o início e informa o problema.
+- Versão, histórico, testes e cache do Service Worker sincronizados.

@@ -25,6 +25,10 @@ test("service worker usa um cache novo para esta versão", () => {
   assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v94`;'));
 });
 
+test("service worker inclui o módulo de persistência da escalação no shell", () => {
+  assert.ok(serviceWorker.includes("./js/core/match-preparation-persistence.js"));
+});
+
 test("histórico registra a versão atual", () => {
   assert.match(changelog, new RegExp("## \\[" + packageVersion.replaceAll(".", "\\.") + "\\]"));
 });
