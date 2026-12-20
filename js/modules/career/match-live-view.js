@@ -14,6 +14,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     tempo: [["slow","Lento"],["normal","Normal"],["fast","Rápido"]]
   };
   const tacticLabels = { mentality: "Mentalidade", pressing: "Pressão", style: "Estilo de jogo", tempo: "Ritmo" };
+  const staminaPanel = managedTeam ? '<section class="live-stamina-panel"><div class="live-stamina-heading"><div><p class="eyebrow">DESEMPENHO FÍSICO</p><h3>Condição dos jogadores</h3></div><small>ENERGIA</small></div><div class="live-stamina-list">' + managedTeam.players.map(player => '<div class="live-stamina-row" data-live-stamina-row="' + esc(player.id) + '"><div class="live-stamina-player"><strong>' + esc(player.shirtNumber ?? "•") + '</strong><span>' + esc(player.name) + '</span><small>' + esc(player.position) + '</small></div><div class="live-stamina-meter"><span data-live-stamina-fill="' + esc(player.id) + '" style="width:' + Math.round(player.stamina ?? 100) + '%"></span></div><b data-live-stamina-value="' + esc(player.id) + '">' + Math.round(player.stamina ?? 100) + '%</b></div>').join("") + '</div><p>O desgaste é individual. Ritmo acelerado, mentalidade ofensiva e pressão alta aumentam o consumo; jogadores cansados se movimentam e pressionam com menos intensidade.</p></section>' : "";
   const tacticsPanel = managedTeam ? '<section class="live-tactics-panel"><div><p class="eyebrow">COMANDO DO TREINADOR</p><h3>Instruções táticas</h3><p>Altere o comportamento da sua equipe durante a partida. Pressão alta aumenta o desgaste; posse aproxima os apoios; jogo direto acelera as transições.</p></div><div class="live-tactics-grid">' + Object.entries(tacticOptions).map(([key, options]) => '<label>' + tacticLabels[key] + '<select data-live-tactic="' + key + '">' + options.map(([value,label]) => '<option value="' + value + '"' + ((managedTeam.tactics?.[key] ?? (key === "pressing" ? "medium" : key === "tempo" ? "normal" : "balanced")) === value ? " selected" : "") + '>' + label + '</option>').join("") + '</select></label>').join("") + '</div><small data-live-tactics-feedback>As instruções são aplicadas imediatamente.</small></section>' : "";
   const players = state.teams.flatMap(team => team.players);
   const markers = players.map(player => {
@@ -30,6 +31,7 @@ export function renderLiveMatchScreen({ match, competitionName, homeClub, awayCl
     markers + '<g class="live-ball" data-live-ball transform="translate(' + state.ball.x + ' ' + state.ball.y + ')" aria-label="Bola"><circle class="live-ball-base" r="8.5"/><path class="live-ball-mark" d="M0 -4.2L4 -1.3L2.5 3.5H-2.5L-4 -1.3Z M0 -4.2L0 -7 M4 -1.3L7 -2 M2.5 3.5L4.5 6 M-2.5 3.5L-4.5 6 M-4 -1.3L-7 -2"/></g></svg></div>' +
     '<div class="live-match-legend"><span><i class="live-legend-home"></i>' + esc(homeClub?.name ?? state.teams[0].name) + '</span><span><i class="live-legend-away"></i>' + esc(awayClub?.name ?? state.teams[1].name) + '</span></div>' +
     tacticsPanel +
+    staminaPanel +
     '<div class="live-match-controls"><button type="button" class="primary-button" data-live-match-pause>PAUSAR</button><button type="button" class="secondary-button" data-live-match-exit>VOLTAR À PREPARAÇÃO</button></div>' +
     '<section class="live-match-events"><p class="eyebrow">ACONTECIMENTOS DA PARTIDA</p><ol data-live-events><li>A partida começou.</li></ol></section>' +
     '<p class="live-match-footnote">Partida ao vivo: jogadores autônomos, circulação da bola, finalizações, defesas, gols e comandos táticos do treinador. O registro oficial do resultado será integrado à carreira em uma próxima etapa.</p>' +
@@ -52,6 +54,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
   let disposed = false;
   const tacticsPanel = root.querySelector(".live-tactics-panel");
   const tacticsFeedback = root.querySelector("[data-live-tactics-feedback]");
+  const staminaRows = [...root.querySelectorAll("[data-live-stamina-row]")];
   function onTacticsChange(event) {
     const select = event.target.closest?.("[data-live-tactic]");
     if (!select || !managedTeamId) return;
@@ -84,6 +87,17 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
       if (player) { node.setAttribute("x", player.x.toFixed(1)); node.setAttribute("y", (player.y + 4).toFixed(1)); }
     }
     if (ball) ball.setAttribute("transform", "translate(" + state.ball.x.toFixed(1) + " " + state.ball.y.toFixed(1) + ")");
+    for (const row of staminaRows) {
+      const id = row.getAttribute("data-live-stamina-row");
+      const player = byId.get(id);
+      if (!player) continue;
+      const value = Math.round(player.stamina ?? 100);
+      const fill = row.querySelector("[data-live-stamina-fill]");
+      const label = row.querySelector("[data-live-stamina-value]");
+      const level = value <= 55 ? "low" : value <= 75 ? "medium" : "high";
+      if (fill) { fill.style.width = value + "%"; fill.dataset.level = level; }
+      if (label) { label.textContent = value + "%"; label.dataset.level = level; }
+    }
     const latest = state.events.slice(-6);
     const eventKey = latest.map(item => item.minute + ":" + item.type + ":" + item.description).join("|");
     if (eventList && eventKey !== lastEventKey) {

@@ -18,6 +18,9 @@ test("tela ao vivo exibe campo, 22 jogadores, relógio e equipes", () => {
   assert.match(html, /JOGO AO VIVO/);
   assert.match(html, /Carioca 2027/);
   assert.match(html, /data-live-clock/);
+  assert.match(html, /DESEMPENHO FÍSICO/);
+  assert.equal((html.match(/data-live-stamina-row=/g) ?? []).length, 11);
+  assert.match(html, /data-live-stamina-fill=/);
   assert.match(html, /data-live-ball/);
   assert.equal((html.match(/data-live-player=/g) ?? []).length, 22);
   assert.ok(!html.includes("M500 12V628"), "linha central longitudinal removida conforme solicitado");

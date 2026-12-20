@@ -186,6 +186,16 @@ test("mentalidade ofensiva adianta o bloco em relação à defensiva", () => {
   assert.ok(mean(attackState) > mean(defendState) + 45, "mentalidade ofensiva deve adiantar o posicionamento coletivo");
 });
 
+test("energia individual diminui ao longo da partida e permanece entre 35 e 100", () => {
+  const engine = createFixture();
+  const initial = engine.getState();
+  const after = engine.advance(90);
+  const beforePlayers = new Map(initial.teams.flatMap(team => team.players).map(player => [player.id, player.stamina]));
+  const afterPlayers = after.teams.flatMap(team => team.players);
+  assert.ok(afterPlayers.some(player => player.stamina < beforePlayers.get(player.id)), "ao menos parte dos atletas deve acumular desgaste");
+  assert.ok(afterPlayers.every(player => player.stamina >= 35 && player.stamina <= 100), "energia deve permanecer dentro dos limites");
+});
+
 test("pressão alta provoca mais desgaste do que pressão baixa", () => {
   const players = squad("stamina");
   const high = createLiveMatch({ match: { id: "press-high" }, homeTeam: { id: "home", players }, awayTeam: { id: "away", players: squad("opp") }, seed: 19 });

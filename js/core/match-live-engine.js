@@ -268,8 +268,15 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const staminaChange = pressing === "high" && defending ? -0.24 : pressing === "medium" && defending ? -0.09 : pressing === "low" ? 0.12 : 0.035;
       const tempoFactor = team.tactics?.tempo === "fast" ? 1.18 : team.tactics?.tempo === "slow" ? 0.82 : 1;
       for (const player of team.players) {
-        player.stamina = Math.max(45, Math.min(100, (player.stamina ?? 100) + staminaChange * delta));
-        const staminaFactor = 0.72 + player.stamina / 360;
+        const effortDistance = Math.hypot(player.targetX - player.x, player.targetY - player.y);
+        const tempoCost = team.tactics?.tempo === "fast" ? 0.055 : team.tactics?.tempo === "slow" ? -0.015 : 0;
+        const mentalityCost = team.tactics?.mentality === "attacking" ? 0.025 : team.tactics?.mentality === "defensive" ? -0.012 : 0;
+        const roleCost = player.role === "ATA" || player.role === "MEI" ? 0.012 : 0;
+        const movementCost = Math.min(0.12, effortDistance * 0.00045);
+        const recovery = pressing === "low" && !defending ? 0.045 : 0;
+        const adjustedChange = staminaChange + tempoCost + mentalityCost + roleCost + movementCost - recovery;
+        player.stamina = Math.max(35, Math.min(100, (player.stamina ?? 100) + adjustedChange * delta));
+        const staminaFactor = 0.55 + player.stamina / 220;
         const smoothing = Math.min(1, delta * 2.5 * tempoFactor * staminaFactor);
         player.x += (player.targetX - player.x) * smoothing;
         player.y += (player.targetY - player.y) * smoothing;

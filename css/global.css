@@ -359,3 +359,23 @@
 .live-tactics-grid select{width:100%;min-width:0;min-height:43px;padding:8px 10px;border:1px solid #ffffff25;border-radius:9px;background:#071711;color:#f0f6f2;font:inherit;font-size:12px;font-weight:750}
 .live-tactics-panel>[data-live-tactics-feedback]{color:#9eb3a7;font-size:10px;line-height:1.4}
 @media(max-width:350px){.live-tactics-grid{grid-template-columns:1fr}}
+.live-stamina-panel{display:grid;gap:12px;padding:15px;border:1px solid #ffffff20;border-radius:15px;background:#10231d}
+.live-stamina-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.live-stamina-heading .eyebrow{margin-bottom:5px}
+.live-stamina-heading h3{margin:0;color:#f0f6f2;font-size:17px}
+.live-stamina-heading>small{color:#9eb3a7;font-size:9px;font-weight:900;letter-spacing:.1em}
+.live-stamina-list{display:grid;gap:9px}
+.live-stamina-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,.8fr) 36px;align-items:center;gap:9px}
+.live-stamina-player{display:flex;align-items:center;gap:6px;min-width:0}
+.live-stamina-player strong{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:6px;background:#c9f36b18;color:#c9f36b;font-size:9px}
+.live-stamina-player span{overflow:hidden;color:#e4eee8;font-size:10px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.live-stamina-player small{color:#91a79a;font-size:8px}
+.live-stamina-meter{height:7px;overflow:hidden;border-radius:99px;background:#ffffff18}
+.live-stamina-meter span{display:block;height:100%;border-radius:99px;background:#c9f36b;transition:width .25s linear,background .25s linear}
+.live-stamina-meter span[data-level="medium"]{background:#e9bd55}
+.live-stamina-meter span[data-level="low"]{background:#f07867}
+.live-stamina-row>b{color:#d9f99d;font-size:10px;text-align:right;font-variant-numeric:tabular-nums}
+.live-stamina-row>b[data-level="medium"]{color:#e9bd55}
+.live-stamina-row>b[data-level="low"]{color:#ff9884}
+.live-stamina-panel>p{margin:0;color:#91a79a;font-size:10px;line-height:1.5}
+@media(max-width:360px){.live-stamina-row{grid-template-columns:minmax(0,1fr) 65px 34px;gap:6px}.live-stamina-player{gap:4px}.live-stamina-player span{font-size:9px}.live-stamina-player small{font-size:7px}}
