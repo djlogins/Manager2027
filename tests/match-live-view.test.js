@@ -94,10 +94,24 @@ test("relógio oferece três velocidades e notificações para acontecimentos de
   assert.match(html, /data-live-pitch-alert/);
   const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
   assert.match(source, /engine\.advance\(delta \* speedMultipliers\[matchSpeed\]\)/);
-  for (const type of ["goal", "post", "yellow-card", "red-card", "penalty", "penalty-goal", "penalty-missed"]) assert.ok(source.includes(type));
+  for (const type of ["goal", "post", "yellow-card", "red-card", "penalty", "penalty-goal", "penalty-missed", "substitution"]) assert.ok(source.includes(type));
 });
 
 test("tela informa que substituições em jogo aguardam paralisação oficial",async()=>{
  const source=await readFile(new URL("../js/modules/career/match-live-view.js",import.meta.url),"utf8");
  assert.match(source,/engine\.queueSubstitution/);assert.match(source,/próxima paralisação oficial/);assert.match(source,/substitutionWindowsUsed/);
+});
+
+
+test("escalação projetada antecipa titulares e reservas enquanto a troca aguarda a paralisação", async () => {
+  const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
+  assert.match(source, /const projectedStarters = team\.players\.map/);
+  assert.match(source, /const projectedBench = team\.bench\.filter/);
+  assert.match(source, /TROCA PENDENTE/);
+  assert.match(source, /pendingIncoming\.has\(player\.id\)/);
+});
+
+test("substituição efetivada possui notificação de acontecimento importante", async () => {
+  const source = await readFile(new URL("../js/modules/career/match-live-view.js", import.meta.url), "utf8");
+  assert.match(source, /substitution: \["SUBSTITUIÇÃO!"/);
 });

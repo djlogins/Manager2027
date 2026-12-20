@@ -384,3 +384,17 @@ test("substituições pendentes no intervalo são imediatas e não consomem opor
  const changed=engine.getState().teams[0];assert.equal(changed.substitutionsUsed,1);assert.equal(changed.substitutionWindowsUsed,0);
  const reset=engine.restart().teams[0];assert.equal(reset.substitutionsUsed,0);assert.equal(reset.substitutionWindowsUsed,0);assert.equal(reset.pendingSubstitutions.length,0);
 });
+
+
+test("substituição só vira acontecimento da partida quando é efetivada", () => {
+  const players = [...squad("h"), { id: "h-event-reserve", name: "Reserva do evento", position: "ATA" }];
+  const engine = createLiveMatch({ match: { id: "substitution-event" }, homeTeam: { id: "home", name: "Mandante", players }, awayTeam: { id: "away", name: "Visitante", players: squad("a") } });
+  const starter = engine.getState().teams[0].players[10];
+  engine.queueSubstitution("home", starter.id, "h-event-reserve");
+  assert.equal(engine.getState().events.some(event => event.type === "substitution"), false, "pedido pendente não deve anunciar entrada em campo");
+  engine.registerStoppage("throw-in");
+  const events = engine.getState().events.filter(event => event.type === "substitution");
+  assert.equal(events.length, 1);
+  assert.match(events[0].description, /substitui/);
+  assert.match(events[0].description, /Reserva do evento/);
+});

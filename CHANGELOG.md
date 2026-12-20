@@ -84,3 +84,13 @@
 ### Corrigido
 - Ajustado o teste de substituições no intervalo para solicitar a troca imediatamente antes do apito dos 45 minutos, isolando corretamente a regra de intervalo de paralisações ocorridas durante o primeiro tempo.
 - Versão e cache sincronizados com a revisão.
+
+
+## [0.38.2] — 2026-12-20
+
+### Melhorado
+- A tela de escalação passa a refletir imediatamente as substituições pendentes: quem vai entrar aparece na escalação projetada e quem vai sair aparece entre as reservas.
+- Jogadores envolvidos em uma troca pendente ficam identificados e protegidos contra uma segunda seleção conflitante até a efetivação.
+- Quando a substituição é efetivamente realizada em uma paralisação oficial ou no intervalo, ela entra no histórico da partida e recebe aviso destacado no campo.
+- O pedido pendente não é anunciado como se a troca já tivesse acontecido; o anúncio ocorre somente na entrada efetiva do jogador.
+- Versão, histórico, cache e testes sincronizados.

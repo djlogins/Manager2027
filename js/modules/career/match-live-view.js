@@ -97,25 +97,38 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     const starters = subModal?.querySelector("[data-live-roster-starters]");
     const bench = subModal?.querySelector("[data-live-roster-bench]");
     if (!team || !starters || !bench) return;
-    const makeRow = (player, side) => {
+    const pending = team.pendingSubstitutions ?? [];
+    const pendingOutgoing = new Set(pending.map(item => item.outgoingId));
+    const pendingIncoming = new Set(pending.map(item => item.incomingId));
+    const projectedStarters = team.players.map(player => {
+      const change = pending.find(item => item.outgoingId === player.id);
+      return change ? team.bench.find(playerOnBench => playerOnBench.id === change.incomingId) ?? player : player;
+    });
+    const projectedBench = team.bench.filter(player => !pendingIncoming.has(player.id)).concat(
+      team.players.filter(player => pendingOutgoing.has(player.id))
+    );
+    const pendingIds = new Set([...pendingOutgoing, ...pendingIncoming]);
+    if (pendingIds.has(selectedRosterPlayerId)) selectedRosterPlayerId = null;
+    const makeRow = (player, side, isPending = false) => {
       const button = document.createElement("button"); button.type = "button"; button.className = "live-roster-player";
       button.dataset.liveRosterPlayer = player.id; button.dataset.rosterSide = side;
       if (player.id === selectedRosterPlayerId) button.classList.add("is-selected");
+      if (isPending) { button.classList.add("is-pending"); button.disabled = true; button.setAttribute("aria-label", player.name + " — substituição pendente"); }
       const shirt = document.createElement("span"); shirt.className = "live-roster-shirt"; shirt.textContent = player.shirtNumber ?? "•";
       const main = document.createElement("span"); main.className = "live-roster-main";
       const name = document.createElement("strong"); name.textContent = player.name;
-      const details = document.createElement("small"); details.textContent = (player.position ?? "—") + " • OVER " + Math.round(player.overall ?? 0); main.append(name, details);
+      const details = document.createElement("small"); details.textContent = (player.position ?? "—") + " • OVER " + Math.round(player.overall ?? 0) + (isPending ? " • TROCA PENDENTE" : ""); main.append(name, details);
       const energy = document.createElement("span"); energy.className = "live-roster-energy";
       const value = document.createElement("b"); value.textContent = Math.round(player.stamina ?? 100) + "%";
       const label = document.createElement("small"); label.textContent = "ENERGIA"; energy.append(value, label);
       button.append(shirt, main, energy); return button;
     };
-    starters.replaceChildren(...team.players.map(player => makeRow(player, "starter")));
-    bench.replaceChildren(...team.bench.map(player => makeRow(player, "bench")));
-    starters.previousElementSibling.textContent = "EM CAMPO (" + team.players.length + ")";
-    bench.previousElementSibling.textContent = "NO BANCO (" + team.bench.length + ")";
+    starters.replaceChildren(...projectedStarters.map(player => makeRow(player, "starter", pendingIncoming.has(player.id))));
+    bench.replaceChildren(...projectedBench.map(player => makeRow(player, "bench", pendingOutgoing.has(player.id))));
+    starters.previousElementSibling.textContent = "ESCALAÇÃO (" + projectedStarters.length + ")";
+    bench.previousElementSibling.textContent = "RESERVAS (" + projectedBench.length + ")";
     const counter = subModal.querySelector("[data-live-sub-counter]");
-    if (counter) counter.textContent = "Substituições: " + team.substitutionsUsed + "/5 • Oportunidades: " + (team.substitutionWindowsUsed ?? 0) + "/3 • Pendentes: " + (team.pendingSubstitutions?.length ?? 0) + "."
+    if (counter) counter.textContent = "Substituições: " + team.substitutionsUsed + "/5 • Oportunidades: " + (team.substitutionWindowsUsed ?? 0) + "/3 • Pendentes: " + pending.length + ".";
   }
   function onRosterSelection(event) {
     const row = event.target.closest?.("[data-live-roster-player]"); if (!row) return;
@@ -233,7 +246,7 @@ export function mountLiveMatchView(root, engine, managedTeamId) {
     const signature = [event.minute, event.type, event.teamId, event.playerId, event.description].join("|");
     if (notifiedEvents.has(signature)) return;
     const definitions = {
-      goal: ["GOL!", event.description],
+      goal: ["GOL!", event.description],\n      substitution: ["SUBSTITUIÇÃO!", event.description],
       post: ["NA TRAVE!", event.description],
       "yellow-card": ["CARTÃO AMARELO", event.description],
       "red-card": ["CARTÃO VERMELHO", event.description],
