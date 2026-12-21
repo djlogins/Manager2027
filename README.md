@@ -2,13 +2,13 @@
 
 Jogo independente de gestão de futebol, desenvolvido com HTML, CSS e JavaScript ES Modules, com experiência mobile-first e instalação como PWA.
 
-**Versão de desenvolvimento:** 0.47.2  
+**Versão de desenvolvimento:** 0.47.3  
 **Branch de desenvolvimento:** `etapa-08-escudos-oficiais`
 
 ## Como testar
 
 1. Abra o preview da branch de desenvolvimento:  
-   `https://raw.githack.com/djlogins/Manager2027/etapa-08-escudos-oficiais/index.html?v=0.47.2`
+   `https://raw.githack.com/djlogins/Manager2027/etapa-08-escudos-oficiais/index.html?v=0.47.3`
 2. No celular, use o Chrome e, se desejar, instale o aplicativo pela opção de instalação do navegador.
 3. Para desenvolvimento local, sirva os arquivos por HTTPS ou servidor local. Não abra `index.html` diretamente com `file://`, pois módulos ES e Service Worker exigem um servidor.
 
