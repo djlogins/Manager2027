@@ -12,11 +12,15 @@ const groups = [
   { title: "ATAQUE", codes: ["PE", "PD", "ATA"] },
   { title: "OUTROS", codes: ["UNK"] }
 ];
-const categoryLabels = { professional: "Profissional", sub20: "Sub-20", sub17: "Sub-17" };
+const categoryLabels = { professional: "Profissional", sub20: "Categorias de base", sub17: "Categorias de base" };
 const statusLabels = { confirmed: "Contrato confirmado", candidate: "Em avaliação", youth: "Formado na base", "loaned-out": "Emprestado" };
 const attributeLabels = { pace:"Velocidade",shooting:"Finalização",passing:"Passe",dribbling:"Drible",defending:"Defesa",physical:"Físico",diving:"Defesas",handling:"Manejo",kicking:"Reposição",reflexes:"Reflexos",speed:"Agilidade",positioning:"Posicionamento" };
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[char]);
 const number = value => Number.isInteger(value) ? value : "—";
+export function getRelatedRosterStatus(players = [], relatedIds = []) {
+ const ids = new Set(Array.isArray(relatedIds) ? relatedIds : []); const selected = players.filter(player => ids.has(player.id)); const goalkeepers = selected.filter(player => player.position === "GOL").length;
+ return { count: ids.size, goalkeepers, ready: ids.size >= 20 && ids.size <= 25 && goalkeepers >= 2 };
+}
 const initials = name => String(name || "Jogador").trim().split(/\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
 function portraitIndex(key) {
   let hash=2166136261; for(const char of String(key || "player")) { hash ^= char.charCodeAt(0); hash=Math.imul(hash,16777619); }
@@ -46,7 +50,10 @@ export function renderCareerSquadPanel({ career, engine, getClubName = id => id 
   const clubName=getClubName(career.clubId);
   const ordered=[...roster].sort((a,b)=>(["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD","ATA","UNK"].indexOf(a.position)-["GOL","ZAG","LE","LD","VOL","MC","MEI","PE","PD","ATA","UNK"].indexOf(b.position)) || String(a.name).localeCompare(String(b.name),"pt-BR"));
   const summary=`<div class="squad-summary"><div><strong>${roster.length}</strong><small>NO ELENCO</small></div><div><strong>${selectable.length}</strong><small>DISPONÍVEIS</small></div><div><strong>${roster.filter(p=>p.rosterRole==="owner").length}</strong><small>EMPRESTADOS</small></div></div>`;
-  const filters=[["all","Todos"],["professional","Profissional"],["sub20","Sub-20"],["sub17","Sub-17"]];
+  const relatedIds = Array.isArray(career.squadRelatedPlayerIds) ? career.squadRelatedPlayerIds : [];
+  const relatedStatus = getRelatedRosterStatus(selectable, relatedIds);
+  const relatedStatusText = relatedStatus.ready ? "Lista pronta para o pré-jogo." : `${Math.max(0,20-relatedStatus.count)} atleta(s) para atingir o mínimo de 20 • ${Math.max(0,2-relatedStatus.goalkeepers)} goleiro(s) para cumprir o mínimo de 2.`;
+  const filters=[["all","Todos"],["professional","Profissional"],["base","Categorias de base"]];
   const filterHtml=filters.map(([value,label],i)=>`<button type="button" class="squad-filter${i===0?" is-active":""}" data-squad-filter="${value}" aria-pressed="${i===0}">${label}</button>`).join("");
   const sections=groups.map(group=>{
     const players=ordered.filter(p=>group.codes.includes(p.position));
@@ -54,14 +61,19 @@ export function renderCareerSquadPanel({ career, engine, getClubName = id => id 
     return `<section class="squad-position-group"><div class="squad-group-heading"><h3>${group.title}</h3><span>${players.length}</span></div><div class="squad-player-list">${players.map(player=>{
       const category=player.squadCategory || "professional";
       const role=player.rosterRole==="owner"?"Emprestado a outro clube":player.movementType==="loan"?"Empréstimo recebido":statusLabels[player.contractStatus]||"Vínculo em avaliação";
-      return `<button type="button" class="squad-player-card" data-squad-player-id="${escapeHtml(player.id)}" data-squad-category="${escapeHtml(category)}" data-squad-search="${escapeHtml((player.name+" "+(player.fullName||"")+" "+(positions[player.position]||"")).toLocaleLowerCase("pt-BR"))}" aria-haspopup="dialog">
-        <span class="squad-shirt">${number(player.shirtNumber)}</span><span class="squad-player-copy"><strong>${escapeHtml(player.name)}</strong><small>${escapeHtml(positions[player.position]||"Posição em avaliação")} • ${Number.isInteger(player.age)?player.age+" anos":"idade pendente"}</small><small class="squad-player-status">${escapeHtml(role)}${category!=="professional"?" • "+categoryLabels[category]:""}</small></span><span class="squad-player-rating"><strong>${number(player.overall)}</strong><small>GER</small></span><span class="squad-player-rating"><strong>${number(player.potential)}</strong><small>POT</small></span>
-      </button>`;
+      const related = relatedIds.includes(player.id);
+      const canSelect = selectable.some(item => item.id === player.id);
+      const filterCategory = category === "professional" ? "professional" : "base";
+      return `<div class="squad-player-entry" data-squad-category="${filterCategory}" data-squad-search="${escapeHtml((player.name+" "+(player.fullName||"")+" "+(positions[player.position]||"")).toLocaleLowerCase("pt-BR"))}">
+        <button type="button" class="squad-player-card" data-squad-player-id="${escapeHtml(player.id)}" aria-haspopup="dialog">
+          <span class="squad-shirt">${number(player.shirtNumber)}</span><span class="squad-player-copy"><strong>${escapeHtml(player.name)}</strong><small>${escapeHtml(positions[player.position]||"Posição em avaliação")} • ${Number.isInteger(player.age)?player.age+" anos":"idade pendente"}</small><small class="squad-player-status">${escapeHtml(role)}${category!=="professional"?" • Categorias de base":""}</small></span><span class="squad-player-rating"><strong>${number(player.overall)}</strong><small>GER</small></span><span class="squad-player-rating"><strong>${number(player.potential)}</strong><small>POT</small></span>
+        </button><button type="button" class="squad-related-toggle${related?" is-selected":""}" data-squad-related-toggle="${escapeHtml(player.id)}" aria-pressed="${related}" ${canSelect?"":"disabled"}>${canSelect?(related?"REMOVER":"RELACIONAR"):"INDISPONÍVEL"}</button>
+      </div>`;
     }).join("")}</div></section>`;
   }).join("");
   return `<section class="season-panel career-squad-panel" aria-label="Meu elenco">
     <div class="squad-club-heading">${renderClubCrest(career.clubId,{className:"club-crest club-crest-list"})}<div><p class="eyebrow">ELENCO DA CARREIRA</p><h3>${escapeHtml(clubName)}</h3><small>Dados exclusivos deste save</small></div></div>
-    ${summary}<label class="squad-search-label" for="squad-search">Buscar jogador</label><input id="squad-search" class="squad-search" type="search" placeholder="Digite o nome ou a posição">
+    ${summary}<section class="squad-related-panel" aria-label="Lista permanente de relacionados"><div class="squad-related-title"><div><p class="eyebrow">LISTA PERMANENTE</p><h3>Relacionados</h3></div><strong data-squad-related-count>${relatedStatus.count}/25</strong></div><p class="squad-related-rules">Mínimo de 20 • máximo de 25 • pelo menos 2 goleiros</p><p class="squad-related-feedback" data-squad-related-status>${escapeHtml(relatedStatusText)}</p></section><label class="squad-search-label" for="squad-search">Buscar jogador</label><input id="squad-search" class="squad-search" type="search" placeholder="Digite o nome ou a posição">
     <div class="squad-filters" role="group" aria-label="Filtrar por categoria">${filterHtml}</div>
     ${sections || '<p class="career-muted">O elenco deste clube ainda não possui jogadores cadastrados.</p>'}
     <p class="career-muted">Toque em um atleta para abrir sua ficha. Os jogadores emprestados para outros clubes continuam vinculados ao clube, mas não ficam disponíveis para escalação.</p>

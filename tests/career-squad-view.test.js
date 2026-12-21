@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { renderCareerSquadPanel, renderCareerSquadProfile } from "../js/modules/career/squad-view.js";
+import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "../js/modules/career/squad-view.js";
 
 const view = readFileSync(new URL("../js/modules/career/squad-view.js", import.meta.url), "utf8");
 const career = readFileSync(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
@@ -41,9 +41,18 @@ test("renderiza o elenco da carreira com dados reais do motor sem inventar campo
   assert.match(html, /DEFESA|ATAQUE/);
   assert.match(html, /Goleiro Teste/);
   assert.match(html, /Atacante Base/);
-  assert.match(html, /data-squad-category="sub20"/);
+  assert.match(html, /data-squad-category="base"/);
   assert.match(html, /class="club-crest/);
   const profile=renderCareerSquadProfile(roster[0],"Vasco");
   assert.match(profile,/FICHA DO JOGADOR/);
   assert.match(profile,/Defesas/);
+});
+
+test("lista permanente respeita mínimo, máximo e goleiros", () => {
+  const roster = [{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:23},(_,i)=>({id:"p"+i,position:"ATA"}))];
+  const ids = roster.slice(0,20).map(p=>p.id);
+  assert.equal(getRelatedRosterStatus(roster,ids).ready,true);
+  assert.equal(getRelatedRosterStatus(roster,ids.slice(0,19)).ready,false);
+  assert.equal(getRelatedRosterStatus(roster,roster.slice(2,22).map(p=>p.id)).ready,false);
+  assert.equal(getRelatedRosterStatus(roster,roster.map(p=>p.id)).ready,true);
 });

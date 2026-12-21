@@ -13,7 +13,7 @@ import { createCareerMarket } from "../../core/career-market.js";
 import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
-import { renderCareerSquadPanel, renderCareerSquadProfile } from "./squad-view.js";
+import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "./squad-view.js";
 import { renderCareerContractsPanel } from "./contracts-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
@@ -1003,11 +1003,33 @@ root.addEventListener("submit", event => {
     root.addEventListener("input", event => {
       if (event.target.id !== "squad-search") return;
       const query = event.target.value.trim().toLocaleLowerCase("pt-BR");
-      root.querySelectorAll("[data-squad-player-id]").forEach(card => { const categoryVisible = root.querySelector("[data-squad-filter].is-active")?.dataset.squadFilter || "all"; card.hidden = (categoryVisible!=="all" && card.dataset.squadCategory!==categoryVisible) || !card.dataset.squadSearch.includes(query); });
-      root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll("[data-squad-player-id]")].some(card=>!card.hidden); });
+      root.querySelectorAll(".squad-player-entry").forEach(card => { const categoryVisible = root.querySelector("[data-squad-filter].is-active")?.dataset.squadFilter || "all"; card.hidden = (categoryVisible!=="all" && card.dataset.squadCategory!==categoryVisible) || !card.dataset.squadSearch.includes(query); });
+      root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll(".squad-player-entry")].some(card=>!card.hidden); });
     });
     root.addEventListener("click", event => {
       if (event.target.closest("[data-squad-profile-close]") || event.target.matches("[data-squad-profile-backdrop]")) { root.querySelector("[data-squad-profile-container]")?.replaceChildren(); return; }
+      const relatedToggle = event.target.closest("[data-squad-related-toggle]");
+      if (relatedToggle) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career || !activeMarketEngine) return;
+        const playerId = relatedToggle.dataset.squadRelatedToggle;
+        const relatedIds = Array.isArray(career.squadRelatedPlayerIds) ? [...career.squadRelatedPlayerIds] : [];
+        const index = relatedIds.indexOf(playerId);
+        if (index >= 0) relatedIds.splice(index, 1);
+        else { if (relatedIds.length >= 25) { window.alert("A lista permanente permite no máximo 25 atletas."); return; } relatedIds.push(playerId); }
+        const saved = storage.save({ ...career, squadRelatedPlayerIds: relatedIds, updatedAt: new Date().toISOString() });
+        if (!saved.ok) { window.alert("Não foi possível salvar a lista de relacionados nesta carreira."); return; }
+        gameState.setCareer(saved.career);
+        const status = getRelatedRosterStatus(activeMarketEngine.getSelectablePlayers(career.clubId), relatedIds);
+        relatedToggle.classList.toggle("is-selected", index < 0);
+        relatedToggle.setAttribute("aria-pressed", String(index < 0));
+        relatedToggle.textContent = index < 0 ? "REMOVER" : "RELACIONAR";
+        const count = root.querySelector("[data-squad-related-count]");
+        const feedback = root.querySelector("[data-squad-related-status]");
+        if (count) count.textContent = `${status.count}/25`;
+        if (feedback) feedback.textContent = status.ready ? "Lista pronta para o pré-jogo." : `${Math.max(0,20-status.count)} atleta(s) para atingir o mínimo de 20 • ${Math.max(0,2-status.goalkeepers)} goleiro(s) para cumprir o mínimo de 2.`;
+        return;
+      }
       const squadPlayerButton = event.target.closest("[data-squad-player-id]");
       if (squadPlayerButton) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
@@ -1021,8 +1043,8 @@ root.addEventListener("submit", event => {
         const filter = squadFilter.dataset.squadFilter;
         root.querySelectorAll("[data-squad-filter]").forEach(button => { const active=button===squadFilter; button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active)); });
         const query = root.querySelector("#squad-search")?.value.trim().toLocaleLowerCase("pt-BR") || "";
-        root.querySelectorAll("[data-squad-player-id]").forEach(card => { card.hidden = (filter!=="all" && card.dataset.squadCategory!==filter) || !card.dataset.squadSearch.includes(query); });
-        root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll("[data-squad-player-id]")].some(card=>!card.hidden); });
+        root.querySelectorAll(".squad-player-entry").forEach(card => { card.hidden = (filter!=="all" && card.dataset.squadCategory!==filter) || !card.dataset.squadSearch.includes(query); });
+        root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll(".squad-player-entry")].some(card=>!card.hidden); });
         return;
       }
       if (event.target.closest("[data-live-match-pause]")) { liveMatchController?.togglePause(); return; }

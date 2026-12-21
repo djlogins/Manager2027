@@ -1,5 +1,13 @@
 # Histórico de versões — Manager2027
 
+## [0.51.0] — 2026-12-21
+
+### Melhorado
+- Plantel passa a usar somente Profissional e Categorias de base.
+- Criada lista permanente de relacionados por carreira, com salvamento automático.
+- Limites universais: mínimo de 20, máximo de 25 e pelo menos 2 goleiros.
+- Integração com pré-jogo e substituições ao vivo ficará para etapas posteriores.
+
 ## [0.50.0] — 2026-12-21
 
 ### Corrigido
