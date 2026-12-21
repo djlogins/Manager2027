@@ -6,7 +6,7 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 
 | Clube | Arquivo local | Situação | Origem do SVG |
 |---|---|---|---|
-| Americano FC (Campos) | americano.svg | Pendente | Página de identificação: https://football-logos.cc/pt/brazil/americano-rj/ |
+| Americano FC (Campos) | americano.svg | Incluído | football-logos.cc — https://football-logos.cc/pt/brazil/americano-rj/ |
 | Bangu | bangu.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Bangu.svg |
 | Boavista SC (Saquarema) | boavista.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Boavista_SC.svg |
 | Botafogo FR | botafogo-rj.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Botafogo_FR.svg |
@@ -21,9 +21,10 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 
 ## Fontes e créditos
 
+- Escudo do Americano FC (Campos): https://football-logos.cc/pt/brazil/americano-rj/ (arquivo SVG fornecido pelo usuário).
 - Coleção de participantes do Carioca 2027: https://football-logos.cc/pt/brazil/campeonato-carioca/
-- Repositório dos SVGs incluídos: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
-- O repositório de origem declara licença MIT; a licença foi copiada para `SOURCE-LICENSE-MIT.txt`.
+- Repositório dos demais SVGs incluídos: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
+- O repositório JoseArroyave declara licença MIT; a licença foi copiada para `SOURCE-LICENSE-MIT.txt`.
 - Os escudos, nomes e marcas continuam pertencendo aos respectivos clubes. A licença do repositório de origem não substitui direitos sobre as marcas dos clubes.
 
 ## Regras técnicas
@@ -35,7 +36,7 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 
 ## Estado real
 
-- Arquivos SVG adicionados: 11/12.
-- Arquivo pendente: Americano FC.
+- Arquivos SVG adicionados: 12/12.
+- Catálogo de arquivos do Carioca completo.
 - Integração com os cadastros e componentes da interface: ainda não iniciada.
 - Trabalho exclusivo na branch `etapa-08-escudos-oficiais`; a `main` permanece preservada.
