@@ -24,5 +24,5 @@ test("clube sem escudo mantém fallback tipográfico acessível", () => {
   const html = renderClubCrest("clube-sem-escudo");
   assert.match(html, /role="img"/);
   assert.match(html, /aria-label="Escudo de clube-sem-escudo"/);
-  assert.match(html, /<span aria-hidden="true">CS<\/span>/);
+  assert.match(html, /<span aria-hidden="true">CS<\/span>/);\n  const underscoreHtml = renderClubCrest("clube_sem_escudo");\n  assert.match(underscoreHtml, /<span aria-hidden="true">CS<\/span>/);
 });

@@ -1,4 +1,4 @@
-# Histórico de versões — Manager2027
+# Histórico de versões — Manager2027\n\n## [0.47.2] — 2026-12-21\n\n### Corrigido\n- Fallback tipográfico de clubes sem escudo agora identifica corretamente nomes separados por hífen ou sublinhado.\n- Acrescentado teste para os dois formatos de identificador.\n- Versão, histórico, HTML, cache do Service Worker e testes sincronizados.\n\n# Histórico de versões — Manager2027
 
 ## [0.47.1] — 2026-12-21
 
