@@ -278,3 +278,12 @@
 ### Corrigido
 - Sincronização da nota calculada com o campo consumido pela interface ao registrar gols, finalizações, defesas e demais eventos; a nota agora acompanha o desempenho durante a partida.
 - Atualização também do valor exibido para o autor da finalização defendida.
+
+
+## [0.45.2] — 2026-12-20
+
+### Corrigido
+- Cache offline ampliado para incluir os módulos essenciais de finanças, mercado de transferências, força dos clubes, perfis financeiros e catálogo central de elencos.
+- Incluídas no pré-carregamento as telas de finanças e mercado da carreira.
+- Testes de versão agora verificam a presença desses módulos no shell offline.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
