@@ -56,7 +56,7 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
 test("service worker inclui persistência da escalação e avaliador no shell", () => {
   assert.ok(serviceWorker.includes("./js/core/match-preparation-persistence.js"));
   assert.ok(serviceWorker.includes("./js/core/player-match-ratings.js"));
-  for (const id of ["americano","bangu","boavista","botafogo-rj","flamengo","fluminense","madureira","nova-iguacu","portuguesa-rj","sampaio-correa-rj","vasco","volta-redonda"]) assert.ok(serviceWorker.includes("./assets/crests/" + id + ".svg"));
+  for (const id of ["americano","bangu","boavista","botafogo-rj","flamengo","fluminense","madureira","nova-iguacu","portuguesa-rj","sampaio-correa-rj","vasco","volta-redonda","botafogo-sp","capivariano","corinthians","ferroviaria","guarani","juventus-sp","mirassol","noroeste","novorizontino","palmeiras","portuguesa-sp","primavera","red-bull-bragantino","santos","sao-bernardo","sao-paulo"]) assert.ok(serviceWorker.includes("./assets/crests/" + id + ".svg"));
 });
 
 test("histórico registra a versão atual", () => {
