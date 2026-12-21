@@ -1,5 +1,17 @@
 # Histórico de versões — Manager2027
 
+## [0.50.0] — 2026-12-21
+
+### Corrigido
+- Corrigida a rota de Contratos, que antes era tratada como desconhecida e redirecionava para o início.
+- Reforçada a atualização do Service Worker, desativando o cache HTTP do script e solicitando atualização no carregamento.
+- Incrementada a versão do cache para substituir os arquivos antigos.
+
+### Melhorado
+- Meu Elenco passa a funcionar como uma central de áreas independentes: Plantel, Contratos, Desenvolvimento, Treinamento individual, Departamento médico e Estatísticas.
+- Cada área possui rota própria e navegação de retorno para Meu Elenco.
+- Plantel e Contratos mantêm seus painéis próprios; as demais telas ficam preparadas para receber seus respectivos sistemas sem duplicar motores existentes.
+
 ## [0.49.0] — 2026-12-21
 
 ### Adicionado

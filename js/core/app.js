@@ -6,7 +6,7 @@ import { systemHealthModule } from "../modules/system-health/module.js";
 import { navigationModule } from "../modules/navigation/module.js";
 import { careerModule } from "../modules/career/module.js";
 import { clubsModule } from "../modules/clubs/module.js";
-const APP_VERSION = "0.49.0";
+const APP_VERSION = "0.50.0";
 const registry=createRegistry(),events=createEventBus(),gameState=createGameState();
 const context=Object.freeze({registry,events,gameState});
 registry.register(systemHealthModule.id,systemHealthModule);
@@ -59,4 +59,4 @@ try {
 } catch (error) {
   showStartupError(error);
 }
-if("serviceWorker"in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(error=>console.warn("Service worker registration failed:",error)));}
+if("serviceWorker"in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"}).then(registration=>registration.update()).catch(error=>console.warn("Service worker registration failed:",error)));}
