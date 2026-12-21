@@ -287,3 +287,11 @@
 - Incluídas no pré-carregamento as telas de finanças e mercado da carreira.
 - Testes de versão agora verificam a presença desses módulos no shell offline.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.45.3] — 2026-12-20
+
+### Corrigido
+- Incluídas no cache offline as telas de finanças e mercado da carreira, ausentes da lista de pré-carregamento.
+- Teste de integridade do PWA ampliado para percorrer todos os arquivos JavaScript do aplicativo e exigir sua presença no shell offline.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
