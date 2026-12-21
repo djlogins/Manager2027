@@ -13,7 +13,7 @@ const sw = readFileSync(new URL("../service-worker.js", import.meta.url), "utf8"
 test("Meu Elenco usa o elenco da carreira ativa e separa os setores", () => {
   assert.match(view, /engine\.getClubRoster\(career\.clubId\)/);
   for (const label of ["GOLEIROS","DEFESA","MEIO-CAMPO","ATAQUE"]) assert.match(view, new RegExp(label));
-  assert.match(career, /view === "career-area-squad" \? squadPanel/);
+  assert.match(career, /view === "career-area-squad-plantel" \? squadPanel/);
 });
 
 test("Meu Elenco oferece busca, filtros e ficha individual", () => {
@@ -25,8 +25,8 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 
 test("versão 0.50.0 e cache do aplicativo estão sincronizados", () => {
   assert.equal(pkg.version, "0.50.0");
-  assert.match(html, /0\.49\.0/);
-  assert.match(app, /0\.49\.0/);
+  assert.match(html, /0\.50\.0/);
+  assert.match(app, /0\.50\.0/);
   assert.match(sw, /CACHE_PREFIX.*v113/);
   assert.match(sw, /squad-view\.js/);
 });
