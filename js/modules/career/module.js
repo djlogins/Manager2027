@@ -997,7 +997,8 @@ root.addEventListener("submit", event => {
       if (squadFilter) {
         const filter = squadFilter.dataset.squadFilter;
         root.querySelectorAll("[data-squad-filter]").forEach(button => { const active=button===squadFilter; button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active)); });
-        root.querySelectorAll("[data-squad-player-id]").forEach(card => { card.hidden = filter!=="all" && card.dataset.squadCategory!==filter; });
+        const query = root.querySelector("#squad-search")?.value.trim().toLocaleLowerCase("pt-BR") || "";
+        root.querySelectorAll("[data-squad-player-id]").forEach(card => { card.hidden = (filter!=="all" && card.dataset.squadCategory!==filter) || !card.dataset.squadSearch.includes(query); });
         root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll("[data-squad-player-id]")].some(card=>!card.hidden); });
         return;
       }

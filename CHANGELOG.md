@@ -13,8 +13,6 @@
 ### Processo
 - Esta entrega permanece em branch de desenvolvimento e depende de testes automatizados e validação manual antes de qualquer merge.
 
-# Histórico de versões — Manager2027
-
 ## [0.47.3] — 2026-12-21
 
 ### Corrigido

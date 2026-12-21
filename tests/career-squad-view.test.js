@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { renderCareerSquadPanel, renderCareerSquadProfile } from "../js/modules/career/squad-view.js";
 
 const view = readFileSync(new URL("../js/modules/career/squad-view.js", import.meta.url), "utf8");
 const career = readFileSync(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
@@ -28,4 +29,21 @@ test("versão 0.48.0 e cache do aplicativo estão sincronizados", () => {
   assert.match(app, /0\.48\.0/);
   assert.match(sw, /manager2027-shell-v111/);
   assert.match(sw, /squad-view\.js/);
+});
+
+test("renderiza o elenco da carreira com dados reais do motor sem inventar campos", () => {
+  const roster = [
+    { id:"gk-1", name:"Goleiro Teste", position:"GOL", age:25, shirtNumber:1, overall:70, potential:75, squadCategory:"professional", contractStatus:"confirmed", rosterRole:"current", movementType:"none", attributes:{diving:70,handling:70,kicking:70,reflexes:70,speed:70,positioning:70} },
+    { id:"fw-1", name:"Atacante Base", position:"ATA", age:18, shirtNumber:null, overall:64, potential:82, squadCategory:"sub20", contractStatus:"youth", rosterRole:"current", movementType:"none", attributes:null }
+  ];
+  const html = renderCareerSquadPanel({ career:{clubId:"vasco"}, engine:{getClubRoster:()=>roster,getSelectablePlayers:()=>roster}, getClubName:()=> "Vasco" });
+  assert.match(html, /GOLEIROS/);
+  assert.match(html, /DEFESA|ATAQUE/);
+  assert.match(html, /Goleiro Teste/);
+  assert.match(html, /Atacante Base/);
+  assert.match(html, /data-squad-category="sub20"/);
+  assert.match(html, /class="club-crest/);
+  const profile=renderCareerSquadProfile(roster[0],"Vasco");
+  assert.match(profile,/FICHA DO JOGADOR/);
+  assert.match(profile,/Defesas/);
 });
