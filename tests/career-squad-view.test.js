@@ -27,7 +27,7 @@ test("versão 0.51.0 e cache do aplicativo estão sincronizados", () => {
   assert.equal(pkg.version, "0.51.0");
   assert.match(html, /0\.51\.0/);
   assert.match(app, /0\.51\.0/);
-  assert.match(sw, /CACHE_PREFIX.*v113/);
+  assert.match(sw, /CACHE_PREFIX.*v114/);
   assert.match(sw, /squad-view\.js/);
 });
 
