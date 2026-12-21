@@ -22,6 +22,7 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 ## Fontes e créditos
 
 - Escudo do Americano FC (Campos): https://football-logos.cc/pt/brazil/americano-rj/ (arquivo SVG fornecido pelo usuário).
+- Escudo moderno do Corinthians: football-logos.cc (arquivo SVG fornecido pelo usuário; substitui a versão anterior do catálogo).
 - Coleção de participantes do Carioca 2027: https://football-logos.cc/pt/brazil/campeonato-carioca/
 - Repositório dos demais SVGs incluídos: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
 - O repositório JoseArroyave declara licença MIT; a licença foi copiada para `SOURCE-LICENSE-MIT.txt`.
@@ -48,7 +49,7 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 |---|---|---|---|
 | Botafogo-SP | botafogo-sp.svg | Incluído | JoseArroyave/football-logos — Botafogo_SP.svg |
 | Capivariano | capivariano.svg | Incluído | VinuBolao/VinuBolao — public/images/logos/capivariano.svg; identidade conferida com referências do clube |
-| Corinthians | corinthians.svg | Incluído | JoseArroyave/football-logos — Corinthians.svg |
+| Corinthians | corinthians.svg | Atualizado para o escudo moderno | football-logos.cc — SVG fornecido pelo usuário |
 | Ferroviária | ferroviaria.svg | Incluído | JoseArroyave/football-logos — Ferroviaria.svg |
 | Guarani | guarani.svg | Incluído | JoseArroyave/football-logos — Guarani.svg |
 | Juventus-SP | juventus-sp.svg | Incluído | JoseArroyave/football-logos — Juventus_da_Mooca.svg |
