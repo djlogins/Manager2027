@@ -118,8 +118,8 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     if (type === "foul") totals.fouls += 1;
     if (type === "yellow-card") totals.yellowCards += 1;
     if (type === "red-card") totals.redCards += 1;
-    if (player?.performance) { recordPlayerPerformanceEvent(player.performance, type, player.position); if (type === "turnover") recordPlayerPerformanceEvent(player.performance, "interception", player.position); if (type === "miss" || type === "post") recordPlayerPerformanceEvent(player.performance, "shot-off-target", player.position); syncPerformance(team, player); }
-    if (type === "save" && details.shotById) { const attacking = state.teams.find(item => item.id !== team.id); const shooter = attacking?.players.find(item => item.id === details.shotById); if (shooter?.performance) { recordPlayerPerformanceEvent(shooter.performance, "shot-on-target", shooter.position); syncPerformance(attacking, shooter); } }
+    if (player?.performance) { recordPlayerPerformanceEvent(player.performance, type, player.position); if (type === "turnover") recordPlayerPerformanceEvent(player.performance, "interception", player.position); if (type === "miss" || type === "post") recordPlayerPerformanceEvent(player.performance, "shot-off-target", player.position); player.rating = player.performance.rating; syncPerformance(team, player); }
+    if (type === "save" && details.shotById) { const attacking = state.teams.find(item => item.id !== team.id); const shooter = attacking?.players.find(item => item.id === details.shotById); if (shooter?.performance) { recordPlayerPerformanceEvent(shooter.performance, "shot-on-target", shooter.position); shooter.rating = shooter.performance.rating; syncPerformance(attacking, shooter); } }
     const event = { minute: state.minute, type, teamId: team.id, teamName: team.name, playerId: player.id, playerName: player.name, description, ...details };
     state.events.push(event);
     if (["goal", "penalty-goal", "yellow-card", "red-card"].includes(type)) state.matchHighlights.push({ ...event });

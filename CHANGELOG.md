@@ -271,3 +271,10 @@
 
 ### Limitações transparentes
 - Assistências, passes errados e defesas difíceis ainda não são pontuados porque o motor atual não registra esses detalhes de forma confiável.
+
+
+## [0.45.1] — 2026-12-20
+
+### Corrigido
+- Sincronização da nota calculada com o campo consumido pela interface ao registrar gols, finalizações, defesas e demais eventos; a nota agora acompanha o desempenho durante a partida.
+- Atualização também do valor exibido para o autor da finalização defendida.
