@@ -5,5 +5,5 @@ export function renderClubCrest(clubId, { className = "club-crest" } = {}) {
   const name = club?.name ?? clubId ?? "Clube";
   const initials = String(name).trim().split(/\s+/).slice(0, 2).map(part => part[0] ?? "").join("").toUpperCase();
   const image = club?.crest ? '<img src="./' + esc(club.crest) + '" alt="" loading="lazy" decoding="async">' : '<span aria-hidden="true">' + esc(initials || "CL") + '</span>';
-  return '<span class="club-crest ' + esc(className) + '" role="img" aria-label="Escudo de ' + esc(name) + '">' + image + '</span>';
+  return '<span class="club-crest ' + esc(className) + '" data-club-id="' + esc(club?.id ?? clubId ?? "") + '" role="img" aria-label="Escudo de ' + esc(name) + '">' + image + '</span>';
 }

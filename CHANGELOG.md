@@ -340,3 +340,14 @@
 
 ### Processo
 - Cache do Service Worker atualizado para v105; versão, HTML, changelog e testes sincronizados.
+
+
+## [0.46.2] — 2026-12-21
+
+### Corrigido
+- Removidos conflitos de estilos antigos que ainda aplicavam recorte em formato de escudo, fundo e moldura aos escudos reais na Central do Treinador, preparação e placar ao vivo.
+- Invólucros de exibição permanecem transparentes e sem recorte; cada arquivo conserva sua proporção natural com enquadramento por `object-fit: contain`.
+- Identificador do clube exposto no componente visual para permitir ajustes individuais de escala sem editar a arte original.
+
+### Processo
+- Versão, histórico, HTML, cache do Service Worker e testes sincronizados.
