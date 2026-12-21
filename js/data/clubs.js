@@ -1,5 +1,5 @@
 // Catálogo inicial de participantes das competições estaduais de 2027.
-// Escudos do Carioca vinculados aos assets catalogados; Paulista permanece com fallback.
+// Escudos oficiais do Carioca e do Paulistão vinculados aos assets locais.
 export const clubs = Object.freeze([
   { id: "americano", name: "Americano", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/americano.svg" },
   { id: "bangu", name: "Bangu", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/bangu.svg" },
@@ -14,22 +14,22 @@ export const clubs = Object.freeze([
   { id: "vasco", name: "Vasco da Gama", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/vasco.svg" },
   { id: "volta-redonda", name: "Volta Redonda", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/volta-redonda.svg" },
 
-  { id: "botafogo-sp", name: "Botafogo-SP", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "capivariano", name: "Capivariano", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "corinthians", name: "Corinthians", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "ferroviaria", name: "Ferroviária", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "guarani", name: "Guarani", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "juventus-sp", name: "Juventus", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "mirassol", name: "Mirassol", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "noroeste", name: "Noroeste", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "novorizontino", name: "Novorizontino", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "palmeiras", name: "Palmeiras", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "portuguesa-sp", name: "Portuguesa", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "primavera", name: "Primavera", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "red-bull-bragantino", name: "Red Bull Bragantino", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "santos", name: "Santos", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "sao-bernardo", name: "São Bernardo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
-  { id: "sao-paulo", name: "São Paulo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null }
+  { id: "botafogo-sp", name: "Botafogo-SP", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/botafogo-sp.svg" },
+  { id: "capivariano", name: "Capivariano", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/capivariano.svg" },
+  { id: "corinthians", name: "Corinthians", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/corinthians.svg" },
+  { id: "ferroviaria", name: "Ferroviária", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/ferroviaria.svg" },
+  { id: "guarani", name: "Guarani", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/guarani.svg" },
+  { id: "juventus-sp", name: "Juventus", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/juventus-sp.svg" },
+  { id: "mirassol", name: "Mirassol", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/mirassol.svg" },
+  { id: "noroeste", name: "Noroeste", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/noroeste.svg" },
+  { id: "novorizontino", name: "Novorizontino", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/novorizontino.svg" },
+  { id: "palmeiras", name: "Palmeiras", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/palmeiras.svg" },
+  { id: "portuguesa-sp", name: "Portuguesa", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/portuguesa-sp.svg" },
+  { id: "primavera", name: "Primavera", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/primavera.svg" },
+  { id: "red-bull-bragantino", name: "Red Bull Bragantino", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/red-bull-bragantino.svg" },
+  { id: "santos", name: "Santos", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/santos.svg" },
+  { id: "sao-bernardo", name: "São Bernardo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/sao-bernardo.svg" },
+  { id: "sao-paulo", name: "São Paulo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/sao-paulo.svg" }
 ]);
 
 export function getClubsForCompetition(competitionId) {

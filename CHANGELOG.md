@@ -351,3 +351,14 @@
 
 ### Processo
 - Versão, histórico, HTML, cache do Service Worker e testes sincronizados.
+
+
+## [0.47.0] — 2026-12-21
+
+### Adicionado
+- Inclusão dos 16 escudos do Paulistão A1 2027 em SVG local.
+- Catálogo dos 28 clubes (12 Carioca e 16 Paulistão) totalmente vinculado aos arquivos de escudo.
+- Os escudos paulistas reutilizam o componente central e o padrão visual aprovado na versão 0.46.2: transparência, proporção natural e ausência de molduras artificiais.
+
+### Processo
+- Atualização do app shell offline, versão, histórico e testes do catálogo.
