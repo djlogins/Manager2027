@@ -1,0 +1,317 @@
+# Histórico de versões — Manager2027
+
+## [0.33.0] — 2026-12-20
+
+### Adicionado
+- Controle central da versão do aplicativo, sincronizado com o número do pacote.
+- Número da versão atualizado e visível no cabeçalho do jogo.
+- Histórico de alterações no arquivo `CHANGELOG.md`.
+
+### Corrigido
+- Identificação de cache dos arquivos de entrada HTML/CSS/JavaScript alinhada à versão do aplicativo.
+- Cache do Service Worker incrementado para substituir o conjunto anterior de arquivos.
+- Testes automatizados agora verificam a sincronização entre versão, interface, cache e histórico.
+
+### Processo
+- Cada nova correção ou implementação deverá atualizar a versão, o histórico, os identificadores de cache e os testes na mesma alteração.
+- A versão só será considerada validada após os testes automatizados passarem.
+
+## [0.34.0] — 2026-12-20
+
+### Melhorado
+- Painel de substituições com titulares e reservas em listas paralelas.
+- Cada jogador exibe número, nome, posição, OVER e energia.
+- Dois titulares podem trocar posições sem consumir substituição.
+- Titular e reserva podem ser selecionados para realizar substituição, respeitando o limite de cinco.
+- Botões PAUSAR e SUBSTITUIÇÕES reposicionados abaixo do campo e da legenda das equipes.
+- Versão, histórico, cache do Service Worker e testes atualizados em conjunto.
+
+## [0.35.0] — 2026-12-20
+
+### Melhorado
+- O botão PAUSAR abre o painel de comando do treinador, compartilhado com o intervalo.
+- Relógio, movimentação, ações e eventos ficam congelados enquanto o painel está aberto.
+- O painel durante a partida oferece RETOMAR PARTIDA; no intervalo permanece INICIAR SEGUNDO TEMPO.
+- Retomar continua do instante exato da pausa, preservando placar, eventos, energia e alterações táticas/substituições.
+- Versão, histórico, cache e testes atualizados em conjunto.
+
+## [0.36.0] — 2026-12-20
+
+### Corrigido
+- A entrada automática no intervalo agora configura imediatamente o painel como INTERVALO e exibe INICIAR SEGUNDO TEMPO.
+- O botão RETOMAR PARTIDA fica reservado exclusivamente à pausa manual durante o jogo.
+- Não é necessário abrir táticas, substituições ou estatísticas para liberar o início do segundo tempo.
+- Versão, histórico, cache e testes atualizados em conjunto.
+
+## [0.37.0] — 2026-12-20
+
+### Adicionado
+- Controles de velocidade lenta (0,5x), normal (1x) e rápida (2x) no relógio da partida.
+- A velocidade escolhida acelera ou reduz em conjunto relógio, movimentação e acontecimentos do motor, podendo ser alternada durante o jogo.
+- Notificações sobre o campo para gols, bolas na trave e eventos disciplinares/penalidades quando esses eventos forem registrados pelo motor.
+- A simulação de finalizações agora pode registrar bola na trave.
+- Versão, histórico, cache e testes atualizados em conjunto.
+
+## [0.37.1] — 2026-12-20
+
+### Corrigido
+- Ajustado o teste assíncrono da tela de jogo ao vivo para validar os controles de velocidade e os avisos de campo.
+- Versão e cache sincronizados com a revisão dos testes.
+
+## [0.37.2] — 2026-12-20
+
+### Corrigido
+- Ajustada a verificação dos tipos de acontecimentos importantes na interface de jogo ao vivo.
+- Versão e cache sincronizados com a revisão dos testes.
+
+
+## [0.38.0] — 2026-12-20
+
+### Adicionado
+- Substituições solicitadas durante o jogo ficam pendentes até uma paralisação oficial reconhecida pelo motor.
+- Cada equipe possui limite independente de cinco substituições e três oportunidades; várias trocas na mesma paralisação consomem uma oportunidade.
+- Substituições pendentes são aplicadas imediatamente no intervalo, sem consumir oportunidade.
+- Tiros de meta após finalização para fora e reinícios após gol acionam solicitações pendentes.
+- Pausa manual não efetiva nem contabiliza substituições.
+- Versão, histórico, cache e testes sincronizados.
+
+### Observação
+- A integração de laterais, faltas, escanteios e pênaltis depende da implementação desses eventos reais no motor. As solicitações permanecem pendentes até uma paralisação reconhecida, sem simular uma parada inexistente.
+
+
+## [0.38.1] — 2026-12-20
+
+### Corrigido
+- Ajustado o teste de substituições no intervalo para solicitar a troca imediatamente antes do apito dos 45 minutos, isolando corretamente a regra de intervalo de paralisações ocorridas durante o primeiro tempo.
+- Versão e cache sincronizados com a revisão.
+
+
+## [0.38.2] — 2026-12-20
+
+### Melhorado
+- A tela de escalação passa a refletir imediatamente as substituições pendentes: quem vai entrar aparece na escalação projetada e quem vai sair aparece entre as reservas.
+- Jogadores envolvidos em uma troca pendente ficam identificados e protegidos contra uma segunda seleção conflitante até a efetivação.
+- Quando a substituição é efetivamente realizada em uma paralisação oficial ou no intervalo, ela entra no histórico da partida e recebe aviso destacado no campo.
+- O pedido pendente não é anunciado como se a troca já tivesse acontecido; o anúncio ocorre somente na entrada efetiva do jogador.
+- Versão, histórico, cache e testes sincronizados.
+
+
+## [0.38.3] — 2026-12-20
+
+### Corrigido
+- Corrigida a separação da definição do aviso de substituição na interface, garantindo que o módulo de jogo ao vivo seja interpretado corretamente.
+- Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.0] — 2026-12-20
+
+### Adicionado
+- O motor passa a gerar arremessos laterais quando um passe sai pela linha lateral, com reposição para a equipe adversária.
+- Disputas pela bola podem resultar em faltas e tiros livres; faltas dentro da área de pênalti podem gerar cobranças de pênalti.
+- Defesas do goleiro podem resultar em escanteio quando a bola é desviada para além da linha de fundo.
+- Cobranças de pênalti passam a ser resolvidas pelo motor, atualizando placar, estatísticas e reinício após gol ou defesa.
+- Cada reposição gerada pelo motor aciona o registro de paralisação oficial e pode efetivar substituições pendentes.
+- Avisos destacados no campo para tiros livres e escanteios.
+- Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.1] — 2026-12-20
+
+### Corrigido
+- Conectados ao motor os eventos de arremesso lateral, tiro livre, escanteio e pênalti, com reposições e posse coerentes.
+- Ajustada a área de pênalti ao campo de jogo em escala, para reconhecer faltas dentro da área.
+- Avisos visuais para escanteios e tiros livres e estatísticas de gols de pênalti sincronizadas.
+- Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.2] — 2026-12-20
+
+### Ajustado
+- Faltas passam a ser avaliadas diretamente nas disputas próximas entre jogadores, tornando tiros livres e pênaltis parte efetiva das jogadas.
+- Testes passam a acompanhar os eventos ao longo da partida, incluindo gols de pênalti e o histórico limitado exibido no jogo.
+- Contagem de gols inclui cobranças de pênalti convertidas.
+- Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.3] — 2026-12-20
+
+### Corrigido
+- Ajustada a validação do placar para comparar gols com as estatísticas acumuladas da partida, sem depender do histórico visual limitado aos últimos acontecimentos.
+- Teste de descrição distingue gols em jogada e pênaltis convertidos.
+- Versão, histórico, cache e testes sincronizados.
+
+
+## [0.39.4] — 2026-12-20
+
+### Corrigido
+- Após um gol, a bola passa a ser posicionada no círculo central antes da saída da equipe adversária.
+- Tiros de meta após finalizações para fora e pênaltis desperdiçados passam a iniciar na região da pequena área, com o goleiro como responsável pela reposição.
+- Reposições de tiro de meta continuam registrando a paralisação oficial e podem efetivar substituições pendentes.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.40.0] — 2026-12-20
+
+### Adicionado
+- Faltas podem gerar advertência por cartão amarelo ou expulsão direta em infração grave simulada.
+- O segundo cartão amarelo para o mesmo atleta resulta em expulsão.
+- Jogadores expulsos são retirados de campo, registrados no histórico disciplinar da equipe e não podem ser substituídos.
+- Estatísticas da partida passam a contabilizar faltas, cartões amarelos e vermelhos, exibidas no painel do intervalo.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.41.0] — 2026-12-20
+
+### Melhorado
+- Placar da partida ao vivo passa a exibir, logo abaixo do resultado, os autores dos gols e os jogadores que receberam cartões, com minuto e identificação visual do tipo de ocorrência.
+- Resumo de gols e cartões mantém histórico próprio durante toda a partida, sem desaparecer quando o registro geral de acontecimentos atinge seu limite.
+- Gols em jogada, pênaltis convertidos, cartões amarelos e vermelhos alimentam o resumo do placar.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.42.0] — 2026-12-20
+
+### Adicionado
+- Ao atingir o apito final, a tela libera a ação para encerrar e salvar oficialmente a partida.
+- O resultado ao vivo passa a ser registrado no histórico da carreira com placar, estatísticas, gols, cartões e acontecimentos.
+- O calendário, as fases e a classificação são recalculados a partir do resultado salvo, permitindo avançar para os próximos confrontos.
+- O salvamento só é permitido quando o motor confirma o estado de partida encerrada.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.43.0] — 2026-12-20
+
+### Corrigido
+- Conectado o botão de encerramento da partida ao fluxo real de registro do resultado na carreira.
+- O salvamento valida o apito final, associa o resultado à partida correta e impede registro duplicado.
+- Após salvar, o treinador recebe o relatório da partida com placar, estatísticas, gols, cartões e acontecimentos registrados.
+- Em caso de falha de armazenamento, a partida permanece disponível para nova tentativa.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.43.1] — 2026-12-20
+
+### Corrigido
+- O botão de encerramento agora recebe seu próprio evento de clique diretamente na tela da partida, sem depender da delegação global da carreira.
+- A finalização informa na própria tela qualquer falha de validação ou salvamento, em vez de falhar silenciosamente.
+- O botão é protegido contra acionamento repetido e sua inscrição é removida ao desmontar a tela.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.0] — 2026-12-20
+
+### Adicionado
+- Sequência de quatro telas após o encerramento: relatório da partida, resultados da rodada e classificação, consulta dos indicadores do elenco e processamento final.
+- Relatório apresenta estatísticas e acontecimentos efetivamente registrados, preservando o histórico de gols e cartões do motor.
+- Resultados e classificação são reconstruídos a partir do calendário e dos resultados já salvos; partidas futuras permanecem sem placar.
+- Consulta de atletas exibe OVER e potencial somente quando cadastrados, sem aplicar evolução fictícia.
+- Processamento confere o resultado, recalcula dados da competição, consulta o elenco e grava um marcador idempotente para impedir processamento duplicado.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.44.1] — 2026-12-20
+
+### Corrigido
+- Ajustado o teste de resultados da rodada para registrar a simulação com duração oficial de 90 minutos antes de conferir os placares.
+- Indicadores de OVER e potencial não exibem zero artificial quando o cadastro do atleta não contém esses dados.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.2] — 2026-12-20
+
+### Corrigido
+- Ajustada a expectativa do teste da classificação para considerar os títulos de grupos exibidos em caixa alta na interface.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.3] — 2026-12-20
+
+### Corrigido
+- O motor da partida ao vivo passa a respeitar exatamente os 11 jogadores confirmados no pré-jogo, sem refazer a seleção por posição natural e substituir escolhas do treinador.
+- Formação e instruções táticas confirmadas são preservadas; a sugestão automática continua sendo usada somente quando nenhuma escalação foi fornecida.
+- Acrescentado teste de integração que troca jogadores entre setores, confirma os titulares, a formação, as táticas e o banco de reservas.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.44.4] — 2026-12-20
+
+### Corrigido
+- A escalação e as instruções táticas confirmadas no pré-jogo passam a ser salvas também como padrão da carreira e reaproveitadas nas partidas seguintes.
+- Preparações específicas de cada partida continuam tendo prioridade sobre o padrão da carreira.
+- Antes de iniciar a partida, o jogo confere se os 11 titulares criados pelo motor correspondem exatamente aos escolhidos pelo treinador; em caso de divergência, impede o início e informa o problema.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.44.5] — 2026-12-20
+
+### Corrigido
+- Snapshots antigos da carreira deixam de substituir OVER e potencial numéricos por descrições textuais; quando inválidos, os valores são recuperados da ficha-base do atleta sem alterar vínculo ou movimentação.
+- Tela de escalação valida o OVER como número inteiro na escala de 1 a 99 antes de exibi-lo.
+- Indicador visual de desenvolvimento restaurado: mostra o OVER atual e a marca do potencial cadastrado, sem simular treinamento ou evolução.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.44.6] — 2026-12-20
+
+### Corrigido
+- Corrigida a duplicação do termo “Grupo” na posição dos clubes exibida na Central do Treinador; o nome do grupo já inclui esse termo.
+- Acrescentado teste para garantir a apresentação correta de posição e grupo.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.45.0] — 2026-12-20
+
+### Adicionado
+- Sistema inicial de notas individuais de 0.0 a 10.0, com nota-base 6.0 e atualização baseada nos eventos reais registrados pelo motor.
+- Avaliação diferenciada por posição para gols, finalizações, passes, desarmes, interceptações, defesas, dribles, faltas e cartões.
+- Tempo efetivamente jogado registrado por atleta; reservas sem minutos em campo não recebem nota.
+- Nota dinâmica exibida junto à energia na tela de substituições e nota final de titulares e reservas utilizados no relatório pós-jogo.
+- Média da equipe calculada a partir das notas individuais dos atletas que atuaram.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
+### Limitações transparentes
+- Assistências, passes errados e defesas difíceis ainda não são pontuados porque o motor atual não registra esses detalhes de forma confiável.
+
+
+## [0.45.1] — 2026-12-20
+
+### Corrigido
+- Sincronização da nota calculada com o campo consumido pela interface ao registrar gols, finalizações, defesas e demais eventos; a nota agora acompanha o desempenho durante a partida.
+- Atualização também do valor exibido para o autor da finalização defendida.
+
+
+## [0.45.2] — 2026-12-20
+
+### Corrigido
+- Cache offline ampliado para incluir os módulos essenciais de finanças, mercado de transferências, força dos clubes, perfis financeiros e catálogo central de elencos.
+- Incluídas no pré-carregamento as telas de finanças e mercado da carreira.
+- Testes de versão agora verificam a presença desses módulos no shell offline.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.45.3] — 2026-12-20
+
+### Corrigido
+- Incluídas no cache offline as telas de finanças e mercado da carreira, ausentes da lista de pré-carregamento.
+- Teste de integridade do PWA ampliado para percorrer todos os arquivos JavaScript do aplicativo e exigir sua presença no shell offline.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.45.4] — 2026-12-20
+
+### Corrigido
+- Datas-base das rodadas 5, 7 e 8 do Paulistão A1 2027 alinhadas à tabela oficial publicada pela FPF.
+- Preservação das datas marcadas como oficiais ao montar o calendário da carreira.
+- Teste de cache offline corrigido e ampliado para conferir todos os módulos JavaScript sem alterar seus caminhos durante a varredura.
+- Revisão das regras oficiais de classificação e vagas nacionais do Carioca 2027 e do formato final do Paulistão em andamento.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.45.5] — 2026-12-20
+
+### Corrigido
+- Restaurada a progressão completa do Carioca após isolar corretamente a revisão do formato final do Paulistão.
+- O Paulistão só cria a partida final depois que a FPF/CBF definir oficialmente se será jogo único ou ida e volta.
+- Corrigido o prefixo dos caminhos no teste que confere todos os arquivos JavaScript no cache offline.
+- Documentação do projeto atualizada para refletir o estágio real do aplicativo e suas limitações conhecidas.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

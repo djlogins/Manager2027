@@ -1,0 +1,147 @@
+import { getClubsForCompetition } from "../data/clubs.js";
+import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
+import { getCompetitionRules } from "../data/competition-rules.js";
+import { getCompetitionById } from "../data/competitions.js";
+import { scheduleFixtures } from "./calendar-engine.js";
+import { buildCompetitionProgress } from "./competition-progress.js";
+import { allocateNationalPlaces } from "./national-qualification.js";
+import { createMatchEngine } from "./match-engine.js";
+
+function emptyRow(club) {
+  return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
+}
+
+function compareByCriteria(a, b, criteria, competitionId) {
+  for (const criterion of criteria) {
+    let difference = 0;
+    if (criterion === "wins") difference = b.wins - a.wins;
+    if (criterion === "goalDifference") difference = b.goalDifference - a.goalDifference;
+    if (criterion === "goalsFor") difference = b.goalsFor - a.goalsFor;
+    if (criterion === "redCards") difference = a.redCards - b.redCards;
+    if (criterion === "yellowCards") difference = a.yellowCards - b.yellowCards;
+    if (criterion === "fairPlayYellowPoints") {
+      const redValue = getCompetitionRules(competitionId)?.discipline?.redCardYellowEquivalent ?? 0;
+      difference = (a.yellowCards + a.redCards * redValue) - (b.yellowCards + b.redCards * redValue);
+    }
+    if (difference) return difference;
+  }
+  return a.clubName.localeCompare(b.clubName, "pt-BR");
+}
+
+export function createSeasonEngine(competitionId, savedResults = []) {
+  const clubs = getClubsForCompetition(competitionId);
+  const competition = getCompetitionById(competitionId);
+  const fixtures = scheduleFixtures(fixtures2027[competitionId] ?? [], { startDate: competition?.startDate, intervalDays: 4, roundIntervals: competition?.gameCalendar?.roundIntervals ?? [], minRestDays: competition?.gameCalendar?.minRestDays ?? 3, reservedDates: competition?.gameCalendar?.reservedDates ?? [] });
+  const rules = getCompetitionRules(competitionId);
+  const matchEngine = createMatchEngine(savedResults);
+  const resultById = () => new Map(matchEngine.getResults().map(result => [result.matchId, result]));
+
+  function standings(clubIds = clubs.map(club => club.id)) {
+    const allowed = new Set(clubIds);
+    const rows = new Map(clubs.filter(club => allowed.has(club.id)).map(club => [club.id, emptyRow(club)]));
+    for (const match of fixtures) {
+      const result = resultById().get(match.id);
+      if (!result || !Number.isInteger(result.homeGoals) || !Number.isInteger(result.awayGoals)) continue;
+      const home = rows.get(match.home);
+      const away = rows.get(match.away);
+      if (!home && !away) continue;
+      if (home) {
+        home.played++;
+        home.goalsFor += result.homeGoals;
+        home.goalsAgainst += result.awayGoals;
+        home.yellowCards += Number(result.homeYellowCards ?? 0);
+        home.redCards += Number(result.homeRedCards ?? 0);
+        if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; }
+        else if (result.homeGoals < result.awayGoals) home.losses++;
+        else { home.draws++; home.points++; }
+      }
+      if (away) {
+        away.played++;
+        away.goalsFor += result.awayGoals;
+        away.goalsAgainst += result.homeGoals;
+        away.yellowCards += Number(result.awayYellowCards ?? 0);
+        away.redCards += Number(result.awayRedCards ?? 0);
+        if (result.awayGoals > result.homeGoals) { away.wins++; away.points += 3; }
+        else if (result.awayGoals < result.homeGoals) away.losses++;
+        else { away.draws++; away.points++; }
+      }
+    }
+    const criteria = rules?.tiebreakers ?? ["wins","goalDifference","goalsFor"];
+    return [...rows.values()]
+      .map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst }))
+      .sort((a,b) => b.points-a.points || compareByCriteria(a,b,criteria,competitionId));
+  }
+
+  function getFixtures() {
+    return fixtures.map(match => ({ ...match, ...(resultById().has(match.id) ? { ...resultById().get(match.id), status: "played" } : {}) }));
+  }
+
+  function getGroups() {
+    if (competitionId !== "carioca-2027") return [{ id: "geral", name: "Classificação geral", clubIds: clubs.map(club => club.id) }];
+    return [
+      { id: "A", name: "Grupo A", clubIds: ["flamengo","vasco","bangu","sampaio-correa-rj","volta-redonda","nova-iguacu"] },
+      { id: "B", name: "Grupo B", clubIds: ["fluminense","botafogo-rj","madureira","portuguesa-rj","boavista","americano"] }
+    ];
+  }
+
+  function getProgress() {
+    const groupStandings = Object.fromEntries(getGroups().filter(group => group.id !== "geral").map(group => [group.id, standings(group.clubIds)]));
+    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: matchEngine.getResults(), finalFormat: rules?.finalDefault ?? null });
+  }
+
+  function getAvailableMatches() {
+    const firstPhase = getFixtures();
+    const later = getProgress().phases.flatMap(phase => phase.matches ?? []);
+    const unique = new Map([...firstPhase, ...later].map(match => [match.id, match]));
+    return [...unique.values()].map(match => ({ ...match, ...(resultById().has(match.id) ? { ...resultById().get(match.id), status: "played" } : {}) }));
+  }
+
+  function recordMatchResult(matchId, input) {
+    const available = getAvailableMatches();
+    const match = available.find(item => item.id === matchId);
+    if (!match) return { ok: false, reason: "match-not-available" };
+    const previous = resultById().get(matchId);
+    if (previous) {
+      const dependentPhases = {
+        "taça-guanabara": ["grupo-x","quartas","semifinal","taca-rio","final","taca-rio-final"],
+        first: ["quartas","semifinal","final"],
+        quartas: ["semifinal","taca-rio","final","taca-rio-final"],
+        semifinal: ["final"],
+        "taca-rio": ["taca-rio-final"]
+      };
+      const dependentPhaseNames = new Set(dependentPhases[match.phase] ?? []);
+      const laterMatchIds = getAvailableMatches()
+        .filter(item => dependentPhaseNames.has(item.phase))
+        .map(item => item.id);
+      if (laterMatchIds.some(id => resultById().has(id))) {
+        return { ok: false, reason: "dependent-results-exist" };
+      }
+    }
+    return matchEngine.record(match, input);
+  }
+
+  return Object.freeze({
+    getFixtures,
+    getAvailableMatches,
+    recordMatchResult,
+    getResults: () => matchEngine.getResults(),
+    getProgress,
+    getNationalPlaces: (options = {}) => {
+      const progress = getProgress();
+      return allocateNationalPlaces({
+        competitionId,
+        finalRanking: progress.finalRanking ?? [],
+        nationalStatusByClub: options.nationalStatusByClub ?? {},
+        tacaRioChampion: progress.tacaRioChampion ?? null,
+        paulistaA2Ranking: options.paulistaA2Ranking ?? []
+      });
+    },
+    getGroups,
+    getRules: () => rules,
+    getStandings: groupId => {
+      const group = getGroups().find(item => item.id === groupId);
+      return standings(group?.clubIds);
+    },
+    getCoverage: () => fixtureCoverage[competitionId] ?? "Calendário em preparação."
+  });
+}

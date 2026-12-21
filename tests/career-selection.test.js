@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
+
+test("Brasil oferece somente competições cadastradas e jogáveis", () => {
+  const options = getPlayableCompetitionsForCountry("brazil");
+  assert.deepEqual(options.map(item => item.id), ["carioca-2027", "paulista-a1-2027"]);
+});
+
+test("países sem competição implementada não liberam opções de carreira", () => {
+  assert.deepEqual(getPlayableCompetitionsForCountry("argentina"), []);
+  assert.deepEqual(getPlayableCompetitionsForCountry("germany"), []);
+});
+
+test("valida a sequência geográfica e clube participante", () => {
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "carioca-2027", clubId: "vasco"
+  }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "paulista-a1-2027", clubId: "vasco"
+  }), false);
+  assert.equal(isValidCareerSelection({
+    continentId: "europe", countryId: "brazil",
+    competitionId: "carioca-2027", clubId: "vasco"
+  }), false);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "baiano-2027", clubId: "vasco"
+  }), false);
+});

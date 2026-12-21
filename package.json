@@ -1,0 +1,9 @@
+{
+  "name": "manager2027",
+  "version": "0.45.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

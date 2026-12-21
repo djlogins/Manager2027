@@ -1,0 +1,56 @@
+// Estrutura das competições baseada nos regulamentos oficiais publicados.
+// O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
+export const competitions = Object.freeze([
+  {
+    id: "carioca-2027",
+    name: "Campeonato Carioca",
+    shortName: "Carioca",
+    season: 2027,
+    federation: "FERJ",
+    tier: "Estadual",
+    participantCount: 12,
+    startDate: "2027-01-13",
+    gameCalendar: { roundIntervals: [3,4,3,8,7], minRestDays: 3, reservedDates: ["2027-01-24"] },
+    format: {
+      firstPhase: "Dois grupos de seis; cada clube enfrenta os seis clubes do grupo oposto.",
+      qualifiedPerGroup: 4,
+      relegationPhase: "Grupo X",
+      quarterFinals: "Partida única, cruzamentos dentro dos grupos conforme classificação.",
+      semiFinals: "Ida e volta.",
+      final: "Partida única."
+    },
+    groups: {
+      A: ["flamengo", "vasco", "bangu", "sampaio-correa-rj", "volta-redonda", "nova-iguacu"],
+      B: ["fluminense", "botafogo-rj", "madureira", "portuguesa-rj", "boavista", "americano"]
+    },
+    calendarPolicy: "Datas geradas pelo calendário do Manager2027; confrontos e regulamento seguem a fonte oficial.",
+    rulesStatus: "official-format-verified-eligibility-and-discipline-pending",
+    officialSource: "FERJ — REC Série A de Profissionais 2027, aprovado em 27/11/2026"
+  },
+  {
+    id: "paulista-a1-2027",
+    name: "Paulistão A1",
+    shortName: "Paulistão",
+    season: 2027,
+    federation: "FPF",
+    tier: "Série A1",
+    participantCount: 16,
+    startDate: "2027-01-10",
+    gameCalendar: { roundIntervals: [3,4,3,4,7,6,8], minRestDays: 3, reservedDates: [] },
+    format: {
+      firstPhase: "Tabela geral; oito partidas por clube, com adversários definidos por sorteio.",
+      qualified: 8,
+      relegated: 2,
+      quarterFinals: "Partida única; 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º.",
+      semiFinals: "Partida única.",
+      final: "Formato ainda pendente de definição oficial conjunta entre FPF e CBF."
+    },
+    rulesStatus: "official-regulation-published-final-format-pending",
+    calendarPolicy: "Datas-base oficiais da FPF; datas e horários individuais podem sofrer alterações por decisão da federação.",
+    officialSource: "FPF — REC e tabela oficial do Paulistão Série A1 2027"
+  }
+]);
+
+export function getCompetitionById(competitionId) {
+  return competitions.find(competition => competition.id === competitionId) ?? null;
+}

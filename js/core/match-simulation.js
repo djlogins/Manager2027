@@ -1,0 +1,37 @@
+// Motor de simulação de partidas do Manager2027.
+// Formação e instruções pré-jogo influenciam ataques, finalizações e riscos.
+function hashSeed(value) { let hash=2166136261; for (const char of String(value)) { hash^=char.charCodeAt(0); hash=Math.imul(hash,16777619); } return hash>>>0||1; }
+function createRandom(seed) { let state=hashSeed(seed); return () => { state+=0x6D2B79F5; let value=state; value=Math.imul(value^(value>>>15),value|1); value^=value+Math.imul(value^(value>>>7),value|61); return ((value^(value>>>14)>>>0)>>>0)/4294967296; }; }
+function validStrength(value) { return Number.isFinite(value)&&value>=1&&value<=100; }
+const FORMATION_EFFECTS=Object.freeze({"4-3-3":{attack:1.04,vulnerability:1.03,eventRate:1.01},"4-4-2":{attack:1,vulnerability:1,eventRate:1},"4-2-3-1":{attack:1.02,vulnerability:0.99,eventRate:1},"3-5-2":{attack:1.03,vulnerability:1.05,eventRate:1.02},"4-1-4-1":{attack:0.97,vulnerability:0.95,eventRate:0.97}});
+const DEFAULT_TACTICS=Object.freeze({mentality:"balanced",pressing:"medium",style:"balanced",tempo:"normal",defensiveLine:"normal"});
+function clamp(value,min,max) { return Math.max(min,Math.min(max,value)); }
+export function calculateTacticalEffects(preparation=null) {
+ const formation=FORMATION_EFFECTS[preparation?.formation]?preparation.formation:"4-4-2"; const tactics={...DEFAULT_TACTICS,...(preparation?.tactics??{})}; const shape=FORMATION_EFFECTS[formation];
+ let attack=shape.attack,vulnerability=shape.vulnerability,eventRate=shape.eventRate,shotAccuracy=1,foulRate=1,lateFatigue=1;
+ if(tactics.mentality==="defensive"){attack*=0.94;vulnerability*=0.94;} if(tactics.mentality==="attacking"){attack*=1.08;vulnerability*=1.09;}
+ if(tactics.pressing==="low"){attack*=0.97;vulnerability*=0.96;} if(tactics.pressing==="high"){attack*=1.04;vulnerability*=1.06;foulRate*=1.12;}
+ if(tactics.style==="possession"){attack*=1.04;eventRate*=0.98;shotAccuracy*=1.04;} if(tactics.style==="counter"){attack*=1.06;eventRate*=0.97;shotAccuracy*=1.03;} if(tactics.style==="direct"){attack*=1.04;eventRate*=1.02;shotAccuracy*=0.97;}
+ if(tactics.tempo==="slow"){eventRate*=0.91;vulnerability*=0.98;} if(tactics.tempo==="fast"){eventRate*=1.10;lateFatigue=0.95;}
+ if(tactics.defensiveLine==="deep"){attack*=0.98;vulnerability*=0.94;} if(tactics.defensiveLine==="high"){attack*=1.03;vulnerability*=1.09;}
+ return {formation,tactics,attackMultiplier:Number(clamp(attack,0.82,1.22).toFixed(3)),defensiveVulnerability:Number(clamp(vulnerability,0.82,1.22).toFixed(3)),eventRateMultiplier:Number(clamp(eventRate,0.82,1.22).toFixed(3)),shotAccuracyMultiplier:Number(clamp(shotAccuracy,0.85,1.15).toFixed(3)),foulRateMultiplier:Number(clamp(foulRate,0.85,1.25).toFixed(3)),lateFatigueMultiplier:lateFatigue};
+}
+export function simulateMatch({match,homeName=match?.home??"Mandante",awayName=match?.away??"Visitante",homeStrength=70,awayStrength=70,seed,teamStrengths=null,homePreparation=null,awayPreparation=null}={}) {
+ if(!match?.id||!match.home||!match.away||match.home===match.away)return{ok:false,reason:"invalid-match"}; if(!validStrength(homeStrength)||!validStrength(awayStrength))return{ok:false,reason:"invalid-team-strength"};
+ const homeTactics=calculateTacticalEffects(homePreparation),awayTactics=calculateTacticalEffects(awayPreparation); const random=createRandom(seed??(match.id+":"+Date.now()+":"+Math.random()));
+ const events=[]; const stats={homeShots:0,awayShots:0,homeShotsOnTarget:0,awayShotsOnTarget:0,homeCorners:0,awayCorners:0,homeFouls:0,awayFouls:0}; const cards={homeYellowCards:0,awayYellowCards:0,homeRedCards:0,awayRedCards:0}; let homeGoals=0,awayGoals=0;
+ const homePower=homeStrength*1.06*homeTactics.attackMultiplier,awayPower=awayStrength*awayTactics.attackMultiplier,homeAttackShare=homePower/(homePower+awayPower);
+ function addEvent(minute,team,type,description){events.push({minute,teamId:team.id,teamName:team.name,type,description});}
+ for(let minute=1;minute<=90;minute++){
+  const isHome=random()<homeAttackShare,own=isHome?homeTactics:awayTactics,opponent=isHome?awayTactics:homeTactics,fatigue=minute>65?own.lateFatigueMultiplier:1;
+  if(random()>0.27*own.eventRateMultiplier)continue;
+  const team=isHome?{id:match.home,name:homeName}:{id:match.away,name:awayName},prefix=isHome?"home":"away",action=random();
+  if(action<0.34){stats[prefix+"Fouls"]++;addEvent(minute,team,"falta","Falta cometida por "+team.name+".");if(random()<0.13*own.foulRateMultiplier){cards[prefix+"YellowCards"]++;addEvent(minute,team,"cartao-amarelo","Cartão amarelo para "+team.name+".");}else if(random()<0.012*own.foulRateMultiplier){cards[prefix+"RedCards"]++;addEvent(minute,team,"cartao-vermelho","Cartão vermelho para "+team.name+".");}continue;}
+  if(action<0.48){stats[prefix+"Corners"]++;addEvent(minute,team,"escanteio","Escanteio para "+team.name+".");continue;}
+  stats[prefix+"Shots"]++;const onTarget=random()<clamp(0.43*own.shotAccuracyMultiplier*opponent.defensiveVulnerability,0.28,0.58);if(onTarget)stats[prefix+"ShotsOnTarget"]++;
+  const scoringChance=clamp(0.22*own.attackMultiplier*opponent.defensiveVulnerability*fatigue,0.12,0.34);
+  if(onTarget&&random()<scoringChance){if(isHome)homeGoals++;else awayGoals++;addEvent(minute,team,"gol","GOL do "+team.name+"!");}else if(onTarget)addEvent(minute,team,"defesa","Finalização defendida contra "+team.name+".");else addEvent(minute,team,"finalizacao","Finalização para fora de "+team.name+".");
+ }
+ events.sort((a,b)=>a.minute-b.minute);
+ return {ok:true,homeGoals,awayGoals,...cards,simulation:{version:"0.3.0",duration:90,teamStrengths:teamStrengths?structuredClone(teamStrengths):{home:{strength:homeStrength,source:"provided"},away:{strength:awayStrength,source:"provided"}},tacticalImpact:{home:homeTactics,away:awayTactics},events,stats}};
+}
