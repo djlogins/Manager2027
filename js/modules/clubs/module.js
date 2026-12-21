@@ -1,6 +1,7 @@
 import { clubs } from "../../data/clubs.js";
 import { getCountriesForContinent, getCountryById, getCompetitionsForCountry, footballContinents } from "../../data/football-geography.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
+import { renderClubCrest } from "../../ui/club-crest.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -42,9 +43,9 @@ export const clubsModule = {
       </section>`;
     }
 
-    function choiceCard(action, id, name, description = "", status = "") {
+    function choiceCard(action, id, name, description = "", status = "", crestClubId = null) {
       return `<button type="button" class="clubs-choice-card" data-club-action="${action}" data-value="${escapeHtml(id)}">
-        <span class="clubs-choice-icon" aria-hidden="true">⚽</span>
+        <span class="clubs-choice-icon">${crestClubId ? renderClubCrest(crestClubId, { className: "club-crest club-crest-list" }) : "⚽"}</span>
         <span class="clubs-choice-copy"><strong>${escapeHtml(name)}</strong>${description ? `<small>${escapeHtml(description)}</small>` : ""}</span>
         <span class="clubs-choice-status">${escapeHtml(status || "ABRIR")} <span aria-hidden="true">›</span></span>
       </button>`;
@@ -88,7 +89,7 @@ export const clubsModule = {
           ${availabilityNote}
           ${teams.length ? `<div class="clubs-choice-list">${teams.map(club => {
             const roster = playerMarketEngine.getClubRoster(club.id);
-            return choiceCard("club", club.id, club.name, roster.length ? `${roster.length} jogadores mapeados` : "Elenco em cadastramento", roster.length ? "VER ELENCO" : "EM BREVE");
+            return choiceCard("club", club.id, club.name, roster.length ? `${roster.length} jogadores mapeados` : "Elenco em cadastramento", roster.length ? "VER ELENCO" : "EM BREVE", club.id);
           }).join("")}</div>` : '<p class="career-muted">Os clubes desta competição ainda não foram cadastrados no Manager2027.</p>'}
         </section>`;
     }

@@ -315,3 +315,16 @@
 - Corrigido o prefixo dos caminhos no teste que confere todos os arquivos JavaScript no cache offline.
 - Documentação do projeto atualizada para refletir o estágio real do aplicativo e suas limitações conhecidas.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.46.0] — 2026-12-21
+
+### Adicionado
+- Catálogo dos 12 escudos do Campeonato Carioca vinculado aos respectivos clubes.
+- Componente visual centralizado para exibir escudos oficiais e manter fallback para clubes sem imagem cadastrada.
+- Escudos integrados à lista de clubes e à central do treinador.
+- Os 12 arquivos SVG foram incluídos no cache offline do aplicativo.
+
+### Processo
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+- Os 16 clubes do Paulistão permanecem sem escudo até a etapa de catalogação paulista.

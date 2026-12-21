@@ -2,11 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { clubs, getClubsForCompetition, getClubById } from "../js/data/clubs.js";
 import { competitions } from "../js/data/competitions.js";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 
 test("club catalog contains exactly the 12 Carioca and 16 Paulista A1 participants", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
   assert.equal(clubs.length, 28);
+});
+
+test("all 12 Carioca clubs have SVG assets and Paulista remains on fallback", async () => {
+  const carioca = getClubsForCompetition("carioca-2027");
+  const paulista = getClubsForCompetition("paulista-a1-2027");
+  assert.equal(carioca.filter(club => club.crest).length, 12);
+  assert.ok(carioca.every(club => club.crest === "assets/crests/" + club.id + ".svg"));
+  assert.ok(paulista.every(club => club.crest === null));
+  for (const club of carioca) assert.match(await readFile(join(crestRoot, club.id + ".svg"), "utf8"), /<svg[\\s>]/i, "SVG inválido: " + club.id);
 });
 
 test("every club has a unique stable id and a valid competition reference", () => {

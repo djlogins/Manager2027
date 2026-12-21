@@ -1,18 +1,18 @@
 // Catálogo inicial de participantes das competições estaduais de 2027.
-// Escudos oficiais serão adicionados somente após validação de origem e uso autorizado.
+// Escudos do Carioca vinculados aos assets catalogados; Paulista permanece com fallback.
 export const clubs = Object.freeze([
-  { id: "americano", name: "Americano", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "bangu", name: "Bangu", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "boavista", name: "Boavista", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "botafogo-rj", name: "Botafogo", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "flamengo", name: "Flamengo", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "fluminense", name: "Fluminense", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "madureira", name: "Madureira", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "nova-iguacu", name: "Nova Iguaçu", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "portuguesa-rj", name: "Portuguesa", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "sampaio-correa-rj", name: "Sampaio Corrêa", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "vasco", name: "Vasco da Gama", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
-  { id: "volta-redonda", name: "Volta Redonda", state: "RJ", competitionIds: ["carioca-2027"], crest: null },
+  { id: "americano", name: "Americano", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/americano.svg" },
+  { id: "bangu", name: "Bangu", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/bangu.svg" },
+  { id: "boavista", name: "Boavista", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/boavista.svg" },
+  { id: "botafogo-rj", name: "Botafogo", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/botafogo-rj.svg" },
+  { id: "flamengo", name: "Flamengo", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/flamengo.svg" },
+  { id: "fluminense", name: "Fluminense", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/fluminense.svg" },
+  { id: "madureira", name: "Madureira", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/madureira.svg" },
+  { id: "nova-iguacu", name: "Nova Iguaçu", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/nova-iguacu.svg" },
+  { id: "portuguesa-rj", name: "Portuguesa", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/portuguesa-rj.svg" },
+  { id: "sampaio-correa-rj", name: "Sampaio Corrêa", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/sampaio-correa-rj.svg" },
+  { id: "vasco", name: "Vasco da Gama", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/vasco.svg" },
+  { id: "volta-redonda", name: "Volta Redonda", state: "RJ", competitionIds: ["carioca-2027"], crest: "assets/crests/volta-redonda.svg" },
 
   { id: "botafogo-sp", name: "Botafogo-SP", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },
   { id: "capivariano", name: "Capivariano", state: "SP", competitionIds: ["paulista-a1-2027"], crest: null },

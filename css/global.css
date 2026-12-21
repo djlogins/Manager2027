@@ -497,3 +497,6 @@
 @media(max-width:430px){.post-match-squad{grid-template-columns:1fr}.post-match-stats{grid-template-columns:1fr}.post-match-dialog{padding:13px}.post-match-score{gap:5px;padding:13px 6px}}
 
 .live-roster-rating{color:#f0f6f2!important;font-size:12px!important;font-variant-numeric:tabular-nums}.post-match-rating-list{display:grid;gap:6px}.post-match-rating-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #ffffff14;border-radius:9px;background:#ffffff08}.post-match-rating-row span{display:grid;gap:3px;min-width:0}.post-match-rating-row strong{color:#edf5ef;font-size:11px}.post-match-rating-row small{color:#9eb3a7;font-size:9px}.post-match-rating-row>b{color:#c9f36b;font-size:16px;font-variant-numeric:tabular-nums}
+
+/* Escudos oficiais de clubes */
+.club-crest{display:inline-grid;place-items:center;flex:0 0 auto;overflow:hidden;border-radius:10px;background:#ffffff12;color:#d5f58c;font-weight:900;line-height:1}.club-crest img{display:block;width:100%;height:100%;object-fit:contain;padding:4px}.clubs-choice-icon .club-crest{width:42px;height:42px;padding:3px}.coach-team-crest{width:76px;height:76px;padding:5px;border-radius:15px;background:#ffffff10}@media(max-width:420px){.coach-team-crest{width:62px;height:62px}}
