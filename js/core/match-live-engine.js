@@ -1,4 +1,5 @@
 import { createMatchPreparation, getFormationPositionSlots, getMatchPreparationFormations, validateMatchPreparation } from "./match-preparation.js";
+import { createPlayerPerformance, recordPlayerPerformanceEvent } from "./player-match-ratings.js";
 
 const FIELD = Object.freeze({ width: 1000, height: 640 });
 const ROLE_X = Object.freeze({ GOL: 70, DEF: 235, MEI: 440, ATA: 665 });
@@ -46,7 +47,7 @@ function buildTeam(team, preparation, side) {
       shirtNumber: player.shirtNumber ?? null,
       position: String(player.position ?? positions[index]),
       overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60,
-      stamina: 100, yellowCards: 0,
+      stamina: 100, yellowCards: 0, performance: createPlayerPerformance(player, { started: true }), rating: 6,
       side, role: key, x, y, targetX: x, targetY: y, baseX: x, baseY: y, direction
     };
   });
@@ -54,12 +55,13 @@ function buildTeam(team, preparation, side) {
   const bench = team.players.filter(player => !starterIds.has(String(player.id))).map(player => ({
     id: String(player.id), name: player.shirtName || player.popularName || player.displayName || player.name || player.fullName || "Jogador",
     shirtNumber: player.shirtNumber ?? null, position: String(player.position ?? "RES"),
-    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, stamina: 100, yellowCards: 0
+    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, stamina: 100, yellowCards: 0, performance: createPlayerPerformance(player), rating: null
   }));
-  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, sentOff: [], substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
+  const matchRoster = [...players, ...bench].map(player => ({ id: player.id, name: player.name, shirtNumber: player.shirtNumber, position: player.position, overall: player.overall, performance: { ...player.performance, stats: { ...player.performance.stats } } }));
+  return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, matchRoster, sentOff: [], substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
 }
 function cloneState(state) {
-  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player })), bench: (team.bench ?? []).map(player => ({ ...player })), substitutedOut: [...(team.substitutedOut ?? [])], sentOff: (team.sentOff ?? []).map(player => ({ ...player })), pendingSubstitutions: (team.pendingSubstitutions ?? []).map(item => ({ ...item })) })), events: state.events.map(event => ({ ...event })), matchHighlights: (state.matchHighlights ?? []).map(event => ({ ...event })) };
+  return { ...state, score: { ...state.score }, stats: Object.fromEntries(Object.entries(state.stats ?? {}).map(([side, values]) => [side, { ...values }])), ball: { ...state.ball, flight: state.ball.flight ? { ...state.ball.flight } : null }, teams: state.teams.map(team => ({ ...team, tactics: { ...team.tactics }, players: team.players.map(player => ({ ...player, performance: player.performance ? { ...player.performance, stats: { ...player.performance.stats } } : null })), bench: (team.bench ?? []).map(player => ({ ...player, performance: player.performance ? { ...player.performance, stats: { ...player.performance.stats } } : null })), matchRoster: (team.matchRoster ?? []).map(player => ({ ...player, performance: player.performance ? { ...player.performance, stats: { ...player.performance.stats } } : null })), substitutedOut: [...(team.substitutedOut ?? [])], sentOff: (team.sentOff ?? []).map(player => ({ ...player })), pendingSubstitutions: (team.pendingSubstitutions ?? []).map(item => ({ ...item })) })), events: state.events.map(event => ({ ...event })), matchHighlights: (state.matchHighlights ?? []).map(event => ({ ...event })) };
 }
 
 export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = null, awayPreparation = null, seed = 2027 } = {}) {
@@ -105,7 +107,8 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     state.possession = team.id;
     state.ball.flight = { fromX, fromY, progress: 0, duration };
   }
-  function addEvent(type, team, player, description) {
+  function syncPerformance(team, player) { const record = team.matchRoster?.find(item => item.id === player.id); if (record) { record.performance = { ...player.performance, stats: { ...player.performance.stats } }; record.name = player.name; record.position = player.position; } }
+  function addEvent(type, team, player, description, details = {}) {
     const totals = state.stats[team.side];
     if (type === "shot") totals.shots += 1;
     if (type === "goal" || type === "penalty-goal") { totals.shotsOnTarget += 1; totals.goals += 1; }
@@ -115,7 +118,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     if (type === "foul") totals.fouls += 1;
     if (type === "yellow-card") totals.yellowCards += 1;
     if (type === "red-card") totals.redCards += 1;
-    const event = { minute: state.minute, type, teamId: team.id, teamName: team.name, playerId: player.id, playerName: player.name, description };
+    if (player?.performance) { recordPlayerPerformanceEvent(player.performance, type, player.position); if (type === "turnover") recordPlayerPerformanceEvent(player.performance, "interception", player.position); if (type === "miss" || type === "post") recordPlayerPerformanceEvent(player.performance, "shot-off-target", player.position); syncPerformance(team, player); }
+    if (type === "save" && details.shotById) { const attacking = state.teams.find(item => item.id !== team.id); const shooter = attacking?.players.find(item => item.id === details.shotById); if (shooter?.performance) { recordPlayerPerformanceEvent(shooter.performance, "shot-on-target", shooter.position); syncPerformance(attacking, shooter); } }
+    const event = { minute: state.minute, type, teamId: team.id, teamName: team.name, playerId: player.id, playerName: player.name, description, ...details };
     state.events.push(event);
     if (["goal", "penalty-goal", "yellow-card", "red-card"].includes(type)) state.matchHighlights.push({ ...event });
     if (state.events.length > MAX_EVENTS) state.events.shift();
@@ -225,7 +230,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     if (carrier.role === "GOL") {
       const outlet = chooseNextOwner(team, carrier);
       setBallOwner(outlet, team, 0.72);
-      addEvent("pass", team, outlet, carrier.name + " repõe a bola em jogo para " + outlet.name + ".");
+      addEvent("pass", team, carrier, carrier.name + " repõe a bola em jogo para " + outlet.name + ".", { receiverId: outlet.id });
       nextActionAt += actionDelay(team, 2.8, 1.8);
       return;
     }
@@ -254,7 +259,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           restartFor("corner", team, team.direction > 0 ? FIELD.width - 18 : 18, cornerY, keeper.name + " espalma a finalização para escanteio. Escanteio para " + team.name + ".");
         } else {
           setBallOwner(keeper, opponent, 0.82);
-          addEvent("save", opponent, keeper, keeper.name + " defende a finalização!");
+          addEvent("save", opponent, keeper, keeper.name + " defende a finalização!", { shotById: carrier.id });
         }
       } else {
         if (random() < 0.25) {
@@ -312,7 +317,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
         addEvent("turnover", opponent, interceptor, interceptor.name + " intercepta o passe para " + next.name + ".");
       } else {
         setBallOwner(next, team, 0.62);
-        addEvent("pass", team, next, carrier.name + " toca para " + next.name + ".");
+        addEvent("pass", team, carrier, carrier.name + " toca para " + next.name + ".", { receiverId: next.id });
       }
     } else {
       setBallOwner(next, team, 0.62);
@@ -459,6 +464,7 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
       const step = Math.min(0.25, remaining, untilAction, halfEnd - state.elapsedSeconds);
       if (step <= 0) break;
       state.elapsedSeconds += step; remaining -= step;
+      for (const team of state.teams) for (const player of team.players) if (player.performance?.played) { player.performance.minutesPlayed = Math.round((player.performance.minutesPlayed + step) * 1000) / 1000; syncPerformance(team, player); }
       state.minute = Math.min(90, Math.floor(state.elapsedSeconds));
       if (state.elapsedSeconds + 1e-9 >= nextActionAt) performBallAction();
       updateTargets(); movePlayers(step);
@@ -489,7 +495,8 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const oi=team.players.findIndex(p=>p.id===String(outgoingId)), ii=team.bench.findIndex(p=>p.id===String(incomingId));
     if(oi<0||ii<0) throw new Error("Selecione um titular em campo e um reserva disponível.");
     const outgoing=team.players[oi], incoming=team.bench[ii];
-    const replacement={...incoming,side:team.side,direction:team.direction,role:outgoing.role,position:outgoing.position,x:outgoing.x,y:outgoing.y,targetX:outgoing.targetX,targetY:outgoing.targetY,baseX:outgoing.baseX,baseY:outgoing.baseY,stamina:Math.max(0,Math.min(100,Number(incoming.stamina??100)))};
+    const replacement={...incoming,side:team.side,direction:team.direction,role:outgoing.role,position:outgoing.position,x:outgoing.x,y:outgoing.y,targetX:outgoing.targetX,targetY:outgoing.targetY,baseX:outgoing.baseX,baseY:outgoing.baseY,stamina:Math.max(0,Math.min(100,Number(incoming.stamina??100))),performance:createPlayerPerformance(incoming,{started:true,minute:state.elapsedSeconds}),rating:6};
+    const rosterRecord = team.matchRoster?.find(item => item.id === replacement.id); if (rosterRecord) { rosterRecord.performance = { ...replacement.performance, stats: { ...replacement.performance.stats } }; rosterRecord.position = replacement.position; }
     if(state.ball.ownerId===outgoing.id){const receiver=team.players.find(p=>p.id!==outgoing.id&&p.role!=="GOL");if(receiver){state.ball.ownerId=receiver.id;state.possession=team.id;state.ball.flight=null;state.ball.x=receiver.x;state.ball.y=receiver.y;}}
     team.players.splice(oi,1,replacement);team.bench.splice(ii,1);team.substitutedOut.push(outgoing.id);team.substitutionsUsed++;
     addEvent("substitution",team,replacement,team.name+" substitui "+outgoing.name+" por "+replacement.name+".");
