@@ -1,5 +1,20 @@
 # Histórico de versões — Manager2027
 
+## [0.48.0] — 2026-12-21
+
+### Adicionado
+- Primeira versão funcional da área Meu Elenco na carreira.
+- Jogadores organizados por setores, com camisa, idade, posição, overall e potencial.
+- Filtros por categoria e busca por nome/posição.
+- Ficha individual com atributos disponíveis, situação no elenco e dados contratuais existentes.
+- Empréstimos recebidos e jogadores emprestados pelo clube identificados sem alterar o motor de mercado.
+- Versão, cache do Service Worker e arquivos de entrada sincronizados.
+
+### Processo
+- Esta entrega permanece em branch de desenvolvimento e depende de testes automatizados e validação manual antes de qualquer merge.
+
+# Histórico de versões — Manager2027
+
 ## [0.47.3] — 2026-12-21
 
 ### Corrigido

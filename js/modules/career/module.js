@@ -13,6 +13,7 @@ import { createCareerMarket } from "../../core/career-market.js";
 import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
+import { renderCareerSquadPanel, renderCareerSquadProfile } from "./squad-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
@@ -233,6 +234,7 @@ export const careerModule = {
             getClubName: clubId => getClubById(clubId)?.name ?? clubId
           })
         : "";
+      const squadPanel = currentCareer && activeMarketEngine ? renderCareerSquadPanel({ career: currentCareer, engine: activeMarketEngine, getClubName: clubId => getClubById(clubId)?.name ?? clubId }) : "";
       const financePanel = currentCareer && activeCareerFinance
         ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
@@ -395,7 +397,7 @@ export const careerModule = {
               ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
-              ${view === "career-area-squad" ? `<section class="season-panel"><p class="eyebrow">ELENCO</p><p>O painel de elenco será organizado na próxima etapa, com os jogadores da sua carreira e suas informações.</p><button type="button" class="secondary-button" data-route="career-area-market">Abrir gestão do elenco e mercado</button></section>` : ""}
+              ${view === "career-area-squad" ? squadPanel : ""}
               ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-inbox", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
           `}
@@ -975,7 +977,30 @@ root.addEventListener("submit", event => {
     }
 
 
+    root.addEventListener("input", event => {
+      if (event.target.id !== "squad-search") return;
+      const query = event.target.value.trim().toLocaleLowerCase("pt-BR");
+      root.querySelectorAll("[data-squad-player-id]").forEach(card => { const categoryVisible = root.querySelector("[data-squad-filter].is-active")?.dataset.squadFilter || "all"; card.hidden = (categoryVisible!=="all" && card.dataset.squadCategory!==categoryVisible) || !card.dataset.squadSearch.includes(query); });
+      root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll("[data-squad-player-id]")].some(card=>!card.hidden); });
+    });
     root.addEventListener("click", event => {
+      if (event.target.closest("[data-squad-profile-close]") || event.target.matches("[data-squad-profile-backdrop]")) { root.querySelector("[data-squad-profile-container]")?.replaceChildren(); return; }
+      const squadPlayerButton = event.target.closest("[data-squad-player-id]");
+      if (squadPlayerButton) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const player = career ? activeMarketEngine?.getClubRoster(career.clubId).find(item => item.id === squadPlayerButton.dataset.squadPlayerId) : null;
+        const container = root.querySelector("[data-squad-profile-container]");
+        if (player && container) { container.innerHTML = renderCareerSquadProfile(player, getClubById(career.clubId)?.name ?? career.clubId); container.querySelector(".player-profile-modal")?.focus(); }
+        return;
+      }
+      const squadFilter = event.target.closest("[data-squad-filter]");
+      if (squadFilter) {
+        const filter = squadFilter.dataset.squadFilter;
+        root.querySelectorAll("[data-squad-filter]").forEach(button => { const active=button===squadFilter; button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active)); });
+        root.querySelectorAll("[data-squad-player-id]").forEach(card => { card.hidden = filter!=="all" && card.dataset.squadCategory!==filter; });
+        root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll("[data-squad-player-id]")].some(card=>!card.hidden); });
+        return;
+      }
       if (event.target.closest("[data-live-match-pause]")) { liveMatchController?.togglePause(); return; }
       if (event.target.closest("[data-live-match-exit]")) { render("career-match"); return; }
       const startLiveMatchButton = event.target.closest("[data-start-live-match]");
