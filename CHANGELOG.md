@@ -305,3 +305,13 @@
 - Teste de cache offline corrigido e ampliado para conferir todos os módulos JavaScript sem alterar seus caminhos durante a varredura.
 - Revisão das regras oficiais de classificação e vagas nacionais do Carioca 2027 e do formato final do Paulistão em andamento.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.45.5] — 2026-12-20
+
+### Corrigido
+- Restaurada a progressão completa do Carioca após isolar corretamente a revisão do formato final do Paulistão.
+- O Paulistão só cria a partida final depois que a FPF/CBF definir oficialmente se será jogo único ou ida e volta.
+- Corrigido o prefixo dos caminhos no teste que confere todos os arquivos JavaScript no cache offline.
+- Documentação do projeto atualizada para refletir o estágio real do aplicativo e suas limitações conhecidas.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

@@ -1,5 +1,5 @@
 // Critérios oficiais resumidos dos regulamentos específicos 2027.
-// O calendário e as datas são decisões de simulação do Manager2027.
+// Datas-base oficiais são preservadas; datas sem tabela oficial permanecem identificadas como simulação.
 export const competitionRules = Object.freeze({
   "carioca-2027": {
     source: "FERJ — REC Estadual Série A 2027",

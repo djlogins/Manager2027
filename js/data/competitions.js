@@ -1,5 +1,5 @@
 // Estrutura das competições baseada nos regulamentos oficiais publicados.
-// As datas de calendário são programadas pelo Manager2027 e não substituem a tabela oficial das federações.
+// O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
   {
     id: "carioca-2027",
@@ -24,8 +24,8 @@ export const competitions = Object.freeze([
       B: ["fluminense", "botafogo-rj", "madureira", "portuguesa-rj", "boavista", "americano"]
     },
     calendarPolicy: "Datas geradas pelo calendário do Manager2027; confrontos e regulamento seguem a fonte oficial.",
-    rulesStatus: "published-review-pending",
-    officialSource: "FERJ — regulamento específico e notícia oficial de 27/11/2026"
+    rulesStatus: "official-format-verified-eligibility-and-discipline-pending",
+    officialSource: "FERJ — REC Série A de Profissionais 2027, aprovado em 27/11/2026"
   },
   {
     id: "paulista-a1-2027",
