@@ -34,7 +34,7 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v111`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v112`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
@@ -49,7 +49,8 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/data/rosters/index.js",
     "./js/modules/career/finance-view.js",
     "./js/modules/career/market-view.js",
-    "./js/modules/career/squad-view.js"
+    "./js/modules/career/squad-view.js",
+    "./js/modules/career/contracts-view.js"
   ];
   for (const file of requiredRuntimeFiles) assert.ok(serviceWorker.includes(file), "arquivo ausente do cache offline: " + file);
 });

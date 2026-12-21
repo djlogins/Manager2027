@@ -1,5 +1,19 @@
 # Histórico de versões — Manager2027
 
+## [0.49.0] — 2026-12-21
+
+### Adicionado
+- Primeira área de Contratos dentro de Meu Elenco, conectada ao motor financeiro existente.
+- Resumo de contratos ativos, folha mensal e saldo disponível da folha.
+- Cadastro de vínculo com salário, início e data final opcional, respeitando o limite salarial.
+- Listagem de contratos vigentes, alertas de vencimento em até 90 dias e histórico de vínculos encerrados.
+- Navegação interna entre Plantel e Contratos.
+- Versão, cache, histórico e testes sincronizados.
+
+### Observação
+- Renovação e negociação de novos termos ficam para uma evolução posterior; esta entrega não simula essas ações.
+
+
 ## [0.48.0] — 2026-12-21
 
 ### Adicionado

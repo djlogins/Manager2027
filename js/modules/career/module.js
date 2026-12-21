@@ -14,6 +14,7 @@ import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
 import { renderCareerSquadPanel, renderCareerSquadProfile } from "./squad-view.js";
+import { renderCareerContractsPanel } from "./contracts-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
@@ -238,6 +239,9 @@ export const careerModule = {
       const financePanel = currentCareer && activeCareerFinance
         ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
+      const contractsPanel = currentCareer && activeCareerFinance && activeMarketEngine
+        ? renderCareerContractsPanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime?.getCurrentDate() ?? currentCareer.currentDate })
+        : "";
 
       const careerDate = currentCareer && activeCareerTime ? activeCareerTime.getCurrentDate() : null;
       const careerDateLabel = careerDate ? formatCareerDate(careerDate) : "Data não definida";
@@ -390,14 +394,16 @@ export const careerModule = {
               <div class="career-area-heading">
                 <button type="button" class="secondary-button" data-route="career-dashboard">← Painel da carreira</button>
                 <p class="eyebrow">ÁREA DO CLUBE</p>
-                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
+                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-squad-contracts":"Contratos do elenco", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
               </div>
               ${view === "career-area-market" ? marketPanel : ""}
               ${view === "career-area-finance" ? financePanel : ""}
               ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
+              ${["career-area-squad", "career-area-squad-contracts"].includes(view) ? `<nav class="squad-section-nav" aria-label="Áreas do Meu Elenco"><button type="button" class="squad-section-tab${view === "career-area-squad" ? " is-active" : ""}" data-route="career-area-squad" ${view === "career-area-squad" ? "aria-current=\"page\"" : ""}>Plantel</button><button type="button" class="squad-section-tab${view === "career-area-squad-contracts" ? " is-active" : ""}" data-route="career-area-squad-contracts" ${view === "career-area-squad-contracts" ? "aria-current=\"page\"" : ""}>Contratos</button></nav>` : ""}
               ${view === "career-area-squad" ? squadPanel : ""}
+              ${view === "career-area-squad-contracts" ? contractsPanel : ""}
               ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-inbox", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
           `}
@@ -762,7 +768,8 @@ root.addEventListener("submit", event => {
           playerId,
           playerName: player.name,
           monthlyWage: Number(data.get("monthlyWage")),
-          startDate: String(data.get("startDate") ?? "")
+          startDate: String(data.get("startDate") ?? ""),
+          endDate: String(data.get("endDate") ?? "") || null
         });
         if (!result.ok) {
           const message = result.reason === "wage-budget-exceeded" ? "Esse salário ultrapassa o limite mensal da folha." : result.reason === "active-contract-exists" ? "Este jogador já possui contrato cadastrado." : "Não foi possível registrar o contrato. Confira os dados e tente novamente.";
