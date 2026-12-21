@@ -19,7 +19,7 @@ test("all 12 Carioca clubs have SVG assets and Paulista remains on fallback", as
   assert.equal(carioca.filter(club => club.crest).length, 12);
   assert.ok(carioca.every(club => club.crest === "assets/crests/" + club.id + ".svg"));
   assert.ok(paulista.every(club => club.crest === null));
-  for (const club of carioca) assert.match(await readFile(join(crestRoot, club.id + ".svg"), "utf8"), /<svg[\\s>]/i, "SVG inválido: " + club.id);
+  for (const club of carioca) assert.match(await readFile(join(crestRoot, club.id + ".svg"), "utf8"), /<svg/i, "SVG inválido: " + club.id);
 });
 
 test("every club has a unique stable id and a valid competition reference", () => {

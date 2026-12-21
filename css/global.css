@@ -500,3 +500,5 @@
 
 /* Escudos oficiais de clubes */
 .club-crest{display:inline-grid;place-items:center;flex:0 0 auto;overflow:hidden;border-radius:10px;background:#ffffff12;color:#d5f58c;font-weight:900;line-height:1}.club-crest img{display:block;width:100%;height:100%;object-fit:contain;padding:4px}.clubs-choice-icon .club-crest{width:42px;height:42px;padding:3px}.coach-team-crest{width:76px;height:76px;padding:5px;border-radius:15px;background:#ffffff10}@media(max-width:420px){.coach-team-crest{width:62px;height:62px}}
+
+.live-score-team{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0}.live-team-crest{width:42px;height:42px;padding:3px;border-radius:9px}.live-score-team strong{font-size:12px;overflow-wrap:anywhere}.live-score-team small{font-size:9px;color:#9eb3a7}@media(max-width:420px){.live-team-crest{width:34px;height:34px}}
