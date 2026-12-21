@@ -328,3 +328,15 @@
 ### Processo
 - Versão, histórico, testes e cache do Service Worker sincronizados.
 - Os 16 clubes do Paulistão permanecem sem escudo até a etapa de catalogação paulista.
+
+
+## [0.46.1] — 2026-12-21
+
+### Ajustado
+- Removidos fundos, bordas e cantos artificiais dos escudos.
+- Imagens preservam proporções originais, sem deformação ou recorte forçado.
+- Espaços de exibição refinados por contexto: lista, painel do treinador, preparação e placar ao vivo.
+- Fallback tipográfico mantido apenas para clubes sem arquivo de escudo.
+
+### Processo
+- Cache do Service Worker atualizado para v105; versão, HTML, changelog e testes sincronizados.
