@@ -1,5 +1,12 @@
 # Histórico de versões — Manager2027
 
+## [0.47.1] — 2026-12-21
+
+### Corrigido
+- Substituído o escudo do Corinthians pelo SVG moderno atual fornecido pelo usuário, preservando o desenho vetorial original, cores e proporções.
+- Mantido o padrão visual aprovado para os 28 clubes, sem molduras ou fundos artificiais.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
 ## [0.33.0] — 2026-12-20
 
 ### Adicionado
