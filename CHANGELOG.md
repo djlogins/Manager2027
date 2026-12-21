@@ -257,3 +257,17 @@
 - Corrigida a duplicação do termo “Grupo” na posição dos clubes exibida na Central do Treinador; o nome do grupo já inclui esse termo.
 - Acrescentado teste para garantir a apresentação correta de posição e grupo.
 - Versão, histórico, testes e cache do Service Worker sincronizados.
+
+
+## [0.45.0] — 2026-12-20
+
+### Adicionado
+- Sistema inicial de notas individuais de 0.0 a 10.0, com nota-base 6.0 e atualização baseada nos eventos reais registrados pelo motor.
+- Avaliação diferenciada por posição para gols, finalizações, passes, desarmes, interceptações, defesas, dribles, faltas e cartões.
+- Tempo efetivamente jogado registrado por atleta; reservas sem minutos em campo não recebem nota.
+- Nota dinâmica exibida junto à energia na tela de substituições e nota final de titulares e reservas utilizados no relatório pós-jogo.
+- Média da equipe calculada a partir das notas individuais dos atletas que atuaram.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
+### Limitações transparentes
+- Assistências, passes errados e defesas difíceis ainda não são pontuados porque o motor atual não registra esses detalhes de forma confiável.

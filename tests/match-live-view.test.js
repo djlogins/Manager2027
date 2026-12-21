@@ -56,6 +56,8 @@ test("tela de substituições usa botão e janela modal com energia de titulares
   assert.match(html, /data-live-roster-player/);
   assert.match(html, /OVER/);
   assert.match(html, /ENERGIA/);
+  assert.match(html, /NOTA/);
+  assert.match(html, /data-live-rating=/);
   assert.match(html, /EM CAMPO/);
   assert.match(html, /NO BANCO/);
 });

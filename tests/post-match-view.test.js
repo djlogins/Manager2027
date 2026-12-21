@@ -16,7 +16,7 @@ function setup() {
 test("relatório pós-jogo mostra placar, estatísticas e acontecimentos registrados",()=>{
  const {career,match,result,season}=setup();
  const html=renderPostMatchScreen({step:0,match,result,career,competition:{name:"Carioca",shortName:"Carioca"},season,players:[],clubName:"Vasco"});
- assert.match(html,/Relatório da partida/);assert.match(html,/2 x 1/);assert.match(html,/Atacante marcou/);assert.match(html,/Finalizações/);assert.match(html,/Notas individuais ainda não estão disponíveis/);
+ assert.match(html,/Relatório da partida/);assert.match(html,/2 x 1/);assert.match(html,/Atacante marcou/);assert.match(html,/Finalizações/);assert.match(html,/Notas individuais não estão disponíveis/);
 });
 test("resultados da rodada mostram placares salvos e não inventam resultados futuros",()=>{
  const {career,match,result,season}=setup();
@@ -36,3 +36,5 @@ test("processamento apresenta tarefas reais e começa sem declarar progresso con
  assert.match(html,/data-post-match-progress-value>0%/);assert.match(html,/data-process-post-match/);
  assert.equal((html.match(/data-post-match-task=/g)||[]).length,4);
 });
+
+test("relatório pós-jogo exibe notas finais de titulares e reservas que entraram",()=>{const {career,match,result,season}=setup();result.simulation.playerRatings=[{id:"p1",name:"Titular",shirtNumber:9,position:"ATA",side:"home",minutesPlayed:90,rating:8.4},{id:"p2",name:"Reserva",shirtNumber:18,position:"ATA",side:"home",minutesPlayed:25,rating:7.2},{id:"p3",name:"Visitante",shirtNumber:1,position:"GOL",side:"away",minutesPlayed:90,rating:6.1}];const html=renderPostMatchScreen({step:0,match,result,career,competition:{name:"Carioca"},season,players:[],clubName:"Vasco"});assert.match(html,/NOTAS INDIVIDUAIS/);assert.match(html,/Titular/);assert.match(html,/Reserva/);assert.match(html,/8\.4/);assert.match(html,/7\.2/);assert.match(html,/MÉDIA/);});

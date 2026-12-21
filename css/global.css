@@ -495,3 +495,5 @@
 .post-match-task-list li[data-state="complete"]:before{content:"✓";color:#c9f36b}
 .post-match-error{padding:10px;border:1px solid #f0786755;border-radius:9px;background:#f0786712;color:#ffb2a6;font-size:10px;line-height:1.5}
 @media(max-width:430px){.post-match-squad{grid-template-columns:1fr}.post-match-stats{grid-template-columns:1fr}.post-match-dialog{padding:13px}.post-match-score{gap:5px;padding:13px 6px}}
+
+.live-roster-rating{color:#f0f6f2!important;font-size:12px!important;font-variant-numeric:tabular-nums}.post-match-rating-list{display:grid;gap:6px}.post-match-rating-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #ffffff14;border-radius:9px;background:#ffffff08}.post-match-rating-row span{display:grid;gap:3px;min-width:0}.post-match-rating-row strong{color:#edf5ef;font-size:11px}.post-match-rating-row small{color:#9eb3a7;font-size:9px}.post-match-rating-row>b{color:#c9f36b;font-size:16px;font-variant-numeric:tabular-nums}

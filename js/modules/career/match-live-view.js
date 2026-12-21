@@ -134,7 +134,7 @@ export function mountLiveMatchView(root, engine, managedTeamId, onFinish = null)
       const details = document.createElement("small"); details.textContent = (player.position ?? "—") + " • OVER " + Math.round(player.overall ?? 0) + (isPending ? " • TROCA PENDENTE" : ""); main.append(name, details);
       const energy = document.createElement("span"); energy.className = "live-roster-energy";
       const value = document.createElement("b"); value.textContent = Math.round(player.stamina ?? 100) + "%";
-      const label = document.createElement("small"); label.textContent = "ENERGIA"; energy.append(value, label);
+      const label = document.createElement("small"); label.textContent = "ENERGIA"; const rating = document.createElement("b"); rating.className = "live-roster-rating"; rating.textContent = player.performance?.played ? Number(player.rating ?? 6).toFixed(1) : "—"; rating.dataset.liveRating = player.id; const ratingLabel = document.createElement("small"); ratingLabel.textContent = "NOTA"; energy.append(value, label, rating, ratingLabel);
       button.append(shirt, main, energy); return button;
     };
     starters.replaceChildren(...projectedStarters.map(player => makeRow(player, "starter", pendingIncoming.has(player.id))));

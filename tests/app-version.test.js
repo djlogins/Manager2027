@@ -22,11 +22,12 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v97`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v98`;'));
 });
 
-test("service worker inclui o módulo de persistência da escalação no shell", () => {
+test("service worker inclui persistência da escalação e avaliador no shell", () => {
   assert.ok(serviceWorker.includes("./js/core/match-preparation-persistence.js"));
+  assert.ok(serviceWorker.includes("./js/core/player-match-ratings.js"));
 });
 
 test("histórico registra a versão atual", () => {

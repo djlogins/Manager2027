@@ -29,6 +29,17 @@ function eventRows(result) {
 function stat(label, home, away) {
   return '<div class="post-match-stat"><span>'+label+'</span><strong>'+Number(home ?? 0)+' x '+Number(away ?? 0)+'</strong></div>';
 }
+function playerRatingsSection(result) {
+  const ratings=Array.isArray(result.simulation?.playerRatings)?result.simulation.playerRatings:[];
+  if(!ratings.length)return '<p class="post-match-note">Notas individuais não estão disponíveis para esta partida porque não há registros individuais suficientes no resultado salvo.</p>';
+  const groups=[["home","MANDANTE"],["away","VISITANTE"]].map(([side,label])=>{
+    const rows=ratings.filter(p=>p.side===side);if(!rows.length)return "";
+    const average=rows.reduce((sum,p)=>sum+Number(p.rating??0),0)/rows.length;
+    return '<div class="post-match-section"><h4>'+label+' • MÉDIA '+average.toFixed(1)+'</h4><div class="post-match-rating-list">'+rows.map(p=>'<div class="post-match-rating-row"><span><strong>'+esc(p.shirtNumber??"•")+' • '+esc(p.name)+'</strong><small>'+esc(p.position??"—")+' • '+Number(p.minutesPlayed??0)+' min</small></span><b>'+Number(p.rating??0).toFixed(1)+'</b></div>').join("")+'</div></div>';
+  }).join("");
+  return '<div class="post-match-section"><h4>NOTAS INDIVIDUAIS</h4><p class="post-match-muted">Avaliação calculada pelos acontecimentos registrados e pelo desempenho de cada atleta em campo. Reservas que não entraram não recebem nota.</p></div>'+groups;
+}
+
 function reportScreen(match, result, resolver) {
   const stats = result.simulation?.stats ?? {};
   return scoreBlock(match,result,resolver)
@@ -41,7 +52,7 @@ function reportScreen(match, result, resolver) {
     +stat("Cartões amarelos",stats.homeYellowCards,stats.awayYellowCards)
     +stat("Cartões vermelhos",stats.homeRedCards,stats.awayRedCards)
     +'</div></div><div class="post-match-section"><h4>GOLS E CARTÕES</h4>'+eventRows(result)+'</div>'
-    +'<p class="post-match-note">Notas individuais ainda não estão disponíveis porque o jogo não possui um cálculo de desempenho validado. Nenhuma nota será inventada.</p>';
+    +playerRatingsSection(result);
 }
 function roundScreen(match, season, career, resolver) {
   const fixtures = season.getAvailableMatches().filter(item => {
