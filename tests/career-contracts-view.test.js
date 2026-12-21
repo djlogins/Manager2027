@@ -7,7 +7,7 @@ test("Contratos exibe vínculos ativos, folha e histórico usando o motor financ
  const html=renderCareerContractsPanel({career:{clubId:"vasco"},finance,engine,currentDate:"2027-01-01"});
  assert.match(html,/Contratos e vínculos/); assert.match(html,/Atleta Um/); assert.match(html,/Atleta Dois/);
  assert.match(html,/Vence em até 90 dias/); assert.match(html,/data-finance-contract/); assert.match(html,/data-finance-terminate="p1"/);
- assert.match(html,/name="endDate"/); assert.match(html,/value="p3"/); assert.doesNotMatch(html,/value="p1"/);
+ assert.match(html,/name="endDate"/); assert.match(html,/value="p3"/); assert.match(html,/<option value="p1" disabled/);
 });
 test("Contratos não inventa prazo quando a data final não existe",()=>{
  const html=renderCareerContractsPanel({career:{clubId:"vasco"},finance:{getContracts:()=>[{playerId:"p1",playerName:"Atleta Um",monthlyWage:12000,startDate:"2027-01-01",active:true}],getSummary:()=>({wageBudgetAvailable:5000})},engine,currentDate:"2027-01-01"});
