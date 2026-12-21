@@ -34,11 +34,12 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v103`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v110`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
   const requiredRuntimeFiles = [
+    "./js/ui/club-crest.js",
     "./js/core/career-finance.js",
     "./js/core/career-market.js",
     "./js/core/club-finance.js",
@@ -55,6 +56,7 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
 test("service worker inclui persistência da escalação e avaliador no shell", () => {
   assert.ok(serviceWorker.includes("./js/core/match-preparation-persistence.js"));
   assert.ok(serviceWorker.includes("./js/core/player-match-ratings.js"));
+  for (const id of ["americano","bangu","boavista","botafogo-rj","flamengo","fluminense","madureira","nova-iguacu","portuguesa-rj","sampaio-correa-rj","vasco","volta-redonda","botafogo-sp","capivariano","corinthians","ferroviaria","guarani","juventus-sp","mirassol","noroeste","novorizontino","palmeiras","portuguesa-sp","primavera","red-bull-bragantino","santos","sao-bernardo","sao-paulo"]) assert.ok(serviceWorker.includes("./assets/crests/" + id + ".svg"));
 });
 
 test("histórico registra a versão atual", () => {

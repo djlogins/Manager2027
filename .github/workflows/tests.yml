@@ -6,6 +6,7 @@ on:
       - etapa-05-cinco-slots-carreira
       - etapa-06-motor-partidas
       - etapa-07-elencos-jogadores
+      - etapa-08-escudos-oficiais
   pull_request:
   workflow_dispatch:
 permissions:

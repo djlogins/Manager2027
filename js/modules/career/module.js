@@ -23,6 +23,7 @@ import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationP
 import { getCareerMatchPreparation, saveCareerMatchPreparation } from "../../core/match-preparation-persistence.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
 import { renderPostMatchScreen } from "./post-match-view.js";
+import { renderClubCrest } from "../../ui/club-crest.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -311,13 +312,13 @@ export const careerModule = {
             <div class="coach-command-match">
               <p class="coach-command-competition">${escapeHtml(selectedCompetition?.name ?? "Competição")}${nextMatch.round ? ` • Rodada ${escapeHtml(nextMatch.round)}` : nextMatchPhase ? ` • ${escapeHtml(nextMatchPhase)}` : ""}${nextMatch.leg ? ` • Jogo ${escapeHtml(nextMatch.leg)}` : ""}</p>
               <div class="coach-command-teams">
-                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchHome)}">${escapeHtml(teamInitials(nextMatch.home))}</span><strong>${escapeHtml(nextMatchHome)}</strong><small>${nextMatch.home === currentCareer.clubId ? "Seu clube • Mandante" : "Mandante"}</small><span class="coach-team-form">${formHtml(nextMatch.home)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(homeStartingGer)}</strong></span></div>
+                <div class="coach-command-team">${renderClubCrest(nextMatch.home, { className: "coach-team-crest" })}<strong>${escapeHtml(nextMatchHome)}</strong><small>${nextMatch.home === currentCareer.clubId ? "Seu clube • Mandante" : "Mandante"}</small><span class="coach-team-form">${formHtml(nextMatch.home)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(homeStartingGer)}</strong></span></div>
                 <div class="coach-command-vs">VS</div>
-                <div class="coach-command-team"><span class="coach-team-crest" aria-label="Escudo de ${escapeHtml(nextMatchAway)}">${escapeHtml(teamInitials(nextMatch.away))}</span><strong>${escapeHtml(nextMatchAway)}</strong><small>${nextMatch.away === currentCareer.clubId ? "Seu clube • Visitante" : "Visitante"}</small><span class="coach-team-form">${formHtml(nextMatch.away)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(awayStartingGer)}</strong></span></div>
+                <div class="coach-command-team">${renderClubCrest(nextMatch.away, { className: "coach-team-crest" })}<strong>${escapeHtml(nextMatchAway)}</strong><small>${nextMatch.away === currentCareer.clubId ? "Seu clube • Visitante" : "Visitante"}</small><span class="coach-team-form">${formHtml(nextMatch.away)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(awayStartingGer)}</strong></span></div>
               </div>
               <div class="coach-command-match-meta"><span><small>DATA DA PARTIDA</small><strong>${escapeHtml(formatCareerDate(nextMatch.date))}</strong></span><span><small>COMPETIÇÃO / FASE</small><strong>${escapeHtml(nextMatchPhase || (nextMatch.round ? `Rodada ${nextMatch.round}` : "Fase a definir"))}</strong></span></div>
               ${positionDetails}
-              <p class="coach-crest-note">Escudos oficiais serão adicionados à biblioteca visual dos clubes; os monogramas acima são identificadores provisórios.</p>
+              
             </div>
             <div class="coach-command-actions">
               ${nextMatchIsToday

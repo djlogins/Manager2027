@@ -497,3 +497,22 @@
 @media(max-width:430px){.post-match-squad{grid-template-columns:1fr}.post-match-stats{grid-template-columns:1fr}.post-match-dialog{padding:13px}.post-match-score{gap:5px;padding:13px 6px}}
 
 .live-roster-rating{color:#f0f6f2!important;font-size:12px!important;font-variant-numeric:tabular-nums}.post-match-rating-list{display:grid;gap:6px}.post-match-rating-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #ffffff14;border-radius:9px;background:#ffffff08}.post-match-rating-row span{display:grid;gap:3px;min-width:0}.post-match-rating-row strong{color:#edf5ef;font-size:11px}.post-match-rating-row small{color:#9eb3a7;font-size:9px}.post-match-rating-row>b{color:#c9f36b;font-size:16px;font-variant-numeric:tabular-nums}
+
+/* Escudos oficiais: imagem livre, sem moldura ou fundo artificial. */
+.club-crest{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;height:auto;min-width:0;min-height:0;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;color:inherit;line-height:1}
+.club-crest img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;padding:0;margin:0}
+.club-crest-list{width:44px;height:44px}
+.clubs-choice-icon{display:flex;align-items:center;justify-content:center;background:transparent!important;border:0!important;box-shadow:none!important}
+.coach-team-crest{width:84px;height:84px}
+.match-prep-club-crest{width:76px;height:76px}
+.live-team-crest{width:48px;height:48px}
+.live-score-team{display:grid;justify-items:center;align-content:center;gap:5px;min-width:0}
+.live-score-team strong{font-size:12px;overflow-wrap:anywhere}
+.live-score-team small{font-size:9px;color:#9eb3a7}
+@media(max-width:420px){.coach-team-crest{width:72px;height:72px}.match-prep-club-crest{width:66px;height:66px}.live-team-crest{width:40px;height:40px}.club-crest-list{width:40px;height:40px}}
+
+/* Escudos oficiais: invólucro transparente, sem recorte ou moldura adicionada. */
+.club-crest.coach-team-crest,.club-crest.match-prep-club-crest,.club-crest.live-team-crest{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;clip-path:none;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;color:inherit;text-shadow:none;line-height:1}
+.club-crest.coach-team-crest{width:72px;height:72px}.club-crest.match-prep-club-crest{width:76px;height:76px}.club-crest.live-team-crest{width:48px;height:48px}
+.club-crest.coach-team-crest img,.club-crest.match-prep-club-crest img,.club-crest.live-team-crest img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:0;margin:0}
+@media(max-width:420px){.club-crest.coach-team-crest{width:72px;height:72px}.club-crest.match-prep-club-crest{width:66px;height:66px}.club-crest.live-team-crest{width:40px;height:40px}}

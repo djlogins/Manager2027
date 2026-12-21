@@ -1,5 +1,25 @@
 # Histórico de versões — Manager2027
 
+## [0.47.3] — 2026-12-21
+
+### Corrigido
+- Corrigida a formatação do teste automatizado do fallback tipográfico; cobertura para hífen e sublinhado preservada.
+- Versão e cache sincronizados.
+
+## [0.47.2] — 2026-12-21
+
+### Corrigido
+- Fallback tipográfico de clubes sem escudo agora identifica corretamente nomes separados por hífen ou sublinhado.
+- Acrescentado teste para os dois formatos de identificador.
+- Versão, histórico, HTML, cache do Service Worker e testes sincronizados.
+
+## [0.47.1] — 2026-12-21
+
+### Corrigido
+- Substituído o escudo do Corinthians pelo SVG moderno atual fornecido pelo usuário, preservando o desenho vetorial original, cores e proporções.
+- Mantido o padrão visual aprovado para os 28 clubes, sem molduras ou fundos artificiais.
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+
 ## [0.33.0] — 2026-12-20
 
 ### Adicionado
@@ -315,3 +335,50 @@
 - Corrigido o prefixo dos caminhos no teste que confere todos os arquivos JavaScript no cache offline.
 - Documentação do projeto atualizada para refletir o estágio real do aplicativo e suas limitações conhecidas.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.46.0] — 2026-12-21
+
+### Adicionado
+- Catálogo dos 12 escudos do Campeonato Carioca vinculado aos respectivos clubes.
+- Componente visual centralizado para exibir escudos oficiais e manter fallback para clubes sem imagem cadastrada.
+- Escudos integrados à lista de clubes e à central do treinador.
+- Os 12 arquivos SVG foram incluídos no cache offline do aplicativo.
+
+### Processo
+- Versão, histórico, testes e cache do Service Worker sincronizados.
+- Os 16 clubes do Paulistão permanecem sem escudo até a etapa de catalogação paulista.
+
+
+## [0.46.1] — 2026-12-21
+
+### Ajustado
+- Removidos fundos, bordas e cantos artificiais dos escudos.
+- Imagens preservam proporções originais, sem deformação ou recorte forçado.
+- Espaços de exibição refinados por contexto: lista, painel do treinador, preparação e placar ao vivo.
+- Fallback tipográfico mantido apenas para clubes sem arquivo de escudo.
+
+### Processo
+- Cache do Service Worker atualizado para v105; versão, HTML, changelog e testes sincronizados.
+
+
+## [0.46.2] — 2026-12-21
+
+### Corrigido
+- Removidos conflitos de estilos antigos que ainda aplicavam recorte em formato de escudo, fundo e moldura aos escudos reais na Central do Treinador, preparação e placar ao vivo.
+- Invólucros de exibição permanecem transparentes e sem recorte; cada arquivo conserva sua proporção natural com enquadramento por `object-fit: contain`.
+- Identificador do clube exposto no componente visual para permitir ajustes individuais de escala sem editar a arte original.
+
+### Processo
+- Versão, histórico, HTML, cache do Service Worker e testes sincronizados.
+
+
+## [0.47.0] — 2026-12-21
+
+### Adicionado
+- Inclusão dos 16 escudos do Paulistão A1 2027 em SVG local.
+- Catálogo dos 28 clubes (12 Carioca e 16 Paulistão) totalmente vinculado aos arquivos de escudo.
+- Os escudos paulistas reutilizam o componente central e o padrão visual aprovado na versão 0.46.2: transparência, proporção natural e ausência de molduras artificiais.
+
+### Processo
+- Atualização do app shell offline, versão, histórico e testes do catálogo.
