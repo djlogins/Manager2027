@@ -12,7 +12,9 @@ function dayDifference(a, b) {
 
 export function scheduleFixtures(fixtures, options = {}) {
   const { startDate, intervalDays = 4, roundIntervals = [], minRestDays = 3, reservedDates = [], existingFixtures = [] } = options;
-  if (!startDate || !Array.isArray(fixtures)) return fixtures.map(match => ({ ...match }));
+  if (!Array.isArray(fixtures)) return [];
+  if (fixtures.length && fixtures.every(match => match.date && match.dateSource === "official-base")) return fixtures.map(match => ({ ...match }));
+  if (!startDate) return fixtures.map(match => ({ ...match }));
   const occupied = new Map();
   for (const match of existingFixtures) {
     if (!match.date) continue;

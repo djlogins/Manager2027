@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { allocateNationalPlaces } from "../js/core/national-qualification.js";
 
 function record(engine, match, score = {}) {
   const payload = { homeGoals: 1, awayGoals: 0, ...score };
@@ -59,13 +60,14 @@ test("Carioca: completa Grupo X, mata-matas, finais e classificação geral", ()
   assert.ok(progress.tacaRioChampion);
 });
 
-test("Paulistão: completa mata-matas, final em dois jogos e classificação geral", () => {
+test("Paulistão: aguarda definição oficial do formato da final sem inventar ida e volta", () => {
   const engine = createSeasonEngine("paulista-a1-2027");
   const progress = completeSeason(engine, "paulista-a1-2027");
-  assert.equal(progress.competitionComplete, true);
-  assert.equal(progress.finalRanking.length, 16);
-  assert.equal(new Set(progress.finalRanking).size, 16);
-  assert.ok(progress.champion);
+  assert.equal(progress.competitionComplete, false);
+  assert.equal(progress.finalRanking, null);
+  assert.equal(progress.champion, null);
+  assert.equal(progress.phases.find(phase => phase.id === "final").matches.length, 0);
+  assert.match(progress.phases.find(phase => phase.id === "final").note, /definição oficial/);
   assert.equal(progress.relegated.length, 2);
 });
 
@@ -84,4 +86,28 @@ test("Pênaltis não podem ser lançados na primeira fase", () => {
   const result = engine.recordMatchResult(first.id, { homeGoals: 1, awayGoals: 1, homePenalties: 4, awayPenalties: 3 });
   assert.equal(result.ok, false);
   assert.equal(result.reason, "penalties-not-allowed");
+});
+
+
+test("Paulistão usa as datas-base oficiais publicadas pela FPF", () => {
+  const engine=createSeasonEngine("paulista-a1-2027");
+  const expected=["2027-01-10","2027-01-13","2027-01-17","2027-01-20","2027-01-24","2027-01-31","2027-02-06","2027-02-14"];
+  for(let round=1;round<=8;round++){
+    const matches=engine.getFixtures().filter(match=>match.round===round);
+    assert.equal(matches.length,8);
+    assert.ok(matches.every(match=>match.date===expected[round-1]&&match.dateSource==="official-base"));
+  }
+});
+
+test("Carioca destina Copa do Brasil 2028 aos quatro primeiros e ao campeão da Taça Rio 2027", () => {
+  const ranking=["campeao","vice","terceiro","quarto","quinto","sexto"];
+  const places=allocateNationalPlaces({competitionId:"carioca-2027",finalRanking:ranking,tacaRioChampion:"taca-rio"});
+  assert.deepEqual(places.places.copaDoBrasil2028.clubs,["campeao","vice","terceiro","quarto","taca-rio"]);
+  assert.equal(places.places.copaDoBrasil2028.status,"determined");
+  assert.equal(places.places.brasileiraoSerieD2028.required,2);
+});
+
+test("Carioca não duplica vaga da Copa do Brasil se o campeão da Taça Rio já estiver entre os quatro primeiros", () => {
+  const places=allocateNationalPlaces({competitionId:"carioca-2027",finalRanking:["campeao","vice","terceiro","quarto"],tacaRioChampion:"terceiro"});
+  assert.deepEqual(places.places.copaDoBrasil2028.clubs,["campeao","vice","terceiro","quarto"]);
 });

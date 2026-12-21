@@ -295,3 +295,13 @@
 - Incluídas no cache offline as telas de finanças e mercado da carreira, ausentes da lista de pré-carregamento.
 - Teste de integridade do PWA ampliado para percorrer todos os arquivos JavaScript do aplicativo e exigir sua presença no shell offline.
 - Versão, histórico, cache do Service Worker e testes sincronizados.
+
+
+## [0.45.4] — 2026-12-20
+
+### Corrigido
+- Datas-base das rodadas 5, 7 e 8 do Paulistão A1 2027 alinhadas à tabela oficial publicada pela FPF.
+- Preservação das datas marcadas como oficiais ao montar o calendário da carreira.
+- Teste de cache offline corrigido e ampliado para conferir todos os módulos JavaScript sem alterar seus caminhos durante a varredura.
+- Revisão das regras oficiais de classificação e vagas nacionais do Carioca 2027 e do formato final do Paulistão em andamento.
+- Versão, histórico, cache do Service Worker e testes sincronizados.

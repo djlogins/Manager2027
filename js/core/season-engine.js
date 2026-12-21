@@ -86,7 +86,7 @@ export function createSeasonEngine(competitionId, savedResults = []) {
 
   function getProgress() {
     const groupStandings = Object.fromEntries(getGroups().filter(group => group.id !== "geral").map(group => [group.id, standings(group.clubIds)]));
-    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: matchEngine.getResults(), finalFormat: rules?.finalDefault ?? "two-legs" });
+    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: matchEngine.getResults(), finalFormat: rules?.finalDefault ?? null });
   }
 
   function getAvailableMatches() {
@@ -132,8 +132,7 @@ export function createSeasonEngine(competitionId, savedResults = []) {
         competitionId,
         finalRanking: progress.finalRanking ?? [],
         nationalStatusByClub: options.nationalStatusByClub ?? {},
-        priorCariocaCopaDoBrasilRanking: options.priorCariocaCopaDoBrasilRanking ?? [],
-        priorCariocaTacaRioChampion: options.priorCariocaTacaRioChampion ?? null,
+        tacaRioChampion: progress.tacaRioChampion ?? null,
         paulistaA2Ranking: options.paulistaA2Ranking ?? []
       });
     },

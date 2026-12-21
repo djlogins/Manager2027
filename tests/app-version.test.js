@@ -20,7 +20,7 @@ async function collectRuntimeJavaScript(directory = jsRoot) {
     if (entry.isDirectory()) return collectRuntimeJavaScript(path);
     return entry.isFile() && entry.name.endsWith(".js") ? [path] : [];
   }));
-  return nested.flat().map(path => "./" + relative(jsRoot, path).split(sep).join("/"));
+  return nested.flat();
 }
 
 test("versão exibida pelo aplicativo acompanha a versão do pacote", () => {
@@ -34,7 +34,7 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v101`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v102`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
@@ -63,6 +63,6 @@ test("histórico registra a versão atual", () => {
 
 
 test("service worker inclui todos os arquivos JavaScript do aplicativo no cache offline", async () => {
-  const runtimeFiles = await collectRuntimeJavaScript();
+  const runtimeFiles = (await collectRuntimeJavaScript()).map(path => "./" + relative(jsRoot, path).split(sep).join("/"));
   for (const file of runtimeFiles) assert.ok(serviceWorker.includes(file), "arquivo ausente do cache offline: " + file);
 });

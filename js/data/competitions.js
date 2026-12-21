@@ -36,17 +36,18 @@ export const competitions = Object.freeze([
     tier: "Série A1",
     participantCount: 16,
     startDate: "2027-01-10",
-    gameCalendar: { roundIntervals: [3,4,3,6,5,7,8], minRestDays: 3, reservedDates: ["2027-01-24"] },
+    gameCalendar: { roundIntervals: [3,4,3,4,7,6,8], minRestDays: 3, reservedDates: [] },
     format: {
       firstPhase: "Tabela geral; oito partidas por clube, com adversários definidos por sorteio.",
       qualified: 8,
       relegated: 2,
       quarterFinals: "Partida única; 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º.",
       semiFinals: "Partida única.",
-      final: "Ida e volta como padrão do Manager2027; formato ajustável caso a definição oficial seja diferente."
+      final: "Formato ainda pendente de definição oficial conjunta entre FPF e CBF."
     },
-    rulesStatus: "published-review-pending",
-    officialSource: "FPF — Regulamento Específico do Paulistão Série A1 2027"
+    rulesStatus: "official-regulation-published-final-format-pending",
+    calendarPolicy: "Datas-base oficiais da FPF; datas e horários individuais podem sofrer alterações por decisão da federação.",
+    officialSource: "FPF — REC e tabela oficial do Paulistão Série A1 2027"
   }
 ]);
 

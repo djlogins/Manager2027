@@ -92,7 +92,7 @@ function roundRobinDouble(clubIds, startDate) {
   }
   return rounds;
 }
-export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, overallStandings, groupStandings = {}, results = [], finalFormat = "two-legs" }) {
+export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, overallStandings, groupStandings = {}, results = [], finalFormat = null }) {
   const resultById=resultMap(results);
   const lastDate=firstPhaseFixtures.reduce((max,m)=>m.date>max?m.date:max,"2027-01-01");
   const baseDate=addDays(lastDate,4);
@@ -152,87 +152,6 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
     const groupX=roundRobinDouble(bottom.map(x=>x.clubId),addDays(baseDate,3));
     addPhase("grupo-x","Grupo X",groupX,{note:"Turno e returno entre os quatro clubes; o último colocado será rebaixado."});
     const qfW=qf.map(m=>singleWinner(m,resultById));
-    let cariocaSemiWinners=[];
-    let rioSemiWinners=[];
-    addPhase("quarterfinals","Quartas de final",qf,{state:phaseState(qf,resultById,()=>qfW.every(Boolean))});
-    if(qfW.every(Boolean)){
-      const byId=Object.fromEntries(qf.map((m,i)=>[m.id,qfW[i]]));
-      const semi=[["G",byId["carioca-2027-qf-C"].winner,byId["carioca-2027-qf-E"].winner],["H",byId["carioca-2027-qf-D"].winner,byId["carioca-2027-qf-F"].winner]].flatMap(([key,h,a],i)=>[
-        fixture(`carioca-2027-semi-${key}-1`,"semifinal",1,a,h,addDays(baseDate,5)),
-        fixture(`carioca-2027-semi-${key}-2`,"semifinal",2,h,a,addDays(baseDate,9),2)
-      ]);
-      const rio=[["J",byId["carioca-2027-qf-C"].loser,byId["carioca-2027-qf-E"].loser],["K",byId["carioca-2027-qf-D"].loser,byId["carioca-2027-qf-F"].loser]].flatMap(([key,h,a])=>[
-        fixture(`carioca-2027-rio-${key}-1`,"taca-rio",1,a,h,addDays(baseDate,5)),
-        fixture(`carioca-2027-rio-${key}-2`,"taca-rio",2,h,a,addDays(baseDate,9),2)
-      ]);
-      cariocaSemiWinners=["G","H"].map(key=>twoLegWinner(semi.find(m=>m.id===`carioca-2027-semi-${key}-1`),semi.find(m=>m.id===`carioca-2027-semi-${key}-2`),resultById));
-      rioSemiWinners=["J","K"].map(key=>twoLegWinner(rio.find(m=>m.id===`carioca-2027-rio-${key}-1`),rio.find(m=>m.id===`carioca-2027-rio-${key}-2`),resultById));
-      addPhase("semifinals","Semifinais do Carioca",semi,{state:phaseState(semi,resultById,()=>cariocaSemiWinners.every(Boolean))});
-      addPhase("taca-rio-semifinals","Semifinais da Taça Rio",rio,{state:phaseState(rio,resultById,()=>rioSemiWinners.every(Boolean))});
-      if(cariocaSemiWinners.every(Boolean)){
-        const finalists=[cariocaSemiWinners[0].winner,cariocaSemiWinners[1].winner].sort(compareGroupCampaign);
-        const final=[fixture("carioca-2027-final","final",1,finalists[0],finalists[1],addDays(baseDate,13))];
-        addPhase("final","Final do Carioca",final,{state:phaseState(final,resultById,()=>Boolean(singleWinner(final[0],resultById))),champion:singleWinner(final[0],resultById)?.winner??null});
-      } else addPhase("final","Final do Carioca",[]);
-      if(rioSemiWinners.every(Boolean)){
-        const rioFinalists=[rioSemiWinners[0].winner,rioSemiWinners[1].winner].sort(compareGroupCampaign);
-        const final=[fixture("carioca-2027-rio-final","taca-rio-final",1,rioFinalists[0],rioFinalists[1],addDays(baseDate,13))];
-        addPhase("taca-rio-final","Final da Taça Rio",final,{state:phaseState(final,resultById,()=>Boolean(singleWinner(final[0],resultById))),champion:singleWinner(final[0],resultById)?.winner??null});
-      } else addPhase("taca-rio-final","Final da Taça Rio",[]);
-    } else {
-      addPhase("semifinals","Semifinais do Carioca",[]);
-      addPhase("taca-rio-semifinals","Semifinais da Taça Rio",[]);
-      addPhase("final","Final do Carioca",[]);
-      addPhase("taca-rio-final","Final da Taça Rio",[]);
-    }
-    const groupXRows=bottom.map(row=>row.clubId);
-    const groupXTable=new Map(bottom.map(row=>[row.clubId,{clubId:row.clubId,clubName:row.clubName,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,yellowCards:0,redCards:0,points:0}]));
-    for(const match of groupX){
-      const result=resultById.get(match.id);
-      if(!result||!Number.isInteger(result.homeGoals)||!Number.isInteger(result.awayGoals)) continue;
-      const h=groupXTable.get(match.home),a=groupXTable.get(match.away);
-      if(!h||!a) continue;
-      h.played++;a.played++;h.goalsFor+=result.homeGoals;h.goalsAgainst+=result.awayGoals;a.goalsFor+=result.awayGoals;a.goalsAgainst+=result.homeGoals;
-      h.yellowCards+=Number(result.homeYellowCards??0);a.yellowCards+=Number(result.awayYellowCards??0);
-      h.redCards+=Number(result.homeRedCards??0);a.redCards+=Number(result.awayRedCards??0);
-      if(result.homeGoals>result.awayGoals){h.wins++;h.points+=3;a.losses++;}
-      else if(result.homeGoals<result.awayGoals){a.wins++;a.points+=3;h.losses++;}
-      else{h.draws++;a.draws++;h.points++;a.points++;}
-    }
-    const groupXStandings=[...groupXTable.values()].map(row=>({...row,goalDifference:row.goalsFor-row.goalsAgainst})).sort((a,b)=>{
-      const basic=b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor;
-      if(basic)return basic;
-      const direct=groupX.filter(match=>[match.home,match.away].includes(a.clubId)&&[match.home,match.away].includes(b.clubId));
-      let aDirect=0,bDirect=0;
-      for(const match of direct){const result=resultById.get(match.id);if(!result)continue;
-        const aGoals=match.home===a.clubId?result.homeGoals:result.awayGoals;
-        const bGoals=match.home===b.clubId?result.homeGoals:result.awayGoals;
-        if(aGoals>bGoals)aDirect+=3;else if(aGoals<bGoals)bDirect+=3;else{aDirect++;bDirect++;}
-      }
-      return bDirect-aDirect||(a.yellowCards+a.redCards*3)-(b.yellowCards+b.redCards*3)||a.redCards-b.redCards||a.clubName.localeCompare(b.clubName,"pt-BR");
-    });
-    const groupXComplete=groupX.every(match=>hasScore(resultById,match.id));
-    const relegated=groupXComplete?groupXStandings[groupXStandings.length-1]?.clubId??null:null;
-    const mainFinalDecision=phases.find(phase=>phase.id==="final")?.matches[0] ? singleWinner(phases.find(phase=>phase.id==="final").matches[0],resultById) : null;
-    const rioFinalDecision=phases.find(phase=>phase.id==="taca-rio-final")?.matches[0] ? singleWinner(phases.find(phase=>phase.id==="taca-rio-final").matches[0],resultById) : null;
-    const cariocaSemiLosers=cariocaSemiWinners.filter(Boolean).map(item=>item.loser).sort(compareGroupCampaign);
-    const rioSemiLosers=rioSemiWinners.filter(Boolean).map(item=>item.loser).sort(compareGroupCampaign);
-    const finalRanking=groupXComplete&&mainFinalDecision&&rioFinalDecision&&cariocaSemiLosers.length===2&&rioSemiLosers.length===2
-      ? [mainFinalDecision.winner,mainFinalDecision.loser,...cariocaSemiLosers,rioFinalDecision.winner,rioFinalDecision.loser,...rioSemiLosers,...groupXStandings.map(row=>row.clubId)]
-      : null;
-    const groupXPhase=phases.find(phase=>phase.id==="grupo-x");
-    if(groupXPhase)groupXPhase.standings=groupXStandings;
-    return {phases,firstPhaseComplete:true,qualified:[...topA.slice(0,4),...topB.slice(0,4)].map(x=>x.clubId),groupXClubs:groupXRows,groupXStandings,relegated,tacaGuanabaraChampion,tacaRioChampion:phases.find(p=>p.id==="taca-rio-final")?.champion??null,champion:phases.find(p=>p.id==="final")?.champion??null,finalRanking,competitionComplete:Boolean(finalRanking)};
-  }
-  const table=overallStandings;
-  const qualified=table.slice(0,8);
-  const qf=[
-    fixture("paulista-2027-qf-A","quartas",1,qualified[0]?.clubId,qualified[7]?.clubId,baseDate),
-    fixture("paulista-2027-qf-B","quartas",1,qualified[1]?.clubId,qualified[6]?.clubId,baseDate),
-    fixture("paulista-2027-qf-C","quartas",1,qualified[2]?.clubId,qualified[5]?.clubId,baseDate),
-    fixture("paulista-2027-qf-D","quartas",1,qualified[3]?.clubId,qualified[4]?.clubId,baseDate)
-  ];
-  const qfW=qf.map(m=>singleWinner(m,resultById));
   let paulistaSemiWinners=[];
   let paulistaSemiMatches=[];
   addPhase("quarterfinals","Quartas de final",qf,{state:phaseState(qf,resultById,()=>qfW.every(Boolean))});
@@ -247,22 +166,26 @@ export function buildCompetitionProgress({ competitionId, firstPhaseFixtures, ov
     paulistaSemiWinners=semi.map(m=>singleWinner(m,resultById));
     addPhase("semifinals","Semifinais",semi,{state:phaseState(semi,resultById,()=>paulistaSemiWinners.every(Boolean))});
     if(paulistaSemiWinners.every(Boolean)){
-      const finalists=paulistaSemiWinners.map(x=>x.winner);
-      const finalCampaign=rankByCampaign(table.filter(x=>finalists.includes(x.clubId)),[...qf,...semi],resultById);
-      const finalHome=finalCampaign[0]?.clubId, finalAway=finalCampaign[1]?.clubId;
-      const final=finalFormat==="single"
-        ? [fixture("paulista-2027-final-single","final",1,finalHome,finalAway,addDays(baseDate,9))]
-        : [
-            fixture("paulista-2027-final-1","final",1,finalAway,finalHome,addDays(baseDate,9)),
-            fixture("paulista-2027-final-2","final",2,finalHome,finalAway,addDays(baseDate,13),2)
-          ];
-      const finalWinner=finalFormat==="single"
-        ? singleWinner(final[0],resultById)?.winner??null
-        : twoLegWinner(final[0],final[1],resultById,"points-only")?.winner??null;
-      const finalResolved=finalFormat==="single"
-        ? Boolean(singleWinner(final[0],resultById))
-        : Boolean(twoLegWinner(final[0],final[1],resultById,"points-only"));
-      addPhase("final","Final do Paulistão",final,{state:phaseState(final,resultById,()=>finalResolved),format:finalFormat,champion:finalWinner});
+      if(finalFormat==="single"||finalFormat==="two-legs"){
+        const finalists=paulistaSemiWinners.map(x=>x.winner);
+        const finalCampaign=rankByCampaign(table.filter(x=>finalists.includes(x.clubId)),[...qf,...semi],resultById);
+        const finalHome=finalCampaign[0]?.clubId, finalAway=finalCampaign[1]?.clubId;
+        const final=finalFormat==="single"
+          ? [fixture("paulista-2027-final-single","final",1,finalHome,finalAway,addDays(baseDate,9))]
+          : [
+              fixture("paulista-2027-final-1","final",1,finalAway,finalHome,addDays(baseDate,9)),
+              fixture("paulista-2027-final-2","final",2,finalHome,finalAway,addDays(baseDate,13),2)
+            ];
+        const finalWinner=finalFormat==="single"
+          ? singleWinner(final[0],resultById)?.winner??null
+          : twoLegWinner(final[0],final[1],resultById,"points-only")?.winner??null;
+        const finalResolved=finalFormat==="single"
+          ? Boolean(singleWinner(final[0],resultById))
+          : Boolean(twoLegWinner(final[0],final[1],resultById,"points-only"));
+        addPhase("final","Final do Paulistão",final,{state:phaseState(final,resultById,()=>finalResolved),format:finalFormat,champion:finalWinner});
+      } else {
+        addPhase("final","Final do Paulistão",[],{note:"Aguardando definição oficial da FPF e da CBF sobre final em partida única ou ida e volta."});
+      }
     } else addPhase("final","Final do Paulistão",[]);
   } else {
     addPhase("semifinals","Semifinais",[]);

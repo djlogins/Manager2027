@@ -10,7 +10,7 @@ export const competitionRules = Object.freeze({
     relegation: { group: "X", clubs: 4, rounds: 6, format: "double-round-robin", relegated: 1 },
     nationalQualification: {
       serieD: { places: 2, excludeNationalSeries: ["A","B","C"], season: 2028, ranking: "classificacao-geral-do-estadual" },
-      copaDoBrasil: { places: 5, priorSeason: 2026, season: 2028, rule: "quatro melhores do Carioca 2026 e campeão da Taça Rio 2026", pendingHistoricalData: true }
+      copaDoBrasil: { places: 5, rankingSeason: 2027, season: 2028, rule: "quatro melhores da classificação final do Carioca 2027 e campeão da Taça Rio 2027", deduplicateIfSameClub: true }
     }
   },
   "paulista-a1-2027": {
@@ -18,7 +18,7 @@ export const competitionRules = Object.freeze({
     firstPhase: { type: "single-table", matchesPerClub: 8, qualifiers: 8, relegated: 2 },
     tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","draw"],
     knockout: { quarterFinal: "single", semiFinal: "single", final: "configurable-single-or-two-legs", penaltiesOnDraw: true },
-    finalDefault: "two-legs",
+    finalDefault: null,
     nationalQualification: {
       serieD: { places: 3, excludeNationalSeries: ["A","B","C","D"], excludeSeason: 2027, season: 2028, fillFromA1WithoutNationalPlace: true, fallbackToA2: true },
       copaDoBrasil: { places: 5, excludeNationalSeries: ["A"], season: 2028, fallbackToA2WhenAllA1Qualified: true }
