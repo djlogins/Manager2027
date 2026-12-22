@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "../js/modules/career/squad-view.js";
+import { getRelatedMatchRoster, validateRelatedMatchRoster } from "../js/modules/career/module.js";
 import { vascoRoster } from "../js/data/rosters/vasco.js";
 
 const view = readFileSync(new URL("../js/modules/career/squad-view.js", import.meta.url), "utf8");
@@ -33,11 +34,11 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
   assert.match(career, /data-squad-player-id/);
 });
 
-test("versão 0.52.0 e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.52.0");
+test("versão 0.53.0 e cache do aplicativo estão sincronizados", () => {
+  assert.equal(pkg.version, "0.53.0");
   assert.match(html, /0\.52\.0/);
   assert.match(app, /0\.52\.0/);
-  assert.match(sw, /CACHE_PREFIX.*v115/);
+  assert.match(sw, /CACHE_PREFIX.*v116/);
   assert.match(sw, /squad-view\.js/);
 });
 
@@ -56,6 +57,17 @@ test("renderiza o elenco da carreira com dados reais do motor sem inventar campo
   const profile=renderCareerSquadProfile(roster[0],"Vasco");
   assert.match(profile,/FICHA DO JOGADOR/);
   assert.match(profile,/Defesas/);
+});
+
+test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
+  const roster=[{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:23},(_,i)=>({id:"p"+i,position:"ATA"}))];
+  const ids=roster.slice(0,20).map(p=>p.id);
+  assert.equal(validateRelatedMatchRoster(roster,ids).ok,true);
+  assert.equal(validateRelatedMatchRoster(roster,ids.slice(0,19)).reason,"minimum-related");
+  assert.equal(validateRelatedMatchRoster(roster,roster.map(p=>p.id)).reason,"maximum-related");
+  assert.equal(validateRelatedMatchRoster(roster,ids.filter(id=>id!=="g2").concat("p20")).reason,"missing-related-goalkeepers");
+  assert.deepEqual(getRelatedMatchRoster(roster,["g1","p0","missing"]).map(p=>p.id),["g1","p0"]);
+  assert.match(career,/savedLineupCheck = validateMatchPreparation/);
 });
 
 test("lista permanente respeita mínimo, máximo e goleiros", () => {

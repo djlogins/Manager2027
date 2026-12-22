@@ -1,5 +1,15 @@
 # Histórico de versões — Manager2027
 
+## [0.53.0] — 2026-12-22
+
+### Adicionado
+- Pré-jogo mostra somente os relacionados entre titulares e banco.
+- Escalações antigas são readequadas à lista atual; atletas fora dela não podem ser escolhidos nem iniciar a partida.
+- Início bloqueado quando a lista não tem entre 20 e 25 atletas ou menos de dois goleiros.
+- Lesões e suspensões continuam impedindo titulares indisponíveis.
+- Escalação e táticas continuam salvas individualmente por partida.
+- Versão, cache e testes sincronizados.
+
 ## [0.52.0] — 2026-12-22
 
 ### Corrigido
