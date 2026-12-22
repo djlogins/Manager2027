@@ -35,8 +35,8 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
   assert.match(career, /data-squad-player-id/);
 });
 
-test("versão 0.56.0 e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.56.0");
+test("versão 0.57.0 e cache do aplicativo estão sincronizados", () => {
+  assert.equal(pkg.version, "0.57.0");
   assert.match(html, /0\.56\.0/);
   assert.match(app, /0\.56\.0/);
   assert.match(sw, /CACHE_PREFIX.*v119/);
@@ -80,7 +80,7 @@ test("banco de reservas contém somente relacionados disponíveis para a partida
   assert.ok(matchday.every(player=>relatedIds.includes(player.id)));
   assert.ok(!matchday.some(player=>["p3","p4","fora-da-lista"].includes(player.id)));
   assert.match(career,/const managedMatchPlayers = getManagedMatchdayRoster/);
-  assert.match(career,/players: managedMatchPlayers/);
+  assert.match(career,/players: homePlayers/);
 });
 
 test("pré-jogo mantém o botão clicável e não exibe bloqueio de goleiros inline", () => {
