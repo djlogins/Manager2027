@@ -1,15 +1,7 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import { renderCareerContractsPanel } from "../js/modules/career/contracts-view.js";
-const finance={getContracts:()=>[{playerId:"p1",playerName:"Atleta Um",monthlyWage:12000,startDate:"2027-01-01",endDate:"2027-03-01",active:true},{playerId:"p2",playerName:"Atleta Dois",monthlyWage:8000,startDate:"2026-01-01",endDate:null,active:false,terminatedAt:"2026-12-01"}],getSummary:()=>({wageBudgetAvailable:5000})};
-const engine={getClubRoster:()=>[{id:"p1",name:"Atleta Um",currentClubId:"vasco"},{id:"p3",name:"Atleta Três",currentClubId:"vasco"}]};
-test("Contratos exibe vínculos ativos, folha e histórico usando o motor financeiro",()=>{
- const html=renderCareerContractsPanel({career:{clubId:"vasco"},finance,engine,currentDate:"2027-01-01"});
- assert.match(html,/Contratos e vínculos/); assert.match(html,/Atleta Um/); assert.match(html,/Atleta Dois/);
- assert.match(html,/Vence em até 90 dias/); assert.match(html,/data-finance-contract/); assert.match(html,/data-finance-terminate="p1"/);
- assert.match(html,/name="endDate"/); assert.match(html,/value="p3"/); assert.match(html,/<option value="p1" disabled/);
-});
-test("Contratos não inventa prazo quando a data final não existe",()=>{
- const html=renderCareerContractsPanel({career:{clubId:"vasco"},finance:{getContracts:()=>[{playerId:"p1",playerName:"Atleta Um",monthlyWage:12000,startDate:"2027-01-01",active:true}],getSummary:()=>({wageBudgetAvailable:5000})},engine,currentDate:"2027-01-01"});
- assert.match(html,/Prazo não cadastrado/);
-});
+import test from "node:test";import assert from "node:assert/strict";import{renderCareerContractsPanel,getCareerContractRows,renderCareerContractProfile}from"../js/modules/career/contracts-view.js";
+const finance={getContracts:()=>[{playerId:"p1",playerName:"Atleta Um",monthlyWage:12000,endDate:"2027-03-01",active:true},{playerId:"p2",playerName:"Atleta Dois",monthlyWage:8000,active:false,terminatedAt:"2026-12-01"}],getSummary:()=>({wageBudgetAvailable:5000})};
+const engine={getClubRoster:()=>[{id:"p1",name:"Atleta Um",currentClubId:"vasco",age:24,position:"ATA",overall:75,potential:80},{id:"p3",name:"Atleta Três",currentClubId:"vasco",age:19,position:"MEI",overall:65,potential:82},{id:"p4",name:"Outro clube",currentClubId:"flamengo"}]};
+const career={id:"save1",clubId:"vasco",season:2027,currentDate:"2027-01-01"};
+test("lista elenco e identifica prazos estimados",()=>{const html=renderCareerContractsPanel({career,finance,engine,currentDate:career.currentDate});assert.match(html,/Atleta Um/);assert.match(html,/Atleta Três/);assert.match(html,/Prazo estimado/);assert.match(html,/TETO DISPONÍVEL/);assert.doesNotMatch(html,/Outro clube/);assert.match(html,/Atleta Dois/);});
+test("estimativas estáveis e ordenação pelo vencimento",()=>{const a=getCareerContractRows({career,finance,engine,currentDate:career.currentDate}),b=getCareerContractRows({career,finance,engine,currentDate:career.currentDate});assert.deepEqual(a.map(x=>x.endDate),b.map(x=>x.endDate));assert.ok(a[0].days<=a[1].days);});
+test("ficha modal mostra os dados do atleta",()=>{const row=getCareerContractRows({career,finance,engine,currentDate:career.currentDate}).find(x=>x.player.id==="p3"),html=renderCareerContractProfile(row,"Vasco");for(const s of ["19 anos","MEI","OVERALL","POTENCIAL","Prazo estimado"])assert.ok(html.includes(s));});

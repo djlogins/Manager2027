@@ -14,7 +14,7 @@ import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
 import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "./squad-view.js";
-import { renderCareerContractsPanel } from "./contracts-view.js";
+import { renderCareerContractsPanel, getCareerContractRows, renderCareerContractProfile } from "./contracts-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
@@ -1281,6 +1281,9 @@ root.addEventListener("submit", event => {
         render(currentView);
         return;
       }
+      const contractPlayer=event.target.closest("[data-contract-player]");
+      if(contractPlayer&&activeCareerFinance&&activeMarketEngine){const career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate});const row=rows.find(item=>item.player.id===contractPlayer.dataset.contractPlayer);if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube"));return;}
+      if(event.target.closest("[data-contract-profile-close]")||event.target.matches("[data-contract-profile-backdrop]")){root.querySelector("[data-contract-profile-backdrop]")?.remove();return;}
       const terminateContract = event.target.closest("[data-finance-terminate]");
       if (terminateContract && activeCareerFinance) {
         const result = activeCareerFinance.terminateContract(terminateContract.dataset.financeTerminate, new Date().toISOString().slice(0, 10));

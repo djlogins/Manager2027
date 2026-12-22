@@ -1,5 +1,17 @@
 # Histórico de versões — Manager2027
 
+## [0.58.0] — 2026-12-22
+
+### Melhorado
+- Contratos lista todos os jogadores vinculados ao clube, ordenados pelo vencimento mais próximo.
+- Prazos sem dados reais são estimados entre 1 e 5 anos e identificados como estimativas, sem alterar vínculos.
+- Ficha individual em janela sobreposta com idade, posição, overall, potencial, salário cadastrado e prazo.
+- Resumo usa o sistema financeiro existente para folha cadastrada e teto salarial disponível.
+- Renovação, propostas e dispensa ficam para a próxima fase, após validação desta tela.
+- Corrigido teste de sincronização da versão e do cache.
+
+# Histórico de versões — Manager2027
+
 ## [0.57.0] — 2026-12-22
 
 ### Melhorado
