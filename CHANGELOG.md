@@ -1,3 +1,10 @@
+## [0.59.1] — 2026-12-22
+
+### Corrigido
+- Carreiras sem contratos financeiros iniciais agora recebem vínculos estimados para os atletas do elenco atual.
+- Salários iniciais estimados são distribuídos conforme o overall, respeitando o orçamento salarial e identificados na ficha do atleta.
+- Propostas de renovação passam a encontrar um contrato ativo desde o início da carreira.
+
 ## [0.59.0] — 2026-12-22
 
 ### Adicionado

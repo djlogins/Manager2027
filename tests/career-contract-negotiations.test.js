@@ -62,3 +62,24 @@ test("o financeiro atualiza contrato sem ultrapassar o teto", () => {
   assert.equal(finance.updateContract({ playerId: "p1", monthlyWage: 12000, endDate: "2029-06-01" }).ok, true);
   assert.equal(finance.updateContract({ playerId: "p1", monthlyWage: 16000, endDate: "2030-06-01" }).reason, "wage-budget-exceeded");
 });
+
+test("contratos iniciais estimados podem ser registrados e renovados", () => {
+  const financeState = createClubFinance({ clubId: "vasco", wageBudgetMonthly: 20000 });
+  const registered = financeState.registerContract({
+    playerId: "p1", playerName: "Atleta", monthlyWage: 10000,
+    startDate: "2027-01-01", endDate: "2028-01-01", wageEstimated: true
+  });
+  assert.equal(registered.ok, true);
+  assert.equal(financeState.getContracts()[0].wageEstimated, true);
+  const storage = {
+    get: () => ({ id: "save", contractNegotiations: [] }),
+    save: career => ({ ok: true, career })
+  };
+  const engine = createCareerContractNegotiations({ career: { id: "save" }, storage, finance: {
+    getContracts: () => financeState.getContracts(),
+    getSummary: () => ({ wageBudgetAvailable: 10000 }),
+    updateContract: details => financeState.updateContract(details)
+  }});
+  const offer = engine.submitRenewalOffer({ playerId: "p1", playerName: "Atleta", durationYears: 2, monthlyWage: 12000, currentDate: "2027-01-01" });
+  assert.equal(offer.ok, true);
+});

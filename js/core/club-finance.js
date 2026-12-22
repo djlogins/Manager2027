@@ -46,7 +46,7 @@ export function createClubFinance(initialState = {}) {
     return { ok: true, entry: clone(entry), summary: getSummary() };
   }
 
-  function registerContract({ playerId, playerName, monthlyWage, startDate, endDate = null }) {
+  function registerContract({ playerId, playerName, monthlyWage, startDate, endDate = null, wageEstimated = false }) {
     if (!playerId || !playerName || !validMoney(monthlyWage) || !startDate) return { ok: false, reason: "invalid-contract" };
     if (!requireConfigured("wageBudgetMonthly")) return { ok: false, reason: "finance-not-configured" };
     if (state.contracts.some(contract => contract.playerId === playerId && contract.active !== false)) {
@@ -57,7 +57,7 @@ export function createClubFinance(initialState = {}) {
     if (currentWageBill + monthlyWage > state.wageBudgetMonthly) return { ok: false, reason: "wage-budget-exceeded" };
     const contract = {
       id: `contract-${state.contracts.length + 1}`,
-      playerId, playerName, monthlyWage, startDate, endDate, active: true
+      playerId, playerName, monthlyWage, startDate, endDate, active: true, ...(wageEstimated ? { wageEstimated: true } : {})
     };
     state.contracts.push(contract);
     return { ok: true, contract: clone(contract), summary: getSummary() };
