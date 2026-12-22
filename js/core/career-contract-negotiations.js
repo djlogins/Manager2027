@@ -4,7 +4,7 @@ function addDays(date,days){const d=new Date(date+"T12:00:00Z");d.setUTCDate(d.g
 function addYears(date,years){const d=new Date(date+"T12:00:00Z");d.setUTCFullYear(d.getUTCFullYear()+years);return d.toISOString().slice(0,10);}
 function delayFor(playerId,submittedAt){let n=0;for(const c of String(playerId)+String(submittedAt))n=(n*31+c.charCodeAt(0))>>>0;return 1+n%3;}
 function hash(value){let n=0;for(const c of String(value))n=(n*31+c.charCodeAt(0))>>>0;return n>>>0;}
-function playerMessage(offer,kind,date,body,tone="neutral",extra={}){return{id:"contract-message-"+offer.playerId+"-"+date+"-"+kind,playerId:offer.playerId,playerName:offer.playerName,playerPhotoUrl:offer.playerPhotoUrl??null,date,kind,tone,title:kind==="accepted"?"Renovação aceita":kind==="counteroffer"?"Contraproposta recebida":kind==="angry"?"Jogador irritado":kind==="no-renewal"?"Não deseja renovar":kind==="reopened"?"Jogador quer conversar novamente":"Resposta à proposta",body,actionLabel:"Ver negociação",read:false,...extra};}
+function playerMessage(offer,kind,date,body,tone="neutral",extra={}){return{id:"contract-message-"+offer.playerId+"-"+date+"-"+kind,playerId:offer.playerId,playerName:offer.playerName,playerPhotoUrl:offer.playerPhotoUrl??null,date,kind,tone,title:kind==="accepted"?"Renovação aceita":kind==="counteroffer"?"Contraproposta recebida":kind==="angry"?"Jogador irritado":kind==="dissatisfied"?"Jogador insatisfeito":kind==="no-renewal"?"Não deseja renovar":kind==="reopened"?"Jogador quer conversar novamente":"Resposta à proposta",body,actionLabel:"Ver negociação",read:false,...extra};}
 export function createCareerContractNegotiations({career,storage,finance,getPlayer=()=>null,morale=null}={}){
  if(!career?.id||!storage?.get||!storage?.save||!finance?.getContracts)throw new TypeError("Carreira, armazenamento e financeiro são obrigatórios.");
  let current=clone(career);
@@ -72,16 +72,16 @@ export function createCareerContractNegotiations({career,storage,finance,getPlay
      const base=validDate(contract.endDate)&&contract.endDate>currentDate?contract.endDate:currentDate,endDate=addYears(base,offer.durationYears),result=finance.updateContract({playerId:offer.playerId,monthlyWage:offer.monthlyWage,endDate});
      if(!result.ok){offer.status="refused";offer.response="O clube não conseguiu acomodar o novo salário no orçamento.";}
      else{offer.status="accepted";offer.response="Renovação aceita.";offer.newEndDate=endDate;const message=playerMessage(offer,"accepted",currentDate,"Fico feliz por continuarmos juntos. A proposta atende às minhas expectativas e quero seguir contribuindo com o clube.","success");createdMessages.push(message);morale?.recordContractReaction?.({playerId:offer.playerId,reaction:"accepted",date:currentDate});}
-    }else if(ratio>=1||score<55){
+    }else if(ratio>=1||score<35){
      offer.status="counteroffer";offer.counterMonthlyWage=Math.max(Math.round(offer.monthlyWage*1.1),Math.round(contract.monthlyWage*1.15));offer.response="O atleta apresentou uma contraproposta.";
      const message=playerMessage(offer,"counteroffer",currentDate,score<55?"Gosto do clube, mas ainda não estou completamente satisfeito com minha situação. Podemos melhorar os termos para chegar a um acordo?":"Tenho vontade de continuar, mas acredito que meu desempenho merece uma valorização maior. Podemos conversar sobre os valores?","neutral",{counterMonthlyWage:offer.counterMonthlyWage});createdMessages.push(message);morale?.recordContractReaction?.({playerId:offer.playerId,reaction:"counteroffer",date:currentDate});
     }else{
-     const angry=ratio<0.85||previous>=2,days=angry?30:score<35?15:7;
-     offer.status=angry?"angry":"refused";offer.response=angry?"O atleta ficou irritado com a proposta e encerrou as conversas temporariamente.":"O atleta recusou a proposta, mas mantém o diálogo aberto.";
-     offer.cooldownUntil=addDays(currentDate,days);lock[offer.playerId]={untilDate:offer.cooldownUntil,createdAt:currentDate,reason:angry?"offer-caused-irritation":"offer-refused"};
-     const body=angry?"Confesso que fiquei decepcionado com essa proposta. Neste momento, prefiro interromper as conversas.":"Agradeço o interesse, mas os valores não atendem ao que espero neste momento. Podemos conversar novamente mais adiante.";
-     createdMessages.push(playerMessage(offer,angry?"angry":"refused",currentDate,body,angry?"danger":"warning",{cooldownUntil:offer.cooldownUntil}));
-     morale?.recordContractReaction?.({playerId:offer.playerId,reaction:angry?"angry":"refused",date:currentDate});
+     const angry=ratio<0.85||previous>=2,dissatisfied=!angry&&score<55,days=angry?30:dissatisfied?15:7;
+     offer.status=angry?"angry":dissatisfied?"dissatisfied":"refused";offer.response=angry?"O atleta ficou irritado com a proposta e encerrou as conversas temporariamente.":dissatisfied?"O atleta não gostou dos termos e pediu uma proposta mais compatível com suas expectativas.":"O atleta recusou a proposta, mas mantém o diálogo aberto.";
+     offer.cooldownUntil=addDays(currentDate,days);lock[offer.playerId]={untilDate:offer.cooldownUntil,createdAt:currentDate,reason:angry?"offer-caused-irritation":dissatisfied?"offer-caused-dissatisfaction":"offer-refused"};
+     const body=angry?"Confesso que fiquei decepcionado com essa proposta. Neste momento, prefiro interromper as conversas.":dissatisfied?"Tenho interesse em continuar, mas essa oferta não corresponde ao que espero. Gostaria que o clube apresentasse condições melhores.":"Agradeço o interesse, mas os valores não atendem ao que espero neste momento. Podemos conversar novamente mais adiante.";
+     createdMessages.push(playerMessage(offer,angry?"angry":dissatisfied?"dissatisfied":"refused",currentDate,body,angry?"danger":"warning",{cooldownUntil:offer.cooldownUntil}));
+     morale?.recordContractReaction?.({playerId:offer.playerId,reaction:angry?"angry":dissatisfied?"dissatisfied":"refused",date:currentDate});
     }
    }
    offer.respondedAt=currentDate;processed.push(offer);

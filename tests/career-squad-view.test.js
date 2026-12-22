@@ -37,9 +37,9 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 
 test("versão 0.62.0 e cache do aplicativo estão sincronizados", () => {
   assert.equal(pkg.version, "0.62.0");
-  assert.match(html, /0\.61\.0/);
-  assert.match(app, /0\.61\.0/);
-  assert.match(sw, /CACHE_PREFIX.*v125/);
+  assert.match(html, /0\.62\.0/);
+  assert.match(app, /0\.62\.0/);
+  assert.match(sw, /CACHE_PREFIX.*v126/);
   assert.match(sw, /squad-view\.js/);
 });
 
