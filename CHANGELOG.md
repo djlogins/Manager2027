@@ -1,5 +1,13 @@
 # Histórico de versões — Manager2027
 
+## [0.57.0] — 2026-12-22
+
+### Melhorado
+- Banco de reservas da partida passa a conter somente atletas da lista permanente de relacionados.
+- Jogadores lesionados ou suspensos na data da partida são retirados do elenco disponível para substituições.
+- Preservadas as regras já existentes de cinco substituições e três oportunidades.
+- Motor de paralisações e regras de substituição não foram alterados.
+
 ## [0.56.0] — 2026-12-22
 
 ### Corrigido

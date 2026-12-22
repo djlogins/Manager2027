@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "../js/modules/career/squad-view.js";
-import { getRelatedMatchRoster, validateRelatedMatchRoster } from "../js/modules/career/module.js";
+import { getRelatedMatchRoster, getManagedMatchdayRoster, validateRelatedMatchRoster } from "../js/modules/career/module.js";
 import { vascoRoster } from "../js/data/rosters/vasco.js";
 
 const view = readFileSync(new URL("../js/modules/career/squad-view.js", import.meta.url), "utf8");
@@ -69,6 +69,18 @@ test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
   assert.equal(validateRelatedMatchRoster(roster,ids.filter(id=>id!=="g2").concat("p20")).reason,"missing-related-goalkeepers");
   assert.deepEqual(getRelatedMatchRoster(roster,["g1","p0","missing"]).map(p=>p.id),["g1","p0"]);
   assert.match(career,/savedLineupCheck = validateMatchPreparation/);
+});
+
+test("banco de reservas contém somente relacionados disponíveis para a partida", () => {
+  const roster = [{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:20},(_,i)=>({id:"p"+i,position:"ATA"})),{id:"fora-da-lista",position:"ATA"}];
+  const relatedIds = roster.slice(0,20).map(player=>player.id);
+  const career = {playerAvailability:{p3:{status:"injured",reason:"Lesão muscular",fromDate:"2027-01-01",untilDate:"2027-01-20"},p4:{status:"suspended",reason:"Suspensão",fromDate:"2027-01-01",untilDate:"2027-01-20"}}};
+  const matchday = getManagedMatchdayRoster(roster,relatedIds,career,"2027-01-10");
+  assert.equal(matchday.length,18);
+  assert.ok(matchday.every(player=>relatedIds.includes(player.id)));
+  assert.ok(!matchday.some(player=>["p3","p4","fora-da-lista"].includes(player.id)));
+  assert.match(career,/const managedMatchPlayers = getManagedMatchdayRoster/);
+  assert.match(career,/players: managedMatchPlayers/);
 });
 
 test("pré-jogo mantém o botão clicável e não exibe bloqueio de goleiros inline", () => {

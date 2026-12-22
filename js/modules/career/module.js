@@ -45,6 +45,10 @@ export function getRelatedMatchRoster(players = [], relatedIds = []) {
  const ids = new Set(Array.isArray(relatedIds) ? relatedIds : []);
  return (Array.isArray(players) ? players : []).filter(player => player?.id && ids.has(player.id));
 }
+export function getManagedMatchdayRoster(players = [], relatedIds = [], career = null, matchDate = null) {
+ const relatedPlayers = getRelatedMatchRoster(players, relatedIds);
+ return getAvailableMatchPlayers(relatedPlayers, career, matchDate);
+}
 export function validateRelatedMatchRoster(players = [], relatedIds = []) {
  const relatedPlayers = getRelatedMatchRoster(players, relatedIds), count = relatedPlayers.length;
  const goalkeepers = relatedPlayers.filter(player => String(player.position ?? "").toUpperCase() === "GOL").length;
@@ -628,8 +632,10 @@ export const careerModule = {
       }
 
       const confirmedPreparation = { ...settings, confirmedAt: new Date().toISOString() };
-      const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
-      const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+      // O elenco levado ao jogo contém apenas relacionados disponíveis: isso define também o banco de reservas.
+      const managedMatchPlayers = getManagedMatchdayRoster(allPlayers, career.squadRelatedPlayerIds, career, match.date);
+      const homePlayers = match.home === career.clubId ? managedMatchPlayers : activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+      const awayPlayers = match.away === career.clubId ? managedMatchPlayers : activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
       let liveEngine;
       try {
         liveEngine = createLiveMatch({
