@@ -1,5 +1,14 @@
 # Histórico de versões — Manager2027
 
+## [0.52.0] — 2026-12-22
+
+### Corrigido
+- Bloqueada a tradução automática do navegador dentro do aplicativo para preservar nomes próprios e termos do futebol em português.
+- Mantidos os textos oficiais da área Meu Elenco: Meu Elenco, Plantel e Categorias de base.
+- Confirmado o cadastro do atleta do Vasco como Breno Sales; adicionada cobertura automatizada para impedir alteração acidental do nome.
+- Versão, cache e testes sincronizados.
+
+
 ## [0.51.0] — 2026-12-21
 
 ### Melhorado

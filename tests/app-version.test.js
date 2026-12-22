@@ -28,6 +28,13 @@ test("versão exibida pelo aplicativo acompanha a versão do pacote", () => {
   assert.ok(index.includes('id="app-version">' + packageVersion + '<'));
 });
 
+test("interface do jogo não deve ser traduzida automaticamente pelo navegador", () => {
+  assert.match(index, /<html lang="pt-BR" translate="no" class="notranslate">/);
+  assert.match(index, /<meta name="google" content="notranslate">/);
+  assert.match(index, /<body translate="no">/);
+  assert.match(index, /id="app" class="main-content notranslate" translate="no"/);
+});
+
 test("HTML identifica os arquivos de entrada com a versão atual para evitar cache antigo", () => {
   assert.ok(index.includes("./css/global.css?v=" + packageVersion));
   assert.ok(index.includes("./js/core/app.js?v=" + packageVersion));

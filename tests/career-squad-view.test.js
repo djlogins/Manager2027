@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "../js/modules/career/squad-view.js";
+import { vascoRoster } from "../js/data/rosters/vasco.js";
 
 const view = readFileSync(new URL("../js/modules/career/squad-view.js", import.meta.url), "utf8");
 const career = readFileSync(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
@@ -16,6 +17,15 @@ test("Meu Elenco usa o elenco da carreira ativa e separa os setores", () => {
   assert.match(career, /view === "career-area-squad-plantel" \? squadPanel/);
 });
 
+test("nomes e categorias são exibidos com a grafia original do cadastro", () => {
+  const breno = vascoRoster.players.find(player => player.id === "vasco-breno-sales");
+  assert.ok(breno);
+  assert.equal(breno.name, "Breno Sales");
+  assert.equal(breno.fullName, "Breno Sales do Nascimento");
+  assert.match(view, /Categorias de base/);
+  assert.doesNotMatch(view, /Categorias básicas/);
+});
+
 test("Meu Elenco oferece busca, filtros e ficha individual", () => {
   assert.match(view, /data-squad-filter/);
   assert.match(view, /type="search"/);
@@ -23,11 +33,11 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
   assert.match(career, /data-squad-player-id/);
 });
 
-test("versão 0.51.0 e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.51.0");
+test("versão 0.52.0 e cache do aplicativo estão sincronizados", () => {
+  assert.equal(pkg.version, "0.52.0");
   assert.match(html, /0\.51\.0/);
   assert.match(app, /0\.51\.0/);
-  assert.match(sw, /CACHE_PREFIX.*v114/);
+  assert.match(sw, /CACHE_PREFIX.*v115/);
   assert.match(sw, /squad-view\.js/);
 });
 
