@@ -1123,6 +1123,7 @@ root.addEventListener("submit", event => {
       const goPreparationButton = event.target.closest("[data-go-match-preparation]");
       if (goPreparationButton) {
         root.querySelector("[data-unavailable-starters-dialog]")?.remove();
+        root.querySelector("[data-match-preparation-issues-dialog]")?.remove();
         render("career-match");
         return;
       }
