@@ -1,3 +1,10 @@
+## [0.60.0] — 2026-12-22
+
+### Adicionado
+- Gestão da contraproposta: aceitar, recusar ou enviar nova oferta.
+- O aceite atualiza salário e vencimento respeitando o teto salarial.
+- Uma nova oferta substitui a contraproposta anterior e inicia novo prazo, mantendo o vínculo vigente até a decisão.
+
 ## [0.59.1] — 2026-12-22
 
 ### Corrigido

@@ -8,7 +8,7 @@ export function createCareerContractNegotiations({career,storage,finance}={}){
  const read=()=>{current=clone(storage.get(current.id)??current);return current;};
  const save=changes=>{const latest=read(),result=storage.save({...latest,...changes,updatedAt:new Date().toISOString()});if(!result.ok)return{ok:false,reason:"storage-unavailable"};current=clone(result.career);return{ok:true,career:clone(current)};};
  const list=()=>{const rows=read().contractNegotiations;return Array.isArray(rows)?rows:[];};
- function getForPlayer(playerId){return list().filter(x=>x.playerId===playerId).sort((a,b)=>String(b.submittedAt).localeCompare(String(a.submittedAt)))[0]??null;}
+ function getForPlayer(playerId){return list().filter(x=>x.playerId===playerId).slice().reverse()[0]??null;}
  function submitRenewalOffer({playerId,playerName,durationYears,monthlyWage,currentDate}={}){
   if(!playerId||!playerName||!Number.isInteger(durationYears)||durationYears<1||durationYears>5||!Number.isSafeInteger(monthlyWage)||monthlyWage<=0||!validDate(currentDate))return{ok:false,reason:"invalid-offer"};
   const active=finance.getContracts().find(c=>c.playerId===playerId&&c.active!==false);
@@ -19,6 +19,24 @@ export function createCareerContractNegotiations({career,storage,finance}={}){
   const d=new Date(currentDate+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+delayFor(playerId,currentDate));
   const offer={id:"renewal-"+playerId+"-"+currentDate+"-"+list().length,kind:"renewal",playerId,playerName,durationYears,monthlyWage,previousWage:active.monthlyWage,submittedAt:currentDate,responseDate:d.toISOString().slice(0,10),status:"pending"};
   const saved=save({contractNegotiations:[...list(),offer]});return saved.ok?{ok:true,offer:clone(offer),career:saved.career}:saved;
+ }
+
+ function respondToCounteroffer({playerId,decision,monthlyWage,durationYears,currentDate}={}){
+  if(!playerId||!validDate(currentDate)||!["accept","refuse","new-offer"].includes(decision))return{ok:false,reason:"invalid-decision"};
+  const latest=read(),offers=clone(Array.isArray(latest.contractNegotiations)?latest.contractNegotiations:[]);
+  const offer=[...offers].reverse().find(x=>x.playerId===playerId&&x.status==="counteroffer");
+  if(!offer)return{ok:false,reason:"counteroffer-not-found"};
+  if(decision==="refuse"){offer.status="counteroffer-refused";offer.respondedAt=currentDate;offer.response="O clube recusou a contraproposta.";const saved=save({contractNegotiations:offers});return saved.ok?{ok:true,offer:clone(offer),career:saved.career}:saved;}
+  if(decision==="accept"){
+   const contract=finance.getContracts().find(c=>c.playerId===playerId&&c.active!==false);if(!contract)return{ok:false,reason:"active-contract-not-found"};
+   const base=validDate(contract.endDate)&&contract.endDate>currentDate?contract.endDate:currentDate,endDate=addYears(base,offer.durationYears);
+   const result=finance.updateContract({playerId,monthlyWage:offer.counterMonthlyWage,endDate});if(!result.ok)return{ok:false,reason:result.reason??"finance-update-failed"};
+   offer.status="counteroffer-accepted";offer.respondedAt=currentDate;offer.response="Contraproposta aceita pelo clube.";offer.newEndDate=endDate;
+   const saved=save({contractNegotiations:offers});return saved.ok?{ok:true,offer:clone(offer),career:saved.career}:saved;
+  }
+  if(!Number.isSafeInteger(monthlyWage)||monthlyWage<=0||!Number.isInteger(durationYears)||durationYears<1||durationYears>5)return{ok:false,reason:"invalid-offer"};
+  offer.status="superseded";offer.respondedAt=currentDate;offer.response="O clube enviou uma nova proposta.";const saved=save({contractNegotiations:offers});if(!saved.ok)return saved;
+  return submitRenewalOffer({playerId,playerName:offer.playerName,durationYears,monthlyWage,currentDate});
  }
  function processDueOffers(currentDate){
   if(!validDate(currentDate))return{ok:false,reason:"invalid-date"};
@@ -42,5 +60,5 @@ export function createCareerContractNegotiations({career,storage,finance}={}){
   if(!processed.length)return{ok:true,career:latest,processed:[]};
   const saved=save({contractNegotiations:offers});return saved.ok?{ok:true,career:saved.career,processed:clone(processed)}:saved;
  }
- return Object.freeze({getForPlayer,getOffers:()=>clone(list()),submitRenewalOffer,processDueOffers});
+ return Object.freeze({getForPlayer,getOffers:()=>clone(list()),submitRenewalOffer,respondToCounteroffer,processDueOffers});
 }

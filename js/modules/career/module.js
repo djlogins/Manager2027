@@ -1069,6 +1069,15 @@ root.addEventListener("submit", event => {
       root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll(".squad-player-entry")].some(card=>!card.hidden); });
     });
     root.addEventListener("submit", event => {
+      const counterForm = event.target.closest("[data-contract-counter-form]");
+      if (counterForm && activeContractNegotiations && activeCareerTime) {
+        event.preventDefault(); const playerId=counterForm.dataset.contractCounterForm;
+        const result=activeContractNegotiations.respondToCounteroffer({playerId,decision:"new-offer",durationYears:Number(counterForm.elements.durationYears.value),monthlyWage:Number(counterForm.elements.monthlyWage.value),currentDate:activeCareerTime.getCurrentDate()});
+        if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A nova oferta ultrapassa o teto salarial disponível.":"Não foi possível enviar a nova oferta.");return;}
+        const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();gameState.setCareer(result.career);render(currentView);
+        const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate()}),row=rows.find(item=>item.player.id===playerId);
+        if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;
+      }
       const form = event.target.closest("[data-contract-renew-form]");
       if (!form || !activeContractNegotiations || !activeCareerTime) return;
       event.preventDefault();
@@ -1349,6 +1358,8 @@ root.addEventListener("submit", event => {
         if (processed?.processed?.length) window.alert(processed.processed.map(item => item.playerName + ": " + (item.response ?? item.status)).join("\n"));
         return;
       }
+      const counterDecision=event.target.closest("[data-contract-counter-decision]");
+      if(counterDecision&&activeContractNegotiations&&activeCareerTime){const playerId=counterDecision.dataset.contractCounterPlayer,decision=counterDecision.dataset.contractCounterDecision;const result=activeContractNegotiations.respondToCounteroffer({playerId,decision,currentDate:activeCareerTime.getCurrentDate()});if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A contraproposta ultrapassa o teto salarial disponível.":"Não foi possível registrar sua decisão.");return;}const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();activeCareerFinance?.refreshCareer(result.career);gameState.setCareer(result.career);render(currentView);const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate()}),row=rows.find(item=>item.player.id===playerId);if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;}
       const contractPlayer=event.target.closest("[data-contract-player]");
       if(contractPlayer&&activeCareerFinance&&activeMarketEngine){const career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate});const row=rows.find(item=>item.player.id===contractPlayer.dataset.contractPlayer);if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(row.player.id),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;}
       if(event.target.closest("[data-contract-profile-close]")||event.target.matches("[data-contract-profile-backdrop]")){root.querySelector("[data-contract-profile-backdrop]")?.remove();return;}
