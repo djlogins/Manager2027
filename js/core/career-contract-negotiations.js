@@ -34,7 +34,7 @@ export function createCareerContractNegotiations({career,storage,finance}={}){
      const result=finance.updateContract({playerId:offer.playerId,monthlyWage:offer.monthlyWage,endDate});
      if(!result.ok){offer.status="refused";offer.response="O clube não conseguiu acomodar o novo salário no orçamento.";}
      else{offer.status="accepted";offer.response="Renovação aceita.";offer.newEndDate=endDate;}
-    }else if(ratio>=1){offer.status="counteroffer";offer.counterMonthlyWage=Math.ceil(offer.monthlyWage*1.1);offer.response="O atleta apresentou uma contraproposta.";}
+    }else if(ratio>=1){offer.status="counteroffer";offer.counterMonthlyWage=Math.round(offer.monthlyWage*1.1);offer.response="O atleta apresentou uma contraproposta.";}
     else{offer.status="refused";offer.response="O atleta recusou a proposta salarial.";}
    }
    offer.respondedAt=currentDate;processed.push(offer);
