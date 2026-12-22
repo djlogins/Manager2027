@@ -1,5 +1,13 @@
 # Histórico de versões — Manager2027
 
+## [0.56.0] — 2026-12-22
+
+### Corrigido
+- Botão SALVAR E JOGAR PARTIDA permanece clicável mesmo quando há pendências na lista de relacionados.
+- Requisitos e indisponibilidades são explicados na janela sobreposta após a tentativa de confirmação, sem mensagem de bloqueio inline.
+- Texto auxiliar do pré-jogo orienta que a validação será feita ao confirmar.
+- Cache e testes atualizados.
+
 ## [0.55.0] — 2026-12-22
 
 ### Melhorado

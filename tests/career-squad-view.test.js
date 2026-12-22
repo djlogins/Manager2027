@@ -6,6 +6,7 @@ import { getRelatedMatchRoster, validateRelatedMatchRoster } from "../js/modules
 import { vascoRoster } from "../js/data/rosters/vasco.js";
 
 const view = readFileSync(new URL("../js/modules/career/squad-view.js", import.meta.url), "utf8");
+const matchView = readFileSync(new URL("../js/modules/career/match-view.js", import.meta.url), "utf8");
 const career = readFileSync(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const app = readFileSync(new URL("../js/core/app.js", import.meta.url), "utf8");
@@ -34,11 +35,11 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
   assert.match(career, /data-squad-player-id/);
 });
 
-test("versão 0.55.0 e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.55.0");
-  assert.match(html, /0\.55\.0/);
-  assert.match(app, /0\.55\.0/);
-  assert.match(sw, /CACHE_PREFIX.*v118/);
+test("versão 0.56.0 e cache do aplicativo estão sincronizados", () => {
+  assert.equal(pkg.version, "0.56.0");
+  assert.match(html, /0\.56\.0/);
+  assert.match(app, /0\.56\.0/);
+  assert.match(sw, /CACHE_PREFIX.*v119/);
   assert.match(sw, /squad-view\.js/);
 });
 
@@ -68,6 +69,13 @@ test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
   assert.equal(validateRelatedMatchRoster(roster,ids.filter(id=>id!=="g2").concat("p20")).reason,"missing-related-goalkeepers");
   assert.deepEqual(getRelatedMatchRoster(roster,["g1","p0","missing"]).map(p=>p.id),["g1","p0"]);
   assert.match(career,/savedLineupCheck = validateMatchPreparation/);
+});
+
+test("pré-jogo mantém o botão clicável e não exibe bloqueio de goleiros inline", () => {
+  assert.ok(matchView.includes('type="submit">SALVAR E JOGAR PARTIDA'));
+  assert.doesNotMatch(matchView, /relatedReady/);
+  assert.doesNotMatch(matchView, /relatedStatus\\.message/);
+  assert.match(matchView, /o jogo verificará os requisitos da lista e da escalação/);
 });
 
 test("pré-jogo explica pendências de relacionados, lesões e suspensões antes de bloquear", () => {
