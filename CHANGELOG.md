@@ -1,3 +1,11 @@
+## [0.59.0] — 2026-12-22
+
+### Adicionado
+- Propostas de renovação contratual com duração de 1 a 5 anos e salário mensal validado pelo teto salarial disponível.
+- O contrato vigente permanece ativo enquanto a proposta aguarda resposta; o jogador responde após 1 a 3 dias do calendário da carreira.
+- Respostas iniciais de aceite, recusa ou contraproposta, com atualização do vínculo e da folha salarial quando aceita.
+- Versão, histórico, testes e cache offline sincronizados.
+
 # Histórico de versões — Manager2027
 
 ## [0.58.0] — 2026-12-22

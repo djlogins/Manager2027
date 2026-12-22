@@ -63,6 +63,18 @@ export function createClubFinance(initialState = {}) {
     return { ok: true, contract: clone(contract), summary: getSummary() };
   }
 
+  function updateContract({ playerId, monthlyWage, endDate }) {
+    if (!playerId || !validMoney(monthlyWage) || !endDate) return { ok: false, reason: "invalid-contract" };
+    const contract = state.contracts.find(item => item.playerId === playerId && item.active !== false);
+    if (!contract) return { ok: false, reason: "active-contract-not-found" };
+    if (!requireConfigured("wageBudgetMonthly")) return { ok: false, reason: "finance-not-configured" };
+    const currentWageBill = state.contracts.filter(item => item.active !== false).reduce((sum, item) => sum + item.monthlyWage, 0);
+    if (currentWageBill - contract.monthlyWage + monthlyWage > state.wageBudgetMonthly) return { ok: false, reason: "wage-budget-exceeded" };
+    contract.monthlyWage = monthlyWage;
+    contract.endDate = endDate;
+    return { ok: true, contract: clone(contract), summary: getSummary() };
+  }
+
   function terminateContract(playerId, date) {
     const contract = state.contracts.find(item => item.playerId === playerId && item.active !== false);
     if (!contract) return { ok: false, reason: "active-contract-not-found" };
@@ -110,6 +122,7 @@ export function createClubFinance(initialState = {}) {
     getLedger() { return clone(state.ledger); },
     postEntry,
     registerContract,
+    updateContract,
     terminateContract,
     exportState() { return clone(state); }
   });
