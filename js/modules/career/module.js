@@ -1451,7 +1451,7 @@ root.addEventListener("submit", event => {
       }
     });
 
-    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeCareerTime = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
     function renderSaved() { selectedCareerId = null; activeCareerTime = null; render("load"); }
 
     return {
