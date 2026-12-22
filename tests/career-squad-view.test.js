@@ -74,8 +74,8 @@ test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
 test("banco de reservas contém somente relacionados disponíveis para a partida", () => {
   const roster = [{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:20},(_,i)=>({id:"p"+i,position:"ATA"})),{id:"fora-da-lista",position:"ATA"}];
   const relatedIds = roster.slice(0,20).map(player=>player.id);
-  const career = {playerAvailability:{p3:{status:"injured",reason:"Lesão muscular",fromDate:"2027-01-01",untilDate:"2027-01-20"},p4:{status:"suspended",reason:"Suspensão",fromDate:"2027-01-01",untilDate:"2027-01-20"}}};
-  const matchday = getManagedMatchdayRoster(roster,relatedIds,career,"2027-01-10");
+  const careerData = {playerAvailability:{p3:{status:"injured",reason:"Lesão muscular",fromDate:"2027-01-01",untilDate:"2027-01-20"},p4:{status:"suspended",reason:"Suspensão",fromDate:"2027-01-01",untilDate:"2027-01-20"}}};
+  const matchday = getManagedMatchdayRoster(roster,relatedIds,careerData,"2027-01-10");
   assert.equal(matchday.length,18);
   assert.ok(matchday.every(player=>relatedIds.includes(player.id)));
   assert.ok(!matchday.some(player=>["p3","p4","fora-da-lista"].includes(player.id)));
