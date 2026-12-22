@@ -151,6 +151,21 @@ export const careerModule = {
       root.append(dialog);
     }
 
+    function showMatchPreparationIssuesDialog(matchId, relatedCheck, unavailable, lineupCheck) {
+      const sections = [];
+      if (!relatedCheck.ok) sections.push('<div class="match-preparation-issue"><strong>Lista de relacionados incompleta</strong><p>' + escapeHtml(relatedCheck.message) + '</p><small>' + relatedCheck.count + ' atletas relacionados • ' + relatedCheck.goalkeepers + ' goleiros</small></div>');
+      if (unavailable.length) {
+        const rows = unavailable.map(item => '<li class="match-unavailable-item"><strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.position) + ' • GER ' + escapeHtml(item.overall ?? "—") + '</span><small>' + (item.status === "injured" ? "LESÃO" : "SUSPENSÃO") + ' — ' + escapeHtml(item.reason) + '</small></li>').join("");
+        sections.push('<div class="match-preparation-issue"><strong>Titular(es) indisponível(is)</strong><p>Retire da escalação os atletas abaixo antes de iniciar a partida.</p><ul class="match-unavailable-list">' + rows + '</ul></div>');
+      }
+      if (relatedCheck.ok && !unavailable.length && lineupCheck && !lineupCheck.ok) sections.push('<div class="match-preparation-issue"><strong>Escalação incompleta</strong><p>' + escapeHtml(lineupCheck.message) + '</p></div>');
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.matchPreparationIssuesDialog = "true";
+      dialog.innerHTML = '<section class="career-time-dialog match-unavailable-dialog match-preparation-issues-dialog" role="dialog" aria-modal="true" aria-labelledby="match-preparation-issues-title"><p class="eyebrow">ATENÇÃO • PREPARAÇÃO</p><h3 id="match-preparation-issues-title">Não é possível iniciar a partida</h3><p>Confira e corrija as pendências abaixo. Nenhum atleta será substituído automaticamente.</p>' + sections.join("") + '<div class="career-time-actions"><button type="button" class="primary-button" data-go-match-preparation="' + escapeHtml(matchId) + '">Voltar à preparação</button></div></section>';
+      root.append(dialog);
+    }
+
     function careerWorldSnapshot() {
       return activeMarketEngine?.exportState() ?? playerMarketEngine.exportState();
     }
@@ -592,8 +607,6 @@ export const careerModule = {
       const data = new FormData(form);
       const allPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
       const relatedCheck = validateRelatedMatchRoster(allPlayers, career.squadRelatedPlayerIds);
-      if (!relatedCheck.ok) { window.alert(relatedCheck.message); return; }
-      const players = getAvailableMatchPlayers(relatedCheck.players, career, match.date);
       const settings = {
         formation: String(data.get("formation") ?? "4-3-3"),
         playerIds: Array.from({ length: 11 }, (_, i) => String(data.get("player-" + i) ?? "")),
@@ -605,16 +618,12 @@ export const careerModule = {
           defensiveLine: String(data.get("defensiveLine") ?? "normal")
         }
       };
-
-      const check = validateMatchPreparation(settings, players);
-      if (!check.ok) {
-        window.alert(check.message);
-        return;
-      }
-
+      // Detecta indisponibilidades antes da validação genérica da escalação.
       const unavailable = getUnavailableStartingPlayers(settings, relatedCheck.players, career, match.date);
-      if (unavailable.length) {
-        showUnavailableStartersDialog(matchId, unavailable);
+      const players = getAvailableMatchPlayers(relatedCheck.players, career, match.date);
+      const check = validateMatchPreparation(settings, players);
+      if (!relatedCheck.ok || unavailable.length || !check.ok) {
+        showMatchPreparationIssuesDialog(matchId, relatedCheck, unavailable, check);
         return;
       }
 

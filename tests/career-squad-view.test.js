@@ -34,11 +34,11 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
   assert.match(career, /data-squad-player-id/);
 });
 
-test("versão 0.54.0 e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.54.0");
-  assert.match(html, /0\.54\.0/);
-  assert.match(app, /0\.54\.0/);
-  assert.match(sw, /CACHE_PREFIX.*v117/);
+test("versão 0.55.0 e cache do aplicativo estão sincronizados", () => {
+  assert.equal(pkg.version, "0.55.0");
+  assert.match(html, /0\.55\.0/);
+  assert.match(app, /0\.55\.0/);
+  assert.match(sw, /CACHE_PREFIX.*v118/);
   assert.match(sw, /squad-view\.js/);
 });
 
@@ -68,6 +68,16 @@ test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
   assert.equal(validateRelatedMatchRoster(roster,ids.filter(id=>id!=="g2").concat("p20")).reason,"missing-related-goalkeepers");
   assert.deepEqual(getRelatedMatchRoster(roster,["g1","p0","missing"]).map(p=>p.id),["g1","p0"]);
   assert.match(career,/savedLineupCheck = validateMatchPreparation/);
+});
+
+test("pré-jogo explica pendências de relacionados, lesões e suspensões antes de bloquear", () => {
+  assert.match(career, /showMatchPreparationIssuesDialog/);
+  assert.match(career, /Não é possível iniciar a partida/);
+  assert.match(career, /LESÃO/);
+  assert.match(career, /SUSPENSÃO/);
+  const submit = career.slice(career.indexOf('root.addEventListener("submit"'));
+  assert.ok(submit.indexOf("getUnavailableStartingPlayers(settings") < submit.indexOf("validateMatchPreparation(settings, players)"));
+  assert.match(career, /data-go-match-preparation/);
 });
 
 test("lista permanente respeita mínimo, máximo e goleiros", () => {

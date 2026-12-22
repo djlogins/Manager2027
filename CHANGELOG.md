@@ -1,5 +1,13 @@
 # Histórico de versões — Manager2027
 
+## [0.55.0] — 2026-12-22
+
+### Melhorado
+- Pré-jogo agora apresenta uma janela explicativa quando a lista de relacionados está fora das regras ou há titular lesionado/suspenso.
+- A janela identifica os atletas indisponíveis, informa lesão ou suspensão e mostra o motivo cadastrado.
+- A identificação de indisponibilidades acontece antes da validação genérica da escalação, evitando mensagens pouco claras.
+- Versão, cache e testes sincronizados.
+
 ## [0.54.0] — 2026-12-22
 
 ### Corrigido
