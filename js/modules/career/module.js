@@ -17,7 +17,7 @@ import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatu
 import { renderCareerContractsPanel, getCareerContractRows, renderCareerContractProfile } from "./contracts-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { createCareerContractNegotiations } from "../../core/career-contract-negotiations.js";
-import { createCareerPlayerMorale } from "../../core/career-player-morale.js";
+import { createCareerPlayerMorale, applyPlayerMorale } from "../../core/career-player-morale.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
 import { createLiveMatch } from "../../core/match-live-engine.js";
@@ -221,6 +221,10 @@ export const careerModule = {
         '<h5 id="contract-message-title">' + escapeHtml(message.title) + '</h5><p>' + escapeHtml(message.body) + '</p></div></div>' +
         '<div class="career-time-actions"><button type="button" class="secondary-button" data-close-contract-message>Fechar</button><button type="button" class="primary-button" data-contract-message-open="' + escapeHtml(message.playerId) + '" data-contract-message-id="' + escapeHtml(message.id) + '">Ver negociação</button></div></section>';
       root.append(dialog);
+    }
+
+    function applyCareerMorale(players = []) {
+      return players.map(player => applyPlayerMorale(player, activePlayerMorale?.get(player.id, player) ?? 70));
     }
 
     function careerWorldSnapshot() {
@@ -929,8 +933,12 @@ root.addEventListener("submit", event => {
       activateCareerWorld(career);
       const home = getClubById(match.home)?.name ?? match.home;
       const away = getClubById(match.away)?.name ?? match.away;
-      const homeStrength = calculateTeamStrength(match.home, activeMarketEngine);
-      const awayStrength = calculateTeamStrength(match.away, activeMarketEngine);
+      const moraleSource = {
+        getSelectablePlayers: clubId => clubId === career.clubId ? applyCareerMorale(activeMarketEngine?.getSelectablePlayers(clubId) ?? []) : activeMarketEngine?.getSelectablePlayers(clubId) ?? [],
+        hasRoster: clubId => activeMarketEngine?.hasRoster?.(clubId) ?? true
+      };
+      const homeStrength = calculateTeamStrength(match.home, moraleSource);
+      const awayStrength = calculateTeamStrength(match.away, moraleSource);
       const savedPreparation = career.matchPreparations?.[matchId] ?? null;
       const homePreparation = match.home === career.clubId ? savedPreparation : null;
       const awayPreparation = match.away === career.clubId ? savedPreparation : null;
@@ -1109,7 +1117,7 @@ root.addEventListener("submit", event => {
         const result=activeContractNegotiations.respondToCounteroffer({playerId,decision:"new-offer",durationYears:Number(counterForm.elements.durationYears.value),monthlyWage:Number(counterForm.elements.monthlyWage.value),currentDate:activeCareerTime.getCurrentDate()});
         if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A nova oferta ultrapassa o teto salarial disponível.":"Não foi possível enviar a nova oferta.");return;}
         const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();gameState.setCareer(result.career);render(currentView);
-        const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate()}),row=rows.find(item=>item.player.id===playerId);
+        const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate(),morale:activePlayerMorale}),row=rows.find(item=>item.player.id===playerId);
         if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;
       }
       const form = event.target.closest("[data-contract-renew-form]");
@@ -1204,8 +1212,10 @@ root.addEventListener("submit", event => {
         const availableRelated = getAvailableMatchPlayers(relatedCheck.players, career, match.date);
         const savedLineupCheck = validateMatchPreparation(savedPreparation, availableRelated);
         if (!savedLineupCheck.ok) { window.alert("A escalação salva não corresponde mais à lista de relacionados ou possui jogador indisponível. Volte à preparação e ajuste os titulares."); return; }
-        const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
-        const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+        const homeRoster = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+        const awayRoster = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+        const homePlayers = match.home === career.clubId ? applyCareerMorale(homeRoster) : homeRoster;
+        const awayPlayers = match.away === career.clubId ? applyCareerMorale(awayRoster) : awayRoster;
         try {
           activeLiveMatchEngine = createLiveMatch({
             match,
@@ -1394,10 +1404,10 @@ root.addEventListener("submit", event => {
         return;
       }
       const counterDecision=event.target.closest("[data-contract-counter-decision]");
-      if(counterDecision&&activeContractNegotiations&&activeCareerTime){const playerId=counterDecision.dataset.contractCounterPlayer,decision=counterDecision.dataset.contractCounterDecision;const result=activeContractNegotiations.respondToCounteroffer({playerId,decision,currentDate:activeCareerTime.getCurrentDate()});if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A contraproposta ultrapassa o teto salarial disponível.":"Não foi possível registrar sua decisão.");return;}const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();activeCareerFinance?.refreshCareer(result.career);gameState.setCareer(result.career);render(currentView);const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate()}),row=rows.find(item=>item.player.id===playerId);if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;}
+      if(counterDecision&&activeContractNegotiations&&activeCareerTime){const playerId=counterDecision.dataset.contractCounterPlayer,decision=counterDecision.dataset.contractCounterDecision;const result=activeContractNegotiations.respondToCounteroffer({playerId,decision,currentDate:activeCareerTime.getCurrentDate()});if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A contraproposta ultrapassa o teto salarial disponível.":"Não foi possível registrar sua decisão.");return;}const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();activeCareerFinance?.refreshCareer(result.career);gameState.setCareer(result.career);render(currentView);const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate(),morale:activePlayerMorale}),row=rows.find(item=>item.player.id===playerId);if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;}
       if(event.target.closest("[data-close-contract-message]")){root.querySelector("[data-contract-message-dialog]")?.remove();return;}
       const messageButton=event.target.closest("[data-contract-message-open]");
-      if(messageButton&&activeCareerFinance&&activeMarketEngine){const playerId=messageButton.dataset.contractMessageOpen,career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const messageId=messageButton.dataset.contractMessageId;if(messageId)activeContractNegotiations?.markMessageRead(messageId);root.querySelector("[data-contract-message-dialog]")?.remove();const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate,morale:activePlayerMorale});const row=rows.find(item=>item.player.id===playerId);const player=activeMarketEngine.getPlayer(playerId);const message=activeContractNegotiations?.getMessages().filter(item=>item.playerId===playerId).slice(-1)[0]??null;if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable,morale:activePlayerMorale?.getProfile(playerId,player),message,cooldown:activeContractNegotiations?.getCooldownForPlayer(playerId,activeCareerTime?.getCurrentDate())}));return;}
+      if(messageButton&&activeCareerFinance&&activeMarketEngine){const playerId=messageButton.dataset.contractMessageOpen,career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const messageId=messageButton.dataset.contractMessageId;if(messageId)activeContractNegotiations?.markMessageRead(messageId);root.querySelector("[data-contract-message-dialog]")?.remove();root.querySelector("[data-contract-profile-backdrop]")?.remove();const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate,morale:activePlayerMorale});const row=rows.find(item=>item.player.id===playerId);const player=activeMarketEngine.getPlayer(playerId);const message=activeContractNegotiations?.getMessages().filter(item=>item.playerId===playerId).slice(-1)[0]??null;if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable,morale:activePlayerMorale?.getProfile(playerId,player),message,cooldown:activeContractNegotiations?.getCooldownForPlayer(playerId,activeCareerTime?.getCurrentDate())}));return;}
       const contractPlayer=event.target.closest("[data-contract-player]");
       if(contractPlayer&&activeCareerFinance&&activeMarketEngine){const career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate,morale:activePlayerMorale});const row=rows.find(item=>item.player.id===contractPlayer.dataset.contractPlayer);if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(row.player.id),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable,morale:activePlayerMorale?.getProfile(row.player.id,row.player),message:activeContractNegotiations?.getMessages().filter(item=>item.playerId===row.player.id).slice(-1)[0]??null,cooldown:activeContractNegotiations?.getCooldownForPlayer(row.player.id,activeCareerTime?.getCurrentDate())}));return;}
       if(event.target.closest("[data-contract-profile-close]")||event.target.matches("[data-contract-profile-backdrop]")){root.querySelector("[data-contract-profile-backdrop]")?.remove();return;}

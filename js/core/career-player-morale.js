@@ -2,6 +2,12 @@ const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0))
 const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
 const clone = value => JSON.parse(JSON.stringify(value));
 
+export function applyPlayerMorale(player, value) {
+  if (!player || typeof player !== "object") return player;
+  const score = clamp(value), base = Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60;
+  return { ...player, morale: score, overall: Math.max(1, Math.min(99, Math.round(base + (score - 70) * 0.08))) };
+}
+
 export function getMoraleLabel(value) {
   const score = clamp(value);
   if (score >= 90) return { key: "excellent", label: "Excelente", tone: "success" };
@@ -47,7 +53,7 @@ export function createCareerPlayerMorale({ career, storage } = {}) {
     return adjust({ playerId, delta, reason: minutes > 0 ? "Participação em partida" : "Ficou sem minutos em campo", date });
   }
   function recordContractReaction({ playerId, reaction, date } = {}) {
-    const deltas = { accepted: 5, counteroffer: 1, refused: -3, dissatisfied: -7, angry: -12, no-renewal: -5, resumed: 4 };
+    const deltas = { accepted: 5, counteroffer: 1, refused: -3, dissatisfied: -7, angry: -12, "no-renewal": -5, resumed: 4 };
     if (!(reaction in deltas)) return { ok: false, reason: "invalid-reaction" };
     return adjust({ playerId, delta: deltas[reaction], reason: "Negociação contratual: " + reaction, date });
   }
