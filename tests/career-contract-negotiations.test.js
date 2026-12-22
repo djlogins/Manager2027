@@ -26,6 +26,15 @@ function fixture() {
   return { storage, finance, engine: createCareerContractNegotiations({ career, storage, finance }) };
 }
 
+test("atleta com moral crítica pode solicitar rescisão e o clube registra a decisão",()=>{
+ const x=fixture();const morale={get:()=>5,evaluateContext:()=>({ok:true}),adjust:()=>({ok:true})};
+ const engine=createCareerContractNegotiations({career:{id:"save",clubId:"vasco",contractNegotiations:[]},storage:x.storage,finance:x.finance,morale,getPlayer:()=>({name:"Atleta"})});
+ let request=null;for(let day=1;day<=365&&!request;day++){const d=new Date("2027-01-01T12:00:00Z");d.setUTCDate(d.getUTCDate()+day-1);const date=d.toISOString().slice(0,10);const result=engine.processDueOffers(date);request=result.messages.find(message=>message.kind==="termination-request")??null;}
+ assert.ok(request);assert.equal(request.status,"pending");
+ const decision=engine.respondToTerminationRequest({playerId:"p1",decision:"refuse",currentDate:request.date});
+ assert.equal(decision.ok,true);assert.equal(decision.message.status,"refused");
+});
+
 test("envia proposta e mantém o contrato atual até a resposta", () => {
   const x = fixture();
   const result = x.engine.submitRenewalOffer({ playerId: "p1", playerName: "Atleta", durationYears: 2, monthlyWage: 12000, currentDate: "2027-01-01" });

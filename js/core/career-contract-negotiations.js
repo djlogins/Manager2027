@@ -4,7 +4,7 @@ function addDays(date,days){const d=new Date(date+"T12:00:00Z");d.setUTCDate(d.g
 function addYears(date,years){const d=new Date(date+"T12:00:00Z");d.setUTCFullYear(d.getUTCFullYear()+years);return d.toISOString().slice(0,10);}
 function delayFor(playerId,submittedAt){let n=0;for(const c of String(playerId)+String(submittedAt))n=(n*31+c.charCodeAt(0))>>>0;return 1+n%3;}
 function hash(value){let n=0;for(const c of String(value))n=(n*31+c.charCodeAt(0))>>>0;return n>>>0;}
-function playerMessage(offer,kind,date,body,tone="neutral",extra={}){return{id:"contract-message-"+offer.playerId+"-"+date+"-"+kind,playerId:offer.playerId,playerName:offer.playerName,playerPhotoUrl:offer.playerPhotoUrl??null,date,kind,tone,title:kind==="accepted"?"Renovação aceita":kind==="counteroffer"?"Contraproposta recebida":kind==="angry"?"Jogador irritado":kind==="dissatisfied"?"Jogador insatisfeito":kind==="no-renewal"?"Não deseja renovar":kind==="reopened"?"Jogador quer conversar novamente":"Resposta à proposta",body,actionLabel:"Ver negociação",read:false,...extra};}
+function playerMessage(offer,kind,date,body,tone="neutral",extra={}){return{id:"contract-message-"+offer.playerId+"-"+date+"-"+kind,playerId:offer.playerId,playerName:offer.playerName,playerPhotoUrl:offer.playerPhotoUrl??null,date,kind,tone,title:kind==="accepted"?"Renovação aceita":kind==="counteroffer"?"Contraproposta recebida":kind==="angry"?"Jogador irritado":kind==="dissatisfied"?"Jogador insatisfeito":kind==="no-renewal"?"Não deseja renovar":kind==="reopened"?"Jogador quer conversar novamente":kind==="termination-request"?"Pedido de rescisão":"Resposta à proposta",body,actionLabel:"Ver negociação",read:false,...extra};}
 export function createCareerContractNegotiations({career,storage,finance,getPlayer=()=>null,morale=null}={}){
  if(!career?.id||!storage?.get||!storage?.save||!finance?.getContracts)throw new TypeError("Carreira, armazenamento e financeiro são obrigatórios.");
  let current=clone(career);
@@ -49,6 +49,14 @@ export function createCareerContractNegotiations({career,storage,finance,getPlay
   const saved=save({contractNegotiations:offers});if(!saved.ok)return saved;
   return submitRenewalOffer({playerId,playerName:offer.playerName,playerPhotoUrl:offer.playerPhotoUrl,durationYears,monthlyWage,currentDate});
  }
+ function respondToTerminationRequest({playerId,decision,currentDate}={}){
+  if(!playerId||!validDate(currentDate)||!["accept","refuse"].includes(decision))return{ok:false,reason:"invalid-decision"};
+  const latest=read(),inbox=clone(Array.isArray(latest.contractPlayerMessages)?latest.contractPlayerMessages:[]),message=[...inbox].reverse().find(item=>item.playerId===playerId&&item.kind==="termination-request"&&item.status==="pending");
+  if(!message)return{ok:false,reason:"termination-request-not-found"};
+  message.status=decision==="accept"?"accepted":"refused";message.resolvedAt=currentDate;
+  if(decision==="refuse")morale?.adjust?.({playerId,delta:-5,reason:"Pedido de rescisão recusado pelo clube",date:currentDate});
+  const saved=save({contractPlayerMessages:inbox});return saved.ok?{ok:true,message:clone(message),career:saved.career}:saved;
+ }
  function cancelForPlayer(playerId,currentDate){
   if(!playerId||!validDate(currentDate))return{ok:false,reason:"invalid-cancellation"};
   const offers=clone(list());let changed=false;
@@ -60,8 +68,16 @@ export function createCareerContractNegotiations({career,storage,finance,getPlay
   if(!validDate(currentDate))return{ok:false,reason:"invalid-date"};
   const latest=read(),offers=clone(Array.isArray(latest.contractNegotiations)?latest.contractNegotiations:[]),lock=clone(latest.contractNegotiationCooldowns??{}),inbox=clone(Array.isArray(latest.contractPlayerMessages)?latest.contractPlayerMessages:[]),processed=[],createdMessages=[];
   const pendingPlayerIds=new Set(offers.filter(item=>item.status==="pending").map(item=>item.playerId));
-  const contextResult=morale?.evaluateContext?.({date:currentDate,players:finance.getContracts().filter(item=>item.active!==false).map(contract=>({playerId:contract.playerId,contract,player:getPlayer(contract.playerId),hasPendingOffer:pendingPlayerIds.has(contract.playerId)}))});
+  const activeContracts=finance.getContracts().filter(item=>item.active!==false);
+  const contextResult=morale?.evaluateContext?.({date:currentDate,players:activeContracts.map(contract=>({playerId:contract.playerId,contract,player:getPlayer(contract.playerId),hasPendingOffer:pendingPlayerIds.has(contract.playerId)}))});
   if(contextResult&&!contextResult.ok)return contextResult;
+  for(const contract of activeContracts){
+   const player=getPlayer(contract.playerId),score=morale?.get?.(contract.playerId,player)??70;
+   const existing=inbox.some(message=>message.playerId===contract.playerId&&message.kind==="termination-request"&&message.status==="pending");
+   if(score<=14&&!existing&&!pendingPlayerIds.has(contract.playerId)&&hash(contract.playerId+":"+currentDate+":termination")%100<8){
+    createdMessages.push(playerMessage({playerId:contract.playerId,playerName:contract.playerName??player?.name??"Atleta",playerPhotoUrl:player?.photoUrl??null},"termination-request",currentDate,"Minha situação no clube chegou a um ponto em que acredito que o melhor seja encerrar o vínculo. Gostaria de conversar sobre uma rescisão contratual.","warning",{status:"pending",releaseClause:contract.releaseClause??Math.max(1,(contract.monthlyWage??0)*3)}));
+   }
+  }
   for(const offer of offers.filter(x=>x.status==="pending"&&x.responseDate<=currentDate)){
    const contract=finance.getContracts().find(c=>c.playerId===offer.playerId&&c.active!==false),player=getPlayer(offer.playerId),score=morale?.get?.(offer.playerId,player)??70;
    if(!contract){offer.status="refused";offer.response="O vínculo ativo não foi localizado.";}
@@ -99,5 +115,5 @@ export function createCareerContractNegotiations({career,storage,finance,getPlay
   return saved.ok?{ok:true,career:saved.career,processed:clone(processed),messages:clone(createdMessages)}:saved;
  }
  function markMessageRead(messageId){const latest=read(),inbox=clone(latest.contractPlayerMessages??[]),message=inbox.find(item=>item.id===messageId);if(!message)return{ok:false,reason:"message-not-found"};message.read=true;return save({contractPlayerMessages:inbox});}
- return Object.freeze({getForPlayer,getOffers:()=>clone(list()),getMessages:()=>clone(messages()),getUnreadMessages:()=>clone(messages().filter(item=>!item.read)),getCooldownForPlayer,submitRenewalOffer,respondToCounteroffer,cancelForPlayer,processDueOffers,markMessageRead});
+ return Object.freeze({getForPlayer,getOffers:()=>clone(list()),getMessages:()=>clone(messages()),getUnreadMessages:()=>clone(messages().filter(item=>!item.read)),getCooldownForPlayer,submitRenewalOffer,respondToCounteroffer,respondToTerminationRequest,cancelForPlayer,processDueOffers,markMessageRead});
 }
