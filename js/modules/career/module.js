@@ -14,7 +14,7 @@ import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
 import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "./squad-view.js";
-import { renderCareerContractsPanel, getCareerContractRows, renderCareerContractProfile } from "./contracts-view.js";
+import { renderCareerContractsPanel, getCareerContractRows, renderCareerContractProfile, renderCareerPlayerPortrait } from "./contracts-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { createCareerContractNegotiations } from "../../core/career-contract-negotiations.js";
 import { createCareerPlayerMorale, applyPlayerMorale } from "../../core/career-player-morale.js";
@@ -209,9 +209,7 @@ export const careerModule = {
       const message = items[items.length - 1];
       const player = activeMarketEngine?.getPlayer(message.playerId);
       const photoUrl = message.playerPhotoUrl ?? player?.photoUrl;
-      const portrait = typeof photoUrl === "string" && /^(https?:|\.\/)/.test(photoUrl)
-        ? '<img class="contract-profile-photo" src="' + escapeHtml(photoUrl) + '" alt="Foto de ' + escapeHtml(message.playerName) + '">'
-        : '<div class="contract-profile-avatar">' + escapeHtml(String(message.playerName ?? "?").trim().split(/\s+/).slice(0,2).map(part => part[0]).join("").toUpperCase()) + '</div>';
+      const portrait = renderCareerPlayerPortrait(player ?? { id: message.playerId, name: message.playerName }, photoUrl);
       const dialog = document.createElement("div");
       dialog.className = "career-time-backdrop";
       dialog.dataset.contractMessageDialog = "true";
