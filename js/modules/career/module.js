@@ -131,7 +131,7 @@ export const careerModule = {
         const pool = Number.isFinite(summary.wageBudgetAvailable) ? Math.max(0, Math.min(summary.wageBudgetAvailable, targetPayroll - (summary.monthlyWageBill ?? 0))) : 0;
         const weights = rosterPlayers.map(player => Math.max(1, 0.75 + (Number(player.overall) - 50) * 0.025));
         const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-        const contractStart = /^\\d{4}-\\d{2}-\\d{2}$/.test(savedCareer.currentDate ?? "") ? savedCareer.currentDate : `${savedCareer.season ?? 2027}-01-01`;
+        const contractStart = /^\d{4}-\d{2}-\d{2}$/.test(savedCareer.currentDate ?? "") ? savedCareer.currentDate : `${savedCareer.season ?? 2027}-01-01`;
         rosterPlayers.forEach((player, index) => {
           const monthlyWage = Math.max(1, Math.floor(pool * weights[index] / totalWeight));
           const hash = [...String(savedCareer.id) + ":" + String(player.id)].reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
