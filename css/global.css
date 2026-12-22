@@ -547,3 +547,6 @@
 
 /* Etapa 09 — decisões sobre contrapropostas */
 .contract-counteroffer{display:grid;gap:10px}.contract-counter-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.contract-counter-actions button,.contract-counter-form button{min-height:40px}.contract-counter-form{padding-top:10px;border-top:1px solid #ffffff16}.contract-counter-form>strong{color:#dce9e1;font-size:12px}
+
+/* Etapa 09 — dispensa de atletas */
+.contract-release-section{border-top:1px solid #ffffff18;padding-top:12px}.contract-release-button{width:100%;min-height:42px;border-color:#a85b5b;color:#f0b5b5}.contract-release-button:hover{background:#482525}

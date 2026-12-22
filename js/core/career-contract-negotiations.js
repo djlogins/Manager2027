@@ -38,6 +38,13 @@ export function createCareerContractNegotiations({career,storage,finance}={}){
   offer.status="superseded";offer.respondedAt=currentDate;offer.response="O clube enviou uma nova proposta.";const saved=save({contractNegotiations:offers});if(!saved.ok)return saved;
   return submitRenewalOffer({playerId,playerName:offer.playerName,durationYears,monthlyWage,currentDate});
  }
+ function cancelForPlayer(playerId,currentDate){
+  if(!playerId||!validDate(currentDate))return{ok:false,reason:"invalid-cancellation"};
+  const offers=clone(list());let changed=false;
+  for(const offer of offers){if(offer.playerId===playerId&&["pending","counteroffer"].includes(offer.status)){offer.status="cancelled";offer.respondedAt=currentDate;offer.response="Negociação encerrada após a saída do atleta.";changed=true;}}
+  if(!changed)return{ok:true,career:read(),changed:false};
+  const saved=save({contractNegotiations:offers});return saved.ok?{ok:true,career:saved.career,changed:true}:saved;
+ }
  function processDueOffers(currentDate){
   if(!validDate(currentDate))return{ok:false,reason:"invalid-date"};
   const latest=read(),offers=clone(Array.isArray(latest.contractNegotiations)?latest.contractNegotiations:[]),processed=[];
@@ -60,5 +67,5 @@ export function createCareerContractNegotiations({career,storage,finance}={}){
   if(!processed.length)return{ok:true,career:latest,processed:[]};
   const saved=save({contractNegotiations:offers});return saved.ok?{ok:true,career:saved.career,processed:clone(processed)}:saved;
  }
- return Object.freeze({getForPlayer,getOffers:()=>clone(list()),submitRenewalOffer,respondToCounteroffer,processDueOffers});
+ return Object.freeze({getForPlayer,getOffers:()=>clone(list()),submitRenewalOffer,respondToCounteroffer,cancelForPlayer,processDueOffers});
 }

@@ -1,3 +1,11 @@
+## [0.61.0] — 2026-12-22
+
+### Adicionado
+- Dispensa de atleta pela ficha contratual, com confirmação explícita.
+- A dispensa encerra o contrato ativo, libera a folha salarial e registra a saída no histórico do mercado.
+- O jogador passa a ficar sem clube e deixa de estar disponível para escalação; negociações pendentes são canceladas.
+- Versão, cache e testes sincronizados.
+
 ## [0.60.0] — 2026-12-22
 
 ### Adicionado

@@ -39,7 +39,7 @@ export function createCareerMarket({career,storage,baseMarketEngine}){
     financeEntry=posted.entry;
    }
   }
-  if(type==="transfer"&&from===userClub&&to!==userClub){
+  if((type==="transfer"||type==="release")&&from===userClub&&to!==userClub){
    const ended=candidate.terminateContract(playerId,date);
    if(!ended.ok&&ended.reason!=="active-contract-not-found"){engine=createPlayerMarketEngine([],before);return{ok:false,reason:ended.reason};}
   }
