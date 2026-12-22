@@ -60,7 +60,7 @@ test("renderiza o elenco da carreira com dados reais do motor sem inventar campo
 });
 
 test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
-  const roster=[{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:23},(_,i)=>({id:"p"+i,position:"ATA"}))];
+  const roster=[{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:24},(_,i)=>({id:"p"+i,position:"ATA"}))];
   const ids=roster.slice(0,20).map(p=>p.id);
   assert.equal(validateRelatedMatchRoster(roster,ids).ok,true);
   assert.equal(validateRelatedMatchRoster(roster,ids.slice(0,19)).reason,"minimum-related");
