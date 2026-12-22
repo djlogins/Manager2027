@@ -1,4 +1,4 @@
-## [0.61.0] — 2026-12-22
+## [0.62.0] — 2026-12-22\n\n### Adicionado\n- Moral individual dos atletas, com escala de 0 a 100, histórico de alterações e efeitos de participação, desempenho e decisões contratuais.\n- Mensagens personalizadas dos jogadores com foto quando disponível, reação à proposta e atalho para a negociação.\n- Recusas com níveis de insatisfação, bloqueios temporários e possibilidade de o atleta retomar espontaneamente as conversas.\n- Preparação da estrutura de pré-contratos para atletas nos últimos seis meses de vínculo; a interface será integrada à futura área de transferências.\n- Versão, testes, cache offline e histórico sincronizados.\n\n## [0.61.0] — 2026-12-22
 
 ### Adicionado
 - Dispensa de atleta pela ficha contratual, com confirmação explícita.

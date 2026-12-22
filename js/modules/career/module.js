@@ -17,6 +17,7 @@ import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatu
 import { renderCareerContractsPanel, getCareerContractRows, renderCareerContractProfile } from "./contracts-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
 import { createCareerContractNegotiations } from "../../core/career-contract-negotiations.js";
+import { createCareerPlayerMorale } from "../../core/career-player-morale.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
 import { createLiveMatch } from "../../core/match-live-engine.js";
@@ -74,6 +75,8 @@ export const careerModule = {
     let activeCareerFinance = null;
     let activeContractNegotiations = null;
     let activeContractNegotiationsCareerId = null;
+    let activePlayerMorale = null;
+    let activePlayerMoraleCareerId = null;
     let activeCareerTime = null;
     let navigationHandler = null;
     let selectedContinentId = "";
@@ -141,8 +144,12 @@ export const careerModule = {
         });
         savedCareer = activeCareerFinance.getCareer();
       }
+      if (!activePlayerMorale || activePlayerMoraleCareerId !== savedCareer.id) {
+        activePlayerMorale = createCareerPlayerMorale({ career: savedCareer, storage });
+        activePlayerMoraleCareerId = savedCareer.id;
+      }
       if (!activeContractNegotiations || activeContractNegotiationsCareerId !== savedCareer.id) {
-        activeContractNegotiations = createCareerContractNegotiations({ career: savedCareer, storage, finance: activeCareerFinance });
+        activeContractNegotiations = createCareerContractNegotiations({ career: savedCareer, storage, finance: activeCareerFinance, getPlayer: playerId => activeMarketEngine?.getPlayer(playerId) ?? null, morale: activePlayerMorale });
         activeContractNegotiationsCareerId = savedCareer.id;
       }
       if (!activeCareerTime || activeCareerTime.getCareer().id !== savedCareer.id) {
@@ -194,6 +201,25 @@ export const careerModule = {
       dialog.className = "career-time-backdrop";
       dialog.dataset.matchPreparationIssuesDialog = "true";
       dialog.innerHTML = '<section class="career-time-dialog match-unavailable-dialog match-preparation-issues-dialog" role="dialog" aria-modal="true" aria-labelledby="match-preparation-issues-title"><p class="eyebrow">ATENÇÃO • PREPARAÇÃO</p><h3 id="match-preparation-issues-title">Não é possível iniciar a partida</h3><p>Confira e corrija as pendências abaixo. Nenhum atleta será substituído automaticamente.</p>' + sections.join("") + '<div class="career-time-actions"><button type="button" class="primary-button" data-go-match-preparation="' + escapeHtml(matchId) + '">Voltar à preparação</button></div></section>';
+      root.append(dialog);
+    }
+
+    function showContractMessages(items = []) {
+      if (!items.length) return;
+      const message = items[items.length - 1];
+      const player = activeMarketEngine?.getPlayer(message.playerId);
+      const photoUrl = message.playerPhotoUrl ?? player?.photoUrl;
+      const portrait = typeof photoUrl === "string" && /^(https?:|\.\/)/.test(photoUrl)
+        ? '<img class="contract-profile-photo" src="' + escapeHtml(photoUrl) + '" alt="Foto de ' + escapeHtml(message.playerName) + '">'
+        : '<div class="contract-profile-avatar">' + escapeHtml(String(message.playerName ?? "?").trim().split(/\s+/).slice(0,2).map(part => part[0]).join("").toUpperCase()) + '</div>';
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.contractMessageDialog = "true";
+      dialog.innerHTML = '<section class="career-time-dialog contract-message-dialog" role="dialog" aria-modal="true" aria-labelledby="contract-message-title">' +
+        '<p class="eyebrow">CENTRAL DE MENSAGENS • CONTRATOS</p><div class="contract-message-card contract-message-' + escapeHtml(message.tone ?? "neutral") + '">' + portrait +
+        '<div class="contract-message-copy"><div class="contract-message-meta"><strong>' + escapeHtml(message.playerName) + '</strong><span>' + escapeHtml(formatCareerDate(message.date, { day: "2-digit", month: "short" })) + '</span></div>' +
+        '<h5 id="contract-message-title">' + escapeHtml(message.title) + '</h5><p>' + escapeHtml(message.body) + '</p></div></div>' +
+        '<div class="career-time-actions"><button type="button" class="secondary-button" data-close-contract-message>Fechar</button><button type="button" class="primary-button" data-contract-message-open="' + escapeHtml(message.playerId) + '" data-contract-message-id="' + escapeHtml(message.id) + '">Ver negociação</button></div></section>';
       root.append(dialog);
     }
 
@@ -299,7 +325,7 @@ export const careerModule = {
         ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
       const contractsPanel = currentCareer && activeCareerFinance && activeMarketEngine
-        ? renderCareerContractsPanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime?.getCurrentDate() ?? currentCareer.currentDate })
+        ? renderCareerContractsPanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime?.getCurrentDate() ?? currentCareer.currentDate, morale: activePlayerMorale, messages: activeContractNegotiations?.getMessages() ?? [] })
         : "";
       const squadAreaMenu = `
         <section class="career-menu-grid squad-subarea-grid" aria-label="Áreas do Meu Elenco">
@@ -764,6 +790,7 @@ root.addEventListener("submit", event => {
           return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
         }
       });
+      activateCareerWorld(result.career);
       gameState.setCareer(result.career);
       if (navigationHandler) navigationHandler("career-dashboard");
       else render();
@@ -1025,7 +1052,14 @@ root.addEventListener("submit", event => {
 
         const squadSnapshot = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
         if (!Array.isArray(squadSnapshot)) throw new Error("Não foi possível consultar o elenco.");
-        updatePostMatchProgress(75, "Elenco consultado. Nenhum atributo foi alterado.");
+        const playerRatings = Array.isArray(savedResult.simulation?.playerRatings) ? savedResult.simulation.playerRatings : [];
+        const isHome = postMatchFlow.match.home === career.clubId;
+        const teamOutcome = savedResult.homeGoals === savedResult.awayGoals ? "draw" : ((isHome && savedResult.homeGoals > savedResult.awayGoals) || (!isHome && savedResult.awayGoals > savedResult.homeGoals) ? "win" : "loss");
+        const participation = squadSnapshot.map(player => { const performance = playerRatings.find(item => item.id === player.id && item.teamId === career.clubId); return { playerId: player.id, minutes: Number(performance?.minutesPlayed ?? 0), rating: performance ? Number(performance.rating) : null, teamOutcome }; });
+        const moraleResult = activePlayerMorale?.recordMatch({ matchId, date: savedResult.date ?? postMatchFlow.match.date, players: participation });
+        if (moraleResult && !moraleResult.ok) throw new Error("Não foi possível atualizar a moral dos atletas.");
+        if (moraleResult?.career) career = moraleResult.career;
+        updatePostMatchProgress(75, "Participação e desempenho individual refletidos na moral dos atletas.");
         await waitForPaint();
 
         const processedIds = Array.isArray(career.postMatchProcessedMatchIds) ? career.postMatchProcessedMatchIds : [];
@@ -1085,7 +1119,7 @@ root.addEventListener("submit", event => {
       const player = activeMarketEngine?.getPlayer(form.dataset.contractRenewForm);
       if (!career || !player) return;
       const result = activeContractNegotiations.submitRenewalOffer({
-        playerId: player.id, playerName: player.name,
+        playerId: player.id, playerName: player.name, playerPhotoUrl: player.photoUrl ?? null,
         durationYears: Number(form.elements.durationYears.value),
         monthlyWage: Number(form.elements.monthlyWage.value),
         currentDate: activeCareerTime.getCurrentDate()
@@ -1094,6 +1128,7 @@ root.addEventListener("submit", event => {
         const messages = {
           "wage-budget-exceeded": "A proposta ultrapassa o teto salarial disponível.",
           "offer-already-pending": "Já existe uma proposta aguardando resposta.",
+          "cooldown-active": "Este jogador pediu um tempo antes de voltar a negociar. Ele poderá procurar o clube espontaneamente ou receber nova proposta após " + formatCareerDate(result.untilDate) + ".",
           "active-contract-not-found": "Não foi encontrado um contrato ativo para este atleta."
         };
         window.alert(messages[result.reason] ?? "Não foi possível enviar a proposta.");
@@ -1102,7 +1137,7 @@ root.addEventListener("submit", event => {
       root.querySelector("[data-contract-profile-backdrop]")?.remove();
       gameState.setCareer(result.career);
       render(currentView);
-      const rows = getCareerContractRows({ career: result.career, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime.getCurrentDate() });
+      const rows = getCareerContractRows({ career: result.career, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime.getCurrentDate(), morale: activePlayerMorale });
       const row = rows.find(item => item.player.id === player.id);
       if (row) root.insertAdjacentHTML("beforeend", renderCareerContractProfile(row, getClubById(career.clubId)?.name ?? "Clube", {
         negotiation: activeContractNegotiations.getForPlayer(player.id),
@@ -1329,7 +1364,7 @@ root.addEventListener("submit", event => {
         activeCareerFinance?.refreshCareer(updatedCareer);
         gameState.setCareer(updatedCareer);
         render(currentView);
-        if (processed?.processed?.length) window.alert(processed.processed.map(item => item.playerName + ": " + (item.response ?? item.status)).join("\n"));
+        if (processed?.messages?.length) showContractMessages(processed.messages);
         return;
       }
 
@@ -1355,13 +1390,16 @@ root.addEventListener("submit", event => {
         activeCareerFinance?.refreshCareer(updatedCareer);
         gameState.setCareer(updatedCareer);
         render(currentView);
-        if (processed?.processed?.length) window.alert(processed.processed.map(item => item.playerName + ": " + (item.response ?? item.status)).join("\n"));
+        if (processed?.messages?.length) showContractMessages(processed.messages);
         return;
       }
       const counterDecision=event.target.closest("[data-contract-counter-decision]");
       if(counterDecision&&activeContractNegotiations&&activeCareerTime){const playerId=counterDecision.dataset.contractCounterPlayer,decision=counterDecision.dataset.contractCounterDecision;const result=activeContractNegotiations.respondToCounteroffer({playerId,decision,currentDate:activeCareerTime.getCurrentDate()});if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A contraproposta ultrapassa o teto salarial disponível.":"Não foi possível registrar sua decisão.");return;}const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();activeCareerFinance?.refreshCareer(result.career);gameState.setCareer(result.career);render(currentView);const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate()}),row=rows.find(item=>item.player.id===playerId);if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;}
+      if(event.target.closest("[data-close-contract-message]")){root.querySelector("[data-contract-message-dialog]")?.remove();return;}
+      const messageButton=event.target.closest("[data-contract-message-open]");
+      if(messageButton&&activeCareerFinance&&activeMarketEngine){const playerId=messageButton.dataset.contractMessageOpen,career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const messageId=messageButton.dataset.contractMessageId;if(messageId)activeContractNegotiations?.markMessageRead(messageId);root.querySelector("[data-contract-message-dialog]")?.remove();const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate,morale:activePlayerMorale});const row=rows.find(item=>item.player.id===playerId);const player=activeMarketEngine.getPlayer(playerId);const message=activeContractNegotiations?.getMessages().filter(item=>item.playerId===playerId).slice(-1)[0]??null;if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable,morale:activePlayerMorale?.getProfile(playerId,player),message,cooldown:activeContractNegotiations?.getCooldownForPlayer(playerId,activeCareerTime?.getCurrentDate())}));return;}
       const contractPlayer=event.target.closest("[data-contract-player]");
-      if(contractPlayer&&activeCareerFinance&&activeMarketEngine){const career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate});const row=rows.find(item=>item.player.id===contractPlayer.dataset.contractPlayer);if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(row.player.id),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;}
+      if(contractPlayer&&activeCareerFinance&&activeMarketEngine){const career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate,morale:activePlayerMorale});const row=rows.find(item=>item.player.id===contractPlayer.dataset.contractPlayer);if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(row.player.id),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable,morale:activePlayerMorale?.getProfile(row.player.id,row.player),message:activeContractNegotiations?.getMessages().filter(item=>item.playerId===row.player.id).slice(-1)[0]??null,cooldown:activeContractNegotiations?.getCooldownForPlayer(row.player.id,activeCareerTime?.getCurrentDate())}));return;}
       if(event.target.closest("[data-contract-profile-close]")||event.target.matches("[data-contract-profile-backdrop]")){root.querySelector("[data-contract-profile-backdrop]")?.remove();return;}
       const releaseContractPlayer=event.target.closest("[data-contract-release]");
       if(releaseContractPlayer&&activeCareerMarket&&activeCareerTime){const playerId=releaseContractPlayer.dataset.contractRelease,player=activeMarketEngine?.getPlayer(playerId),career=selectedCareerId?storage.get(selectedCareerId):null;if(!player||!career)return;if(!window.confirm("Dispensar "+player.name+"? O contrato será encerrado, o salário liberado e o atleta ficará sem clube. Esta ação não poderá ser desfeita nesta carreira."))return;const date=activeCareerTime.getCurrentDate();const released=activeCareerMarket.release(playerId,date);if(!released.ok){window.alert("Não foi possível dispensar o jogador. Confira se ele ainda pertence ao elenco do clube.");return;}const cancelled=activeContractNegotiations?.cancelForPlayer(playerId,date);const updatedCareer=cancelled?.ok?cancelled.career:released.career;activeCareerFinance?.refreshCareer(updatedCareer);root.querySelector("[data-contract-profile-backdrop]")?.remove();gameState.setCareer(updatedCareer);render(currentView);window.alert(player.name+" foi dispensado. O contrato foi encerrado e o salário liberado.");return;}
