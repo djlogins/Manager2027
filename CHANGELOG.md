@@ -1,5 +1,11 @@
 # Histórico de versões — Manager2027
 
+## [0.54.0] — 2026-12-22
+
+### Corrigido
+- Leitura defensiva da preparação temporária de partida quando não há rascunho ativo.
+- Cache do aplicativo atualizado para garantir entrega dos módulos corrigidos.
+
 ## [0.53.0] — 2026-12-22
 
 ### Adicionado
