@@ -26,7 +26,12 @@ function eventRows(result) {
   const source = highlights.length ? highlights : (result.simulation?.events ?? []);
   const events = source.filter(item => ["goal","penalty-goal","yellow-card","red-card","gol","cartao-amarelo","cartao-vermelho"].includes(item.type));
   if (!events.length) return '<p class="post-match-muted">Nenhum gol ou cartão foi registrado nesta partida.</p>';
-  return '<ul class="post-match-events">'+events.map(item => '<li><strong>'+esc(item.minute ?? "—")+"' </strong><span>"+esc(item.description ?? item.playerName ?? "Acontecimento registrado")+(item.teamName ? " • "+esc(item.teamName) : "")+((item.type==="goal"||item.type==="penalty-goal"||item.type==="gol")&&item.playerName ? " • Autor: "+esc(item.playerName) : "")+'</span></li>').join("")+'</ul>';
+  return '<ul class="post-match-events">'+events.map(item => {
+    const isGoal=["goal","penalty-goal","gol"].includes(item.type);
+    const cardLabel=["yellow-card","cartao-amarelo"].includes(item.type)?"Advertido: ":["red-card","cartao-vermelho"].includes(item.type)?"Expulso: ":"";
+    const playerLabel=item.playerName?(isGoal?" • Autor: "+esc(item.playerName):cardLabel?" • "+cardLabel+esc(item.playerName):""):"";
+    return '<li><strong>'+esc(item.minute ?? "—")+"' </strong><span>"+esc(item.description ?? item.playerName ?? "Acontecimento registrado")+(item.teamName ? " • "+esc(item.teamName) : "")+playerLabel+'</span></li>';
+  }).join("")+'</ul>';
 }
 function stat(label, home, away) {
   return '<div class="post-match-stat"><span>'+label+'</span><strong>'+Number(home ?? 0)+' x '+Number(away ?? 0)+'</strong></div>';
