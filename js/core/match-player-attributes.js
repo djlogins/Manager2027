@@ -16,12 +16,13 @@ export function getMatchAttributes(player = {}) {
 export function matchAttribute(player, key, fallback = null) {
   const attributes = getMatchAttributes(player);
   const value = attributes?.[key];
-  if (Number.isFinite(value) && value >= 1 && value <= 99) {
-    const condition = Number.isFinite(Number(player?.physicalCondition)) ? clamp(Number(player.physicalCondition),0,100) : 100;
-    return clamp(value * (0.78 + condition * 0.0022));
-  }
+  const rawCondition = Number(player?.physicalCondition ?? 100);
+  const condition = Number.isFinite(rawCondition) ? clamp(rawCondition,0,100) : 100;
+  const conditionFactor = 0.78 + condition * 0.0022;
+  if (Number.isFinite(value) && value >= 1 && value <= 99) return clamp(value * conditionFactor);
   const overall = Number(player?.overall);
-  return Number.isFinite(fallback) ? fallback : Number.isFinite(overall) ? clamp(overall) : 60;
+  const base = Number.isFinite(fallback) ? fallback : Number.isFinite(overall) ? clamp(overall) : 60;
+  return clamp(base * conditionFactor);
 }
 
 export function matchAttributeAverage(player, keys, fallback = null) {
