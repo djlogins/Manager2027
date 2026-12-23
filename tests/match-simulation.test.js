@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { simulateMatch, calculateTacticalEffects } from "../js/core/match-simulation.js";
 import { createMatchEngine } from "../js/core/match-engine.js";
+import { playerMarketEngine } from "../js/data/rosters/index.js";
+import { createMatchPreparation } from "../js/core/match-preparation.js";
+import { renderPostMatchScreen } from "../js/modules/career/post-match-view.js";
 
 const match = { id: "teste-1", home: "vasco", away: "flamengo", phase: "taça-guanabara" };
 
@@ -67,4 +70,32 @@ test("atribui e salva um autor real para cada gol simulado",()=>{
  assert.ok(goals.every(event=>event.playerId&&event.playerName&&event.description.includes(event.playerName)));
  const saved=createMatchEngine().record(match,result);
  assert.deepEqual(saved.result.simulation.events.filter(event=>event.type==="gol"),goals);
+});
+
+
+test("integra a autoria dos gols com elencos reais do Carioca até o relatório pós-jogo",()=>{
+ const homeId="boavista",awayId="nova-iguacu";
+ const homePlayers=playerMarketEngine.getSelectablePlayers(homeId);
+ const awayPlayers=playerMarketEngine.getSelectablePlayers(awayId);
+ assert.ok(homePlayers.length>=11,"Boavista precisa fornecer atletas reais selecionáveis");
+ assert.ok(awayPlayers.length>=11,"Nova Iguaçu precisa fornecer atletas reais selecionáveis");
+ const homePreparation=createMatchPreparation({players:homePlayers});
+ const awayPreparation=createMatchPreparation({players:awayPlayers});
+ const realMatch={id:"integracao-autores-carioca",home:homeId,away:awayId,phase:"taça-guanabara"};
+ let simulated=null;
+ for(let seed=1;seed<=200;seed++){
+  const candidate=simulateMatch({match:realMatch,homeName:"Boavista",awayName:"Nova Iguaçu",homePlayers,awayPlayers,homePreparation,awayPreparation,seed:"elencos-reais-"+seed});
+  if(candidate.ok&&candidate.homeGoals+candidate.awayGoals>0){simulated=candidate;break;}
+ }
+ assert.ok(simulated,"a bateria determinística precisa encontrar uma partida com gol");
+ const goals=simulated.simulation.events.filter(event=>event.type==="gol");
+ assert.equal(goals.length,simulated.homeGoals+simulated.awayGoals);
+ assert.ok(goals.every(event=>event.playerId&&event.playerName&&event.description.includes(event.playerName)),"todo gol deve ter autor identificado");
+ const engine=createMatchEngine();
+ const saved=engine.record(realMatch,simulated);
+ assert.equal(saved.ok,true);
+ const persisted=engine.getResults()[0].simulation.events.filter(event=>event.type==="gol");
+ assert.deepEqual(persisted,goals);
+ const html=renderPostMatchScreen({step:0,match:realMatch,result:saved.result,career:{clubId:homeId},competition:{name:"Campeonato Carioca"},clubName:"Boavista",getClubName:id=>id===homeId?"Boavista":"Nova Iguaçu"});
+ for(const goal of goals) assert.ok(html.includes(goal.playerName), "o relatório deve exibir o autor "+goal.playerName);
 });
