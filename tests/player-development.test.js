@@ -27,7 +27,7 @@ test("permite definir foco individual sem alterar o save original",()=>{
 
 test("evolui atributos após semanas e respeita o potencial",()=>{
   const original=career({developmentFocus:"shooting"});
-  const baseline=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-01-01"});
+  const baseline=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-01-08"});
   const baselineFinishing=baseline.career.playerMarketState.players[0].player.attributes.finishing;
   const result=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-12-31"});
   assert.equal(result.ok,true);
