@@ -1,9 +1,1 @@
-{
-  "name": "manager2027",
-  "version": "0.72.1",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "test": "node --test"
-  }
-}
+{\n  "name": "manager2027",\n  "version": "0.73.0",\n  "private": true,\n  "type": "module",\n  "scripts": {\n    "test": "node --test"\n  }\n}\n
