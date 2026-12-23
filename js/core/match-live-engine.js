@@ -55,6 +55,7 @@ function buildTeam(team, preparation, side) {
       shirtNumber: player.shirtNumber ?? null,
       position: String(player.position ?? positions[index]),
       overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60,
+      physicalCondition: Number.isFinite(Number(player.physicalCondition)) ? Math.max(0,Math.min(100,Number(player.physicalCondition))) : 100,
       matchAttributes: attachMatchAttributes(player).matchAttributes ?? null,
       stamina: Math.max(35,Math.min(100,Number(player.physicalCondition ?? 100))), yellowCards: 0, performance: createPlayerPerformance(player, { started: true }), rating: 6,
       side, role: key, x, y, targetX: x, targetY: y, baseX: x, baseY: y, direction
@@ -64,7 +65,7 @@ function buildTeam(team, preparation, side) {
   const bench = team.players.filter(player => !starterIds.has(String(player.id))).map(player => ({
     id: String(player.id), name: player.shirtName || player.popularName || player.displayName || player.name || player.fullName || "Jogador",
     shirtNumber: player.shirtNumber ?? null, position: String(player.position ?? "RES"),
-    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, matchAttributes: attachMatchAttributes(player).matchAttributes ?? null, stamina: Math.max(35,Math.min(100,Number(player.physicalCondition ?? 100))), yellowCards: 0, performance: createPlayerPerformance(player), rating: null
+    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, physicalCondition: Number.isFinite(Number(player.physicalCondition)) ? Math.max(0,Math.min(100,Number(player.physicalCondition))) : 100, matchAttributes: attachMatchAttributes(player).matchAttributes ?? null, stamina: Math.max(35,Math.min(100,Number(player.physicalCondition ?? 100))), yellowCards: 0, performance: createPlayerPerformance(player), rating: null
   }));
   const matchRoster = [...players, ...bench].map(player => ({ id: player.id, name: player.name, shirtNumber: player.shirtNumber, position: player.position, overall: player.overall, performance: { ...player.performance, stats: { ...player.performance.stats } } }));
   return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, matchRoster, sentOff: [], substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
