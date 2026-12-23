@@ -43,7 +43,7 @@ A ficha inicial é calculada com estas prioridades:
 
 O gerador usa a posição para formar um perfil coerente. Centroavantes recebem ênfase em finalização e posicionamento; zagueiros em defesa e físico; laterais em ritmo e participação pelos lados; meio-campistas em passe, drible e/ou defesa conforme a função. A variação entre subatributos é determinística por ID do atleta: o mesmo jogador recebe a mesma ficha enquanto seus dados de entrada não mudarem.
 
-Quando já existem notas agregadas antigas (ritmo, finalização, passe, drible, defesa e físico), elas servem de base para distribuir valores entre os subatributos, preservando a compatibilidade com os dados existentes. O overall cadastrado é mantido como referência de calibração. Atributos fornecidos individualmente são preservados sempre que válidos.
+Quando já existem notas agregadas antigas (ritmo, finalização, passe, drible, defesa e físico), elas servem de base para distribuir valores entre os subatributos, preservando a compatibilidade com os dados existentes. O overall cadastrado é mantido como referência de calibração. Atributos fornecidos individualmente são preservados sempre que válidos e não são alterados para forçar a coincidência com um overall antigo. Códigos posicionais equivalentes são normalizados para as funções do modelo. Posições ausentes ou desconhecidas (como `UNK`) não recebem um perfil inventado: ficam pendentes de classificação.
 
 Jogadores sem nota recebem uma estimativa explicitamente identificada pela origem. Essas estimativas não devem ser apresentadas como avaliações verificadas.
 
