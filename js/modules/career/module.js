@@ -310,7 +310,7 @@ export const careerModule = {
           const simulateLabel = result?.simulation ? "Simular novamente" : result ? "Gerar simulação (substitui placar)" : "Simular partida";
           return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${eventsHtml}<button type="button" class="secondary-button simulate-match-button" data-simulate-match="${escapeHtml(match.id)}">${simulateLabel}</button>${resultForm(match, result)}`;
         }).join("")}</div>`;
-      }).join("");
+      }).join("") : "";
       const progress = view === "career-area-competitions" ? season?.getProgress() ?? null : null;
       const progressHtml = progress ? progress.phases.map(phase => {
         const stateLabel = phase.state === "completed" ? "Concluída" : phase.state === "in-progress" ? "Em andamento" : phase.state === "awaiting-tiebreak" ? "Aguardando desempate" : phase.matches.length ? "Programada" : "Aguardando fase anterior";
