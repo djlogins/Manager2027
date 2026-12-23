@@ -568,3 +568,33 @@
 .post-match-score-team span{color:#e5eee8;font-size:clamp(10px,2.8vw,14px);font-weight:850;overflow-wrap:anywhere}
 .post-match-score{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:420px){.post-match-score-team .post-match-club-crest{width:32px;height:32px}}
+
+
+/* Etapa 10 — identidade do clube, confiança do manager e caixa de mensagens */
+.career-identity{align-items:center}
+.career-identity-mark{display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;background:transparent}
+.career-identity-crest{width:62px;height:62px}
+.career-identity-crest img{width:100%;height:100%;object-fit:contain}
+.career-identity-copy{min-width:0;flex:1}
+.career-identity-metrics{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+.career-identity-metrics>span{display:grid;gap:2px;padding:6px 8px;border:1px solid #ffffff18;border-radius:8px;background:#0b1d17;color:#91a79a;font-size:8px}
+.career-identity-metrics>span strong{color:#d9f99a;font-size:10px;font-variant-numeric:tabular-nums}
+.career-inbox-shortcut{display:flex;align-items:center;gap:6px;min-height:32px;padding:5px 8px;border:1px solid #c9f36b55;border-radius:8px;background:#173d30;color:#eaf3ed;font:inherit;font-size:10px;font-weight:850}
+.career-inbox-shortcut b{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#e34d4d;color:white;font-size:10px}
+.career-inbox-panel{display:grid;gap:12px}
+.career-inbox-summary{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #ffffff16;border-radius:10px;background:#0b1d17;color:#aebfb5;font-size:11px}
+.career-inbox-summary strong{color:#ff7777;font-size:20px;font-variant-numeric:tabular-nums}
+.career-inbox-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid #ffffff18;border-radius:10px;background:#0b1d17}
+.career-inbox-tabs button{min-height:36px;border:0;border-radius:8px;background:transparent;color:#aebfb5;font:inherit;font-size:10px;font-weight:850}
+.career-inbox-tabs button.is-active{background:#c9f36b;color:#10251b}
+.career-inbox-list{display:grid;gap:8px}
+.career-inbox-message{display:grid;gap:8px;padding:12px;border:1px solid #ffffff18;border-radius:11px;background:#0b1d17}
+.career-inbox-message.is-unread{border-color:#c9f36b66;background:#102b20}
+.career-inbox-message-top{display:flex;justify-content:space-between;gap:8px;color:#91a79a;font-size:9px}
+.career-inbox-source{color:#c9f36b;font-size:8px;font-weight:900;letter-spacing:.09em}
+.career-inbox-open{display:grid;gap:4px;padding:0;border:0;background:transparent;color:#eef5f1;text-align:left;font:inherit}
+.career-inbox-open strong{font-size:12px}
+.career-inbox-open span{color:#9eb3a7;font-size:9px}
+.career-inbox-body{margin:0;color:#c4d2c9;font-size:11px;line-height:1.6}
+.career-inbox-actions{display:flex;flex-wrap:wrap;gap:6px}
+.career-inbox-actions button{min-height:32px;padding:6px 9px;font-size:9px}
