@@ -21,7 +21,7 @@ export function calculateTacticalEffects(preparation=null) {
 }
 export function simulateMatch({match,homeName=match?.home??"Mandante",awayName=match?.away??"Visitante",homeStrength=70,awayStrength=70,seed,teamStrengths=null,homePreparation=null,awayPreparation=null,homePlayers=[],awayPlayers=[]}={}) {
  if(!match?.id||!match.home||!match.away||match.home===match.away)return{ok:false,reason:"invalid-match"}; if(!validStrength(homeStrength)||!validStrength(awayStrength))return{ok:false,reason:"invalid-team-strength"};
- const effectiveHomePreparation=homePreparation??createMatchPreparation({players:homePlayers}); const effectiveAwayPreparation=awayPreparation??createMatchPreparation({players:awayPlayers});
+ const effectiveHomePreparation=homePreparation??createMatchPreparation({players:homePlayers,formation:"4-4-2"}); const effectiveAwayPreparation=awayPreparation??createMatchPreparation({players:awayPlayers,formation:"4-4-2"});
  const homeTactics=calculateTacticalEffects(effectiveHomePreparation),awayTactics=calculateTacticalEffects(effectiveAwayPreparation); const random=createRandom(seed??(match.id+":"+Date.now()+":"+Math.random()));
  const events=[]; const stats={homeShots:0,awayShots:0,homeShotsOnTarget:0,awayShotsOnTarget:0,homeCorners:0,awayCorners:0,homeFouls:0,awayFouls:0}; const cards={homeYellowCards:0,awayYellowCards:0,homeRedCards:0,awayRedCards:0}; const yellowBookings=new Map(),sentOff={home:new Set(),away:new Set()}; let homeGoals=0,awayGoals=0;
  const homePower=homeStrength*1.06*homeTactics.attackMultiplier,awayPower=awayStrength*awayTactics.attackMultiplier,homeAttackShare=homePower/(homePower+awayPower);
