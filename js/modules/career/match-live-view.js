@@ -362,8 +362,13 @@ export function mountLiveMatchView(root, engine, managedTeamId, onFinish = null)
       }
     }
   }
+  const TARGET_FRAME_INTERVAL_MS = 1000 / 30;
   function loop(now) {
     if (disposed) return;
+    if (lastFrame && now - lastFrame < TARGET_FRAME_INTERVAL_MS) {
+      frame = requestAnimationFrame(loop);
+      return;
+    }
     const delta = lastFrame ? Math.min((now - lastFrame) / 1000, 0.25) : 0;
     lastFrame = now;
     const state = engine.advance(delta * speedMultipliers[matchSpeed]);
