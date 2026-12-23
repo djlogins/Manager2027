@@ -2,6 +2,7 @@
 // Formação e instruções pré-jogo influenciam ataques, finalizações e riscos.
 import { getMatchAttributes, matchAttribute, matchAttributeAverage, teamAttributeAverage } from "./match-player-attributes.js";
 import { createMatchPreparation } from "./match-preparation.js";
+import { createPlayerPerformance, recordPlayerPerformanceEvent } from "./player-match-ratings.js";
 
 function hashSeed(value) { let hash=2166136261; for (const char of String(value)) { hash^=char.charCodeAt(0); hash=Math.imul(hash,16777619); } return hash>>>0||1; }
 function createRandom(seed) { let state=hashSeed(seed); return () => { state+=0x6D2B79F5; let value=state; value=Math.imul(value^(value>>>15),value|1); value^=value+Math.imul(value^(value>>>7),value|61); return ((value^(value>>>14)>>>0)>>>0)/4294967296; }; }
@@ -81,6 +82,8 @@ export function simulateMatch({match,homeName=match?.home??"Mandante",awayName=m
  }
  events.sort((a,b)=>a.minute-b.minute);
  const homeStarters=eligiblePlayersFor(homePlayers,effectiveHomePreparation).slice(0,11),awayStarters=eligiblePlayersFor(awayPlayers,effectiveAwayPreparation).slice(0,11);
- const playerRatings=[...homeStarters.map(player=>({id:player.id,name:player.name??player.fullName??"Jogador",shirtNumber:player.shirtNumber??null,position:player.position??null,teamId:match.home,teamName:homeName,side:"home",minutesPlayed:90})),...awayStarters.map(player=>({id:player.id,name:player.name??player.fullName??"Jogador",shirtNumber:player.shirtNumber??null,position:player.position??null,teamId:match.away,teamName:awayName,side:"away",minutesPlayed:90}))];
+ const playerRatings=[...homeStarters.map(player=>({player,teamId:match.home,teamName:homeName,side:"home"})),...awayStarters.map(player=>({player,teamId:match.away,teamName:awayName,side:"away"}))].map(({player,teamId,teamName,side})=>{const performance=createPlayerPerformance(player,{started:true});performance.minutesPlayed=90;return{id:player.id,name:player.name??player.fullName??"Jogador",shirtNumber:player.shirtNumber??null,position:player.position??null,teamId,teamName,side,minutesPlayed:90,rating:performance.rating,stats:performance.stats};});
+ const performanceById=new Map(playerRatings.map(item=>[String(item.id),item]));
+ for(const event of events){const record=event.playerId?performanceById.get(String(event.playerId)):null;if(!record)continue;const type=event.type==="gol"?"goal":event.type==="finalizacao"?"shot-off-target":event.type==="defesa"?"save":event.type==="cartao-amarelo"?"yellow-card":event.type==="cartao-vermelho"?"red-card":null;if(type){const performance={played:true,stats:record.stats,rating:record.rating};recordPlayerPerformanceEvent(performance,type,record.position);record.rating=performance.rating;record.stats=performance.stats;}}
  return {ok:true,homeGoals,awayGoals,...cards,simulation:{version:"0.4.0",duration:90,teamStrengths:teamStrengths?structuredClone(teamStrengths):{home:{strength:homeStrength,source:"provided"},away:{strength:awayStrength,source:"provided"}},tacticalImpact:{home:homeTactics,away:awayTactics},events,stats,playerRatings}};
 }
