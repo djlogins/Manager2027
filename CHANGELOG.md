@@ -1,3 +1,11 @@
+## [0.64.4] — 2026-12-23
+
+### Corrigido
+- Simulação tradicional agora atribui cada gol a um atleta da equipe que marcou e grava ID, nome e número da camisa no evento.
+- A seleção do autor considera os jogadores disponíveis e prioriza atacantes e meio-campistas; quando há escalação pré-jogo salva, utiliza os 11 titulares escolhidos.
+- Relatório pós-jogo exibe a autoria já registrada no evento, sem inventar nomes na tela.
+- Versão, cache e testes sincronizados.
+
 ## [0.64.3] — 2026-12-23
 
 ### Corrigido
