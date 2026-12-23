@@ -16,7 +16,10 @@ export function getMatchAttributes(player = {}) {
 export function matchAttribute(player, key, fallback = null) {
   const attributes = getMatchAttributes(player);
   const value = attributes?.[key];
-  if (Number.isFinite(value) && value >= 1 && value <= 99) return value;
+  if (Number.isFinite(value) && value >= 1 && value <= 99) {
+    const condition = Number.isFinite(Number(player?.physicalCondition)) ? clamp(Number(player.physicalCondition),0,100) : 100;
+    return clamp(value * (0.78 + condition * 0.0022));
+  }
   const overall = Number(player?.overall);
   return Number.isFinite(fallback) ? fallback : Number.isFinite(overall) ? clamp(overall) : 60;
 }
