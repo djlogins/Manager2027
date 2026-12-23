@@ -1,3 +1,9 @@
+## [0.68.0] — 2026-12-23
+
+### Ajustado
+- Balanceada a escolha de finalizações no motor ao vivo por posição natural: atacantes recebem maior propensão, meias mantêm participação intermediária e defensores têm menor propensão, sem proibir gols de jogadores de defesa.
+- Acrescentados testes estatísticos determinísticos de distribuição de finalizações e gols por posição nos dois motores.
+
 ## [0.67.0] — 2026-12-23
 
 ### Adicionado
