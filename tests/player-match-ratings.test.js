@@ -25,3 +25,12 @@ test("condição física define a energia inicial de titulares e reservas",()=>{
  assert.equal(home.players.find(p=>p.id==="cond-9").stamina,100);
  assert.equal(home.bench.find(p=>p.id==="cond-res").stamina,62);
 });
+
+
+test("jogador mantém condição física dentro do estado da partida ao vivo",()=>{
+ const players=squad("tired");players[9].physicalCondition=50;
+ const engine=createLiveMatch({match:{id:"condition-propagation"},homeTeam:{id:"home",players},awayTeam:{id:"away",players:squad("opponent")}});
+ const tired=engine.getState().teams[0].players.find(p=>p.id==="tired-9");
+ assert.equal(tired.physicalCondition,50);
+ assert.equal(matchAttribute(tired,"finishing"),matchAttribute({...tired,physicalCondition:100},"finishing")*.89);
+});
