@@ -5,6 +5,7 @@ import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFo
 function career(player, overrides = {}) {
   return {
     id:"development-test",
+    clubId:"club",
     currentDate:"2027-01-01",
     playerMarketState:{version:1,clubs:["club"],rosterClubIds:["club"],players:[{player:{id:"player-1",name:"Atleta",position:"ATA",age:19,overall:60,potential:82,...player},ownershipClubId:"club",currentClubId:"club",marketStatus:"at-club"}]},
     ...overrides
