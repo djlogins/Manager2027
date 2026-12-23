@@ -45,3 +45,13 @@ test("apresenta foco equilibrado como padrão e sinaliza potencial atingido",()=
   assert.match(html,/value="balanced" selected/);
   assert.match(html,/Potencial atual atingido/);
 });
+
+
+test("mostra seletor de intensidade e condição física atual",()=>{
+ const {career,engine}=fixture([{id:"p1",name:"Atacante",position:"ATA",overall:65,potential:80,currentClubId:"club-a",physicalCondition:76,trainingIntensity:"intense"}]);
+ const html=renderCareerTrainingPanel({career,engine});
+ assert.match(html,/data-player-training-intensity="p1"/);
+ assert.match(html,/value="intense" selected/);
+ assert.match(html,/Condição física/);
+ assert.match(html,/76%/);
+});
