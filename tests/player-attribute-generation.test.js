@@ -69,6 +69,11 @@ test("normaliza códigos alternativos comuns de posição",()=>{
  assert.equal(generatePlayerAttributes({id:"alias-rw",position:"RW",overall:70}).position,"PD");
 });
 
+test("posição desconhecida não recebe atributos inventados",()=>{
+ const generated=generatePlayerAttributes({id:"unknown-position",position:"UNK",overall:60});
+ assert.equal(generated.ok,false);assert.equal(generated.reason,"unsupported-position");
+});
+
 test("todos os atletas cadastrados em posições reconhecidas recebem ficha válida",()=>{
  const supported=new Set(getAttributeModel().positions);
  const players=playerMarketEngine.getAllPlayers().filter(player=>supported.has(player.position));
