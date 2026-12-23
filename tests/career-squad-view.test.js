@@ -36,10 +36,10 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 });
 
 test("versão do pacote, interface e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.65.0");
+  assert.equal(pkg.version, "0.66.0");
   assert.ok(html.includes(pkg.version));
   assert.ok(app.includes(pkg.version));
-  assert.match(sw, /CACHE_NAME.*v135/);
+  assert.match(sw, /CACHE_NAME.*v136/);
   assert.match(sw, /squad-view\.js/);
 });
 
@@ -57,7 +57,7 @@ test("renderiza o elenco da carreira com dados reais do motor sem inventar campo
   assert.match(html, /class="club-crest/);
   const profile=renderCareerSquadProfile(roster[0],"Vasco");
   assert.match(profile,/FICHA DO JOGADOR/);
-  assert.match(profile,/Defesas/);
+  assert.match(profile,/Mergulho/);
 });
 
 test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
@@ -108,3 +108,6 @@ test("lista permanente respeita mínimo, máximo e goleiros", () => {
   assert.equal(getRelatedRosterStatus(roster,roster.slice(2,22).map(p=>p.id)).ready,false);
   assert.equal(getRelatedRosterStatus(roster,roster.map(p=>p.id)).ready,true);
 });
+
+test("ficha gera atributos específicos para goleiro sem alterar o jogador salvo",()=>{const player={id:"nova-iguacu-arthur-vidal",name:"Arthur Vidal",position:"GOL",age:19,overall:60,potential:74,shirtNumber:12,attributes:null};const before=JSON.stringify(player);const profile=renderCareerSquadProfile(player,"Nova Iguaçu");for(const label of ["Mergulho","Manejo","Reposição","Reflexos","Velocidade","Posicionamento"])assert.ok(profile.includes(label),label);assert.match(profile,/Atributos estimados/);assert.match(profile,/não avaliações oficiais/);assert.equal(JSON.stringify(player),before);});
+test("ficha gera grupos e subatributos para jogadores de linha",()=>{const profile=renderCareerSquadProfile({id:"wing",name:"Ponta Teste",position:"PE",age:20,overall:66,potential:80},"Clube");for(const label of ["Ritmo","Aceleração","Finalização","Precisão nas finalizações","Passe curto","Drible","Agilidade","Defesa","Físico"])assert.ok(profile.includes(label),label);});
