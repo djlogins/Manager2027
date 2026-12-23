@@ -33,7 +33,7 @@ const PROFILE = Object.freeze({
  ATA:{pace:4,shooting:14,passing:-2,dribbling:3,defending:-20,physical:4}
 });
 const GK_PROFILE={diving:5,handling:2,kicking:-3,reflexes:7,speed:-8,positioning:5};
-const ALIASES={"GK":"GOL","GOLEIRO":"GOL","GOALKEEPER":"GOL","ZAGUEIRO":"ZAG","ZAGUEIROS":"ZAG","LATERAL ESQUERDO":"LE","LATERAL DIREITO":"LD","VOLANTE":"VOL","MEIO-CAMPISTA":"MC","MEIO CAMPISTA":"MC","MEIA":"MEI","MEIA ATACANTE":"MEI","PONTA ESQUERDA":"PE","PONTA DIREITA":"PD","ATACANTE":"ATA","CENTROAVANTE":"ATA","CA":"ATA","ST":"ATA"};
+const ALIASES={"GK":"GOL","GR":"GOL","GOLEIRO":"GOL","GOALKEEPER":"GOL","CB":"ZAG","ZAGUEIRO":"ZAG","ZAGUEIROS":"ZAG","LB":"LE","LWB":"LE","LATERAL ESQUERDO":"LE","RB":"LD","RWB":"LD","LATERAL DIREITO":"LD","CDM":"VOL","MCD":"VOL","VOLANTE":"VOL","CM":"MC","MCE":"MC","MD":"MC","ME":"MC","MEIO-CAMPISTA":"MC","MEIO CAMPISTA":"MC","CAM":"MEI","MCO":"MEI","MEIA":"MEI","MEIA ATACANTE":"MEI","LW":"PE","EI":"PE","PONTA ESQUERDA":"PE","RW":"PD","ED":"PD","PONTA DIREITA":"PD","CF":"ATA","DC":"ATA","SA":"ATA","CA":"ATA","ST":"ATA","ATACANTE":"ATA","CENTROAVANTE":"ATA"};
 const valid = n => Number.isInteger(n)&&n>=1&&n<=99;
 const clamp = n => Math.max(1,Math.min(99,n));
 const avg = values => values.reduce((a,b)=>a+b,0)/values.length;
@@ -106,7 +106,11 @@ export function generatePlayerAttributes(player={},options={}){
  if(position!=="GOL"&&!WEIGHTS[position])return{ok:false,reason:"unsupported-position",position};
  const base=estimateBase(player,position,options);
  const attributes=position==="GOL"?makeGoalkeeper(player,base.value):makeOutfield(player,position,base.value);
- calibrate(position,attributes,base.value);
+ // Notas granulares fornecidas pelo cadastro são dados explícitos: nunca as alteramos
+ // para forçar o overall legado. A calibração fica restrita a perfis gerados/legados.
+ const detailedKeys=position==="GOL"?GK:OUT;
+ const hasProvidedDetailedRatings=detailedKeys.some(key=>valid(player.attributes?.[key]));
+ if(!hasProvidedDetailedRatings)calibrate(position,attributes,base.value);
  const overall=calculateOverall(position,attributes),potentialProvided=valid(player.potential);
  return{ok:true,playerId:player.id??null,position,overall,potential:potentialProvided?player.potential:estimatePotential(overall,player.age),potentialEstimated:!potentialProvided,baseOverallSource:base.source,attributes,attributeGroups:position==="GOL"?null:averages(attributes),ratingModel:"Manager2027-EAFC-inspired-1.0"};
 }
