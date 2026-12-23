@@ -13,6 +13,13 @@ function role(position) {
   if (["VOL", "MC", "MEI"].includes(code)) return "MEI";
   return "ATA";
 }
+function attackingRoleFactor(position) {
+  const code = String(position ?? "").toUpperCase();
+  if (["ATA", "CA", "ST", "PE", "PD", "RW", "LW"].includes(code)) return 1.18;
+  if (["VOL", "MC", "MEI", "CAM", "CM", "CDM"].includes(code)) return 1;
+  if (["ZAG", "LE", "LD", "CB", "LB", "RB", "DEF"].includes(code)) return 0.72;
+  return 0.9;
+}
 function lanePositions(count) {
   if (count <= 1) return [FIELD.height / 2];
   const margin = count >= 5 ? 112 : 145;
@@ -244,7 +251,8 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const mentalityFactor = team.tactics?.mentality === "attacking" ? 1.22 : team.tactics?.mentality === "defensive" ? 0.78 : 1;
     const attackingPosition = matchAttribute(carrier, "attackingPosition", carrier.overall);
     const finishing = matchAttribute(carrier, "finishing", carrier.overall);
-    const shotChance = Math.max(0.06, Math.min(0.68, (0.12 + (320 - goalDistance) / 320 * 0.42 + (attackingPosition - 60) * 0.0025 + (finishing - 60) * 0.0015) * mentalityFactor));
+    const positionalShotFactor = attackingRoleFactor(carrier.position);
+     const shotChance = Math.max(0.04, Math.min(0.68, (0.12 + (320 - goalDistance) / 320 * 0.42 + (attackingPosition - 60) * 0.0025 + (finishing - 60) * 0.0015) * mentalityFactor * positionalShotFactor));
     if (goalDistance < 320 && random() < shotChance) {
       const keeper = goalkeeper(opponent);
       const shotPower = matchAttribute(carrier, goalDistance > 190 ? "longShots" : "shotPower", carrier.overall);
