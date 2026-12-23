@@ -1029,6 +1029,7 @@ root.addEventListener("submit", event => {
       const persisted = storage.save(updated);
       if (!persisted.ok) return { ok: false, reason: "storage-unavailable" };
       activeCareerFinance?.refreshCareer(persisted.career);
+      refreshCareerMarket(persisted.career);
       gameState.setCareer(persisted.career);
       return { ok: true, career: persisted.career, match, result: saved.result };
     }
