@@ -48,6 +48,7 @@ export function createCareerManagerMorale({ career, storage } = {}) {
     const history = [...state.history, { matchId, date, outcome, competition, area: "match", boardDelta, supportersDelta }].slice(-100);
     const next = {
       ...state, board: nextBoard, supporters: clamp(state.supporters + supportersDelta),
+      squad: clamp(state.squad + (outcome === "win" ? 2 : outcome === "loss" ? -2 : 0)),
       lowBoardMatches, dismissed, history
     };
     const saved = save(next);
