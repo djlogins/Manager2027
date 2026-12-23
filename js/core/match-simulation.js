@@ -23,9 +23,13 @@ export function simulateMatch({match,homeName=match?.home??"Mandante",awayName=m
  const homePower=homeStrength*1.06*homeTactics.attackMultiplier,awayPower=awayStrength*awayTactics.attackMultiplier,homeAttackShare=homePower/(homePower+awayPower);
  function addEvent(minute,team,type,description,player=null){events.push({minute,teamId:team.id,teamName:team.name,type,description,...(player?{playerId:player.id,playerName:player.name??player.fullName??"Jogador",shirtNumber:player.shirtNumber??null}: {})});}
  function scorerFor(players,preparation){
-  const requested=Array.isArray(preparation?.playerIds)?new Set(preparation.playerIds):null;
-  const pool=(Array.isArray(players)?players:[]).filter(player=>player?.id&&player.selectable!==false&&player.selectionStatus!=="unavailable"&&(!requested||requested.has(player.id)));
-  if(!pool.length)return null;
+  const available=(Array.isArray(players)?players:[]).filter(player=>player?.id&&player.selectable!==false&&player.selectionStatus!=="unavailable"&&player.currentClubId!==null);
+  if(!available.length)return null;
+  const requested=Array.isArray(preparation?.playerIds)?new Set(preparation.playerIds.filter(Boolean)):null;
+  const starters=requested?.size?available.filter(player=>requested.has(player.id)):[];
+  // Uma preparação antiga/incompleta não pode apagar a autoria: se nenhum ID
+  // salvo corresponder ao elenco atual, usa atletas disponíveis do próprio clube.
+  const pool=starters.length?starters:available;
   const weight=player=>{const position=String(player.position??"").toUpperCase();const role=/^(ATA|PE|PD|CA|ST)$/.test(position)?3.2:/^(MEI|MC|VOL)$/.test(position)?1.5:/^GOL$/.test(position)?0.15:0.65;return role*Math.max(0.6,Math.min(1.4,(Number(player.overall)||70)/70));};
   const total=pool.reduce((sum,player)=>sum+weight(player),0);let draw=random()*total;
   for(const player of pool){draw-=weight(player);if(draw<=0)return player;}
