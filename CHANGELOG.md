@@ -1,3 +1,13 @@
+## [0.64.6] — 2026-12-22
+
+### Corrigido
+- Simulação rápida passa a associar cada cartão amarelo ou vermelho a um atleta real do elenco da própria equipe, respeitando a escalação confirmada quando disponível.
+- Dois cartões amarelos para o mesmo jogador na partida geram expulsão pelo segundo amarelo; atletas expulsos deixam de receber novos cartões na simulação.
+- O resultado salva ID, nome e número da camisa do jogador advertido/expulso, permitindo construir estatísticas disciplinares e suspensões futuras.
+- Relatório pós-jogo identifica explicitamente quem foi advertido e quem foi expulso.
+- Teste de integração com elencos reais do Carioca verifica geração, persistência e exibição dos cartões.
+- Versão, histórico, HTML, cache do Service Worker e testes sincronizados.
+
 ## [0.64.5] — 2026-12-23
 
 ### Corrigido
