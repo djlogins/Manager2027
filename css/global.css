@@ -559,3 +559,12 @@
 
 .contract-generic-portrait{background-image:url("../assets/player-portraits.svg");background-size:400% 400%;background-repeat:no-repeat;background-color:#203d33;aspect-ratio:6/7}
 .contract-profile-avatar.contract-generic-portrait{display:block}
+
+
+/* Etapa 10 — escudos no relatório pós-jogo */
+.post-match-score-team{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0}
+.post-match-score-team .post-match-club-crest{width:38px;height:38px}
+.post-match-score-team .post-match-club-crest img{width:100%;height:100%;object-fit:contain}
+.post-match-score-team span{color:#e5eee8;font-size:clamp(10px,2.8vw,14px);font-weight:850;overflow-wrap:anywhere}
+.post-match-score{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+@media(max-width:420px){.post-match-score-team .post-match-club-crest{width:32px;height:32px}}
