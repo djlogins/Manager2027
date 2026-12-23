@@ -1,5 +1,6 @@
 import { createMatchPreparation, getFormationPositionSlots, getMatchPreparationFormations, validateMatchPreparation } from "./match-preparation.js";
 import { createPlayerPerformance, recordPlayerPerformanceEvent } from "./player-match-ratings.js";
+import { attachMatchAttributes, matchAttribute, matchAttributeAverage } from "./match-player-attributes.js";
 
 const FIELD = Object.freeze({ width: 1000, height: 640 });
 const ROLE_X = Object.freeze({ GOL: 70, DEF: 235, MEI: 440, ATA: 665 });
@@ -47,6 +48,7 @@ function buildTeam(team, preparation, side) {
       shirtNumber: player.shirtNumber ?? null,
       position: String(player.position ?? positions[index]),
       overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60,
+      matchAttributes: attachMatchAttributes(player).matchAttributes ?? null,
       stamina: 100, yellowCards: 0, performance: createPlayerPerformance(player, { started: true }), rating: 6,
       side, role: key, x, y, targetX: x, targetY: y, baseX: x, baseY: y, direction
     };
@@ -55,7 +57,7 @@ function buildTeam(team, preparation, side) {
   const bench = team.players.filter(player => !starterIds.has(String(player.id))).map(player => ({
     id: String(player.id), name: player.shirtName || player.popularName || player.displayName || player.name || player.fullName || "Jogador",
     shirtNumber: player.shirtNumber ?? null, position: String(player.position ?? "RES"),
-    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, stamina: 100, yellowCards: 0, performance: createPlayerPerformance(player), rating: null
+    overall: Number.isFinite(Number(player.overall)) ? Number(player.overall) : 60, matchAttributes: attachMatchAttributes(player).matchAttributes ?? null, stamina: 100, yellowCards: 0, performance: createPlayerPerformance(player), rating: null
   }));
   const matchRoster = [...players, ...bench].map(player => ({ id: player.id, name: player.name, shirtNumber: player.shirtNumber, position: player.position, overall: player.overall, performance: { ...player.performance, stats: { ...player.performance.stats } } }));
   return { id: String(team.id), name: String(team.name ?? team.id), side, direction, formation: prep.formation, tactics: { ...prep.tactics }, players, bench, matchRoster, sentOff: [], substitutionsUsed: 0, substitutionWindowsUsed: 0, pendingSubstitutions: [], substitutedOut: [] };
@@ -203,7 +205,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const keeper = goalkeeper(defendingTeam);
     const activeTaker = attackingTeam.players.find(player => player.id === taker.id) ?? nearestFieldPlayer(attackingTeam, taker.x, taker.y);
     addEvent("shot", attackingTeam, activeTaker, activeTaker.name + " parte para a cobrança de pênalti.");
-    const conversionChance = Math.max(0.58, Math.min(0.86, 0.74 + (activeTaker.overall - keeper.overall) * 0.008));
+    const penaltySkill = matchAttribute(activeTaker, "penalties", activeTaker.overall);
+    const keeperSkill = matchAttributeAverage(keeper, ["reflexes", "diving", "positioning"], keeper.overall);
+    const conversionChance = Math.max(0.55, Math.min(0.88, 0.74 + (penaltySkill - keeperSkill) * 0.0035));
     if (random() < conversionChance) {
       state.score[attackingTeam.side] += 1;
       const restart = defendingTeam.players.find(player => player.role === "MEI") ?? nearestFieldPlayer(defendingTeam, FIELD.width / 2, FIELD.height / 2);
@@ -238,13 +242,18 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
     const pressureDistance = pressure ? Math.hypot(pressure.x - carrier.x, pressure.y - carrier.y) : 999;
     const goalDistance = team.direction > 0 ? 950 - state.ball.x : state.ball.x - 50;
     const mentalityFactor = team.tactics?.mentality === "attacking" ? 1.22 : team.tactics?.mentality === "defensive" ? 0.78 : 1;
-    const shotChance = Math.max(0.06, Math.min(0.68, (0.12 + (320 - goalDistance) / 320 * 0.42 + (carrier.overall - 60) * 0.003) * mentalityFactor));
+    const attackingPosition = matchAttribute(carrier, "attackingPosition", carrier.overall);
+    const finishing = matchAttribute(carrier, "finishing", carrier.overall);
+    const shotChance = Math.max(0.06, Math.min(0.68, (0.12 + (320 - goalDistance) / 320 * 0.42 + (attackingPosition - 60) * 0.0025 + (finishing - 60) * 0.0015) * mentalityFactor));
     if (goalDistance < 320 && random() < shotChance) {
       const keeper = goalkeeper(opponent);
-      const onTargetChance = Math.max(0.32, Math.min(0.88, 0.56 + (carrier.overall - 65) * 0.007 - goalDistance * 0.00035));
+      const shotPower = matchAttribute(carrier, goalDistance > 190 ? "longShots" : "shotPower", carrier.overall);
+      const keeperReflexes = matchAttributeAverage(keeper, ["reflexes", "diving", "positioning"], keeper.overall);
+      const onTargetChance = Math.max(0.28, Math.min(0.90, 0.56 + (finishing - 65) * 0.004 + (shotPower - 60) * 0.0015 - (keeperReflexes - 60) * 0.002 - goalDistance * 0.00035));
       addEvent("shot", team, carrier, carrier.name + " finaliza em direção ao gol!");
       if (random() < onTargetChance) {
-        const goalChance = Math.max(0.18, Math.min(0.72, 0.40 + (carrier.overall - keeper.overall) * 0.015 - goalDistance * 0.00015));
+        const keeperHandling = matchAttribute(keeper, "handling", keeper.overall);
+        const goalChance = Math.max(0.12, Math.min(0.76, 0.40 + (finishing - 60) * 0.004 + (shotPower - 60) * 0.0015 - (keeperReflexes - 60) * 0.003 - (keeperHandling - 60) * 0.0015 - goalDistance * 0.00015));
         if (random() < goalChance) {
           state.score[team.side] += 1;
           state.ball.x = FIELD.width / 2;
@@ -287,7 +296,9 @@ export function createLiveMatch({ match, homeTeam, awayTeam, homePreparation = n
           restartFor("free-kick", team, carrier.x, carrier.y, "Tiro livre para " + team.name + " após falta de " + pressure.name + " em " + carrier.name + ".");
         }
       } else {
-        const dribbleChance = Math.max(0.2, Math.min(0.82, 0.48 + (carrier.overall - pressure.overall) * 0.009));
+        const dribbling = matchAttributeAverage(carrier, ["dribbling", "ballControl", "agility"], carrier.overall);
+        const tackling = matchAttributeAverage(pressure, ["standingTackle", "defensiveAwareness", "reactions"], pressure.overall);
+        const dribbleChance = Math.max(0.16, Math.min(0.86, 0.48 + (dribbling - tackling) * 0.006));
         if (random() < dribbleChance) {
           state.ball.x = Math.max(35, Math.min(FIELD.width - 35, carrier.x + team.direction * 48));
           addEvent("dribble", team, carrier, carrier.name + " dribla o marcador e avança.");
