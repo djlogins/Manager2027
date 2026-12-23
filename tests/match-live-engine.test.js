@@ -605,3 +605,26 @@ test("atributos de finalização e goleiro alteram as chances no motor ao vivo",
   assert.ok(highAttackGoals > lowAttackGoals, "atacantes com finalização superior devem marcar mais na amostra");
   assert.ok(highKeeperConceded < lowKeeperConceded, "goleiros com atributos superiores devem sofrer menos gols na amostra");
 });
+
+
+test("atacantes e meias finalizam mais que defensores no motor ao vivo", () => {
+  const totals = { attack: 0, midfield: 0, defence: 0 };
+  for (let seed = 1; seed <= 48; seed++) {
+    const engine = createLiveMatch({
+      match: { id: "position-shot-balance-" + seed },
+      homeTeam: { id: "home", players: squad("h" + seed, 70) },
+      awayTeam: { id: "away", players: squad("a" + seed, 70) },
+      seed
+    });
+    const state = finishMatch(engine);
+    for (const player of state.teams.flatMap(team => team.players)) {
+      const position = String(player.position).toUpperCase();
+      const shots = player.performance?.stats?.shots ?? 0;
+      if (["ATA", "PE", "PD"].includes(position)) totals.attack += shots;
+      else if (["VOL", "MC", "MEI"].includes(position)) totals.midfield += shots;
+      else if (["ZAG", "LE", "LD"].includes(position)) totals.defence += shots;
+    }
+  }
+  assert.ok(totals.attack > totals.defence, "atacantes devem finalizar mais que defensores na amostra");
+  assert.ok(totals.midfield > totals.defence, "meias devem finalizar mais que defensores na amostra");
+});
