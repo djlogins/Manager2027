@@ -99,3 +99,28 @@ test("integra a autoria dos gols com elencos reais do Carioca até o relatório 
  const html=renderPostMatchScreen({step:0,match:realMatch,result:saved.result,career:{clubId:homeId},competition:{name:"Campeonato Carioca"},clubName:"Boavista",getClubName:id=>id===homeId?"Boavista":"Nova Iguaçu"});
  for(const goal of goals) assert.ok(html.includes(goal.playerName), "o relatório deve exibir o autor "+goal.playerName);
 });
+
+
+test("identifica, persiste e exibe os jogadores que recebem cartões em partidas com elencos reais",()=>{
+ const homeId="boavista",awayId="nova-iguacu";
+ const homePlayers=playerMarketEngine.getSelectablePlayers(homeId),awayPlayers=playerMarketEngine.getSelectablePlayers(awayId);
+ const homePreparation=createMatchPreparation({players:homePlayers}),awayPreparation=createMatchPreparation({players:awayPlayers});
+ const realMatch={id:"integracao-cartoes-carioca",home:homeId,away:awayId,phase:"taça-guanabara"};
+ let simulated=null;
+ for(let seed=1;seed<=300;seed++){
+  const candidate=simulateMatch({match:realMatch,homeName:"Boavista",awayName:"Nova Iguaçu",homePlayers,awayPlayers,homePreparation,awayPreparation,seed:"cartoes-elencos-reais-"+seed});
+  if(candidate.simulation.events.some(event=>["cartao-amarelo","cartao-vermelho"].includes(event.type))){simulated=candidate;break;}
+ }
+ assert.ok(simulated,"a bateria determinística precisa encontrar ao menos um cartão");
+ const cards=simulated.simulation.events.filter(event=>["cartao-amarelo","cartao-vermelho"].includes(event.type));
+ assert.ok(cards.every(event=>event.playerId&&event.playerName&&event.description.includes(event.playerName)),"todo cartão deve identificar o atleta do elenco");
+ const saved=createMatchEngine().record(realMatch,simulated);
+ assert.equal(saved.ok,true);
+ const persisted=saved.result.simulation.events.filter(event=>["cartao-amarelo","cartao-vermelho"].includes(event.type));
+ assert.deepEqual(persisted,cards,"a autoria dos cartões deve permanecer salva no resultado");
+ const html=renderPostMatchScreen({step:0,match:realMatch,result:saved.result,career:{clubId:homeId},competition:{name:"Campeonato Carioca"},clubName:"Boavista",getClubName:id=>id===homeId?"Boavista":"Nova Iguaçu"});
+ for(const card of cards){
+  assert.ok(html.includes(card.playerName),"o relatório deve exibir "+card.playerName);
+  assert.ok(html.includes(card.type==="cartao-amarelo"?"Advertido:":"Expulso:"),"o relatório deve identificar o tipo de advertência");
+ }
+});
