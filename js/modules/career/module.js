@@ -485,6 +485,13 @@ export const careerModule = {
               <p class="eyebrow">SUA CARREIRA • TEMPORADA 2027</p>
               <h1>${escapeHtml(selectedClub?.name ?? "Clube não encontrado")}</h1>
               <p>${escapeHtml(selectedCompetition?.name ?? "Competição não encontrada")} • Treinador: ${escapeHtml(currentCareer.managerName)}</p>
+              <div class="career-identity-metrics">
+                <span>Diretoria <strong>${managerMorale?.board ?? 70}/100</strong></span>
+                <span>Torcida <strong>${managerMorale?.supporters ?? 70}/100</strong></span>
+                <span>Elenco <strong>${managerMorale?.squad ?? 70}/100</strong></span>
+                <span>Caixa <strong>${formatCareerMoney(financeSummary?.balance)}</strong></span>
+                <button type="button" class="career-inbox-shortcut" data-route="career-area-inbox" aria-label="Abrir central de mensagens">✉ <span>Mensagens</span><b>${activeCareerInbox?.getUnreadCount?.() ?? 0}</b></button>
+              </div>
             </div>
           </section>
           ${view === "career-live-match" ? (activeLiveMatchEngine && activeLiveMatchData ? renderLiveMatchScreen({ ...activeLiveMatchData, engine: activeLiveMatchEngine }) : `<section class="season-panel"><p class="career-muted">Não há partida ao vivo ativa.</p><button type="button" class="secondary-button" data-route="career-match">Voltar</button></section>`) : view === "career-match" ? matchViewHtml : view === "dashboard" || view === "active" ? `
