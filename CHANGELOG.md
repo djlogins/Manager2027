@@ -1,3 +1,12 @@
+## [0.67.0] — 2026-12-23
+
+### Adicionado
+- Atributos individuais passam a influenciar a simulação tradicional e o jogo ao vivo: finalização, posicionamento ofensivo, potência, passe, drible, desarme, interceptação e atributos específicos de goleiros.
+- A seleção de autores de gols passa a considerar a capacidade de finalização, sem impedir gols de jogadores de defesa.
+- Goleiros com melhores reflexos, mergulho, posicionamento e manejo passam a ter maior capacidade de evitar gols e defender pênaltis.
+- Atributos gerados são anexados apenas ao estado da partida; o cadastro original e os saves existentes não são alterados.
+- Testes de integração verificam a influência de finalização e goleiros nos dois motores.
+
 ## [0.66.0] — 2026-12-23\n\n### Adicionado\n- Fichas geram e exibem atributos individuais pela posição e overall cadastrado; goleiros recebem seis atributos específicos e atletas de linha recebem grupos e subatributos.\n- As notas são identificadas como estimativas do Manager2027 e calculadas sem alterar dados originais ou saves.\n\n## [0.65.0] — 2026-12-23\n\n### Adicionado\n- Modelo de atributos de jogadores inspirado na estrutura do EAFC, com subatributos individuais de linha e goleiros em escala de 1 a 99.\n- Geração determinística por jogador e posição, com origem da estimativa identificada, compatibilidade com as seis notas agregadas antigas e potencial separado.\n- Fórmulas posicionais de overall e testes de geração para atletas reais dos elencos cadastrados.\n- Esta entrega estabelece a fundação; a aplicação automática às carreiras e a influência no motor de partidas serão integradas nas próximas etapas.\n\n## [0.64.6] — 2026-12-22
 
 ### Corrigido
