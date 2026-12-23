@@ -1,3 +1,9 @@
+## [0.71.1] — Correção de persistência da intensidade
+
+- Centro de Treinamento agora reconstrói sua leitura diretamente da fotografia salva da carreira ao abrir a tela.
+- Após alterar intensidade, confirma a leitura do valor no armazenamento antes de atualizar a interface.
+- Teste de regressão garante que a intensidade persiste após reconstruir o motor de elenco e reabrir a carreira.
+
 ## [0.71.0] — Intensidade de treino, desgaste e recuperação
 
 ### Adicionado
