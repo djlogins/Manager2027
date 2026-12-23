@@ -967,7 +967,7 @@ root.addEventListener("submit", event => {
       const savedPreparation = career.matchPreparations?.[matchId] ?? null;
       const homePreparation = match.home === career.clubId ? savedPreparation : null;
       const awayPreparation = match.away === career.clubId ? savedPreparation : null;
-      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength }, homePreparation, awayPreparation });
+      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength }, homePreparation, awayPreparation, homePlayers: moraleSource.getSelectablePlayers(match.home), awayPlayers: moraleSource.getSelectablePlayers(match.away) });
       if (!simulated.ok) return { ok: false, reason: "simulation-failed" };
       const saved = activeSeason.recordMatchResult(matchId, simulated);
       if (!saved.ok) return { ok: false, reason: saved.reason };
@@ -1568,7 +1568,7 @@ root.addEventListener("submit", event => {
         const savedPreparation = career.matchPreparations?.[matchId] ?? null;
         const homePreparation = match.home === career.clubId ? savedPreparation : null;
         const awayPreparation = match.away === career.clubId ? savedPreparation : null;
-        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength }, homePreparation, awayPreparation });
+        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength }, homePreparation, awayPreparation, homePlayers: activeMarketEngine.getSelectablePlayers(match.home), awayPlayers: activeMarketEngine.getSelectablePlayers(match.away) });
         if (!simulated.ok) {
           window.alert("Não foi possível simular esta partida.");
           return;
