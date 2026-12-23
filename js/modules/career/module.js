@@ -28,6 +28,9 @@ import { getCareerMatchPreparation, saveCareerMatchPreparation } from "../../cor
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
 import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
+import { createCareerInbox } from "../../core/career-inbox.js";
+import { createCareerManagerMorale } from "../../core/career-manager-morale.js";
+import { renderCareerInboxPanel } from "./inbox-view.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -77,6 +80,10 @@ export const careerModule = {
     let activeContractNegotiationsCareerId = null;
     let activePlayerMorale = null;
     let activePlayerMoraleCareerId = null;
+    let activeCareerInbox = null;
+    let activeCareerInboxId = null;
+    let activeManagerMorale = null;
+    let activeManagerMoraleCareerId = null;
     let activeCareerTime = null;
     let navigationHandler = null;
     let selectedContinentId = "";
@@ -151,6 +158,14 @@ export const careerModule = {
       if (!activeContractNegotiations || activeContractNegotiationsCareerId !== savedCareer.id) {
         activeContractNegotiations = createCareerContractNegotiations({ career: savedCareer, storage, finance: activeCareerFinance, getPlayer: playerId => activeMarketEngine?.getPlayer(playerId) ?? null, morale: activePlayerMorale });
         activeContractNegotiationsCareerId = savedCareer.id;
+      }
+      if (!activeCareerInbox || activeCareerInboxId !== savedCareer.id) {
+        activeCareerInbox = createCareerInbox({ career: savedCareer, storage });
+        activeCareerInboxId = savedCareer.id;
+      }
+      if (!activeManagerMorale || activeManagerMoraleCareerId !== savedCareer.id) {
+        activeManagerMorale = createCareerManagerMorale({ career: savedCareer, storage });
+        activeManagerMoraleCareerId = savedCareer.id;
       }
       if (!activeCareerTime || activeCareerTime.getCareer().id !== savedCareer.id) {
         activeCareerTime = createCareerTime({
@@ -327,8 +342,11 @@ export const careerModule = {
         ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
       const contractsPanel = currentCareer && activeCareerFinance && activeMarketEngine
-        ? renderCareerContractsPanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime?.getCurrentDate() ?? currentCareer.currentDate, morale: activePlayerMorale, messages: activeContractNegotiations?.getMessages() ?? [] })
+        ? renderCareerContractsPanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime?.getCurrentDate() ?? currentCareer.currentDate, morale: activePlayerMorale, messages: [] })
         : "";
+      const inboxPanel = currentCareer && activeCareerInbox ? renderCareerInboxPanel({ inbox: activeCareerInbox, archived: view === "career-area-inbox-archived" }) : "";
+      const managerMorale = currentCareer && activeManagerMorale ? activeManagerMorale.getProfile() : null;
+      const financeSummary = currentCareer && activeCareerFinance ? activeCareerFinance.getSummary() : null;
       const squadAreaMenu = `
         <section class="career-menu-grid squad-subarea-grid" aria-label="Áreas do Meu Elenco">
           <button class="career-menu-card" type="button" data-route="career-area-squad-plantel"><span>♟</span><strong>PLANTEL</strong><small>Jogadores, posições, fichas e categorias</small></button>
@@ -462,7 +480,7 @@ export const careerModule = {
         </section>`}
         ${currentCareer ? `
           <section class="career-identity">
-            <div class="career-identity-mark">M</div>
+            <div class="career-identity-mark">${renderClubCrest(currentCareer.clubId, { className: "career-identity-crest" })}</div>
             <div class="career-identity-copy">
               <p class="eyebrow">SUA CARREIRA • TEMPORADA 2027</p>
               <h1>${escapeHtml(selectedClub?.name ?? "Clube não encontrado")}</h1>
@@ -510,9 +528,9 @@ export const careerModule = {
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
               ${view === "career-area-squad" ? squadAreaMenu : ""}
               ${view === "career-area-squad-plantel" ? squadPanel : ""}
-              ${view === "career-area-squad-contracts" ? contractsPanel : ""}
+              ${view === "career-area-squad-contracts" ? contractsPanel : ""}\n              ${view === "career-area-inbox" || view === "career-area-inbox-archived" ? inboxPanel : ""}
               ${squadAreaPlaceholders[view] ? `<section class="season-panel squad-subarea-panel"><p class="eyebrow">MEU ELENCO</p><h3>${squadAreaPlaceholders[view][0]}</h3><p class="career-muted">${squadAreaPlaceholders[view][1]}</p><p class="career-muted">Esta opção já possui uma tela própria na navegação; seus recursos serão implementados em uma próxima etapa.</p></section>` : ""}
-              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-inbox", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
+              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
           `}
         ` : `
