@@ -1,3 +1,8 @@
+## [0.64.2] — 2026-12-22
+
+### Corrigido
+- Corrige o fechamento da expressão condicional da tela de calendário, que causava erro de sintaxe e impedia a inicialização do aplicativo.
+
 ## [0.64.1] — 2026-12-22
 
 ### Corrigido
