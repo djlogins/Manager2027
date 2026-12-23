@@ -86,7 +86,16 @@ test("intensidade intensa acelera o progresso técnico e descanso não treina",(
  assert.equal(base.playerMarketState.players[0].player.trainingIntensity,undefined);
 });
 
-test("intensidades oferecem recuperação e desgaste progressivos",()=>{\n const base=career({physicalCondition:60});\n const after=(intensity)=>processCareerDevelopment(setPlayerTrainingIntensity(base,"player-1",intensity).career,{fromDate:"2027-01-01",toDate:"2027-01-08"}).career.playerMarketState.players[0].player.physicalCondition;\n assert.equal(after("intense"),55.1);\n assert.equal(after("moderate"),61.4);\n assert.equal(after("light"),67);\n assert.equal(after("rest"),81);\n});\n\ntest("descanso recupera condição e treino intenso gera desgaste diário",()=>{
+test("intensidades oferecem recuperação e desgaste progressivos",()=>{
+ const base=career({physicalCondition:60});
+ const after=(intensity)=>processCareerDevelopment(setPlayerTrainingIntensity(base,"player-1",intensity).career,{fromDate:"2027-01-01",toDate:"2027-01-08"}).career.playerMarketState.players[0].player.physicalCondition;
+ assert.equal(after("intense"),55.1);
+ assert.equal(after("moderate"),61.4);
+ assert.equal(after("light"),67);
+ assert.equal(after("rest"),81);
+});
+
+test("descanso recupera condição e treino intenso gera desgaste diário",()=>{
  const original=career({physicalCondition:60,trainingIntensity:"rest"});
  const rested=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-01-08"}).career.playerMarketState.players[0].player;
  const intenseCareer=setPlayerTrainingIntensity(original,"player-1","intense").career;
