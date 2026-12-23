@@ -1,5 +1,6 @@
 import { generatePlayerAttributes } from "../../core/player-attributes.js";
 
+const INTENSITY_LABELS = Object.freeze({ intense:"Intenso", moderate:"Moderado", light:"Leve", rest:"Descanso" });
 const FOCUS_LABELS = Object.freeze({
   balanced: "Equilibrado", pace: "Ritmo", shooting: "Finalização", passing: "Passe",
   dribbling: "Drible", defending: "Defesa", physical: "Físico", goalkeeper: "Goleiro"
@@ -42,6 +43,8 @@ export function renderCareerTrainingPanel({ career, engine, getClubName = id => 
     const currentOverall = overall ?? (generated.ok ? generated.overall : null);
     const gap = currentOverall !== null && potential !== null ? Math.max(0,potential-currentOverall) : null;
     const status = gap === null ? "Potencial não informado" : gap === 0 ? "Potencial atual atingido" : `Pode evoluir até ${gap} ponto(s) de geral`;
+    const condition = Number.isFinite(Number(player.physicalCondition)) ? Math.max(0,Math.min(100,Number(player.physicalCondition))) : 100;
+    const intensity = Object.hasOwn(INTENSITY_LABELS,player.trainingIntensity) ? player.trainingIntensity : "moderate";
     return `<article class="training-player-row">
       <div class="training-player-main">
         <div class="training-player-identity"><strong>${esc(player.name || player.fullName || "Jogador")}</strong><small>${esc(POSITIONS[player.position] || "Posição em avaliação")}${Number.isInteger(player.age) ? ` • ${player.age} anos` : ""}</small></div>
@@ -55,10 +58,10 @@ export function renderCareerTrainingPanel({ career, engine, getClubName = id => 
     </article>`;
   }).join("");
   return `<section class="career-training-panel" aria-label="Centro de treinamento">
-    <section class="training-intro-card"><p class="eyebrow">CENTRO DE TREINAMENTO • ${esc(getClubName(career.clubId))}</p><h3>Planos individuais</h3><p>Defina o que cada atleta deve desenvolver. O foco escolhido é aplicado semanalmente quando você avança o calendário da carreira.</p><p class="training-processing-note">${esc(summary)}</p></section>
+    <section class="training-intro-card"><p class="eyebrow">CENTRO DE TREINAMENTO • ${esc(getClubName(career.clubId))}</p><h3>Planos individuais</h3><p>Defina o foco técnico e a intensidade de cada atleta. O treino intenso acelera a evolução, mas desgasta; descanso recupera sem estimular atributos.</p><p class="training-processing-note">${esc(summary)}</p></section>
     <div class="training-summary-grid"><article><strong>${roster.length}</strong><small>ATLETAS NO ELENCO</small></article><article><strong>${focused}</strong><small>COM FOCO ESPECÍFICO</small></article><article><strong>${atPotential}</strong><small>NO POTENCIAL ATUAL</small></article></div>
     <div class="training-list-heading"><h4>Jogadores e seus planos</h4><small>${roster.length} atleta(s)</small></div>
     <div class="training-player-list">${rows || '<p class="career-muted">Nenhum atleta disponível para treinamento neste elenco.</p>'}</div>
-    <p class="training-disclaimer">Nesta etapa, o sistema controla foco e evolução técnica semanal. Carga física, descanso, recuperação e influência dos minutos e das notas das partidas serão conectados em etapas seguintes. Alterações valem somente para esta carreira.</p>
+    <p class="training-disclaimer">A condição física é independente do overall e dos atributos permanentes. Os minutos disputados reduzem a condição ao fim da partida; a recuperação e a carga de treino são processadas ao avançar o calendário. Dados valem somente para esta carreira.</p>
   </section>`;
 }
