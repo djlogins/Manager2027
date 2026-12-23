@@ -16,15 +16,17 @@ function heading(step, competition, clubNameValue) {
   ];
   return '<div class="post-match-heading"><p class="eyebrow">PÓS-JOGO • '+esc(competition?.shortName ?? competition?.name ?? "COMPETIÇÃO")+'</p><h3 id="post-match-title">'+titles[step]+'</h3><p>'+esc(descriptions[step])+'</p><p>'+esc(clubNameValue)+' • Temporada 2027</p></div><div class="post-match-step"><span>ETAPA '+(step+1)+' DE 4</span><strong>'+Math.round((step+1)*25)+'%</strong></div>';
 }
-function scoreBlock(match, result, resolver) {
-  return '<div class="post-match-score"><span>'+resolveName(match.home,resolver)+'</span><strong>'+Number(result.homeGoals ?? 0)+' x '+Number(result.awayGoals ?? 0)+'</strong><span>'+resolveName(match.away,resolver)+'</span></div>';
+function scoreBlock(match, result, resolver, crestResolver) {
+  const homeCrest = crestResolver?.(match.home) ?? "";
+  const awayCrest = crestResolver?.(match.away) ?? "";
+  return '<div class="post-match-score"><div class="post-match-score-team">'+homeCrest+'<span>'+resolveName(match.home,resolver)+'</span></div><strong>'+Number(result.homeGoals ?? 0)+' x '+Number(result.awayGoals ?? 0)+'</strong><div class="post-match-score-team">'+awayCrest+'<span>'+resolveName(match.away,resolver)+'</span></div></div>';
 }
 function eventRows(result) {
   const highlights = Array.isArray(result.simulation?.matchHighlights) ? result.simulation.matchHighlights : [];
   const source = highlights.length ? highlights : (result.simulation?.events ?? []);
   const events = source.filter(item => ["goal","penalty-goal","yellow-card","red-card","gol","cartao-amarelo","cartao-vermelho"].includes(item.type));
   if (!events.length) return '<p class="post-match-muted">Nenhum gol ou cartão foi registrado nesta partida.</p>';
-  return '<ul class="post-match-events">'+events.map(item => '<li><strong>'+esc(item.minute ?? "—")+"' </strong><span>"+esc(item.description ?? item.playerName ?? "Acontecimento registrado")+(item.teamName ? " • "+esc(item.teamName) : "")+'</span></li>').join("")+'</ul>';
+  return '<ul class="post-match-events">'+events.map(item => '<li><strong>'+esc(item.minute ?? "—")+"' </strong><span>"+esc(item.description ?? item.playerName ?? "Acontecimento registrado")+(item.teamName ? " • "+esc(item.teamName) : "")+((item.type==="goal"||item.type==="penalty-goal"||item.type==="gol")&&item.playerName ? " • Autor: "+esc(item.playerName) : "")+'</span></li>').join("")+'</ul>';
 }
 function stat(label, home, away) {
   return '<div class="post-match-stat"><span>'+label+'</span><strong>'+Number(home ?? 0)+' x '+Number(away ?? 0)+'</strong></div>';
@@ -40,9 +42,9 @@ function playerRatingsSection(result) {
   return '<div class="post-match-section"><h4>NOTAS INDIVIDUAIS</h4><p class="post-match-muted">Avaliação calculada pelos acontecimentos registrados e pelo desempenho de cada atleta em campo. Reservas que não entraram não recebem nota.</p></div>'+groups;
 }
 
-function reportScreen(match, result, resolver) {
+function reportScreen(match, result, resolver, crestResolver) {
   const stats = result.simulation?.stats ?? {};
-  return scoreBlock(match,result,resolver)
+  return scoreBlock(match,result,resolver,crestResolver)
     +'<div class="post-match-section"><h4>ESTATÍSTICAS DA PARTIDA</h4><div class="post-match-stats">'
     +stat("Finalizações",stats.homeShots,stats.awayShots)
     +stat("No alvo",stats.homeShotsOnTarget,stats.awayShotsOnTarget)
@@ -84,11 +86,11 @@ function playersScreen(players) {
 function processingScreen() {
   return '<div class="post-match-section"><p class="post-match-progress-value" data-post-match-progress-value>0%</p><div class="post-match-progress"><span data-post-match-progress-fill></span></div><p class="post-match-muted" data-post-match-progress-status>Aguardando confirmação do processamento.</p><ul class="post-match-task-list"><li data-post-match-task="1">Conferir o resultado salvo</li><li data-post-match-task="2">Recalcular calendário e classificação</li><li data-post-match-task="3">Consultar o elenco sem alterar atributos</li><li data-post-match-task="4">Confirmar e salvar o processamento</li></ul><p class="post-match-error" data-post-match-processing-error hidden>O processamento não foi concluído. Você pode tentar novamente.</p><div class="post-match-actions"><button type="button" class="primary-button" data-process-post-match>PROCESSAR E CONCLUIR</button></div></div>';
 }
-export function renderPostMatchScreen({ step=0, match, result, career, competition, season, players=[], clubName: managedClubName="", getClubName }) {
+export function renderPostMatchScreen({ step=0, match, result, career, competition, season, players=[], clubName: managedClubName="", getClubName, getClubCrest }) {
   const current = Math.max(0,Math.min(3,Number(step)||0));
   const top = heading(current,competition,managedClubName);
   let body = "";
-  if (current===0) body = reportScreen(match,result,getClubName);
+  if (current===0) body = reportScreen(match,result,getClubName,getClubCrest);
   if (current===1) body = roundScreen(match,season,career,getClubName);
   if (current===2) body = playersScreen(players);
   if (current===3) body = processingScreen();
