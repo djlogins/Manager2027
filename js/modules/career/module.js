@@ -1084,6 +1084,31 @@ root.addEventListener("submit", event => {
         const moraleResult = activePlayerMorale?.recordMatch({ matchId, date: savedResult.date ?? postMatchFlow.match.date, players: participation });
         if (moraleResult && !moraleResult.ok) throw new Error("Não foi possível atualizar a moral dos atletas.");
         if (moraleResult?.career) career = moraleResult.career;
+        const managerOutcome = teamOutcome;
+        const managerMoraleResult = activeManagerMorale?.recordMatch({
+          matchId,
+          date: savedResult.date ?? postMatchFlow.match.date,
+          outcome: managerOutcome,
+          competition: competition?.shortName ?? competition?.name ?? "Competição"
+        });
+        if (managerMoraleResult && !managerMoraleResult.ok) throw new Error("Não foi possível atualizar a confiança da diretoria e da torcida.");
+        if (managerMoraleResult?.dismissed) {
+          activeCareerInbox?.addMessage({
+            id: "manager-dismissal-" + matchId,
+            source: "board",
+            sender: "Diretoria",
+            title: "Você foi demitido",
+            body: "A diretoria decidiu encerrar seu vínculo após uma sequência de resultados e perda de confiança. A carreira será encerrada para este treinador."
+          });
+        } else if (managerMoraleResult?.warning) {
+          activeCareerInbox?.addMessage({
+            id: "manager-warning-" + matchId,
+            source: "board",
+            sender: "Diretoria",
+            title: "A diretoria está insatisfeita",
+            body: "A confiança da diretoria está baixa. Os próximos resultados serão decisivos para a continuidade do trabalho."
+          });
+        }
         updatePostMatchProgress(75, "Participação e desempenho individual refletidos na moral dos atletas.");
         await waitForPaint();
 
@@ -1171,6 +1196,49 @@ root.addEventListener("submit", event => {
     });
 
     root.addEventListener("click", event => {
+      const inboxOpen = event.target.closest("[data-inbox-open]");
+      if (inboxOpen && activeCareerInbox) {
+        const id = inboxOpen.dataset.inboxOpen;
+        const card = inboxOpen.closest("[data-inbox-message]");
+        const body = card?.querySelector(".career-inbox-body");
+        const expanded = inboxOpen.getAttribute("aria-expanded") === "true";
+        if (body) body.hidden = expanded;
+        inboxOpen.setAttribute("aria-expanded", String(!expanded));
+        if (!expanded) {
+          activeCareerInbox.markRead(id);
+          card?.classList.remove("is-unread");
+          card?.querySelector("[data-inbox-read]")?.remove();
+          const count = activeCareerInbox.getUnreadCount();
+          const badge = root.querySelector(".career-inbox-shortcut b");
+          if (badge) badge.textContent = String(count);
+          const summary = root.querySelector(".career-inbox-summary strong");
+          if (summary) summary.textContent = String(count);
+        }
+        return;
+      }
+      const inboxRead = event.target.closest("[data-inbox-read]");
+      if (inboxRead && activeCareerInbox) {
+        activeCareerInbox.markRead(inboxRead.dataset.inboxRead);
+        render(currentView);
+        return;
+      }
+      const inboxArchive = event.target.closest("[data-inbox-archive]");
+      if (inboxArchive && activeCareerInbox) {
+        activeCareerInbox.archive(inboxArchive.dataset.inboxArchive);
+        render(currentView);
+        return;
+      }
+      const inboxRestore = event.target.closest("[data-inbox-restore]");
+      if (inboxRestore && activeCareerInbox) {
+        activeCareerInbox.restore(inboxRestore.dataset.inboxRestore);
+        render(currentView);
+        return;
+      }
+      const inboxFolder = event.target.closest("[data-inbox-folder]");
+      if (inboxFolder) {
+        render(inboxFolder.dataset.inboxFolder === "archive" ? "career-area-inbox-archived" : "career-area-inbox");
+        return;
+      }
       if (event.target.closest("[data-squad-profile-close]") || event.target.matches("[data-squad-profile-backdrop]")) { root.querySelector("[data-squad-profile-container]")?.replaceChildren(); return; }
       const relatedToggle = event.target.closest("[data-squad-related-toggle]");
       if (relatedToggle) {
