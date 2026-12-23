@@ -1,3 +1,10 @@
+## [0.64.3] — 2026-12-23
+
+### Corrigido
+- A escalação pré-jogo agora preserva as escolhas de titulares após trocas de posição e substituições por reservas, mesmo quando os jogadores atuam fora da posição natural.
+- Mantidas as validações de disponibilidade, duplicidade e quantidade de titulares.
+- Adicionados testes de regressão para trocas entre posições diferentes e substituições por reservas.
+
 ## [0.64.2] — 2026-12-22
 
 ### Corrigido
