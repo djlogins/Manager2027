@@ -5,6 +5,7 @@ import { createMatchEngine } from "../js/core/match-engine.js";
 import { playerMarketEngine } from "../js/data/rosters/index.js";
 import { createMatchPreparation } from "../js/core/match-preparation.js";
 import { renderPostMatchScreen } from "../js/modules/career/post-match-view.js";
+import { generatePlayerAttributes } from "../js/core/player-attributes.js";
 
 const match = { id: "teste-1", home: "vasco", away: "flamengo", phase: "taça-guanabara" };
 
@@ -123,4 +124,25 @@ test("identifica, persiste e exibe os jogadores que recebem cartões em partidas
   assert.ok(html.includes(card.playerName),"o relatório deve exibir "+card.playerName);
   assert.ok(html.includes(card.type==="cartao-amarelo"?"Advertido:":"Expulso:"),"o relatório deve identificar o tipo de advertência");
  }
+});
+
+
+test("atributos individuais de finalização e goleiro influenciam a simulação de 90 minutos", () => {
+  const keeper = { id: "keeper", name: "Goleiro", position: "GOL", overall: 70 };
+  const generatedKeeper = generatePlayerAttributes(keeper);
+  keeper.attributes = generatedKeeper.attributes;
+  let lowGoals = 0, highGoals = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const makeStriker = (id, finishing) => {
+      const player = { id, name: id, position: "ATA", overall: 70 };
+      const generated = generatePlayerAttributes(player);
+      player.attributes = { ...generated.attributes, finishing, attackingPosition: finishing, shotPower: finishing, longShots: finishing };
+      return player;
+    };
+    const low = simulateMatch({ match: { ...match, id: "low-" + seed }, homePlayers: [makeStriker("low", 35)], awayPlayers: [keeper], seed: "attributes-" + seed });
+    const high = simulateMatch({ match: { ...match, id: "high-" + seed }, homePlayers: [makeStriker("high", 95)], awayPlayers: [keeper], seed: "attributes-" + seed });
+    lowGoals += low.homeGoals;
+    highGoals += high.homeGoals;
+  }
+  assert.ok(highGoals > lowGoals, "melhor finalização deve aumentar os gols na amostra");
 });
