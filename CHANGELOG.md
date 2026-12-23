@@ -1,4 +1,4 @@
-## [0.72.1] — Notas individuais na simulação rápida
+## [0.73.0] — Rebalanceamento de desgaste e recuperação física\n\n### Ajustado\n- Desgaste por partida de 90 minutos reduzido de aproximadamente 16,2 para 12,2 pontos de condição.\n- Recuperação diária ajustada por intensidade: intenso -0,7; moderado +0,2; leve +1,0; descanso +3,0 pontos.\n- Limites de condição física e evolução técnica por intensidade preservados.\n- Versão, histórico, testes e cache do Service Worker sincronizados.\n\n## [0.72.1] — Notas individuais na simulação rápida
 
 ### Corrigido
 - A simulação rápida agora inicializa a nota dos titulares em 6,0 e calcula alterações conforme gols, finalizações para fora, defesas e cartões registrados.
