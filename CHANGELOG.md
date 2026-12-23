@@ -1,4 +1,4 @@
-## [0.64.6] — 2026-12-22
+## [0.65.0] — 2026-12-23\n\n### Adicionado\n- Modelo de atributos de jogadores inspirado na estrutura do EAFC, com subatributos individuais de linha e goleiros em escala de 1 a 99.\n- Geração determinística por jogador e posição, com origem da estimativa identificada, compatibilidade com as seis notas agregadas antigas e potencial separado.\n- Fórmulas posicionais de overall e testes de geração para atletas reais dos elencos cadastrados.\n- Esta entrega estabelece a fundação; a aplicação automática às carreiras e a influência no motor de partidas serão integradas nas próximas etapas.\n\n## [0.64.6] — 2026-12-22
 
 ### Corrigido
 - Simulação rápida passa a associar cada cartão amarelo ou vermelho a um atleta real do elenco da própria equipe, respeitando a escalação confirmada quando disponível.
