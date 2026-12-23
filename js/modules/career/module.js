@@ -494,7 +494,7 @@ export const careerModule = {
               </div>
             </div>
           </section>
-          ${view === "career-live-match" ? (activeLiveMatchEngine && activeLiveMatchData ? renderLiveMatchScreen({ ...activeLiveMatchData, engine: activeLiveMatchEngine }) : `<section class="season-panel"><p class="career-muted">Não há partida ao vivo ativa.</p><button type="button" class="secondary-button" data-route="career-match">Voltar</button></section>`) : view === "career-match" ? matchViewHtml : view === "dashboard" || view === "active" ? `
+          ${managerMorale?.dismissed ? `<section class="season-panel manager-dismissed-panel"><p class="eyebrow">DECISÃO DA DIRETORIA</p><h2>Você foi demitido</h2><p>A diretoria encerrou seu vínculo após a perda persistente de confiança. Os resultados e o histórico desta carreira foram preservados.</p><button type="button" class="primary-button" data-dismissed-open-inbox>Abrir mensagem da diretoria</button></section>` : (view === "career-live-match" ? (activeLiveMatchEngine && activeLiveMatchData ? renderLiveMatchScreen({ ...activeLiveMatchData, engine: activeLiveMatchEngine }) : `<section class="season-panel"><p class="career-muted">Não há partida ao vivo ativa.</p><button type="button" class="secondary-button" data-route="career-match">Voltar</button></section>`) : view === "career-match" ? matchViewHtml : view === "dashboard" || view === "active" ? `
             <section class="career-dashboard-intro">
               <p class="eyebrow">PAINEL DO CLUBE</p>
               <h2>O que vamos fazer hoje?</h2>
@@ -539,7 +539,7 @@ export const careerModule = {
               ${squadAreaPlaceholders[view] ? `<section class="season-panel squad-subarea-panel"><p class="eyebrow">MEU ELENCO</p><h3>${squadAreaPlaceholders[view][0]}</h3><p class="career-muted">${squadAreaPlaceholders[view][1]}</p><p class="career-muted">Esta opção já possui uma tela própria na navegação; seus recursos serão implementados em uma próxima etapa.</p></section>` : ""}
               ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
-          `}
+          `)}
         ` : `
           <section class="system-panel" id="career-creation-panel">
             <div class="section-heading"><p class="eyebrow">NOVA JORNADA</p><h2>Configurar carreira</h2></div>
@@ -1103,6 +1103,7 @@ root.addEventListener("submit", event => {
         if (managerMoraleResult?.dismissed) {
           const dismissalMessage = activeCareerInbox?.addMessage({
             id: "manager-dismissal-" + matchId,
+            date: savedResult.date ?? postMatchFlow.match.date,
             source: "board",
             sender: "Diretoria",
             title: "Você foi demitido",
@@ -1112,6 +1113,7 @@ root.addEventListener("submit", event => {
         } else if (managerMoraleResult?.warning) {
           const warningMessage = activeCareerInbox?.addMessage({
             id: "manager-warning-" + matchId,
+            date: savedResult.date ?? postMatchFlow.match.date,
             source: "board",
             sender: "Diretoria",
             title: "A diretoria está insatisfeita",
@@ -1206,6 +1208,7 @@ root.addEventListener("submit", event => {
     });
 
     root.addEventListener("click", event => {
+      if (event.target.closest("[data-dismissed-open-inbox]")) { render("career-area-inbox"); return; }
       const inboxOpen = event.target.closest("[data-inbox-open]");
       if (inboxOpen && activeCareerInbox) {
         const id = inboxOpen.dataset.inboxOpen;
