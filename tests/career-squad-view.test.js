@@ -35,11 +35,11 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
   assert.match(career, /data-squad-player-id/);
 });
 
-test("versão 0.64.3 e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.64.3");
-  assert.match(html, /0\.63\.0/);
-  assert.match(app, /0\.63\.0/);
-  assert.match(sw, /CACHE_PREFIX.*v131/);
+test("versão do pacote, interface e cache do aplicativo estão sincronizados", () => {
+  assert.equal(pkg.version, "0.64.5");
+  assert.ok(html.includes(pkg.version));
+  assert.ok(app.includes(pkg.version));
+  assert.match(sw, /CACHE_PREFIX.*v133/);
   assert.match(sw, /squad-view\.js/);
 });
 
