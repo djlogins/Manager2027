@@ -88,31 +88,11 @@ function makeGoalkeeper(player,base){
  return Object.fromEntries(GK.map(key=>[key,valid(source[key])?source[key]:Math.round(clamp(base+GK_PROFILE[key]+variation(player.id??player.name??"gk",key)))]));
 }
 function calibrate(position,attributes,target){
- const keys=position==="GOL"?GK:OUT;
- for(let step=0;step<600;step++){
+ for(let pass=0;pass<3;pass++){
   const current=calculateOverall(position,attributes);
   if(current===null||current===target)break;
-  const direction=target>current?1:-1;
-  const currentDistance=Math.abs(target-current);
-  let chosen=null,bestDistance=currentDistance;
-  // Primeiro escolhe uma alteração que aproxime o overall do alvo.
-  for(const key of keys){
-   if((direction>0&&attributes[key]>=99)||(direction<0&&attributes[key]<=1))continue;
-   const candidate={...attributes,[key]:attributes[key]+direction};
-   const distance=Math.abs(target-calculateOverall(position,candidate));
-   if(distance<bestDistance){chosen=key;bestDistance=distance;if(distance===0)break;}
-  }
-  // Se o arredondamento criou um patamar, avança um ponto sem mudar o overall
-  // para alcançar o próximo limiar, sem nunca piorar a distância atual.
-  if(chosen===null){
-   for(const key of keys){
-    if((direction>0&&attributes[key]>=99)||(direction<0&&attributes[key]<=1))continue;
-    const candidate={...attributes,[key]:attributes[key]+direction};
-    if(calculateOverall(position,candidate)===current){chosen=key;break;}
-   }
-  }
-  if(chosen===null)break;
-  attributes[chosen]+=direction;
+  const delta=target-current,keys=position==="GOL"?GK:OUT;
+  for(const key of keys)attributes[key]=Math.round(clamp(attributes[key]+delta));
  }
  return attributes;
 }
@@ -128,8 +108,13 @@ export function generatePlayerAttributes(player={},options={}){
  const attributes=position==="GOL"?makeGoalkeeper(player,base.value):makeOutfield(player,position,base.value);
  // Notas granulares fornecidas pelo cadastro são dados explícitos: nunca as alteramos
  // para forçar o overall legado. A calibração fica restrita a perfis gerados/legados.
+ const source=player.attributes??{};
  const detailedKeys=position==="GOL"?GK:OUT;
- const hasProvidedDetailedRatings=detailedKeys.some(key=>valid(player.attributes?.[key]));
+ // "dribbling" também é o nome de uma nota agregada antiga; quando os seis
+ // grupos legados existem, essa chave isolada não deve ser confundida com subatributo.
+ const hasLegacyGroupRatings=position!=="GOL"&&Object.keys(GROUPS).every(group=>valid(source[group]));
+ const hasUnambiguousDetailedRatings=detailedKeys.some(key=>key!=="dribbling"&&valid(source[key]));
+ const hasProvidedDetailedRatings=hasUnambiguousDetailedRatings||(!hasLegacyGroupRatings&&valid(source.dribbling));
  if(!hasProvidedDetailedRatings)calibrate(position,attributes,base.value);
  const overall=calculateOverall(position,attributes),potentialProvided=valid(player.potential);
  return{ok:true,playerId:player.id??null,position,overall,potential:potentialProvided?player.potential:estimatePotential(overall,player.age),potentialEstimated:!potentialProvided,baseOverallSource:base.source,attributes,attributeGroups:position==="GOL"?null:averages(attributes),ratingModel:"Manager2027-EAFC-inspired-1.0"};
