@@ -86,7 +86,7 @@ test("intensidade intensa acelera o progresso técnico e descanso não treina",(
  assert.equal(base.playerMarketState.players[0].player.trainingIntensity,undefined);
 });
 
-test("descanso recupera condição e treino intenso gera desgaste diário",()=>{
+test("intensidades oferecem recuperação e desgaste progressivos",()=>{\n const base=career({physicalCondition:60});\n const after=(intensity)=>processCareerDevelopment(setPlayerTrainingIntensity(base,"player-1",intensity).career,{fromDate:"2027-01-01",toDate:"2027-01-08"}).career.playerMarketState.players[0].player.physicalCondition;\n assert.equal(after("intense"),55.1);\n assert.equal(after("moderate"),61.4);\n assert.equal(after("light"),67);\n assert.equal(after("rest"),81);\n});\n\ntest("descanso recupera condição e treino intenso gera desgaste diário",()=>{
  const original=career({physicalCondition:60,trainingIntensity:"rest"});
  const rested=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-01-08"}).career.playerMarketState.players[0].player;
  const intenseCareer=setPlayerTrainingIntensity(original,"player-1","intense").career;
@@ -105,7 +105,7 @@ test("minutos disputados aplicam desgaste somente ao atleta do clube e não ao r
   {id:"opponent",teamId:"other",minutesPlayed:90}
  ],"match-1","2027-01-10T12:00:00.000Z");
  const player=updated.playerMarketState.players[0].player;
- assert.equal(player.physicalCondition,83.8);
+ assert.equal(player.physicalCondition,87.9);
  assert.equal(player.lastMatchFatigue.minutesPlayed,90);
  assert.equal(original.playerMarketState.players[0].player.physicalCondition,100);
 });
