@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createLiveMatch, LIVE_MATCH_FIELD } from "../js/core/match-live-engine.js";
+import { generatePlayerAttributes } from "../js/core/player-attributes.js";
 
 const positions = ["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD"];
 function squad(prefix, overall = 70) {
@@ -569,4 +570,38 @@ test("expulsão retira o atleta do campo sem contabilizar substituição", () =>
     verified = true;
   }
   assert.ok(verified, "a amostra determinística deve produzir uma expulsão");
+});
+
+
+function ratedSquad(prefix, finishing, keeperReflexes = 60) {
+  return positions.map((position, index) => {
+    const player = { id: prefix + "-" + index, name: prefix + " Jogador " + index, position, overall: 70, shirtNumber: index + 1 };
+    const generated = generatePlayerAttributes(player);
+    if (generated.ok) {
+      const attributes = { ...generated.attributes };
+      if (position === "ATA") Object.assign(attributes, { finishing, attackingPosition: finishing, shotPower: finishing, longShots: finishing });
+      if (position === "GOL") Object.assign(attributes, { reflexes: keeperReflexes, diving: keeperReflexes, positioning: keeperReflexes, handling: keeperReflexes });
+      player.attributes = attributes;
+    }
+    return player;
+  });
+}
+
+test("atributos de finalização e goleiro alteram as chances no motor ao vivo", () => {
+  let lowAttackGoals = 0, highAttackGoals = 0, lowKeeperConceded = 0, highKeeperConceded = 0;
+  for (let seed = 1; seed <= 36; seed++) {
+    const opponent = ratedSquad("op" + seed, 60, 60);
+    const low = createLiveMatch({ match: { id: "attr-low-" + seed }, homeTeam: { id: "home", players: ratedSquad("low" + seed, 35, 60) }, awayTeam: { id: "away", players: opponent }, seed });
+    const high = createLiveMatch({ match: { id: "attr-high-" + seed }, homeTeam: { id: "home", players: ratedSquad("high" + seed, 95, 60) }, awayTeam: { id: "away", players: opponent }, seed });
+    const lowState = finishMatch(low), highState = finishMatch(high);
+    lowAttackGoals += lowState.score.home;
+    highAttackGoals += highState.score.home;
+
+    const weakKeeper = createLiveMatch({ match: { id: "keeper-low-" + seed }, homeTeam: { id: "home", players: ratedSquad("att" + seed, 85, 60) }, awayTeam: { id: "away", players: ratedSquad("weak" + seed, 60, 35) }, seed });
+    const strongKeeper = createLiveMatch({ match: { id: "keeper-high-" + seed }, homeTeam: { id: "home", players: ratedSquad("att" + seed, 85, 60) }, awayTeam: { id: "away", players: ratedSquad("strong" + seed, 60, 95) }, seed });
+    lowKeeperConceded += finishMatch(weakKeeper).score.home;
+    highKeeperConceded += finishMatch(strongKeeper).score.home;
+  }
+  assert.ok(highAttackGoals > lowAttackGoals, "atacantes com finalização superior devem marcar mais na amostra");
+  assert.ok(highKeeperConceded < lowKeeperConceded, "goleiros com atributos superiores devem sofrer menos gols na amostra");
 });
