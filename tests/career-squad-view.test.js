@@ -36,10 +36,10 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 });
 
 test("versão do pacote, interface e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.71.1");
+  assert.equal(pkg.version, "0.72.0");
   assert.ok(html.includes(pkg.version));
   assert.ok(app.includes(pkg.version));
-  assert.match(sw, /CACHE_NAME.*v142/);
+  assert.match(sw, /CACHE_NAME.*v143/);
   assert.match(sw, /squad-view\.js/);
 });
 
@@ -117,4 +117,9 @@ test("ficha do jogador permite escolher foco individual de treinamento",()=>{
  assert.match(profile,/data-player-development-focus="training-test"/);
  assert.match(profile,/Foco de treinamento/);
  assert.match(profile,/value="shooting" selected/);
+});
+
+
+test("simulação rápida aplica o desgaste aos minutos dos titulares", () => {
+  assert.match(career, /applyMatchFatigue\(careerSnapshot, simulated\.simulation\.playerRatings/);
 });
