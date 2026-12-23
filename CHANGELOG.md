@@ -1,3 +1,12 @@
+## [0.64.0] — 2026-12-22
+
+### Adicionado
+- Relatório pós-jogo exibe escudos oficiais dos clubes e identifica o autor do gol quando o motor registra o jogador.
+- Cabeçalho da carreira exibe escudo do clube, caixa, indicadores de confiança da diretoria, torcida e elenco, além do atalho de mensagens com contador de não lidas.
+- Central de mensagens reúne avisos contratuais e mensagens da carreira, com leitura, arquivamento e restauração.
+- Sistema inicial de confiança do manager reage aos resultados; sequência persistente de derrotas pode levar à demissão e ao encerramento da carreira.
+- Novos módulos e testes incluídos no cache offline.
+
 ## [0.63.0] — 2026-12-22
 
 ### Adicionado
