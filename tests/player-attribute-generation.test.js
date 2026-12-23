@@ -52,6 +52,23 @@ test("estima jogadores sem overall e potencial com origem explicitada",()=>{
  assert.equal(generated.potentialEstimated,true);assert.ok(generated.potential>generated.overall);
 });
 
+
+test("preserva atributos granulares já cadastrados sem recalibrá-los",()=>{
+ const goalkeeper={id:"gk-manual",position:"GOL",age:28,overall:70,attributes:{diving:88,handling:84,kicking:72,reflexes:90,speed:55,positioning:86}};
+ const generatedKeeper=generatePlayerAttributes(goalkeeper);
+ for(const [key,value] of Object.entries(goalkeeper.attributes))assert.equal(generatedKeeper.attributes[key],value);
+ const outfielder={id:"outfield-manual",position:"ZAG",age:25,overall:70,attributes:{acceleration:71,sprintSpeed:73,finishing:35,defensiveAwareness:86}};
+ const generatedOutfielder=generatePlayerAttributes(outfielder);
+ for(const [key,value] of Object.entries(outfielder.attributes))assert.equal(generatedOutfielder.attributes[key],value);
+});
+
+test("normaliza códigos alternativos comuns de posição",()=>{
+ assert.equal(generatePlayerAttributes({id:"alias-cb",position:"CB",overall:70}).position,"ZAG");
+ assert.equal(generatePlayerAttributes({id:"alias-cdm",position:"MCD",overall:70}).position,"VOL");
+ assert.equal(generatePlayerAttributes({id:"alias-cam",position:"MCO",overall:70}).position,"MEI");
+ assert.equal(generatePlayerAttributes({id:"alias-rw",position:"RW",overall:70}).position,"PD");
+});
+
 test("todos os atletas cadastrados em posições reconhecidas recebem ficha válida",()=>{
  const supported=new Set(getAttributeModel().positions);
  const players=playerMarketEngine.getAllPlayers().filter(player=>supported.has(player.position));
