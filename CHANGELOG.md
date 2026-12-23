@@ -1,3 +1,10 @@
+## [0.64.5] — 2026-12-23
+
+### Corrigido
+- Simulação de resultados garante um autor válido quando os IDs da escalação salva não correspondem aos atletas atuais do elenco; nesse caso, seleciona um jogador disponível do próprio clube.
+- Adicionado teste integrado com os elencos reais de Boavista e Nova Iguaçu, verificando autoria, persistência do evento e exibição no relatório pós-jogo.
+- Versão, cache offline e testes sincronizados.
+
 ## [0.64.4] — 2026-12-23
 
 ### Corrigido
