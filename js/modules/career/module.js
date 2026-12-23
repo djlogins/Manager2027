@@ -1089,27 +1089,30 @@ root.addEventListener("submit", event => {
           matchId,
           date: savedResult.date ?? postMatchFlow.match.date,
           outcome: managerOutcome,
-          competition: competition?.shortName ?? competition?.name ?? "Competição"
+          competition: getCompetitionById(career.competitionId)?.shortName ?? getCompetitionById(career.competitionId)?.name ?? "Competição"
         });
         if (managerMoraleResult && !managerMoraleResult.ok) throw new Error("Não foi possível atualizar a confiança da diretoria e da torcida.");
+        if (managerMoraleResult?.career) career = managerMoraleResult.career;
         if (managerMoraleResult?.dismissed) {
-          activeCareerInbox?.addMessage({
+          const dismissalMessage = activeCareerInbox?.addMessage({
             id: "manager-dismissal-" + matchId,
             source: "board",
             sender: "Diretoria",
             title: "Você foi demitido",
             body: "A diretoria decidiu encerrar seu vínculo após uma sequência de resultados e perda de confiança. A carreira será encerrada para este treinador."
           });
+          if (dismissalMessage?.career) career = dismissalMessage.career;
         } else if (managerMoraleResult?.warning) {
-          activeCareerInbox?.addMessage({
+          const warningMessage = activeCareerInbox?.addMessage({
             id: "manager-warning-" + matchId,
             source: "board",
             sender: "Diretoria",
             title: "A diretoria está insatisfeita",
             body: "A confiança da diretoria está baixa. Os próximos resultados serão decisivos para a continuidade do trabalho."
           });
+          if (warningMessage?.career) career = warningMessage.career;
         }
-        updatePostMatchProgress(75, "Participação e desempenho individual refletidos na moral dos atletas.");
+        updatePostMatchProgress(75, "Participação e desempenho individual refletidos na moral dos atletas e na confiança do manager.");
         await waitForPaint();
 
         const processedIds = Array.isArray(career.postMatchProcessedMatchIds) ? career.postMatchProcessedMatchIds : [];
