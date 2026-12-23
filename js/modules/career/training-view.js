@@ -54,6 +54,8 @@ export function renderCareerTrainingPanel({ career, engine, getClubName = id => 
         <label for="training-focus-${esc(player.id)}">Foco individual</label>
         <select id="training-focus-${esc(player.id)}" data-player-development-focus="${esc(player.id)}">${options.map(key=>`<option value="${key}"${key===focus?" selected":""}>${FOCUS_LABELS[key]}</option>`).join("")}</select>
       </div>
+      <div class="training-player-control"><label for="training-intensity-${esc(player.id)}">Intensidade</label><select id="training-intensity-${esc(player.id)}" data-player-training-intensity="${esc(player.id)}">${Object.entries(INTENSITY_LABELS).map(([key,label])=>`<option value="${key}"${key===intensity?" selected":""}>${label}</option>`).join("")}</select></div>
+      <div class="training-condition"><div><span>Condição física</span><strong>${Math.round(condition)}%</strong></div><div class="training-condition-track"><span style="width:${condition}%"></span></div></div>
       <small class="training-player-status">${esc(status)}</small>
     </article>`;
   }).join("");
