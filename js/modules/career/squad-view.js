@@ -1,4 +1,5 @@
 import { renderClubCrest } from "../../ui/club-crest.js";
+import { generatePlayerAttributes } from "../../core/player-attributes.js";
 
 const positions = {
   GOL: "Goleiros", ZAG: "Zagueiros", LE: "Laterais-esquerdos", LD: "Laterais-direitos",
@@ -14,7 +15,8 @@ const groups = [
 ];
 const categoryLabels = { professional: "Profissional", sub20: "Categorias de base", sub17: "Categorias de base" };
 const statusLabels = { confirmed: "Contrato confirmado", candidate: "Em avaliação", youth: "Formado na base", "loaned-out": "Emprestado" };
-const attributeLabels = { pace:"Velocidade",shooting:"Finalização",passing:"Passe",dribbling:"Drible",defending:"Defesa",physical:"Físico",diving:"Defesas",handling:"Manejo",kicking:"Reposição",reflexes:"Reflexos",speed:"Agilidade",positioning:"Posicionamento" };
+const attributeLabels = {pace:"Ritmo",shooting:"Finalização",passing:"Passe",dribbling:"Drible",defending:"Defesa",physical:"Físico",diving:"Mergulho",handling:"Manejo",kicking:"Reposição",reflexes:"Reflexos",speed:"Velocidade",positioning:"Posicionamento",acceleration:"Aceleração",sprintSpeed:"Velocidade",attackingPosition:"Posicionamento ofensivo",finishing:"Precisão nas finalizações",shotPower:"Força do chute",longShots:"Chutes de longe",volleys:"Voleios",penalties:"Pênaltis",headingAccuracy:"Precisão de cabeça",vision:"Visão",crossing:"Cruzamento",freeKickAccuracy:"Falta",shortPassing:"Passe curto",longPassing:"Passe longo",curve:"Efeito",agility:"Agilidade",balance:"Equilíbrio",reactions:"Reações",ballControl:"Controle de bola",composure:"Compostura",interceptions:"Interceptações",defensiveAwareness:"Consciência defensiva",standingTackle:"Desarme em pé",slidingTackle:"Carrinho",jumping:"Impulsão",stamina:"Fôlego",strength:"Força",aggression:"Agressividade"};
+const attributeGroups=[{title:"Ritmo",keys:["acceleration","sprintSpeed"]},{title:"Finalização",keys:["attackingPosition","finishing","shotPower","longShots","volleys","penalties","headingAccuracy"]},{title:"Passe",keys:["vision","crossing","freeKickAccuracy","shortPassing","longPassing","curve"]},{title:"Drible",keys:["agility","balance","reactions","ballControl","dribbling","composure"]},{title:"Defesa",keys:["interceptions","defensiveAwareness","standingTackle","slidingTackle"]},{title:"Físico",keys:["jumping","stamina","strength","aggression"]}];
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[char]);
 const number = value => Number.isInteger(value) ? value : "—";
 export function getRelatedRosterStatus(players = [], relatedIds = []) {
@@ -28,19 +30,19 @@ function portraitIndex(key) {
 }
 function renderProfile(player, clubName) {
   const goalkeeper=player.position==="GOL";
-  const keys=goalkeeper?["diving","handling","kicking","reflexes","speed","positioning"]:["pace","shooting","passing","dribbling","defending","physical"];
-  const attrs=player.attributes && typeof player.attributes==="object" ? player.attributes : {};
-  const available=keys.filter(key=>Number.isInteger(attrs[key]));
-  const index=portraitIndex(player.portraitKey || player.id);
-  const status=player.rosterRole==="owner" ? "Emprestado a outro clube • indisponível" : player.movementType==="loan" ? "Empréstimo recebido • disponível" : statusLabels[player.contractStatus] || "Vínculo em conferência";
-  const extras=[["Nome completo",player.fullName || player.name],["Idade",Number.isInteger(player.age)?player.age+" anos":"Não informada"],["Posição",positions[player.position] || "Em avaliação"],["Categoria",categoryLabels[player.squadCategory] || "Não informada"],["Situação",status]];
-  const attributes=available.length ? `<section class="player-profile-section"><h3>Atributos</h3><div class="player-profile-attribute-group"><h4>${goalkeeper?"Goleiro":"Jogador de linha"}</h4><div>${available.map(key=>`<span><small>${attributeLabels[key]}</small><strong>${attrs[key]}</strong></span>`).join("")}</div></div></section>` : '<p class="career-muted">Atributos detalhados ainda não cadastrados para este jogador.</p>';
+  const generated=generatePlayerAttributes(player);
+  const attrs=generated.ok?generated.attributes:{};
+  const groupsToRender=goalkeeper?[{title:"Goleiro",keys:["diving","handling","kicking","reflexes","speed","positioning"]}]:attributeGroups;
+  const index=portraitIndex(player.portraitKey||player.id);
+  const status=player.rosterRole==="owner"?"Emprestado a outro clube • indisponível":player.movementType==="loan"?"Empréstimo recebido • disponível":statusLabels[player.contractStatus]||"Vínculo em conferência";
+  const extras=[["Nome completo",player.fullName||player.name],["Idade",Number.isInteger(player.age)?player.age+" anos":"Não informada"],["Posição",positions[player.position]||"Em avaliação"],["Categoria",categoryLabels[player.squadCategory]||"Não informada"],["Situação",status]];
+  const attributes=generated.ok?`<section class="player-profile-section"><h3>Atributos estimados</h3>${groupsToRender.map(group=>{const keys=group.keys.filter(key=>Number.isInteger(attrs[key]));return keys.length?`<div class="player-profile-attribute-group"><h4>${group.title}</h4><div>${keys.map(key=>`<span><small>${attributeLabels[key]||key}</small><strong>${attrs[key]}</strong></span>`).join("")}</div></div>`:"";}).join("")}<p class="player-profile-note">Notas geradas pelo modelo do Manager2027 com base na posição e no geral cadastrado. São estimativas de jogo, não avaliações oficiais.</p></section>`:'<p class="career-muted">Não foi possível gerar atributos: posição ou dados básicos insuficientes.</p>';
   return `<div class="player-profile-backdrop" data-squad-profile-backdrop><section class="player-profile-modal" role="dialog" aria-modal="true" aria-labelledby="squad-profile-name" tabindex="-1">
     <button type="button" class="player-profile-close" data-squad-profile-close aria-label="Fechar ficha">×</button>
-    <header class="player-profile-header"><div class="player-profile-avatar" style="--portrait-x:${(index%4)*100/3}%;--portrait-y:${Math.floor(index/4)*100/3}%" role="img" aria-label="Retrato ilustrado de ${escapeHtml(player.name)}"><span>${escapeHtml(initials(player.name))}</span></div><div><p class="eyebrow">FICHA DO JOGADOR</p><h2 id="squad-profile-name">${escapeHtml(player.name)}</h2><p>${escapeHtml(positions[player.position] || "Posição em avaliação")}</p><small>${escapeHtml(clubName)}</small></div></header>
+    <header class="player-profile-header"><div class="player-profile-avatar" style="--portrait-x:${(index%4)*100/3}%;--portrait-y:${Math.floor(index/4)*100/3}%" role="img" aria-label="Retrato ilustrado de ${escapeHtml(player.name)}"><span>${escapeHtml(initials(player.name))}</span></div><div><p class="eyebrow">FICHA DO JOGADOR</p><h2 id="squad-profile-name">${escapeHtml(player.name)}</h2><p>${escapeHtml(positions[player.position]||"Posição em avaliação")}</p><small>${escapeHtml(clubName)}</small></div></header>
     <div class="player-profile-ratings"><span><strong>${number(player.overall)}</strong><small>GERAL</small></span><span><strong>${number(player.potential)}</strong><small>POTENCIAL</small></span><span><strong>${number(player.shirtNumber)}</strong><small>CAMISA</small></span></div>
     <section class="player-profile-section"><h3>Informações</h3><div class="player-profile-details">${extras.map(([label,value])=>`<span><small>${label}</small><strong>${escapeHtml(value)}</strong></span>`).join("")}</div></section>
-    ${attributes}<p class="player-profile-note">A ficha usa somente informações cadastradas nesta carreira. Dados ausentes não são inventados.</p>
+    ${attributes}<p class="player-profile-note">Os atributos são calculados para exibição e não alteram o cadastro original nem os dados salvos da carreira.</p>
   </section></div>`;
 }
 export function renderCareerSquadPanel({ career, engine, getClubName = id => id }) {
