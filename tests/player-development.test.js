@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus } from "../js/core/player-development.js";
+import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, applyMatchFatigue } from "../js/core/player-development.js";
 
 function career(player, overrides = {}) {
   return {
@@ -69,4 +69,49 @@ test("rejeita datas inválidas e não retrocede a carreira",()=>{
   const original=career({});
   assert.equal(processCareerDevelopment(original,{fromDate:"2027-01-10",toDate:"2027-01-01"}).ok,false);
   assert.equal(processCareerDevelopment(original,{fromDate:"invalid",toDate:"2027-01-01"}).ok,false);
+});
+
+
+test("intensidade intensa acelera o progresso técnico e descanso não treina",()=>{
+ const base=career({developmentFocus:"shooting"});
+ const intense=setPlayerTrainingIntensity(base,"player-1","intense").career;
+ const rest=setPlayerTrainingIntensity(base,"player-1","rest").career;
+ const a=processCareerDevelopment(intense,{fromDate:"2027-01-01",toDate:"2027-03-01"}).career.playerMarketState.players[0].player;
+ const b=processCareerDevelopment(rest,{fromDate:"2027-01-01",toDate:"2027-03-01"}).career.playerMarketState.players[0].player;
+ const sum=p=>Object.values(p.developmentProgress).reduce((total,value)=>total+Number(value||0),0);
+ assert.ok(sum(a)>sum(b));
+ assert.equal(rest.playerMarketState.players[0].player.trainingIntensity,"rest");
+ assert.equal(base.playerMarketState.players[0].player.trainingIntensity,undefined);
+});
+
+test("descanso recupera condição e treino intenso gera desgaste diário",()=>{
+ const original=career({physicalCondition:60,trainingIntensity:"rest"});
+ const rested=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-01-08"}).career.playerMarketState.players[0].player;
+ const intenseCareer=setPlayerTrainingIntensity(original,"player-1","intense").career;
+ const intense=processCareerDevelopment(intenseCareer,{fromDate:"2027-01-01",toDate:"2027-01-08"}).career.playerMarketState.players[0].player;
+ assert.ok(rested.physicalCondition>60);
+ assert.ok(intense.physicalCondition<60);
+ assert.ok(rested.physicalCondition<=100&&rested.physicalCondition>=0);
+ assert.ok(intense.physicalCondition<=100&&intense.physicalCondition>=0);
+});
+
+test("minutos disputados aplicam desgaste somente ao atleta do clube e não ao reserva",()=>{
+ const original=career({physicalCondition:100});
+ const updated=applyMatchFatigue(original,[
+  {id:"player-1",teamId:"club",minutesPlayed:90},
+  {id:"bench",teamId:"club",minutesPlayed:0},
+  {id:"opponent",teamId:"other",minutesPlayed:90}
+ ],"match-1","2027-01-10T12:00:00.000Z");
+ const player=updated.playerMarketState.players[0].player;
+ assert.equal(player.physicalCondition,83.8);
+ assert.equal(player.lastMatchFatigue.minutesPlayed,90);
+ assert.equal(original.playerMarketState.players[0].player.physicalCondition,100);
+});
+
+test("desgaste nunca ultrapassa os limites de condição física",()=>{
+ const exhausted=career({physicalCondition:1});
+ const fatigued=applyMatchFatigue(exhausted,[{id:"player-1",teamId:"club",minutesPlayed:90}]);
+ assert.equal(fatigued.playerMarketState.players[0].player.physicalCondition,0);
+ const rested=processCareerDevelopment(career({physicalCondition:99,trainingIntensity:"rest"}),{fromDate:"2027-01-01",toDate:"2027-01-10"});
+ assert.equal(rested.career.playerMarketState.players[0].player.physicalCondition,100);
 });
