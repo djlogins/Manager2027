@@ -1,5 +1,5 @@
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
-const dateLabel = value => /^\\d{4}-\\d{2}-\\d{2}$/.test(String(value ?? "")) ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }) : "Data não informada";
+const dateLabel = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value ?? "")) ? new Date(value + "T12:00:00").toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }) : "Data não informada";
 const sourceLabel = source => ({ contracts: "JOGADOR", club: "CLUBE", staff: "COMISSÃO TÉCNICA", board: "DIRETORIA" })[source] ?? "CARREIRA";
 
 export function renderCareerInboxPanel({ inbox, archived = false } = {}) {
