@@ -62,11 +62,17 @@ A tabela completa de pesos fica centralizada em `js/core/player-attributes.js`, 
 ## Potencial
 Potencial é separado do overall atual e nunca aumenta a nota atual automaticamente. Quando não há potencial cadastrado, o gerador produz uma estimativa inicial baseada na idade e no overall e marca essa origem como estimada. A evolução futura dependerá do sistema de desenvolvimento, idade, treinamento, minutos, desempenho e contexto do clube; potencial não é garantia de que o atleta chegará à nota indicada.
 
-## Integração em etapas
-1. Fundação do catálogo, geração determinística e fórmulas posicionais.
-2. Aplicação consistente das fichas aos elencos e persistência sem apagar avaliações manuais.
-3. Integração dos atributos no motor de partidas, força coletiva e relatórios.
-4. Sistema de desenvolvimento individual, potencial e evolução ao longo das temporadas.
+## Integração no motor de partidas — versão 0.67.0
+Os atributos agora participam das duas formas de simulação:
+- Simulação de 90 minutos: finalização e posicionamento ofensivo afetam a precisão e a conversão das chances; reflexos, mergulho, posicionamento e manejo do goleiro, junto à capacidade defensiva do adversário, reduzem a probabilidade de gol. A escolha do autor do gol considera a capacidade de finalização, sem excluir gols de defensores.
+- Partida ao vivo: finalização, posicionamento e potência do chute influenciam as decisões de arremate; reflexos, mergulho, posicionamento e manejo afetam as defesas; passe e visão participam da construção; drible e controle de bola são confrontados com desarme, consciência defensiva e reações; interceptações e passe influenciam a disputa por linhas de passe.
+- Pênaltis consideram a nota de pênaltis do cobrador contra os atributos específicos do goleiro.
+- Atributos são anexados ao estado temporário da partida. O cadastro original do elenco e os saves anteriores não são modificados.
+- Se uma posição não for reconhecida, o motor mantém os valores neutros/legados disponíveis, sem criar um perfil posicional fictício.
+
+## Próximas etapas
+1. Validar o comportamento estatístico em diferentes elencos e sementes, ajustando probabilidades para manter resultados plausíveis.
+2. Integrar a evolução individual dos atributos, potencial, treinamento e desgaste ao longo das temporadas.
 
 ## Fontes e confiança
 1. Clube: anúncio oficial, página oficial de elenco e comunicados.
