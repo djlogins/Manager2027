@@ -1,3 +1,15 @@
+## [0.70.0] — Centro de Treinamento individual
+
+### Adicionado
+- Tela própria de Centro de Treinamento dentro de Meu Elenco.
+- Lista os atletas vinculados ao clube e permite definir o foco individual sem abrir cada ficha.
+- Exibe geral, potencial, distância até o potencial e resumo do último processamento semanal.
+- Reutiliza o mesmo foco salvo na ficha do atleta; não cria dados paralelos.
+- Explicita que carga física, recuperação e influência do desempenho em partidas ainda serão etapas posteriores.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.69.0] — 2026-12-23
 
 ### Adicionado
