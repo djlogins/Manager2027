@@ -36,7 +36,7 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 });
 
 test("versão do pacote, interface e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.64.5");
+  assert.equal(pkg.version, "0.64.6");
   assert.ok(html.includes(pkg.version));
   assert.ok(app.includes(pkg.version));
   assert.match(sw, /CACHE_PREFIX.*v133/);
