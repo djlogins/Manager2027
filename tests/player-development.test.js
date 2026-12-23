@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus } from "../js/core/player-development.js";
-import { calculateOverall } from "../js/core/player-attributes.js";
 
 function career(player, overrides = {}) {
   return {
@@ -28,10 +27,12 @@ test("permite definir foco individual sem alterar o save original",()=>{
 
 test("evolui atributos após semanas e respeita o potencial",()=>{
   const original=career({developmentFocus:"shooting"});
+  const baseline=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-01-01"});
+  const baselineFinishing=baseline.career.playerMarketState.players[0].player.attributes.finishing;
   const result=processCareerDevelopment(original,{fromDate:"2027-01-01",toDate:"2027-12-31"});
   assert.equal(result.ok,true);
   const player=result.career.playerMarketState.players[0].player;
-  assert.ok(player.attributes.finishing>0);
+  assert.ok(player.attributes.finishing>baselineFinishing);
   assert.ok(player.overall>=60);
   assert.ok(player.overall<=player.potential);
   assert.equal(result.summary.weeksProcessed,52);
