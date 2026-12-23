@@ -30,7 +30,7 @@ import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
 import { createCareerManagerMorale } from "../../core/career-manager-morale.js";
-import { processCareerDevelopment, setPlayerDevelopmentFocus } from "../../core/player-development.js";
+import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity } from "../../core/player-development.js";
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
 
@@ -640,6 +640,21 @@ export const careerModule = {
         const container = root.querySelector("[data-squad-profile-container]");
         if (currentView === "career-area-squad-training") render(currentView);
          else if (player && container) container.innerHTML = renderCareerSquadProfile(player, getClubById(saved.career.clubId)?.name ?? saved.career.clubId);
+        return;
+      }
+      const intensitySelect = target.closest?.("[data-player-training-intensity]");
+      if (intensitySelect) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const playerId = intensitySelect.dataset.playerTrainingIntensity;
+        const changed = setPlayerTrainingIntensity(career, playerId, intensitySelect.value);
+        if (!changed.ok) { window.alert("Não foi possível alterar a intensidade do treino deste atleta."); return; }
+        const saved = storage.save(changed.career);
+        if (!saved.ok) { window.alert("Não foi possível salvar a intensidade nesta carreira."); return; }
+        refreshCareerMarket(saved.career);
+        activeCareerFinance?.refreshCareer(saved.career);
+        gameState.setCareer(saved.career);
+        render(currentView);
         return;
       }
       const preparationForm = target.closest?.("[data-match-preparation]");
