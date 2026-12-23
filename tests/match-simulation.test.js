@@ -49,7 +49,7 @@ test("stores the roster-based team strengths used by the simulation", () => {
   const strengths = { home: { clubId: "vasco", strength: 76, playersUsed: 11, ratedPlayers: 9, estimatedPlayers: 2, source: "roster" }, away: { clubId: "flamengo", strength: 78, playersUsed: 11, ratedPlayers: 11, estimatedPlayers: 0, source: "roster" } };
   const result = simulateMatch({ match, homeStrength: 76, awayStrength: 78, teamStrengths: strengths, seed: "forcas" });
   assert.deepEqual(result.simulation.teamStrengths, strengths);
-  assert.equal(result.simulation.version, "0.3.0");
+  assert.equal(result.simulation.version, "0.4.0");
 });
 
 test("aplica efeitos diferentes às formações e instruções táticas",()=>{
@@ -170,4 +170,17 @@ test("simulação normal distribui gols com maior participação de atacantes e 
  assert.ok(goalsByRole.attack > goalsByRole.defence, "atacantes devem concentrar mais gols que defensores");
  assert.ok(goalsByRole.midfield > goalsByRole.defence, "meias devem participar mais dos gols que defensores");
  assert.ok(goalsByRole.goalkeeper <= 1, "goleiros não devem aparecer como autores habituais de gols");
+});
+test("simulação rápida registra 90 minutos apenas para os 11 titulares de cada equipe",()=>{
+ const positions=["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD","ATA"];
+ const homePlayers=positions.map((position,index)=>({id:"home-"+index,name:"Casa "+index,position,overall:70,shirtNumber:index+1}));
+ const awayPlayers=positions.map((position,index)=>({id:"away-"+index,name:"Fora "+index,position,overall:70,shirtNumber:index+1}));
+ const homePreparation=createMatchPreparation({players:homePlayers}),awayPreparation=createMatchPreparation({players:awayPlayers});
+ const result=simulateMatch({match,homePlayers,awayPlayers,homePreparation,awayPreparation,seed:"minutos-simulacao-rapida"});
+ const ratings=result.simulation.playerRatings;
+ assert.equal(ratings.length,22);
+ assert.ok(ratings.every(player=>player.minutesPlayed===90));
+ assert.equal(ratings.filter(player=>player.teamId===match.home).length,11);
+ assert.equal(ratings.filter(player=>player.teamId===match.away).length,11);
+ assert.ok(!ratings.some(player=>player.id==="home-11"||player.id==="away-11"),"reservas não utilizados não devem receber minutos");
 });
