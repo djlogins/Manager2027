@@ -13,7 +13,7 @@ const FOCUS = Object.freeze({
 const VALID_FOCI = new Set(Object.keys(FOCUS));
 const VALID_INTENSITIES = new Set(["intense","moderate","light","rest"]);
 const INTENSITY_GROWTH = Object.freeze({ intense:1.25, moderate:1, light:0.65, rest:0 });
-const INTENSITY_RECOVERY = Object.freeze({ intense:-1.1, moderate:-0.45, light:0.35, rest:1.8 });
+const INTENSITY_RECOVERY = Object.freeze({ intense:-0.7, moderate:0.2, light:1, rest:3 });
 const nextDate = value => new Date(Date.parse(value+"T00:00:00Z")+86400000).toISOString().slice(0,10);
 const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
 const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value+"T00:00:00Z"));
@@ -108,7 +108,7 @@ export function applyMatchFatigue(career, playerRatings = [], matchId = null, no
     if (minutes <= 0) continue;
     const player = record.player;
     const before = Number.isFinite(Number(player.physicalCondition)) ? clamp(Number(player.physicalCondition),0,100) : 100;
-    player.physicalCondition = Math.round(clamp(before - minutes * 0.18,0,100)*10)/10;
+    player.physicalCondition = Math.round(clamp(before - minutes * 0.135,0,100)*10)/10;
     player.lastMatchFatigue = { matchId, minutesPlayed:minutes, conditionLost:Math.round((before-player.physicalCondition)*10)/10, appliedAt:now };
     affected++;
   }
