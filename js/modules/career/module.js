@@ -352,7 +352,8 @@ export const careerModule = {
       const financePanel = view === "career-area-finance" && currentCareer && activeCareerFinance
         ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
-      const trainingPanel = view === "career-area-squad-training" && currentCareer && activeMarketEngine ? renderCareerTrainingPanel({ career: currentCareer, engine: activeMarketEngine, getClubName: id => getClubById(id)?.name ?? id }) : "";
+      const trainingEngine = view === "career-area-squad-training" && currentCareer?.playerMarketState ? createPlayerMarketEngine([], currentCareer.playerMarketState) : activeMarketEngine;
+      const trainingPanel = view === "career-area-squad-training" && currentCareer && trainingEngine ? renderCareerTrainingPanel({ career: currentCareer, engine: trainingEngine, getClubName: id => getClubById(id)?.name ?? id }) : "";
        const contractsPanel = view === "career-area-squad-contracts" && currentCareer && activeCareerFinance && activeMarketEngine
         ? renderCareerContractsPanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime?.getCurrentDate() ?? currentCareer.currentDate, morale: activePlayerMorale, messages: [] })
         : "";
@@ -651,9 +652,14 @@ export const careerModule = {
         if (!changed.ok) { window.alert("Não foi possível alterar a intensidade do treino deste atleta."); return; }
         const saved = storage.save(changed.career);
         if (!saved.ok) { window.alert("Não foi possível salvar a intensidade nesta carreira."); return; }
-        refreshCareerMarket(saved.career);
-        activeCareerFinance?.refreshCareer(saved.career);
-        gameState.setCareer(saved.career);
+        const persistedCareer = storage.get(selectedCareerId);
+        if (!persistedCareer?.playerMarketState?.players?.some(item => item?.player?.id === playerId && item.player.trainingIntensity === intensitySelect.value)) {
+          window.alert("A intensidade não foi confirmada no salvamento. Tente novamente.");
+          return;
+        }
+        refreshCareerMarket(persistedCareer);
+        activeCareerFinance?.refreshCareer(persistedCareer);
+        gameState.setCareer(persistedCareer);
         render(currentView);
         return;
       }
