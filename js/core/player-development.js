@@ -42,7 +42,7 @@ function trainPlayer(player) {
   const potential = Number(next.potential);
   const overall = Number(next.overall);
   if (!Number.isFinite(potential) || overall >= potential) return { player: next, gains: 0, skipped: false };
-  const age = Number.isFinite(Number(next.age)) ? Number(next.age) : 25;
+  const age = next.age == null || next.age === "" ? 25 : Number.isFinite(Number(next.age)) ? Number(next.age) : 25;
   const gapFactor = clamp((potential-overall)/15,0,1);
   const focus = next.developmentFocus;
   const keys = FOCUS[focus].filter(key => key in next.attributes);
@@ -105,7 +105,7 @@ export function processCareerDevelopment(career, { fromDate, toDate } = {}) {
   if (targetYear > lastAgedYear) {
     const years = targetYear-lastAgedYear;
     for (const record of state.players) {
-      if (!record?.player || !Number.isFinite(Number(record.player.age))) continue;
+      if (!record?.player || record.player.age == null || record.player.age === "" || !Number.isFinite(Number(record.player.age))) continue;
       record.player.age = Number(record.player.age)+years;
       playersAged++;
     }
