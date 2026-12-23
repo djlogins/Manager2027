@@ -30,6 +30,7 @@ import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
 import { createCareerManagerMorale } from "../../core/career-manager-morale.js";
+import { processCareerDevelopment } from "../../core/player-development.js";
 import { renderCareerInboxPanel } from "./inbox-view.js";
 
 function escapeHtml(value) {
@@ -174,7 +175,8 @@ export const careerModule = {
           getMatches: () => {
             const latest = storage.get(savedCareer.id) ?? savedCareer;
             return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
-          }
+          },
+          processAdvancement: (careerToProcess, dates) => processCareerDevelopment(careerToProcess, dates)
         });
       }
       return savedCareer;
@@ -817,7 +819,8 @@ root.addEventListener("submit", event => {
         getMatches: () => {
           const latest = storage.get(result.career.id) ?? result.career;
           return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
-        }
+        },
+        processAdvancement: (careerToProcess, dates) => processCareerDevelopment(careerToProcess, dates)
       });
       activateCareerWorld(result.career);
       gameState.setCareer(result.career);
