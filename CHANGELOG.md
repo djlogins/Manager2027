@@ -1,3 +1,11 @@
+## [0.69.0] — 2026-12-23
+
+### Adicionado
+- Base de evolução individual com foco de treinamento por atleta (equilibrado, ritmo, finalização, passe, drible, defesa, físico e goleiro).
+- Desenvolvimento processado semanalmente ao avançar o calendário, com ritmo condicionado à idade e ao espaço entre overall e potencial.
+- Potencial funciona como limite do overall; jogadores em posições desconhecidas não recebem atributos inventados.
+- Idade aumenta na virada do ano do calendário da carreira; progresso, foco e histórico resumido ficam salvos no mundo daquela carreira.
+
 ## [0.68.0] — 2026-12-23
 
 ### Ajustado
