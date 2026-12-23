@@ -8,6 +8,7 @@ on:
       - etapa-07-elencos-jogadores
       - etapa-08-escudos-oficiais
       - etapa-09-meu-elenco
+      - etapa-11-sistema-atributos
   pull_request:
   workflow_dispatch:
 permissions:
