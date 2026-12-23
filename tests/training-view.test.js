@@ -36,3 +36,12 @@ test("não inclui jogadores emprestados para fora nem jogadores de outro clube",
   assert.doesNotMatch(html,/Emprestado/);
   assert.doesNotMatch(html,/Proprietário/);
 });
+
+test("apresenta foco equilibrado como padrão e sinaliza potencial atingido",()=>{
+  const {career,engine}=fixture([
+    {id:"p4",name:"Veterano",position:"MC",overall:75,potential:75,currentClubId:"club-a"}
+  ]);
+  const html=renderCareerTrainingPanel({career,engine});
+  assert.match(html,/value="balanced" selected/);
+  assert.match(html,/Potencial atual atingido/);
+});
