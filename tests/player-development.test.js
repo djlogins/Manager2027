@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, applyMatchFatigue } from "../js/core/player-development.js";
+import { createPlayerMarketEngine } from "../js/core/player-market-engine.js";
 
 function career(player, overrides = {}) {
   return {
@@ -115,4 +116,16 @@ test("desgaste nunca ultrapassa os limites de condição física",()=>{
  assert.equal(fatigued.playerMarketState.players[0].player.physicalCondition,0);
  const rested=processCareerDevelopment(career({physicalCondition:99,trainingIntensity:"rest"}),{fromDate:"2027-01-01",toDate:"2027-01-10"});
  assert.equal(rested.career.playerMarketState.players[0].player.physicalCondition,100);
+});
+
+
+test("intensidade permanece salva após reconstruir o motor e reabrir a carreira",()=>{
+ const original=career({trainingIntensity:"moderate"});
+ const changed=setPlayerTrainingIntensity(original,"player-1","intense");
+ assert.equal(changed.ok,true);
+ const reloaded=createPlayerMarketEngine([],changed.career.playerMarketState);
+ assert.equal(reloaded.getClubRoster("club").find(player=>player.id==="player-1").trainingIntensity,"intense");
+ const reopenedCareer={...changed.career};
+ const reopenedEngine=createPlayerMarketEngine([],reopenedCareer.playerMarketState);
+ assert.equal(reopenedEngine.getClubRoster("club").find(player=>player.id==="player-1").trainingIntensity,"intense");
 });
