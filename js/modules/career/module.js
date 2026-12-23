@@ -30,7 +30,7 @@ import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
 import { createCareerManagerMorale } from "../../core/career-manager-morale.js";
-import { processCareerDevelopment } from "../../core/player-development.js";
+import { processCareerDevelopment, setPlayerDevelopmentFocus } from "../../core/player-development.js";
 import { renderCareerInboxPanel } from "./inbox-view.js";
 
 function escapeHtml(value) {
@@ -614,6 +614,25 @@ export const careerModule = {
 
     root.addEventListener("change", event => {
       const target = event.target;
+      const developmentSelect = target.closest?.("[data-player-development-focus]");
+      if (developmentSelect) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const playerId = developmentSelect.dataset.playerDevelopmentFocus;
+        const changed = setPlayerDevelopmentFocus(career, playerId, developmentSelect.value);
+        if (!changed.ok) { window.alert("Não foi possível alterar o foco de treinamento deste atleta."); return; }
+        const saved = storage.save(changed.career);
+        if (!saved.ok) { window.alert("Não foi possível salvar o treinamento nesta carreira."); return; }
+        activeCareerMarket = createCareerMarket({ career:saved.career, storage, baseMarketEngine:playerMarketEngine });
+        activeMarketEngine = activeCareerMarket.getEngine();
+        activeMarketCareerId = saved.career.id;
+        activeCareerFinance?.refreshCareer(saved.career);
+        gameState.setCareer(saved.career);
+        const player = activeMarketEngine.getClubRoster(saved.career.clubId).find(item => item.id === playerId);
+        const container = root.querySelector("[data-squad-profile-container]");
+        if (player && container) container.innerHTML = renderCareerSquadProfile(player, getClubById(saved.career.clubId)?.name ?? saved.career.clubId);
+        return;
+      }
       const preparationForm = target.closest?.("[data-match-preparation]");
       if (preparationForm && target.name === "formation") {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
