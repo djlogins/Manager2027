@@ -1,24 +1,72 @@
 # Modelo de jogadores e atributos — Manager2027
 
-## Princípios
+## Princípios do cadastro
 - Elenco, vínculo com o clube e registro federativo são informações separadas.
 - Lista de candidatos não significa contrato confirmado.
 - BID é evidência de registro/regularidade, não a única fonte para descobrir quem compõe o elenco.
-- Somente atleta com vínculo confirmado e registro verificado fica elegível para escalação profissional.
-- Toda captura guarda data, fonte e observação de confiança.
+- Somente atleta com vínculo confirmado e registro verificado fica elegível para escalação profissional. Exceções de base seguem o regulamento.
+- Toda captura de informação factual guarda data, fonte e observação de confiança.
+- Atributos gerados são estimativas próprias do jogo, não notas oficiais nem cópias de bases comerciais.
 
 ## Situação do jogador
 - `confirmed`: vínculo com o clube confirmado por fonte adequada.
 - `candidate`: nome encontrado em fonte de levantamento; vínculo atual ainda não confirmado.
 - `loaned-out`: emprestado para outro clube.
 - `departed`: saída confirmada.
-- `youth`: atleta de formação; regras de utilização serão tratadas por competição.
+- `youth`: atleta de formação.
 Registro separado:
 - `verified`: conferência positiva no BID; exige evidência oficial.
 - `unverified`: ainda não conferido.
 - `not-required`: categoria/competição em que o BID profissional não se aplica.
 - `unknown`: informação ainda indisponível.
-Elegibilidade profissional exige `confirmed + verified`. Exceções de base seguem o regulamento.
+
+## Modelo de atributos — escala 1 a 99
+Estrutura inspirada no EAFC, com seis grupos de jogadores de linha:
+
+| Grupo | Subatributos |
+|---|---|
+| Ritmo | Aceleração, velocidade de pique |
+| Finalização | Posicionamento ofensivo, finalização, potência do chute, chutes de longe, voleios, pênaltis, cabeceio |
+| Passe | Visão, cruzamento, precisão de faltas, passe curto, passe longo, curva |
+| Drible | Agilidade, equilíbrio, reações, controle de bola, condução, compostura |
+| Defesa | Interceptações, consciência defensiva, desarme em pé, carrinho |
+| Físico | Impulsão, resistência, força, agressividade |
+
+Goleiros têm conjunto próprio: mergulho, defesa com as mãos, reposição, reflexos, velocidade e posicionamento.
+
+## Geração determinística
+A ficha inicial é calculada com estas prioridades:
+1. Overall já avaliado e válido na ficha do atleta.
+2. Overall calculável a partir de atributos que já existam.
+3. Força do clube, quando informada ao gerador.
+4. Estimativa conservadora por posição, idade e categoria, quando não houver informação melhor.
+
+O gerador usa a posição para formar um perfil coerente. Centroavantes recebem ênfase em finalização e posicionamento; zagueiros em defesa e físico; laterais em ritmo e participação pelos lados; meio-campistas em passe, drible e/ou defesa conforme a função. A variação entre subatributos é determinística por ID do atleta: o mesmo jogador recebe a mesma ficha enquanto seus dados de entrada não mudarem.
+
+Quando já existem notas agregadas antigas (ritmo, finalização, passe, drible, defesa e físico), elas servem de base para distribuir valores entre os subatributos, preservando a compatibilidade com os dados existentes. O overall cadastrado é mantido como referência de calibração. Atributos fornecidos individualmente são preservados sempre que válidos.
+
+Jogadores sem nota recebem uma estimativa explicitamente identificada pela origem. Essas estimativas não devem ser apresentadas como avaliações verificadas.
+
+## Overall por posição
+O overall não é a média simples de todos os atributos. Primeiro são calculadas as médias dos seis grupos; depois cada posição aplica seus próprios pesos. Exemplos:
+- ZAG: maior peso para defesa e físico.
+- LE/LD: equilíbrio entre ritmo, defesa, passe e drible.
+- VOL: defesa, físico e passe.
+- MC/MEI: passe e drible, com pesos diferentes conforme a função.
+- PE/PD: ritmo, drible e finalização.
+- ATA: finalização e posicionamento ofensivo.
+- GOL: média dos seis atributos específicos de goleiro.
+
+A tabela completa de pesos fica centralizada em `js/core/player-attributes.js`, para que o motor de partidas, a força do elenco e as telas consultem a mesma regra.
+
+## Potencial
+Potencial é separado do overall atual e nunca aumenta a nota atual automaticamente. Quando não há potencial cadastrado, o gerador produz uma estimativa inicial baseada na idade e no overall e marca essa origem como estimada. A evolução futura dependerá do sistema de desenvolvimento, idade, treinamento, minutos, desempenho e contexto do clube; potencial não é garantia de que o atleta chegará à nota indicada.
+
+## Integração em etapas
+1. Fundação do catálogo, geração determinística e fórmulas posicionais.
+2. Aplicação consistente das fichas aos elencos e persistência sem apagar avaliações manuais.
+3. Integração dos atributos no motor de partidas, força coletiva e relatórios.
+4. Sistema de desenvolvimento individual, potencial e evolução ao longo das temporadas.
 
 ## Fontes e confiança
 1. Clube: anúncio oficial, página oficial de elenco e comunicados.
@@ -26,22 +74,3 @@ Elegibilidade profissional exige `confirmed + verified`. Exceções de base segu
 3. Bases de referência (Transfermarkt, SofaScore, FBref): conferência cruzada de posição, idade, histórico e desempenho; nunca como única prova de contrato.
 4. Notícias confiáveis: apoio para identificar movimentações; confirmar em fonte primária quando possível.
 Guardar URL, data de consulta, tipo de fonte e confiança. Rumor não vira contratação.
-
-## Modelo de atributos
-Escala própria de 1 a 99:
-- Ritmo: aceleração e velocidade.
-- Finalização: posicionamento ofensivo, finalização, potência e jogo aéreo ofensivo.
-- Passe: visão, passe curto/longo e cruzamento.
-- Drible: controle, condução, agilidade e equilíbrio.
-- Defesa: interceptação, posicionamento defensivo e desarmes.
-- Físico: força, resistência, impulsão e intensidade.
-Goleiros têm conjunto próprio: defesa, encaixe, reposição, reflexos, velocidade e posicionamento.
-Overall calculado com pesos diferentes por posição. Potencial é separado e não altera o overall atual.
-Notas não serão copiadas automaticamente do SoFIFA ou de outro banco. Cada avaliação terá fonte, data e confiança; sem evidência suficiente, fica sem nota.
-
-## Preenchimento
-1. Confirmar elenco e situação contratual.
-2. Confirmar posição, idade e número quando disponíveis.
-3. Avaliar atributos com mais de uma referência quando possível.
-4. Revisar coerência entre jogadores e nível competitivo.
-5. Atualizar após transferências, empréstimos ou mudanças relevantes.
