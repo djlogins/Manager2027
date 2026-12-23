@@ -1,3 +1,14 @@
+## [0.72.0] — Desgaste físico nas partidas simuladas
+
+### Adicionado
+- A simulação rápida agora registra 90 minutos para os 11 titulares de cada equipe, respeitando a escalação confirmada ou montando uma escalação padrão quando necessário.
+- Ao salvar uma partida simulada, o desgaste físico é aplicado aos titulares do clube controlado, proporcionalmente aos minutos registrados.
+- Reservas que não entram em campo não recebem desgaste de partida; atletas do adversário não alteram a condição física da carreira.
+- Os minutos da simulação ficam registrados no relatório salvo e alimentam o processamento pós-jogo.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.71.1] — Correção de persistência da intensidade
 
 - Centro de Treinamento agora reconstrói sua leitura diretamente da fotografia salva da carreira ao abrir a tela.
