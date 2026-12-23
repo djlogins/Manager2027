@@ -1,3 +1,10 @@
+## [0.72.1] — Notas individuais na simulação rápida
+
+### Corrigido
+- A simulação rápida agora inicializa a nota dos titulares em 6,0 e calcula alterações conforme gols, finalizações para fora, defesas e cartões registrados.
+- As notas e estatísticas individuais são salvas no relatório pós-jogo, em vez de deixar o campo `rating` ausente.
+- O desgaste físico e os minutos registrados na versão 0.72.0 foram preservados.
+
 ## [0.72.0] — Desgaste físico nas partidas simuladas
 
 ### Adicionado
