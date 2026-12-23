@@ -1,3 +1,13 @@
+## [0.64.1] — 2026-12-22
+
+### Corrigido
+- Botão de retorno da central de mensagens agora volta ao painel da carreira.
+
+### Desempenho
+- Telas da carreira deixam de reconstruir tabelas, mercado, elenco e contratos quando esses painéis não estão abertos.
+- Preparação de partida e cálculo de força dos titulares são executados somente nas telas que precisam desses dados.
+- Atualização visual da partida ao vivo limitada a 30 FPS para reduzir a carga de processamento em celulares.
+
 ## [0.64.0] — 2026-12-22
 
 ### Adicionado
