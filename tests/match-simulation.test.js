@@ -146,3 +146,28 @@ test("atributos individuais de finalização e goleiro influenciam a simulação
   }
   assert.ok(highGoals > lowGoals, "melhor finalização deve aumentar os gols na amostra");
 });
+
+
+test("simulação normal distribui gols com maior participação de atacantes e meias", () => {
+ const positions = ["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD"];
+ const makeSquad = prefix => positions.map((position,index)=>({id:prefix+"-"+index,name:prefix+" jogador "+index,position,overall:70,shirtNumber:index+1}));
+ const goalsByRole = { attack: 0, midfield: 0, defence: 0, goalkeeper: 0 };
+ for (let seed=1; seed<=320; seed++) {
+  const result=simulateMatch({
+   match:{id:"position-goal-balance-"+seed,home:"home",away:"away"},
+   homePlayers:makeSquad("h"+seed),
+   awayPlayers:makeSquad("a"+seed),
+   seed:"position-balance-"+seed
+  });
+  for (const event of result.simulation.events.filter(item=>item.type==="gol")) {
+   const position=[...makeSquad("h"+seed),...makeSquad("a"+seed)].find(player=>player.id===event.playerId)?.position;
+   if (["ATA","PE","PD"].includes(position)) goalsByRole.attack++;
+   else if (["VOL","MC","MEI"].includes(position)) goalsByRole.midfield++;
+   else if (["ZAG","LE","LD"].includes(position)) goalsByRole.defence++;
+   else if (position==="GOL") goalsByRole.goalkeeper++;
+  }
+ }
+ assert.ok(goalsByRole.attack > goalsByRole.defence, "atacantes devem concentrar mais gols que defensores");
+ assert.ok(goalsByRole.midfield > goalsByRole.defence, "meias devem participar mais dos gols que defensores");
+ assert.ok(goalsByRole.goalkeeper <= 1, "goleiros não devem aparecer como autores habituais de gols");
+});
