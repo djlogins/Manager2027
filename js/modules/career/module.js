@@ -431,8 +431,8 @@ export const careerModule = {
         const total = validation.players.reduce((sum, player) => sum + Number(player.overall || 0), 0);
         return Math.round(total / 11);
       };
-      const homeStartingGer = nextMatch ? clubStartingGer(nextMatch.home, nextMatch) : "—";
-      const awayStartingGer = nextMatch ? clubStartingGer(nextMatch.away, nextMatch) : "—";
+      const homeStartingGer = needsDashboardData && nextMatch ? clubStartingGer(nextMatch.home, nextMatch) : "—";
+      const awayStartingGer = needsDashboardData && nextMatch ? clubStartingGer(nextMatch.away, nextMatch) : "—";
       const centralCommandHtml = nextMatch
         ? `<section class="coach-command-center" aria-label="Central do treinador">
             <div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>${nextMatchIsToday ? "É DIA DE JOGO!" : "Próximo compromisso"}</h2></div><span class="coach-command-status ${nextMatchIsToday ? "is-matchday" : "is-upcoming"}">${nextMatchIsToday ? "DIA DE JOGO" : "PRÓXIMO JOGO"}</span></div>
