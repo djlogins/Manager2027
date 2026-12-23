@@ -1,3 +1,20 @@
+## [0.71.0] — Intensidade de treino, desgaste e recuperação
+
+### Adicionado
+- Cada atleta passa a ter intensidade individual: intenso, moderado, leve ou descanso, combinada ao foco técnico já existente.
+- Treino intenso acelera o progresso dos atributos e aumenta o desgaste; treino leve reduz a carga; descanso recupera condição sem gerar evolução técnica.
+- Condição física atual (0–100) fica separada do overall e dos atributos permanentes, com recuperação diária ao avançar o calendário.
+- Partidas ao vivo registram minutos individuais; ao finalizar, o desgaste é aplicado proporcionalmente aos minutos disputados. Reservas sem minutos não recebem desgaste de jogo.
+- A condição física influencia a efetividade dos atributos e a energia inicial no motor de partidas.
+- Centro de Treinamento exibe a condição física e permite ajustar a intensidade de cada atleta.
+
+### Limites desta entrega
+- O desgaste por minutos é aplicado às partidas disputadas no motor ao vivo; a simulação rápida ainda não fornece minutos individuais confiáveis.
+- Não foram criados efeitos de lesão ou departamento médico nesta etapa.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.70.0] — Centro de Treinamento individual
 
 ### Adicionado
