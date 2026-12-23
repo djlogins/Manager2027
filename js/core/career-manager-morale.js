@@ -1,6 +1,6 @@
 const clone = value => JSON.parse(JSON.stringify(value));
 const clamp = value => Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
-const validDate = value => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 export function createCareerManagerMorale({ career, storage } = {}) {
   if (!career?.id || typeof storage?.get !== "function" || typeof storage?.save !== "function") {
