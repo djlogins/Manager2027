@@ -62,6 +62,9 @@ A tabela completa de pesos fica centralizada em `js/core/player-attributes.js`, 
 ## Potencial
 Potencial é separado do overall atual e nunca aumenta a nota atual automaticamente. Quando não há potencial cadastrado, o gerador produz uma estimativa inicial baseada na idade e no overall e marca essa origem como estimada. A evolução futura dependerá do sistema de desenvolvimento, idade, treinamento, minutos, desempenho e contexto do clube; potencial não é garantia de que o atleta chegará à nota indicada.
 
+## Desenvolvimento individual — versão 0.69.0
+O desenvolvimento pertence ao mundo salvo de cada carreira e não altera elencos globais nem outras carreiras. Cada atleta pode receber um foco: equilibrado, ritmo, finalização, passe, drible, defesa, físico ou goleiro. O processamento ocorre em ciclos semanais quando o calendário avança; a taxa depende da idade e da distância entre overall atual e potencial. O potencial limita o overall e não é aumentado pelo treinamento. A idade avança uma vez por ano-calendário; quando houver datas de nascimento confiáveis, o modelo poderá evoluir para aniversários individuais. Progresso fracionário e foco ficam persistidos junto ao atleta. Jogadores com posição desconhecida são preservados sem receber perfil fictício.
+
 ## Integração no motor de partidas — versão 0.67.0
 Os atributos agora participam das duas formas de simulação:
 - Simulação de 90 minutos: finalização e posicionamento ofensivo afetam a precisão e a conversão das chances; reflexos, mergulho, posicionamento e manejo do goleiro, junto à capacidade defensiva do adversário, reduzem a probabilidade de gol. A escolha do autor do gol considera a capacidade de finalização, sem excluir gols de defensores.
