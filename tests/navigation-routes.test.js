@@ -15,5 +15,5 @@ test("Meu Elenco abre uma central com seis áreas independentes", () => {
   assert.match(career, /view === "career-area-squad-contracts" \? contractsPanel/);
 });
 test("subáreas do elenco retornam à central Meu Elenco", () => {
-  assert.match(career, /view\.startsWith\("career-area-squad-"\) \? "career-area-squad" : "career-dashboard"/);
+  assert.match(career, /view\.startsWith\("career-area-squad-"\) \? "career-area-squad" : view\.startsWith\("career-area-inbox"\) \? "career-area-inbox" : "career-dashboard"/);
 });
