@@ -1,5 +1,7 @@
 // Motor de simulação de partidas do Manager2027.
 // Formação e instruções pré-jogo influenciam ataques, finalizações e riscos.
+import { getMatchAttributes, matchAttribute, matchAttributeAverage, teamAttributeAverage } from "./match-player-attributes.js";
+
 function hashSeed(value) { let hash=2166136261; for (const char of String(value)) { hash^=char.charCodeAt(0); hash=Math.imul(hash,16777619); } return hash>>>0||1; }
 function createRandom(seed) { let state=hashSeed(seed); return () => { state+=0x6D2B79F5; let value=state; value=Math.imul(value^(value>>>15),value|1); value^=value+Math.imul(value^(value>>>7),value|61); return ((value^(value>>>14)>>>0)>>>0)/4294967296; }; }
 function validStrength(value) { return Number.isFinite(value)&&value>=1&&value<=100; }
@@ -39,9 +41,11 @@ export function simulateMatch({match,homeName=match?.home??"Mandante",awayName=m
  }
  function scorerFor(players,preparation){
   const pool=eligiblePlayersFor(players,preparation);
-  const weight=player=>{const position=String(player.position??"").toUpperCase();const role=/^(ATA|PE|PD|CA|ST)$/.test(position)?3.2:/^(MEI|MC|VOL)$/.test(position)?1.5:/^GOL$/.test(position)?0.15:0.65;return role*Math.max(0.6,Math.min(1.4,(Number(player.overall)||70)/70));};
+  const weight=player=>{const position=String(player.position??"").toUpperCase();const role=/^(ATA|PE|PD|CA|ST)$/.test(position)?3.2:/^(MEI|MC|VOL)$/.test(position)?1.5:/^GOL$/.test(position)?0.02:0.65;const finishing=matchAttributeAverage(player,["finishing","attackingPosition","shotPower"],Number(player.overall)||60);return role*Math.max(0.45,Math.min(1.65,(finishing/70)));};
   return weightedPlayer(pool,weight);
  }
+ function goalkeeperFor(players){return (Array.isArray(players)?players:[]).find(player=>String(player.position??"").toUpperCase()==="GOL")??null;}
+ function teamDefence(players){return teamAttributeAverage(players,["defensiveAwareness","interceptions","standingTackle"],60);}
  function cardRecipientFor(players,preparation,excludedIds){
   const pool=eligiblePlayersFor(players,preparation,excludedIds);
   const weight=player=>{const position=String(player.position??"").toUpperCase();const role=/^(ZAG|LE|LD|DEF)$/.test(position)?2.8:/^(VOL|MC|MEI)$/.test(position)?2.0:/^GOL$/.test(position)?0.08:0.8;return role*Math.max(0.6,Math.min(1.4,(Number(player.overall)||70)/70));};
@@ -69,9 +73,9 @@ export function simulateMatch({match,homeName=match?.home??"Mandante",awayName=m
    continue;
   }
   if(action<0.48){stats[prefix+"Corners"]++;addEvent(minute,team,"escanteio","Escanteio para "+team.name+".");continue;}
-  stats[prefix+"Shots"]++;const onTarget=random()<clamp(0.43*own.shotAccuracyMultiplier*opponent.defensiveVulnerability,0.28,0.58);if(onTarget)stats[prefix+"ShotsOnTarget"]++;
-  const scoringChance=clamp(0.22*own.attackMultiplier*opponent.defensiveVulnerability*fatigue,0.12,0.34);
-  if(onTarget&&random()<scoringChance){if(isHome)homeGoals++;else awayGoals++;const scorer=scorerFor(isHome?homePlayers:awayPlayers,isHome?homePreparation:awayPreparation);addEvent(minute,team,"gol","GOL do "+team.name+"!"+(scorer?" • "+(scorer.name??scorer.fullName??"Jogador"):""),scorer);}else if(onTarget)addEvent(minute,team,"defesa","Finalização defendida contra "+team.name+".");else addEvent(minute,team,"finalizacao","Finalização para fora de "+team.name+".");
+  stats[prefix+"Shots"]++;const attackingPlayers=isHome?homePlayers:awayPlayers,defendingPlayers=isHome?awayPlayers:homePlayers;const shooter=scorerFor(attackingPlayers,isHome?homePreparation:awayPreparation),keeper=goalkeeperFor(defendingPlayers);const finishing=shooter?matchAttributeAverage(shooter,["finishing","attackingPosition","shotPower"],Number(shooter.overall)||60):60;const keeperReflexes=keeper?matchAttributeAverage(keeper,["reflexes","diving","positioning"],Number(keeper.overall)||60):60;const defensiveBlock=teamDefence(defendingPlayers);const onTargetChance=clamp(0.43*own.shotAccuracyMultiplier+(finishing-60)*0.003-(keeperReflexes-60)*0.001-(defensiveBlock-60)*0.0008,0.24,0.68);const onTarget=random()<onTargetChance;if(onTarget)stats[prefix+"ShotsOnTarget"]++;
+  const scoringChance=clamp(0.22*own.attackMultiplier*opponent.defensiveVulnerability*fatigue+(finishing-60)*0.0025-(keeperReflexes-60)*0.003-(defensiveBlock-60)*0.001,0.07,0.38);
+  if(onTarget&&random()<scoringChance){if(isHome)homeGoals++;else awayGoals++;addEvent(minute,team,"gol","GOL do "+team.name+"!"+(shooter?" • "+(shooter.name??shooter.fullName??"Jogador"):""),shooter);}else if(onTarget)addEvent(minute,team,"defesa","Finalização defendida contra "+team.name+".",keeper);else addEvent(minute,team,"finalizacao","Finalização para fora de "+team.name+".",shooter);
  }
  events.sort((a,b)=>a.minute-b.minute);
  return {ok:true,homeGoals,awayGoals,...cards,simulation:{version:"0.3.0",duration:90,teamStrengths:teamStrengths?structuredClone(teamStrengths):{home:{strength:homeStrength,source:"provided"},away:{strength:awayStrength,source:"provided"}},tacticalImpact:{home:homeTactics,away:awayTactics},events,stats}};
