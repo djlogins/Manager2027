@@ -38,3 +38,10 @@ test("processamento apresenta tarefas reais e começa sem declarar progresso con
 });
 
 test("relatório pós-jogo exibe notas finais de titulares e reservas que entraram",()=>{const {career,match,result,season}=setup();result.simulation.playerRatings=[{id:"p1",name:"Titular",shirtNumber:9,position:"ATA",side:"home",minutesPlayed:90,rating:8.4},{id:"p2",name:"Reserva",shirtNumber:18,position:"ATA",side:"home",minutesPlayed:25,rating:7.2},{id:"p3",name:"Visitante",shirtNumber:1,position:"GOL",side:"away",minutesPlayed:90,rating:6.1}];const html=renderPostMatchScreen({step:0,match,result,career,competition:{name:"Carioca"},season,players:[],clubName:"Vasco"});assert.match(html,/NOTAS INDIVIDUAIS/);assert.match(html,/Titular/);assert.match(html,/Reserva/);assert.match(html,/8\.4/);assert.match(html,/7\.2/);assert.match(html,/MÉDIA/);});
+
+test("placar pós-jogo mostra os escudos e o autor do gol", () => {
+ const {career,match,result,season}=setup();
+ const html=renderPostMatchScreen({step:0,match,result,career,competition:{name:"Carioca"},season,players:[],clubName:"Vasco",getClubCrest:id=>'<span class="club-crest">'+id+'</span>'});
+ assert.match(html,/club-crest/);
+ assert.match(html,/Autor: Atacante/);
+});
