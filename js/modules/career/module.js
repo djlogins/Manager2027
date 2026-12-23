@@ -100,6 +100,13 @@ export const careerModule = {
     let postMatchFlow = null;
     let postMatchProcessing = false;
 
+    function refreshCareerMarket(career) {
+      if (!career) return;
+      activeCareerMarket = createCareerMarket({ career, storage, baseMarketEngine:playerMarketEngine });
+      activeMarketEngine = activeCareerMarket.getEngine();
+      activeMarketCareerId = career.id;
+    }
+
     function activateCareerWorld(career) {
       if (!career) return null;
       let savedCareer = career;
@@ -623,9 +630,7 @@ export const careerModule = {
         if (!changed.ok) { window.alert("Não foi possível alterar o foco de treinamento deste atleta."); return; }
         const saved = storage.save(changed.career);
         if (!saved.ok) { window.alert("Não foi possível salvar o treinamento nesta carreira."); return; }
-        activeCareerMarket = createCareerMarket({ career:saved.career, storage, baseMarketEngine:playerMarketEngine });
-        activeMarketEngine = activeCareerMarket.getEngine();
-        activeMarketCareerId = saved.career.id;
+        refreshCareerMarket(saved.career);
         activeCareerFinance?.refreshCareer(saved.career);
         gameState.setCareer(saved.career);
         const player = activeMarketEngine.getClubRoster(saved.career.clubId).find(item => item.id === playerId);
@@ -1493,6 +1498,7 @@ root.addEventListener("submit", event => {
         if (!result.ok) { window.alert(result.reason === "storage-unavailable" ? "Não foi possível salvar o avanço. A data não foi alterada." : "O calendário encontrou uma partida pendente. Nenhum dia foi avançado."); return; }
         const processed = activeContractNegotiations?.processDueOffers(result.career.currentDate);
         const updatedCareer = processed?.ok ? processed.career : result.career;
+        refreshCareerMarket(updatedCareer);
         activeCareerFinance?.refreshCareer(updatedCareer);
         gameState.setCareer(updatedCareer);
         render(currentView);
@@ -1519,6 +1525,7 @@ root.addEventListener("submit", event => {
         if (!result.ok) { window.alert(result.reason === "storage-unavailable" ? "Não foi possível salvar o avanço do dia neste aparelho. A data não foi alterada." : "Não foi possível avançar a data."); return; }
         const processed = activeContractNegotiations?.processDueOffers(result.career.currentDate);
         const updatedCareer = processed?.ok ? processed.career : result.career;
+        refreshCareerMarket(updatedCareer);
         activeCareerFinance?.refreshCareer(updatedCareer);
         gameState.setCareer(updatedCareer);
         render(currentView);
