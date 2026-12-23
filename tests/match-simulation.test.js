@@ -183,4 +183,6 @@ test("simulação rápida registra 90 minutos apenas para os 11 titulares de cad
  assert.equal(ratings.filter(player=>player.teamId===match.home).length,11);
  assert.equal(ratings.filter(player=>player.teamId===match.away).length,11);
  assert.ok(!ratings.some(player=>player.id==="home-11"||player.id==="away-11"),"reservas não utilizados não devem receber minutos");
+ assert.ok(ratings.every(player=>Number.isFinite(player.rating)&&player.rating>=0&&player.rating<=10),"todos os titulares devem receber nota válida");
+ assert.ok(ratings.every(player=>player.rating>0),"nenhuma nota deve ficar zerada por ausência do campo rating");
 });
