@@ -1013,7 +1013,8 @@ root.addEventListener("submit", event => {
         season,
         players,
         clubName: getClubById(career.clubId)?.name ?? career.clubId,
-        getClubName: id => getClubById(id)?.name ?? id
+        getClubName: id => getClubById(id)?.name ?? id,
+        getClubCrest: id => renderClubCrest(id, { className: "post-match-club-crest" })
       });
       root.querySelector("[data-post-match-flow]")?.remove();
       const dialog = document.createElement("div");
