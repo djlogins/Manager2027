@@ -57,3 +57,14 @@ test("usa a preparação da equipe na simulação e registra seus efeitos",()=>{
  assert.equal(result.ok,true);assert.equal(result.simulation.tacticalImpact.home.formation,"4-2-3-1");assert.equal(result.simulation.tacticalImpact.home.tactics.mentality,"attacking");assert.notEqual(result.simulation.tacticalImpact.home.attackMultiplier,result.simulation.tacticalImpact.away.attackMultiplier);
 });
 test("mantém o resultado reproduzível com as mesmas táticas e semente",()=>{const options={match,homePreparation:{formation:"3-5-2",tactics:{pressing:"high",tempo:"fast"}},seed:"taticas-reproduziveis"};assert.deepEqual(simulateMatch(options),simulateMatch(options));});
+test("atribui e salva um autor real para cada gol simulado",()=>{
+ const homePlayers=[{id:"h9",name:"Atacante da casa",position:"ATA",overall:80,shirtNumber:9},{id:"h1",name:"Goleiro da casa",position:"GOL",overall:70,shirtNumber:1}];
+ const awayPlayers=[{id:"a10",name:"Meia visitante",position:"MEI",overall:78,shirtNumber:10},{id:"a1",name:"Goleiro visitante",position:"GOL",overall:70,shirtNumber:1}];
+ const result=simulateMatch({match,homeName:"Vasco",awayName:"Flamengo",homePlayers,awayPlayers,seed:"autores-dos-gols"});
+ const goals=result.simulation.events.filter(event=>event.type==="gol");
+ assert.equal(goals.length,result.homeGoals+result.awayGoals);
+ assert.ok(goals.length>0,"a semente de teste deve produzir gols");
+ assert.ok(goals.every(event=>event.playerId&&event.playerName&&event.description.includes(event.playerName)));
+ const saved=createMatchEngine().record(match,result);
+ assert.deepEqual(saved.result.simulation.events.filter(event=>event.type==="gol"),goals);
+});
