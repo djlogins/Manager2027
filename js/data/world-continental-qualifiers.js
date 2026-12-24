@@ -411,7 +411,39 @@ export const concacafExcludedAssociations = Object.freeze([
   Object.freeze({ associationId:"montserrat", reason:"Não houve representante de Montserrat nas competições qualificatórias da Champions Cup documentadas para o ciclo 2026/27.", source:CONCACAF_CARIBBEAN_CUP_REFERENCE })
 ]);
 
-export const worldContinentalPathways = Object.freeze([...cafPathways, ...afcPathways, ...afcCupPathways, ...uefaLeaguePathways, ...uefaCupPathways, ...concacafCentralAmericanLeagues, ...concacafNorthAmericanPathways, ...concacafCfuShieldLeagues, ...concacafCaribbeanPathways]);
+
+// CONMEBOL — caminhos domésticos para as edições 2027.
+// Os manuais 2027 confirmam 10 associações-membro e determinam que cada associação
+// classifique seus clubes conforme o sistema de seus campeonatos locais.
+// Não são fixados aqui vagas por posição, nem copas sem via específica confirmada.
+const CONMEBOL_LIBERTADORES_2027_REFERENCE = "https://cdn.conmebol.com/wp-content/uploads/2026/12/CL-PT-Manual-de-Clubes-2027-Version-Digital.pdf";
+const CONMEBOL_SUDAMERICANA_2027_REFERENCE = "https://cdn.conmebol.com/wp-content/uploads/2026/12/CS-PT-Manual-de-Clubes-2027-Version-Digital.pdf";
+const conmebolFirstDivisions = [
+  ["argentina", "Primera División"],
+  ["bolivia", "División Profesional"],
+  ["brazil", "Brasileirão Série A 2027"],
+  ["chile", "Primera División"],
+  ["colombia", "Primera A"],
+  ["ecuador", "LigaPro Serie A"],
+  ["paraguay", "Primera División"],
+  ["peru", "Liga 1"],
+  ["uruguay", "Primera División"],
+  ["venezuela", "Liga FUTVE"]
+];
+const conmebolPathways = conmebolFirstDivisions.map(([associationId, name]) => Object.freeze({
+  id: "conmebol-" + associationId + "-first-division",
+  associationId,
+  name,
+  type: "league",
+  confederation: "CONMEBOL",
+  continentalCompetition: "CONMEBOL Libertadores e CONMEBOL Sudamericana",
+  qualificationPath: "league-positions",
+  status: "planned",
+  source: CONMEBOL_LIBERTADORES_2027_REFERENCE,
+  reference: CONMEBOL_SUDAMERICANA_2027_REFERENCE,
+  notes: "A associação nacional define os classificados conforme o sistema de disputa dos campeonatos locais. O campeão nacional é classificado; as demais vagas dependem da tabela, das regras da associação e do manual da edição. Não representa vaga direta para todos os participantes nem fixa quantidade de vagas por posição."
+}));
+export const worldContinentalPathways = Object.freeze([...cafPathways, ...afcPathways, ...afcCupPathways, ...uefaLeaguePathways, ...uefaCupPathways, ...concacafCentralAmericanLeagues, ...concacafNorthAmericanPathways, ...concacafCfuShieldLeagues, ...concacafCaribbeanPathways, ...conmebolPathways]);
 
 export function getContinentalPathwaysForAssociation(associationId) {
   return worldContinentalPathways.filter(item => item.associationId === associationId);
