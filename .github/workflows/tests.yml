@@ -15,6 +15,7 @@ on:
       - etapa-16-simulacao-global-futebol
       - etapa-17-evolucao-global-jogadores
       - etapa-18-mercado-global-inteligente
+      - etapa-19-carreira-treinador
   pull_request:
   workflow_dispatch:
 permissions:
