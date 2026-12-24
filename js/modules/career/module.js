@@ -26,7 +26,7 @@ import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js"
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
 import { getCareerMatchPreparation, saveCareerMatchPreparation } from "../../core/match-preparation-persistence.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
-import { processMatchDiscipline } from "../../core/player-discipline.js";
+import { processMatchDiscipline, getPlayerDisciplineRecord } from "../../core/player-discipline.js";
 import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
@@ -641,7 +641,7 @@ export const careerModule = {
         const player = activeMarketEngine.getClubRoster(saved.career.clubId).find(item => item.id === playerId);
         const container = root.querySelector("[data-squad-profile-container]");
         if (currentView === "career-area-squad-training") render(currentView);
-         else if (player && container) container.innerHTML = renderCareerSquadProfile(player, getClubById(saved.career.clubId)?.name ?? saved.career.clubId);
+         else if (player && container) container.innerHTML = renderCareerSquadProfile({ ...player, discipline: getPlayerDisciplineRecord(saved.career, saved.career.competitionId, playerId), disciplineCompetitionName: getCompetitionById(saved.career.competitionId)?.shortName ?? "Competição atual" }, getClubById(saved.career.clubId)?.name ?? saved.career.clubId);
         return;
       }
       const intensitySelect = target.closest?.("[data-player-training-intensity]");
@@ -1341,7 +1341,7 @@ root.addEventListener("submit", event => {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const player = career ? activeMarketEngine?.getClubRoster(career.clubId).find(item => item.id === squadPlayerButton.dataset.squadPlayerId) : null;
         const container = root.querySelector("[data-squad-profile-container]");
-        if (player && container) { container.innerHTML = renderCareerSquadProfile(player, getClubById(career.clubId)?.name ?? career.clubId); container.querySelector(".player-profile-modal")?.focus(); }
+        if (player && container) { container.innerHTML = renderCareerSquadProfile({ ...player, discipline: getPlayerDisciplineRecord(career, career.competitionId, player.id), disciplineCompetitionName: getCompetitionById(career.competitionId)?.shortName ?? "Competição atual" }, getClubById(career.clubId)?.name ?? career.clubId); container.querySelector(".player-profile-modal")?.focus(); }
         return;
       }
       const squadFilter = event.target.closest("[data-squad-filter]");
