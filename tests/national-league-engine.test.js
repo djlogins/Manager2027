@@ -20,6 +20,16 @@ test("Brasileirão Série A gera 380 partidas em 38 rodadas sem repetir confront
   assert.equal(fixtures.length, 380);
   assert.equal(new Set(fixtures.map(match => match.id)).size, 380);
   assert.equal(new Set(fixtures.map(match => match.round)).size, 38);
+  const openingRound = fixtures.filter(match => match.round === 1).map(match => [match.home, match.away]);
+  assert.deepEqual(openingRound, [
+    ["fluminense", "mirassol"], ["vasco", "corinthians"], ["palmeiras", "fortaleza"],
+    ["sao-paulo", "bahia"], ["novorizontino", "coritiba"], ["atletico-mg", "juventude"],
+    ["gremio", "red-bull-bragantino"], ["athletico-pr", "santos"], ["vitoria", "cruzeiro"],
+    ["vila-nova", "flamengo"]
+  ]);
+  assert.equal(fixtures.find(match => match.round === 19).date, "2027-06-17");
+  assert.equal(fixtures.find(match => match.round === 20).date, "2027-07-28");
+  assert.equal(fixtures.find(match => match.round === 38).date, "2027-12-01");
   assert.ok(Array.from({ length: 38 }, (_, index) => fixtures.filter(match => match.round === index + 1).length).every(count => count === 10));
   for (const team of brasileiraoSerieA2027Clubs) {
     const matches = fixtures.filter(match => match.home === team.id || match.away === team.id);
