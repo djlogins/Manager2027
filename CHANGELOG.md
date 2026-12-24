@@ -1,3 +1,20 @@
+## [0.77.0] — IA administrativa dos clubes
+
+### Adicionado
+- Clubes controlados pelo computador recebem revisões administrativas mensais dentro da carreira.
+- A IA avalia receitas, custos estimados, folha projetada, caixa e endividamento para definir uma estratégia de austeridade, equilíbrio ou crescimento.
+- Cada clube recebe uma política de orçamento de transferências, teto salarial recomendado, plano de elenco e diretriz de investimento na estrutura.
+- As decisões e justificativas ficam registradas por clube, com histórico limitado para preservar o tamanho do save.
+- Clubes sem elenco ou perfil financeiro cadastrado aguardam dados; a IA não inventa informações.
+- O clube do treinador e seu livro financeiro legado permanecem fora da automação administrativa.
+
+### Limites desta entrega
+- Esta etapa define políticas e decisões administrativas. Não executa contratações, dispensas, renovações ou transferências; essas movimentações serão integradas ao mercado global na Etapa 18.
+- A simulação de partidas dos demais clubes e a evolução global dos jogadores continuam nas Etapas 16 e 17.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.76.0] — Estrutura universal dos clubes
 
 ### Adicionado
