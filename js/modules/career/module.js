@@ -8,6 +8,7 @@ import { processClubAdministration } from "../../core/club-administration-ai.js"
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
+import { processGlobalPlayerDevelopment } from "../../core/global-player-development.js";
 import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
@@ -115,15 +116,40 @@ export const careerModule = {
     function processCareerWorldAdvancement(careerToProcess, dates) {
       const development = processCareerDevelopment(careerToProcess, dates);
       if (!development.ok) return development;
-      const simulationMarket = createPlayerMarketEngine([], development.career.playerMarketState ?? playerMarketEngine.exportState());
-      const globalSimulation = simulateGlobalFootball(development.career, {
+
+      // As políticas administrativas do mês orientam o treinamento dos clubes da IA.
+      const administration = processClubAdministration(development.career, {
+        ...dates,
+        clubs: clubCatalog,
+        getFinanceProfile: getClubFinanceProfile
+      });
+      if (!administration.ok) return administration;
+
+      const simulationMarket = createPlayerMarketEngine([], administration.career.playerMarketState ?? playerMarketEngine.exportState());
+      const globalSimulation = simulateGlobalFootball(administration.career, {
         ...dates,
         competitionIds: competitions.map(competition => competition.id),
         getPlayers: clubId => simulationMarket.getSelectablePlayers(clubId),
         getTeamStrength: clubId => calculateTeamStrength(clubId, simulationMarket)
       });
       if (!globalSimulation.ok) return globalSimulation;
-      return processClubAdministration(globalSimulation.career, { ...dates, clubs: clubCatalog, getFinanceProfile: getClubFinanceProfile });
+
+      const simulatedMatchResults = globalSimulation.summary.results
+        .map(item => globalSimulation.career.globalFootballState?.competitions?.[item.competitionId]?.results
+          ?.find(result => result.matchId === item.matchId))
+        .filter(Boolean);
+      const globalDevelopment = processGlobalPlayerDevelopment(globalSimulation.career, {
+        ...dates,
+        matchResults: simulatedMatchResults
+      });
+      if (!globalDevelopment.ok) return globalDevelopment;
+
+      return {
+        ...globalDevelopment,
+        worldDevelopmentSummary: globalDevelopment.summary,
+        administrationSummary: administration.summary,
+        globalSimulationSummary: globalSimulation.summary
+      };
     }
 
     function activateCareerWorld(career) {

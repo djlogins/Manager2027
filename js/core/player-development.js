@@ -57,7 +57,7 @@ function normalizePlayer(player) {
   };
 }
 
-function trainPlayer(player, collectivePlan = "balanced", staffLevel = "standard") {
+export function trainPlayer(player, collectivePlan = "balanced", staffLevel = "standard") {
   const prepared = normalizePlayer(player);
   if (prepared.skipped) return { player, gains: 0, skipped: true };
   const next = prepared.player;
@@ -166,7 +166,7 @@ export function processCareerDevelopment(career, { fromDate, toDate } = {}) {
   while (lastConditionDate < toDate) {
     lastConditionDate = nextDate(lastConditionDate);
     for (const record of state.players) {
-      if (!record?.player) continue;
+      if (!record?.player || record.currentClubId !== career.clubId) continue;
       const player = record.player;
       const intensity = VALID_INTENSITIES.has(player.trainingIntensity) ? player.trainingIntensity : "moderate";
       const current = Number.isFinite(Number(player.physicalCondition)) ? clamp(Number(player.physicalCondition),0,100) : 100;
@@ -178,7 +178,7 @@ export function processCareerDevelopment(career, { fromDate, toDate } = {}) {
   while (weekDays(lastProcessedDate,toDate) >= 1) {
     const weekDate = new Date(Date.parse(lastProcessedDate+"T00:00:00Z")+7*86400000).toISOString().slice(0,10);
     for (const record of state.players) {
-      if (!record?.player) continue;
+      if (!record?.player || record.currentClubId !== career.clubId) continue;
       const result = trainPlayer(record.player, collectivePlan, staffLevel);
       if (result.skipped) continue;
       record.player = result.player;
