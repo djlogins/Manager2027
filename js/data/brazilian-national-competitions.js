@@ -24,7 +24,7 @@ export const brazilianNationalCompetitions = Object.freeze([
       pauseEnd: "2027-07-25",
       returnDate: "2027-07-28"
     },
-    scheduleStatus: "generated-until-official-fixture-import",
+    scheduleStatus: "official-basic-fixture-published-pending-import",
     officialSource: "CBF — REC e tabela básica do Campeonato Brasileiro Série A 2027"
   }),
   Object.freeze({
