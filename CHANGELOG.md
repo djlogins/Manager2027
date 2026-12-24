@@ -1,3 +1,15 @@
+## [0.85.0] — 2026-12-24
+
+### Adicionado
+- A lista permanente de relacionados (20 a 25 atletas, com pelo menos 2 goleiros) agora é obrigatória antes de jogar ou simular partidas do clube controlado pelo usuário.
+- Se a lista estiver incompleta, o jogo encaminha o treinador para Meu Elenco > Plantel, sem iniciar nem registrar a partida.
+- A escalação e o banco das partidas ao vivo usam apenas os relacionados disponíveis; lesionados e suspensos ficam fora.
+- As simulações rápidas também usam apenas os relacionados disponíveis e montam os titulares a partir dessa lista, em vez de utilizar todo o elenco.
+- Incluídos testes de regressão para os caminhos de partida e simulação.
+
+### Processo
+- Versão 0.85.0 e cache do Service Worker v159.
+
 ## [0.84.1] — 2026-12-24
 
 ### Corrigido
