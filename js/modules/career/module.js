@@ -4,6 +4,7 @@ import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../..
 import { clubs as clubCatalog, getClubsForCompetition, getClubById } from "../../data/clubs.js";
 import { createCareerStorage } from "../../core/career-storage.js";
 import { createClubWorldState, isValidClubWorldState } from "../../core/club-world-state.js";
+import { processClubAdministration } from "../../core/club-administration-ai.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateMatch } from "../../core/match-simulation.js";
@@ -193,7 +194,11 @@ export const careerModule = {
             const latest = storage.get(savedCareer.id) ?? savedCareer;
             return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
           },
-          processAdvancement: (careerToProcess, dates) => processCareerDevelopment(careerToProcess, dates)
+          processAdvancement: (careerToProcess, dates) => {
+            const development = processCareerDevelopment(careerToProcess, dates);
+            if (!development.ok) return development;
+            return processClubAdministration(development.career, { ...dates, clubs: clubCatalog, getFinanceProfile: getClubFinanceProfile });
+          }
         });
       }
       return savedCareer;
