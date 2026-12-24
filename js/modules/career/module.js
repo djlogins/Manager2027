@@ -383,6 +383,23 @@ export const careerModule = {
             ${season.getStandings(group.id).map((row, index) => `<tr class="${row.clubId === currentCareer.clubId ? "user-club" : ""}"><td>${index + 1}</td><td>${escapeHtml(row.clubName)}</td><td>${row.played}</td><td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td><td>${row.goalDifference}</td><td><strong>${row.points}</strong></td></tr>`).join("")}
           </tbody></table></div>
         </div>`).join("") : "";
+      const competitionStatsHtml = view === "career-area-competitions" && typeof season?.getStatistics === "function" ? (() => {
+        const stats = season.getStatistics();
+        const scorers = season.getTopScorers(10);
+        return `<section class="season-panel"><p class="eyebrow">ESTATÍSTICAS DA SÉRIE A</p>
+          <div class="overview-quick-grid">
+            <article><small>PARTIDAS</small><strong>${stats.matchesPlayed}/${stats.totalMatches}</strong></article>
+            <article><small>GOLS</small><strong>${stats.goals}</strong></article>
+            <article><small>MÉDIA DE GOLS</small><strong>${stats.averageGoalsPerMatch.toFixed(2)}</strong></article>
+            <article><small>FINALIZAÇÕES</small><strong>${stats.shots}</strong></article>
+            <article><small>NO ALVO</small><strong>${stats.shotsOnTarget}</strong></article>
+            <article><small>CARTÕES</small><strong>${stats.yellowCards} amarelos • ${stats.redCards} vermelhos</strong></article>
+          </div>
+          <h3>Artilharia</h3>
+          ${scorers.length ? `<div class="standings-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Jogador</th><th>Clube</th><th>Gols</th></tr></thead><tbody>${scorers.map((row, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(row.playerName)}</td><td>${escapeHtml(getClubById(row.clubId)?.name ?? row.clubName)}</td><td><strong>${row.goals}</strong></td></tr>`).join("")}</tbody></table></div>` : `<p class="career-muted">A artilharia será preenchida conforme as partidas forem simuladas e os gols tiverem autoria registrada.</p>`}
+          <p class="career-muted">A artilharia usa os lances individuais das partidas simuladas. Resultados inseridos manualmente atualizam a tabela e os gols do campeonato, mas não atribuem gols a jogadores. Vagas continentais aguardam a confirmação do regulamento oficial de 2027.</p>
+        </section>`;
+      })() : "";
       const fixtureGroups = view === "career-area-calendar" && season ? [...new Set(season.getFixtures().map(match => match.round))].map(round => ({
         round,
         matches: season.getFixtures().filter(match => match.round === round)
@@ -646,7 +663,7 @@ export const careerModule = {
               ${view === "career-area-finance" ? financePanel : ""}
               ${view === "career-area-board" ? managerJourneyPanel : ""}
               ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
-              ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
+              ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>${competitionStatsHtml}<section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
               ${view === "career-area-squad" ? squadAreaMenu : ""}
               ${view === "career-area-squad-plantel" ? squadPanel : ""}
