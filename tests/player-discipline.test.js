@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { processMatchDiscipline, getPlayerDisciplineAvailability, getPlayerDisciplineRecord } from "../js/core/player-discipline.js";
+import { processMatchDiscipline, getPlayerDisciplineAvailability, getPlayerDisciplineRecord, rebuildCareerDiscipline } from "../js/core/player-discipline.js";
 
 const match = (id, round = 1) => ({ id, home: "club-a", away: "club-b", date: "2027-01-10", round, phase: "taça-guanabara" });
 const result = (...events) => ({ simulation: { events } });
@@ -68,3 +68,6 @@ test("não mistura cartões entre competições ou temporadas", () => {
   const nextSeason = { ...career, season: 2028 };
   assert.equal(getPlayerDisciplineRecord(nextSeason, "carioca-2027", "p1"), null);
 });
+
+test("reconstrói cartões de partidas antigas ao migrar uma carreira já iniciada",()=>{const career={competitionId:"carioca-2027",season:2027,matchResults:[{matchId:"old-1",simulation:{events:[yellow()]}},{matchId:"old-2",simulation:{events:[yellow()]}},{matchId:"old-3",simulation:{events:[yellow()]}}]};const matches=[match("old-1",1),match("old-2",2),match("old-3",3)];const rebuilt=rebuildCareerDiscipline(career,matches);assert.equal(rebuilt.disciplineVersion,1);assert.equal(getPlayerDisciplineRecord(rebuilt,"carioca-2027","p1").suspendedMatches,1);assert.equal(rebuilt.playerDiscipline["carioca-2027"].processedMatchIds.length,3);});
+test("zeragem da rodada afeta os clubes que já disputaram a rodada, sem apagar a contagem dos demais",()=>{let career={competitionId:"carioca-2027",season:2027};career=processMatchDiscipline(career,{...match("a1",3),home:"club-a",away:"club-x"},result(yellow("p1","club-a")));career=processMatchDiscipline(career,{...match("a2",4),home:"club-a",away:"club-x"},result(yellow("p1","club-a")));career=processMatchDiscipline(career,{...match("b1",3),home:"club-c",away:"club-y"},result(yellow("p2","club-c")));career=processMatchDiscipline(career,{...match("b2",4),home:"club-c",away:"club-y"},result(yellow("p2","club-c")));career=processMatchDiscipline(career,{...match("a3",5),home:"club-a",away:"club-x"},result());assert.equal(getPlayerDisciplineRecord(career,"carioca-2027","p1").yellowCards,0);assert.equal(getPlayerDisciplineRecord(career,"carioca-2027","p2").yellowCards,2);});
