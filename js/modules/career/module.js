@@ -26,6 +26,7 @@ import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js"
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
 import { getCareerMatchPreparation, saveCareerMatchPreparation } from "../../core/match-preparation-persistence.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
+import { processMatchDiscipline, getPlayerDisciplineRecord, rebuildCareerDiscipline } from "../../core/player-discipline.js";
 import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
@@ -125,6 +126,12 @@ export const careerModule = {
         };
         const migrated = storage.save(savedCareer);
         if (migrated.ok) savedCareer = migrated.career;
+      }
+      if (savedCareer.disciplineVersion !== 1) {
+        const disciplineSeason = createSeasonEngine(savedCareer.competitionId, savedCareer.matchResults ?? []);
+        const rebuiltCareer = rebuildCareerDiscipline(savedCareer, disciplineSeason.getAvailableMatches());
+        const migratedDiscipline = storage.save(rebuiltCareer);
+        if (migratedDiscipline.ok) savedCareer = migratedDiscipline.career;
       }
       if (activeMarketCareerId !== savedCareer.id || !activeCareerMarket) {
         activeCareerMarket = createCareerMarket({
@@ -640,7 +647,7 @@ export const careerModule = {
         const player = activeMarketEngine.getClubRoster(saved.career.clubId).find(item => item.id === playerId);
         const container = root.querySelector("[data-squad-profile-container]");
         if (currentView === "career-area-squad-training") render(currentView);
-         else if (player && container) container.innerHTML = renderCareerSquadProfile(player, getClubById(saved.career.clubId)?.name ?? saved.career.clubId);
+         else if (player && container) container.innerHTML = renderCareerSquadProfile({ ...player, discipline: getPlayerDisciplineRecord(saved.career, saved.career.competitionId, playerId), disciplineCompetitionName: getCompetitionById(saved.career.competitionId)?.shortName ?? "Competição atual" }, getClubById(saved.career.clubId)?.name ?? saved.career.clubId);
         return;
       }
       const intensitySelect = target.closest?.("[data-player-training-intensity]");
@@ -1025,7 +1032,8 @@ root.addEventListener("submit", event => {
       if (!saved.ok) return { ok: false, reason: saved.reason };
       const careerSnapshot = { ...career, playerMarketState: careerWorldSnapshot() };
       const fatiguedCareer = applyMatchFatigue(careerSnapshot, simulated.simulation.playerRatings ?? [], matchId);
-      const updated = { ...fatiguedCareer, matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
+      const disciplinedCareer = processMatchDiscipline(fatiguedCareer, match, saved.result);
+      const updated = { ...disciplinedCareer, matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
       const persisted = storage.save(updated);
       if (!persisted.ok) return { ok: false, reason: "storage-unavailable" };
       activeCareerFinance?.refreshCareer(persisted.career);
@@ -1337,7 +1345,7 @@ root.addEventListener("submit", event => {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const player = career ? activeMarketEngine?.getClubRoster(career.clubId).find(item => item.id === squadPlayerButton.dataset.squadPlayerId) : null;
         const container = root.querySelector("[data-squad-profile-container]");
-        if (player && container) { container.innerHTML = renderCareerSquadProfile(player, getClubById(career.clubId)?.name ?? career.clubId); container.querySelector(".player-profile-modal")?.focus(); }
+        if (player && container) { container.innerHTML = renderCareerSquadProfile({ ...player, discipline: getPlayerDisciplineRecord(career, career.competitionId, player.id), disciplineCompetitionName: getCompetitionById(career.competitionId)?.shortName ?? "Competição atual" }, getClubById(career.clubId)?.name ?? career.clubId); container.querySelector(".player-profile-modal")?.focus(); }
         return;
       }
       const squadFilter = event.target.closest("[data-squad-filter]");

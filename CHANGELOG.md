@@ -1,3 +1,16 @@
+## [0.74.0] — Sistema disciplinar: cartões e suspensões automáticas
+
+### Adicionado
+- Base de disciplina individual por jogador, competição e temporada.
+- Acúmulo de três cartões amarelos gera suspensão automática de uma partida na mesma competição.
+- Cartão vermelho direto ou expulsão pelo segundo amarelo gera suspensão automática de uma partida.
+- Suspensões são consumidas ao concluir a próxima partida da equipe na competição; cartões ficam registrados no histórico individual.
+- Zeragem de amarelos na rodada de referência do Carioca e ao fim da primeira fase do Paulistão, sem apagar suspensões pendentes.
+- Bloqueio de atletas suspensos na lista de disponíveis, na escalação e no banco do clube controlado.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.73.0] — Rebalanceamento de desgaste e recuperação física\n\n### Ajustado\n- Desgaste por partida de 90 minutos reduzido de aproximadamente 16,2 para 12,2 pontos de condição.\n- Recuperação diária ajustada por intensidade: intenso -0,7; moderado +0,2; leve +1,0; descanso +3,0 pontos.\n- Limites de condição física e evolução técnica por intensidade preservados.\n- Versão, histórico, testes e cache do Service Worker sincronizados.\n\n## [0.72.1] — Notas individuais na simulação rápida
 
 ### Corrigido

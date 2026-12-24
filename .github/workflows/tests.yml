@@ -9,6 +9,7 @@ on:
       - etapa-08-escudos-oficiais
       - etapa-09-meu-elenco
       - etapa-11-sistema-atributos
+      - etapa-12-sistema-disciplinar
   pull_request:
   workflow_dispatch:
 permissions:
