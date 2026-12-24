@@ -4,7 +4,7 @@ import { createNationalLeagueEngine } from "../js/core/national-league-engine.js
 import { brasileiraoSerieA2027Clubs, getBrazilianNationalCompetition } from "../js/data/brazilian-national-competitions.js";
 
 test("catálogo nacional identifica as quatro divisões e a Copa do Brasil", () => {
-  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-a-2027").status, "available");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-a-2027").status, "in-development");
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-b-2027").status, "planned");
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-c-2027").participantCount, 24);
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-d-2027").participantCount, 96);
@@ -66,4 +66,19 @@ test("temporada incompleta não declara campeão nem rebaixados; temporada compl
   assert.ok(progress.champion);
   assert.equal(progress.relegated.length, 4);
   assert.equal(progress.finalRanking.length, 20);
+});
+
+test("motor gera datas coerentes para a temporada seguinte sem repetir a pausa de 2027", () => {
+  const engine = createNationalLeagueEngine({
+    competitionId: "brasileirao-serie-a-2028",
+    seasonYear: 2028,
+    teams: brasileiraoSerieA2027Clubs,
+    startDate: "2028-01-27",
+    calendar: { round19Date: "2027-06-17", returnDate: "2027-07-28" }
+  });
+  const fixtures = engine.getFixtures();
+  assert.equal(fixtures.find(match => match.round === 19).date, "2028-06-17");
+  assert.equal(fixtures.find(match => match.round === 20).date, "2028-07-28");
+  assert.equal(fixtures.find(match => match.round === 38).date, "2028-12-01");
+  assert.equal(new Set(fixtures.map(match => match.date)).size, 38);
 });
