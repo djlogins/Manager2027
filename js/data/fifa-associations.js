@@ -13,9 +13,69 @@ const confederations = Object.freeze([
 ]);
 
 const flagCodes = Object.freeze({AFG:"AF",AUS:"AU",BHR:"BH",BAN:"BD",BHU:"BT",BRU:"BN",CAM:"KH",CHN:"CN",TPE:"TW",PRK:"KP",GUM:"GU",HKG:"HK",IND:"IN",IDN:"ID",IRN:"IR",IRQ:"IQ",JPN:"JP",JOR:"JO",KSA:"SA",KUW:"KW",KGZ:"KG",LAO:"LA",LBN:"LB",MAC:"MO",MAS:"MY",MDV:"MV",MNG:"MN",MYA:"MM",NEP:"NP",OMA:"OM",PAK:"PK",PLE:"PS",PHI:"PH",QAT:"QA",SGP:"SG",KOR:"KR",SRI:"LK",SYR:"SY",TJK:"TJ",THA:"TH",TLS:"TL",TKM:"TM",UAE:"AE",UZB:"UZ",VIE:"VN",YEM:"YE",ALG:"DZ",ANG:"AO",BEN:"BJ",BOT:"BW",BFA:"BF",BDI:"BI",CPV:"CV",CMR:"CM",CTA:"CF",CHA:"TD",COM:"KM",CGO:"CG",COD:"CD",CIV:"CI",DJI:"DJ",EGY:"EG",EQG:"GQ",ERI:"ER",SWZ:"SZ",ETH:"ET",GAB:"GA",GAM:"GM",GHA:"GH",GUI:"GN",GNB:"GW",KEN:"KE",LES:"LS",LBR:"LR",LBY:"LY",MAD:"MG",MWI:"MW",MLI:"ML",MTN:"MR",MRI:"MU",MAR:"MA",MOZ:"MZ",NAM:"NA",NIG:"NE",NGA:"NG",RWA:"RW",STP:"ST",SEN:"SN",SEY:"SC",SLE:"SL",SOM:"SO",RSA:"ZA",SSD:"SS",SDN:"SD",TAN:"TZ",TOG:"TG",TUN:"TN",UGA:"UG",ZAM:"ZM",ZIM:"ZW",AIA:"AI",ATG:"AG",ARU:"AW",BAH:"BS",BRB:"BB",BLZ:"BZ",BER:"BM",VGB:"VG",CAN:"CA",CAY:"KY",CRC:"CR",CUB:"CU",CUW:"CW",DMA:"DM",DOM:"DO",SLV:"SV",GRN:"GD",GUA:"GT",GUY:"GY",HAI:"HT",HON:"HN",JAM:"JM",MEX:"MX",MSR:"MS",NCA:"NI",PAN:"PA",PUR:"PR",SKN:"KN",LCA:"LC",VIN:"VC",SUR:"SR",TRI:"TT",TCA:"TC",VIR:"VI",USA:"US",ARG:"AR",BOL:"BO",BRA:"BR",CHI:"CL",COL:"CO",ECU:"EC",PAR:"PY",PER:"PE",URU:"UY",VEN:"VE",ALB:"AL",AND:"AD",ARM:"AM",AUT:"AT",AZE:"AZ",BLR:"BY",BEL:"BE",BIH:"BA",BUL:"BG",CRO:"HR",CYP:"CY",CZE:"CZ",DEN:"DK",ENG:"GB",EST:"EE",FRO:"FO",FIN:"FI",FRA:"FR",GEO:"GE",GER:"DE",GIB:"GI",GRE:"GR",HUN:"HU",ISL:"IS",IRL:"IE",ISR:"IL",ITA:"IT",KAZ:"KZ",KOS:"XK",LVA:"LV",LIE:"LI",LTU:"LT",LUX:"LU",MKD:"MK",MLT:"MT",MDA:"MD",MNE:"ME",NED:"NL",NIR:"GB",NOR:"NO",POL:"PL",POR:"PT",ROU:"RO",RUS:"RU",SMR:"SM",SCO:"GB",SRB:"RS",SVK:"SK",SVN:"SI",ESP:"ES",SWE:"SE",SUI:"CH",TUR:"TR",UKR:"UA",WAL:"GB",ASA:"AS",COK:"CK",FIJ:"FJ",NCL:"NC",NZL:"NZ",PNG:"PG",SAM:"WS",SOL:"SB",TAH:"PF",TGA:"TO",VAN:"VU"});
+
+const localizedNames = Object.freeze({
+  ENG: "Inglaterra", SCO: "Escócia", WAL: "País de Gales", NIR: "Irlanda do Norte",
+  TPE: "Taipé Chinês", HKG: "Hong Kong", MAC: "Macau", PRK: "Coreia do Norte",
+  KOR: "Coreia do Sul", IRN: "Irã", USA: "Estados Unidos", TUR: "Turquia",
+  SKN: "São Cristóvão e Névis", LCA: "Santa Lúcia", VIN: "São Vicente e Granadinas",
+  TAH: "Taiti", ASA: "Samoa Americana", FRO: "Ilhas Faroé", CPV: "Cabo Verde",
+  SWZ: "Essuatíni", GAM: "Gâmbia", KAZ: "Cazaquistão", KGZ: "Quirguistão",
+  CIV: "Costa do Marfim", COD: "República Democrática do Congo", CGO: "Congo",
+  STP: "São Tomé e Príncipe", KSA: "Arábia Saudita", UAE: "Emirados Árabes Unidos",
+  MYA: "Mianmar", LAO: "Laos", VIE: "Vietnã", SRI: "Sri Lanka",
+  BFA: "Burkina Faso", GUI: "Guiné", GNB: "Guiné-Bissau", EQG: "Guiné Equatorial",
+  CTA: "República Centro-Africana", TJK: "Tajiquistão", TKM: "Turcomenistão",
+  CZE: "Chéquia", NED: "Países Baixos", IRL: "Irlanda", MKD: "Macedônia do Norte",
+  BIH: "Bósnia e Herzegovina", MDA: "Moldávia", RUS: "Rússia", BLR: "Belarus",
+  GER: "Alemanha", GRE: "Grécia", CRO: "Croácia", HUN: "Hungria",
+  SUI: "Suíça", SWE: "Suécia", NOR: "Noruega", DEN: "Dinamarca",
+  BEL: "Bélgica", FRA: "França", ESP: "Espanha", POR: "Portugal",
+  AUT: "Áustria", ALB: "Albânia", AND: "Andorra", ARM: "Armênia",
+  AZE: "Azerbaijão", GEO: "Geórgia", ISR: "Israel", UKR: "Ucrânia",
+  SRB: "Sérvia", SVN: "Eslovênia", SVK: "Eslováquia", POL: "Polônia",
+  ROU: "Romênia", BUL: "Bulgária", CYP: "Chipre", EST: "Estônia",
+  LVA: "Letônia", LTU: "Lituânia", LUX: "Luxemburgo", MNE: "Montenegro",
+  SMR: "San Marino", GIB: "Gibraltar", KOS: "Kosovo", ISL: "Islândia",
+  FIN: "Finlândia", MLT: "Malta", LIE: "Liechtenstein", AZE: "Azerbaijão",
+  BRU: "Brunei", CHN: "China", KOR: "Coreia do Sul", PHI: "Filipinas",
+  QAT: "Catar", THA: "Tailândia", JPN: "Japão", IND: "Índia",
+  PLE: "Palestina", BAN: "Bangladesh", BHU: "Butão", NEP: "Nepal",
+  OMA: "Omã", PAK: "Paquistão", KUW: "Kuwait", BHR: "Bahrein",
+  JOR: "Jordânia", IRQ: "Iraque", SYR: "Síria", YEM: "Iêmen",
+  IDN: "Indonésia", MAS: "Malásia", MDV: "Maldivas", MNG: "Mongólia",
+  CAM: "Camboja", TLS: "Timor-Leste", PNG: "Papua-Nova Guiné",
+  NZL: "Nova Zelândia", FIJ: "Fiji", COK: "Ilhas Cook",
+  SAM: "Samoa", SOL: "Ilhas Salomão", TGA: "Tonga", VAN: "Vanuatu",
+  NCL: "Nova Caledônia", ARG: "Argentina", BOL: "Bolívia", BRA: "Brasil",
+  CHI: "Chile", COL: "Colômbia", ECU: "Equador", PAR: "Paraguai",
+  PER: "Peru", URU: "Uruguai", VEN: "Venezuela", MEX: "México",
+  CAN: "Canadá", CRC: "Costa Rica", CUB: "Cuba", CUW: "Curaçao",
+  DOM: "República Dominicana", SLV: "El Salvador", GUA: "Guatemala",
+  GUY: "Guiana", HAI: "Haiti", HON: "Honduras", JAM: "Jamaica",
+  NCA: "Nicarágua", PAN: "Panamá", PUR: "Porto Rico", SUR: "Suriname",
+  TRI: "Trinidad e Tobago", ATG: "Antígua e Barbuda", BRB: "Barbados",
+  BLZ: "Belize", DMA: "Dominica", GRN: "Granada", MSR: "Montserrat",
+  TCA: "Ilhas Turcas e Caicos", AIA: "Anguilla", ARU: "Aruba",
+  BAH: "Bahamas", BER: "Bermudas", VGB: "Ilhas Virgens Britânicas",
+  CAY: "Ilhas Cayman", VIR: "Ilhas Virgens Americanas",
+  ANG: "Angola", BEN: "Benim", BOT: "Botsuana", BDI: "Burundi",
+  CMR: "Camarões", CHA: "Chade", COM: "Comores", DJI: "Djibuti",
+  EGY: "Egito", ERI: "Eritreia", ETH: "Etiópia", GAB: "Gabão",
+  GHA: "Gana", KEN: "Quênia", LES: "Lesoto", LBR: "Libéria",
+  LBY: "Líbia", MAD: "Madagascar", MWI: "Malawi", MLI: "Mali",
+  MTN: "Mauritânia", MRI: "Maurício", MAR: "Marrocos", MOZ: "Moçambique",
+  NAM: "Namíbia", NIG: "Níger", NGA: "Nigéria", RWA: "Ruanda",
+  SEN: "Senegal", SEY: "Seicheles", SLE: "Serra Leoa", SOM: "Somália",
+  RSA: "África do Sul", SSD: "Sudão do Sul", SDN: "Sudão",
+  TAN: "Tanzânia", TOG: "Togo", TUN: "Tunísia", UGA: "Uganda",
+  ZAM: "Zâmbia", ZIM: "Zimbábue"
+});
+const regionDisplayNames = new Intl.DisplayNames(["pt-BR"], { type: "region" });
+
 const regionalFlag = code => code ? [...code].map(char => String.fromCodePoint(127397 + char.charCodeAt(0))).join("") : "🏳️";
-export const fifaAssociations = Object.freeze(rows.map(item => Object.freeze({ ...item, fifaCode: item.code, flagCode: flagCodes[item.code] ?? "", flag: regionalFlag(flagCodes[item.code]) })));
+export const fifaAssociations = Object.freeze(rows.map(item => Object.freeze({ ...item, fifaCode: item.code, flagCode: flagCodes[item.code] ?? "", flag: regionalFlag(flagCodes[item.code]), displayName: localizedNames[item.code] ?? regionDisplayNames.of(flagCodes[item.code]) ?? item.name })));
 export const fifaConfederations = confederations;
 export function getFifaAssociationFlag(id) { return getFifaAssociationById(id)?.flag ?? "🏳️"; }
 export function getFifaAssociationById(id) { return fifaAssociations.find(item => item.id === id) ?? null; }
-export function getFifaAssociationsByConfederation(id) { return fifaAssociations.filter(item => item.confederation === id).sort((a,b) => a.name.localeCompare(b.name, "pt-BR")); }
+export function getFifaAssociationsByConfederation(id) { return fifaAssociations.filter(item => item.confederation === id).sort((a,b) => a.displayName.localeCompare(b.displayName, "pt-BR")); }
