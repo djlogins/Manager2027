@@ -334,7 +334,84 @@ export const uefaExcludedAssociations = Object.freeze([
 ]);
 export const uefaLeagueExcludedAssociations = Object.freeze(["russia", "liechtenstein"]);
 
-export const worldContinentalPathways = Object.freeze([...cafPathways, ...afcPathways, ...afcCupPathways, ...uefaLeaguePathways, ...uefaCupPathways]);
+
+const CONCACAF_CHAMPIONS_CUP_REFERENCE = "https://www.concacaf.com/competitions/champions-cup/news/2027-concacaf-champions-cup-qualified-clubs";
+const CONCACAF_CENTRAL_CUP_REFERENCE = "https://www.concacaf.com/news/key-details-and-qualified-teams-for-2026-central-american-cup";
+const CONCACAF_CARIBBEAN_CUP_REFERENCE = "https://www.concacaf.com/news/qualified-teams-confirmed-for-2026-caribbean-cup";
+const CFU_CLUB_SHIELD_REFERENCE = "https://caribbean-football-union.euwest01.umbraco.io/cfu-club-shield/news/cfu-announces-matchups-for-2026-cfu-club-shield/";
+const CONCACAF_SOURCE = "https://www.concacaf.com/competitions/champions-cup/";
+
+const concacafCentralAmericanLeagues = [
+  ["belize", "Premier League of Belize"],
+  ["costa-rica", "Primera División"],
+  ["el-salvador", "Primera División"],
+  ["guatemala", "Liga Nacional"],
+  ["honduras", "Liga Nacional"],
+  ["nicaragua", "Liga Primera"],
+  ["panama", "Liga Panameña de Fútbol"]
+].map(([associationId, name]) => Object.freeze({
+  id: "concacaf-" + associationId + "-central-american-cup",
+  associationId, name, type: "league", confederation: "CONCACAF",
+  continentalCompetition: "Concacaf Central American Cup → Concacaf Champions Cup",
+  qualificationPath: "regional-qualifier", status: "planned",
+  source: CONCACAF_CENTRAL_CUP_REFERENCE, reference: CONCACAF_CHAMPIONS_CUP_REFERENCE,
+  notes: "A classificação doméstica define os representantes da associação na Central American Cup. Em 2026, 20 clubes de sete associações participaram; os quatro semifinalistas e os dois vencedores do Play-In avançaram à Champions Cup 2027. Vagas e critérios domésticos podem mudar por temporada."
+}));
+
+const concacafNorthAmericanPathways = [
+  Object.freeze({ id:"concacaf-canada-cpl", associationId:"canada", name:"Canadian Premier League", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"league-positions", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"A temporada 2026 concedeu duas vagas à Champions Cup: ao campeão do Canadian Premier League Shield/North Star Cup e ao próximo clube melhor classificado ainda não qualificado." }),
+  Object.freeze({ id:"concacaf-canada-championship", associationId:"canada", name:"Canadian Championship", type:"cup", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"cup-winner", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"O campeão do Canadian Championship 2026 recebeu uma vaga na Concacaf Champions Cup 2027." }),
+  Object.freeze({ id:"concacaf-canada-mls", associationId:"canada", name:"Major League Soccer (clubes canadenses)", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"league-positions", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"Clubes canadenses participantes da MLS também podem obter vagas pelo sistema de classificação da liga; Vancouver Whitecaps qualificou-se pela MLS Cup 2026." }),
+  Object.freeze({ id:"concacaf-usa-mls", associationId:"united-states", name:"Major League Soccer", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"league-positions", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"A MLS distribuiu cinco vagas para a Champions Cup 2027, por meio da MLS Cup e da classificação da temporada regular. A liga também inclui clubes canadenses." }),
+  Object.freeze({ id:"concacaf-usa-open-cup", associationId:"united-states", name:"U.S. Open Cup", type:"cup", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"cup-winner", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"O campeão da U.S. Open Cup 2026 recebeu uma vaga na Concacaf Champions Cup 2027." }),
+  Object.freeze({ id:"concacaf-usa-leagues-cup", associationId:"united-states", name:"Leagues Cup", type:"cup", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"regional-qualifier", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"Competição regional entre clubes da MLS e da Liga MX; os três primeiros colocados recebem vagas na Champions Cup. Em 2026, as três vagas foram ocupadas por clubes mexicanos." }),
+  Object.freeze({ id:"concacaf-mexico-liga-mx", associationId:"mexico", name:"Liga MX", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"league-positions", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"A Liga MX distribuiu seis vagas para a Champions Cup 2027 por títulos, finais e classificação agregada, com ajustes quando um clube já classificado obteve outra vaga." }),
+  Object.freeze({ id:"concacaf-mexico-leagues-cup", associationId:"mexico", name:"Leagues Cup", type:"cup", confederation:"CONCACAF", continentalCompetition:"Concacaf Champions Cup", qualificationPath:"regional-qualifier", status:"planned", source:CONCACAF_CHAMPIONS_CUP_REFERENCE, reference:CONCACAF_SOURCE, notes:"Competição regional entre clubes da Liga MX e da MLS; os três primeiros colocados recebem vagas na Champions Cup. Em 2026, as três vagas foram ocupadas por clubes mexicanos." })
+];
+
+const concacafCfuShieldLeagues = [
+  ["anguilla", "AFA Senior Male League"],
+  ["antigua-and-barbuda", "Antigua and Barbuda Premier Division"],
+  ["aruba", "Division di Honor"],
+  ["barbados", "Barbados Premier League"],
+  ["british-virgin-islands", "BVIFA National Football League"],
+  ["cayman-islands", "Cayman Islands Premier League"],
+  ["curacao", "Promé Divishon"],
+  ["dominica", "DFA Premier League"],
+  ["grenada", "GFA Premier League"],
+  ["guyana", "GFF Elite League"],
+  ["puerto-rico", "Liga Puerto Rico"],
+  ["saint-kitts-and-nevis", "SKNFA Premier League"],
+  ["saint-lucia", "SLFA First Division"],
+  ["saint-vincent-and-the-grenadines", "NLA Premier League"],
+  ["turks-and-caicos-islands", "Provo Premier League"],
+  ["us-virgin-islands", "USVISF Premier League"]
+].map(([associationId, name]) => Object.freeze({
+  id: "concacaf-" + associationId + "-cfu-club-shield",
+  associationId, name, type: "league", confederation: "CONCACAF",
+  continentalCompetition: "CFU Club Shield → Concacaf Caribbean Cup → Concacaf Champions Cup",
+  qualificationPath: "regional-qualifier", status: "planned",
+  source: CFU_CLUB_SHIELD_REFERENCE, reference: CONCACAF_CARIBBEAN_CUP_REFERENCE,
+  notes: "O campeão nacional elegível pode representar sua associação no CFU Club Shield, conforme regulamento, ranking e vagas da edição. Os dois finalistas do Shield avançam à Caribbean Cup; os três primeiros da Caribbean Cup avançam à Champions Cup. A vaga não é automática para toda temporada."
+}));
+
+const concacafCaribbeanPathways = [
+  Object.freeze({ id:"concacaf-jamaica-premier-league", associationId:"jamaica", name:"Jamaica Premier League", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Caribbean Cup → Concacaf Champions Cup", qualificationPath:"league-positions", status:"planned", source:CONCACAF_CARIBBEAN_CUP_REFERENCE, reference:CONCACAF_CHAMPIONS_CUP_REFERENCE, notes:"O campeão e o vice da Jamaica Premier League 2025/26 classificaram-se à Caribbean Cup 2026; os três primeiros da competição regional avançam à Champions Cup." }),
+  Object.freeze({ id:"concacaf-haiti-champion-des-champions", associationId:"haiti", name:"Champion des Champions", type:"cup", confederation:"CONCACAF", continentalCompetition:"Concacaf Caribbean Cup → Concacaf Champions Cup", qualificationPath:"cup-winner", status:"planned", source:CONCACAF_CARIBBEAN_CUP_REFERENCE, reference:CONCACAF_CHAMPIONS_CUP_REFERENCE, notes:"O campeão do Champion des Champions 2026 representou o Haiti na Caribbean Cup 2026; os três primeiros da competição regional avançam à Champions Cup." }),
+  Object.freeze({ id:"concacaf-dominican-republic-liga", associationId:"dominican-republic", name:"Liga Dominicana de Fútbol", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Caribbean Cup → Concacaf Champions Cup", qualificationPath:"league-positions", status:"planned", source:CONCACAF_CARIBBEAN_CUP_REFERENCE, reference:CONCACAF_CHAMPIONS_CUP_REFERENCE, notes:"O campeão da Liga Dominicana de Fútbol 2026 classificou-se à Caribbean Cup; os três primeiros da competição regional avançam à Champions Cup." }),
+  Object.freeze({ id:"concacaf-dominican-republic-copa-liga", associationId:"dominican-republic", name:"Copa de la Liga Dominicana de Fútbol", type:"cup", confederation:"CONCACAF", continentalCompetition:"Concacaf Caribbean Cup → Concacaf Champions Cup", qualificationPath:"cup-winner", status:"planned", source:CONCACAF_CARIBBEAN_CUP_REFERENCE, reference:CONCACAF_CHAMPIONS_CUP_REFERENCE, notes:"O campeão da Copa de la Liga Dominicana de Fútbol 2026 classificou-se à Caribbean Cup; os três primeiros da competição regional avançam à Champions Cup." }),
+  Object.freeze({ id:"concacaf-suriname-major-league", associationId:"suriname", name:"Suriname Major League", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Caribbean Cup → Concacaf Champions Cup", qualificationPath:"national-champion", status:"planned", source:CONCACAF_CARIBBEAN_CUP_REFERENCE, reference:CONCACAF_CHAMPIONS_CUP_REFERENCE, notes:"O campeão da Suriname Major League 2025/26 classificou-se à Caribbean Cup; os três primeiros da competição regional avançam à Champions Cup." }),
+  Object.freeze({ id:"concacaf-trinidad-tpffl", associationId:"trinidad-and-tobago", name:"TT Premier Football League", type:"league", confederation:"CONCACAF", continentalCompetition:"Concacaf Caribbean Cup → Concacaf Champions Cup", qualificationPath:"league-positions", status:"planned", source:CONCACAF_CARIBBEAN_CUP_REFERENCE, reference:CONCACAF_CHAMPIONS_CUP_REFERENCE, notes:"O campeão e o vice da TT Premier Football League 2025/26 classificaram-se à Caribbean Cup; os três primeiros da competição regional avançam à Champions Cup." })
+];
+
+export const concacafExcludedAssociations = Object.freeze([
+  Object.freeze({ associationId:"bahamas", reason:"Não houve representante das Bahamas nas competições qualificatórias da Champions Cup documentadas para o ciclo 2026/27.", source:CONCACAF_CARIBBEAN_CUP_REFERENCE }),
+  Object.freeze({ associationId:"bermuda", reason:"Não houve representante das Bermudas nas competições qualificatórias da Champions Cup documentadas para o ciclo 2026/27.", source:CONCACAF_CARIBBEAN_CUP_REFERENCE }),
+  Object.freeze({ associationId:"cuba", reason:"Não houve representante de Cuba nas competições qualificatórias da Champions Cup documentadas para o ciclo 2026/27.", source:CONCACAF_CARIBBEAN_CUP_REFERENCE }),
+  Object.freeze({ associationId:"montserrat", reason:"Não houve representante de Montserrat nas competições qualificatórias da Champions Cup documentadas para o ciclo 2026/27.", source:CONCACAF_CARIBBEAN_CUP_REFERENCE })
+]);
+
+export const worldContinentalPathways = Object.freeze([...cafPathways, ...afcPathways, ...afcCupPathways, ...uefaLeaguePathways, ...uefaCupPathways, ...concacafCentralAmericanLeagues, ...concacafNorthAmericanPathways, ...concacafCfuShieldLeagues, ...concacafCaribbeanPathways]);
 
 export function getContinentalPathwaysForAssociation(associationId) {
   return worldContinentalPathways.filter(item => item.associationId === associationId);
