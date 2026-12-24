@@ -5,10 +5,14 @@ function validTeams(teams) {
     new Set(teams.map(team => team.id)).size === teams.length;
 }
 function validScore(value) { return Number.isInteger(value) && value >= 0; }
-function dateForRound(round, startDate, pauseStart, pauseEnd) {
-  if (round === 19 && pauseStart) return "2027-06-17";
-  if (round >= 20 && pauseEnd) {
-    const resumed = new Date("2027-07-28T12:00:00Z");
+function shiftDateYear(value, seasonYear) {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+  return String(seasonYear) + value.slice(4);
+}
+function dateForRound(round, startDate, calendar, seasonYear) {
+  if (round === 19 && calendar.round19Date) return shiftDateYear(calendar.round19Date, seasonYear);
+  if (round >= 20 && calendar.returnDate) {
+    const resumed = new Date(shiftDateYear(calendar.returnDate, seasonYear) + "T12:00:00Z");
     resumed.setUTCDate(resumed.getUTCDate() + (round - 20) * 7);
     return resumed.toISOString().slice(0, 10);
   }
@@ -40,7 +44,7 @@ function makeFixtures(teams, seasonYear, startDate, calendar = {}) {
   const rounds = [...firstLeg, ...secondLeg];
   return rounds.flatMap(games => games.map(match => ({
     ...match,
-    date: dateForRound(match.round, startDate, calendar.pauseStart, calendar.pauseEnd),
+    date: dateForRound(match.round, startDate, calendar, seasonYear),
     status: "scheduled",
     homeGoals: null,
     awayGoals: null,
@@ -51,27 +55,43 @@ function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function rowFor(team) {
   return { clubId: team.id, clubName: team.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
 }
-function compareRows(a, b, results, fixtures) {
-  const basic = b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor;
-  if (basic) return basic;
-  const tied = [a, b];
-  const direct = fixtures.filter(match => tied.some(row => row.clubId === match.home) && tied.some(row => row.clubId === match.away));
-  if (direct.length && direct.every(match => results.has(match.id))) {
-    let aPoints = 0, bPoints = 0, aGoals = 0, bGoals = 0;
-    for (const match of direct) {
-      const result = results.get(match.id);
-      const aHome = match.home === a.clubId;
-      const aFor = aHome ? result.homeGoals : result.awayGoals;
-      const bFor = aHome ? result.awayGoals : result.homeGoals;
-      aGoals += aFor; bGoals += bFor;
-      if (aFor > bFor) aPoints += 3;
-      else if (aFor < bFor) bPoints += 3;
-      else { aPoints++; bPoints++; }
+function compareBasic(a, b) {
+  return b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor;
+}
+function rankRows(rows, results, fixtures) {
+  const sorted = [...rows].sort((a, b) => compareBasic(a, b));
+  const ranked = [];
+  for (let index = 0; index < sorted.length;) {
+    let end = index + 1;
+    while (end < sorted.length && compareBasic(sorted[index], sorted[end]) === 0) end++;
+    const group = sorted.slice(index, end);
+    if (group.length === 2) {
+      const [a, b] = group;
+      const direct = fixtures.filter(match =>
+        (match.home === a.clubId && match.away === b.clubId) ||
+        (match.home === b.clubId && match.away === a.clubId)
+      );
+      if (direct.length && direct.every(match => results.has(match.id))) {
+        let aPoints = 0, bPoints = 0, aGoals = 0, bGoals = 0;
+        for (const match of direct) {
+          const result = results.get(match.id);
+          const aHome = match.home === a.clubId;
+          const aFor = aHome ? result.homeGoals : result.awayGoals;
+          const bFor = aHome ? result.awayGoals : result.homeGoals;
+          aGoals += aFor; bGoals += bFor;
+          if (aFor > bFor) aPoints += 3;
+          else if (aFor < bFor) bPoints += 3;
+          else { aPoints++; bPoints++; }
+        }
+        if (aPoints !== bPoints) group.sort((left, right) => left.clubId === a.clubId ? bPoints - aPoints : aPoints - bPoints);
+        else if (aGoals !== bGoals) group.sort((left, right) => left.clubId === a.clubId ? bGoals - aGoals : aGoals - bGoals);
+      }
     }
-    if (aPoints !== bPoints) return bPoints - aPoints;
-    if (aGoals !== bGoals) return bGoals - aGoals;
+    group.sort((a, b) => a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR"));
+    ranked.push(...group);
+    index = end;
   }
-  return a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR");
+  return ranked;
 }
 export function createNationalLeagueEngine({
   competitionId,
