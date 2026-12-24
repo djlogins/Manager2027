@@ -169,7 +169,16 @@ export function createManagerJourney({ career, storage, clubs = [], hasRoster = 
     const state = initialState(latest);
     const next = { ...state, dismissed: true };
     const history = next.history.map(item => item.endedAt ? item : { ...item, endedAt: date ?? latest.currentDate ?? null, reason: "Demissão" });
-    return persist({ managerJourney: { ...next, history } });
+    const clubWorldState = latest.clubWorldState?.version === 1 ? {
+      ...latest.clubWorldState,
+      managerClubId: null,
+      updatedAt: new Date().toISOString(),
+      clubs: Object.fromEntries(Object.entries(latest.clubWorldState.clubs ?? {}).map(([id, clubState]) => [id, {
+        ...clubState,
+        management: { ...(clubState.management ?? {}), controlMode: "computer" }
+      }]))
+    } : latest.clubWorldState;
+    return persist({ managerJourney: { ...next, history }, clubWorldState });
   }
   return Object.freeze({ getProfile, recordMatch, consultOffers, respondToOffer, setDismissed });
 }
