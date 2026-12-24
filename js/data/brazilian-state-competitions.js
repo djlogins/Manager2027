@@ -19,13 +19,13 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "piauiense-2027", name: "Piauiense 2027", state: "PI", federation: "FFP", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "potiguar-2027", name: "Potiguar 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "gaucho-2027", name: "Gaúcho 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "catarinense-2027", name: "Catarinense 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "tocantinense-2027", name: "Tocantinense 2027", state: "TO", federation: "FTF", season: 2027, tier: "first-division", status: "planned" })
 ]);
