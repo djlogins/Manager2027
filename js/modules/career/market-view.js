@@ -30,7 +30,7 @@ function dateField(name, label, value = "2027-01-01") {
 function feeField() {
   return `<label>Valor da negociação (R$)<input type="number" name="fee" min="0" step="1" value="0" inputmode="numeric" required><small>Use 0 quando não houver taxa definida.</small></label>`;
 }
-export function renderCareerMarketPanel({ career, engine, market, transactions = [], offers = [], getClubName = id => id }) {
+export function renderCareerMarketPanel({ career, engine, market, transactions = [], offers = [], globalTransactions = [], getClubName = id => id }) {
   if (!career || !engine) return "";
   const roster = engine.getClubRoster(career.clubId);
   const selectable = engine.getSelectablePlayers(career.clubId);
@@ -58,6 +58,16 @@ export function renderCareerMarketPanel({ career, engine, market, transactions =
   const offersHtml = pendingOffers.length
     ? pendingOffers.map(offer => `<article class="market-ai-offer"><div><strong>${escapeHtml(offer.playerName)}</strong><small> • Proposta de ${escapeHtml(getClubName(offer.fromClubId))} • ${money(offer.fee)} • válida até ${escapeHtml(dateLabel(offer.expiresDate))}</small></div><div class="market-ai-offer-actions"><button type="button" class="primary-button" data-global-market-offer="accept" data-offer-id="${escapeHtml(offer.id)}">Aceitar</button><button type="button" class="secondary-button" data-global-market-offer="reject" data-offer-id="${escapeHtml(offer.id)}">Recusar</button></div></article>`).join("")
     : "<p class='career-muted'>Nenhuma proposta de clube controlado pela IA aguardando resposta.</p>";
+  const globalActivity = [...globalTransactions].reverse().slice(0, 20);
+  const globalActivityHtml = globalActivity.length
+    ? globalActivity.map(item => {
+        const movement = item.type === "loan" ? "Empréstimo" : item.type === "sign-free-agent" ? "Contratação de agente livre" : "Transferência";
+        const from = item.fromClubId ? getClubName(item.fromClubId) : "Sem clube";
+        const to = item.toClubId ? getClubName(item.toClubId) : "Sem clube";
+        const fee = Number(item.fee) > 0 ? " • " + money(item.fee) : "";
+        return `<li><span>${escapeHtml(item.playerName)}</span><small> • ${escapeHtml(movement)} • ${escapeHtml(from)} → ${escapeHtml(to)} • ${escapeHtml(dateLabel(item.date))}${escapeHtml(fee)}</small></li>`;
+      }).join("")
+    : "<li>Nenhuma movimentação global registrada nesta carreira.</li>";
   const clubOptions = destinationClubs.map(id => `<option value="${escapeHtml(id)}">${escapeHtml(getClubName(id))}</option>`).join("");
   const buyHtml = buyTargets.length
     ? playerOptions(buyTargets, getClubName)
@@ -143,6 +153,7 @@ export function renderCareerMarketPanel({ career, engine, market, transactions =
     </div>
     ${actionForms}
     <section class="market-ai-offers"><h3>Propostas recebidas dos clubes da IA</h3><p class="career-muted">Nenhum jogador será negociado sem sua autorização.</p>${offersHtml}</section>
+    <section class="market-ai-offers"><h3>Movimentações dos clubes da IA</h3><ol class="roster-candidate-list">${globalActivityHtml}</ol></section>
     <div class="market-tabs" role="tablist" aria-label="Áreas de gestão">
       <button type="button" class="market-tab active" role="tab" aria-selected="true" data-career-market-tab="squad">Meu elenco</button>
       <button type="button" class="market-tab" role="tab" aria-selected="false" data-career-market-tab="free">Sem clube</button>
