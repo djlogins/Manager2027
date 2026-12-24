@@ -11,7 +11,7 @@ on:
       - etapa-11-sistema-atributos
       - etapa-12-sistema-disciplinar
       - etapa-14-estrutura-universal-clubes
-      - etapa-15-ia-administrativa-clubes
+      - etapa-15-ia-administrativa-clubes\n      - etapa-16-simulacao-global-futebol
   pull_request:
   workflow_dispatch:
 permissions:

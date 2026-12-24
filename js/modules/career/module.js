@@ -7,6 +7,7 @@ import { createClubWorldState, isValidClubWorldState } from "../../core/club-wor
 import { processClubAdministration } from "../../core/club-administration-ai.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
+import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
 import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
@@ -111,6 +112,20 @@ export const careerModule = {
       activeMarketCareerId = career.id;
     }
 
+    function processCareerWorldAdvancement(careerToProcess, dates) {
+      const development = processCareerDevelopment(careerToProcess, dates);
+      if (!development.ok) return development;
+      const simulationMarket = createPlayerMarketEngine([], development.career.playerMarketState ?? playerMarketEngine.exportState());
+      const globalSimulation = simulateGlobalFootball(development.career, {
+        ...dates,
+        competitionIds: competitions.map(competition => competition.id),
+        getPlayers: clubId => simulationMarket.getSelectablePlayers(clubId),
+        getTeamStrength: clubId => calculateTeamStrength(clubId, simulationMarket)
+      });
+      if (!globalSimulation.ok) return globalSimulation;
+      return processClubAdministration(globalSimulation.career, { ...dates, clubs: clubCatalog, getFinanceProfile: getClubFinanceProfile });
+    }
+
     function activateCareerWorld(career) {
       if (!career) return null;
       let savedCareer = career;
@@ -194,11 +209,7 @@ export const careerModule = {
             const latest = storage.get(savedCareer.id) ?? savedCareer;
             return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
           },
-          processAdvancement: (careerToProcess, dates) => {
-            const development = processCareerDevelopment(careerToProcess, dates);
-            if (!development.ok) return development;
-            return processClubAdministration(development.career, { ...dates, clubs: clubCatalog, getFinanceProfile: getClubFinanceProfile });
-          }
+          processAdvancement: processCareerWorldAdvancement
         });
       }
       return savedCareer;
@@ -908,7 +919,7 @@ root.addEventListener("submit", event => {
           const latest = storage.get(result.career.id) ?? result.career;
           return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
         },
-        processAdvancement: (careerToProcess, dates) => processCareerDevelopment(careerToProcess, dates)
+        processAdvancement: processCareerWorldAdvancement
       });
       activateCareerWorld(result.career);
       gameState.setCareer(result.career);
