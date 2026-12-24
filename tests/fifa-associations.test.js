@@ -1,0 +1,39 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { fifaAssociations, fifaConfederations, getFifaAssociationById, getFifaAssociationsByConfederation } from "../js/data/fifa-associations.js";
+
+test("catálogo FIFA contém exatamente 211 associações únicas", () => {
+  assert.equal(fifaAssociations.length, 211);
+  assert.equal(new Set(fifaAssociations.map(item => item.fifaCode)).size, 211);
+  assert.equal(new Set(fifaAssociations.map(item => item.id)).size, 211);
+});
+
+test("totais por confederação correspondem à distribuição oficial", () => {
+  const expected = { CAF: 54, CONCACAF: 35, CONMEBOL: 10, AFC: 46, UEFA: 55, OFC: 11 };
+  assert.equal(fifaConfederations.length, 6);
+  for (const [id, count] of Object.entries(expected)) {
+    assert.equal(getFifaAssociationsByConfederation(id).length, count, id);
+    assert.equal(fifaConfederations.find(item => item.id === id)?.count, count);
+  }
+});
+
+test("filiação respeita confederação oficial, não apenas geografia", () => {
+  assert.equal(getFifaAssociationById("australia")?.confederation, "AFC");
+  assert.equal(getFifaAssociationById("kazakhstan")?.confederation, "UEFA");
+  assert.equal(getFifaAssociationById("guyana")?.confederation, "CONCACAF");
+  assert.equal(getFifaAssociationById("tahiti")?.confederation, "OFC");
+});
+
+test("associações já presentes no catálogo antigo mantêm seus identificadores", () => {
+  for (const id of ["argentina", "brazil", "united-states", "south-korea", "new-zealand", "uae", "turkey"]) {
+    assert.ok(getFifaAssociationById(id), "identificador legado ausente: " + id);
+  }
+});
+
+test("cada associação possui código FIFA, nome e confederação válidos", () => {
+  for (const item of fifaAssociations) {
+    assert.match(item.fifaCode, /^[A-Z]{3}$/);
+    assert.ok(item.name.length > 1);
+    assert.ok(fifaConfederations.some(confed => confed.id === item.confederation));
+  }
+});
