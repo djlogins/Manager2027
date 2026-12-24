@@ -30,5 +30,5 @@ test("valida a sequência geográfica e clube participante", () => {
     competitionId: "baiano-2027", clubId: "vasco"
   }), false);
   assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-a-2027", clubId: "vasco" }), true);
-  assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-a-2027", clubId: "atletico-mg" }), false);
+  assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-a-2027", clubId: "botafogo-rj" }), false);
 });
