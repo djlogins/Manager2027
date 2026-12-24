@@ -95,11 +95,30 @@ export function processGlobalPlayerDevelopment(career, {
     matchAppearances: 0,
     matchesProcessed: 0,
     playersFatigued: 0,
+    playersAged: 0,
     clubs: []
   };
   const clubSummaries = new Map();
   const matchesByDate = new Map();
   const processedMatchIds = new Set(Array.isArray(previous.processedMatchIds) ? previous.processedMatchIds : []);
+  const agedYears = new Set(Array.isArray(previous.agedYears) ? previous.agedYears : []);
+  const firstYear = Number(fromDate.slice(0, 4));
+  const lastYear = Number(toDate.slice(0, 4));
+  for (let year = firstYear + 1; year <= lastYear; year++) {
+    const boundary = `${year}-01-01`;
+    if (boundary <= fromDate || boundary > toDate || agedYears.has(year)) continue;
+    const agedPlayerIds = new Set();
+    for (const record of market.players) {
+      const player = record?.player;
+      if (!player || !player.id || agedPlayerIds.has(player.id)) continue;
+      agedPlayerIds.add(player.id);
+      if (!Number.isInteger(player.age) || player.age < 0 || player.age >= 50) continue;
+      player.age++;
+      player.lastAgedSeason = year;
+      summary.playersAged++;
+    }
+    agedYears.add(year);
+  }
 
   for (const match of matchResults) {
     if (!match || match.source !== "global-ai" || !validDate(match.date) ||
@@ -219,6 +238,7 @@ export function processGlobalPlayerDevelopment(career, {
     lastProcessedDate,
     lastConditionDate: conditionCursor,
     processedMatchIds: [...processedMatchIds].slice(-5000),
+    agedYears: [...agedYears].sort((a, b) => a - b),
     updatedAt: toDate,
     lastSummary: { ...summary, clubs: summary.clubs.map(item => ({ ...item })) }
   };

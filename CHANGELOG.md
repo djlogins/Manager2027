@@ -1,3 +1,15 @@
+## [0.82.0] — 2026-12-24
+
+### Adicionado
+- Calendários estaduais podem ser gerados em temporadas consecutivas a partir dos confrontos-base cadastrados, com datas e identificadores exclusivos por ano.
+- A simulação global atravessa a virada do ano, preserva resultados históricos e mantém um arquivo anual de classificações, campeões e rebaixados quando definidos.
+- A carreira avança para o próximo compromisso mesmo durante o intervalo entre temporadas, sem confundir partidas de anos diferentes.
+- Atletas envelhecem uma vez por virada de temporada; o processamento é idempotente e inclui elencos controlados pelo treinador e pela IA.
+- Estado global anterior é migrado de forma compatível, sem apagar carreiras ou resultados existentes.
+
+### Processo
+- Versão 0.82.0, cache do Service Worker v155 e testes sincronizados.
+
 ## [0.81.0] — 2026-12-24
 
 ### Adicionado

@@ -28,10 +28,23 @@ function compareByCriteria(a, b, criteria, competitionId) {
   return a.clubName.localeCompare(b.clubName, "pt-BR");
 }
 
-export function createSeasonEngine(competitionId, savedResults = []) {
+function shiftDateYear(value, seasonYear) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const date = new Date(value + "T12:00:00Z");
+  date.setUTCFullYear(seasonYear);
+  return date.toISOString().slice(0, 10);
+}
+export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027 } = {}) {
+  if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);
-  const fixtures = scheduleFixtures(fixtures2027[competitionId] ?? [], { startDate: competition?.startDate, intervalDays: 4, roundIntervals: competition?.gameCalendar?.roundIntervals ?? [], minRestDays: competition?.gameCalendar?.minRestDays ?? 3, reservedDates: competition?.gameCalendar?.reservedDates ?? [] });
+  const baseFixtures = (fixtures2027[competitionId] ?? []).map(match => ({ ...match, id: String(match.id).replaceAll("2027", String(seasonYear)), date: shiftDateYear(match.date, seasonYear) }));
+  const fixtures = scheduleFixtures(baseFixtures, {
+    startDate: shiftDateYear(competition?.startDate, seasonYear), intervalDays: 4,
+    roundIntervals: competition?.gameCalendar?.roundIntervals ?? [],
+    minRestDays: competition?.gameCalendar?.minRestDays ?? 3,
+    reservedDates: (competition?.gameCalendar?.reservedDates ?? []).map(date => shiftDateYear(date, seasonYear))
+  });
   const rules = getCompetitionRules(competitionId);
   const matchEngine = createMatchEngine(savedResults);
   const resultById = () => new Map(matchEngine.getResults().map(result => [result.matchId, result]));
@@ -86,7 +99,7 @@ export function createSeasonEngine(competitionId, savedResults = []) {
 
   function getProgress() {
     const groupStandings = Object.fromEntries(getGroups().filter(group => group.id !== "geral").map(group => [group.id, standings(group.clubIds)]));
-    return buildCompetitionProgress({ competitionId, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: matchEngine.getResults(), finalFormat: rules?.finalDefault ?? null });
+    return buildCompetitionProgress({ competitionId, seasonYear, firstPhaseFixtures: getFixtures(), overallStandings: standings(), groupStandings, results: matchEngine.getResults(), finalFormat: rules?.finalDefault ?? null });
   }
 
   function getAvailableMatches() {

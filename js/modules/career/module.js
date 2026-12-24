@@ -72,6 +72,21 @@ export function validateRelatedMatchRoster(players = [], relatedIds = []) {
  return { ok:true, reason:null, count, goalkeepers, players:relatedPlayers, message:"Lista de relacionados válida." };
 }
 
+function getCareerSeasonYear(career) {
+  const fromDate = Number(String(career?.currentDate ?? "").slice(0, 4));
+  const storedSeason = Number(career?.season);
+  return Number.isInteger(fromDate) && fromDate >= 2027 ? fromDate :
+    Number.isInteger(storedSeason) && storedSeason >= 2027 ? storedSeason : 2027;
+}
+function createCareerSeasonEngine(career) {
+  return createSeasonEngine(career.competitionId, career.matchResults ?? [], { seasonYear: getCareerSeasonYear(career) });
+}
+function getCareerSchedule(career) {
+  const seasonYear = getCareerSeasonYear(career);
+  return [seasonYear, seasonYear + 1].flatMap(year => createSeasonEngine(
+    career.competitionId, year === seasonYear ? career.matchResults ?? [] : [], { seasonYear: year }
+  ).getAvailableMatches()).filter(match => match.home === career.clubId || match.away === career.clubId);
+}
 export const careerModule = {
   id: "career",
   name: "Modo carreira",
@@ -189,7 +204,7 @@ export const careerModule = {
         if (migrated.ok) savedCareer = migrated.career;
       }
       if (savedCareer.disciplineVersion !== 1) {
-        const disciplineSeason = createSeasonEngine(savedCareer.competitionId, savedCareer.matchResults ?? []);
+        const disciplineSeason = createCareerSeasonEngine(savedCareer);
         const rebuiltCareer = rebuildCareerDiscipline(savedCareer, disciplineSeason.getAvailableMatches());
         const migratedDiscipline = storage.save(rebuiltCareer);
         if (migratedDiscipline.ok) savedCareer = migratedDiscipline.career;
@@ -250,7 +265,7 @@ export const careerModule = {
           storage,
           getMatches: () => {
             const latest = storage.get(savedCareer.id) ?? savedCareer;
-            return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
+            return getCareerSchedule(latest);
           },
           processAdvancement: processCareerWorldAdvancement
         });
@@ -266,7 +281,7 @@ export const careerModule = {
 
     function getMatchUnavailableStarters(career, matchId) {
       if (!career) return [];
-      const match = createSeasonEngine(career.competitionId, career.matchResults ?? []).getAvailableMatches().find(item => item.id === matchId);
+      const match = createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId);
       if (!match) return [];
       const players = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
       const preparation = career.matchPreparations?.[matchId] ?? createMatchPreparation({ players: getAvailableMatchPlayers(players, career, match.date) });
@@ -358,7 +373,7 @@ export const careerModule = {
       const selectedCompetition = currentCareer ? getCompetitionById(currentCareer.competitionId) : null;
       const selectedClub = currentCareer ? getClubById(currentCareer.clubId) : null;
       const needsSeasonData = Boolean(currentCareer && ["dashboard", "active", "career-area-overview", "career-area-calendar", "career-area-competitions"].includes(view));
-      const season = needsSeasonData ? createSeasonEngine(currentCareer.competitionId, currentCareer.matchResults ?? []) : null;
+      const season = needsSeasonData ? createCareerSeasonEngine(currentCareer) : null;
       const groups = season?.getGroups() ?? [];
       const standingsHtml = view === "career-area-competitions" && season ? groups.map(group => `
         <div class="standings-group">
