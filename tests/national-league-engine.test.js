@@ -2,10 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createNationalLeagueEngine } from "../js/core/national-league-engine.js";
 import { brasileiraoSerieA2027Clubs, getBrazilianNationalCompetition } from "../js/data/brazilian-national-competitions.js";
+import { brazilianStateChampionships } from "../js/data/brazilian-state-competitions.js";
+import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 
 test("catálogo nacional identifica as quatro divisões e a Copa do Brasil", () => {
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-a-2027").status, "available");
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-b-2027").status, "planned");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-b-2027").startDate, "2027-03-20");
+  assert.deepEqual(getBrazilianNationalCompetition("brasileirao-serie-b-2027").accessPlayoffDates, ["2027-11-23", "2027-11-27"]);
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-c-2027").startDate, "2027-04-04");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-c-2027").endDate, "2027-10-31");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-d-2027").startDate, "2027-04-04");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-d-2027").endDate, "2027-09-12");
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-c-2027").participantCount, 24);
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-d-2027").participantCount, 96);
   assert.equal(getBrazilianNationalCompetition("copa-do-brasil-2027").participantCount, 128);
@@ -116,4 +124,24 @@ test("gravação nacional retorna o histórico completo no formato esperado pelo
   assert.equal(updated.ok, true);
   assert.equal(updated.results.length, 1);
   assert.equal(updated.results[0].homeGoals, 1);
+});
+
+
+test("catálogo brasileiro contém os 26 estados e o Distrito Federal, sem duplicidades", () => {
+  assert.equal(brazilianStateChampionships.length, 27);
+  assert.equal(new Set(brazilianStateChampionships.map(item => item.state)).size, 27);
+  assert.equal(new Set(brazilianStateChampionships.map(item => item.id)).size, 27);
+  assert.ok(brazilianStateChampionships.every(item => item.season === 2027 && item.tier === "first-division"));
+});
+
+test("as 27 primeiras divisões estaduais aparecem no Brasil; somente Carioca e Paulistão seguem disponíveis", () => {
+  const catalog = getCompetitionsForCountry("brazil");
+  for (const stateCompetition of brazilianStateChampionships) {
+    const entry = catalog.find(item => item.id === stateCompetition.id);
+    assert.ok(entry, stateCompetition.id);
+    assert.equal(entry.status, ["carioca-2027", "paulista-a1-2027"].includes(entry.id) ? "available" : "planned");
+  }
+  for (const tier of ["b", "c", "d"]) {
+    assert.equal(catalog.find(item => item.id === `brasileirao-serie-${tier}-2027`)?.status, "planned");
+  }
 });
