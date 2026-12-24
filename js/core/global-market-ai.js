@@ -336,7 +336,7 @@ export function processGlobalMarket(career, {
       const needs = getSquadNeeds(records);
       if (needs.needs === 0 || records.length >= 27) continue;
       const policy = policyFor(career, buyer.id, finance);
-      const targets = managerRecords.filter(record => needs.shortages[positionGroup(record.player.position)] > 0)
+      const targets = managerRecords.filter(record => !pendingPlayers.has(record.player.id) && needs.shortages[positionGroup(record.player.position)] > 0)
         .map(record => ({ record, fee: estimateFee(record.player), wage: estimateWage(record.player), score: candidateScore(record.player, needs, records) }))
         .filter(item => item.fee <= policy.transferBudget && item.fee <= finance.balance &&
           payroll(finance) + item.wage <= policy.wageCeiling)
@@ -464,6 +464,8 @@ export function respondToGlobalMarketOffer(career, { offerId, decision, date } =
   } else {
     next.marketTransactions = [transaction];
   }
+  state.lastSyncedManagerTransactionCount = next.marketTransactions.length;
+  next.globalMarketState = state;
   const ended = managerFinance.terminateContract(offer.playerId, date);
   if (ended.ok) next.clubFinanceState = managerFinance.exportState();
   return { ok: true, career: next, offer: clone(offer), transaction };
