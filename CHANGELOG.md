@@ -1,3 +1,14 @@
+## [0.93.0] — 2026-12-24
+
+### Adicionado
+- Bloco CONMEBOL da Etapa 26: caminhos nacionais das dez associações-membro para Libertadores e Sul-Americana 2027.
+- Cadastro restrito às primeiras divisões; as associações definem as vagas conforme o sistema de seus campeonatos locais.
+- Quantidade de vagas por posição não é inferida nem fixada no catálogo.
+
+### Processo
+- Todas as referências CONMEBOL permanecem planejadas; nenhuma competição nova foi liberada para jogar.
+- As competições brasileiras já jogáveis e os saves existentes permanecem preservados.
+
 ## [0.92.0] — 2026-12-24
 
 ### Adicionado
