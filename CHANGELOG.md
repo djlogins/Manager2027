@@ -1,3 +1,16 @@
+## [0.89.0] — 2026-12-24
+
+### Adicionado
+- Bloco AFC da Etapa 26 com 43 primeiras divisões nacionais que possuem competição doméstica ativa identificada e vaga atribuída no quadro AFC 2027/28.
+- Rotas nacionais exibem a competição continental correspondente conforme a distribuição AFC 2027/28.
+- Australia Cup e Emperor's Cup registradas como caminhos específicos para a AFC Champions League Two 2027/28.
+- Associações sem primeira divisão ativa confirmada (Paquistão, Palestina e Iêmen) ficam sem registro fictício e com justificativa documentada no catálogo.
+
+### Processo
+- Competições asiáticas permanecem planejadas e indisponíveis para iniciar carreira.
+- Versão 0.89.0 e cache do Service Worker v164.
+- Preservados os dados das carreiras salvas e o catálogo CAF já aprovado.
+
 ## [0.88.0] — 2026-12-24
 
 ### Melhorado
