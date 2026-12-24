@@ -187,7 +187,7 @@ export const careerModule = {
     function activateCareerWorld(career) {
       if (!career) return null;
       let savedCareer = career;
-      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState || !savedCareer.currentDate || !Array.isArray(savedCareer.dayHistory) || !isValidClubWorldState(savedCareer.clubWorldState) || clubCatalog.some(club => !savedCareer.clubWorldState?.clubs?.[club.id])) {
+      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState || !savedCareer.currentDate || !Array.isArray(savedCareer.dayHistory) || !isValidClubWorldState(savedCareer.clubWorldState)) {
         // Migração segura: carreiras antigas recebem uma fotografia única ao serem abertas.
         savedCareer = {
           ...savedCareer,
