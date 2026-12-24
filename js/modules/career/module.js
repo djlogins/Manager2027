@@ -406,6 +406,7 @@ export const careerModule = {
             market: activeCareerMarket,
             transactions: activeCareerMarket?.getTransactions() ?? [],
             offers: currentCareer.globalMarketState?.offers ?? [],
+            globalTransactions: currentCareer.globalMarketState?.transactions ?? [],
             getClubName: clubId => getClubById(clubId)?.name ?? clubId
           })
         : "";
