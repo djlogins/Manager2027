@@ -97,7 +97,9 @@ export const fifaNationalTeamCompetitions = freeze([
     recurrence: { type: "every-n-years", interval: 4 },
     previousEditionYear: 2026,
     nextEditionYear: 2030,
+    confirmedFutureHostEditions: [{ year: 2034, hosts: ["Arábia Saudita"] }],
     participantCount: 48,
+    formatStatus: "projected-from-2026-awaiting-2030-final-regulations",
     format: {
       groupCount: 12,
       teamsPerGroup: 4,
@@ -114,7 +116,7 @@ export const fifaNationalTeamCompetitions = freeze([
       datesStatus: "official"
     },
     source: WORLD_CUP_2030_SOURCE,
-    notes: "A FIFA confirmou 48 seleções para 2030 e seis anfitriões classificados automaticamente. As partidas de abertura do centenário serão distribuídas entre Argentina, Paraguai e Uruguai; a fase principal terá sedes em Marrocos, Portugal e Espanha."
+    notes: "A FIFA confirmou 48 seleções para 2030 e seis anfitriões classificados automaticamente. As partidas de abertura do centenário serão distribuídas entre Argentina, Paraguai e Uruguai; a fase principal terá sedes em Marrocos, Portugal e Espanha. A estrutura de 12 grupos de quatro é referência projetada a partir de 2026 e deve ser confirmada pelo regulamento final de 2030. A Arábia Saudita foi designada anfitriã de 2034, ainda sem detalhes de formato ou classificação."
   },
   {
     id: "fifa-world-cup-2030-qualifiers",
