@@ -7,10 +7,11 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 
-test("club catalog contains exactly the 12 Carioca and 16 Paulista A1 participants", () => {
+test("club catalog contains the 12 Carioca, 16 Paulista A1 and 10 additional national clubs", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 28);
+  assert.equal(clubs.length, 38);
+  assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
