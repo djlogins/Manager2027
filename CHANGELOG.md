@@ -1,3 +1,15 @@
+## [0.79.1] — Evolução global e condição física dos clubes da IA
+
+### Corrigido
+- Recuperação física diária dos atletas dos clubes controlados pelo computador, respeitando a estratégia administrativa e a intensidade individual.
+- Desgaste aplicado aos jogadores que atuam nas partidas simuladas globalmente, com base nos minutos registrados pelo motor.
+- Empréstimos recebem desgaste no clube em que o atleta atua; o elenco do treinador mantém seu próprio ciclo de condição física.
+- O processamento registra as partidas já consideradas para impedir desgaste duplicado em avanços repetidos.
+- Fluxo do calendário reorganizado para simular partidas globais antes de aplicar desgaste e evolução dos atletas.
+
+### Processo
+- Versão 0.79.1, cache do Service Worker v152 e testes sincronizados.
+
 ## [0.79.0] — Evolução global dos jogadores
 
 ### Adicionado
