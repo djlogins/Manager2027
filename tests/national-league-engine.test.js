@@ -14,7 +14,8 @@ test("catálogo nacional identifica as quatro divisões e a Copa do Brasil", () 
 test("Brasileirão Série A gera 380 partidas em 38 rodadas sem repetir confrontos", () => {
   const engine = createNationalLeagueEngine({
     competitionId: "brasileirao-serie-a-2027",
-    teams: brasileiraoSerieA2027Clubs
+    teams: brasileiraoSerieA2027Clubs,
+    calendar: getBrazilianNationalCompetition("brasileirao-serie-a-2027").calendar
   });
   const fixtures = engine.getFixtures();
   assert.equal(fixtures.length, 380);
