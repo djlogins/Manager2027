@@ -140,9 +140,10 @@ export function processGlobalMarket(career, {
     return { ok: false, reason: "invalid-global-market-context" };
   }
 
-  const market = clone(career.playerMarketState);
-  const state = career.globalMarketState?.version === 1
-    ? clone(career.globalMarketState)
+  const nextCareer = clone(career);
+  const market = clone(nextCareer.playerMarketState);
+  const state = nextCareer.globalMarketState?.version === 1
+    ? clone(nextCareer.globalMarketState)
     : { version: 1, processedMonths: [], clubFinances: {}, transactions: [], offers: [], lastSyncedManagerTransactionCount: 0 };
   state.processedMonths = Array.isArray(state.processedMonths) ? state.processedMonths : [];
   state.clubFinances = state.clubFinances ?? {};
@@ -379,7 +380,7 @@ export function processGlobalMarket(career, {
   return {
     ok: true,
     career: {
-      ...career,
+      ...nextCareer,
       playerMarketState: engine.exportState(),
       globalMarketState: {
         ...state,
