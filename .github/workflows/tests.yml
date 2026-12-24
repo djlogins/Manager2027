@@ -14,6 +14,7 @@ on:
       - etapa-15-ia-administrativa-clubes
       - etapa-16-simulacao-global-futebol
       - etapa-17-evolucao-global-jogadores
+      - etapa-18-mercado-global-inteligente
   pull_request:
   workflow_dispatch:
 permissions:
