@@ -118,3 +118,70 @@ test("respeita o potencial máximo e rejeita contexto inválido", () => {
   assert.equal(processGlobalPlayerDevelopment(original, { fromDate: "invalid", toDate: "2027-01-01" }).ok, false);
   assert.equal(processGlobalPlayerDevelopment(original, { fromDate: "2027-02-01", toDate: "2027-01-01" }).ok, false);
 });
+
+
+test("aplica recuperação diária e desgaste das partidas globais aos titulares da IA", () => {
+  const original = makeCareer();
+  const matchResults = [{
+    matchId: "growth-ai-match",
+    date: "2027-01-05",
+    source: "global-ai",
+    simulation: {
+      playerRatings: [
+        { id: "growth-player", teamId: "growth-club", minutesPlayed: 90 },
+        { id: "loan-player", teamId: "growth-club", minutesPlayed: 90 },
+        { id: "manager-player", teamId: "manager-club", minutesPlayed: 90 }
+      ]
+    }
+  }];
+  const withMatch = processGlobalPlayerDevelopment(original, {
+    fromDate: "2027-01-01",
+    toDate: "2027-01-08",
+    matchResults
+  });
+  const withoutMatch = processGlobalPlayerDevelopment(original, {
+    fromDate: "2027-01-01",
+    toDate: "2027-01-08"
+  });
+  const growth = recordFor(withMatch.career, "growth-player").player;
+  const loan = recordFor(withMatch.career, "loan-player").player;
+  const manager = recordFor(withMatch.career, "manager-player").player;
+  const free = recordFor(withMatch.career, "free-player").player;
+
+  assert.equal(withMatch.ok, true);
+  assert.equal(withMatch.summary.matchesProcessed, 1);
+  assert.equal(growth.lastMatchFatigue.matchId, "growth-ai-match");
+  assert.equal(growth.lastMatchFatigue.minutesPlayed, 90);
+  assert.ok(growth.lastMatchFatigue.conditionLost > 11);
+  assert.ok(growth.physicalCondition < recordFor(withoutMatch.career, "growth-player").player.physicalCondition);
+  assert.equal(loan.lastMatchFatigue.matchId, "growth-ai-match");
+  assert.equal(manager.physicalCondition, 90);
+  assert.equal(manager.lastMatchFatigue, undefined);
+  assert.equal(free.physicalCondition, 90);
+  assert.equal(withMatch.career.globalPlayerDevelopmentState.lastConditionDate, "2027-01-08");
+});
+
+test("não aplica duas vezes o desgaste de uma partida global já processada", () => {
+  const matchResults = [{
+    matchId: "idempotent-ai-match",
+    date: "2027-01-05",
+    source: "global-ai",
+    simulation: {
+      playerRatings: [{ id: "growth-player", teamId: "growth-club", minutesPlayed: 90 }]
+    }
+  }];
+  const first = processGlobalPlayerDevelopment(makeCareer(), {
+    fromDate: "2027-01-01",
+    toDate: "2027-01-08",
+    matchResults
+  });
+  const second = processGlobalPlayerDevelopment(first.career, {
+    fromDate: "2027-01-01",
+    toDate: "2027-01-08",
+    matchResults
+  });
+
+  assert.equal(first.summary.matchesProcessed, 1);
+  assert.equal(second.summary.matchesProcessed, 0);
+  assert.deepEqual(second.career.playerMarketState, first.career.playerMarketState);
+});
