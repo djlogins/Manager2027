@@ -42,7 +42,11 @@ export const brazilianNationalCompetitions = Object.freeze([
     rounds: 38,
     promotionPlaces: 4,
     relegationPlaces: 4,
-    officialSource: "CBF — calendário nacional 2027; participantes e regulamento em conferência"
+    startDate: "2027-03-20",
+    endDate: "2027-11-27",
+    accessPlayoffDates: ["2027-11-23", "2027-11-27"],
+    scheduleStatus: "official-season-window-published-pending-participants-and-detailed-regulation",
+    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
   }),
   Object.freeze({
     id: "brasileirao-serie-c-2027",
@@ -56,7 +60,10 @@ export const brazilianNationalCompetitions = Object.freeze([
     participantCount: 24,
     promotionPlaces: 4,
     relegationPlaces: 4,
-    officialSource: "CBF — reformulação da Série C anunciada para 2027; REC específico em conferência"
+    startDate: "2027-04-04",
+    endDate: "2027-10-31",
+    scheduleStatus: "official-season-window-and-24-clubs-published-pending-detailed-regulation",
+    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
   }),
   Object.freeze({
     id: "brasileirao-serie-d-2027",
@@ -70,7 +77,10 @@ export const brazilianNationalCompetitions = Object.freeze([
     participantCount: 96,
     promotionPlaces: 6,
     relegationPlaces: 0,
-    officialSource: "CBF — formato ampliado da Série D; participantes de 2027 em conferência"
+    startDate: "2027-04-04",
+    endDate: "2027-09-12",
+    scheduleStatus: "official-season-window-published-pending-participants-and-detailed-regulation",
+    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
   }),
   Object.freeze({
     id: "copa-do-brasil-2027",
