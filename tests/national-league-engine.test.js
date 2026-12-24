@@ -4,7 +4,7 @@ import { createNationalLeagueEngine } from "../js/core/national-league-engine.js
 import { brasileiraoSerieA2027Clubs, getBrazilianNationalCompetition } from "../js/data/brazilian-national-competitions.js";
 
 test("catálogo nacional identifica as quatro divisões e a Copa do Brasil", () => {
-  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-a-2027").status, "in-development");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-a-2027").status, "available");
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-b-2027").status, "planned");
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-c-2027").participantCount, 24);
   assert.equal(getBrazilianNationalCompetition("brasileirao-serie-d-2027").participantCount, 96);

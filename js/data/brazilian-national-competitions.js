@@ -9,7 +9,7 @@ export const brazilianNationalCompetitions = Object.freeze([
     countryId: "brazil",
     federation: "CBF",
     tier: "A",
-    status: "in-development",
+    status: "available",
     participantCount: 20,
     startDate: "2027-01-27",
     endDate: "2027-12-01",

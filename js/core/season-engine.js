@@ -6,6 +6,8 @@ import { scheduleFixtures } from "./calendar-engine.js";
 import { buildCompetitionProgress } from "./competition-progress.js";
 import { allocateNationalPlaces } from "./national-qualification.js";
 import { createMatchEngine } from "./match-engine.js";
+import { createNationalLeagueEngine } from "./national-league-engine.js";
+import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
@@ -36,6 +38,18 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027 } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "brasileirao-serie-a-2027") {
+    const national = getBrazilianNationalCompetition(competitionId);
+    const league = createNationalLeagueEngine({ competitionId, seasonYear, teams: brasileiraoSerieA2027Clubs, startDate: String(seasonYear) + "-01-27", calendar: national?.calendar ?? {}, savedResults, relegationPlaces: national?.relegationPlaces ?? 4 });
+    const nameById = new Map(brasileiraoSerieA2027Clubs.map(club => [club.id, club.name]));
+    const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
+    const getGroups = () => [{ id: "geral", name: "Classificação geral", clubIds: brasileiraoSerieA2027Clubs.map(club => club.id) }];
+    const getProgress = () => {
+      const progress = league.getProgress();
+      return { ...progress, phases: [{ id: "league", name: "Pontos corridos — turno e returno", state: progress.competitionComplete ? "completed" : progress.matchesPlayed ? "in-progress" : "scheduled", matches: [], champion: progress.champion, note: progress.competitionComplete ? "Temporada concluída. Campeão e quatro rebaixados definidos." : "A tabela é atualizada conforme os resultados são registrados. Consulte o Calendário para ver as 38 rodadas." }] };
+    };
+    return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult: (matchId, input) => league.updateMatchResult(matchId, input), getResults: league.getResults, getProgress, getGroups, getStandings: () => league.getStandings(), getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: () => ({ tiebreakers: national?.tiebreakers ?? ["wins", "goalDifference", "goalsFor", "headToHead"] }), getNationalPlaces: () => ({ status: "available-after-season", competitionId }), getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
+  }
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);
   const baseFixtures = (fixtures2027[competitionId] ?? []).map(match => ({ ...match, id: String(match.id).replaceAll("2027", String(seasonYear)), date: shiftDateYear(match.date, seasonYear) }));

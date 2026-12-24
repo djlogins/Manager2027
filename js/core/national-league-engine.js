@@ -133,34 +133,68 @@ export function createNationalLeagueEngine({
     }
     return rankRows([...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })), results, fixtures);
   }
+  function getTopScorers(limit = 10) {
+    const scorers = new Map();
+    for (const result of results.values()) {
+      for (const event of result.simulation?.events ?? []) {
+        if (event.type !== "gol" || !event.playerId) continue;
+        const current = scorers.get(event.playerId) ?? { playerId: event.playerId, playerName: event.playerName ?? "Jogador", clubId: event.teamId ?? null, clubName: event.teamName ?? event.teamId ?? "Clube", goals: 0 };
+        current.goals++;
+        scorers.set(event.playerId, current);
+      }
+    }
+    return [...scorers.values()].sort((a, b) => b.goals - a.goals || a.playerName.localeCompare(b.playerName, "pt-BR")).slice(0, Math.max(0, Number.isInteger(limit) ? limit : 10)).map(clone);
+  }
+  function getStatistics() {
+    const recorded = [...results.values()];
+    const simulated = recorded.filter(result => result.simulation?.stats);
+    const sum = key => simulated.reduce((total, result) => total + Number(result.simulation.stats[key] ?? 0), 0);
+    const goals = recorded.reduce((total, result) => total + result.homeGoals + result.awayGoals, 0);
+    return {
+      totalMatches: fixtures.length, matchesPlayed: recorded.length, simulatedMatches: simulated.length, goals,
+      averageGoalsPerMatch: recorded.length ? Math.round(goals / recorded.length * 100) / 100 : 0,
+      yellowCards: recorded.reduce((total, result) => total + Number(result.homeYellowCards ?? 0) + Number(result.awayYellowCards ?? 0), 0),
+      redCards: recorded.reduce((total, result) => total + Number(result.homeRedCards ?? 0) + Number(result.awayRedCards ?? 0), 0),
+      shots: sum("homeShots") + sum("awayShots"), shotsOnTarget: sum("homeShotsOnTarget") + sum("awayShotsOnTarget"),
+      corners: sum("homeCorners") + sum("awayCorners")
+    };
+  }
   function getFixtures() {
     return fixtures.map(match => {
       const result = results.get(match.id);
       return result ? { ...match, ...clone(result), status: "played" } : { ...match };
     });
   }
+  function makeResult(matchId, input) {
+    return { matchId, homeGoals: input.homeGoals, awayGoals: input.awayGoals,
+      homeYellowCards: Number.isInteger(input.homeYellowCards) && input.homeYellowCards >= 0 ? input.homeYellowCards : 0,
+      awayYellowCards: Number.isInteger(input.awayYellowCards) && input.awayYellowCards >= 0 ? input.awayYellowCards : 0,
+      homeRedCards: Number.isInteger(input.homeRedCards) && input.homeRedCards >= 0 ? input.homeRedCards : 0,
+      awayRedCards: Number.isInteger(input.awayRedCards) && input.awayRedCards >= 0 ? input.awayRedCards : 0,
+      ...(input.simulation ? { simulation: clone(input.simulation) } : {}) };
+  }
   function recordMatchResult(matchId, input) {
-    const match = fixtures.find(item => item.id === matchId);
-    if (!match) return { ok: false, reason: "match-not-found" };
+    if (!fixtures.some(match => match.id === matchId)) return { ok: false, reason: "match-not-found" };
     if (results.has(matchId)) return { ok: false, reason: "result-already-recorded" };
     if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return { ok: false, reason: "invalid-score" };
-    const result = {
-      matchId,
-      homeGoals: input.homeGoals,
-      awayGoals: input.awayGoals,
-      homeYellowCards: Math.max(0, Number(input.homeYellowCards) || 0),
-      awayYellowCards: Math.max(0, Number(input.awayYellowCards) || 0),
-      homeRedCards: Math.max(0, Number(input.homeRedCards) || 0),
-      awayRedCards: Math.max(0, Number(input.awayRedCards) || 0)
-    };
-    results.set(matchId, result);
+    const result = makeResult(matchId, input); results.set(matchId, result);
+    return { ok: true, result: clone(result) };
+  }
+  function updateMatchResult(matchId, input) {
+    if (!fixtures.some(match => match.id === matchId)) return { ok: false, reason: "match-not-found" };
+    if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return { ok: false, reason: "invalid-score" };
+    const result = makeResult(matchId, input); results.set(matchId, result);
     return { ok: true, result: clone(result) };
   }
   return Object.freeze({
     getFixtures,
+    getAvailableMatches: getFixtures,
     getStandings,
+    getTopScorers,
+    getStatistics,
     getResults: () => [...results.values()].map(clone),
     recordMatchResult,
+    updateMatchResult,
     getProgress: () => {
       const standings = getStandings();
       const complete = fixtures.every(match => results.has(match.id));

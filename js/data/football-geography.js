@@ -29,7 +29,7 @@ export const footballContinents = Object.freeze([
     country("bolivia", "Bolívia", [planned("bolivia-division-profesional", "División Profesional")]),
     country("brazil", "Brasil", [
       planned("baiano-2027", "Baiano"),
-      planned("brasileirao-2027", "Brasileirão"),
+      available("brasileirao-serie-a-2027", "Brasileirão Série A 2027"),
       available("carioca-2027", "Carioca 2027"),
       planned("cearense-2027", "Cearense"),
       planned("copa-do-brasil-2027", "Copa do Brasil"),

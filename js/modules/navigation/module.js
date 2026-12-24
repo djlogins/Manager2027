@@ -95,7 +95,7 @@ export const navigationModule = {
               ? `${competition.participantCount} clubes • ${competition.phases} fases eliminatórias.`
               : `${competition.participantCount} clubes • ${competition.rounds ?? "formato em definição"} rodadas.`,
             "competitions",
-            competition.status === "in-development" ? "EM DESENVOLVIMENTO" : "PLANEJADO"
+            competition.status === "available" ? "DISPONÍVEL" : competition.status === "in-development" ? "EM DESENVOLVIMENTO" : "PLANEJADO"
           ])
         ]
       },

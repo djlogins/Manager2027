@@ -1,3 +1,15 @@
+## [0.84.0] — 2026-12-24
+
+### Adicionado
+- Brasileirão Série A 2027 liberado como competição selecionável na carreira, com 20 clubes, 38 rodadas e 380 partidas.
+- Integração do motor nacional à agenda, à classificação, aos resultados da carreira e à simulação global dos clubes controlados pela IA.
+- Tabela geral com pontos, vitórias, empates, derrotas, gols, saldo e definição de campeão e quatro rebaixados ao fim da temporada.
+- Preservação dos dados de simulação das partidas e suporte à correção de resultados já registrados.
+- Clubes com elenco cadastrado podem ser escolhidos pelo treinador; os demais participantes já entram na simulação da IA enquanto seus elencos são preparados.
+
+### Processo
+- Versão 0.84.0, cache do Service Worker v157 e testes sincronizados.
+
 ## [0.83.0] — 2026-12-24
 
 ### Adicionado
