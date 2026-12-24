@@ -36,7 +36,7 @@ test("catálogo não contém associações repetidas ou registros sem fonte", ()
 });
 
 
-test("bloco AFC inclui as primeiras divisões ativas com vagas continentais em 2027/28", () => {
+test("bloco AFC inclui as primeiras divisões ativas com vagas continentais em 2027/28", async () => {
   const afc = getContinentalPathwaysByConfederation("AFC");
   const leagues = afc.filter(item => item.type === "league");
   const cups = afc.filter(item => item.type === "cup");
@@ -45,6 +45,9 @@ test("bloco AFC inclui as primeiras divisões ativas com vagas continentais em 2
   assert.equal(leagues.length, 43);
   assert.equal(new Set(leagues.map(item => item.associationId)).size, 43);
   assert.ok(leagues.every(item => afcIds.has(item.associationId)));
+  const { afcExcludedAssociations } = await import("../js/data/world-continental-qualifiers.js");
+  const accounted = new Set([...leagues.map(item => item.associationId), ...afcExcludedAssociations.map(item => item.associationId)]);
+  assert.deepEqual([...accounted].sort(), [...afcIds].sort());
   assert.ok(leagues.every(item => item.status === "planned" && item.qualificationPath === "national-champion"));
   assert.deepEqual(cups.map(item => [item.associationId, item.name, item.qualificationPath]), [
     ["australia", "Australia Cup", "cup-winner"],
