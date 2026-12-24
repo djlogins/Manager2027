@@ -266,9 +266,9 @@ export function processGlobalMarket(career, {
 
       const candidates = [];
       for (const record of market.players) {
-        if (!record?.player || record.currentClubId === buyer.id || record.movementType === "loan" ||
-            record.player.contractStatus === "departed") continue;
+        if (!record?.player || record.currentClubId === buyer.id || record.movementType === "loan") continue;
         const isFree = record.marketStatus === "free-agent" && record.currentClubId === null;
+        if (record.player.contractStatus === "departed" && !isFree) continue;
         const sellerId = record.currentClubId;
         const sellerRecords = sellerId ? getSquadRecords(market.players, sellerId) : [];
         const sellerIsAI = sellerId && sellerId !== managerClubId &&
