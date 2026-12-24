@@ -94,3 +94,24 @@ test("mostra propostas dos clubes da IA com ações explícitas de aceitar e rec
   assert.match(html, /Atacante A/);
   assert.match(html, /Clube B/);
 });
+
+
+test("mostra movimentações globais da IA no histórico do mercado", () => {
+  const html = renderCareerMarketPanel({
+    career: { id: "c1", clubId: "clube-a" },
+    engine: makeEngine(),
+    globalTransactions: [{
+      id: "ai-1",
+      type: "transfer",
+      playerName: "Meia contratado",
+      fromClubId: "clube-b",
+      toClubId: "clube-a",
+      date: "2027-02-01",
+      fee: 45000
+    }],
+    getClubName: id => id === "clube-b" ? "Clube B" : "Clube A"
+  });
+  assert.match(html, /Movimentações dos clubes da IA/);
+  assert.match(html, /Meia contratado/);
+  assert.match(html, /Clube B → Clube A/);
+});
