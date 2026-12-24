@@ -104,3 +104,16 @@ test("critério de confronto direto só é aplicado quando exatamente dois clube
   }
   assert.deepEqual(engine.getProgress().relegated, []);
 });
+
+test("gravação nacional retorna o histórico completo no formato esperado pelo pós-jogo", () => {
+  const engine = createNationalLeagueEngine({ competitionId: "brasileirao-serie-a-2027", teams: brasileiraoSerieA2027Clubs });
+  const match = engine.getFixtures()[0];
+  const first = engine.recordMatchResult(match.id, { homeGoals: 2, awayGoals: 1 });
+  assert.equal(first.ok, true);
+  assert.equal(first.results.length, 1);
+  assert.equal(first.results[0].matchId, match.id);
+  const updated = engine.updateMatchResult(match.id, { homeGoals: 1, awayGoals: 1 });
+  assert.equal(updated.ok, true);
+  assert.equal(updated.results.length, 1);
+  assert.equal(updated.results[0].homeGoals, 1);
+});
