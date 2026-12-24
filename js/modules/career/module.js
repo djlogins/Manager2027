@@ -8,6 +8,7 @@ import { createCareerStorage } from "../../core/career-storage.js";
 import { createClubWorldState, isValidClubWorldState } from "../../core/club-world-state.js";
 import { processClubAdministration } from "../../core/club-administration-ai.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
+import { buildCareerGlobalCalendar } from "../../core/global-calendar.js";
 import { validateManagerBirthDate, applyManagerRetirement } from "../../core/manager-lifecycle.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
@@ -278,12 +279,28 @@ export const careerModule = {
         activeManagerMoraleCareerId = savedCareer.id;
       }
       if (!activeCareerTime || activeCareerTime.getCareer().id !== savedCareer.id) {
+        let cachedGlobalCalendar = null;
+        let cachedGlobalCalendarKey = "";
         activeCareerTime = createCareerTime({
           career: savedCareer,
           storage,
           getMatches: () => {
             const latest = storage.get(savedCareer.id) ?? savedCareer;
             return getCareerSchedule(latest);
+          },
+          getCalendarEvents: date => {
+            const latest = storage.get(savedCareer.id) ?? savedCareer;
+            const key = [
+              latest.currentDate,
+              latest.updatedAt,
+              latest.globalFootballState?.updatedAt,
+              latest.matchResults?.length ?? 0
+            ].join("|");
+            if (!cachedGlobalCalendar || key !== cachedGlobalCalendarKey) {
+              cachedGlobalCalendar = buildCareerGlobalCalendar(latest);
+              cachedGlobalCalendarKey = key;
+            }
+            return cachedGlobalCalendar.getEventsOnDate(date);
           },
           processAdvancement: processCareerWorldAdvancement
         });
