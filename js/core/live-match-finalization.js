@@ -18,9 +18,7 @@ export function finalizeLiveMatch({ career, match, state, storage, playerMarketS
   if (!recorded.ok) return { ok: false, reason: recorded.reason };
   const careerWithSnapshot = { ...career, ...(playerMarketState ? { playerMarketState } : {}) };
   const fatiguedCareer = applyMatchFatigue(careerWithSnapshot, input.simulation?.playerRatings ?? [], match.id, now);
-  const roundMatches = season.getAvailableMatches().filter(item => item.phase === availableMatch.phase && String(item.round ?? "") === String(availableMatch.round ?? ""));
-  const roundComplete = roundMatches.length > 0 && roundMatches.every(item => recorded.results.some(savedResult => savedResult.matchId === item.id));
-  const disciplinedCareer = processMatchDiscipline(fatiguedCareer, availableMatch, recorded.result, { roundComplete });
+  const disciplinedCareer = processMatchDiscipline(fatiguedCareer, availableMatch, recorded.result);
   const updatedCareer = {
     ...disciplinedCareer,
     matchResults: recorded.results,
