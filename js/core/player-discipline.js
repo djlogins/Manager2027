@@ -101,10 +101,22 @@ export function processMatchDiscipline(career, match, result, options = {}) {
   const resetRound = Number(rules.yellowResetAfterRound);
   if (resetRound > 0 && Number(match.round) === resetRound) {
     for (const [playerId, record] of Object.entries(state.players)) {
-      state.players[playerId] = { ...record, yellowCards: 0 };
+      if (participatingClubs.has(record.clubId)) state.players[playerId] = { ...record, yellowCards: 0 };
     }
   }
   state.processedMatchIds.push(match.id);
   root[competitionId] = state;
   return { ...career, playerDiscipline: root };
+}
+
+export function rebuildCareerDiscipline(career, matches = []) {
+  if (!career?.competitionId) return { ...career };
+  const matchById = new Map((Array.isArray(matches) ? matches : []).map(match => [match.id, match]));
+  const orderedResults = (career.matchResults ?? [])
+    .map(result => ({ result, match: matchById.get(result.matchId) }))
+    .filter(item => item.match)
+    .sort((a, b) => String(a.match.date ?? a.result.recordedAt ?? "").localeCompare(String(b.match.date ?? b.result.recordedAt ?? "")) || String(a.match.id).localeCompare(String(b.match.id)));
+  let rebuilt = { ...career, playerDiscipline: {} };
+  for (const item of orderedResults) rebuilt = processMatchDiscipline(rebuilt, item.match, item.result);
+  return { ...rebuilt, disciplineVersion: 1 };
 }
