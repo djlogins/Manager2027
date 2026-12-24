@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createNationalLeagueEngine } from "../js/core/national-league-engine.js";
+import { brasileiraoSerieA2027Clubs, getBrazilianNationalCompetition } from "../js/data/brazilian-national-competitions.js";
+
+test("catálogo nacional identifica as quatro divisões e a Copa do Brasil", () => {
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-a-2027").status, "available");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-b-2027").status, "planned");
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-c-2027").participantCount, 24);
+  assert.equal(getBrazilianNationalCompetition("brasileirao-serie-d-2027").participantCount, 96);
+  assert.equal(getBrazilianNationalCompetition("copa-do-brasil-2027").participantCount, 128);
+});
+
+test("Brasileirão Série A gera 380 partidas em 38 rodadas sem repetir confrontos", () => {
+  const engine = createNationalLeagueEngine({
+    competitionId: "brasileirao-serie-a-2027",
+    teams: brasileiraoSerieA2027Clubs
+  });
+  const fixtures = engine.getFixtures();
+  assert.equal(fixtures.length, 380);
+  assert.equal(new Set(fixtures.map(match => match.id)).size, 380);
+  assert.equal(new Set(fixtures.map(match => match.round)).size, 38);
+  assert.ok(Array.from({ length: 38 }, (_, index) => fixtures.filter(match => match.round === index + 1).length).every(count => count === 10));
+  for (const team of brasileiraoSerieA2027Clubs) {
+    const matches = fixtures.filter(match => match.home === team.id || match.away === team.id);
+    assert.equal(matches.length, 38);
+    assert.equal(matches.filter(match => match.home === team.id).length, 19);
+    assert.equal(matches.filter(match => match.away === team.id).length, 19);
+  }
+});
+
+test("classificação aplica três pontos por vitória e um por empate", () => {
+  const engine = createNationalLeagueEngine({ competitionId: "brasileirao-serie-a-2027", teams: brasileiraoSerieA2027Clubs });
+  const first = engine.getFixtures().slice(0, 10);
+  for (const match of first) assert.equal(engine.recordMatchResult(match.id, { homeGoals: 2, awayGoals: 1 }).ok, true);
+  const table = engine.getStandings();
+  assert.equal(table.reduce((sum, row) => sum + row.played, 0), 20);
+  assert.equal(table.reduce((sum, row) => sum + row.wins, 0), 10);
+  assert.equal(table.reduce((sum, row) => sum + row.points, 0), 30);
+});
+
+test("resultado inválido ou duplicado não altera a classificação", () => {
+  const engine = createNationalLeagueEngine({ competitionId: "brasileirao-serie-a-2027", teams: brasileiraoSerieA2027Clubs });
+  const match = engine.getFixtures()[0];
+  assert.equal(engine.recordMatchResult(match.id, { homeGoals: -1, awayGoals: 0 }).reason, "invalid-score");
+  assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  assert.equal(engine.recordMatchResult(match.id, { homeGoals: 2, awayGoals: 0 }).reason, "result-already-recorded");
+});
+
+test("temporada incompleta não declara campeão nem rebaixados; temporada completa preserva ranking", () => {
+  const engine = createNationalLeagueEngine({ competitionId: "brasileirao-serie-a-2027", teams: brasileiraoSerieA2027Clubs });
+  assert.equal(engine.getProgress().champion, null);
+  for (const match of engine.getFixtures()) engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 });
+  const progress = engine.getProgress();
+  assert.equal(progress.competitionComplete, true);
+  assert.ok(progress.champion);
+  assert.equal(progress.relegated.length, 4);
+  assert.equal(progress.finalRanking.length, 20);
+});
