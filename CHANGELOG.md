@@ -1,3 +1,14 @@
+## [0.91.0] — 2026-12-24
+
+### Adicionado
+- Expansão do catálogo europeu com as divisões nacionais solicitadas: Alemanha (2ª e 3ª), Itália (2ª e 3ª), Inglaterra (2ª, 3ª e 4ª), Espanha (2ª e 3ª), França (2ª e 3ª), Portugal (2ª) e Países Baixos (2ª).
+- Primeira divisão russa incluída como competição doméstica planejada, sem caminho para torneios UEFA enquanto durar a suspensão.
+- Todas as novas competições permanecem planejadas e indisponíveis para iniciar carreira; nenhuma competição ou elenco foi marcado como jogável nesta atualização.
+
+### Processo
+- Versão 0.91.0 e cache do Service Worker v166.
+- Preservados os blocos CAF/AFC/UEFA, as competições já existentes e os saves das carreiras.
+
 ## [0.90.0] — 2026-12-24
 
 ### Adicionado
