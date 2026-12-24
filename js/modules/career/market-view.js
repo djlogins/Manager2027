@@ -49,15 +49,15 @@ export function renderCareerMarketPanel({ career, engine, market, transactions =
   );
   const destinationClubs = engine.listClubIds().filter(id => id !== career.clubId);
   const history = [...transactions].reverse();
-  const pendingOffers = offers.filter(item => item.status === "pending");
-  const offersHtml = pendingOffers.length
-    ? pendingOffers.map(offer => `<article class="market-ai-offer"><div><strong>${escapeHtml(offer.playerName)}</strong><small> • Proposta de ${escapeHtml(getClubName(offer.fromClubId))} • ${money(offer.fee)} • válida até ${escapeHtml(dateLabel(offer.expiresDate))}</small></div><div class="market-ai-offer-actions"><button type="button" class="primary-button" data-global-market-offer="accept" data-offer-id="${escapeHtml(offer.id)}">Aceitar</button><button type="button" class="secondary-button" data-global-market-offer="reject" data-offer-id="${escapeHtml(offer.id)}">Recusar</button></div></article>`).join("")
-    : "<p class='career-muted'>Nenhuma proposta de clube controlado pela IA aguardando resposta.</p>";
   const dateLabel = value => {
     if (!value) return "Data não informada";
     const date = new Date(`${value}T12:00:00`);
     return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("pt-BR");
   };
+  const pendingOffers = offers.filter(item => item.status === "pending");
+  const offersHtml = pendingOffers.length
+    ? pendingOffers.map(offer => `<article class="market-ai-offer"><div><strong>${escapeHtml(offer.playerName)}</strong><small> • Proposta de ${escapeHtml(getClubName(offer.fromClubId))} • ${money(offer.fee)} • válida até ${escapeHtml(dateLabel(offer.expiresDate))}</small></div><div class="market-ai-offer-actions"><button type="button" class="primary-button" data-global-market-offer="accept" data-offer-id="${escapeHtml(offer.id)}">Aceitar</button><button type="button" class="secondary-button" data-global-market-offer="reject" data-offer-id="${escapeHtml(offer.id)}">Recusar</button></div></article>`).join("")
+    : "<p class='career-muted'>Nenhuma proposta de clube controlado pela IA aguardando resposta.</p>";
   const clubOptions = destinationClubs.map(id => `<option value="${escapeHtml(id)}">${escapeHtml(getClubName(id))}</option>`).join("");
   const buyHtml = buyTargets.length
     ? playerOptions(buyTargets, getClubName)
