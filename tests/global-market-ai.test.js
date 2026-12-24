@@ -258,3 +258,17 @@ test("venda manual sem taxa encerra o custo salarial do clube da IA", () => {
   assert.equal(synced.career.globalMarketState.clubFinances.seller.contracts["seller-0"], undefined);
   assert.equal(synced.career.globalMarketState.lastSyncedManagerTransactionCount, 1);
 });
+
+
+test("clubes com elenco completo também podem contratar reforços que elevam a qualidade da posição", () => {
+  const career = makeWorld({
+    buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 8, midfield: 8, attack: 12 }, 50),
+    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 }, 75)
+  });
+  const result = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.transfers, 1);
+  const moved = result.career.playerMarketState.players.find(item => item.currentClubId === "buyer" && item.player.id.startsWith("seller-"));
+  assert.ok(moved);
+  assert.equal(moved.player.overall, 75);
+});
