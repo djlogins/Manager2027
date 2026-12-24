@@ -125,6 +125,6 @@ test("página de competições apresenta as divisões nacionais e a Copa do Bras
   assert.match(app.root.innerHTML, /BRASILEIRÃO SÉRIE C/);
   assert.match(app.root.innerHTML, /BRASILEIRÃO SÉRIE D/);
   assert.match(app.root.innerHTML, /COPA DO BRASIL/);
-  assert.match(app.root.innerHTML, /EM DESENVOLVIMENTO/);
+  assert.match(app.root.innerHTML, /DISPONÍVEL/);
   assert.match(app.root.innerHTML, /PLANEJADO/);
 });
