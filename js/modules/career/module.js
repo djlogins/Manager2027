@@ -611,7 +611,7 @@ export const careerModule = {
               <button class="career-menu-card" type="button" data-route="career-area-scouting"><span>⌕</span><strong>OBSERVAÇÃO E OLHEIROS</strong><small>Busca e avaliação de jogadores</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-youth"><span>★</span><strong>CATEGORIAS DE BASE</strong><small>Sub-20, Sub-17 e jovens talentos</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-club"><span>🏟</span><strong>CLUBE</strong><small>Estádio, torcida e estrutura</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♛</span><strong>DIRETORIA</strong><small>Metas, cobranças e confiança</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♛</span><strong>CARREIRA DO TREINADOR</strong><small>Reputação, confiança, propostas e histórico profissional</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-inbox"><span>✉</span><strong>CENTRAL DE MENSAGENS</strong><small>Notícias, propostas e comunicados</small></button>
             </section>
             <section class="career-settings-entry" aria-label="Configurações da carreira">
@@ -636,7 +636,7 @@ export const careerModule = {
               ${view === "career-area-squad-contracts" ? contractsPanel : ""}
                ${view === "career-area-squad-training" ? trainingPanel : ""}\n              ${view === "career-area-inbox" || view === "career-area-inbox-archived" ? inboxPanel : ""}
               ${squadAreaPlaceholders[view] && view !== "career-area-squad-training" ? `<section class="season-panel squad-subarea-panel"><p class="eyebrow">MEU ELENCO</p><h3>${squadAreaPlaceholders[view][0]}</h3><p class="career-muted">${squadAreaPlaceholders[view][1]}</p><p class="career-muted">Esta opção já possui uma tela própria na navegação; seus recursos serão implementados em uma próxima etapa.</p></section>` : ""}
-              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
+              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
           `)}
         ` : `
@@ -1267,6 +1267,8 @@ root.addEventListener("submit", event => {
         });
         if (managerMoraleResult && !managerMoraleResult.ok) throw new Error("Não foi possível atualizar a confiança da diretoria e da torcida.");
         if (managerMoraleResult?.career) career = managerMoraleResult.career;
+        const managerJourneyResult = createManagerJourney({ career, storage, clubs: clubCatalog, hasRoster: id => playerMarketEngine.hasRoster(id) }).recordMatch({ matchId, date: savedResult.date ?? postMatchFlow.match.date, outcome: managerOutcome });
+        if (managerJourneyResult?.career) career = managerJourneyResult.career;
         if (managerMoraleResult?.dismissed) {
           const journeyDismissal = createManagerJourney({ career, storage, clubs: clubCatalog, hasRoster: id => playerMarketEngine.hasRoster(id) }).setDismissed({ date: savedResult.date ?? postMatchFlow.match.date });
           if (journeyDismissal?.career) career = journeyDismissal.career;
