@@ -55,6 +55,17 @@ function formatCareerMoney(value) {
   return Number.isFinite(Number(value)) ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(Number(value)) : "Não configurado";
 }
 
+export function getPendingPostMatch(career, matches = []) {
+  const report = career?.lastMatchReport;
+  const processed = Array.isArray(career?.postMatchProcessedMatchIds) ? career.postMatchProcessedMatchIds : [];
+  if (!report?.matchId || processed.includes(report.matchId) ||
+      !Number.isInteger(report.homeGoals) || report.homeGoals < 0 ||
+      !Number.isInteger(report.awayGoals) || report.awayGoals < 0) return null;
+  const match = matches.find(item => item.id === report.matchId);
+  if (!match || match.home !== report.home || match.away !== report.away) return null;
+  return { match, result: report, step: 0 };
+}
+
 export function getRelatedMatchRoster(players = [], relatedIds = []) {
  const ids = new Set(Array.isArray(relatedIds) ? relatedIds : []);
  return (Array.isArray(players) ? players : []).filter(player => player?.id && ids.has(player.id));
@@ -1913,6 +1924,15 @@ root.addEventListener("submit", event => {
           gameState.setCareer(activatedCareer);
           if (navigationHandler) navigationHandler("career-active");
           else render();
+          const pending = getPendingPostMatch(
+            activatedCareer,
+            createCareerSeasonEngine(activatedCareer).getAvailableMatches()
+          );
+          if (pending) {
+            postMatchFlow = pending;
+            postMatchProcessing = false;
+            renderPostMatchFlow();
+          }
         }
       }
       if (event.target.closest("#new-career-button")) {
