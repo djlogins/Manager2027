@@ -1,3 +1,21 @@
+## [0.78.0] — Simulação global do futebol
+
+### Adicionado
+- As partidas das competições cadastradas avançam automaticamente conforme o calendário da carreira.
+- Clubes controlados pelo computador disputam seus confrontos com o motor de partidas existente e resultados reproduzíveis por carreira.
+- O clube do treinador permanece fora da simulação automática; seus jogos continuam sob controle do usuário.
+- Resultados globais ficam salvos por competição e carreira; no campeonato escolhido, alimentam a classificação já existente.
+- A simulação respeita os resultados já registrados e não duplica partidas ao reprocessar um intervalo.
+- Clubes sem elenco detalhado usam a força neutra existente, sem inventar jogadores ou alterar seus cadastros.
+- A simulação processa apenas datas alcançadas pelo calendário, sem modificar partidas históricas anteriores ao início do intervalo.
+
+### Limites desta entrega
+- A evolução física e técnica dos jogadores de outros clubes e o mercado global continuam nas Etapas 17 e 18.
+- A IA administrativa continua definindo políticas, sem executar contratações ou transferências nesta etapa.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.77.0] — IA administrativa dos clubes
 
 ### Adicionado
