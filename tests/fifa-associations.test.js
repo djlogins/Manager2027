@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fifaAssociations, fifaConfederations, getFifaAssociationById, getFifaAssociationsByConfederation } from "../js/data/fifa-associations.js";
+import { fifaAssociations, fifaConfederations, getFifaAssociationById, getFifaAssociationsByConfederation, getFifaAssociationFlag } from "../js/data/fifa-associations.js";
 
 test("catálogo FIFA contém exatamente 211 associações únicas", () => {
   assert.equal(fifaAssociations.length, 211);
   assert.equal(new Set(fifaAssociations.map(item => item.fifaCode)).size, 211);
   assert.equal(new Set(fifaAssociations.map(item => item.id)).size, 211);
+  assert.ok(fifaAssociations.every(item => item.fifaCode && item.flagCode && item.flag !== "🏳️"));
 });
 
 test("totais por confederação correspondem à distribuição oficial", () => {
@@ -35,5 +36,12 @@ test("cada associação possui código FIFA, nome e confederação válidos", ()
     assert.match(item.fifaCode, /^[A-Z]{3}$/);
     assert.ok(item.name.length > 1);
     assert.ok(fifaConfederations.some(confed => confed.id === item.confederation));
+  }
+});
+
+test("bandeiras estão disponíveis para as 211 associações", () => {
+  for (const item of fifaAssociations) {
+    assert.ok(getFifaAssociationFlag(item.id).length > 0);
+    assert.notEqual(getFifaAssociationFlag(item.id), "🏳️", item.name);
   }
 });
