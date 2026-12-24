@@ -45,7 +45,7 @@ function normalizeCalendarEvents(events, date) {
     .filter(event => typeof event.id === "string" && event.id);
 }
 
-export function createCareerTime({ career, storage, getMatches = () => [], getCalendarEvents = () => [], processAdvancement = null } = {})
+export function createCareerTime({ career, storage, getMatches = () => [], getCalendarEvents = () => [], processAdvancement = null } = {}) {
   if (!career || typeof career.id !== "string" || !career.id) {
     throw new TypeError("Uma carreira válida é necessária para criar o motor de tempo.");
   }
