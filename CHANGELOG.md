@@ -1,3 +1,18 @@
+## [0.96.0] — 2026-12-24
+
+### Adicionado
+- Bloco OFC da Etapa 26: primeiras divisões das 11 associações-membro da Oceania com caminho para a OFC Men's Champions League 2027.
+- Estrutura de classificação identifica o campeão nacional como via-base; quatro associações passam pela etapa qualificatória e sete entram na fase de grupos em 2027, conforme o sorteio oficial.
+- Austrália permanece geograficamente na Oceania, mas sua rota continental continua na AFC, sem ser confundida com a OFC.
+
+### Limites e preservação
+- As 11 ligas da OFC e os caminhos continentais permanecem planejados e indisponíveis para jogar; não foram inventados participantes nacionais, calendários locais ou regulamentos domésticos.
+- Nenhuma alteração no motor de partidas, no calendário global ou nos saves existentes.
+- PR #21 permanece em draft; nenhuma alteração na main.
+
+### Processo
+- Versão 0.96.0 e cache do Service Worker v173 sincronizados.
+
 ## [0.95.0] — 2026-12-24
 
 ### Adicionado
