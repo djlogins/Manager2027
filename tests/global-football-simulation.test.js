@@ -24,7 +24,7 @@ test("simula os confrontos de outros clubes no dia e salva os resultados por car
 
   assert.equal(result.ok, true);
   assert.equal(result.summary.simulatedMatches, 8);
-  assert.equal(result.career.globalFootballState.version, 1);
+  assert.equal(result.career.globalFootballState.version, 2);
   assert.equal(result.career.globalFootballState.competitions["paulista-a1-2027"].results.length, 8);
   assert.ok(result.career.globalFootballState.competitions["paulista-a1-2027"].results.every(item => item.source === "global-ai"));
   assert.equal(result.career.matchResults.length, 0);
