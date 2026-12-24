@@ -85,6 +85,7 @@ test("clubes da IA negociam atletas entre si respeitando a profundidade do elenc
   assert.equal(result.ok, true);
   assert.equal(result.summary.monthsProcessed, 1);
   assert.equal(result.summary.transfers, 1);
+  assert.equal(result.summary.transactions[0].date, "2027-01-01");
   const moved = result.career.playerMarketState.players.find(item => item.currentClubId === "buyer" && item.ownershipClubId === "buyer" && item.player.id.startsWith("seller-"));
   assert.ok(moved);
   assert.ok(result.career.globalMarketState.clubFinances.buyer.transferBudget < 300000);
