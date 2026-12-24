@@ -125,3 +125,20 @@ test("summary lista o estado administrativo de cada clube da IA", () => {
   assert.equal(summary.length, 3);
   assert.ok(summary.some(item => item.clubId === "flamengo" && item.status === "active"));
 });
+
+test("clube do treinador demitido passa a receber decisões administrativas da IA", () => {
+  const career = makeCareer({ managerJourney: { dismissed: true }, clubWorldState: {
+    ...makeCareer().clubWorldState,
+    managerClubId: null,
+    clubs: {
+      ...makeCareer().clubWorldState.clubs,
+      vasco: { ...makeCareer().clubWorldState.clubs.vasco, management: { controlMode: "computer", automationStatus: "not-implemented" } }
+    }
+  } });
+  const result = processClubAdministration(career, {
+    fromDate: "2027-01-01", toDate: "2027-01-02", clubs,
+    getFinanceProfile: id => profiles[id] ?? null
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.career.clubWorldState.clubs.vasco.management.automationStatus, "active");
+});
