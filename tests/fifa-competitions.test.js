@@ -38,6 +38,8 @@ test("Copa do Mundo 2030 usa 48 seleções, 12 grupos e datas oficiais", () => {
   assert.equal(worldCup.participantCount, 48);
   assert.equal(worldCup.format.groupCount, 12);
   assert.equal(worldCup.format.teamsPerGroup, 4);
+  assert.equal(worldCup.formatStatus, "projected-from-2026-awaiting-2030-final-regulations");
+  assert.deepEqual(worldCup.confirmedFutureHostEditions, [{ year: 2034, hosts: ["Arábia Saudita"] }]);
   assert.equal(worldCup.edition.startDate, "2030-06-13");
   assert.equal(worldCup.edition.endDate, "2030-07-21");
   assert.equal(worldCup.edition.automaticHosts.length, 6);
