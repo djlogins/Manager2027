@@ -230,8 +230,8 @@ export const brasileiraoSerieA2027Clubs = Object.freeze([
   { id: "bahia", name: "Bahia", state: "BA" },
   { id: "fortaleza", name: "Fortaleza", state: "CE" },
   { id: "corinthians", name: "Corinthians", state: "SP" },
-  { id: "mirassol", name: "Mirassol", state: "SP" },
-
+  { id: "mirassol", name: "Mirassol", state: "SP" }
+]);
 
 export function getBrazilianNationalCompetition(competitionId) {
   return brazilianNationalCompetitions.find(item => item.id === competitionId) ?? null;
