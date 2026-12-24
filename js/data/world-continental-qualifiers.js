@@ -443,7 +443,39 @@ const conmebolPathways = conmebolFirstDivisions.map(([associationId, name]) => O
   reference: CONMEBOL_SUDAMERICANA_2027_REFERENCE,
   notes: "A associação nacional define os classificados conforme o sistema de disputa dos campeonatos locais. O campeão nacional é classificado; as demais vagas dependem da tabela, das regras da associação e do manual da edição. Não representa vaga direta para todos os participantes nem fixa quantidade de vagas por posição."
 }));
-export const worldContinentalPathways = Object.freeze([...cafPathways, ...afcPathways, ...afcCupPathways, ...uefaLeaguePathways, ...uefaCupPathways, ...concacafCentralAmericanLeagues, ...concacafNorthAmericanPathways, ...concacafCfuShieldLeagues, ...concacafCaribbeanPathways, ...conmebolPathways]);
+
+
+// OFC — o campeão da principal competição nacional de cada uma das 11 associações
+// integra o caminho para a OFC Men's Champions League 2027. A edição de 2027
+// tem sete representantes na fase de grupos e quatro na etapa qualificatória.
+const OFC_2027_REFERENCE = "https://www.oceaniafootball.com/new-champion-awaits-as-ofc-mens-champions-league-2027-groups-confirmed/";
+const ofcFirstDivisions = [
+  ["american-samoa", "FFAS Senior League"],
+  ["cook-islands", "Cook Islands Round Cup"],
+  ["fiji", "Fiji Premier League"],
+  ["new-caledonia", "Super Ligue"],
+  ["new-zealand", "National League"],
+  ["papua-new-guinea", "Premier Soccer League"],
+  ["samoa", "Samoa Premier League"],
+  ["solomon-islands", "S-League"],
+  ["tahiti", "Ligue 1"],
+  ["tonga", "Tonga Major League"],
+  ["vanuatu", "Vanuatu Premier League"]
+];
+const ofcPathways = ofcFirstDivisions.map(([associationId, name]) => Object.freeze({
+  id: "ofc-" + associationId + "-first-division",
+  associationId,
+  name,
+  type: "league",
+  confederation: "OFC",
+  continentalCompetition: "OFC Men's Champions League",
+  qualificationPath: "national-champion",
+  status: "planned",
+  source: OFC_2027_REFERENCE,
+  reference: OFC_2027_REFERENCE,
+  notes: "O campeão da principal competição nacional é a via-base para representar a associação na OFC Men's Champions League. Em 2027, quatro associações disputam a etapa qualificatória e sete entram na fase de grupos; a distribuição deve seguir o sorteio e o regulamento da edição."
+}));
+export const worldContinentalPathways = Object.freeze([...ofcPathways, ...cafPathways, ...afcPathways, ...afcCupPathways, ...uefaLeaguePathways, ...uefaCupPathways, ...concacafCentralAmericanLeagues, ...concacafNorthAmericanPathways, ...concacafCfuShieldLeagues, ...concacafCaribbeanPathways, ...conmebolPathways]);
 
 export function getContinentalPathwaysForAssociation(associationId) {
   return worldContinentalPathways.filter(item => item.associationId === associationId);
