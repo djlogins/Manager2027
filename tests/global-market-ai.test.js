@@ -224,11 +224,12 @@ test("um clube da IA mantém apenas uma proposta pendente por vez", () => {
 
 
 test("venda manual sem taxa encerra o custo salarial do clube da IA", () => {
+  const sellerOnlyClubs = [clubs[0], clubs[2]];
   const career = makeWorld({
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 }),
     sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 })
   });
-  const initialized = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
+  const initialized = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs: sellerOnlyClubs, getFinanceProfile });
   const market = createPlayerMarketEngine([], initialized.career.playerMarketState);
   const sold = market.getPlayer("seller-0");
   market.registerTransfer("seller-0", "manager", { date: "2027-01-03" });
@@ -249,7 +250,7 @@ test("venda manual sem taxa encerra o custo salarial do clube da IA", () => {
   const synced = processGlobalMarket(afterManualSale, {
     fromDate: "2027-01-02",
     toDate: "2027-01-03",
-    clubs,
+    clubs: sellerOnlyClubs,
     getFinanceProfile
   });
   assert.equal(synced.ok, true);
