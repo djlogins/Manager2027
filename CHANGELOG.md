@@ -1,3 +1,19 @@
+## [0.90.0] — 2026-12-24
+
+### Adicionado
+- Bloco UEFA da Etapa 26: 53 primeiras divisões nacionais ativas com rotas de classificação às competições europeias.
+- 54 copas nacionais com rota europeia, incluindo a Liechtenstein Football Cup.
+- As primeiras divisões apontam para as três competições UEFA; o destino exato e o número de vagas dependem do coeficiente da associação e da access list.
+- Copas nacionais identificadas como via de classificação do campeão da copa para Europa League ou Conference League, conforme a access list.
+- Rússia sem rota UEFA enquanto durar a suspensão dos clubes russos.
+- Liechtenstein sem liga fictícia: mantém somente a copa nacional, pois seus clubes disputam a pirâmide suíça.
+
+### Interface e processo
+- Cartões identificam separadamente "Classificação pela liga" e "Campeão da copa nacional".
+- Competições UEFA permanecem planejadas e indisponíveis para iniciar carreira.
+- Versão 0.90.0 e cache do Service Worker v165.
+- Preservados os blocos CAF/AFC e os saves existentes.
+
 ## [0.89.0] — 2026-12-24
 
 ### Adicionado
