@@ -74,7 +74,7 @@ const getFinanceProfile = id => id === "buyer" || id === "seller" ? profile() : 
 test("clubes da IA negociam atletas entre si respeitando a profundidade do elenco", () => {
   const career = makeWorld({
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 }),
-    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 })
+    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 14, midfield: 7, attack: 5 })
   });
   const result = processGlobalMarket(career, {
     fromDate: "2027-01-01",
@@ -96,7 +96,7 @@ test("clubes da IA negociam atletas entre si respeitando a profundidade do elenc
 test("o mesmo mês não repete transferências nem cobra novamente os clubes", () => {
   const career = makeWorld({
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 }),
-    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 })
+    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 14, midfield: 7, attack: 5 })
   });
   const first = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
   const second = processGlobalMarket(first.career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
@@ -193,7 +193,7 @@ test("clubes da IA podem contratar agentes livres sem pagar taxa de transferênc
 test("clubes da IA podem emprestar atletas excedentes quando não há verba para compra", () => {
   const career = makeWorld({
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 }),
-    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 })
+    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 14, midfield: 7, attack: 5 })
   });
   const result = processGlobalMarket(career, {
     fromDate: "2027-01-01",
@@ -228,7 +228,7 @@ test("venda manual sem taxa encerra o custo salarial do clube da IA", () => {
   const sellerOnlyClubs = [clubs[0], clubs[2]];
   const career = makeWorld({
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 }),
-    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 })
+    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 14, midfield: 7, attack: 5 })
   });
   const initialized = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs: sellerOnlyClubs, getFinanceProfile });
   const market = createPlayerMarketEngine([], initialized.career.playerMarketState);
@@ -262,8 +262,8 @@ test("venda manual sem taxa encerra o custo salarial do clube da IA", () => {
 
 test("clubes com elenco completo também podem contratar reforços que elevam a qualidade da posição", () => {
   const career = makeWorld({
-    buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 8, midfield: 8, attack: 12 }, 50),
-    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 }, 75)
+    buyerPlayers: makePlayers("buyer", { goalkeeper: 3, defense: 12, midfield: 12, attack: 10 }, 50),
+    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 14, midfield: 7, attack: 5 }, 75)
   });
   const result = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
   assert.equal(result.ok, true);
