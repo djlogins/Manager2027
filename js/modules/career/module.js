@@ -392,11 +392,11 @@ export const careerModule = {
     }
     const careerContinentGroups = [
       {id:"africa",name:"África",icon:"🌍",sourceIds:["africa"]},
-      {id:"north-america",name:"América do Norte",icon:"🌎",sourceIds:["north-america","central-america"]},
+      {id:"north-america",name:"América Central e Norte",icon:"🌎",sourceIds:["north-america","central-america"]},
       {id:"south-america",name:"América do Sul",icon:"🌎",sourceIds:["south-america"]},
       {id:"asia",name:"Ásia",icon:"🌏",sourceIds:["asia"]},
-      {id:"europe",name:"Europa",icon:"🏰",sourceIds:["europe"]},
-      {id:"oceania",name:"Oceania",icon:"🦘",sourceIds:["oceania"]}
+      {id:"europe",name:"Europa",icon:"🌍",sourceIds:["europe"]},
+      {id:"oceania",name:"Oceania",icon:"🌏",sourceIds:["oceania"]}
     ];
     const countryFlags={algeria:"🇩🇿",egypt:"🇪🇬",morocco:"🇲🇦","south-africa":"🇿🇦",tunisia:"🇹🇳","costa-rica":"🇨🇷","el-salvador":"🇸🇻",guatemala:"🇬🇹",honduras:"🇭🇳",panama:"🇵🇦",canada:"🇨🇦","united-states":"🇺🇸",mexico:"🇲🇽",argentina:"🇦🇷",bolivia:"🇧🇴",brazil:"🇧🇷",chile:"🇨🇱",colombia:"🇨🇴",ecuador:"🇪🇨",paraguay:"🇵🇾",peru:"🇵🇪",uruguay:"🇺🇾",venezuela:"🇻🇪","saudi-arabia":"🇸🇦",china:"🇨🇳","south-korea":"🇰🇷",uae:"🇦🇪",japan:"🇯🇵",germany:"🇩🇪",belgium:"🇧🇪",scotland:"🏴",spain:"🇪🇸",france:"🇫🇷",netherlands:"🇳🇱",england:"🏴",italy:"🇮🇹",portugal:"🇵🇹",turkey:"🇹🇷",australia:"🇦🇺","new-zealand":"🇳🇿"};
     function countriesForGroup(id){const g=careerContinentGroups.find(x=>x.id===id);return g?g.sourceIds.flatMap(getCountriesForContinent).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")):[];}
