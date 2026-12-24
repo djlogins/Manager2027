@@ -137,7 +137,7 @@ export function createNationalLeagueEngine({
     const scorers = new Map();
     for (const result of results.values()) {
       for (const event of result.simulation?.events ?? []) {
-        if (event.type !== "gol" || !event.playerId) continue;
+        if (!["gol", "goal"].includes(event.type) || !event.playerId) continue;
         const current = scorers.get(event.playerId) ?? { playerId: event.playerId, playerName: event.playerName ?? "Jogador", clubId: event.teamId ?? null, clubName: event.teamName ?? event.teamId ?? "Clube", goals: 0 };
         current.goals++;
         scorers.set(event.playerId, current);
@@ -159,6 +159,7 @@ export function createNationalLeagueEngine({
       corners: sum("homeCorners") + sum("awayCorners")
     };
   }
+  function getResults() { return [...results.values()].map(clone); }
   function getFixtures() {
     return fixtures.map(match => {
       const result = results.get(match.id);
@@ -178,13 +179,13 @@ export function createNationalLeagueEngine({
     if (results.has(matchId)) return { ok: false, reason: "result-already-recorded" };
     if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return { ok: false, reason: "invalid-score" };
     const result = makeResult(matchId, input); results.set(matchId, result);
-    return { ok: true, result: clone(result) };
+    return { ok: true, result: clone(result), results: getResults() };
   }
   function updateMatchResult(matchId, input) {
     if (!fixtures.some(match => match.id === matchId)) return { ok: false, reason: "match-not-found" };
     if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return { ok: false, reason: "invalid-score" };
     const result = makeResult(matchId, input); results.set(matchId, result);
-    return { ok: true, result: clone(result) };
+    return { ok: true, result: clone(result), results: getResults() };
   }
   return Object.freeze({
     getFixtures,
@@ -192,7 +193,7 @@ export function createNationalLeagueEngine({
     getStandings,
     getTopScorers,
     getStatistics,
-    getResults: () => [...results.values()].map(clone),
+    getResults,
     recordMatchResult,
     updateMatchResult,
     getProgress: () => {

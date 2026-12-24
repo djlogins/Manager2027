@@ -55,6 +55,17 @@ function formatCareerMoney(value) {
   return Number.isFinite(Number(value)) ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(Number(value)) : "Não configurado";
 }
 
+export function getPendingPostMatch(career, matches = []) {
+  const report = career?.lastMatchReport;
+  const processed = Array.isArray(career?.postMatchProcessedMatchIds) ? career.postMatchProcessedMatchIds : [];
+  if (!report?.matchId || processed.includes(report.matchId) ||
+      !Number.isInteger(report.homeGoals) || report.homeGoals < 0 ||
+      !Number.isInteger(report.awayGoals) || report.awayGoals < 0) return null;
+  const match = matches.find(item => item.id === report.matchId);
+  if (!match || match.home !== report.home || match.away !== report.away) return null;
+  return { match, result: report, step: 0 };
+}
+
 export function getRelatedMatchRoster(players = [], relatedIds = []) {
  const ids = new Set(Array.isArray(relatedIds) ? relatedIds : []);
  return (Array.isArray(players) ? players : []).filter(player => player?.id && ids.has(player.id));
@@ -1272,9 +1283,34 @@ root.addEventListener("submit", event => {
         let career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const matchId = postMatchFlow.match?.id;
         if (!career || !matchId) throw new Error("Carreira ou partida não encontrada.");
-        const savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        let savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        if (!savedResult && career.lastMatchReport?.matchId === matchId &&
+            career.lastMatchReport.home === postMatchFlow.match.home &&
+            career.lastMatchReport.away === postMatchFlow.match.away &&
+            Number.isInteger(career.lastMatchReport.homeGoals) && career.lastMatchReport.homeGoals >= 0 &&
+            Number.isInteger(career.lastMatchReport.awayGoals) && career.lastMatchReport.awayGoals >= 0) {
+          // Recupera resultados de saves afetados pelo retorno antigo do motor nacional,
+          // que gravava lastMatchReport, mas não entregava a lista matchResults.
+          const recoveryEngine = createCareerSeasonEngine(career);
+          const recovered = recoveryEngine.recordMatchResult(matchId, {
+            homeGoals: career.lastMatchReport.homeGoals,
+            awayGoals: career.lastMatchReport.awayGoals,
+            simulation: career.lastMatchReport.simulation
+          });
+          if (!recovered.ok || !Array.isArray(recovered.results)) {
+            throw new Error("O resultado anterior foi localizado, mas não pôde ser recuperado com segurança.");
+          }
+          const persistedRecovery = storage.save({
+            ...career,
+            matchResults: recovered.results,
+            updatedAt: new Date().toISOString()
+          });
+          if (!persistedRecovery?.ok) throw new Error("O resultado foi localizado, mas não foi possível recuperá-lo no armazenamento.");
+          career = persistedRecovery.career;
+          savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        }
         if (!savedResult) throw new Error("O resultado salvo não foi encontrado. Nenhum processamento foi confirmado.");
-        updatePostMatchProgress(25, "Resultado oficial da partida conferido.");
+        updatePostMatchProgress(25, "Resultado oficial da partida conferido e salvo.");
         await waitForPaint();
 
         const season = createCareerSeasonEngine(career);
@@ -1888,6 +1924,15 @@ root.addEventListener("submit", event => {
           gameState.setCareer(activatedCareer);
           if (navigationHandler) navigationHandler("career-active");
           else render();
+          const pending = getPendingPostMatch(
+            activatedCareer,
+            createCareerSeasonEngine(activatedCareer).getAvailableMatches()
+          );
+          if (pending) {
+            postMatchFlow = pending;
+            postMatchProcessing = false;
+            renderPostMatchFlow();
+          }
         }
       }
       if (event.target.closest("#new-career-button")) {

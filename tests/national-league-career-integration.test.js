@@ -81,9 +81,9 @@ test("estatísticas e artilharia são agregadas a partir dos lances simulados", 
     awayYellowCards: 1,
     simulation: {
       events: [
-        { type: "gol", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
-        { type: "gol", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
-        { type: "gol", playerId: "player-b", playerName: "Atacante B", teamId: match.away, teamName: "Visitante" }
+        { type: "goal", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
+        { type: "goal", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
+        { type: "goal", playerId: "player-b", playerName: "Atacante B", teamId: match.away, teamName: "Visitante" }
       ],
       stats: { homeShots: 10, awayShots: 8, homeShotsOnTarget: 5, awayShotsOnTarget: 3, homeCorners: 4, awayCorners: 2 }
     }
