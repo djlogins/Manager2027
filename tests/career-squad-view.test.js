@@ -125,3 +125,20 @@ test("simulação rápida aplica o desgaste aos minutos dos titulares", () => {
 });
 
 test("ficha do jogador exibe cartões acumulados, suspensão e histórico da competição",()=>{const profile=renderCareerSquadProfile({id:"discipline-test",name:"Atleta",position:"ATA",overall:70,potential:80,disciplineCompetitionName:"Carioca",discipline:{yellowCards:2,redCards:1,suspendedMatches:1,suspensionReason:"Expulsão por cartão vermelho direto",history:[{matchId:"m1",date:"2027-01-10",yellowCards:1,redCard:false},{matchId:"m2",date:"2027-01-14",yellowCards:0,redCard:true,redCardType:"direct"}]}}, "Clube");assert.match(profile,/Disciplina • Carioca/);assert.match(profile,/Amarelos acumulados/);assert.match(profile,/Vermelhos na temporada/);assert.match(profile,/Suspenso/);assert.match(profile,/2027-01-14/);assert.match(profile,/Vermelho direto/);});
+
+test("todas as entradas de partida exigem lista permanente de relacionados válida", () => {
+  assert.match(career, /function requireRelatedRosterForMatch\(career, matchId\)/);
+  assert.match(career, /Acesse Meu Elenco > Plantel e relacione de 20 a 25 atletas/);
+  assert.match(career, /data-open-match-preparation[\s\S]*?requireRelatedRosterForMatch\(career, matchId\)/);
+  assert.match(career, /data-central-simulate[\s\S]*?requireRelatedRosterForMatch\(career, matchId\)/);
+  assert.match(career, /if \(!requireRelatedRosterForMatch\(career, matchId\)\) return;/);
+  assert.match(career, /const related = requireRelatedRosterForMatch\(career, matchId\)/);
+  assert.match(career, /render\("career-area-squad-plantel"\)/);
+});
+
+test("simulações usam somente relacionados disponíveis e montam titulares a partir deles", () => {
+  assert.match(career, /const managedPlayers = applyCareerMorale\(related\.availablePlayers\)/);
+  assert.match(career, /createMatchPreparation\(\{ players: managedPlayers \}\)/);
+  assert.match(career, /homePlayers = match\.home === career\.clubId \? managedPlayers/);
+  assert.match(career, /awayPlayers = match\.away === career\.clubId \? managedPlayers/);
+});
