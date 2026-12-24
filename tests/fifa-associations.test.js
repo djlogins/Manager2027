@@ -36,6 +36,7 @@ test("cada associação possui código FIFA, nome e confederação válidos", ()
   for (const item of fifaAssociations) {
     assert.match(item.fifaCode, /^[A-Z]{3}$/);
     assert.ok(item.name.length > 1);
+    assert.ok(item.displayName.length > 1);
     assert.ok(fifaConfederations.some(confed => confed.id === item.confederation));
   }
 });
