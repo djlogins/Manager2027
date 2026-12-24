@@ -1,3 +1,15 @@
+## [0.88.0] — 2026-12-24
+
+### Melhorado
+- Criação de carreira reorganizada em etapas progressivas: continente, país, competição e clube.
+- Etapas anteriores ficam recolhidas após a escolha, com ação para reabri-las e alterar a seleção sem reiniciar todo o fluxo.
+- Competições jogáveis e planejadas aparecem juntas em “Escolha a competição”; as planejadas ficam claramente identificadas e não podem ser selecionadas.
+- Removida a seção separada de caminhos continentais da tela de criação de carreira.
+
+### Processo
+- Versão 0.88.0 e cache do Service Worker v163.
+- Preservados os dados das carreiras salvas e as regras de validação das competições jogáveis.
+
 ## [0.87.0] — 2026-12-24
 
 ### Adicionado
