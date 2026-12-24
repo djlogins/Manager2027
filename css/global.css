@@ -654,3 +654,20 @@
 .market-ai-offer small{color:#a8b9af;font-size:10px;line-height:1.45}
 .market-ai-offer-actions{display:flex;flex-wrap:wrap;gap:8px}
 .market-ai-offer-actions button{flex:1;min-width:110px}
+
+
+/* Etapa 19 — trajetória profissional do treinador */
+.manager-career-rating{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #c9f36b35;border-radius:13px;background:#c9f36b0c}
+.manager-career-rating>div{display:grid;gap:3px}
+.manager-career-rating small,.manager-career-offer small,.manager-career-history small{color:#91a79a;font-size:10px}
+.manager-career-rating strong{font-size:26px;color:#c9f36b}
+.manager-career-rating>span{font-size:12px;font-weight:700;text-align:right}
+.manager-career-alert{padding:12px;border:1px solid #e8a45a55;border-radius:10px;color:#f2c18c;background:#e8a45a12}
+.manager-career-history{display:grid;gap:9px}
+.manager-career-history article{display:grid;gap:3px;padding:10px 12px;border-left:2px solid #c9f36b66;background:#ffffff06}
+.manager-career-history article span{font-size:11px;color:#c2d0c8}
+.manager-career-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff16}
+.manager-career-offer>div:first-child{display:grid;gap:4px}
+.manager-career-offer>div:last-child{display:flex;gap:6px;flex-wrap:wrap}
+.manager-career-offer button{min-height:34px;padding:7px 10px;font-size:10px}
+@media(max-width:420px){.manager-career-offer{align-items:flex-start;flex-direction:column}.manager-career-offer>div:last-child{width:100%}}
