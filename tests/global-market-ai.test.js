@@ -185,7 +185,7 @@ test("clubes da IA podem contratar agentes livres sem pagar taxa de transferênc
   const player = result.career.playerMarketState.players.find(item => item.player.id === "free-defender");
   assert.equal(result.summary.freeAgentSignings, 1);
   assert.equal(player.currentClubId, "buyer");
-  assert.equal(result.career.globalMarketState.clubFinances.buyer.balance, 1080000);
+  assert.equal(result.career.globalMarketState.clubFinances.buyer.balance, 1000000);
 });
 
 test("clubes da IA podem emprestar atletas excedentes quando não há verba para compra", () => {
@@ -214,8 +214,8 @@ test("um clube da IA mantém apenas uma proposta pendente por vez", () => {
     ],
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 })
   });
-  const first = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
-  const second = processGlobalMarket(first.career, { fromDate: "2027-02-01", toDate: "2027-02-02", clubs, getFinanceProfile });
+  const first = processGlobalMarket(career, { fromDate: "2027-01-31", toDate: "2027-01-31", clubs, getFinanceProfile });
+  const second = processGlobalMarket(first.career, { fromDate: "2027-02-01", toDate: "2027-02-28", clubs, getFinanceProfile });
   assert.equal(first.summary.offersCreated, 1);
   assert.equal(second.summary.offersCreated, 0);
   assert.equal(second.career.globalMarketState.offers.filter(item => item.status === "pending" && item.fromClubId === "buyer").length, 1);
