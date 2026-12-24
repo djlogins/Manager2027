@@ -1,4 +1,4 @@
-## [0.91.1] — 2026-12-24
+## [0.91.2] — 2026-12-24\n\n### Corrigido\n- A seleção de competições remove duplicidades quando o nome da mesma competição aparece com grafias equivalentes entre o catálogo nacional e o caminho continental. Na Espanha, LaLiga/La Liga passa a aparecer uma única vez.\n\n### Processo\n- Versão 0.91.2 e cache do Service Worker v168.\n- Mantidas as divisões adicionais solicitadas, as competições planejadas indisponíveis e os saves existentes.\n\n## [0.91.1] — 2026-12-24
 
 ### Corrigido
 - A tela de criação de carreira agora combina os caminhos continentais com o catálogo nacional de competições planejadas. As divisões adicionais da Europa e a primeira divisão russa passam a aparecer na escolha da competição, sem se tornarem jogáveis.
