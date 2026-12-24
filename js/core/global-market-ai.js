@@ -357,9 +357,9 @@ export function processGlobalMarket(career, {
       };
       state.offers.push(offer);
       summary.offersCreated++;
-      const inbox = Array.isArray(career.inboxMessages) ? career.inboxMessages : [];
+      const inbox = Array.isArray(nextCareer.inboxMessages) ? nextCareer.inboxMessages : [];
       if (!inbox.some(item => item.id === offer.id)) {
-        career.inboxMessages = [...inbox, {
+        nextCareer.inboxMessages = [...inbox, {
           id: offer.id,
           source: "market",
           date,
