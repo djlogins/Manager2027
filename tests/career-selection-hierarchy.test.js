@@ -31,3 +31,10 @@ test("a tela identifica visualmente etapas recolhidas e competições indisponí
   assert.match(styles, /\.career-choice-summary/);
   assert.match(styles, /\.career-competition-card\.is-planned/);
 });
+
+
+test("a seleção da carreira exibe também o catálogo nacional planejado", () => {
+  assert.match(moduleSource, /const nationalCatalog=selectedCountryId\?getCompetitionsForCountry\(selectedCountryId\):\[\]/);
+  assert.match(moduleSource, /nationalCatalog\.filter\(item=>item\.status==="planned"/);
+  assert.match(moduleSource, /sem classificação UEFA/);
+});
