@@ -1796,7 +1796,7 @@ root.addEventListener("submit", event => {
           return;
         }
         const updated = swapMatchPreparationPlayers(settings, firstId, tappedId);
-        const check = validateMatchPreparation(updated, allPlayers);
+        const check = validateMatchPreparation(updated, players);
         if (!check.ok) {
           window.alert(check.message);
           matchPreparationSelectedPlayerId = null;
