@@ -1,3 +1,18 @@
+## [0.92.0] — 2026-12-24
+
+### Adicionado
+- Bloco CONCACAF da Etapa 26: sete primeiras divisões da América Central com caminho intermediário pela Central American Cup.
+- Canadá: Canadian Premier League, Canadian Championship e caminho de clubes canadenses pela MLS.
+- Estados Unidos: MLS, U.S. Open Cup e Leagues Cup.
+- México: Liga MX e Leagues Cup.
+- Caribe: 16 ligas nacionais com caminho intermediário documentado via CFU Club Shield, além das competições domésticas de Haiti, Jamaica, República Dominicana, Suriname e Trinidad e Tobago que alimentam a Caribbean Cup.
+- Rotas identificam as etapas intermediárias e a progressão à Concacaf Champions Cup; vagas e critérios permanecem sujeitos ao regulamento de cada edição.
+
+### Processo
+- Todas as entradas CONCACAF permanecem planejadas e indisponíveis para iniciar carreira.
+- Nenhuma competição, elenco ou clube foi tornado jogável; saves e competições existentes preservados.
+- Versão 0.92.0 e cache do Service Worker v169.
+
 ## [0.91.2] — 2026-12-24\n\n### Corrigido\n- A seleção de competições remove duplicidades quando o nome da mesma competição aparece com grafias equivalentes entre o catálogo nacional e o caminho continental. Na Espanha, LaLiga/La Liga passa a aparecer uma única vez.\n\n### Processo\n- Versão 0.91.2 e cache do Service Worker v168.\n- Mantidas as divisões adicionais solicitadas, as competições planejadas indisponíveis e os saves existentes.\n\n## [0.91.1] — 2026-12-24
 
 ### Corrigido
