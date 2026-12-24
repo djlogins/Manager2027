@@ -632,3 +632,13 @@
 
 /* Etapa 11 — intensidade de treino e condição física */
 .training-condition{display:grid;gap:5px}.training-condition>div:first-child{display:flex;justify-content:space-between;align-items:center;color:#91a79a;font-size:9px}.training-condition strong{color:#d9f99a;font-size:11px;font-variant-numeric:tabular-nums}.training-condition-track{height:7px;overflow:hidden;border-radius:99px;background:#263c32}.training-condition-track span{display:block;height:100%;border-radius:99px;background:#c9f36b;transition:width .2s ease}.training-player-control select[data-player-training-intensity]{border-color:#c9f36b55}
+
+
+/* Etapa 13 — treinamento coletivo e comissão técnica */
+.training-team-plan{display:grid;gap:7px;padding:13px;border:1px solid #ffffff18;border-radius:11px;background:#0b1d17}
+.training-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.training-section-heading h4{margin:0;color:#eef5f1;font-size:13px}
+.training-section-heading small{color:#91a79a;font-size:9px}
+.training-team-plan label{color:#b8cbbf;font-size:10px;font-weight:800}
+.training-team-plan select{width:100%;min-height:40px;padding:8px 10px;border:1px solid #ffffff24;border-radius:8px;background:#102b20;color:#eef5f1;font:inherit;font-size:12px}
+.training-team-plan p{margin:0;color:#91a79a;font-size:10px;line-height:1.5}

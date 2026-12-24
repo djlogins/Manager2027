@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, applyMatchFatigue } from "../js/core/player-development.js";
+import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, setCareerCollectiveTrainingPlan, setCareerStaffLevel, applyMatchFatigue } from "../js/core/player-development.js";
 import { createPlayerMarketEngine } from "../js/core/player-market-engine.js";
 
 function career(player, overrides = {}) {
@@ -137,4 +137,32 @@ test("intensidade permanece salva após reconstruir o motor e reabrir a carreira
  const reopenedCareer={...changed.career};
  const reopenedEngine=createPlayerMarketEngine([],reopenedCareer.playerMarketState);
  assert.equal(reopenedEngine.getClubRoster("club").find(player=>player.id==="player-1").trainingIntensity,"intense");
+});
+
+
+test("treinamento coletivo acrescenta evolução no grupo de atributos escolhido",()=>{
+ const base=career({developmentFocus:"shooting"});
+ const physical=setCareerCollectiveTrainingPlan(base,"physical");
+ const attack=setCareerCollectiveTrainingPlan(base,"attack");
+ assert.equal(physical.ok,true);
+ const a=processCareerDevelopment(physical.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
+ const b=processCareerDevelopment(attack.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
+ assert.equal(processCareerDevelopment(physical.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).summary.collectivePlan,"physical");
+ assert.notDeepEqual(a.developmentProgress,b.developmentProgress,JSON.stringify({a:a.developmentProgress,b:b.developmentProgress,physical:a.attributes,attack:b.attributes}));
+ assert.equal(physical.career.playerDevelopment.collectivePlan,"physical");
+ assert.equal(base.playerDevelopment,undefined);
+});
+
+test("comissão técnica avançada melhora o progresso e configurações são validadas",()=>{
+ const base=career({developmentFocus:"shooting"});
+ const basic=setCareerStaffLevel(base,"basic");
+ const advanced=setCareerStaffLevel(base,"advanced");
+ assert.equal(basic.ok,true);
+ assert.equal(advanced.ok,true);
+ const a=processCareerDevelopment(basic.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
+ const b=processCareerDevelopment(advanced.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
+ assert.ok(b.developmentProgress.finishing>a.developmentProgress.finishing);
+ assert.equal(advanced.career.playerDevelopment.staffLevel,"advanced");
+ assert.equal(setCareerStaffLevel(base,"impossible").ok,false);
+ assert.equal(setCareerCollectiveTrainingPlan(base,"impossible").ok,false);
 });

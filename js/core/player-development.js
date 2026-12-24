@@ -12,6 +12,23 @@ const FOCUS = Object.freeze({
 });
 const VALID_FOCI = new Set(Object.keys(FOCUS));
 const VALID_INTENSITIES = new Set(["intense","moderate","light","rest"]);
+const COLLECTIVE_TRAINING = Object.freeze({
+  balanced:["attackingPosition","shortPassing","reactions","stamina","defensiveAwareness","ballControl"],
+  attack:["attackingPosition","finishing","shotPower","longShots","dribbling"],
+  defense:["interceptions","defensiveAwareness","standingTackle","slidingTackle","strength"],
+  possession:["vision","shortPassing","longPassing","ballControl","composure"],
+  physical:["acceleration","sprintSpeed","stamina","strength","jumping"]
+});
+const GOALKEEPER_COLLECTIVE = Object.freeze({
+  balanced:["diving","handling","reflexes","positioning"],
+  attack:["kicking","speed"],
+  defense:["diving","handling","reflexes","positioning"],
+  possession:["kicking","handling"],
+  physical:["speed","reflexes"]
+});
+const VALID_COLLECTIVE_PLANS = new Set(Object.keys(COLLECTIVE_TRAINING));
+const VALID_STAFF_LEVELS = new Set(["basic","standard","advanced"]);
+const STAFF_MULTIPLIER = Object.freeze({ basic:.85, standard:1, advanced:1.15 });
 const INTENSITY_GROWTH = Object.freeze({ intense:1.25, moderate:1, light:0.65, rest:0 });
 const INTENSITY_RECOVERY = Object.freeze({ intense:-0.7, moderate:0.2, light:1, rest:3 });
 const nextDate = value => new Date(Date.parse(value+"T00:00:00Z")+86400000).toISOString().slice(0,10);
@@ -40,7 +57,7 @@ function normalizePlayer(player) {
   };
 }
 
-function trainPlayer(player) {
+function trainPlayer(player, collectivePlan = "balanced", staffLevel = "standard") {
   const prepared = normalizePlayer(player);
   if (prepared.skipped) return { player, gains: 0, skipped: true };
   const next = prepared.player;
@@ -51,13 +68,18 @@ function trainPlayer(player) {
   const age = next.age == null || next.age === "" ? 25 : Number.isFinite(Number(next.age)) ? Number(next.age) : 25;
   const gapFactor = clamp((potential-overall)/15,0,1);
   const focus = next.developmentFocus;
-  const keys = FOCUS[focus].filter(key => key in next.attributes);
-  if (!keys.length) return { player: next, gains: 0, skipped: false };
+  const individualKeys = new Set(FOCUS[focus].filter(key => key in next.attributes));
+  const collectiveKeys = new Set((next.position === "GOL" ? GOALKEEPER_COLLECTIVE[collectivePlan] : COLLECTIVE_TRAINING[collectivePlan]).filter(key => key in next.attributes));
+  const keys = new Set([...individualKeys, ...collectiveKeys]);
+  if (!keys.size) return { player: next, gains: 0, skipped: false };
   const weeklyRate = (focus === "balanced" ? .025 : .08) * INTENSITY_GROWTH[next.trainingIntensity ?? "moderate"];
-  const increment = weeklyRate * ageFactor(age) * gapFactor;
+  const staffMultiplier = STAFF_MULTIPLIER[staffLevel] ?? 1;
   const progress = { ...next.developmentProgress };
   let gains = 0;
   for (const key of keys) {
+    const individualIncrement = individualKeys.has(key) ? weeklyRate : 0;
+    const collectiveIncrement = collectiveKeys.has(key) ? .012 : 0;
+    const increment = (individualIncrement + collectiveIncrement) * staffMultiplier * ageFactor(age) * gapFactor;
     const accumulated = (Number(progress[key]) || 0) + increment;
     if (accumulated >= 1 && next.attributes[key] < 99) {
       const candidate = { ...next.attributes, [key]: Math.min(99,next.attributes[key]+Math.floor(accumulated)) };
@@ -95,6 +117,20 @@ export function setPlayerTrainingIntensity(career, playerId, intensity) {
   return { ok:true, career:{ ...career, playerMarketState:state, updatedAt:new Date().toISOString() }, playerId, intensity };
 }
 
+export function setCareerCollectiveTrainingPlan(career, plan) {
+  if (!career || !VALID_COLLECTIVE_PLANS.has(plan)) return { ok:false, reason:"invalid-collective-training-plan" };
+  const development = clone(career.playerDevelopment ?? {});
+  development.collectivePlan = plan;
+  return { ok:true, career:{ ...career, playerDevelopment:development, updatedAt:new Date().toISOString() }, plan };
+}
+
+export function setCareerStaffLevel(career, level) {
+  if (!career || !VALID_STAFF_LEVELS.has(level)) return { ok:false, reason:"invalid-staff-level" };
+  const development = clone(career.playerDevelopment ?? {});
+  development.staffLevel = level;
+  return { ok:true, career:{ ...career, playerDevelopment:development, updatedAt:new Date().toISOString() }, level };
+}
+
 export function applyMatchFatigue(career, playerRatings = [], matchId = null, now = new Date().toISOString()) {
   if (!career?.playerMarketState || !Array.isArray(career.playerMarketState.players) || !Array.isArray(playerRatings)) return career;
   const state = clone(career.playerMarketState);
@@ -125,6 +161,8 @@ export function processCareerDevelopment(career, { fromDate, toDate } = {}) {
   let lastConditionDate = validDate(development.lastConditionDate) ? development.lastConditionDate : fromDate;
   let lastAgedYear = Number.isInteger(development.lastAgedYear) ? development.lastAgedYear : Number(fromDate.slice(0,4));
   let weeksProcessed = 0, playersTrained = 0, attributeGains = 0, playersAged = 0, conditionDaysProcessed = 0;
+  const collectivePlan = VALID_COLLECTIVE_PLANS.has(development.collectivePlan) ? development.collectivePlan : "balanced";
+  const staffLevel = VALID_STAFF_LEVELS.has(development.staffLevel) ? development.staffLevel : "standard";
   while (lastConditionDate < toDate) {
     lastConditionDate = nextDate(lastConditionDate);
     for (const record of state.players) {
@@ -141,7 +179,7 @@ export function processCareerDevelopment(career, { fromDate, toDate } = {}) {
     const weekDate = new Date(Date.parse(lastProcessedDate+"T00:00:00Z")+7*86400000).toISOString().slice(0,10);
     for (const record of state.players) {
       if (!record?.player) continue;
-      const result = trainPlayer(record.player);
+      const result = trainPlayer(record.player, collectivePlan, staffLevel);
       if (result.skipped) continue;
       record.player = result.player;
       if (result.gains > 0) { playersTrained++; attributeGains += result.gains; }
@@ -159,7 +197,7 @@ export function processCareerDevelopment(career, { fromDate, toDate } = {}) {
     }
     lastAgedYear = targetYear;
   }
-  const nextDevelopment = { ...development, lastProcessedDate, lastAgedYear, lastConditionDate, lastSummary:{ weeksProcessed, playersTrained, attributeGains, playersAged, conditionDaysProcessed, throughDate:toDate } };
+  const nextDevelopment = { ...development, collectivePlan, staffLevel, lastProcessedDate, lastAgedYear, lastConditionDate, lastSummary:{ weeksProcessed, playersTrained, attributeGains, playersAged, conditionDaysProcessed, collectivePlan, staffLevel, throughDate:toDate } };
   const updated = { ...career, playerMarketState:state, playerDevelopment:nextDevelopment, updatedAt:new Date().toISOString() };
   return { ok:true, career:updated, summary:nextDevelopment.lastSummary };
 }

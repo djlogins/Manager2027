@@ -31,7 +31,7 @@ import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
 import { createCareerManagerMorale } from "../../core/career-manager-morale.js";
-import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, applyMatchFatigue } from "../../core/player-development.js";
+import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, setCareerCollectiveTrainingPlan, setCareerStaffLevel, applyMatchFatigue } from "../../core/player-development.js";
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
 
@@ -667,6 +667,30 @@ export const careerModule = {
         refreshCareerMarket(persistedCareer);
         activeCareerFinance?.refreshCareer(persistedCareer);
         gameState.setCareer(persistedCareer);
+        render(currentView);
+        return;
+      }
+      const collectivePlanSelect = target.closest?.("[data-collective-training-plan]");
+      if (collectivePlanSelect) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const changed = setCareerCollectiveTrainingPlan(career, collectivePlanSelect.value);
+        if (!changed.ok) { window.alert("Não foi possível alterar o treinamento coletivo."); return; }
+        const saved = storage.save(changed.career);
+        if (!saved.ok) { window.alert("Não foi possível salvar o plano coletivo nesta carreira."); return; }
+        gameState.setCareer(saved.career);
+        render(currentView);
+        return;
+      }
+      const staffLevelSelect = target.closest?.("[data-coaching-staff-level]");
+      if (staffLevelSelect) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const changed = setCareerStaffLevel(career, staffLevelSelect.value);
+        if (!changed.ok) { window.alert("Não foi possível alterar a qualidade da comissão técnica."); return; }
+        const saved = storage.save(changed.career);
+        if (!saved.ok) { window.alert("Não foi possível salvar a comissão técnica nesta carreira."); return; }
+        gameState.setCareer(saved.career);
         render(currentView);
         return;
       }
