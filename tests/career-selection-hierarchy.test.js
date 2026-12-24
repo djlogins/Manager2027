@@ -38,3 +38,5 @@ test("a seleção da carreira exibe também o catálogo nacional planejado", () 
   assert.match(moduleSource, /nationalCatalog\.filter\(item=>item\.status==="planned"/);
   assert.match(moduleSource, /sem classificação UEFA/);
 });
+
+test("catálogo nacional não repete competição já listada por caminho continental com grafia equivalente", () => {\n  assert.match(moduleSource, /normalizeCompetitionName\(path\.name\)===normalizeCompetitionName\(item\.name\)/);\n  assert.equal("La Liga".replace(/[^a-z0-9]/gi, "").toLowerCase(), "LaLiga".replace(/[^a-z0-9]/gi, "").toLowerCase());\n});\n
