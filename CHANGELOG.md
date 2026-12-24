@@ -1,3 +1,13 @@
+## [0.91.1] — 2026-12-24
+
+### Corrigido
+- A tela de criação de carreira agora combina os caminhos continentais com o catálogo nacional de competições planejadas. As divisões adicionais da Europa e a primeira divisão russa passam a aparecer na escolha da competição, sem se tornarem jogáveis.
+- Rússia identificada como competição doméstica sem classificação UEFA.
+
+### Processo
+- Versão 0.91.1 e cache do Service Worker v167.
+- Correção restrita à listagem; saves e competições jogáveis existentes preservados.
+
 ## [0.91.0] — 2026-12-24
 
 ### Adicionado
