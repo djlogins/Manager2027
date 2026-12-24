@@ -681,3 +681,13 @@
 .career-club-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.career-club-card{min-height:100px;flex-direction:column;gap:6px}.career-choice-crest{width:42px;height:42px;display:grid;place-items:center}.career-choice-crest img{width:100%;height:100%;object-fit:contain}
 .career-choice-empty{padding:12px;border:1px dashed #ffffff25;border-radius:10px;color:#9eb3a7;font-size:11px;line-height:1.5}.career-manager-fields{display:grid;gap:10px;margin-top:8px}.career-manager-fields>div{display:grid;gap:6px}.career-manager-fields small{color:#9eb3a7;font-size:10px;line-height:1.45}
 @media(min-width:560px){.career-continent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.career-country-grid,.career-competition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.career-club-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.career-manager-fields{grid-template-columns:1fr 1fr}}
+
+/* Etapa 26 — seleção de carreira progressiva e recolhível */
+.career-choice-summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 11px;border:1px solid #ffffff20;border-radius:11px;background:#0a1a14;color:#e5f0e8}
+.career-choice-summary>span{font-size:22px;flex:0 0 auto}.career-choice-summary strong{min-width:0;flex:1;font-size:12px}
+.career-choice-edit{border:1px solid #c9f36b55;border-radius:8px;background:#c9f36b12;color:#d9f58c;padding:7px 11px;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.career-competition-status{display:inline-flex;align-items:center;justify-content:center;padding:4px 7px;border-radius:999px;font-size:9px;font-weight:800}
+.career-competition-status.is-playable{background:#c9f36b18;color:#d9f58c}
+.career-competition-status.is-planned-label{background:#ffffff0c;color:#9eaaa3}
+.career-competition-card.is-planned{cursor:not-allowed;opacity:.68;border-style:dashed}
+.career-choice-section .career-choice-heading{margin-bottom:10px}
