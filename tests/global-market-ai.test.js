@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createPlayerMarketEngine } from "../js/core/player-market-engine.js";
 import { processGlobalMarket, respondToGlobalMarketOffer } from "../js/core/global-market-ai.js";
+import { createClubWorldState } from "../js/core/club-world-state.js";
+import { clubs } from "../js/data/clubs.js";
+import { getClubFinanceProfile } from "../js/data/club-finance-profiles.js";
+import { playerMarketEngine } from "../js/data/rosters/index.js";
 
 function makePlayers(prefix, counts, overall = 60) {
   const positions = [
@@ -271,4 +275,28 @@ test("clubes com elenco completo também podem contratar reforços que elevam a 
   const moved = result.career.playerMarketState.players.find(item => item.currentClubId === "buyer" && item.player.id.startsWith("seller-"));
   assert.ok(moved);
   assert.equal(moved.player.overall, 75);
+});
+
+
+test("mercado global encontra necessidades reais nos elencos cadastrados do Carioca", () => {
+  const career = {
+    id: "real-rosters-market-career",
+    clubId: "vasco",
+    playerMarketState: playerMarketEngine.exportState(),
+    clubWorldState: createClubWorldState({
+      clubs,
+      managerClubId: "vasco",
+      hasRoster: clubId => playerMarketEngine.hasRoster(clubId),
+      getFinanceProfile: getClubFinanceProfile
+    })
+  };
+  const result = processGlobalMarket(career, {
+    fromDate: "2027-01-01",
+    toDate: "2027-01-02",
+    clubs,
+    getFinanceProfile: getClubFinanceProfile
+  });
+  assert.equal(result.ok, true);
+  assert.ok(result.summary.transfers + result.summary.freeAgentSignings + result.summary.loans + result.summary.offersCreated > 0);
+  assert.ok(result.career.globalMarketState.processedMonths.includes("2027-01"));
 });
