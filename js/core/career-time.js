@@ -27,7 +27,25 @@ function normalizeEvents(matches, date) {
     }));
 }
 
-export function createCareerTime({ career, storage, getMatches = () => [], processAdvancement = null } = {}) {
+function normalizeCalendarEvents(events, date) {
+  return (Array.isArray(events) ? events : [])
+    .filter(event => event && event.date <= date && (event.endDate ?? event.date) >= date && event.status !== "cancelled")
+    .map(event => ({
+      id: event.id,
+      type: event.type ?? "event",
+      title: event.title ?? event.competitionName ?? "Compromisso",
+      home: event.homeName ?? event.home ?? null,
+      away: event.awayName ?? event.away ?? null,
+      competitionId: event.competitionId ?? null,
+      round: event.round ?? null,
+      status: event.status === "completed" ? "completed" : event.type === "match" ? "awaiting-result" : "scheduled",
+      date: event.date,
+      endDate: event.endDate ?? event.date
+    }))
+    .filter(event => typeof event.id === "string" && event.id);
+}
+
+export function createCareerTime({ career, storage, getMatches = () => [], getCalendarEvents = () => [], processAdvancement = null } = {})
   if (!career || typeof career.id !== "string" || !career.id) {
     throw new TypeError("Uma carreira válida é necessária para criar o motor de tempo.");
   }
@@ -52,10 +70,24 @@ export function createCareerTime({ career, storage, getMatches = () => [], proce
     return Array.isArray(matches) ? matches : [];
   }
 
+  function getEventsForDate(date, matches = getMatchesSafely()) {
+    let calendarEvents = [];
+    try {
+      const supplied = getCalendarEvents(date);
+      calendarEvents = Array.isArray(supplied) ? supplied : [];
+    } catch {
+      calendarEvents = [];
+    }
+    const merged = new Map();
+    for (const event of normalizeEvents(matches, date)) merged.set(event.id, event);
+    for (const event of normalizeCalendarEvents(calendarEvents, date)) merged.set(event.id, event);
+    return [...merged.values()].sort((a, b) => String(a.title).localeCompare(String(b.title), "pt-BR") || String(a.id).localeCompare(String(b.id)));
+  }
+
   function getDayPreview() {
     const fromDate = currentDate();
     const toDate = addCalendarDays(fromDate, 1);
-    const events = normalizeEvents(getMatchesSafely(), toDate);
+    const events = getEventsForDate(toDate);
     return Object.freeze({
       fromDate,
       toDate,
@@ -95,7 +127,7 @@ export function createCareerTime({ career, storage, getMatches = () => [], proce
       if (pending.length) return { ok: false, reason: "pending-intermediate-match", matches: pending, preview };
       cursor = addCalendarDays(cursor, 1);
       if (!cursor) return { ok: false, reason: "invalid-target-date", preview };
-      const events = normalizeEvents(matches, cursor);
+      const events = getEventsForDate(cursor, matches);
       summaries.push({ date: cursor, events: events.map(event => ({ ...event })), eventCount: events.length, matchCount: events.filter(event => event.type === "match").length, processedAt: new Date().toISOString() });
     }
     const saved = readCareer();
