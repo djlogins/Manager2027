@@ -598,3 +598,37 @@
 .career-inbox-body{margin:0;color:#c4d2c9;font-size:11px;line-height:1.6}
 .career-inbox-actions{display:flex;flex-wrap:wrap;gap:6px}
 .career-inbox-actions button{min-height:32px;padding:6px 9px;font-size:9px}
+
+/* Etapa 11 — Centro de Treinamento */
+.career-training-panel{display:grid;gap:12px}
+.training-intro-card{display:grid;gap:7px;padding:14px;border:1px solid #c9f36b35;border-radius:12px;background:#102b20}
+.training-intro-card .eyebrow{margin:0;color:#c9f36b;font-size:9px;font-weight:900;letter-spacing:.1em}
+.training-intro-card h3{margin:0;color:#eef5f1;font-size:18px}
+.training-intro-card p:not(.eyebrow){margin:0;color:#b8cbbf;font-size:11px;line-height:1.55}
+.training-intro-card .training-processing-note{padding-top:7px;border-top:1px solid #ffffff18;color:#d9f99a;font-size:10px}
+.training-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.training-summary-grid article{display:grid;gap:4px;padding:11px 7px;border:1px solid #ffffff16;border-radius:10px;background:#0b1d17;text-align:center}
+.training-summary-grid strong{color:#c9f36b;font-size:21px;font-variant-numeric:tabular-nums}
+.training-summary-grid small{color:#91a79a;font-size:8px;font-weight:850;line-height:1.35}
+.training-list-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 0}
+.training-list-heading h4{margin:0;color:#eef5f1;font-size:13px}
+.training-list-heading small{color:#91a79a;font-size:9px}
+.training-player-list{display:grid;gap:7px}
+.training-player-row{display:grid;gap:9px;padding:11px;border:1px solid #ffffff16;border-radius:10px;background:#0b1d17}
+.training-player-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.training-player-identity{display:grid;gap:4px;min-width:0}
+.training-player-identity strong{color:#eef5f1;font-size:11px;overflow-wrap:anywhere}
+.training-player-identity small,.training-player-status{color:#91a79a;font-size:9px}
+.training-player-ratings{display:flex;gap:6px;flex:0 0 auto}
+.training-player-ratings span{display:grid;justify-items:center;gap:2px;min-width:34px;padding:5px;border-radius:7px;background:#173d30}
+.training-player-ratings b{color:#c9f36b;font-size:13px}
+.training-player-ratings small{color:#91a79a;font-size:7px;font-weight:900}
+.training-player-control{display:grid;grid-template-columns:95px minmax(0,1fr);align-items:center;gap:8px}
+.training-player-control label{color:#b8cbbf;font-size:9px;font-weight:800}
+.training-player-control select{width:100%;min-height:39px;padding:8px 10px;border:1px solid #ffffff25;border-radius:9px;background:#081712;color:#eef5f1;font:inherit;font-size:11px}
+.training-player-status{line-height:1.4}
+.training-disclaimer{margin:0;padding:10px;border-left:3px solid #c9f36b55;border-radius:0 8px 8px 0;background:#ffffff08;color:#aebfb5;font-size:9px;line-height:1.55}
+
+
+/* Etapa 11 — intensidade de treino e condição física */
+.training-condition{display:grid;gap:5px}.training-condition>div:first-child{display:flex;justify-content:space-between;align-items:center;color:#91a79a;font-size:9px}.training-condition strong{color:#d9f99a;font-size:11px;font-variant-numeric:tabular-nums}.training-condition-track{height:7px;overflow:hidden;border-radius:99px;background:#263c32}.training-condition-track span{display:block;height:100%;border-radius:99px;background:#c9f36b;transition:width .2s ease}.training-player-control select[data-player-training-intensity]{border-color:#c9f36b55}

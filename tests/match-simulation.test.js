@@ -5,6 +5,7 @@ import { createMatchEngine } from "../js/core/match-engine.js";
 import { playerMarketEngine } from "../js/data/rosters/index.js";
 import { createMatchPreparation } from "../js/core/match-preparation.js";
 import { renderPostMatchScreen } from "../js/modules/career/post-match-view.js";
+import { generatePlayerAttributes } from "../js/core/player-attributes.js";
 
 const match = { id: "teste-1", home: "vasco", away: "flamengo", phase: "taça-guanabara" };
 
@@ -48,7 +49,7 @@ test("stores the roster-based team strengths used by the simulation", () => {
   const strengths = { home: { clubId: "vasco", strength: 76, playersUsed: 11, ratedPlayers: 9, estimatedPlayers: 2, source: "roster" }, away: { clubId: "flamengo", strength: 78, playersUsed: 11, ratedPlayers: 11, estimatedPlayers: 0, source: "roster" } };
   const result = simulateMatch({ match, homeStrength: 76, awayStrength: 78, teamStrengths: strengths, seed: "forcas" });
   assert.deepEqual(result.simulation.teamStrengths, strengths);
-  assert.equal(result.simulation.version, "0.3.0");
+  assert.equal(result.simulation.version, "0.4.0");
 });
 
 test("aplica efeitos diferentes às formações e instruções táticas",()=>{
@@ -123,4 +124,65 @@ test("identifica, persiste e exibe os jogadores que recebem cartões em partidas
   assert.ok(html.includes(card.playerName),"o relatório deve exibir "+card.playerName);
   assert.ok(html.includes(card.type==="cartao-amarelo"?"Advertido:":"Expulso:"),"o relatório deve identificar o tipo de advertência");
  }
+});
+
+
+test("atributos individuais de finalização e goleiro influenciam a simulação de 90 minutos", () => {
+  const keeper = { id: "keeper", name: "Goleiro", position: "GOL", overall: 70 };
+  const generatedKeeper = generatePlayerAttributes(keeper);
+  keeper.attributes = generatedKeeper.attributes;
+  let lowGoals = 0, highGoals = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const makeStriker = (id, finishing) => {
+      const player = { id, name: id, position: "ATA", overall: 70 };
+      const generated = generatePlayerAttributes(player);
+      player.attributes = { ...generated.attributes, finishing, attackingPosition: finishing, shotPower: finishing, longShots: finishing };
+      return player;
+    };
+    const low = simulateMatch({ match: { ...match, id: "low-" + seed }, homePlayers: [makeStriker("low", 35)], awayPlayers: [keeper], seed: "attributes-" + seed });
+    const high = simulateMatch({ match: { ...match, id: "high-" + seed }, homePlayers: [makeStriker("high", 95)], awayPlayers: [keeper], seed: "attributes-" + seed });
+    lowGoals += low.homeGoals;
+    highGoals += high.homeGoals;
+  }
+  assert.ok(highGoals > lowGoals, "melhor finalização deve aumentar os gols na amostra");
+});
+
+
+test("simulação normal distribui gols com maior participação de atacantes e meias", () => {
+ const positions = ["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD"];
+ const makeSquad = prefix => positions.map((position,index)=>({id:prefix+"-"+index,name:prefix+" jogador "+index,position,overall:70,shirtNumber:index+1}));
+ const goalsByRole = { attack: 0, midfield: 0, defence: 0, goalkeeper: 0 };
+ for (let seed=1; seed<=320; seed++) {
+  const result=simulateMatch({
+   match:{id:"position-goal-balance-"+seed,home:"home",away:"away"},
+   homePlayers:makeSquad("h"+seed),
+   awayPlayers:makeSquad("a"+seed),
+   seed:"position-balance-"+seed
+  });
+  for (const event of result.simulation.events.filter(item=>item.type==="gol")) {
+   const position=[...makeSquad("h"+seed),...makeSquad("a"+seed)].find(player=>player.id===event.playerId)?.position;
+   if (["ATA","PE","PD"].includes(position)) goalsByRole.attack++;
+   else if (["VOL","MC","MEI"].includes(position)) goalsByRole.midfield++;
+   else if (["ZAG","LE","LD"].includes(position)) goalsByRole.defence++;
+   else if (position==="GOL") goalsByRole.goalkeeper++;
+  }
+ }
+ assert.ok(goalsByRole.attack > goalsByRole.defence, "atacantes devem concentrar mais gols que defensores");
+ assert.ok(goalsByRole.midfield > goalsByRole.defence, "meias devem participar mais dos gols que defensores");
+ assert.ok(goalsByRole.goalkeeper <= 1, "goleiros não devem aparecer como autores habituais de gols");
+});
+test("simulação rápida registra 90 minutos apenas para os 11 titulares de cada equipe",()=>{
+ const positions=["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD","ATA"];
+ const homePlayers=positions.map((position,index)=>({id:"home-"+index,name:"Casa "+index,position,overall:70,shirtNumber:index+1}));
+ const awayPlayers=positions.map((position,index)=>({id:"away-"+index,name:"Fora "+index,position,overall:70,shirtNumber:index+1}));
+ const homePreparation=createMatchPreparation({players:homePlayers}),awayPreparation=createMatchPreparation({players:awayPlayers});
+ const result=simulateMatch({match,homePlayers,awayPlayers,homePreparation,awayPreparation,seed:"minutos-simulacao-rapida"});
+ const ratings=result.simulation.playerRatings;
+ assert.equal(ratings.length,22);
+ assert.ok(ratings.every(player=>player.minutesPlayed===90));
+ assert.equal(ratings.filter(player=>player.teamId===match.home).length,11);
+ assert.equal(ratings.filter(player=>player.teamId===match.away).length,11);
+ assert.ok(!ratings.some(player=>player.id==="home-11"||player.id==="away-11"),"reservas não utilizados não devem receber minutos");
+ assert.ok(ratings.every(player=>Number.isFinite(player.rating)&&player.rating>=0&&player.rating<=10),"todos os titulares devem receber nota válida");
+ assert.ok(ratings.every(player=>player.rating>0),"nenhuma nota deve ficar zerada por ausência do campo rating");
 });

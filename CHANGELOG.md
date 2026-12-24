@@ -1,4 +1,80 @@
-## [0.64.6] — 2026-12-22
+## [0.73.0] — Rebalanceamento de desgaste e recuperação física\n\n### Ajustado\n- Desgaste por partida de 90 minutos reduzido de aproximadamente 16,2 para 12,2 pontos de condição.\n- Recuperação diária ajustada por intensidade: intenso -0,7; moderado +0,2; leve +1,0; descanso +3,0 pontos.\n- Limites de condição física e evolução técnica por intensidade preservados.\n- Versão, histórico, testes e cache do Service Worker sincronizados.\n\n## [0.72.1] — Notas individuais na simulação rápida
+
+### Corrigido
+- A simulação rápida agora inicializa a nota dos titulares em 6,0 e calcula alterações conforme gols, finalizações para fora, defesas e cartões registrados.
+- As notas e estatísticas individuais são salvas no relatório pós-jogo, em vez de deixar o campo `rating` ausente.
+- O desgaste físico e os minutos registrados na versão 0.72.0 foram preservados.
+
+## [0.72.0] — Desgaste físico nas partidas simuladas
+
+### Adicionado
+- A simulação rápida agora registra 90 minutos para os 11 titulares de cada equipe, respeitando a escalação confirmada ou montando uma escalação padrão quando necessário.
+- Ao salvar uma partida simulada, o desgaste físico é aplicado aos titulares do clube controlado, proporcionalmente aos minutos registrados.
+- Reservas que não entram em campo não recebem desgaste de partida; atletas do adversário não alteram a condição física da carreira.
+- Os minutos da simulação ficam registrados no relatório salvo e alimentam o processamento pós-jogo.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+## [0.71.1] — Correção de persistência da intensidade
+
+- Centro de Treinamento agora reconstrói sua leitura diretamente da fotografia salva da carreira ao abrir a tela.
+- Após alterar intensidade, confirma a leitura do valor no armazenamento antes de atualizar a interface.
+- Teste de regressão garante que a intensidade persiste após reconstruir o motor de elenco e reabrir a carreira.
+
+## [0.71.0] — Intensidade de treino, desgaste e recuperação
+
+### Adicionado
+- Cada atleta passa a ter intensidade individual: intenso, moderado, leve ou descanso, combinada ao foco técnico já existente.
+- Treino intenso acelera o progresso dos atributos e aumenta o desgaste; treino leve reduz a carga; descanso recupera condição sem gerar evolução técnica.
+- Condição física atual (0–100) fica separada do overall e dos atributos permanentes, com recuperação diária ao avançar o calendário.
+- Partidas ao vivo registram minutos individuais; ao finalizar, o desgaste é aplicado proporcionalmente aos minutos disputados. Reservas sem minutos não recebem desgaste de jogo.
+- A condição física influencia a efetividade dos atributos e a energia inicial no motor de partidas.
+- Centro de Treinamento exibe a condição física e permite ajustar a intensidade de cada atleta.
+
+### Limites desta entrega
+- O desgaste por minutos é aplicado às partidas disputadas no motor ao vivo; a simulação rápida ainda não fornece minutos individuais confiáveis.
+- Não foram criados efeitos de lesão ou departamento médico nesta etapa.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+## [0.70.0] — Centro de Treinamento individual
+
+### Adicionado
+- Tela própria de Centro de Treinamento dentro de Meu Elenco.
+- Lista os atletas vinculados ao clube e permite definir o foco individual sem abrir cada ficha.
+- Exibe geral, potencial, distância até o potencial e resumo do último processamento semanal.
+- Reutiliza o mesmo foco salvo na ficha do atleta; não cria dados paralelos.
+- Explicita que carga física, recuperação e influência do desempenho em partidas ainda serão etapas posteriores.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+## [0.69.0] — 2026-12-23
+
+### Adicionado
+- Base de evolução individual com foco de treinamento por atleta (equilibrado, ritmo, finalização, passe, drible, defesa, físico e goleiro).
+- Desenvolvimento processado semanalmente ao avançar o calendário, com ritmo condicionado à idade e ao espaço entre overall e potencial.
+- Potencial funciona como limite do overall; jogadores em posições desconhecidas não recebem atributos inventados.
+- Idade aumenta na virada do ano do calendário da carreira; progresso, foco e histórico resumido ficam salvos no mundo daquela carreira.
+
+## [0.68.0] — 2026-12-23
+
+### Ajustado
+- Balanceada a escolha de finalizações no motor ao vivo por posição natural: atacantes recebem maior propensão, meias mantêm participação intermediária e defensores têm menor propensão, sem proibir gols de jogadores de defesa.
+- Acrescentados testes estatísticos determinísticos de distribuição de finalizações e gols por posição nos dois motores.
+
+## [0.67.0] — 2026-12-23
+
+### Adicionado
+- Atributos individuais passam a influenciar a simulação tradicional e o jogo ao vivo: finalização, posicionamento ofensivo, potência, passe, drible, desarme, interceptação e atributos específicos de goleiros.
+- A seleção de autores de gols passa a considerar a capacidade de finalização, sem impedir gols de jogadores de defesa.
+- Goleiros com melhores reflexos, mergulho, posicionamento e manejo passam a ter maior capacidade de evitar gols e defender pênaltis.
+- Atributos gerados são anexados apenas ao estado da partida; o cadastro original e os saves existentes não são alterados.
+- Testes de integração verificam a influência de finalização e goleiros nos dois motores.
+
+## [0.66.0] — 2026-12-23\n\n### Adicionado\n- Fichas geram e exibem atributos individuais pela posição e overall cadastrado; goleiros recebem seis atributos específicos e atletas de linha recebem grupos e subatributos.\n- As notas são identificadas como estimativas do Manager2027 e calculadas sem alterar dados originais ou saves.\n\n## [0.65.0] — 2026-12-23\n\n### Adicionado\n- Modelo de atributos de jogadores inspirado na estrutura do EAFC, com subatributos individuais de linha e goleiros em escala de 1 a 99.\n- Geração determinística por jogador e posição, com origem da estimativa identificada, compatibilidade com as seis notas agregadas antigas e potencial separado.\n- Fórmulas posicionais de overall e testes de geração para atletas reais dos elencos cadastrados.\n- Esta entrega estabelece a fundação; a aplicação automática às carreiras e a influência no motor de partidas serão integradas nas próximas etapas.\n\n## [0.64.6] — 2026-12-22
 
 ### Corrigido
 - Simulação rápida passa a associar cada cartão amarelo ou vermelho a um atleta real do elenco da própria equipe, respeitando a escalação confirmada quando disponível.

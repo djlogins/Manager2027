@@ -1,5 +1,6 @@
 import { createSeasonEngine } from "./season-engine.js";
 import { createLiveMatchResult } from "./match-live-result.js";
+import { applyMatchFatigue } from "./player-development.js";
 
 export function finalizeLiveMatch({ career, match, state, storage, playerMarketState, now = new Date().toISOString() }) {
   if (!career) return { ok: false, reason: "career-not-found" };
@@ -14,9 +15,10 @@ export function finalizeLiveMatch({ career, match, state, storage, playerMarketS
   if (!availableMatch || availableMatch.status === "played") return { ok: false, reason: "match-not-found" };
   const recorded = season.recordMatchResult(match.id, input);
   if (!recorded.ok) return { ok: false, reason: recorded.reason };
+  const careerWithSnapshot = { ...career, ...(playerMarketState ? { playerMarketState } : {}) };
+  const fatiguedCareer = applyMatchFatigue(careerWithSnapshot, input.simulation?.playerRatings ?? [], match.id, now);
   const updatedCareer = {
-    ...career,
-    ...(playerMarketState ? { playerMarketState } : {}),
+    ...fatiguedCareer,
     matchResults: recorded.results,
     lastMatchReport: { matchId: match.id, date: match.date, home: match.home, away: match.away, homeGoals: recorded.result.homeGoals, awayGoals: recorded.result.awayGoals, simulation: recorded.result.simulation },
     updatedAt: now

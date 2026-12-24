@@ -27,7 +27,7 @@ function normalizeEvents(matches, date) {
     }));
 }
 
-export function createCareerTime({ career, storage, getMatches = () => [] } = {}) {
+export function createCareerTime({ career, storage, getMatches = () => [], processAdvancement = null } = {}) {
   if (!career || typeof career.id !== "string" || !career.id) {
     throw new TypeError("Uma carreira válida é necessária para criar o motor de tempo.");
   }
@@ -72,6 +72,13 @@ export function createCareerTime({ career, storage, getMatches = () => [] } = {}
       .sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)))[0] ?? null;
   }
 
+  function applyAdvancement(saved, fromDate, toDate) {
+    if (typeof processAdvancement !== "function") return { ok: true, career: saved };
+    const result = processAdvancement(saved, { fromDate, toDate });
+    if (result?.ok === false) return { ok: false, reason: result.reason ?? "development-failed" };
+    return { ok: true, career: result?.career ?? result ?? saved };
+  }
+
   function advanceUntilNextMatch({ confirmed = false } = {}) {
     const fromDate = currentDate();
     const nextMatch = getNextMatch();
@@ -91,7 +98,10 @@ export function createCareerTime({ career, storage, getMatches = () => [] } = {}
       summaries.push({ date: cursor, events: events.map(event => ({ ...event })), eventCount: events.length, matchCount: events.filter(event => event.type === "match").length, processedAt: new Date().toISOString() });
     }
     const saved = readCareer();
-    const updated = { ...saved, currentDate: nextMatch.date, lastAdvancedDate: nextMatch.date, dayHistory: [...(Array.isArray(saved.dayHistory) ? saved.dayHistory : []), ...summaries], updatedAt: new Date().toISOString() };
+    const progressed = applyAdvancement(saved, fromDate, nextMatch.date);
+    if (!progressed.ok) return { ok: false, reason: progressed.reason, preview };
+    const base = progressed.career;
+    const updated = { ...base, currentDate: nextMatch.date, lastAdvancedDate: nextMatch.date, dayHistory: [...(Array.isArray(base.dayHistory) ? base.dayHistory : []), ...summaries], updatedAt: new Date().toISOString() };
     const result = storage.save(updated);
     if (!result.ok) return { ok: false, reason: "storage-unavailable", preview };
     currentCareer = result.career;
@@ -105,6 +115,9 @@ export function createCareerTime({ career, storage, getMatches = () => [] } = {}
     if (!confirmed) return { ok: false, reason: "confirmation-required", preview };
 
     const saved = readCareer();
+    const progressed = applyAdvancement(saved, preview.fromDate, preview.toDate);
+    if (!progressed.ok) return { ok: false, reason: progressed.reason, preview };
+    const base = progressed.career;
     const summary = {
       date: preview.toDate,
       events: preview.events.map(event => ({ ...event })),
@@ -113,10 +126,10 @@ export function createCareerTime({ career, storage, getMatches = () => [] } = {}
       processedAt: new Date().toISOString()
     };
     const updated = {
-      ...saved,
+      ...base,
       currentDate: preview.toDate,
       lastAdvancedDate: preview.toDate,
-      dayHistory: [...(Array.isArray(saved.dayHistory) ? saved.dayHistory : []), summary],
+      dayHistory: [...(Array.isArray(base.dayHistory) ? base.dayHistory : []), summary],
       updatedAt: new Date().toISOString()
     };
     const result = storage.save(updated);

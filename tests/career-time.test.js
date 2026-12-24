@@ -154,3 +154,33 @@ test("não altera o save se falhar a gravação do avanço até o jogo", () => {
   assert.equal(result.reason, "storage-unavailable");
   assert.equal(time.getCurrentDate(), "2027-01-12");
 });
+
+
+test("processa desenvolvimento individual quando avança um dia",()=>{
+ const storage=mockStorage(createFixtureCareer());
+ const processed=[];
+ const time=createCareerTime({career:storage.get("career-time-test"),storage,processAdvancement:(career,dates)=>{processed.push(dates);return{ok:true,career:{...career,developmentProcessedThrough:dates.toDate}};}});
+ const result=time.advanceDay({confirmed:true});
+ assert.equal(result.ok,true);
+ assert.equal(result.career.developmentProcessedThrough,"2027-01-13");
+ assert.deepEqual(processed,[{fromDate:"2027-01-12",toDate:"2027-01-13"}]);
+});
+
+test("processa desenvolvimento em todo o intervalo ao avançar até o próximo jogo",()=>{
+ const storage=mockStorage(createFixtureCareer());
+ const processed=[];
+ const time=createCareerTime({career:storage.get("career-time-test"),storage,getMatches:()=>[{id:"next",date:"2027-01-15",home:"vasco",away:"flamengo",status:"scheduled"}],processAdvancement:(career,dates)=>{processed.push(dates);return{ok:true,career:{...career,developmentProcessedThrough:dates.toDate}};}});
+ const result=time.advanceUntilNextMatch({confirmed:true});
+ assert.equal(result.ok,true);
+ assert.equal(result.career.developmentProcessedThrough,"2027-01-15");
+ assert.deepEqual(processed,[{fromDate:"2027-01-12",toDate:"2027-01-15"}]);
+});
+
+test("não avança o calendário se o processamento de desenvolvimento falhar",()=>{
+ const storage=mockStorage(createFixtureCareer());
+ const time=createCareerTime({career:storage.get("career-time-test"),storage,processAdvancement:()=>({ok:false,reason:"development-failed"})});
+ const result=time.advanceDay({confirmed:true});
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,"development-failed");
+ assert.equal(time.getCurrentDate(),"2027-01-12");
+});
