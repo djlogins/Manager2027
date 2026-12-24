@@ -18,6 +18,7 @@ on:
       - etapa-19-carreira-treinador
       - etapa-21-competicoes-nacionais
       - etapa-22-brasileirao-serie-a-jogavel
+      - correcao-pos-jogo-serie-a
   pull_request:
   workflow_dispatch:
 permissions:
