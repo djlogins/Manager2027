@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, applyMatchFatigue } from "../js/core/player-development.js";
+import { getDevelopmentFocuses, processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, setCareerCollectiveTrainingPlan, setCareerStaffLevel, applyMatchFatigue } from "../js/core/player-development.js";
 import { createPlayerMarketEngine } from "../js/core/player-market-engine.js";
 
 function career(player, overrides = {}) {
