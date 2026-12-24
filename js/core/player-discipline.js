@@ -1,3 +1,4 @@
+import { getCompetitionRules } from "../data/competition-rules.js";
 const DEFAULT_RULES = Object.freeze({
   "carioca-2027": { yellowCardsToSuspend: 3, yellowResetAfterRound: 5, redCardSuspensionMatches: 1 },
   "paulista-a1-2027": { yellowCardsToSuspend: 3, yellowResetAfterRound: 8, redCardSuspensionMatches: 1 }
@@ -36,7 +37,7 @@ export function processMatchDiscipline(career, match, result, options = {}) {
   const competitionId = options.competitionId ?? career.competitionId;
   const season = Number(options.season ?? career.season ?? 2027);
   if (!competitionId || !Number.isInteger(season)) return { ...career };
-  const rules = { ...(DEFAULT_RULES[competitionId] ?? {}), ...(options.rules ?? {}) };
+  const rules = { ...(DEFAULT_RULES[competitionId] ?? {}), ...(getCompetitionRules(competitionId)?.discipline ?? {}), ...(options.rules ?? {}) };
   const root = { ...(career.playerDiscipline ?? {}) };
   const previous = root[competitionId];
   const state = previous && Number(previous.season) === season
