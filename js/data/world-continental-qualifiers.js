@@ -292,7 +292,6 @@ const uefaNationalCups = [
   ["norway", "Norwegian Football Cup"],
   ["poland", "Polish Cup"],
   ["portugal", "Taça de Portugal"],
-  ["ireland", "FAI Cup"],
   ["romania", "Cupa României"],
   ["san-marino", "Coppa Titano"],
   ["scotland", "Scottish Cup"],
