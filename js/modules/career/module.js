@@ -122,7 +122,13 @@ export const careerModule = {
       const administration = processClubAdministration(development.career, {
         ...dates,
         clubs: clubCatalog,
-        getFinanceProfile: getClubFinanceProfile
+        getFinanceProfile: clubId => {
+          const profile = getClubFinanceProfile(clubId);
+          const liveFinance = development.career.globalMarketState?.clubFinances?.[clubId];
+          return profile && liveFinance
+            ? { ...profile, balance: liveFinance.balance, transferBudget: liveFinance.transferBudget }
+            : profile;
+        }
       });
       if (!administration.ok) return administration;
 
