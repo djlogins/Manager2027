@@ -1272,9 +1272,34 @@ root.addEventListener("submit", event => {
         let career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const matchId = postMatchFlow.match?.id;
         if (!career || !matchId) throw new Error("Carreira ou partida não encontrada.");
-        const savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        let savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        if (!savedResult && career.lastMatchReport?.matchId === matchId &&
+            career.lastMatchReport.home === postMatchFlow.match.home &&
+            career.lastMatchReport.away === postMatchFlow.match.away &&
+            Number.isInteger(career.lastMatchReport.homeGoals) && career.lastMatchReport.homeGoals >= 0 &&
+            Number.isInteger(career.lastMatchReport.awayGoals) && career.lastMatchReport.awayGoals >= 0) {
+          // Recupera resultados de saves afetados pelo retorno antigo do motor nacional,
+          // que gravava lastMatchReport, mas não entregava a lista matchResults.
+          const recoveryEngine = createCareerSeasonEngine(career);
+          const recovered = recoveryEngine.recordMatchResult(matchId, {
+            homeGoals: career.lastMatchReport.homeGoals,
+            awayGoals: career.lastMatchReport.awayGoals,
+            simulation: career.lastMatchReport.simulation
+          });
+          if (!recovered.ok || !Array.isArray(recovered.results)) {
+            throw new Error("O resultado anterior foi localizado, mas não pôde ser recuperado com segurança.");
+          }
+          const persistedRecovery = storage.save({
+            ...career,
+            matchResults: recovered.results,
+            updatedAt: new Date().toISOString()
+          });
+          if (!persistedRecovery?.ok) throw new Error("O resultado foi localizado, mas não foi possível recuperá-lo no armazenamento.");
+          career = persistedRecovery.career;
+          savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        }
         if (!savedResult) throw new Error("O resultado salvo não foi encontrado. Nenhum processamento foi confirmado.");
-        updatePostMatchProgress(25, "Resultado oficial da partida conferido.");
+        updatePostMatchProgress(25, "Resultado oficial da partida conferido e salvo.");
         await waitForPaint();
 
         const season = createCareerSeasonEngine(career);
