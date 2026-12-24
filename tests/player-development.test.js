@@ -141,12 +141,12 @@ test("intensidade permanece salva após reconstruir o motor e reabrir a carreira
 
 
 test("treinamento coletivo acrescenta evolução no grupo de atributos escolhido",()=>{
- const base=career({developmentFocus:"balanced"});
+ const base=career({developmentFocus:"shooting"});
  const physical=setCareerCollectiveTrainingPlan(base,"physical");
- const balanced=setCareerCollectiveTrainingPlan(base,"balanced");
+ const attack=setCareerCollectiveTrainingPlan(base,"attack");
  assert.equal(physical.ok,true);
  const a=processCareerDevelopment(physical.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
- const b=processCareerDevelopment(balanced.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
+ const b=processCareerDevelopment(attack.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
  assert.ok(a.developmentProgress.stamina>b.developmentProgress.stamina);
  assert.equal(physical.career.playerDevelopment.collectivePlan,"physical");
  assert.equal(base.playerDevelopment,undefined);
