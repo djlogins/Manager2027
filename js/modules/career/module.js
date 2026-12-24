@@ -400,7 +400,8 @@ export const careerModule = {
       {id:"oceania",name:"Oceania",icon:"🌏",confederation:"OFC"}
     ];
     const countryFlags={algeria:"🇩🇿",egypt:"🇪🇬",morocco:"🇲🇦","south-africa":"🇿🇦",tunisia:"🇹🇳","costa-rica":"🇨🇷","el-salvador":"🇸🇻",guatemala:"🇬🇹",honduras:"🇭🇳",panama:"🇵🇦",canada:"🇨🇦","united-states":"🇺🇸",mexico:"🇲🇽",argentina:"🇦🇷",bolivia:"🇧🇴",brazil:"🇧🇷",chile:"🇨🇱",colombia:"🇨🇴",ecuador:"🇪🇨",paraguay:"🇵🇾",peru:"🇵🇪",uruguay:"🇺🇾",venezuela:"🇻🇪","saudi-arabia":"🇸🇦",china:"🇨🇳","south-korea":"🇰🇷",uae:"🇦🇪",japan:"🇯🇵",germany:"🇩🇪",belgium:"🇧🇪",scotland:"🏴",spain:"🇪🇸",france:"🇫🇷",netherlands:"🇳🇱",england:"🏴",italy:"🇮🇹",portugal:"🇵🇹",turkey:"🇹🇷",australia:"🇦🇺","new-zealand":"🇳🇿"};
-    const careerContinentIdByConfederation={CAF:"africa",CONCACAF:"north-america",CONMEBOL:"south-america",AFC:"asia",UEFA:"europe",OFC:"oceania"};\n    function countriesForGroup(id){const g=careerContinentGroups.find(x=>x.id===id);return g?getFifaAssociationsByConfederation(g.confederation).map(item=>{const legacy=getCountryById(item.id);return legacy??{id:item.id,name:item.name,competitions:[]};}):[];}
+    const careerContinentIdByConfederation={CAF:"africa",CONCACAF:"north-america",CONMEBOL:"south-america",AFC:"asia",UEFA:"europe",OFC:"oceania"};
+    function countriesForGroup(id){const g=careerContinentGroups.find(x=>x.id===id);return g?getFifaAssociationsByConfederation(g.confederation).map(item=>{const legacy=getCountryById(item.id);return legacy??{id:item.id,name:item.name,competitions:[]};}):[];}
     function renderCareerSelectionHierarchy(){
       const g=careerContinentGroups.find(x=>x.id===selectedContinentGroupId),countries=g?countriesForGroup(g.id):[],comps=selectedCountryId?playableCompetitionOptions(selectedCountryId):[],clubs=selectedCompetitionId?clubOptions(selectedCompetitionId):[];
       return `
