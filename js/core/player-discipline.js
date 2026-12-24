@@ -91,7 +91,7 @@ export function processMatchDiscipline(career, match, result, options = {}) {
     };
   }
   const resetRound = Number(rules.yellowResetAfterRound);
-  if (resetRound > 0 && Number(match.round) === resetRound) {
+  if (resetRound > 0 && Number(match.round) === resetRound && options.roundComplete === true) {
     for (const [playerId, record] of Object.entries(state.players)) {
       state.players[playerId] = { ...record, yellowCards: 0 };
     }
