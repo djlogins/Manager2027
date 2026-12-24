@@ -61,7 +61,7 @@ export function renderCareerMarketPanel({ career, engine, market, transactions =
   const globalActivity = [...globalTransactions].reverse().slice(0, 20);
   const globalActivityHtml = globalActivity.length
     ? globalActivity.map(item => {
-        const movement = item.type === "loan" ? "Empréstimo" : item.type === "sign-free-agent" ? "Contratação de agente livre" : "Transferência";
+        const movement = item.type === "loan" ? "Empréstimo" : item.type === "loan-return" ? "Retorno de empréstimo" : item.type === "sign-free-agent" ? "Contratação de agente livre" : "Transferência";
         const from = item.fromClubId ? getClubName(item.fromClubId) : "Sem clube";
         const to = item.toClubId ? getClubName(item.toClubId) : "Sem clube";
         const fee = Number(item.fee) > 0 ? " • " + money(item.fee) : "";
