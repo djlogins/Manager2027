@@ -159,6 +159,7 @@ export function createNationalLeagueEngine({
       corners: sum("homeCorners") + sum("awayCorners")
     };
   }
+  function getResults() { return [...results.values()].map(clone); }
   function getFixtures() {
     return fixtures.map(match => {
       const result = results.get(match.id);
@@ -192,7 +193,7 @@ export function createNationalLeagueEngine({
     getStandings,
     getTopScorers,
     getStatistics,
-    getResults: () => [...results.values()].map(clone),
+    getResults,
     recordMatchResult,
     updateMatchResult,
     getProgress: () => {
