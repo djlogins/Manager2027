@@ -65,6 +65,7 @@ function rankRows(rows, results, fixtures) {
     let end = index + 1;
     while (end < sorted.length && compareBasic(sorted[index], sorted[end]) === 0) end++;
     const group = sorted.slice(index, end);
+    let headToHeadResolved = false;
     if (group.length === 2) {
       const [a, b] = group;
       const direct = fixtures.filter(match =>
@@ -83,11 +84,15 @@ function rankRows(rows, results, fixtures) {
           else if (aFor < bFor) bPoints += 3;
           else { aPoints++; bPoints++; }
         }
-        if (aPoints !== bPoints) group.sort((left, right) => left.clubId === a.clubId ? bPoints - aPoints : aPoints - bPoints);
-        else if (aGoals !== bGoals) group.sort((left, right) => left.clubId === a.clubId ? bGoals - aGoals : aGoals - bGoals);
+        if (aPoints !== bPoints || aGoals !== bGoals) {
+          const aRank = aPoints * 1000 + aGoals;
+          const bRank = bPoints * 1000 + bGoals;
+          group.sort((left, right) => left.clubId === a.clubId ? bRank - aRank : aRank - bRank);
+          headToHeadResolved = true;
+        }
       }
     }
-    group.sort((a, b) => a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR"));
+    if (!headToHeadResolved) group.sort((a, b) => a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR"));
     ranked.push(...group);
     index = end;
   }
@@ -126,8 +131,7 @@ export function createNationalLeagueEngine({
       else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
       else { home.draws++; away.draws++; home.points++; away.points++; }
     }
-    return [...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst }))
-      .sort((a, b) => compareRows(a, b, results, fixtures));
+    return rankRows([...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })), results, fixtures);
   }
   function getFixtures() {
     return fixtures.map(match => {
