@@ -16,6 +16,7 @@ on:
       - etapa-17-evolucao-global-jogadores
       - etapa-18-mercado-global-inteligente
       - etapa-19-carreira-treinador
+      - etapa-21-competicoes-nacionais
   pull_request:
   workflow_dispatch:
 permissions:

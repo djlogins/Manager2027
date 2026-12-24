@@ -1,0 +1,176 @@
+// Motor genérico de pontos corridos para as divisões nacionais.
+function validTeams(teams) {
+  return Array.isArray(teams) && teams.length >= 2 && teams.length % 2 === 0 &&
+    teams.every(team => team && typeof team.id === "string" && team.id && typeof team.name === "string") &&
+    new Set(teams.map(team => team.id)).size === teams.length;
+}
+function validScore(value) { return Number.isInteger(value) && value >= 0; }
+function shiftDateYear(value, seasonYear) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  return String(seasonYear) + value.slice(4);
+}
+function dateForRound(round, startDate, calendar, seasonYear) {
+  if (round === 19 && calendar.round19Date) return shiftDateYear(calendar.round19Date, seasonYear);
+  if (round >= 20 && calendar.returnDate) {
+    const resumed = new Date(shiftDateYear(calendar.returnDate, seasonYear) + "T12:00:00Z");
+    resumed.setUTCDate(resumed.getUTCDate() + (round - 20) * 7);
+    return resumed.toISOString().slice(0, 10);
+  }
+  const date = new Date(startDate + "T12:00:00Z");
+  date.setUTCDate(date.getUTCDate() + (round - 1) * 7);
+  return date.toISOString().slice(0, 10);
+}
+function makeFixtures(teams, seasonYear, startDate, calendar = {}) {
+  const rotation = teams.map(team => team.id);
+  const half = rotation.length - 1;
+  const firstLeg = [];
+  for (let round = 1; round <= half; round++) {
+    const games = [];
+    for (let index = 0; index < rotation.length / 2; index++) {
+      let home = rotation[index], away = rotation[rotation.length - 1 - index];
+      if (round > 1 && (round + index) % 2 === 0) [home, away] = [away, home];
+      games.push({ id: `br-${seasonYear}-r${round}-${index + 1}`, round, phase: "first-leg", home, away });
+    }
+    firstLeg.push(games);
+    rotation.splice(1, 0, rotation.pop());
+  }
+  const secondLeg = firstLeg.map((games, index) => games.map((match, gameIndex) => ({
+    id: `br-${seasonYear}-r${index + half + 1}-${gameIndex + 1}`,
+    round: index + half + 1,
+    phase: "second-leg",
+    home: match.away,
+    away: match.home
+  })));
+  const rounds = [...firstLeg, ...secondLeg];
+  return rounds.flatMap(games => games.map(match => ({
+    ...match,
+    date: dateForRound(match.round, startDate, calendar, seasonYear),
+    status: "scheduled",
+    homeGoals: null,
+    awayGoals: null,
+    dateSource: "game-generated"
+  })));
+}
+function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function rowFor(team) {
+  return { clubId: team.id, clubName: team.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
+}
+function compareBasic(a, b) {
+  return b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor;
+}
+function rankRows(rows, results, fixtures) {
+  const sorted = [...rows].sort((a, b) => compareBasic(a, b));
+  const ranked = [];
+  for (let index = 0; index < sorted.length;) {
+    let end = index + 1;
+    while (end < sorted.length && compareBasic(sorted[index], sorted[end]) === 0) end++;
+    const group = sorted.slice(index, end);
+    let headToHeadResolved = false;
+    if (group.length === 2) {
+      const [a, b] = group;
+      const direct = fixtures.filter(match =>
+        (match.home === a.clubId && match.away === b.clubId) ||
+        (match.home === b.clubId && match.away === a.clubId)
+      );
+      if (direct.length && direct.every(match => results.has(match.id))) {
+        let aPoints = 0, bPoints = 0, aGoals = 0, bGoals = 0;
+        for (const match of direct) {
+          const result = results.get(match.id);
+          const aHome = match.home === a.clubId;
+          const aFor = aHome ? result.homeGoals : result.awayGoals;
+          const bFor = aHome ? result.awayGoals : result.homeGoals;
+          aGoals += aFor; bGoals += bFor;
+          if (aFor > bFor) aPoints += 3;
+          else if (aFor < bFor) bPoints += 3;
+          else { aPoints++; bPoints++; }
+        }
+        if (aPoints !== bPoints || aGoals !== bGoals) {
+          group.sort((left, right) => left.clubId === a.clubId
+            ? (bPoints - aPoints || bGoals - aGoals)
+            : (aPoints - bPoints || aGoals - bGoals));
+          headToHeadResolved = true;
+        }
+      }
+    }
+    if (!headToHeadResolved) group.sort((a, b) => a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR"));
+    ranked.push(...group);
+    index = end;
+  }
+  return ranked;
+}
+export function createNationalLeagueEngine({
+  competitionId,
+  seasonYear = 2027,
+  teams = [],
+  startDate = `${seasonYear}-01-27`,
+  calendar = {},
+  savedResults = [],
+  relegationPlaces = 4
+} = {}) {
+  if (typeof competitionId !== "string" || !competitionId || !Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100 || !validTeams(teams) || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !Number.isInteger(relegationPlaces) || relegationPlaces < 0 || relegationPlaces >= teams.length) {
+    throw new TypeError("Configuração inválida para a liga nacional.");
+  }
+  const fixtures = makeFixtures(teams, seasonYear, startDate, calendar);
+  const results = new Map();
+  for (const result of savedResults) {
+    if (!result || typeof result.matchId !== "string" || !validScore(result.homeGoals) || !validScore(result.awayGoals)) continue;
+    if (fixtures.some(match => match.id === result.matchId)) results.set(result.matchId, clone(result));
+  }
+  function getStandings() {
+    const rows = new Map(teams.map(team => [team.id, rowFor(team)]));
+    for (const match of fixtures) {
+      const result = results.get(match.id);
+      if (!result) continue;
+      const home = rows.get(match.home), away = rows.get(match.away);
+      home.played++; away.played++;
+      home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals;
+      away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
+      home.yellowCards += Number(result.homeYellowCards ?? 0); away.yellowCards += Number(result.awayYellowCards ?? 0);
+      home.redCards += Number(result.homeRedCards ?? 0); away.redCards += Number(result.awayRedCards ?? 0);
+      if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
+      else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
+      else { home.draws++; away.draws++; home.points++; away.points++; }
+    }
+    return rankRows([...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })), results, fixtures);
+  }
+  function getFixtures() {
+    return fixtures.map(match => {
+      const result = results.get(match.id);
+      return result ? { ...match, ...clone(result), status: "played" } : { ...match };
+    });
+  }
+  function recordMatchResult(matchId, input) {
+    const match = fixtures.find(item => item.id === matchId);
+    if (!match) return { ok: false, reason: "match-not-found" };
+    if (results.has(matchId)) return { ok: false, reason: "result-already-recorded" };
+    if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return { ok: false, reason: "invalid-score" };
+    const result = {
+      matchId,
+      homeGoals: input.homeGoals,
+      awayGoals: input.awayGoals,
+      homeYellowCards: Math.max(0, Number(input.homeYellowCards) || 0),
+      awayYellowCards: Math.max(0, Number(input.awayYellowCards) || 0),
+      homeRedCards: Math.max(0, Number(input.homeRedCards) || 0),
+      awayRedCards: Math.max(0, Number(input.awayRedCards) || 0)
+    };
+    results.set(matchId, result);
+    return { ok: true, result: clone(result) };
+  }
+  return Object.freeze({
+    getFixtures,
+    getStandings,
+    getResults: () => [...results.values()].map(clone),
+    recordMatchResult,
+    getProgress: () => {
+      const standings = getStandings();
+      const complete = fixtures.every(match => results.has(match.id));
+      return {
+        competitionId, seasonYear, totalMatches: fixtures.length,
+        matchesPlayed: results.size, competitionComplete: complete,
+        champion: complete ? standings[0]?.clubId ?? null : null,
+        relegated: complete ? (relegationPlaces ? standings.slice(-relegationPlaces).map(row => row.clubId) : []) : null,
+        finalRanking: complete ? standings.map(row => row.clubId) : null
+      };
+    }
+  });
+}

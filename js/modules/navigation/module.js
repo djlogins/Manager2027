@@ -1,3 +1,4 @@
+import { brazilianNationalCompetitions } from "../../data/brazilian-national-competitions.js";
 const PAGE_TITLES = {
   home: "Painel inicial",
   about: "Sobre o jogo",
@@ -85,7 +86,18 @@ export const navigationModule = {
         eyebrow: "TEMPORADAS",
         title: "Competições.",
         description: "Campeonatos, tabelas, calendário e resultados.",
-        cards: [["CAMPEONATOS", "Carioca 2027 e Paulistão A1 2027.", "competitions", "DISPONÍVEL"], ["CALENDÁRIO", "Calendário próprio do Manager2027.", "competitions", "DISPONÍVEL"]]
+        cards: [
+          ["CAMPEONATO CARIOCA", "Temporada estadual 2027, fases e classificação.", "competitions", "DISPONÍVEL"],
+          ["PAULISTÃO A1", "Temporada estadual 2027, fases e classificação.", "competitions", "DISPONÍVEL"],
+          ...brazilianNationalCompetitions.map(competition => [
+            competition.shortName.toUpperCase(),
+            competition.tier === "Cup"
+              ? `${competition.participantCount} clubes • ${competition.phases} fases eliminatórias.`
+              : `${competition.participantCount} clubes • ${competition.rounds ?? "formato em definição"} rodadas.`,
+            "competitions",
+            competition.status === "in-development" ? "EM DESENVOLVIMENTO" : "PLANEJADO"
+          ])
+        ]
       },
       more: {
         eyebrow: "SISTEMA",

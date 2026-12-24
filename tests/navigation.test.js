@@ -116,3 +116,15 @@ test("o botão Início limpa o histórico de navegação", () => {
   assert.match(app.root.innerHTML, /O futebol está nas suas mãos/);
   assert.equal(app.navigation.backButton.disabled, true);
 });
+
+test("página de competições apresenta as divisões nacionais e a Copa do Brasil com status transparente", () => {
+  const app = setup();
+  app.root.listeners.click({ target: { closest: selector => selector === "[data-route]" ? { dataset: { route: "competitions" } } : null } });
+  assert.match(app.root.innerHTML, /BRASILEIRÃO SÉRIE A/);
+  assert.match(app.root.innerHTML, /BRASILEIRÃO SÉRIE B/);
+  assert.match(app.root.innerHTML, /BRASILEIRÃO SÉRIE C/);
+  assert.match(app.root.innerHTML, /BRASILEIRÃO SÉRIE D/);
+  assert.match(app.root.innerHTML, /COPA DO BRASIL/);
+  assert.match(app.root.innerHTML, /EM DESENVOLVIMENTO/);
+  assert.match(app.root.innerHTML, /PLANEJADO/);
+});
