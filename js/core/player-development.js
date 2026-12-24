@@ -166,7 +166,7 @@ export function processCareerDevelopment(career, { fromDate, toDate } = {}) {
   while (lastConditionDate < toDate) {
     lastConditionDate = nextDate(lastConditionDate);
     for (const record of state.players) {
-      if (!record?.player) continue;
+      if (!record?.player || record.currentClubId !== career.clubId) continue;
       const player = record.player;
       const intensity = VALID_INTENSITIES.has(player.trainingIntensity) ? player.trainingIntensity : "moderate";
       const current = Number.isFinite(Number(player.physicalCondition)) ? clamp(Number(player.physicalCondition),0,100) : 100;
