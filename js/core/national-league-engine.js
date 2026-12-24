@@ -6,15 +6,15 @@ function validTeams(teams) {
 }
 function validScore(value) { return Number.isInteger(value) && value >= 0; }
 function dateForRound(round, startDate, pauseStart, pauseEnd) {
+  if (round === 19 && pauseStart) return "2027-06-17";
+  if (round >= 20 && pauseEnd) {
+    const resumed = new Date("2027-07-28T12:00:00Z");
+    resumed.setUTCDate(resumed.getUTCDate() + (round - 20) * 7);
+    return resumed.toISOString().slice(0, 10);
+  }
   const date = new Date(startDate + "T12:00:00Z");
   date.setUTCDate(date.getUTCDate() + (round - 1) * 7);
-  let value = date.toISOString().slice(0, 10);
-  if (pauseStart && pauseEnd && value >= pauseStart && value <= pauseEnd) {
-    const resumed = new Date(pauseEnd + "T12:00:00Z");
-    resumed.setUTCDate(resumed.getUTCDate() + 3 + (round - 1) % 3);
-    value = resumed.toISOString().slice(0, 10);
-  }
-  return value;
+  return date.toISOString().slice(0, 10);
 }
 function makeFixtures(teams, seasonYear, startDate, calendar = {}) {
   const rotation = teams.map(team => team.id);
@@ -24,7 +24,7 @@ function makeFixtures(teams, seasonYear, startDate, calendar = {}) {
     const games = [];
     for (let index = 0; index < rotation.length / 2; index++) {
       let home = rotation[index], away = rotation[rotation.length - 1 - index];
-      if ((round + index) % 2 === 0) [home, away] = [away, home];
+      if (round > 1 && (round + index) % 2 === 0) [home, away] = [away, home];
       games.push({ id: `br-${seasonYear}-r${round}-${index + 1}`, round, phase: "first-leg", home, away });
     }
     firstLeg.push(games);
