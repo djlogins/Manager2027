@@ -170,3 +170,28 @@ test("cinco competições regionais aparecem no seletor do Brasil sem serem libe
     assert.equal(catalog.find(item => item.id === id)?.status, "planned", id);
   }
 });
+
+
+test("Oceania contém as 11 associações OFC e caminhos para a Champions League 2027", async () => {
+  const { getContinentalPathwaysByConfederation } = await import("../js/data/world-continental-qualifiers.js");
+  const expected = ["american-samoa","cook-islands","fiji","new-caledonia","new-zealand","papua-new-guinea","samoa","solomon-islands","tahiti","tonga","vanuatu"];
+  const pathways = getContinentalPathwaysByConfederation("OFC");
+  assert.equal(pathways.length, 11);
+  for (const associationId of expected) {
+    const pathway = pathways.find(item => item.associationId === associationId);
+    assert.ok(pathway, associationId);
+    assert.equal(pathway.status, "planned");
+    assert.equal(pathway.qualificationPath, "national-champion");
+    assert.equal(pathway.continentalCompetition, "OFC Men's Champions League");
+    const countryCompetition = getCompetitionsForCountry(associationId);
+    assert.equal(countryCompetition.length, 1, associationId);
+    assert.equal(countryCompetition[0].status, "planned");
+  }
+});
+
+test("Austrália permanece na Oceania geográfica, mas sua rota continental é AFC", async () => {
+  const { getContinentalPathwaysForAssociation, getContinentalPathwaysByConfederation } = await import("../js/data/world-continental-qualifiers.js");
+  assert.equal(getCompetitionsForCountry("australia")[0].id, "australia-a-league");
+  assert.ok(getContinentalPathwaysForAssociation("australia").every(item => item.confederation === "AFC"));
+  assert.equal(getContinentalPathwaysByConfederation("OFC").some(item => item.associationId === "australia"), false);
+});
