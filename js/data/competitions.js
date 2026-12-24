@@ -2,6 +2,15 @@
 // O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
   {
+    id: "brasileirao-serie-a-2027", name: "Campeonato Brasileiro Série A", shortName: "Brasileirão Série A",
+    season: 2027, federation: "CBF", tier: "Série A", participantCount: 20, startDate: "2027-01-27",
+    format: { firstPhase: "Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegated: 4 },
+    gameCalendar: { roundIntervals: Array(37).fill(7), minRestDays: 3, reservedDates: ["2027-06-24", "2027-07-25"] },
+    rulesStatus: "national-league-engine-integrated",
+    calendarPolicy: "Calendário gerado pelo Manager2027, com pausa nacional e marcos da temporada 2027; confrontos completos identificados como gerados.",
+    officialSource: "CBF — calendário nacional 2027 e estrutura-base da Série A"
+  },
+  {
     id: "carioca-2027",
     name: "Campeonato Carioca",
     shortName: "Carioca",
