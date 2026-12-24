@@ -15,9 +15,12 @@ const addDays = (value, days) => {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 };
-const weeksBetween = (from, to) => Math.floor(
-  (Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 86400000 / 7
+const daysBetween = (from, to) => Math.floor(
+  (Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 86400000
 );
+const INTENSITY_RECOVERY = Object.freeze({ intense: -0.7, moderate: 0.2, light: 1, rest: 3 });
+const FATIGUE_PER_MINUTE = 0.135;
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 function focusForPosition(position) {
   const code = String(position ?? "").trim().toUpperCase();
@@ -53,7 +56,7 @@ function policyForClub(clubState = {}) {
 
 function intensityForPlayer(player, strategy) {
   const condition = Number.isFinite(Number(player.physicalCondition))
-    ? Math.max(0, Math.min(100, Number(player.physicalCondition)))
+    ? clamp(Number(player.physicalCondition), 0, 100)
     : 100;
   if (condition < 45) return "rest";
   if (condition < 65 || strategy === "austerity") return "light";
@@ -61,82 +64,154 @@ function intensityForPlayer(player, strategy) {
   return "moderate";
 }
 
-export function processGlobalPlayerDevelopment(career, { fromDate, toDate } = {}) {
+export function processGlobalPlayerDevelopment(career, {
+  fromDate,
+  toDate,
+  matchResults = []
+} = {}) {
   if (!career || typeof career.clubId !== "string" ||
       !Array.isArray(career.playerMarketState?.players) ||
       career.clubWorldState?.version !== 1 || !career.clubWorldState.clubs ||
-      !validDate(fromDate) || !validDate(toDate) || toDate < fromDate) {
+      !validDate(fromDate) || !validDate(toDate) || toDate < fromDate ||
+      !Array.isArray(matchResults)) {
     return { ok: false, reason: "invalid-global-development-context" };
   }
 
   const market = clone(career.playerMarketState);
   const previous = career.globalPlayerDevelopmentState?.version === 1
     ? clone(career.globalPlayerDevelopmentState)
-    : { version: 1, createdAt: fromDate, lastProcessedDate: fromDate, lastSummary: null };
-  let cursor = validDate(previous.lastProcessedDate) ? previous.lastProcessedDate : fromDate;
+    : { version: 1, createdAt: fromDate, lastProcessedDate: fromDate, lastConditionDate: fromDate, lastSummary: null };
+  let lastProcessedDate = validDate(previous.lastProcessedDate) ? previous.lastProcessedDate : fromDate;
+  let lastConditionDate = validDate(previous.lastConditionDate) ? previous.lastConditionDate : fromDate;
   const summary = {
     fromDate,
     toDate,
     weeksProcessed: 0,
+    conditionDaysProcessed: 0,
     clubsProcessed: 0,
     playersProcessed: 0,
     playersTrained: 0,
     attributeGains: 0,
+    matchAppearances: 0,
+    playersFatigued: 0,
     clubs: []
   };
   const clubSummaries = new Map();
+  const matchesByDate = new Map();
 
-  while (weeksBetween(cursor, toDate) >= 1) {
-    const weekDate = addDays(cursor, 7);
-    for (const record of market.players) {
-      if (!record?.player || !record.currentClubId || record.currentClubId === career.clubId) continue;
-      const clubId = record.currentClubId;
-      const clubState = career.clubWorldState.clubs[clubId];
-      if (clubState?.management?.controlMode !== "computer") continue;
+  for (const match of matchResults) {
+    if (!match || match.source !== "global-ai" || !validDate(match.date) ||
+        match.date < fromDate || match.date > toDate ||
+        !Array.isArray(match.simulation?.playerRatings)) continue;
+    const list = matchesByDate.get(match.date) ?? [];
+    list.push(match);
+    matchesByDate.set(match.date, list);
+  }
 
-      const policy = policyForClub(clubState);
-      const focus = focusForPosition(record.player.position);
-      const intensity = intensityForPlayer(record.player, policy.strategy);
-      const result = trainPlayer({
-        ...record.player,
-        developmentFocus: focus,
-        trainingIntensity: intensity
-      }, policy.collectivePlan, policy.staffLevel);
-      if (result.skipped) continue;
+  const getAIRecords = () => market.players.filter(record => {
+    if (!record?.player || !record.currentClubId || record.currentClubId === career.clubId) return false;
+    return career.clubWorldState.clubs[record.currentClubId]?.management?.controlMode === "computer";
+  });
 
-      record.player = result.player;
-      let clubSummary = clubSummaries.get(clubId);
-      if (!clubSummary) {
-        clubSummary = {
-          clubId,
-          strategy: policy.strategy,
-          squadPlan: policy.squadPlan,
-          collectivePlan: policy.collectivePlan,
-          staffLevel: policy.staffLevel,
-          playersProcessed: 0,
-          playersTrained: 0,
-          attributeGains: 0
+  function applyMatchFatigue(date) {
+    for (const match of matchesByDate.get(date) ?? []) {
+      for (const rating of match.simulation.playerRatings) {
+        if (!rating?.id || !rating.teamId) continue;
+        const record = market.players.find(item =>
+          item?.player?.id === rating.id && item.currentClubId === rating.teamId
+        );
+        if (!record) continue;
+        const clubState = career.clubWorldState.clubs[record.currentClubId];
+        if (clubState?.management?.controlMode !== "computer") continue;
+        const minutes = clamp(Number(rating.minutesPlayed) || 0, 0, 120);
+        if (minutes <= 0) continue;
+        const before = Number.isFinite(Number(record.player.physicalCondition))
+          ? clamp(Number(record.player.physicalCondition), 0, 100)
+          : 100;
+        const after = Math.round(clamp(before - minutes * FATIGUE_PER_MINUTE, 0, 100) * 10) / 10;
+        record.player.physicalCondition = after;
+        record.player.lastMatchFatigue = {
+          matchId: match.matchId,
+          minutesPlayed: minutes,
+          conditionLost: Math.round((before - after) * 10) / 10,
+          appliedAt: date
         };
-        clubSummaries.set(clubId, clubSummary);
+        summary.matchAppearances++;
+        summary.playersFatigued++;
       }
-      clubSummary.playersProcessed++;
-      clubSummary.playersTrained += result.gains > 0 ? 1 : 0;
-      clubSummary.attributeGains += result.gains;
     }
-    cursor = weekDate;
-    summary.weeksProcessed++;
+  }
+
+  // Jogos da data inicial já ocorreram antes do primeiro dia avançado.
+  applyMatchFatigue(fromDate);
+
+  let conditionCursor = lastConditionDate;
+  while (conditionCursor < toDate) {
+    conditionCursor = addDays(conditionCursor, 1);
+    for (const record of getAIRecords()) {
+      const clubState = career.clubWorldState.clubs[record.currentClubId];
+      const policy = policyForClub(clubState);
+      const intensity = intensityForPlayer(record.player, policy.strategy);
+      const before = Number.isFinite(Number(record.player.physicalCondition))
+        ? clamp(Number(record.player.physicalCondition), 0, 100)
+        : 100;
+      record.player.trainingIntensity = intensity;
+      record.player.developmentFocus = focusForPosition(record.player.position);
+      record.player.physicalCondition = Math.round(clamp(
+        before + INTENSITY_RECOVERY[intensity], 0, 100
+      ) * 10) / 10;
+    }
+    summary.conditionDaysProcessed++;
+    applyMatchFatigue(conditionCursor);
+
+    if (daysBetween(lastProcessedDate, conditionCursor) >= 7) {
+      for (const record of getAIRecords()) {
+        const clubId = record.currentClubId;
+        const clubState = career.clubWorldState.clubs[clubId];
+        const policy = policyForClub(clubState);
+        const focus = focusForPosition(record.player.position);
+        const intensity = intensityForPlayer(record.player, policy.strategy);
+        const result = trainPlayer({
+          ...record.player,
+          developmentFocus: focus,
+          trainingIntensity: intensity
+        }, policy.collectivePlan, policy.staffLevel);
+        if (result.skipped) continue;
+
+        record.player = result.player;
+        let clubSummary = clubSummaries.get(clubId);
+        if (!clubSummary) {
+          clubSummary = {
+            clubId,
+            strategy: policy.strategy,
+            squadPlan: policy.squadPlan,
+            collectivePlan: policy.collectivePlan,
+            staffLevel: policy.staffLevel,
+            playersProcessed: 0,
+            playersTrained: 0,
+            attributeGains: 0
+          };
+          clubSummaries.set(clubId, clubSummary);
+        }
+        clubSummary.playersProcessed++;
+        clubSummary.playersTrained += result.gains > 0 ? 1 : 0;
+        clubSummary.attributeGains += result.gains;
+        summary.playersProcessed++;
+        summary.playersTrained += result.gains > 0 ? 1 : 0;
+        summary.attributeGains += result.gains;
+      }
+      lastProcessedDate = addDays(lastProcessedDate, 7);
+      summary.weeksProcessed++;
+    }
   }
 
   summary.clubs = [...clubSummaries.values()].map(item => ({ ...item }));
   summary.clubsProcessed = summary.clubs.length;
-  summary.playersProcessed = summary.clubs.reduce((sum, item) => sum + item.playersProcessed, 0);
-  summary.playersTrained = summary.clubs.reduce((sum, item) => sum + item.playersTrained, 0);
-  summary.attributeGains = summary.clubs.reduce((sum, item) => sum + item.attributeGains, 0);
-
   const nextState = {
     ...previous,
     version: 1,
-    lastProcessedDate: cursor,
+    lastProcessedDate,
+    lastConditionDate: conditionCursor,
     updatedAt: toDate,
     lastSummary: { ...summary, clubs: summary.clubs.map(item => ({ ...item })) }
   };
