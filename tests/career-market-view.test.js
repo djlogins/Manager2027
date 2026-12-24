@@ -71,3 +71,26 @@ test("oferece retorno de empréstimo apenas para jogador pertencente ao clube", 
   assert.match(html, /data-market-return-loan="p3"/);
   assert.doesNotMatch(html, /data-market-return-loan="p5"/);
 });
+
+
+test("mostra propostas dos clubes da IA com ações explícitas de aceitar e recusar", () => {
+  const html = renderCareerMarketPanel({
+    career: { id: "c1", clubId: "clube-a" },
+    engine: makeEngine(),
+    transactions: [],
+    offers: [{
+      id: "offer-1",
+      status: "pending",
+      playerName: "Atacante A",
+      fromClubId: "clube-b",
+      fee: 125000,
+      expiresDate: "2027-02-01"
+    }],
+    getClubName: id => id === "clube-b" ? "Clube B" : "Clube A"
+  });
+  assert.match(html, /Propostas recebidas dos clubes da IA/);
+  assert.match(html, /data-global-market-offer="accept"/);
+  assert.match(html, /data-global-market-offer="reject"/);
+  assert.match(html, /Atacante A/);
+  assert.match(html, /Clube B/);
+});
