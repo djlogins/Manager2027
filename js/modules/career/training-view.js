@@ -5,6 +5,10 @@ const FOCUS_LABELS = Object.freeze({
   balanced: "Equilibrado", pace: "Ritmo", shooting: "Finalização", passing: "Passe",
   dribbling: "Drible", defending: "Defesa", physical: "Físico", goalkeeper: "Goleiro"
 });
+const COLLECTIVE_LABELS = Object.freeze({
+  balanced:"Equilibrado", attack:"Ofensivo", defense:"Defensivo", possession:"Posse de bola", physical:"Físico"
+});
+const STAFF_LABELS = Object.freeze({ basic:"Básica", standard:"Intermediária", advanced:"Avançada" });
 const POSITIONS = Object.freeze({
   GOL:"Goleiro", ZAG:"Zagueiro", LE:"Lateral-esquerdo", LD:"Lateral-direito",
   VOL:"Volante", MC:"Meia central", MEI:"Meia ofensivo", PE:"Ponta esquerda",
@@ -29,12 +33,14 @@ export function renderCareerTrainingPanel({ career, engine, getClubName = id => 
     const overall = numeric(player.overall), potential = numeric(player.potential);
     return overall !== null && potential !== null && overall >= potential;
   }).length;
-  const last = career.playerDevelopment?.lastSummary;
+  const development = career.playerDevelopment ?? {};
+  const collectivePlan = Object.hasOwn(COLLECTIVE_LABELS,development.collectivePlan) ? development.collectivePlan : "balanced";
+  const staffLevel = Object.hasOwn(STAFF_LABELS,development.staffLevel) ? development.staffLevel : "standard";
+  const last = development.lastSummary;
   const summary = last
     ? `Último processamento: ${last.weeksProcessed ?? 0} semana(s) • ${last.attributeGains ?? 0} aumento(s) de atributo.`
     : "O desenvolvimento semanal começa a ser processado quando você avança o calendário.";
   const rows = roster.map(player => {
-    const goalkeeper = player.position === "GOL";
     const options = optionsFor(player);
     const focus = options.includes(player.developmentFocus) ? player.developmentFocus : "balanced";
     const overall = numeric(player.overall);
@@ -60,9 +66,21 @@ export function renderCareerTrainingPanel({ career, engine, getClubName = id => 
     </article>`;
   }).join("");
   return `<section class="career-training-panel" aria-label="Centro de treinamento">
-    <section class="training-intro-card"><p class="eyebrow">CENTRO DE TREINAMENTO • ${esc(getClubName(career.clubId))}</p><h3>Planos individuais</h3><p>Defina o foco técnico e a intensidade de cada atleta. O treino intenso acelera a evolução, mas desgasta; descanso recupera sem estimular atributos.</p><p class="training-processing-note">${esc(summary)}</p></section>
+    <section class="training-intro-card"><p class="eyebrow">CENTRO DE TREINAMENTO • ${esc(getClubName(career.clubId))}</p><h3>Desenvolvimento da equipe</h3><p>Organize o trabalho coletivo e a qualidade da comissão técnica. Essas escolhas influenciam a evolução semanal, junto com o foco e a intensidade de cada jogador.</p><p class="training-processing-note">${esc(summary)}</p></section>
+    <section class="training-team-plan">
+      <div class="training-section-heading"><h4>Comissão técnica</h4><small>Influência no desenvolvimento</small></div>
+      <label for="training-staff-level">Qualidade da comissão</label>
+      <select id="training-staff-level" data-coaching-staff-level>${Object.entries(STAFF_LABELS).map(([key,label])=>`<option value="${key}"${key===staffLevel?" selected":""}>${label}</option>`).join("")}</select>
+      <p>Uma comissão mais preparada melhora o aproveitamento dos treinos. Nesta primeira versão, o nível representa a qualidade técnica geral; salários e contratações de profissionais poderão ser aprofundados depois.</p>
+    </section>
+    <section class="training-team-plan">
+      <div class="training-section-heading"><h4>Treinamento coletivo</h4><small>Plano para todo o elenco</small></div>
+      <label for="training-collective-plan">Estilo de treinamento</label>
+      <select id="training-collective-plan" data-collective-training-plan>${Object.entries(COLLECTIVE_LABELS).map(([key,label])=>`<option value="${key}"${key===collectivePlan?" selected":""}>${label}</option>`).join("")}</select>
+      <p>O plano coletivo trabalha atributos relacionados ao estilo escolhido. Goleiros recebem exercícios adequados à posição. O treino coletivo complementa — não substitui — os planos individuais.</p>
+    </section>
     <div class="training-summary-grid"><article><strong>${roster.length}</strong><small>ATLETAS NO ELENCO</small></article><article><strong>${focused}</strong><small>COM FOCO ESPECÍFICO</small></article><article><strong>${atPotential}</strong><small>NO POTENCIAL ATUAL</small></article></div>
-    <div class="training-list-heading"><h4>Jogadores e seus planos</h4><small>${roster.length} atleta(s)</small></div>
+    <div class="training-list-heading"><h4>Planos individuais</h4><small>${roster.length} atleta(s)</small></div>
     <div class="training-player-list">${rows || '<p class="career-muted">Nenhum atleta disponível para treinamento neste elenco.</p>'}</div>
     <p class="training-disclaimer">A condição física é independente do overall e dos atributos permanentes. Os minutos disputados reduzem a condição ao fim da partida; a recuperação e a carga de treino são processadas ao avançar o calendário. Dados valem somente para esta carreira.</p>
   </section>`;
