@@ -53,15 +53,43 @@ export const footballContinents = Object.freeze([
     country("japan", "Japão", [planned("japan-j1-league", "J1 League")])
   ]) }),
   Object.freeze({ id: "europe", name: "Europa", countries: Object.freeze([
-    country("germany", "Alemanha", [planned("germany-bundesliga", "Bundesliga")]),
+    country("germany", "Alemanha", [
+      planned("germany-bundesliga", "Bundesliga"),
+      planned("germany-2-bundesliga", "2. Bundesliga"),
+      planned("germany-3-liga", "3. Liga")
+    ]),
     country("belgium", "Bélgica", [planned("belgium-pro-league", "Pro League")]),
     country("scotland", "Escócia", [planned("scotland-premiership", "Premiership")]),
-    country("spain", "Espanha", [planned("spain-laliga", "LaLiga")]),
-    country("france", "França", [planned("france-ligue-1", "Ligue 1")]),
-    country("netherlands", "Países Baixos", [planned("netherlands-eredivisie", "Eredivisie")]),
-    country("england", "Inglaterra", [planned("england-premier-league", "Premier League")]),
-    country("italy", "Itália", [planned("italy-serie-a", "Serie A")]),
-    country("portugal", "Portugal", [planned("portugal-primeira-liga", "Primeira Liga")]),
+    country("spain", "Espanha", [
+      planned("spain-laliga", "LaLiga"),
+      planned("spain-segunda-division", "Segunda División"),
+      planned("spain-primera-federacion", "Primera Federación")
+    ]),
+    country("france", "França", [
+      planned("france-ligue-1", "Ligue 1"),
+      planned("france-ligue-2", "Ligue 2"),
+      planned("france-ligue-3", "Ligue 3")
+    ]),
+    country("netherlands", "Países Baixos", [
+      planned("netherlands-eredivisie", "Eredivisie"),
+      planned("netherlands-eerste-divisie", "Eerste Divisie")
+    ]),
+    country("england", "Inglaterra", [
+      planned("england-premier-league", "Premier League"),
+      planned("england-championship", "EFL Championship"),
+      planned("england-league-one", "EFL League One"),
+      planned("england-league-two", "EFL League Two")
+    ]),
+    country("italy", "Itália", [
+      planned("italy-serie-a", "Serie A"),
+      planned("italy-serie-b", "Serie B"),
+      planned("italy-serie-c", "Serie C")
+    ]),
+    country("portugal", "Portugal", [
+      planned("portugal-primeira-liga", "Primeira Liga"),
+      planned("portugal-liga-2", "Liga Portugal 2")
+    ]),
+    country("russia", "Rússia", [planned("russia-premier-league", "Russian Premier League")]),
     country("turkey", "Turquia", [planned("turkey-super-lig", "Süper Lig")])
   ]) }),
   Object.freeze({ id: "oceania", name: "Oceania", countries: Object.freeze([
