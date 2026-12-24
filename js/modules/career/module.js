@@ -423,8 +423,8 @@ export const careerModule = {
       <section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">01</span><div><strong>Continente</strong><small>Escolha onde deseja começar.</small></div></div>${careerSelectionStep==="continent"?`<div class="career-choice-grid career-continent-grid">${careerContinentGroups.map(x=>`<button type="button" class="career-choice-card career-continent-card ${selectedContinentGroupId===x.id?"is-selected":""}" data-career-continent="${x.id}" aria-pressed="${selectedContinentGroupId===x.id}"><span class="career-continent-icon">${x.icon}</span><strong>${x.name}</strong><small>${getFifaAssociationsByConfederation(x.confederation).length} associações</small></button>`).join("")}</div>`:continentSummary}</section>
       ${g&&careerSelectionStep!=="continent"?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">02</span><div><strong>País</strong><small>${g.name}</small></div></div>${careerSelectionStep==="country"?`<div class="career-choice-grid career-country-grid">${countries.map(x=>`<button type="button" class="career-choice-card career-country-card ${selectedCountryId===x.id?"is-selected":""}" data-career-country="${x.id}" aria-pressed="${selectedCountryId===x.id}"><span class="career-country-flag">${countryFlags[x.id]??getFifaAssociationFlag(x.id)}</span><strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div>`:countrySummary}</section>`:""}
       ${selectedCountryId&&careerSelectionStep!=="continent"&&careerSelectionStep!=="country"?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">03</span><div><strong>Escolha a competição</strong><small>${escapeHtml(countryName)} • ligas e copas nacionais</small></div></div>${careerSelectionStep==="competition"?competitionCards.length?`<div class="career-choice-grid career-competition-grid">${competitionCards.join("")}</div><p class="career-choice-empty">As competições planejadas aparecem desabilitadas. Somente as identificadas como jogáveis podem ser escolhidas.</p>`:`<p class="career-choice-empty">Ainda não há competições cadastradas para este país.</p>`:competitionSummary}</section>`:""}
-      ${selectedCompetitionId&&careerSelectionStep==="club"?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">04</span><div><strong>Escolha seu clube</strong><small>${clubs.length} clubes disponíveis</small></div></div>${clubs.length?`<div class="career-choice-grid career-club-grid">${clubs.map(x=>`<button type="button" class="career-choice-card career-club-card ${selectedClubId===x.id?"is-selected":""}" data-career-club="${x.id}" aria-pressed="${selectedClubId===x.id}">${renderClubCrest(x.id,{className:"career-choice-crest"})}<strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div>`:`<p class="career-choice-empty">Nenhum clube disponível nesta competição.</p>`}</section>`:selectedCompetitionId?clubSummary:""}
-      ${selectedClubId?clubSummary:""}`;
+      ${selectedCompetitionId&&(careerSelectionStep==="club"||careerSelectionStep==="complete")?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">04</span><div><strong>Escolha seu clube</strong><small>${clubs.length} clubes disponíveis</small></div></div>${careerSelectionStep==="complete"?clubSummary:clubs.length?`<div class="career-choice-grid career-club-grid">${clubs.map(x=>`<button type="button" class="career-choice-card career-club-card ${selectedClubId===x.id?"is-selected":""}" data-career-club="${x.id}" aria-pressed="${selectedClubId===x.id}">${renderClubCrest(x.id,{className:"career-choice-crest"})}<strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div>`:`<p class="career-choice-empty">Nenhum clube disponível nesta competição.</p>`}</section>`:selectedCompetitionId?clubSummary:""}
+      `;
     }
     function renderSavedCareers() {
       const careers = storage.list();
@@ -1023,7 +1023,7 @@ root.addEventListener("click", event => {
       const l=event.target.closest?.("[data-career-competition]");
       if(l){selectedCompetitionId=l.dataset.careerCompetition;selectedClubId="";careerSelectionStep="club";render("create");return;}
       const b=event.target.closest?.("[data-career-club]");
-      if(b){selectedClubId=b.dataset.careerClub;careerSelectionStep="club";render("create");}
+      if(b){selectedClubId=b.dataset.careerClub;careerSelectionStep="complete";render("create");}
     });
 root.addEventListener("submit", event => {
       if (event.target.id !== "career-form") return;
@@ -2048,7 +2048,7 @@ root.addEventListener("submit", event => {
       }
     });
 
-    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedContinentGroupId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedContinentGroupId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; careerSelectionStep = "continent"; render("create"); }
     function renderSaved() { selectedCareerId = null; activeCareerTime = null; render("load"); }
 
     return {
