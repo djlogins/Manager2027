@@ -137,7 +137,17 @@ export const footballContinents = Object.freeze([
   ]) }),
   Object.freeze({ id: "oceania", name: "Oceania", countries: Object.freeze([
     country("australia", "Austrália", [planned("australia-a-league", "A-League Men")]),
-    country("new-zealand", "Nova Zelândia", [planned("new-zealand-national-league", "National League")])
+    country("american-samoa", "Samoa Americana", [planned("american-samoa-ffas-senior-league", "FFAS Senior League")]),
+    country("cook-islands", "Ilhas Cook", [planned("cook-islands-round-cup", "Cook Islands Round Cup")]),
+    country("fiji", "Fiji", [planned("fiji-premier-league", "Fiji Premier League")]),
+    country("new-caledonia", "Nova Caledônia", [planned("new-caledonia-super-ligue", "Super Ligue")]),
+    country("new-zealand", "Nova Zelândia", [planned("new-zealand-national-league", "National League")]),
+    country("papua-new-guinea", "Papua-Nova Guiné", [planned("papua-new-guinea-premier-soccer-league", "Premier Soccer League")]),
+    country("samoa", "Samoa", [planned("samoa-premier-league", "Samoa Premier League")]),
+    country("solomon-islands", "Ilhas Salomão", [planned("solomon-islands-s-league", "S-League")]),
+    country("tahiti", "Taiti", [planned("tahiti-ligue-1", "Ligue 1")]),
+    country("tonga", "Tonga", [planned("tonga-major-league", "Tonga Major League")]),
+    country("vanuatu", "Vanuatu", [planned("vanuatu-premier-league", "Vanuatu Premier League")])
   ]) })
 ]);
 
