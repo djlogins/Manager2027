@@ -185,7 +185,7 @@ test("clubes sem elenco ou perfil financeiro aguardam dados em vez de inventar r
 test("clubes da IA podem contratar agentes livres sem pagar taxa de transferência", () => {
   const career = makeWorld({
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 }),
-    sellerPlayers: [{ id: "free-defender", name: "Zagueiro Livre", position: "ZAG", age: 24, overall: 60, potential: 68, contractStatus: "departed", departureType: "free-agent", selectionStatus: "unavailable" }]
+    sellerPlayers: [{ id: "free-defender", name: "Zagueiro Livre", position: "ZAG", age: 24, overall: 60, potential: 68, status: "departed", contractStatus: "departed", departureType: "free-agent", selectionStatus: "unavailable" }]
   });
   const result = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
   const player = result.career.playerMarketState.players.find(item => item.player.id === "free-defender");
