@@ -67,6 +67,8 @@ test("demissão libera consulta a oportunidades e a nova contratação encerra a
   const x = fixture();
   const dismissed = x.journey().setDismissed({ date: "2027-01-20" });
   assert.equal(dismissed.profile.dismissed, true);
+  assert.equal(dismissed.career.clubWorldState.managerClubId, null);
+  assert.equal(dismissed.career.clubWorldState.clubs.americano.management.controlMode, "computer");
   const offer = x.journey().consultOffers({ date: "2027-01-21" }).offers[0];
   const moved = x.journey().respondToOffer({ offerId: offer.id, decision: "accepted", date: "2027-01-22" });
   assert.equal(moved.profile.dismissed, false);
