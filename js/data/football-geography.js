@@ -35,9 +35,7 @@ export const footballContinents = Object.freeze([
     country("mexico", "México", [
       planned("mexico-liga-mx", "Liga MX"),
       planned("mexico-leagues-cup", "Leagues Cup")
-    ])
-  ]) }),
-  Object.freeze({ id: "caribbean", name: "Caribe", countries: Object.freeze([
+    ]),
     country("anguilla", "Anguilla", [planned("anguilla-football-league", "AFA Senior Male League")]),
     country("antigua-and-barbuda", "Antígua e Barbuda", [planned("antigua-premier-division", "Antigua and Barbuda Premier Division")]),
     country("aruba", "Aruba", [planned("aruba-division-di-honor", "Division di Honor")]),
