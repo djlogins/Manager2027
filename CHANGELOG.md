@@ -1,3 +1,19 @@
+## [0.94.0] — 2026-12-24
+
+### Adicionado
+- Catálogo das primeiras divisões dos 26 estados e do Distrito Federal, totalizando os 27 campeonatos estaduais de 2027.
+- Inclusão das Séries B, C e D do Brasileirão no seletor nacional, mantendo-as planejadas e indisponíveis para carreira.
+- Datas oficiais de início e encerramento das Séries B, C e D registradas conforme o calendário CBF 2027; playoffs de acesso da Série B identificados.
+
+### Preservação e limites
+- Carioca, Paulistão e Brasileirão Série A permanecem com seus estados atuais; os demais estaduais e as Séries B, C e D não foram liberados para jogar.
+- Não foram inventados clubes participantes, tabelas, regulamentos detalhados ou datas específicas dos estaduais.
+- Nenhum save ou motor de competição foi alterado.
+
+### Processo
+- Versão 0.94.0 e cache do Service Worker v171 sincronizados.
+- PR #21 permanece em draft; nenhuma alteração na main.
+
 ## [0.93.0] — 2026-12-24
 
 ### Adicionado
