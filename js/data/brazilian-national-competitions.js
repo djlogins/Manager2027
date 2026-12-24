@@ -22,6 +22,7 @@ export const brazilianNationalCompetitions = Object.freeze([
     calendar: {
       pauseStart: "2027-06-24",
       pauseEnd: "2027-07-25",
+      round19Date: "2027-06-17",
       returnDate: "2027-07-28"
     },
     scheduleStatus: "official-basic-fixture-published-pending-import",
