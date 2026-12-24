@@ -1,10 +1,13 @@
+import { getPlayerDisciplineAvailability } from "./player-discipline.js";
 const VALID_STATUSES = new Set(["injured", "suspended"]);
 export function getCareerPlayerAvailability(career, playerId, matchDate = null) {
   const record = career?.playerAvailability?.[playerId];
-  if (!record || !VALID_STATUSES.has(record.status) || record.active === false) return null;
-  if (record.fromDate && matchDate && matchDate < record.fromDate) return null;
-  if (record.untilDate && matchDate && matchDate > record.untilDate) return null;
-  return { status: record.status, reason: String(record.reason || (record.status === "injured" ? "Lesão registrada" : "Suspensão registrada")), fromDate: record.fromDate ?? null, untilDate: record.untilDate ?? null };
+  if (record && VALID_STATUSES.has(record.status) && record.active !== false) {
+    if ((!record.fromDate || !matchDate || matchDate >= record.fromDate) && (!record.untilDate || !matchDate || matchDate <= record.untilDate)) {
+      return { status: record.status, reason: String(record.reason || (record.status === "injured" ? "Lesão registrada" : "Suspensão registrada")), fromDate: record.fromDate ?? null, untilDate: record.untilDate ?? null };
+    }
+  }
+  return getPlayerDisciplineAvailability(career, playerId);
 }
 export function getAvailableMatchPlayers(players = [], career, matchDate = null) {
   return (Array.isArray(players) ? players : []).filter(player => player && player.id && !getCareerPlayerAvailability(career, player.id, matchDate));
