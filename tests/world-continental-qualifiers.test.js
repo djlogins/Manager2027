@@ -191,3 +191,36 @@ test("catálogo geográfico CONCACAF inclui as competições nacionais cadastrad
     }
   }
 });
+
+test("bloco CONMEBOL cobre as dez associações-membro com caminhos nacionais documentados para 2027", () => {
+  const conmebolIds = new Set(fifaAssociations.filter(item => item.confederation === "CONMEBOL").map(item => item.id));
+  const pathways = getContinentalPathwaysByConfederation("CONMEBOL");
+  assert.equal(conmebolIds.size, 10);
+  assert.equal(pathways.length, 10);
+  assert.deepEqual([...pathways.map(item => item.associationId)].sort(), [...conmebolIds].sort());
+  assert.equal(new Set(pathways.map(item => item.id)).size, 10);
+  assert.ok(pathways.every(item => item.status === "planned" && item.type === "league" && item.qualificationPath === "league-positions" && item.continentalCompetition === "CONMEBOL Libertadores e CONMEBOL Sudamericana" && item.source && item.reference));
+});
+
+test("rotas CONMEBOL usam somente a primeira divisão e preservam as competições brasileiras jogáveis", () => {
+  const expected = {
+    argentina: ["argentina-primera"],
+    bolivia: ["bolivia-division-profesional"],
+    brazil: ["brasileirao-serie-a-2027"],
+    chile: ["chile-primera"],
+    colombia: ["colombia-primera-a"],
+    ecuador: ["ecuador-ligapro"],
+    paraguay: ["paraguay-primera"],
+    peru: ["peru-liga-1"],
+    uruguay: ["uruguay-primera"],
+    venezuela: ["venezuela-liga-futve"]
+  };
+  for (const [countryId, ids] of Object.entries(expected)) {
+    const pathways = getContinentalPathwaysForAssociation(countryId);
+    assert.equal(pathways.length, 1);
+    const competitions = getCompetitionsForCountry(countryId);
+    for (const id of ids) assert.ok(competitions.some(item => item.id === id), countryId + " deve conter " + id);
+    if (countryId !== "brazil") assert.deepEqual(getPlayableCompetitionsForCountry(countryId), []);
+  }
+  assert.deepEqual(getPlayableCompetitionsForCountry("brazil").map(item => item.id), ["brasileirao-serie-a-2027", "carioca-2027", "paulista-a1-2027"]);
+});
