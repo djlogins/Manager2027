@@ -85,9 +85,9 @@ function rankRows(rows, results, fixtures) {
           else { aPoints++; bPoints++; }
         }
         if (aPoints !== bPoints || aGoals !== bGoals) {
-          const aRank = aPoints * 1000 + aGoals;
-          const bRank = bPoints * 1000 + bGoals;
-          group.sort((left, right) => left.clubId === a.clubId ? bRank - aRank : aRank - bRank);
+          group.sort((left, right) => left.clubId === a.clubId
+            ? (bPoints - aPoints || bGoals - aGoals)
+            : (aPoints - bPoints || aGoals - bGoals));
           headToHeadResolved = true;
         }
       }
@@ -168,7 +168,7 @@ export function createNationalLeagueEngine({
         competitionId, seasonYear, totalMatches: fixtures.length,
         matchesPlayed: results.size, competitionComplete: complete,
         champion: complete ? standings[0]?.clubId ?? null : null,
-        relegated: complete ? standings.slice(-relegationPlaces).map(row => row.clubId) : null,
+        relegated: complete ? (relegationPlaces ? standings.slice(-relegationPlaces).map(row => row.clubId) : []) : null,
         finalRanking: complete ? standings.map(row => row.clubId) : null
       };
     }
