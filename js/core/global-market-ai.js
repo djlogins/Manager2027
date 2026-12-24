@@ -409,6 +409,9 @@ export function respondToGlobalMarketOffer(career, { offerId, decision, date } =
   if (decision === "reject") {
     offer.status = "rejected";
     offer.respondedAt = date;
+    next.inboxMessages = (next.inboxMessages ?? []).map(message =>
+      message.id === offerId ? { ...message, read: true, decisionStatus: "rejected" } : message
+    );
     next.globalMarketState = state;
     return { ok: true, career: next, offer: clone(offer) };
   }
@@ -444,6 +447,9 @@ export function respondToGlobalMarketOffer(career, { offerId, decision, date } =
   buyer.contracts[offer.playerId] = { monthlyWage: wage, estimated: true };
   offer.status = "accepted";
   offer.respondedAt = date;
+  next.inboxMessages = (next.inboxMessages ?? []).map(message =>
+    message.id === offerId ? { ...message, read: true, decisionStatus: "accepted" } : message
+  );
   const transaction = {
     id: "manager-accepted-" + offer.id,
     type: "transfer",
