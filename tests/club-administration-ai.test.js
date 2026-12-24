@@ -27,7 +27,7 @@ function makeCareer(overrides = {}) {
   };
 }
 const profiles = {
-  flamengo: { balance: 50000000, transferBudget: 20000000, wageBudgetMonthly: 10000000, monthlyRevenueEstimate: 30000000, monthlyExpenseEstimate: 10000000, debtLevel: "baixo", dataQuality: "estimado" },
+  flamengo: { balance: 500000000, transferBudget: 20000000, wageBudgetMonthly: 10000000, monthlyRevenueEstimate: 30000000, monthlyExpenseEstimate: 10000000, debtLevel: "baixo", dataQuality: "estimado" },
   palmeiras: { balance: 500000, transferBudget: 100000, wageBudgetMonthly: 1000000, monthlyRevenueEstimate: 1000000, monthlyExpenseEstimate: 1400000, debtLevel: "muito-alto", dataQuality: "estimado" }
 };
 
