@@ -7,7 +7,7 @@ const clone = value => Array.isArray(value)
   : value && typeof value === "object"
     ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, clone(item)]))
     : value;
-const validDate = value => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   !Number.isNaN(Date.parse(value + "T00:00:00Z")) &&
   new Date(value + "T00:00:00Z").toISOString().slice(0, 10) === value;
 const addDays = (value, days) => {
