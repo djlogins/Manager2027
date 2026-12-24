@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createPlayerMarketEngine } from "../js/core/player-market-engine.js";
 import { processGlobalMarket, respondToGlobalMarketOffer } from "../js/core/global-market-ai.js";
 import { createClubWorldState } from "../js/core/club-world-state.js";
-import { clubs } from "../js/data/clubs.js";
+import { clubs as clubCatalog } from "../js/data/clubs.js";
 import { getClubFinanceProfile } from "../js/data/club-finance-profiles.js";
 import { playerMarketEngine } from "../js/data/rosters/index.js";
 
@@ -284,7 +284,7 @@ test("mercado global encontra necessidades reais nos elencos cadastrados do Cari
     clubId: "vasco",
     playerMarketState: playerMarketEngine.exportState(),
     clubWorldState: createClubWorldState({
-      clubs,
+      clubs: clubCatalog,
       managerClubId: "vasco",
       hasRoster: clubId => playerMarketEngine.hasRoster(clubId),
       getFinanceProfile: getClubFinanceProfile
@@ -293,7 +293,7 @@ test("mercado global encontra necessidades reais nos elencos cadastrados do Cari
   const result = processGlobalMarket(career, {
     fromDate: "2027-01-01",
     toDate: "2027-01-02",
-    clubs,
+    clubs: clubCatalog,
     getFinanceProfile: getClubFinanceProfile
   });
   assert.equal(result.ok, true);
