@@ -6,7 +6,7 @@ function validTeams(teams) {
 }
 function validScore(value) { return Number.isInteger(value) && value >= 0; }
 function shiftDateYear(value, seasonYear) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   return String(seasonYear) + value.slice(4);
 }
 function dateForRound(round, startDate, calendar, seasonYear) {
