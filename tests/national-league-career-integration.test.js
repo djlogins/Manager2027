@@ -70,3 +70,29 @@ test("carreira permite escolher clube com elenco cadastrado e mantém os demais 
     clubId: "atletico-mg"
   }), false);
 });
+
+test("estatísticas e artilharia são agregadas a partir dos lances simulados", () => {
+  const engine = createSeasonEngine("brasileirao-serie-a-2027");
+  const match = engine.getFixtures()[0];
+  engine.recordMatchResult(match.id, {
+    homeGoals: 2,
+    awayGoals: 1,
+    homeYellowCards: 2,
+    awayYellowCards: 1,
+    simulation: {
+      events: [
+        { type: "gol", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
+        { type: "gol", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
+        { type: "gol", playerId: "player-b", playerName: "Atacante B", teamId: match.away, teamName: "Visitante" }
+      ],
+      stats: { homeShots: 10, awayShots: 8, homeShotsOnTarget: 5, awayShotsOnTarget: 3, homeCorners: 4, awayCorners: 2 }
+    }
+  });
+  assert.equal(engine.getTopScorers(10)[0].playerId, "player-a");
+  assert.equal(engine.getTopScorers(10)[0].goals, 2);
+  assert.equal(engine.getStatistics().matchesPlayed, 1);
+  assert.equal(engine.getStatistics().goals, 3);
+  assert.equal(engine.getStatistics().shots, 18);
+  assert.equal(engine.getStatistics().shotsOnTarget, 8);
+  assert.equal(engine.getStatistics().yellowCards, 3);
+});
