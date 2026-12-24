@@ -19,6 +19,7 @@ on:
       - etapa-21-competicoes-nacionais
       - etapa-22-brasileirao-serie-a-jogavel
       - correcao-pos-jogo-serie-a
+      - etapa-23-relacionados-e-escalacao
   pull_request:
   workflow_dispatch:
 permissions:
