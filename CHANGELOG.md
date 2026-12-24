@@ -1,3 +1,15 @@
+## [0.76.0] — Estrutura universal dos clubes
+
+### Adicionado
+- Cada carreira passa a registrar uma estrutura independente para todos os clubes do catálogo.
+- O clube do treinador e os clubes administrados pelo computador ficam identificados, sem ativar ainda a automação da IA.
+- Elencos e perfis financeiros são marcados como disponíveis ou pendentes, sem inventar dados ausentes.
+- A estrutura referencia o cadastro global de jogadores e evita duplicar atletas ou livros financeiros.
+- Carreiras antigas recebem a nova estrutura por migração automática, preservando os dados já existentes.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.75.0] — Comissão técnica e treinamento coletivo
 
 ### Adicionado
