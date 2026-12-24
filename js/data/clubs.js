@@ -29,7 +29,7 @@ export const clubs = Object.freeze([
   { id: "red-bull-bragantino", name: "Red Bull Bragantino", state: "SP", competitionIds: ["paulista-a1-2027", "brasileirao-serie-a-2027"], crest: "assets/crests/red-bull-bragantino.svg" },
   { id: "santos", name: "Santos", state: "SP", competitionIds: ["paulista-a1-2027", "brasileirao-serie-a-2027"], crest: "assets/crests/santos.svg" },
   { id: "sao-bernardo", name: "São Bernardo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/sao-bernardo.svg" },
-  { id: "sao-paulo", name: "São Paulo", state: "SP", competitionIds: ["paulista-a1-2027", "brasileirao-serie-a-2027"], crest: "assets/crests/sao-paulo.svg" }
+  { id: "sao-paulo", name: "São Paulo", state: "SP", competitionIds: ["paulista-a1-2027", "brasileirao-serie-a-2027"], crest: "assets/crests/sao-paulo.svg" },
   { id: "atletico-mg", name: "Atlético Mineiro", state: "MG", competitionIds: ["brasileirao-serie-a-2027"] },
   { id: "gremio", name: "Grêmio", state: "RS", competitionIds: ["brasileirao-serie-a-2027"] },
   { id: "athletico-pr", name: "Athletico Paranaense", state: "PR", competitionIds: ["brasileirao-serie-a-2027"] },
