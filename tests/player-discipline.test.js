@@ -13,7 +13,7 @@ test("acumula amarelos por atleta e competição até a suspensão automática",
   career = processMatchDiscipline(career, match("m2", 2), result(yellow()));
   assert.equal(getPlayerDisciplineRecord(career, "carioca-2027", "p1").yellowCards, 2);
   assert.equal(getPlayerDisciplineAvailability(career, "p1"), null);
-  career = processMatchDiscipline(career, match("m3", 3), result(yellow()));
+  career = processMatchDiscipline(career, match("m3", 3), result(yellow()), { roundComplete: true });
   const record = getPlayerDisciplineRecord(career, "carioca-2027", "p1");
   assert.equal(record.yellowCards, 0);
   assert.equal(record.suspendedMatches, 1);
@@ -54,7 +54,7 @@ test("zeragem de amarelos no encerramento da fase não remove suspensão pendent
   let career = { competitionId: "paulista-a1-2027", season: 2027 };
   career = processMatchDiscipline(career, match("m1", 7), result(yellow()));
   career = processMatchDiscipline(career, match("m2", 8), result(yellow()));
-  career = processMatchDiscipline(career, match("m3", 8), result(yellow()));
+  career = processMatchDiscipline(career, match("m3", 8), result(yellow()), { roundComplete: true });
   const record = getPlayerDisciplineRecord(career, "paulista-a1-2027", "p1");
   assert.equal(record.yellowCards, 0);
   assert.equal(record.suspendedMatches, 1);
