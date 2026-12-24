@@ -6,6 +6,7 @@ import { createCareerStorage } from "../../core/career-storage.js";
 import { createClubWorldState, isValidClubWorldState } from "../../core/club-world-state.js";
 import { processClubAdministration } from "../../core/club-administration-ai.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
+import { validateManagerBirthDate, applyManagerRetirement } from "../../core/manager-lifecycle.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
 import { processGlobalPlayerDevelopment } from "../../core/global-player-development.js";
@@ -122,6 +123,7 @@ export const careerModule = {
     let activeCareerTime = null;
     let navigationHandler = null;
     let selectedContinentId = "";
+    let selectedContinentGroupId = "";
     let selectedCountryId = "";
     let selectedCompetitionId = "";
     let selectedClubId = "";
@@ -142,6 +144,8 @@ export const careerModule = {
     }
 
     function processCareerWorldAdvancement(careerToProcess, dates) {
+      const retirement = applyManagerRetirement(careerToProcess, dates.toDate);
+      if (retirement.retired) return { ok: true, career: retirement.career, managerRetired: true, retirementAge: retirement.age };
       const managerIsDismissed = careerToProcess.managerJourney?.dismissed === true || careerToProcess.managerMorale?.dismissed === true;
       const development = managerIsDismissed ? { ok: true, career: careerToProcess } : processCareerDevelopment(careerToProcess, dates);
       if (!development.ok) return development;
@@ -385,6 +389,24 @@ export const careerModule = {
     function clubOptions(competitionId) {
       const clubs = getClubsForCompetition(competitionId);
       return competitionId === "brasileirao-serie-a-2027" ? clubs.filter(club => playerMarketEngine.hasRoster(club.id)) : clubs;
+    }
+    const careerContinentGroups = [
+      {id:"africa",name:"África",icon:"🌍",sourceIds:["africa"]},
+      {id:"north-america",name:"América do Norte",icon:"🌎",sourceIds:["north-america","central-america"]},
+      {id:"south-america",name:"América do Sul",icon:"🌎",sourceIds:["south-america"]},
+      {id:"asia",name:"Ásia",icon:"🌏",sourceIds:["asia"]},
+      {id:"europe",name:"Europa",icon:"🏰",sourceIds:["europe"]},
+      {id:"oceania",name:"Oceania",icon:"🦘",sourceIds:["oceania"]}
+    ];
+    const countryFlags={algeria:"🇩🇿",egypt:"🇪🇬",morocco:"🇲🇦","south-africa":"🇿🇦",tunisia:"🇹🇳","costa-rica":"🇨🇷","el-salvador":"🇸🇻",guatemala:"🇬🇹",honduras:"🇭🇳",panama:"🇵🇦",canada:"🇨🇦","united-states":"🇺🇸",mexico:"🇲🇽",argentina:"🇦🇷",bolivia:"🇧🇴",brazil:"🇧🇷",chile:"🇨🇱",colombia:"🇨🇴",ecuador:"🇪🇨",paraguay:"🇵🇾",peru:"🇵🇪",uruguay:"🇺🇾",venezuela:"🇻🇪","saudi-arabia":"🇸🇦",china:"🇨🇳","south-korea":"🇰🇷",uae:"🇦🇪",japan:"🇯🇵",germany:"🇩🇪",belgium:"🇧🇪",scotland:"🏴",spain:"🇪🇸",france:"🇫🇷",netherlands:"🇳🇱",england:"🏴",italy:"🇮🇹",portugal:"🇵🇹",turkey:"🇹🇷",australia:"🇦🇺","new-zealand":"🇳🇿"};
+    function countriesForGroup(id){const g=careerContinentGroups.find(x=>x.id===id);return g?g.sourceIds.flatMap(getCountriesForContinent).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")):[];}
+    function renderCareerSelectionHierarchy(){
+      const g=careerContinentGroups.find(x=>x.id===selectedContinentGroupId),countries=g?countriesForGroup(g.id):[],comps=selectedCountryId?playableCompetitionOptions(selectedCountryId):[],clubs=selectedCompetitionId?clubOptions(selectedCompetitionId):[];
+      return `
+      <section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">01</span><div><strong>Escolha o continente</strong><small>Onde você quer começar sua carreira?</small></div></div><div class="career-choice-grid career-continent-grid">${careerContinentGroups.map(x=>`<button type="button" class="career-choice-card career-continent-card ${selectedContinentGroupId===x.id?"is-selected":""}" data-career-continent="${x.id}" aria-pressed="${selectedContinentGroupId===x.id}"><span class="career-continent-icon">${x.icon}</span><strong>${x.name}</strong></button>`).join("")}</div></section>
+      ${g?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">02</span><div><strong>Escolha o país</strong><small>${g.name}</small></div></div><div class="career-choice-grid career-country-grid">${countries.map(x=>`<button type="button" class="career-choice-card career-country-card ${selectedCountryId===x.id?"is-selected":""}" data-career-country="${x.id}" aria-pressed="${selectedCountryId===x.id}"><span class="career-country-flag">${countryFlags[x.id]??"🏳️"}</span><strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div></section>`:""}
+      ${selectedCountryId?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">03</span><div><strong>Escolha a competição</strong><small>${escapeHtml(getCountryById(selectedCountryId)?.name??"")} • Jogáveis</small></div></div>${comps.length?`<div class="career-choice-grid career-competition-grid">${comps.map(x=>{const comp=getCompetitionById(x.id),mark=(comp?.shortName??x.name).split(/\s+/).slice(0,2).map(w=>w[0]??"").join("").toUpperCase();return `<button type="button" class="career-choice-card career-competition-card ${selectedCompetitionId===x.id?"is-selected":""}" data-career-competition="${x.id}" aria-pressed="${selectedCompetitionId===x.id}"><span class="career-competition-mark">${escapeHtml(mark||"🏆")}</span><strong>${escapeHtml(comp?.shortName??x.name)}</strong><small>${comp?.season??"Temporada"} • ${comp?.participantCount??"—"} clubes</small></button>`;}).join("")}</div>`:`<p class="career-choice-empty">Ainda não há competições jogáveis cadastradas neste país.</p>`}</section>`:""}
+      ${selectedCompetitionId?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">04</span><div><strong>Escolha seu clube</strong><small>${clubs.length} clubes disponíveis</small></div></div><div class="career-choice-grid career-club-grid">${clubs.map(x=>`<button type="button" class="career-choice-card career-club-card ${selectedClubId===x.id?"is-selected":""}" data-career-club="${x.id}" aria-pressed="${selectedClubId===x.id}">${renderClubCrest(x.id,{className:"career-choice-crest"})}<strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div></section>`:""}`;
     }
 
     function renderSavedCareers() {
@@ -708,29 +730,16 @@ export const careerModule = {
           <section class="system-panel" id="career-creation-panel">
             <div class="section-heading"><p class="eyebrow">NOVA JORNADA</p><h2>Configurar carreira</h2></div>
             <form id="career-form" class="career-form">
-              <div class="career-selection-step">
-                <span class="career-selection-number">01</span>
-                <div><label for="continent-choice">Continente</label>
-                <select id="continent-choice" name="continentId" required>${optionList(footballContinents, "Selecione o continente")}</select></div>
+              ${renderCareerSelectionHierarchy()}
+              <input type="hidden" id="continent-choice" name="continentId" value="${escapeHtml(selectedContinentId)}">
+              <input type="hidden" id="country-choice" name="countryId" value="${escapeHtml(selectedCountryId)}">
+              <input type="hidden" id="competition-choice" name="competitionId" value="${escapeHtml(selectedCompetitionId)}">
+              <input type="hidden" id="club-choice" name="clubId" value="${escapeHtml(selectedClubId)}">
+              <div class="competition-hint" id="competition-hint">${selectedCompetitionId?escapeHtml(getCompetitionById(selectedCompetitionId)?.shortName??"")+" • "+(getCompetitionById(selectedCompetitionId)?.participantCount??"—")+" clubes":"Escolha um clube para continuar."}</div>
+              <div class="career-manager-fields">
+                <div><label for="manager-name">Nome do treinador</label><input id="manager-name" name="managerName" type="text" maxlength="30" placeholder="Digite o nome do treinador" autocomplete="name" required></div>
+                <div><label for="manager-birth-date">Data de nascimento</label><input id="manager-birth-date" name="managerBirthDate" type="date" required><small>Mínimo 18 anos. A aposentadoria é obrigatória aos 85.</small></div>
               </div>
-              <div class="career-selection-step">
-                <span class="career-selection-number">02</span>
-                <div><label for="country-choice">País</label>
-                <select id="country-choice" name="countryId" required disabled>${optionList([], "Primeiro escolha o continente")}</select></div>
-              </div>
-              <div class="career-selection-step">
-                <span class="career-selection-number">03</span>
-                <div><label for="competition-choice">Competição jogável</label>
-                <select id="competition-choice" name="competitionId" required disabled>${optionList([], "Primeiro escolha o país")}</select></div>
-              </div>
-              <div class="career-selection-step">
-                <span class="career-selection-number">04</span>
-                <div><label for="club-choice">Clube participante</label>
-                <select id="club-choice" name="clubId" required disabled>${optionList([], "Primeiro escolha a competição")}</select></div>
-              </div>
-              <div class="competition-hint" id="competition-hint">Somente competições já implementadas e jogáveis podem iniciar uma carreira.</div>
-              <label for="manager-name">Nome do treinador</label>
-              <input id="manager-name" name="managerName" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="name" required>
               <p class="career-muted">As opções seguem o catálogo mundial de futebol do Manager2027. Novas ligas e clubes serão liberados conforme forem implementados.</p>
               <p class="career-error" id="career-error" role="alert"></p>
               <button type="submit" class="primary-button">Criar minha carreira</button>
@@ -987,12 +996,19 @@ export const careerModule = {
       gameState.setCareer(saved.career);
       render("career-live-match");
     });
+root.addEventListener("click", event => {
+      const c=event.target.closest?.("[data-career-continent]");if(c){selectedContinentGroupId=c.dataset.careerContinent;selectedContinentId="";selectedCountryId="";selectedCompetitionId="";selectedClubId="";render("create");return;}
+      const p=event.target.closest?.("[data-career-country]");if(p){const id=p.dataset.careerCountry,parent=footballContinents.find(x=>x.countries.some(y=>y.id===id));selectedContinentId=parent?.id??"";selectedCountryId=id;selectedCompetitionId="";selectedClubId="";render("create");return;}
+      const l=event.target.closest?.("[data-career-competition]");if(l){selectedCompetitionId=l.dataset.careerCompetition;selectedClubId="";render("create");return;}
+      const b=event.target.closest?.("[data-career-club]");if(b){selectedClubId=b.dataset.careerClub;render("create");}
+    });
 root.addEventListener("submit", event => {
       if (event.target.id !== "career-form") return;
       event.preventDefault();
       const form = event.target;
-      const managerName = String(new FormData(form).get("managerName") ?? "").trim();
       const formData = new FormData(form);
+      const managerName = String(formData.get("managerName") ?? "").trim();
+      const managerBirthDate = String(formData.get("managerBirthDate") ?? "");
       const continentId = String(formData.get("continentId") ?? "");
       const countryId = String(formData.get("countryId") ?? "");
       const competitionId = String(formData.get("competitionId") ?? "");
@@ -1005,6 +1021,8 @@ root.addEventListener("submit", event => {
         error.textContent = "Digite um nome de treinador com pelo menos 2 caracteres.";
         return;
       }
+      const birthValidation = validateManagerBirthDate(managerBirthDate, competition?.startDate ?? `${competition?.season ?? 2027}-01-01`);
+      if (!birthValidation.ok) { error.textContent = birthValidation.reason === "underage" ? "O treinador precisa ter pelo menos 18 anos." : birthValidation.reason === "age-limit" ? "O limite para iniciar é 84 anos; aos 85, o treinador se aposenta." : "Informe uma data de nascimento válida."; return; }
       if (!isValidCareerSelection({ continentId, countryId, competitionId, clubId })) {
         error.textContent = "Siga a sequência continente, país, competição e clube. Escolha apenas uma competição jogável e um participante cadastrado.";
         return;
@@ -1013,6 +1031,7 @@ root.addEventListener("submit", event => {
       const career = {
         id: globalThis.crypto?.randomUUID?.() ?? `career-${Date.now()}`,
         managerName,
+        managerBirthDate,
         competitionId,
         clubId,
         season: 2027,
@@ -2006,7 +2025,7 @@ root.addEventListener("submit", event => {
       }
     });
 
-    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedContinentGroupId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
     function renderSaved() { selectedCareerId = null; activeCareerTime = null; render("load"); }
 
     return {

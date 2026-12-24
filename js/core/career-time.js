@@ -80,6 +80,7 @@ export function createCareerTime({ career, storage, getMatches = () => [], proce
   }
 
   function advanceUntilNextMatch({ confirmed = false } = {}) {
+    if (readCareer().managerRetirement?.retired === true) return { ok: false, reason: "manager-retired" };
     const fromDate = currentDate();
     const nextMatch = getNextMatch();
     if (!nextMatch) return { ok: false, reason: "no-upcoming-match" };
@@ -109,6 +110,7 @@ export function createCareerTime({ career, storage, getMatches = () => [], proce
   }
 
   function advanceDay({ confirmed = false } = {}) {
+    if (readCareer().managerRetirement?.retired === true) return { ok: false, reason: "manager-retired" };
     const preview = getDayPreview();
     const pendingToday = getMatchesSafely().filter(match => match && match.date === preview.fromDate && match.status !== "played");
     if (pendingToday.length) return { ok: false, reason: "pending-current-day-match", matches: pendingToday, preview };

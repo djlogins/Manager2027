@@ -671,3 +671,13 @@
 .manager-career-offer>div:last-child{display:flex;gap:6px;flex-wrap:wrap}
 .manager-career-offer button{min-height:34px;padding:7px 10px;font-size:10px}
 @media(max-width:420px){.manager-career-offer{align-items:flex-start;flex-direction:column}.manager-career-offer>div:last-child{width:100%}}
+
+/* Etapa 24 */
+.career-choice-section{margin:16px 0;padding:14px;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(145deg,#10271f,#0a1b15)}
+.career-choice-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}.career-choice-heading>div{display:grid;gap:3px}.career-choice-heading strong{color:#eef6f0;font-size:13px}.career-choice-heading small{color:#93aa9d;font-size:10px}
+.career-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.career-choice-card{display:flex;min-width:0;min-height:74px;align-items:center;justify-content:center;gap:7px;padding:10px 7px;border:1px solid #ffffff1b;border-radius:12px;background:#0a1a14;color:#dce9e1;font:inherit;cursor:pointer}.career-choice-card.is-selected{border-color:#c9f36b;background:#c9f36b16;box-shadow:inset 0 0 0 1px #c9f36b38}
+.career-continent-card{min-height:100px;flex-direction:column}.career-continent-icon{font-size:32px}.career-choice-card strong{font-size:11px;text-align:center}.career-country-card{min-height:58px;flex-direction:row;justify-content:flex-start;padding:9px}.career-country-flag{font-size:24px}.career-country-card strong{text-align:left}
+.career-competition-card{flex-direction:column;min-height:100px}.career-competition-mark{display:grid;width:42px;height:42px;place-items:center;border:1px solid #c9f36b55;border-radius:12px;background:#c9f36b16;color:#d9f58c;font-size:13px;font-weight:900}.career-competition-card small{color:#94aa9e;font-size:9px;text-align:center}
+.career-club-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.career-club-card{min-height:100px;flex-direction:column;gap:6px}.career-choice-crest{width:42px;height:42px;display:grid;place-items:center}.career-choice-crest img{width:100%;height:100%;object-fit:contain}
+.career-choice-empty{padding:12px;border:1px dashed #ffffff25;border-radius:10px;color:#9eb3a7;font-size:11px;line-height:1.5}.career-manager-fields{display:grid;gap:10px;margin-top:8px}.career-manager-fields>div{display:grid;gap:6px}.career-manager-fields small{color:#9eb3a7;font-size:10px;line-height:1.45}
+@media(min-width:560px){.career-continent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.career-country-grid,.career-competition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.career-club-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.career-manager-fields{grid-template-columns:1fr 1fr}}

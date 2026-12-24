@@ -12,6 +12,7 @@ function initialState(career) {
     losses: 0,
     titles: 0,
     dismissed: false,
+    retired: false,
     history: [{
       clubId,
       clubName: null,
@@ -61,7 +62,8 @@ export function createManagerJourney({ career, storage, clubs = [], hasRoster = 
       boardConfidence: clamp(morale.board ?? 70),
       supportersConfidence: clamp(morale.supporters ?? 70),
       squadConfidence: clamp(morale.squad ?? 70),
-      dismissed: state.dismissed === true || morale.dismissed === true
+      dismissed: state.dismissed === true || morale.dismissed === true,
+      retired: state.retired === true || latest.managerRetirement?.retired === true
     };
   }
   function recordMatch({ matchId, outcome, date } = {}) {
@@ -87,6 +89,7 @@ export function createManagerJourney({ career, storage, clubs = [], hasRoster = 
     const latest = read();
     const state = initialState(latest);
     const reputation = clamp(state.reputation);
+    if (state.retired || latest.managerRetirement?.retired) return { ok: false, reason: "manager-retired" };
     if (state.dismissed || latest.managerMorale?.dismissed) {
       if (reputation < 15) return { ok: false, reason: "reputation-too-low" };
     } else if (reputation < 65) {
@@ -113,6 +116,7 @@ export function createManagerJourney({ career, storage, clubs = [], hasRoster = 
     if (!offerId || !["accepted", "rejected"].includes(decision)) return { ok: false, reason: "invalid-decision" };
     const latest = read();
     const state = initialState(latest);
+    if (state.retired || latest.managerRetirement?.retired) return { ok: false, reason: "manager-retired" };
     const offer = state.offers.find(item => item.id === offerId && item.status === "pending");
     if (!offer) return { ok: false, reason: "offer-not-pending" };
     if (decision === "rejected") {
