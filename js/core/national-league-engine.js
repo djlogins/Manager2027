@@ -137,7 +137,7 @@ export function createNationalLeagueEngine({
     const scorers = new Map();
     for (const result of results.values()) {
       for (const event of result.simulation?.events ?? []) {
-        if (event.type !== "gol" || !event.playerId) continue;
+        if (!["gol", "goal"].includes(event.type) || !event.playerId) continue;
         const current = scorers.get(event.playerId) ?? { playerId: event.playerId, playerName: event.playerName ?? "Jogador", clubId: event.teamId ?? null, clubName: event.teamName ?? event.teamId ?? "Clube", goals: 0 };
         current.goals++;
         scorers.set(event.playerId, current);
