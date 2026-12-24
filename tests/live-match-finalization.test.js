@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { finalizeLiveMatch } from "../js/core/live-match-finalization.js";
+import { getPendingPostMatch } from "../js/modules/career/module.js";
 import { getPlayerDisciplineRecord, getPlayerDisciplineAvailability } from "../js/core/player-discipline.js";
 function finishedState(match) {
  return {status:"finished",score:{home:1,away:0},stats:{home:{shots:5,shotsOnTarget:2,goals:1,passes:80,tackles:9,fouls:4,yellowCards:1,redCards:0},away:{shots:3,shotsOnTarget:1,goals:0,passes:65,tackles:7,fouls:6,yellowCards:0,redCards:0}},events:[{minute:32,type:"goal",playerId:"p1",teamId:match.home,playerName:"Atacante",description:"Atacante marcou"},{minute:71,type:"yellow-card",playerId:"p1",teamId:match.home,playerName:"Atacante",description:"Cartão amarelo"}],matchHighlights:[{minute:32,type:"goal",playerName:"Atacante",description:"Atacante marcou"}]};
@@ -30,4 +31,19 @@ test("finalização ao vivo na Série A persiste a lista de resultados e atualiz
  const clubRow = rebuilt.getStandings().find(row => row.clubId === career.clubId);
  assert.equal(clubRow.played,1);
  assert.equal(rebuilt.getFixtures().find(item => item.id === match.id).status,"played");
+});
+
+test("carreira reabre o pós-jogo pendente após recarregar a página", () => {
+ const career = {
+  matchResults: [],
+  postMatchProcessedMatchIds: [],
+  lastMatchReport: { matchId:"match-pending", home:"vasco", away:"flamengo", homeGoals:1, awayGoals:0, simulation:{} }
+ };
+ const match = { id:"match-pending", home:"vasco", away:"flamengo", date:"2027-01-27" };
+ const pending = getPendingPostMatch(career,[match]);
+ assert.equal(pending.match.id,"match-pending");
+ assert.equal(pending.result.homeGoals,1);
+ assert.equal(pending.step,0);
+ assert.equal(getPendingPostMatch({...career,postMatchProcessedMatchIds:["match-pending"]},[match]),null);
+ assert.equal(getPendingPostMatch(career,[]),null);
 });
