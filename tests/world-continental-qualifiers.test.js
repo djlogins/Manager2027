@@ -34,3 +34,37 @@ test("catálogo não contém associações repetidas ou registros sem fonte", ()
   assert.equal(new Set(worldContinentalPathways.map(item => item.id)).size, worldContinentalPathways.length);
   assert.ok(worldContinentalPathways.every(item => item.source && item.reference));
 });
+
+
+test("bloco AFC inclui as primeiras divisões ativas com vagas continentais em 2027/28", () => {
+  const afc = getContinentalPathwaysByConfederation("AFC");
+  const leagues = afc.filter(item => item.type === "league");
+  const cups = afc.filter(item => item.type === "cup");
+  const afcIds = new Set(fifaAssociations.filter(item => item.confederation === "AFC").map(item => item.id));
+  assert.equal(afcIds.size, 46);
+  assert.equal(leagues.length, 43);
+  assert.equal(new Set(leagues.map(item => item.associationId)).size, 43);
+  assert.ok(leagues.every(item => afcIds.has(item.associationId)));
+  assert.ok(leagues.every(item => item.status === "planned" && item.qualificationPath === "national-champion"));
+  assert.deepEqual(cups.map(item => [item.associationId, item.name, item.qualificationPath]), [
+    ["australia", "Australia Cup", "cup-winner"],
+    ["japan", "Emperor's Cup", "cup-winner"]
+  ]);
+  assert.ok(afc.every(item => item.source && item.reference));
+});
+
+test("associações sem primeira divisão ativa confirmada não recebem competição fictícia", async () => {
+  const { afcExcludedAssociations } = await import("../js/data/world-continental-qualifiers.js");
+  assert.deepEqual(afcExcludedAssociations.map(item => item.associationId).sort(), ["pakistan", "palestine", "yemen"]);
+  for (const item of afcExcludedAssociations) {
+    assert.deepEqual(getContinentalPathwaysForAssociation(item.associationId), []);
+    assert.ok(item.reason && item.source);
+  }
+});
+
+test("caminhos AFC não liberam competições jogáveis nem alteram as carreiras existentes", () => {
+  for (const item of getContinentalPathwaysByConfederation("AFC")) {
+    assert.equal(item.status, "planned");
+    assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId), []);
+  }
+});
