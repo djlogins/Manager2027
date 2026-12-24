@@ -82,3 +82,24 @@ test("motor gera datas coerentes para a temporada seguinte sem repetir a pausa d
   assert.equal(fixtures.find(match => match.round === 38).date, "2028-12-01");
   assert.equal(new Set(fixtures.map(match => match.date)).size, 38);
 });
+
+test("critério de confronto direto só é aplicado quando exatamente dois clubes empatam", () => {
+  const teams = [
+    { id: "a", name: "A" }, { id: "b", name: "B" },
+    { id: "c", name: "C" }, { id: "d", name: "D" }
+  ];
+  const engine = createNationalLeagueEngine({ competitionId: "test-league", teams, relegationPlaces: 0 });
+  const fixtures = engine.getFixtures();
+  const aVsB = fixtures.find(match => match.home === "a" && match.away === "b");
+  const bVsA = fixtures.find(match => match.home === "b" && match.away === "a");
+  engine.recordMatchResult(aVsB.id, { homeGoals: 1, awayGoals: 0 });
+  engine.recordMatchResult(bVsA.id, { homeGoals: 0, awayGoals: 0 });
+  const table = engine.getStandings();
+  assert.ok(table.findIndex(row => row.clubId === "a") < table.findIndex(row => row.clubId === "b"));
+  for (const match of fixtures) {
+    if (!engine.getResults().some(result => result.matchId === match.id)) {
+      engine.recordMatchResult(match.id, { homeGoals: 0, awayGoals: 0 });
+    }
+  }
+  assert.deepEqual(engine.getProgress().relegated, []);
+});
