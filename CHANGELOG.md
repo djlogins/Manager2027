@@ -4,7 +4,7 @@
 - Etapa 27: catálogo global das competições FIFA adultas masculinas de futebol de campo.
 - Mundial de Clubes da FIFA quadrienal: próxima edição prevista para 2029, com formato-base de 32 clubes; vagas específicas de 2029 não foram presumidas.
 - Copa Intercontinental da FIFA anual a partir de 2027, com os seis campeões continentais e progressão por fases eliminatórias.
-- Copa do Mundo FIFA 2030: 48 seleções, 12 grupos de quatro, seis anfitriões classificados automaticamente e datas oficiais de 13 de junho a 21 de julho.
+- Copa do Mundo FIFA 2030: 48 seleções, seis anfitriões classificados automaticamente e datas oficiais de 13 de junho a 21 de julho; o modelo de 12 grupos de quatro fica como projeção baseada em 2026 até a publicação do regulamento final. Arábia Saudita registrada como anfitriã confirmada de 2034, sem inventar formato ou vagas.
 - Eliminatórias da Copa do Mundo 2030: distribuição oficial de 46 vagas diretas, oito participantes no play-off intercontinental e duas vagas decididas nesse play-off.
 - Copa Árabe da FIFA com edições confirmadas para 2029 e 2033 no Catar; formato futuro e datas permanecem pendentes.
 - FIFA Series, FIFA ASEAN Cup e FIFA ASEAN Challenge Cup cadastradas como eventos/competições oficiais masculinas, sem criar edições futuras não anunciadas.
