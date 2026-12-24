@@ -17,6 +17,7 @@ on:
       - etapa-18-mercado-global-inteligente
       - etapa-19-carreira-treinador
       - etapa-21-competicoes-nacionais
+      - etapa-22-brasileirao-serie-a-jogavel
   pull_request:
   workflow_dispatch:
 permissions:
