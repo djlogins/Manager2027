@@ -53,8 +53,9 @@ test("cartões vermelhos são registrados por jogador e suspensão não se repet
 test("zeragem de amarelos no encerramento da fase não remove suspensão pendente", () => {
   let career = { competitionId: "paulista-a1-2027", season: 2027 };
   career = processMatchDiscipline(career, match("m1", 7), result(yellow()));
-  career = processMatchDiscipline(career, match("m2", 8), result(yellow()));
-  career = processMatchDiscipline(career, match("m3", 8), result(yellow()), { roundComplete: true });
+  career = processMatchDiscipline(career, match("m2", 7), result(yellow()));
+  career = processMatchDiscipline(career, match("m3", 7), result(yellow()));
+  career = processMatchDiscipline(career, match("m4", 8), result());
   const record = getPlayerDisciplineRecord(career, "paulista-a1-2027", "p1");
   assert.equal(record.yellowCards, 0);
   assert.equal(record.suspendedMatches, 1);
