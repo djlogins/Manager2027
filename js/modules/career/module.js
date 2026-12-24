@@ -1032,9 +1032,7 @@ root.addEventListener("submit", event => {
       if (!saved.ok) return { ok: false, reason: saved.reason };
       const careerSnapshot = { ...career, playerMarketState: careerWorldSnapshot() };
       const fatiguedCareer = applyMatchFatigue(careerSnapshot, simulated.simulation.playerRatings ?? [], matchId);
-      const roundMatches = activeSeason.getAvailableMatches().filter(item => item.phase === match.phase && String(item.round ?? "") === String(match.round ?? ""));
-      const roundComplete = roundMatches.length > 0 && roundMatches.every(item => saved.results.some(savedResult => savedResult.matchId === item.id));
-      const disciplinedCareer = processMatchDiscipline(fatiguedCareer, match, saved.result, { roundComplete });
+      const disciplinedCareer = processMatchDiscipline(fatiguedCareer, match, saved.result);
       const updated = { ...disciplinedCareer, matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
       const persisted = storage.save(updated);
       if (!persisted.ok) return { ok: false, reason: "storage-unavailable" };
