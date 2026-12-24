@@ -99,31 +99,7 @@ export const brazilianNationalCompetitions = Object.freeze([
       final: "single-match"
     },
     officialSource: "CBF — REC Copa do Brasil 2027"
-  })
-]);
-
-// Relação oficial dos 20 participantes da Série A de 2027.
-export const brasileiraoSerieA2027Clubs = Object.freeze([
-  { id: "fluminense", name: "Fluminense", state: "RJ" },
-  { id: "vasco", name: "Vasco da Gama", state: "RJ" },
-  { id: "palmeiras", name: "Palmeiras", state: "SP" },
-  { id: "sao-paulo", name: "São Paulo", state: "SP" },
-  { id: "novorizontino", name: "Novorizontino", state: "SP" },
-  { id: "atletico-mg", name: "Atlético Mineiro", state: "MG" },
-  { id: "gremio", name: "Grêmio", state: "RS" },
-  { id: "athletico-pr", name: "Athletico Paranaense", state: "PR" },
-  { id: "vitoria", name: "Vitória", state: "BA" },
-  { id: "vila-nova", name: "Vila Nova", state: "GO" },
-  { id: "flamengo", name: "Flamengo", state: "RJ" },
-  { id: "cruzeiro", name: "Cruzeiro", state: "MG" },
-  { id: "santos", name: "Santos", state: "SP" },
-  { id: "red-bull-bragantino", name: "Red Bull Bragantino", state: "SP" },
-  { id: "juventude", name: "Juventude", state: "RS" },
-  { id: "coritiba", name: "Coritiba", state: "PR" },
-  { id: "bahia", name: "Bahia", state: "BA" },
-  { id: "fortaleza", name: "Fortaleza", state: "CE" },
-  { id: "corinthians", name: "Corinthians", state: "SP" },
-  { id: "mirassol", name: "Mirassol", state: "SP" },
+  }),
   Object.freeze({
       id: "copa-do-nordeste-2027",
       name: "Copa do Nordeste 2027",
@@ -232,6 +208,30 @@ export const brasileiraoSerieA2027Clubs = Object.freeze([
       formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
   })
 ]);
+
+// Relação oficial dos 20 participantes da Série A de 2027.
+export const brasileiraoSerieA2027Clubs = Object.freeze([
+  { id: "fluminense", name: "Fluminense", state: "RJ" },
+  { id: "vasco", name: "Vasco da Gama", state: "RJ" },
+  { id: "palmeiras", name: "Palmeiras", state: "SP" },
+  { id: "sao-paulo", name: "São Paulo", state: "SP" },
+  { id: "novorizontino", name: "Novorizontino", state: "SP" },
+  { id: "atletico-mg", name: "Atlético Mineiro", state: "MG" },
+  { id: "gremio", name: "Grêmio", state: "RS" },
+  { id: "athletico-pr", name: "Athletico Paranaense", state: "PR" },
+  { id: "vitoria", name: "Vitória", state: "BA" },
+  { id: "vila-nova", name: "Vila Nova", state: "GO" },
+  { id: "flamengo", name: "Flamengo", state: "RJ" },
+  { id: "cruzeiro", name: "Cruzeiro", state: "MG" },
+  { id: "santos", name: "Santos", state: "SP" },
+  { id: "red-bull-bragantino", name: "Red Bull Bragantino", state: "SP" },
+  { id: "juventude", name: "Juventude", state: "RS" },
+  { id: "coritiba", name: "Coritiba", state: "PR" },
+  { id: "bahia", name: "Bahia", state: "BA" },
+  { id: "fortaleza", name: "Fortaleza", state: "CE" },
+  { id: "corinthians", name: "Corinthians", state: "SP" },
+  { id: "mirassol", name: "Mirassol", state: "SP" },
+
 
 export function getBrazilianNationalCompetition(competitionId) {
   return brazilianNationalCompetitions.find(item => item.id === competitionId) ?? null;
