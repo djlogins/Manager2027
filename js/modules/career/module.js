@@ -352,7 +352,7 @@ export const careerModule = {
     }
 
     function clubOptions(competitionId) {
-      return getClubsForCompetition(competitionId);
+      return getClubsForCompetition(competitionId).filter(club => playerMarketEngine.hasRoster(club.id));
     }
 
     function renderSavedCareers() {
