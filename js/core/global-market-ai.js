@@ -231,6 +231,7 @@ export function processGlobalMarket(career, {
     for (const buyer of computerClubs) {
       const buyerFinance = state.clubFinances[buyer.id];
       if (!buyerFinance) continue;
+      if (state.offers.some(item => item.status === "pending" && item.fromClubId === buyer.id)) continue;
       const buyerRecords = getSquadRecords(market.players, buyer.id);
       const needs = getSquadNeeds(buyerRecords);
       if (buyerRecords.length >= 27 || (needs.needs === 0 && buyerRecords.length >= 23)) continue;
@@ -331,7 +332,7 @@ export function processGlobalMarket(career, {
       .filter(record => record.ownershipClubId === managerClubId && record.movementType !== "loan" && !pendingPlayers.has(record.player.id));
     for (const buyer of computerClubs) {
       const finance = state.clubFinances[buyer.id];
-      if (!finance) continue;
+      if (!finance || state.offers.some(item => item.status === "pending" && item.fromClubId === buyer.id)) continue;
       const records = getSquadRecords(market.players, buyer.id);
       const needs = getSquadNeeds(records);
       if (needs.needs === 0 || records.length >= 27) continue;
