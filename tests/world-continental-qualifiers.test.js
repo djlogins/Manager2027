@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { fifaAssociations } from "../js/data/fifa-associations.js";
 import { worldContinentalPathways, getContinentalPathwaysForAssociation, getContinentalPathwaysByConfederation } from "../js/data/world-continental-qualifiers.js";
 import { getPlayableCompetitionsForCountry } from "../js/core/career-selection.js";
+import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 
 test("primeiro bloco da Etapa 26 contém as 54 associações FIFA da CAF", () => {
   const cafIds = new Set(fifaAssociations.filter(item => item.confederation === "CAF").map(item => item.id));
@@ -98,4 +99,28 @@ test("todas as competições UEFA permanecem indisponíveis para iniciar carreir
   for (const item of getContinentalPathwaysByConfederation("UEFA")) {
     assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId), []);
   }
+});
+
+
+test("divisões europeias adicionais aparecem no país correto e continuam planejadas", () => {
+  const expected = {
+    germany: ["germany-2-bundesliga", "germany-3-liga"],
+    italy: ["italy-serie-b", "italy-serie-c"],
+    england: ["england-championship", "england-league-one", "england-league-two"],
+    spain: ["spain-segunda-division", "spain-primera-federacion"],
+    france: ["france-ligue-2", "france-ligue-3"],
+    portugal: ["portugal-liga-2"],
+    netherlands: ["netherlands-eerste-divisie"],
+    russia: ["russia-premier-league"]
+  };
+  for (const [countryId, expectedIds] of Object.entries(expected)) {
+    const competitions = getCompetitionsForCountry(countryId);
+    for (const id of expectedIds) {
+      const item = competitions.find(row => row.id === id);
+      assert.ok(item, countryId + " deve conter " + id);
+      assert.equal(item.status, "planned");
+      assert.deepEqual(getPlayableCompetitionsForCountry(countryId), []);
+    }
+  }
+  assert.equal(getCompetitionsForCountry("russia").find(item => item.id === "russia-premier-league").name, "Russian Premier League");
 });
