@@ -124,3 +124,70 @@ test("divisões europeias adicionais aparecem no país correto e continuam plane
   }
   assert.equal(getCompetitionsForCountry("russia").find(item => item.id === "russia-premier-league").name, "Russian Premier League");
 });
+
+
+test("bloco CONCACAF cobre as associações com caminho documentado ou exclusão explícita", async () => {
+  const concacafIds = new Set(fifaAssociations.filter(item => item.confederation === "CONCACAF").map(item => item.id));
+  const pathways = getContinentalPathwaysByConfederation("CONCACAF");
+  const covered = new Set(pathways.map(item => item.associationId));
+  const { concacafExcludedAssociations } = await import("../js/data/world-continental-qualifiers.js");
+  assert.equal(concacafIds.size, 35);
+  assert.equal(covered.size, 31);
+  assert.deepEqual([...new Set([...covered, ...concacafExcludedAssociations.map(item => item.associationId)])].sort(), [...concacafIds].sort());
+  assert.deepEqual(concacafExcludedAssociations.map(item => item.associationId).sort(), ["bahamas", "bermuda", "cuba", "montserrat"]);
+  assert.ok(pathways.every(item => item.status === "planned" && item.source && item.reference));
+});
+
+test("rotas intermediárias CONCACAF identificam as competições regionais sem inventar vaga direta", () => {
+  const pathways = getContinentalPathwaysByConfederation("CONCACAF");
+  const central = pathways.filter(item => item.continentalCompetition.includes("Central American Cup"));
+  const shield = pathways.filter(item => item.continentalCompetition.includes("CFU Club Shield"));
+  assert.equal(central.length, 7);
+  assert.equal(shield.length, 16);
+  assert.ok([...central, ...shield].every(item => item.qualificationPath === "regional-qualifier"));
+});
+
+test("vagas domésticas norte-americanas e caribenhas seguem as competições qualificatórias documentadas", () => {
+  const pathways = getContinentalPathwaysByConfederation("CONCACAF");
+  for (const id of ["concacaf-canada-cpl","concacaf-canada-championship","concacaf-usa-mls","concacaf-usa-open-cup","concacaf-mexico-liga-mx","concacaf-jamaica-premier-league","concacaf-haiti-champion-des-champions","concacaf-dominican-republic-liga","concacaf-dominican-republic-copa-liga","concacaf-suriname-major-league","concacaf-trinidad-tpffl"]) {
+    assert.ok(pathways.some(item => item.id === id), "caminho ausente: " + id);
+  }
+  assert.ok(pathways.every(item => getPlayableCompetitionsForCountry(item.associationId).length === 0));
+});
+
+test("catálogo geográfico CONCACAF inclui as competições nacionais cadastradas e mantém tudo planejado", () => {
+  const expected = {
+    belize: ["belize-premier-league"],
+    nicaragua: ["nicaragua-liga-primera"],
+    canada: ["canada-premier-league","canada-championship","canada-mls"],
+    "united-states": ["united-states-mls","united-states-open-cup","united-states-leagues-cup"],
+    mexico: ["mexico-liga-mx","mexico-leagues-cup"],
+    "anguilla": ["anguilla-football-league"],
+    "antigua-and-barbuda": ["antigua-premier-division"],
+    "aruba": ["aruba-division-di-honor"],
+    "barbados": ["barbados-premier-league"],
+    "british-virgin-islands": ["bvi-national-league"],
+    "cayman-islands": ["cayman-premier-league"],
+    "curacao": ["curacao-prome-divishon"],
+    "dominica": ["dominica-premier-league"],
+    "grenada": ["grenada-premier-league"],
+    "guyana": ["guyana-elite-league"],
+    "puerto-rico": ["puerto-rico-liga"],
+    "saint-kitts-and-nevis": ["sknfa-premier-league"],
+    "saint-lucia": ["saint-lucia-first-division"],
+    "saint-vincent-and-the-grenadines": ["st-vincent-nla-premier"],
+    "turks-and-caicos-islands": ["turks-caicos-provo-premier"],
+    "us-virgin-islands": ["usvi-premier-league"],
+    "haiti": ["haiti-champion-des-champions"],
+    "jamaica": ["jamaica-premier-league"],
+    "dominican-republic": ["dominican-republic-liga","dominican-republic-copa-liga"],
+    "suriname": ["suriname-major-league"],
+    "trinidad-and-tobago": ["trinidad-ttpfl"]
+  };
+  for (const [countryId, ids] of Object.entries(expected)) {
+    const competitions = getCompetitionsForCountry(countryId);
+    for (const id of ids) {
+      assert.ok(competitions.some(item => item.id === id && item.status === "planned"), countryId + " deve conter " + id);
+    }
+  }
+});
