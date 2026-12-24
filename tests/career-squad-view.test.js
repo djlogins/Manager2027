@@ -123,3 +123,5 @@ test("ficha do jogador permite escolher foco individual de treinamento",()=>{
 test("simulação rápida aplica o desgaste aos minutos dos titulares", () => {
   assert.match(career, /applyMatchFatigue\(careerSnapshot, simulated\.simulation\.playerRatings/);
 });
+
+test("ficha do jogador exibe cartões acumulados, suspensão e histórico da competição",()=>{const profile=renderCareerSquadProfile({id:"discipline-test",name:"Atleta",position:"ATA",overall:70,potential:80,disciplineCompetitionName:"Carioca",discipline:{yellowCards:2,redCards:1,suspendedMatches:1,suspensionReason:"Expulsão por cartão vermelho direto",history:[{matchId:"m1",date:"2027-01-10",yellowCards:1,redCard:false},{matchId:"m2",date:"2027-01-14",yellowCards:0,redCard:true,redCardType:"direct"}]}}, "Clube");assert.match(profile,/Disciplina • Carioca/);assert.match(profile,/Amarelos acumulados/);assert.match(profile,/Vermelhos na temporada/);assert.match(profile,/Suspenso/);assert.match(profile,/2027-01-14/);assert.match(profile,/Vermelho direto/);});
