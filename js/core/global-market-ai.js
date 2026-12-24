@@ -223,7 +223,7 @@ export function processGlobalMarket(career, {
 
   for (const month of monthsBetween(fromDate, toDate)) {
     if (state.processedMonths.includes(month)) continue;
-    const date = monthEnd(month) < toDate ? monthEnd(month) : toDate;
+    const date = month === monthKey(fromDate) ? fromDate : month + "-01";
     summary.monthsProcessed++;
 
     // Atualiza caixa mensal e folha antes de autorizar novos compromissos.
