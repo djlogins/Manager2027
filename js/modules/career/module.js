@@ -9,6 +9,7 @@ import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
 import { processGlobalPlayerDevelopment } from "../../core/global-player-development.js";
+import { processGlobalMarket, respondToGlobalMarketOffer } from "../../core/global-market-ai.js";
 import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
@@ -125,8 +126,15 @@ export const careerModule = {
       });
       if (!administration.ok) return administration;
 
-      const simulationMarket = createPlayerMarketEngine([], administration.career.playerMarketState ?? playerMarketEngine.exportState());
-      const globalSimulation = simulateGlobalFootball(administration.career, {
+      const globalMarket = processGlobalMarket(administration.career, {
+        ...dates,
+        clubs: clubCatalog,
+        getFinanceProfile: getClubFinanceProfile
+      });
+      if (!globalMarket.ok) return globalMarket;
+
+      const simulationMarket = createPlayerMarketEngine([], globalMarket.career.playerMarketState ?? playerMarketEngine.exportState());
+      const globalSimulation = simulateGlobalFootball(globalMarket.career, {
         ...dates,
         competitionIds: competitions.map(competition => competition.id),
         getPlayers: clubId => simulationMarket.getSelectablePlayers(clubId),
@@ -148,6 +156,7 @@ export const careerModule = {
         ...globalDevelopment,
         worldDevelopmentSummary: globalDevelopment.summary,
         administrationSummary: administration.summary,
+        globalMarketSummary: globalMarket.summary,
         globalSimulationSummary: globalSimulation.summary
       };
     }
