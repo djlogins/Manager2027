@@ -36,10 +36,10 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 });
 
 test("versão do pacote, interface e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.87.0");
+  assert.equal(pkg.version, "0.88.0");
   assert.ok(html.includes(pkg.version));
   assert.ok(app.includes(pkg.version));
-  assert.match(sw, /CACHE_NAME.*v162/);
+  assert.match(sw, /CACHE_NAME.*v163/);
   assert.match(sw, /squad-view\.js/);
 });
 
