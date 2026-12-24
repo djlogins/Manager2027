@@ -116,7 +116,8 @@ export const careerModule = {
     }
 
     function processCareerWorldAdvancement(careerToProcess, dates) {
-      const development = processCareerDevelopment(careerToProcess, dates);
+      const managerIsDismissed = careerToProcess.managerJourney?.dismissed === true || careerToProcess.managerMorale?.dismissed === true;
+      const development = managerIsDismissed ? { ok: true, career: careerToProcess } : processCareerDevelopment(careerToProcess, dates);
       if (!development.ok) return development;
 
       // As políticas administrativas do mês orientam o treinamento dos clubes da IA.
