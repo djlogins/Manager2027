@@ -163,6 +163,7 @@ test("empréstimos vencidos retornam automaticamente ao clube proprietário", ()
   const player = result.career.playerMarketState.players.find(item => item.player.id === "loaned");
   assert.equal(result.summary.loanReturns, 1);
   assert.equal(player.currentClubId, "seller");
+  assert.equal(result.career.globalMarketState.transactions[0].type, "loan-return");
   assert.equal(player.movementType, "none");
 });
 
