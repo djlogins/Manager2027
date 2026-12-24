@@ -26,7 +26,7 @@ import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js"
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
 import { getCareerMatchPreparation, saveCareerMatchPreparation } from "../../core/match-preparation-persistence.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
-import { processMatchDiscipline, getPlayerDisciplineRecord } from "../../core/player-discipline.js";
+import { processMatchDiscipline, getPlayerDisciplineRecord, rebuildCareerDiscipline } from "../../core/player-discipline.js";
 import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
@@ -126,6 +126,12 @@ export const careerModule = {
         };
         const migrated = storage.save(savedCareer);
         if (migrated.ok) savedCareer = migrated.career;
+      }
+      if (savedCareer.disciplineVersion !== 1) {
+        const disciplineSeason = createSeasonEngine(savedCareer.competitionId, savedCareer.matchResults ?? []);
+        const rebuiltCareer = rebuildCareerDiscipline(savedCareer, disciplineSeason.getAvailableMatches());
+        const migratedDiscipline = storage.save(rebuiltCareer);
+        if (migratedDiscipline.ok) savedCareer = migratedDiscipline.career;
       }
       if (activeMarketCareerId !== savedCareer.id || !activeCareerMarket) {
         activeCareerMarket = createCareerMarket({
