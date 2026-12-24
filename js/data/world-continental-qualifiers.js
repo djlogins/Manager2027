@@ -417,7 +417,7 @@ export const concacafExcludedAssociations = Object.freeze([
 // classifique seus clubes conforme o sistema de seus campeonatos locais.
 // Não são fixados aqui vagas por posição, nem copas sem via específica confirmada.
 const CONMEBOL_LIBERTADORES_2027_REFERENCE = "https://cdn.conmebol.com/wp-content/uploads/2026/12/CL-PT-Manual-de-Clubes-2027-Version-Digital.pdf";
-const CONMEBOL_SUDAMERICANA_2027_REFERENCE = "https://cdn.conmebol.com/wp-content/uploads/2026/12/CS-PT-Manual-de-Clubes-2027-Version-Digital.pdf";
+const CONMEBOL_SUDAMERICANA_2027_REFERENCE = "https://cdn.conmebol.com/wp-content/uploads/2026/12/CS-ES-Manual-de-Clubes-2027-Version-Digital.pdf";
 const conmebolFirstDivisions = [
   ["argentina", "Primera División"],
   ["bolivia", "División Profesional"],
