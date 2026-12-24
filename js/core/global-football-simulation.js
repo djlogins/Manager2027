@@ -81,7 +81,8 @@ export function simulateGlobalFootball(career, {
 
       for (const match of dueMatches) {
         // O treinador nunca perde o controle de uma partida do próprio clube.
-        if (match.home === career.clubId || match.away === career.clubId) continue;
+        const managerIsDismissed = career.managerJourney?.dismissed === true || career.managerMorale?.dismissed === true;
+        if (!managerIsDismissed && (match.home === career.clubId || match.away === career.clubId)) continue;
 
         const homePlayers = getPlayers(match.home) ?? [];
         const awayPlayers = getPlayers(match.away) ?? [];
