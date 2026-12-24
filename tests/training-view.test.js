@@ -55,3 +55,16 @@ test("mostra seletor de intensidade e condição física atual",()=>{
  assert.match(html,/Condição física/);
  assert.match(html,/76%/);
 });
+
+
+test("mostra planos coletivos e qualidade da comissão técnica",()=>{
+ const {career,engine}=fixture([{id:"p1",name:"Atacante",position:"ATA",overall:65,potential:80,currentClubId:"club-a"}]);
+ career.playerDevelopment={collectivePlan:"physical",staffLevel:"advanced"};
+ const html=renderCareerTrainingPanel({career,engine});
+ assert.match(html,/data-collective-training-plan/);
+ assert.match(html,/value="physical" selected/);
+ assert.match(html,/data-coaching-staff-level/);
+ assert.match(html,/value="advanced" selected/);
+ assert.match(html,/Treinamento coletivo/);
+ assert.match(html,/Comissão técnica/);
+});
