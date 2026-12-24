@@ -105,7 +105,7 @@ export function createManagerJourney({ career, storage, clubs = [], hasRoster = 
       status: "pending",
       receivedAt: date ?? latest.currentDate ?? "2027-01-01"
     }));
-    const next = { ...state, offers: [...state.offers.filter(offer => offer.status === "pending"), ...offers].slice(-20) };
+    const next = { ...state, offers: [...state.offers.filter(offer => offer.status !== "pending"), ...offers].slice(-20) };
     const saved = persist({ managerJourney: next });
     return saved.ok ? { ...saved, offers } : saved;
   }
