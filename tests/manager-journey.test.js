@@ -46,8 +46,9 @@ test("reputação elevada libera propostas apenas de clubes da mesma competiçã
   for (let i = 0; i < 8; i++) x.journey().recordMatch({ matchId: "win-" + i, date: "2027-01-10", outcome: "win" });
   const offers = x.journey().consultOffers({ date: "2027-02-01" });
   assert.equal(offers.ok, true);
-  assert.equal(offers.offers.length, 1);
-  assert.equal(offers.offers[0].clubId, "bangu");
+  assert.equal(offers.offers.length, 2);
+  assert.deepEqual(offers.offers.map(item => item.clubId), ["bangu", "vasco"]);
+  assert.equal(offers.offers.every(item => item.competitionId === "carioca-2027"), true);
 });
 
 test("aceitar proposta muda o treinador e mantém o antigo clube sob IA", () => {
