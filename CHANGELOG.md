@@ -1,3 +1,16 @@
+## [0.80.0] — Mercado global inteligente
+
+### Adicionado
+- Clubes controlados pela IA passam a revisar necessidades de elenco e negociar mensalmente com outros clubes e agentes livres, respeitando profundidade do plantel, força por posição, orçamento de transferências e teto salarial.
+- Transferências entre clubes da IA atualizam vínculos, histórico e livros financeiros individuais persistidos na carreira.
+- Empréstimos de atletas excedentes podem atender carências de elenco; retornos são processados automaticamente na data de encerramento.
+- Clubes da IA podem apresentar propostas por jogadores do treinador; nenhuma transferência ocorre sem aceitação explícita.
+- Propostas, respostas e movimentações ficam registradas na carreira, com proteção contra processamento mensal duplicado.
+- Clubes sem elenco ou perfil financeiro cadastrado aguardam dados, sem criação artificial de atletas ou recursos.
+
+### Processo
+- Versão 0.80.0, cache do Service Worker v153 e testes sincronizados.
+
 ## [0.79.1] — Evolução global e condição física dos clubes da IA
 
 ### Corrigido

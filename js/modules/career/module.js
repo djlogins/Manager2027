@@ -9,6 +9,7 @@ import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
 import { processGlobalPlayerDevelopment } from "../../core/global-player-development.js";
+import { processGlobalMarket, respondToGlobalMarketOffer } from "../../core/global-market-ai.js";
 import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
@@ -121,12 +122,25 @@ export const careerModule = {
       const administration = processClubAdministration(development.career, {
         ...dates,
         clubs: clubCatalog,
-        getFinanceProfile: getClubFinanceProfile
+        getFinanceProfile: clubId => {
+          const profile = getClubFinanceProfile(clubId);
+          const liveFinance = development.career.globalMarketState?.clubFinances?.[clubId];
+          return profile && liveFinance
+            ? { ...profile, balance: liveFinance.balance, transferBudget: liveFinance.transferBudget }
+            : profile;
+        }
       });
       if (!administration.ok) return administration;
 
-      const simulationMarket = createPlayerMarketEngine([], administration.career.playerMarketState ?? playerMarketEngine.exportState());
-      const globalSimulation = simulateGlobalFootball(administration.career, {
+      const globalMarket = processGlobalMarket(administration.career, {
+        ...dates,
+        clubs: clubCatalog,
+        getFinanceProfile: getClubFinanceProfile
+      });
+      if (!globalMarket.ok) return globalMarket;
+
+      const simulationMarket = createPlayerMarketEngine([], globalMarket.career.playerMarketState ?? playerMarketEngine.exportState());
+      const globalSimulation = simulateGlobalFootball(globalMarket.career, {
         ...dates,
         competitionIds: competitions.map(competition => competition.id),
         getPlayers: clubId => simulationMarket.getSelectablePlayers(clubId),
@@ -148,6 +162,7 @@ export const careerModule = {
         ...globalDevelopment,
         worldDevelopmentSummary: globalDevelopment.summary,
         administrationSummary: administration.summary,
+        globalMarketSummary: globalMarket.summary,
         globalSimulationSummary: globalSimulation.summary
       };
     }
@@ -396,6 +411,8 @@ export const careerModule = {
             engine: activeMarketEngine,
             market: activeCareerMarket,
             transactions: activeCareerMarket?.getTransactions() ?? [],
+            offers: currentCareer.globalMarketState?.offers ?? [],
+            globalTransactions: currentCareer.globalMarketState?.transactions ?? [],
             getClubName: clubId => getClubById(clubId)?.name ?? clubId
           })
         : "";
@@ -1342,6 +1359,36 @@ root.addEventListener("submit", event => {
     });
 
     root.addEventListener("click", event => {
+      const globalOfferAction = event.target.closest("[data-global-market-offer]");
+      if (globalOfferAction) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const result = respondToGlobalMarketOffer(career, {
+          offerId: globalOfferAction.dataset.offerId,
+          decision: globalOfferAction.dataset.globalMarketOffer,
+          date: activeCareerTime?.getCurrentDate() ?? career.currentDate ?? new Date().toISOString().slice(0, 10)
+        });
+        if (!result.ok) {
+          const messages = {
+            "offer-not-pending": "Esta proposta já foi respondida ou não está mais disponível.",
+            "offer-expired": "O prazo desta proposta terminou.",
+            "offer-no-longer-valid": "O jogador não está mais disponível para esta negociação.",
+            "buyer-budget-changed": "O clube comprador não possui mais orçamento suficiente.",
+            "buyer-wage-budget-exceeded": "O clube comprador não consegue assumir a folha salarial deste atleta.",
+            "insufficient-transfer-budget": "O orçamento do seu clube não comporta o registro da negociação."
+          };
+          window.alert(messages[result.reason] ?? "Não foi possível responder à proposta.");
+          return;
+        }
+        const saved = storage.save(result.career);
+        if (!saved.ok) { window.alert("Não foi possível salvar sua decisão nesta carreira."); return; }
+        refreshCareerMarket(saved.career);
+        activeCareerFinance?.refreshCareer(saved.career);
+        gameState.setCareer(saved.career);
+        render(currentView);
+        window.alert(result.offer.status === "accepted" ? "Proposta aceita. A transferência foi registrada." : "Proposta recusada. O jogador permanece no seu clube.");
+        return;
+      }
       if (event.target.closest("[data-dismissed-open-inbox]")) { render("career-area-inbox"); return; }
       const inboxOpen = event.target.closest("[data-inbox-open]");
       if (inboxOpen && activeCareerInbox) {
