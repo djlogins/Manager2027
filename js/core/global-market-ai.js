@@ -161,7 +161,8 @@ export function processGlobalMarket(career, {
   state.transactions = Array.isArray(state.transactions) ? state.transactions : [];
   state.offers = Array.isArray(state.offers) ? state.offers : [];
   const summary = { monthsProcessed: 0, clubsProcessed: 0, clubsWaitingForData: 0, transfers: 0, loans: 0, freeAgentSignings: 0, loanReturns: 0, offersCreated: 0, transactions: [] };
-  const managerClubId = career.clubId;
+  const managerIsDismissed = career.managerJourney?.dismissed === true || career.managerMorale?.dismissed === true;
+  const managerClubId = managerIsDismissed ? null : career.clubId;
   const computerClubs = clubs.filter(club => club?.id && club.id !== managerClubId &&
     career.clubWorldState.clubs[club.id]?.management?.controlMode === "computer");
 

@@ -36,6 +36,7 @@ import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
 import { createCareerManagerMorale } from "../../core/career-manager-morale.js";
+import { createManagerJourney } from "../../core/manager-journey.js";
 import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, setCareerCollectiveTrainingPlan, setCareerStaffLevel, applyMatchFatigue } from "../../core/player-development.js";
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
@@ -115,7 +116,8 @@ export const careerModule = {
     }
 
     function processCareerWorldAdvancement(careerToProcess, dates) {
-      const development = processCareerDevelopment(careerToProcess, dates);
+      const managerIsDismissed = careerToProcess.managerJourney?.dismissed === true || careerToProcess.managerMorale?.dismissed === true;
+      const development = managerIsDismissed ? { ok: true, career: careerToProcess } : processCareerDevelopment(careerToProcess, dates);
       if (!development.ok) return development;
 
       // As políticas administrativas do mês orientam o treinamento dos clubes da IA.
@@ -427,6 +429,20 @@ export const careerModule = {
         : "";
       const inboxPanel = currentCareer && activeCareerInbox ? renderCareerInboxPanel({ inbox: activeCareerInbox, archived: view === "career-area-inbox-archived" }) : "";
       const managerMorale = currentCareer && activeManagerMorale ? activeManagerMorale.getProfile() : null;
+      const managerJourney = currentCareer ? createManagerJourney({ career: currentCareer, storage, clubs: clubCatalog, hasRoster: id => playerMarketEngine.hasRoster(id) }) : null;
+      const managerJourneyProfile = managerJourney?.getProfile() ?? null;
+      const managerJourneyPanel = view === "career-area-board" && currentCareer && managerJourneyProfile ? `
+        <section class="season-panel manager-career-profile">
+          <p class="eyebrow">CARREIRA DO TREINADOR</p>
+          <div class="manager-career-rating"><div><small>REPUTAÇÃO</small><strong>${managerJourneyProfile.reputation}/100</strong></div><span>${managerJourneyProfile.dismissed ? "SEM CLUBE" : escapeHtml(managerJourneyProfile.currentClubName)}</span></div>
+          <div class="overview-quick-grid"><article><small>JOGOS</small><strong>${managerJourneyProfile.matches}</strong></article><article><small>VITÓRIAS</small><strong>${managerJourneyProfile.wins}</strong></article><article><small>EMPATES</small><strong>${managerJourneyProfile.draws}</strong></article><article><small>DERROTAS</small><strong>${managerJourneyProfile.losses}</strong></article></div>
+          <p class="career-muted">Confiança da diretoria: ${managerJourneyProfile.boardConfidence}/100 • Torcida: ${managerJourneyProfile.supportersConfidence}/100 • Elenco: ${managerJourneyProfile.squadConfidence}/100</p>
+          ${managerJourneyProfile.dismissed ? `<p class="manager-career-alert">Seu vínculo foi encerrado. Consulte as oportunidades disponíveis para continuar sua trajetória.</p>` : `<p class="career-muted">Sua reputação cresce com bons resultados e influencia o interesse de outros clubes.</p>`}
+          <button type="button" class="primary-button" data-manager-consult-offers>${managerJourneyProfile.dismissed ? "Consultar clubes interessados" : "Consultar oportunidades"}</button>
+        </section>
+        <section class="season-panel"><p class="eyebrow">OBJETIVO DA TEMPORADA</p><strong>${escapeHtml(managerJourneyProfile.objectives?.[0]?.title ?? "Construir uma campanha competitiva")}</strong><p class="career-muted">${escapeHtml(managerJourneyProfile.objectives?.[0]?.description ?? "Conquistar resultados consistentes e manter a confiança da diretoria.")}</p><small class="career-muted">Status: ${escapeHtml(managerJourneyProfile.objectives?.[0]?.status ?? "active")}</small></section>
+        <section class="season-panel"><p class="eyebrow">HISTÓRICO PROFISSIONAL</p><div class="manager-career-history">${managerJourneyProfile.history.slice().reverse().map(item => `<article><strong>${escapeHtml(item.clubName)}</strong><span>${escapeHtml(item.startedAt)}${item.endedAt ? ` — ${escapeHtml(item.endedAt)}` : " — Atual"}</span><small>${escapeHtml(item.reason ?? "Passagem pelo clube")}</small></article>`).join("")}</div></section>
+        <section class="season-panel"><p class="eyebrow">PROPOSTAS DE TRABALHO</p>${managerJourneyProfile.offers.filter(item => item.status === "pending").length ? managerJourneyProfile.offers.filter(item => item.status === "pending").map(item => `<article class="manager-career-offer"><div><strong>${escapeHtml(item.clubName)}</strong><small>Proposta para assumir o comando • ${escapeHtml(getCompetitionById(item.competitionId)?.shortName ?? "Competição")}</small></div><div><button type="button" class="primary-button" data-manager-offer="accepted" data-manager-offer-id="${escapeHtml(item.id)}">Aceitar</button><button type="button" class="secondary-button" data-manager-offer="rejected" data-manager-offer-id="${escapeHtml(item.id)}">Recusar</button></div></article>`).join("") : `<p class="career-muted">Nenhuma proposta pendente.</p>`}</section>` : "";
       const financeSummary = currentCareer && activeCareerFinance ? activeCareerFinance.getSummary() : null;
       const squadAreaMenu = `
         <section class="career-menu-grid squad-subarea-grid" aria-label="Áreas do Meu Elenco">
@@ -596,7 +612,7 @@ export const careerModule = {
               <button class="career-menu-card" type="button" data-route="career-area-scouting"><span>⌕</span><strong>OBSERVAÇÃO E OLHEIROS</strong><small>Busca e avaliação de jogadores</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-youth"><span>★</span><strong>CATEGORIAS DE BASE</strong><small>Sub-20, Sub-17 e jovens talentos</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-club"><span>🏟</span><strong>CLUBE</strong><small>Estádio, torcida e estrutura</small></button>
-              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♛</span><strong>DIRETORIA</strong><small>Metas, cobranças e confiança</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-board"><span>♛</span><strong>CARREIRA DO TREINADOR</strong><small>Reputação, confiança, propostas e histórico profissional</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-inbox"><span>✉</span><strong>CENTRAL DE MENSAGENS</strong><small>Notícias, propostas e comunicados</small></button>
             </section>
             <section class="career-settings-entry" aria-label="Configurações da carreira">
@@ -612,6 +628,7 @@ export const careerModule = {
               </div>
               ${view === "career-area-market" ? marketPanel : ""}
               ${view === "career-area-finance" ? financePanel : ""}
+              ${view === "career-area-board" ? managerJourneyPanel : ""}
               ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
@@ -620,7 +637,7 @@ export const careerModule = {
               ${view === "career-area-squad-contracts" ? contractsPanel : ""}
                ${view === "career-area-squad-training" ? trainingPanel : ""}\n              ${view === "career-area-inbox" || view === "career-area-inbox-archived" ? inboxPanel : ""}
               ${squadAreaPlaceholders[view] && view !== "career-area-squad-training" ? `<section class="season-panel squad-subarea-panel"><p class="eyebrow">MEU ELENCO</p><h3>${squadAreaPlaceholders[view][0]}</h3><p class="career-muted">${squadAreaPlaceholders[view][1]}</p><p class="career-muted">Esta opção já possui uma tela própria na navegação; seus recursos serão implementados em uma próxima etapa.</p></section>` : ""}
-              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
+              ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
           `)}
         ` : `
@@ -1251,7 +1268,11 @@ root.addEventListener("submit", event => {
         });
         if (managerMoraleResult && !managerMoraleResult.ok) throw new Error("Não foi possível atualizar a confiança da diretoria e da torcida.");
         if (managerMoraleResult?.career) career = managerMoraleResult.career;
+        const managerJourneyResult = createManagerJourney({ career, storage, clubs: clubCatalog, hasRoster: id => playerMarketEngine.hasRoster(id) }).recordMatch({ matchId, date: savedResult.date ?? postMatchFlow.match.date, outcome: managerOutcome });
+        if (managerJourneyResult?.career) career = managerJourneyResult.career;
         if (managerMoraleResult?.dismissed) {
+          const journeyDismissal = createManagerJourney({ career, storage, clubs: clubCatalog, hasRoster: id => playerMarketEngine.hasRoster(id) }).setDismissed({ date: savedResult.date ?? postMatchFlow.match.date });
+          if (journeyDismissal?.career) career = journeyDismissal.career;
           const dismissalMessage = activeCareerInbox?.addMessage({
             id: "manager-dismissal-" + matchId,
             date: savedResult.date ?? postMatchFlow.match.date,
@@ -1359,6 +1380,39 @@ root.addEventListener("submit", event => {
     });
 
     root.addEventListener("click", event => {
+      const consultManagerOffers = event.target.closest("[data-manager-consult-offers]");
+      if (consultManagerOffers) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const journey = createManagerJourney({ career, storage, clubs: clubCatalog, hasRoster: id => playerMarketEngine.hasRoster(id) });
+        const result = journey.consultOffers({ date: activeCareerTime?.getCurrentDate() ?? career.currentDate });
+        if (!result.ok) { window.alert(result.reason === "reputation-too-low" ? "Sua reputação ainda não atraiu propostas. Continue trabalhando e conquistando resultados." : "Não foi possível consultar oportunidades neste momento."); return; }
+        gameState.setCareer(result.career);
+        render(currentView);
+        window.alert(result.offers.length ? `${result.offers.length} clube(s) demonstraram interesse. Confira as propostas na tela.` : "Nenhum clube apresentou proposta neste momento.");
+        return;
+      }
+      const managerOfferAction = event.target.closest("[data-manager-offer]");
+      if (managerOfferAction) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const journey = createManagerJourney({ career, storage, clubs: clubCatalog, hasRoster: id => playerMarketEngine.hasRoster(id) });
+        const result = journey.respondToOffer({ offerId: managerOfferAction.dataset.managerOfferId, decision: managerOfferAction.dataset.managerOffer, date: activeCareerTime?.getCurrentDate() ?? career.currentDate });
+        if (!result.ok) { window.alert("Esta proposta não está mais disponível. Atualize a tela e tente novamente."); return; }
+        if (managerOfferAction.dataset.managerOffer === "accepted") {
+          const movedCareer = { ...result.career, clubFinanceState: createClubFinance(getClubFinanceProfile(result.career.clubId) ?? { clubId: result.career.clubId }).exportState() };
+          const saved = storage.save(movedCareer);
+          if (!saved.ok) { window.alert("Não foi possível salvar a mudança de clube."); return; }
+          activeCareerMarket = null; activeMarketEngine = null; activeMarketCareerId = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null;
+          const activated = activateCareerWorld(saved.career);
+          if (!activated) { window.alert("A mudança foi registrada, mas não foi possível atualizar todos os departamentos. Reabra a carreira para sincronizar."); return; }
+          refreshCareerMarket(activated);
+          gameState.setCareer(activated);
+          window.alert(`Você agora é o treinador do ${getClubById(activated.clubId)?.name ?? "novo clube"}. Seu antigo clube continuará sob gestão da IA.`);
+        } else { gameState.setCareer(result.career); window.alert("Proposta recusada."); }
+        render(currentView);
+        return;
+      }
       const globalOfferAction = event.target.closest("[data-global-market-offer]");
       if (globalOfferAction) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;

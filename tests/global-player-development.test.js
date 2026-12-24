@@ -190,3 +190,13 @@ test("não aplica duas vezes o desgaste de uma partida global já processada", (
   assert.equal(second.summary.matchesProcessed, 0);
   assert.deepEqual(second.career.playerMarketState, first.career.playerMarketState);
 });
+
+test("elenco do antigo clube passa a evoluir sob gestão da IA após demissão", () => {
+  const career = makeCareer();
+  career.managerJourney = { dismissed: true };
+  career.clubWorldState.managerClubId = null;
+  career.clubWorldState.clubs["manager-club"].management.controlMode = "computer";
+  const result = processGlobalPlayerDevelopment(career, { fromDate: "2027-01-01", toDate: "2027-01-08" });
+  assert.equal(result.ok, true);
+  assert.ok(recordFor(result.career, "manager-player").player.attributes);
+});

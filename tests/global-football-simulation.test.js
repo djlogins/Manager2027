@@ -109,3 +109,27 @@ test("rejeita intervalo de datas inválido sem alterar a carreira", () => {
   assert.equal(result.reason, "invalid-global-simulation-context");
   assert.equal(career.globalFootballState, undefined);
 });
+
+
+test("clube do treinador passa a ser simulado pela IA depois da demissão", () => {
+  const engine = createSeasonEngine("carioca-2027");
+  const firstDate = engine.getAvailableMatches()[0].date;
+  const dayMatches = engine.getAvailableMatches().filter(match => match.date === firstDate);
+  const career = {
+    id: "career-global-dismissed",
+    clubId: "vasco",
+    competitionId: "carioca-2027",
+    matchResults: [],
+    managerJourney: { dismissed: true }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: firstDate,
+    toDate: firstDate,
+    competitionIds: ["carioca-2027"],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, dayMatches.length);
+  assert.ok(result.summary.results.some(item => item.home === "vasco" || item.away === "vasco"));
+});

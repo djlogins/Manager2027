@@ -300,3 +300,19 @@ test("mercado global encontra necessidades reais nos elencos cadastrados do Cari
   assert.ok(result.summary.transfers + result.summary.freeAgentSignings + result.summary.loans + result.summary.offersCreated > 0);
   assert.ok(result.career.globalMarketState.processedMonths.includes("2027-01"));
 });
+
+
+test("antigo clube do treinador demitido entra na gestão do mercado da IA", () => {
+  const career = makeWorld();
+  career.managerJourney = { dismissed: true };
+  career.clubWorldState.clubs.manager.management.controlMode = "computer";
+  const result = processGlobalMarket(career, {
+    fromDate: "2027-01-01",
+    toDate: "2027-01-02",
+    clubs,
+    getFinanceProfile
+  });
+  assert.equal(result.ok, true);
+  assert.ok(result.summary.clubsWaitingForData >= 1);
+  assert.equal(result.career.clubWorldState.clubs.manager.management.controlMode, "computer");
+});
