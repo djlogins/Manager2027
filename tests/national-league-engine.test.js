@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createNationalLeagueEngine } from "../js/core/national-league-engine.js";
-import { brasileiraoSerieA2027Clubs, getBrazilianNationalCompetition } from "../js/data/brazilian-national-competitions.js";
+import { brasileiraoSerieA2027Clubs, brazilianNationalCompetitions, getBrazilianNationalCompetition } from "../js/data/brazilian-national-competitions.js";
 import { brazilianStateChampionships } from "../js/data/brazilian-state-competitions.js";
 import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 
@@ -143,5 +143,30 @@ test("as 27 primeiras divisões estaduais aparecem no Brasil; somente Carioca e 
   }
   for (const tier of ["b", "c", "d"]) {
     assert.equal(catalog.find(item => item.id === `brasileirao-serie-${tier}-2027`)?.status, "planned");
+  }
+});
+
+
+test("competições regionais brasileiras 2027 usam janela CBF e identificam projeções de 2026", () => {
+  const ids = ["copa-do-nordeste-2027","copa-sul-sudeste-2027","copa-norte-2027","copa-centro-oeste-2027","copa-verde-2027"];
+  for (const id of ids) {
+    const competition = getBrazilianNationalCompetition(id);
+    assert.ok(competition, id);
+    assert.equal(competition.status, "planned");
+    assert.equal(competition.startDate, "2027-03-24");
+    assert.equal(competition.endDate, "2027-06-13");
+    assert.equal(competition.season, 2027);
+    assert.equal(competition.projectedFormat.referenceSeason, 2026);
+  }
+  assert.equal(getBrazilianNationalCompetition("copa-do-nordeste-2027").participantCount, 20);
+  assert.equal(getBrazilianNationalCompetition("copa-sul-sudeste-2027").participantCount, 12);
+  assert.equal(getBrazilianNationalCompetition("copa-verde-2027").participantCount, 2);
+  assert.equal(new Set(brazilianNationalCompetitions.map(item => item.id)).size, brazilianNationalCompetitions.length);
+});
+
+test("cinco competições regionais aparecem no seletor do Brasil sem serem liberadas para jogar", () => {
+  const catalog = getCompetitionsForCountry("brazil");
+  for (const id of ["copa-do-nordeste-2027","copa-sul-sudeste-2027","copa-norte-2027","copa-centro-oeste-2027","copa-verde-2027"]) {
+    assert.equal(catalog.find(item => item.id === id)?.status, "planned", id);
   }
 });
