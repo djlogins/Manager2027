@@ -93,6 +93,7 @@ function roundRobinDouble(clubIds, startDate, seasonYear = 2027) {
   return rounds;
 }
 export function buildCompetitionProgress({ competitionId, seasonYear = 2027, firstPhaseFixtures, overallStandings, groupStandings = {}, results = [], finalFormat = null }) {
+  const seasonId = id => String(id).replaceAll("2027", String(seasonYear));
   const makeFixture = (id, phase, round, home, away, date, leg = 1) =>
     fixture(id, phase, round, home, away, date, leg, seasonYear);
   const resultById=resultMap(results);
@@ -159,16 +160,16 @@ export function buildCompetitionProgress({ competitionId, seasonYear = 2027, fir
     addPhase("quarterfinals","Quartas de final",qf,{state:phaseState(qf,resultById,()=>qfW.every(Boolean))});
     if(qfW.every(Boolean)){
       const byId=Object.fromEntries(qf.map((m,i)=>[m.id,qfW[i]]));
-      const semi=[["G",byId["carioca-2027-qf-C"].winner,byId["carioca-2027-qf-E"].winner],["H",byId["carioca-2027-qf-D"].winner,byId["carioca-2027-qf-F"].winner]].flatMap(([key,h,a],i)=>[
+      const semi=[["G",byId[seasonId("carioca-2027-qf-C")].winner,byId[seasonId("carioca-2027-qf-E")].winner],["H",byId[seasonId("carioca-2027-qf-D")].winner,byId[seasonId("carioca-2027-qf-F")].winner]].flatMap(([key,h,a],i)=>[
         makeFixture(`carioca-2027-semi-${key}-1`,"semifinal",1,a,h,addDays(baseDate,5)),
         makeFixture(`carioca-2027-semi-${key}-2`,"semifinal",2,h,a,addDays(baseDate,9),2)
       ]);
-      const rio=[["J",byId["carioca-2027-qf-C"].loser,byId["carioca-2027-qf-E"].loser],["K",byId["carioca-2027-qf-D"].loser,byId["carioca-2027-qf-F"].loser]].flatMap(([key,h,a])=>[
+      const rio=[["J",byId[seasonId("carioca-2027-qf-C")].loser,byId[seasonId("carioca-2027-qf-E")].loser],["K",byId[seasonId("carioca-2027-qf-D")].loser,byId[seasonId("carioca-2027-qf-F")].loser]].flatMap(([key,h,a])=>[
         makeFixture(`carioca-2027-rio-${key}-1`,"taca-rio",1,a,h,addDays(baseDate,5)),
         makeFixture(`carioca-2027-rio-${key}-2`,"taca-rio",2,h,a,addDays(baseDate,9),2)
       ]);
-      cariocaSemiWinners=["G","H"].map(key=>twoLegWinner(semi.find(m=>m.id===`carioca-2027-semi-${key}-1`),semi.find(m=>m.id===`carioca-2027-semi-${key}-2`),resultById));
-      rioSemiWinners=["J","K"].map(key=>twoLegWinner(rio.find(m=>m.id===`carioca-2027-rio-${key}-1`),rio.find(m=>m.id===`carioca-2027-rio-${key}-2`),resultById));
+      cariocaSemiWinners=["G","H"].map(key=>twoLegWinner(semi.find(m=>m.id===seasonId(`carioca-2027-semi-${key}-1`)),semi.find(m=>m.id===seasonId(`carioca-2027-semi-${key}-2`)),resultById));
+      rioSemiWinners=["J","K"].map(key=>twoLegWinner(rio.find(m=>m.id===seasonId(`carioca-2027-rio-${key}-1`)),rio.find(m=>m.id===seasonId(`carioca-2027-rio-${key}-2`)),resultById));
       addPhase("semifinals","Semifinais do Carioca",semi,{state:phaseState(semi,resultById,()=>cariocaSemiWinners.every(Boolean))});
       addPhase("taca-rio-semifinals","Semifinais da Taça Rio",rio,{state:phaseState(rio,resultById,()=>rioSemiWinners.every(Boolean))});
       if(cariocaSemiWinners.every(Boolean)){
