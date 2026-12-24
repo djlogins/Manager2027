@@ -405,6 +405,7 @@ export const careerModule = {
             engine: activeMarketEngine,
             market: activeCareerMarket,
             transactions: activeCareerMarket?.getTransactions() ?? [],
+            offers: currentCareer.globalMarketState?.offers ?? [],
             getClubName: clubId => getClubById(clubId)?.name ?? clubId
           })
         : "";
@@ -1351,6 +1352,36 @@ root.addEventListener("submit", event => {
     });
 
     root.addEventListener("click", event => {
+      const globalOfferAction = event.target.closest("[data-global-market-offer]");
+      if (globalOfferAction) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const result = respondToGlobalMarketOffer(career, {
+          offerId: globalOfferAction.dataset.offerId,
+          decision: globalOfferAction.dataset.globalMarketOffer,
+          date: activeCareerTime?.getCurrentDate() ?? career.currentDate ?? new Date().toISOString().slice(0, 10)
+        });
+        if (!result.ok) {
+          const messages = {
+            "offer-not-pending": "Esta proposta já foi respondida ou não está mais disponível.",
+            "offer-expired": "O prazo desta proposta terminou.",
+            "offer-no-longer-valid": "O jogador não está mais disponível para esta negociação.",
+            "buyer-budget-changed": "O clube comprador não possui mais orçamento suficiente.",
+            "buyer-wage-budget-exceeded": "O clube comprador não consegue assumir a folha salarial deste atleta.",
+            "insufficient-transfer-budget": "O orçamento do seu clube não comporta o registro da negociação."
+          };
+          window.alert(messages[result.reason] ?? "Não foi possível responder à proposta.");
+          return;
+        }
+        const saved = storage.save(result.career);
+        if (!saved.ok) { window.alert("Não foi possível salvar sua decisão nesta carreira."); return; }
+        refreshCareerMarket(saved.career);
+        activeCareerFinance?.refreshCareer(saved.career);
+        gameState.setCareer(saved.career);
+        render(currentView);
+        window.alert(result.offer.status === "accepted" ? "Proposta aceita. A transferência foi registrada." : "Proposta recusada. O jogador permanece no seu clube.");
+        return;
+      }
       if (event.target.closest("[data-dismissed-open-inbox]")) { render("career-area-inbox"); return; }
       const inboxOpen = event.target.closest("[data-inbox-open]");
       if (inboxOpen && activeCareerInbox) {
