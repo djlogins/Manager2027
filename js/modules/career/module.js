@@ -1751,7 +1751,14 @@ root.addEventListener("submit", event => {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const match = career ? createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId) : null;
         if (!match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para simulação hoje."); return; }
-        if (!requireRelatedRosterForMatch(career, matchId)) return;
+        const related = requireRelatedRosterForMatch(career, matchId);
+        if (!related) return;
+        const savedPreparation = career.matchPreparations?.[matchId];
+        if (savedPreparation && !validateMatchPreparation(savedPreparation, related.availablePlayers).ok) {
+          window.alert("A escalação salva não corresponde mais aos relacionados disponíveis. Revise os titulares antes de simular.");
+          render("career-match");
+          return;
+        }
         const unavailable = getMatchUnavailableStarters(career, matchId);
         if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         const dialog = document.createElement("div");
@@ -1915,6 +1922,11 @@ root.addEventListener("submit", event => {
         const homeTeamStrength = calculateTeamStrength(match.home, matchMarket);
         const awayTeamStrength = calculateTeamStrength(match.away, matchMarket);
         const savedPreparation = career.matchPreparations?.[matchId] ?? (managedPlayers ? createMatchPreparation({ players: managedPlayers }) : null);
+        if (managedPlayers && !validateMatchPreparation(savedPreparation, managedPlayers).ok) {
+          window.alert("A escalação salva não corresponde mais aos relacionados disponíveis. Revise os titulares antes de simular.");
+          render("career-match");
+          return;
+        }
         const homePreparation = match.home === career.clubId ? savedPreparation : null;
         const awayPreparation = match.away === career.clubId ? savedPreparation : null;
         const homePlayers = match.home === career.clubId && managedPlayers ? managedPlayers : activeMarketEngine.getSelectablePlayers(match.home);
