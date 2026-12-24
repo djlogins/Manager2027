@@ -140,5 +140,6 @@ test("clube do treinador demitido passa a receber decisões administrativas da I
     getFinanceProfile: id => profiles[id] ?? null
   });
   assert.equal(result.ok, true);
-  assert.equal(result.career.clubWorldState.clubs.vasco.management.automationStatus, "active");
+  assert.equal(result.career.clubWorldState.clubs.vasco.management.automationStatus, "awaiting-data");
+  assert.equal(result.career.clubWorldState.clubs.vasco.administration.waitingReason, "finance-data-pending");
 });
