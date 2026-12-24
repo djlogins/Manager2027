@@ -26,6 +26,7 @@ import { renderLiveMatchScreen, mountLiveMatchView } from "./match-live-view.js"
 import { createMatchPreparation, validateMatchPreparation, swapMatchPreparationPlayers } from "../../core/match-preparation.js";
 import { getCareerMatchPreparation, saveCareerMatchPreparation } from "../../core/match-preparation-persistence.js";
 import { getCareerPlayerAvailability, getUnavailableStartingPlayers, getAvailableMatchPlayers } from "../../core/match-availability.js";
+import { processMatchDiscipline } from "../../core/player-discipline.js";
 import { renderPostMatchScreen } from "./post-match-view.js";
 import { renderClubCrest } from "../../ui/club-crest.js";
 import { createCareerInbox } from "../../core/career-inbox.js";
@@ -1025,7 +1026,10 @@ root.addEventListener("submit", event => {
       if (!saved.ok) return { ok: false, reason: saved.reason };
       const careerSnapshot = { ...career, playerMarketState: careerWorldSnapshot() };
       const fatiguedCareer = applyMatchFatigue(careerSnapshot, simulated.simulation.playerRatings ?? [], matchId);
-      const updated = { ...fatiguedCareer, matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
+      const roundMatches = activeSeason.getAvailableMatches().filter(item => item.phase === match.phase && String(item.round ?? "") === String(match.round ?? ""));
+      const roundComplete = roundMatches.length > 0 && roundMatches.every(item => saved.results.some(savedResult => savedResult.matchId === item.id));
+      const disciplinedCareer = processMatchDiscipline(fatiguedCareer, match, saved.result, { roundComplete });
+      const updated = { ...disciplinedCareer, matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
       const persisted = storage.save(updated);
       if (!persisted.ok) return { ok: false, reason: "storage-unavailable" };
       activeCareerFinance?.refreshCareer(persisted.career);
