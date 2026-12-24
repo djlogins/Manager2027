@@ -15,8 +15,8 @@ test("a interface impede pular partida programada para a data atual", () => {
 });
 
 test("calendário da Visão Geral considera somente partidas do clube comandado", () => {
-  const clubMatchFilter = "match.home === latest.clubId || match.away === latest.clubId";
-  assert.equal(source.split(clubMatchFilter).length - 1, 2);
+  assert.equal(source.split("getCareerSchedule(latest)").length - 1, 2);
+  assert.ok(source.includes("match.home === career.clubId || match.away === career.clubId"));
   assert.match(source, /getNextMatch\(\)/);
   assert.match(source, /upcomingAgenda/);
 });
