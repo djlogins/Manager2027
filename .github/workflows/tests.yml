@@ -11,6 +11,7 @@ on:
       - etapa-11-sistema-atributos
       - etapa-12-sistema-disciplinar
       - etapa-14-estrutura-universal-clubes
+      - etapa-15-ia-administrativa-clubes
   pull_request:
   workflow_dispatch:
 permissions:
