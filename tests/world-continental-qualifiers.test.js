@@ -71,3 +71,31 @@ test("caminhos AFC não liberam competições jogáveis nem alteram as carreiras
     assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId), []);
   }
 });
+
+
+test("bloco UEFA cobre as associações elegíveis sem inventar liga para Liechtenstein ou Rússia", async () => {
+  const { uefaExcludedAssociations, uefaLeagueExcludedAssociations } = await import("../js/data/world-continental-qualifiers.js");
+  const uefaIds = new Set(fifaAssociations.filter(item => item.confederation === "UEFA").map(item => item.id));
+  const uefa = getContinentalPathwaysByConfederation("UEFA");
+  const leagues = uefa.filter(item => item.type === "league");
+  const cups = uefa.filter(item => item.type === "cup");
+  assert.equal(uefaIds.size, 55);
+  assert.equal(leagues.length, 53);
+  assert.equal(cups.length, 54);
+  assert.equal(new Set(uefa.map(item => item.id)).size, uefa.length);
+  assert.deepEqual([...new Set(leagues.map(item => item.associationId))].sort(),
+    [...uefaIds].filter(id => !["russia", "liechtenstein"].includes(id)).sort());
+  assert.deepEqual([...new Set(cups.map(item => item.associationId))].sort(),
+    [...uefaIds].filter(id => id !== "russia").sort());
+  assert.deepEqual(uefaLeagueExcludedAssociations, ["russia", "liechtenstein"]);
+  assert.deepEqual(uefaExcludedAssociations.map(item => item.associationId).sort(), ["liechtenstein", "russia"]);
+  assert.ok(uefa.every(item => item.status === "planned" && item.source && item.reference));
+  assert.ok(leagues.every(item => item.qualificationPath === "league-positions"));
+  assert.ok(cups.every(item => item.qualificationPath === "cup-winner"));
+});
+
+test("todas as competições UEFA permanecem indisponíveis para iniciar carreira", () => {
+  for (const item of getContinentalPathwaysByConfederation("UEFA")) {
+    assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId), []);
+  }
+});
