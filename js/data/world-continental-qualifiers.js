@@ -29,7 +29,7 @@ const cafFirstDivisions = [
   ["ghana", "Ghana Premier League"],
   ["guinea", "Guinée Championnat National"],
   ["guinea-bissau", "Campeonato Nacional"],
-  ["ivory-coast", "Ligue 1"],
+  ["cote-divoire", "Ligue 1"],
   ["kenya", "Kenyan Premier League"],
   ["lesotho", "Lesotho Premier League"],
   ["liberia", "Liberian First Division"],
