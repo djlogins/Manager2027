@@ -169,7 +169,7 @@ const afcCupPathways = [
   })
 ];
 export const afcExcludedAssociations = Object.freeze([
-  Object.freeze({ associationId: "pakistan", reason: "Sem liga nacional de primeira divisão estável desde 2018/19; não há competição doméstica atual confirmada para sustentar uma rota esportiva.", source: "https://www.dawn.com/news/2049634" }),
+  Object.freeze({ associationId: "pakistan", reason: "Sem liga nacional de primeira divisão estável desde 2018/19; não há competição doméstica atual confirmada para sustentar uma rota esportiva.", source: "https://www.dawn.com/news/2049756/pff-chief-confirms-identification-of-preferred-bidder-for-new-league" }),
   Object.freeze({ associationId: "palestine", reason: "As ligas profissionais seguem suspensas; o retorno anunciado em 2026 foi uma copa de retomada, sem temporada de primeira divisão confirmada nem rota AFC identificada.", source: "https://www.aljazeera.com/sports/2026/8/10/palestinian-club-football-to-restart-in-september-after-war-suspension" }),
   Object.freeze({ associationId: "yemen", reason: "A liga 2025/26 foi interrompida e permanece suspensa; não há retomada confirmada que permita registrar uma rota doméstica ativa para 2027/28.", source: "https://en.wikipedia.org/wiki/2025%E2%80%9326_Yemeni_League" })
 ]);
