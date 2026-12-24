@@ -1,3 +1,16 @@
+## [0.87.0] — 2026-12-24
+
+### Adicionado
+- Catálogo mundial das 211 associações filiadas à FIFA, com códigos FIFA, identificadores estáveis, bandeiras e confederação.
+- Organização dos países pelas seis confederações oficiais: CAF, Concacaf, CONMEBOL, AFC, UEFA e OFC.
+- Seleção de países na criação de carreira passa a usar a filiação oficial; Austrália segue na AFC, mesmo geograficamente localizada na Oceania.
+- Países sem competições jogáveis continuam visíveis no catálogo, mas não liberam criação de carreira até que suas competições sejam implementadas.
+- Preservados os identificadores e as competições já cadastradas para os países existentes.
+
+### Processo
+- Versão 0.87.0 e cache do Service Worker v162.
+- Testes para total de associações, distribuição por confederação, códigos únicos e filiações especiais.
+
 ## [0.86.0] — 2026-12-24
 
 ### Adicionado
