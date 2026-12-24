@@ -110,8 +110,9 @@ export function processGlobalPlayerDevelopment(career, {
     matchesByDate.set(match.date, list);
   }
 
+  const managerIsDismissed = career.managerJourney?.dismissed === true || career.managerMorale?.dismissed === true;
   const getAIRecords = () => market.players.filter(record => {
-    if (!record?.player || !record.currentClubId || record.currentClubId === career.clubId) return false;
+    if (!record?.player || !record.currentClubId || (!managerIsDismissed && record.currentClubId === career.clubId)) return false;
     return career.clubWorldState.clubs[record.currentClubId]?.management?.controlMode === "computer";
   });
 
