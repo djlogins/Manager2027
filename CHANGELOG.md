@@ -1,3 +1,15 @@
+## [0.75.0] — Comissão técnica e treinamento coletivo
+
+### Adicionado
+- Centro de Treinamento agora permite escolher um plano coletivo: equilibrado, ofensivo, defensivo, posse de bola ou físico.
+- O plano coletivo desenvolve atributos relacionados ao estilo escolhido para os jogadores de linha e exercícios adequados à posição dos goleiros.
+- Qualidade geral da comissão técnica pode ser definida em três níveis e influencia o aproveitamento da evolução semanal.
+- Os novos ajustes são salvos na carreira e complementam os focos e intensidades individuais já existentes.
+- O nível da comissão representa nesta etapa uma qualidade técnica abstrata; contratação, salários e profissionais individuais ficam para uma evolução futura.
+
+### Processo
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
 ## [0.74.0] — Sistema disciplinar: cartões e suspensões automáticas
 
 ### Adicionado
