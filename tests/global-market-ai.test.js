@@ -221,3 +221,38 @@ test("um clube da IA mantém apenas uma proposta pendente por vez", () => {
   assert.equal(second.summary.offersCreated, 0);
   assert.equal(second.career.globalMarketState.offers.filter(item => item.status === "pending" && item.fromClubId === "buyer").length, 1);
 });
+
+
+test("venda manual sem taxa encerra o custo salarial do clube da IA", () => {
+  const career = makeWorld({
+    buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 }),
+    sellerPlayers: makePlayers("seller", { goalkeeper: 2, defense: 8, midfield: 7, attack: 5 })
+  });
+  const initialized = processGlobalMarket(career, { fromDate: "2027-01-01", toDate: "2027-01-02", clubs, getFinanceProfile });
+  const market = createPlayerMarketEngine([], initialized.career.playerMarketState);
+  const sold = market.getPlayer("seller-0");
+  market.registerTransfer("seller-0", "manager", { date: "2027-01-03" });
+  const afterManualSale = {
+    ...initialized.career,
+    playerMarketState: market.exportState(),
+    marketTransactions: [{
+      id: "2027-01-03-1",
+      type: "transfer",
+      playerId: "seller-0",
+      playerName: sold.name,
+      fromClubId: "seller",
+      toClubId: "manager",
+      date: "2027-01-03",
+      fee: 0
+    }]
+  };
+  const synced = processGlobalMarket(afterManualSale, {
+    fromDate: "2027-01-02",
+    toDate: "2027-01-03",
+    clubs,
+    getFinanceProfile
+  });
+  assert.equal(synced.ok, true);
+  assert.equal(synced.career.globalMarketState.clubFinances.seller.contracts["seller-0"], undefined);
+  assert.equal(synced.career.globalMarketState.lastSyncedManagerTransactionCount, 1);
+});
