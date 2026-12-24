@@ -72,10 +72,12 @@ function normalizeEvent(input) {
 }
 
 function compareEvents(a, b) {
-  return a.date.localeCompare(b.date) ||
-    (a.type === "match" ? -1 : b.type === "match" ? 1 : 0) ||
-    String(a.competitionName ?? a.title).localeCompare(String(b.competitionName ?? b.title), "pt-BR") ||
-    a.id.localeCompare(b.id);
+  const dateOrder = a.date.localeCompare(b.date);
+  if (dateOrder) return dateOrder;
+  const typeOrder = Number(a.type !== "match") - Number(b.type !== "match");
+  if (typeOrder) return typeOrder;
+  const nameOrder = String(a.competitionName ?? a.title).localeCompare(String(b.competitionName ?? b.title), "pt-BR");
+  return nameOrder || a.id.localeCompare(b.id);
 }
 
 export function createGlobalCalendar({ careerId, currentDate, seasons = [], events = [] } = {}) {
