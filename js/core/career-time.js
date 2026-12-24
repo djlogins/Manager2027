@@ -70,10 +70,10 @@ export function createCareerTime({ career, storage, getMatches = () => [], getCa
     return Array.isArray(matches) ? matches : [];
   }
 
-  function getEventsForDate(date, matches = getMatchesSafely()) {
+  function getEventsForDate(date, matches = getMatchesSafely(), careerOverride = null) {
     let calendarEvents = [];
     try {
-      const supplied = getCalendarEvents(date);
+      const supplied = getCalendarEvents(date, careerOverride);
       calendarEvents = Array.isArray(supplied) ? supplied : [];
     } catch {
       calendarEvents = [];
@@ -133,12 +133,21 @@ export function createCareerTime({ career, storage, getMatches = () => [], getCa
     const saved = readCareer();
     const progressed = applyAdvancement(saved, fromDate, nextMatch.date);
     if (!progressed.ok) return { ok: false, reason: progressed.reason, preview };
+    const updatedSummaries = summaries.map(summary => {
+      const events = getEventsForDate(summary.date, matches, progressed.career);
+      return {
+        ...summary,
+        events: events.map(event => ({ ...event })),
+        eventCount: events.length,
+        matchCount: events.filter(event => event.type === "match").length
+      };
+    });
     const base = progressed.career;
-    const updated = { ...base, currentDate: nextMatch.date, season: Number(nextMatch.date.slice(0, 4)), lastAdvancedDate: nextMatch.date, dayHistory: [...(Array.isArray(base.dayHistory) ? base.dayHistory : []), ...summaries], updatedAt: new Date().toISOString() };
+    const updated = { ...base, currentDate: nextMatch.date, season: Number(nextMatch.date.slice(0, 4)), lastAdvancedDate: nextMatch.date, dayHistory: [...(Array.isArray(base.dayHistory) ? base.dayHistory : []), ...updatedSummaries], updatedAt: new Date().toISOString() };
     const result = storage.save(updated);
     if (!result.ok) return { ok: false, reason: "storage-unavailable", preview };
     currentCareer = result.career;
-    return { ok: true, career: result.career, summaries, daysAdvanced: summaries.length, match: { ...nextMatch } };
+    return { ok: true, career: result.career, summaries: updatedSummaries, daysAdvanced: updatedSummaries.length, match: { ...nextMatch } };
   }
 
   function advanceDay({ confirmed = false } = {}) {
@@ -152,11 +161,12 @@ export function createCareerTime({ career, storage, getMatches = () => [], getCa
     const progressed = applyAdvancement(saved, preview.fromDate, preview.toDate);
     if (!progressed.ok) return { ok: false, reason: progressed.reason, preview };
     const base = progressed.career;
+    const events = getEventsForDate(preview.toDate, getMatchesSafely(), progressed.career);
     const summary = {
       date: preview.toDate,
-      events: preview.events.map(event => ({ ...event })),
-      eventCount: preview.events.length,
-      matchCount: preview.matchCount,
+      events: events.map(event => ({ ...event })),
+      eventCount: events.length,
+      matchCount: events.filter(event => event.type === "match").length,
       processedAt: new Date().toISOString()
     };
     const updated = {
