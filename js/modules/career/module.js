@@ -1,8 +1,9 @@
 import { competitions, getCompetitionById } from "../../data/competitions.js";
 import { footballContinents, getCountriesForContinent, getCountryById, getCompetitionsForCountry } from "../../data/football-geography.js";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../../core/career-selection.js";
-import { getClubsForCompetition, getClubById } from "../../data/clubs.js";
+import { clubs as clubCatalog, getClubsForCompetition, getClubById } from "../../data/clubs.js";
 import { createCareerStorage } from "../../core/career-storage.js";
+import { createClubWorldState, isValidClubWorldState } from "../../core/club-world-state.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateMatch } from "../../core/match-simulation.js";
@@ -112,13 +113,14 @@ export const careerModule = {
     function activateCareerWorld(career) {
       if (!career) return null;
       let savedCareer = career;
-      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState || !savedCareer.currentDate || !Array.isArray(savedCareer.dayHistory)) {
+      if (!savedCareer.playerMarketState || savedCareer.worldVersion !== 1 || !savedCareer.clubFinanceState || !savedCareer.currentDate || !Array.isArray(savedCareer.dayHistory) || !isValidClubWorldState(savedCareer.clubWorldState)) {
         // Migração segura: carreiras antigas recebem uma fotografia única ao serem abertas.
         savedCareer = {
           ...savedCareer,
           worldVersion: 1,
           rosterSnapshotAt: savedCareer.createdAt ?? new Date().toISOString(),
           playerMarketState: savedCareer.playerMarketState ?? playerMarketEngine.exportState(),
+          clubWorldState: createClubWorldState({ clubs: clubCatalog, managerClubId: savedCareer.clubId, savedState: savedCareer.clubWorldState, hasRoster: clubId => playerMarketEngine.hasRoster(clubId), getFinanceProfile: getClubFinanceProfile }),
           clubFinanceState: savedCareer.clubFinanceState ?? createClubFinance(getClubFinanceProfile(savedCareer.clubId) ?? { clubId: savedCareer.clubId }).exportState(),
           currentDate: savedCareer.currentDate ?? getCompetitionById(savedCareer.competitionId)?.startDate ?? `${savedCareer.season ?? 2027}-01-01`,
           dayHistory: Array.isArray(savedCareer.dayHistory) ? savedCareer.dayHistory : [],
@@ -874,6 +876,7 @@ root.addEventListener("submit", event => {
         worldVersion: 1,
         rosterSnapshotAt: new Date().toISOString(),
         playerMarketState: playerMarketEngine.exportState(),
+        clubWorldState: createClubWorldState({ clubs: clubCatalog, managerClubId: clubId, hasRoster: id => playerMarketEngine.hasRoster(id), getFinanceProfile: getClubFinanceProfile }),
         clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState(),
         currentDate: competition.startDate ?? `${competition.season ?? 2027}-01-01`,
         dayHistory: [],
