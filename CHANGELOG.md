@@ -1,3 +1,17 @@
+## [0.81.0] — 2026-12-24
+
+### Adicionado
+- Perfil persistente da carreira do treinador com reputação, estatísticas, histórico de clubes e propostas de trabalho.
+- Reputação profissional evolui conforme os resultados, com proteção contra processamento duplicado da mesma partida.
+- Consulta de oportunidades em clubes com elenco cadastrado na mesma competição; propostas podem ser aceitas ou recusadas.
+- Mudança de clube atualiza o comando humano/IA no universo global, preservando o clube anterior sob administração da IA.
+- Demissão encerra a passagem atual sem apagar a carreira; o treinador pode consultar oportunidades e continuar a trajetória.
+- Área Diretoria passa a exibir o painel Carreira do Treinador.
+- Testes específicos para migração de carreiras antigas, reputação, propostas, demissão e troca de clube.
+
+### Processo
+- Versão, changelog, cache offline e testes sincronizados.
+
 ## [0.80.0] — Mercado global inteligente
 
 ### Adicionado
