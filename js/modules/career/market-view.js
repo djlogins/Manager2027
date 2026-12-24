@@ -30,7 +30,7 @@ function dateField(name, label, value = "2027-01-01") {
 function feeField() {
   return `<label>Valor da negociação (R$)<input type="number" name="fee" min="0" step="1" value="0" inputmode="numeric" required><small>Use 0 quando não houver taxa definida.</small></label>`;
 }
-export function renderCareerMarketPanel({ career, engine, market, transactions = [], getClubName = id => id }) {
+export function renderCareerMarketPanel({ career, engine, market, transactions = [], offers = [], getClubName = id => id }) {
   if (!career || !engine) return "";
   const roster = engine.getClubRoster(career.clubId);
   const selectable = engine.getSelectablePlayers(career.clubId);
@@ -49,6 +49,10 @@ export function renderCareerMarketPanel({ career, engine, market, transactions =
   );
   const destinationClubs = engine.listClubIds().filter(id => id !== career.clubId);
   const history = [...transactions].reverse();
+  const pendingOffers = offers.filter(item => item.status === "pending");
+  const offersHtml = pendingOffers.length
+    ? pendingOffers.map(offer => `<article class="market-ai-offer"><div><strong>${escapeHtml(offer.playerName)}</strong><small> • Proposta de ${escapeHtml(getClubName(offer.fromClubId))} • ${money(offer.fee)} • válida até ${escapeHtml(dateLabel(offer.expiresDate))}</small></div><div class="market-ai-offer-actions"><button type="button" class="primary-button" data-global-market-offer="accept" data-offer-id="${escapeHtml(offer.id)}">Aceitar</button><button type="button" class="secondary-button" data-global-market-offer="reject" data-offer-id="${escapeHtml(offer.id)}">Recusar</button></div></article>`).join("")
+    : "<p class='career-muted'>Nenhuma proposta de clube controlado pela IA aguardando resposta.</p>";
   const dateLabel = value => {
     if (!value) return "Data não informada";
     const date = new Date(`${value}T12:00:00`);
@@ -138,6 +142,7 @@ export function renderCareerMarketPanel({ career, engine, market, transactions =
       <div><strong>${activeLoans.length}</strong><small>empréstimos</small></div>
     </div>
     ${actionForms}
+    <section class="market-ai-offers"><h3>Propostas recebidas dos clubes da IA</h3><p class="career-muted">Nenhum jogador será negociado sem sua autorização.</p>${offersHtml}</section>
     <div class="market-tabs" role="tablist" aria-label="Áreas de gestão">
       <button type="button" class="market-tab active" role="tab" aria-selected="true" data-career-market-tab="squad">Meu elenco</button>
       <button type="button" class="market-tab" role="tab" aria-selected="false" data-career-market-tab="free">Sem clube</button>
