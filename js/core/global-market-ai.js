@@ -117,6 +117,17 @@ function candidateScore(player, needs, records) {
     (Number(player.potential) || Number(player.overall) || 50) * 0.5 -
     (Number(player.age) || 25) * 0.4 + ((Number(player.overall) || 50) > average + 5 ? 12 : 0);
 }
+function isQualityUpgrade(player, records, group) {
+  const groupRatings = records
+    .filter(item => positionGroup(item.player.position) === group)
+    .map(item => Number(item.player.overall))
+    .filter(value => Number.isFinite(value) && value >= 1 && value <= 99);
+  const rating = Number(player?.overall);
+  if (!groupRatings.length || !Number.isFinite(rating)) return false;
+  const weakest = Math.min(...groupRatings);
+  const average = groupRatings.reduce((sum, value) => sum + value, 0) / groupRatings.length;
+  return rating >= weakest + 5 && rating >= average + 3;
+}
 function canSellRecord(record, sellerRecords) {
   if (!record || record.movementType === "loan" || record.currentClubId !== record.ownershipClubId) return false;
   const group = positionGroup(record.player.position);
@@ -249,7 +260,7 @@ export function processGlobalMarket(career, {
       if (state.offers.some(item => item.status === "pending" && item.fromClubId === buyer.id)) continue;
       const buyerRecords = getSquadRecords(market.players, buyer.id);
       const needs = getSquadNeeds(buyerRecords);
-      if (buyerRecords.length >= 27 || (needs.needs === 0 && buyerRecords.length >= 23)) continue;
+      if (buyerRecords.length >= 35) continue;
       const policy = policyFor(career, buyer.id, buyerFinance);
       if (payroll(buyerFinance) >= policy.wageCeiling) continue;
 
@@ -265,7 +276,7 @@ export function processGlobalMarket(career, {
           state.clubFinances[sellerId];
         if (!isFree && (!sellerIsAI || !canSellRecord(record, sellerRecords))) continue;
         const group = positionGroup(record.player.position);
-        if (needs.shortages[group] <= 0 && buyerRecords.length >= 20) continue;
+        if (needs.shortages[group] <= 0 && !isQualityUpgrade(record.player, buyerRecords, group)) continue;
         const wage = estimateWage(record.player);
         if (payroll(buyerFinance) + wage > policy.wageCeiling) continue;
         const fee = isFree ? 0 : estimateFee(record.player);
@@ -350,9 +361,9 @@ export function processGlobalMarket(career, {
       if (!finance || state.offers.some(item => item.status === "pending" && item.fromClubId === buyer.id)) continue;
       const records = getSquadRecords(market.players, buyer.id);
       const needs = getSquadNeeds(records);
-      if (needs.needs === 0 || records.length >= 27) continue;
+      if (records.length >= 35) continue;
       const policy = policyFor(career, buyer.id, finance);
-      const targets = managerRecords.filter(record => !pendingPlayers.has(record.player.id) && needs.shortages[positionGroup(record.player.position)] > 0)
+      const targets = managerRecords.filter(record => !pendingPlayers.has(record.player.id) && (needs.shortages[positionGroup(record.player.position)] > 0 || isQualityUpgrade(record.player, records, positionGroup(record.player.position))))
         .map(record => ({ record, fee: estimateFee(record.player), wage: estimateWage(record.player), score: candidateScore(record.player, needs, records) }))
         .filter(item => item.fee <= policy.transferBudget && item.fee <= finance.balance &&
           payroll(finance) + item.wage <= policy.wageCeiling)
