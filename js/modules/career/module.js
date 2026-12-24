@@ -352,7 +352,8 @@ export const careerModule = {
     }
 
     function clubOptions(competitionId) {
-      return getClubsForCompetition(competitionId).filter(club => playerMarketEngine.hasRoster(club.id));
+      const clubs = getClubsForCompetition(competitionId);
+      return competitionId === "brasileirao-serie-a-2027" ? clubs.filter(club => playerMarketEngine.hasRoster(club.id)) : clubs;
     }
 
     function renderSavedCareers() {
