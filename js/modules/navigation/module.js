@@ -26,7 +26,7 @@ const PAGE_TITLES = {
   "career-area-scouting": "Observação e olheiros",
   "career-area-youth": "Categorias de base",
   "career-area-club": "Clube",
-  "career-area-board": "Diretoria",
+  "career-area-board": "Carreira do Treinador",
   "career-area-inbox": "Central de mensagens",
   "career-area-inbox-archived": "Mensagens arquivadas",
   "career-area-settings": "Configurações",
