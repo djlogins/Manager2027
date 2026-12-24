@@ -178,13 +178,13 @@ export function createNationalLeagueEngine({
     if (results.has(matchId)) return { ok: false, reason: "result-already-recorded" };
     if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return { ok: false, reason: "invalid-score" };
     const result = makeResult(matchId, input); results.set(matchId, result);
-    return { ok: true, result: clone(result) };
+    return { ok: true, result: clone(result), results: getResults() };
   }
   function updateMatchResult(matchId, input) {
     if (!fixtures.some(match => match.id === matchId)) return { ok: false, reason: "match-not-found" };
     if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return { ok: false, reason: "invalid-score" };
     const result = makeResult(matchId, input); results.set(matchId, result);
-    return { ok: true, result: clone(result) };
+    return { ok: true, result: clone(result), results: getResults() };
   }
   return Object.freeze({
     getFixtures,
