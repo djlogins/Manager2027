@@ -134,7 +134,8 @@ test("clube do treinador passa a ser simulado pela IA depois da demissão", () =
   assert.ok(result.summary.results.some(item => item.home === "vasco" || item.away === "vasco"));
 });
 
-\ntest("atravessa a virada do ano, simula a temporada seguinte e arquiva a classificação", () => {
+
+test("atravessa a virada do ano, simula a temporada seguinte e arquiva a classificação", () => {
   const first2028 = createSeasonEngine("paulista-a1-2027", [], { seasonYear: 2028 }).getAvailableMatches()[0];
   const career = { id: "career-global-rollover", clubId: "vasco", competitionId: "carioca-2027", currentDate: "2027-12-31", managerJourney: { dismissed: true }, matchResults: [] };
   const result = simulateGlobalFootball(career, {

@@ -185,7 +185,8 @@ test("não avança o calendário se o processamento de desenvolvimento falhar",(
  assert.equal(time.getCurrentDate(),"2027-01-12");
 });
 
-\ntest("atualiza o ano da temporada ao cruzar o calendário para o próximo ano", () => {
+
+test("atualiza o ano da temporada ao cruzar o calendário para o próximo ano", () => {
   const storage = mockStorage(createFixtureCareer({ currentDate: "2027-12-31", season: 2027 }));
   const time = createCareerTime({ career: storage.get("career-time-test"), storage });
   const result = time.advanceDay({ confirmed: true });

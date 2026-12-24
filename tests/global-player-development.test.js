@@ -200,7 +200,8 @@ test("elenco do antigo clube passa a evoluir sob gestão da IA após demissão",
   assert.equal(result.ok, true);
   assert.ok(recordFor(result.career, "manager-player").player.attributes);
 });
-\ntest("envelhece o elenco uma vez na virada da temporada e não duplica a idade", () => {
+
+test("envelhece o elenco uma vez na virada da temporada e não duplica a idade", () => {
   const original = makeCareer();
   const first = processGlobalPlayerDevelopment(original, { fromDate: "2027-12-31", toDate: "2028-01-02" });
   assert.equal(first.ok, true);
