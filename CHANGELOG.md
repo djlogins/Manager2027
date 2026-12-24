@@ -3,6 +3,8 @@
 ### Corrigido
 - Motor do Brasileirão Série A agora retorna o histórico completo de resultados no mesmo formato esperado pelo fluxo geral de finalização de partidas.
 - A finalização de partidas ao vivo passa a persistir corretamente `matchResults`, permitindo reconstruir calendário e classificação após o jogo.
+- Saves afetados pela falha podem recuperar o resultado com segurança a partir do relatório da última partida, sem apagar a carreira.
+- Artilharia reconhece também o tipo de evento de gol emitido pelo motor de partidas ao vivo.
 - Testes de regressão cobrem a finalização ao vivo da Série A, persistência do placar e atualização da tabela.
 
 ### Processo
