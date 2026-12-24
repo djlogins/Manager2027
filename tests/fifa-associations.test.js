@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fifaAssociations, fifaConfederations, getFifaAssociationById, getFifaAssociationsByConfederation, getFifaAssociationFlag } from "../js/data/fifa-associations.js";
+import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
 
 test("catálogo FIFA contém exatamente 211 associações únicas", () => {
   assert.equal(fifaAssociations.length, 211);
@@ -44,4 +45,19 @@ test("bandeiras estão disponíveis para as 211 associações", () => {
     assert.ok(getFifaAssociationFlag(item.id).length > 0);
     assert.notEqual(getFifaAssociationFlag(item.id), "🏳️", item.name);
   }
+});
+
+test("a expansão do catálogo preserva a carreira brasileira já jogável", () => {
+  assert.ok(getPlayableCompetitionsForCountry("brazil").some(item => item.id === "carioca-2027"));
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america",
+    countryId: "brazil",
+    competitionId: "carioca-2027",
+    clubId: "vasco"
+  }), true);
+});
+
+test("países cadastrados sem competição jogável não liberam nova carreira", () => {
+  assert.deepEqual(getPlayableCompetitionsForCountry("australia"), []);
+  assert.deepEqual(getPlayableCompetitionsForCountry("japan"), []);
 });
