@@ -142,3 +142,9 @@ test("simulações usam somente relacionados disponíveis e montam titulares a p
   assert.match(career, /homePlayers = match\.home === career\.clubId \? managedPlayers/);
   assert.match(career, /awayPlayers = match\.away === career\.clubId \? managedPlayers/);
 });
+
+test("simulação rápida também valida a escalação salva contra os relacionados disponíveis", () => {
+  assert.match(career, /savedPreparation && !validateMatchPreparation\(savedPreparation, related\.availablePlayers\)\.ok/);
+  assert.match(career, /if \(managedPlayers && !validateMatchPreparation\(savedPreparation, managedPlayers\)\.ok\)/);
+  assert.match(career, /A escalação salva não corresponde mais aos relacionados disponíveis/);
+});
