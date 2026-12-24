@@ -41,7 +41,7 @@ const positionGroup = position => {
   if (["PE", "PD", "ATA", "ST", "CF", "LW", "RW", "EI", "ED", "SA"].includes(code)) return "attack";
   return "other";
 };
-const TARGETS = Object.freeze({ goalkeeper: 2, defense: 6, midfield: 6, attack: 4 });
+const TARGETS = Object.freeze({ goalkeeper: 3, defense: 12, midfield: 12, attack: 10 });
 const estimateWage = player => {
   const overall = clamp(Number(player?.overall) || 55, 40, 99);
   return Math.max(600, Math.round(5000 * Math.pow(1.12, overall - 60)));
@@ -260,7 +260,7 @@ export function processGlobalMarket(career, {
       if (state.offers.some(item => item.status === "pending" && item.fromClubId === buyer.id)) continue;
       const buyerRecords = getSquadRecords(market.players, buyer.id);
       const needs = getSquadNeeds(buyerRecords);
-      if (buyerRecords.length >= 35) continue;
+      if (buyerRecords.length >= 60) continue;
       const policy = policyFor(career, buyer.id, buyerFinance);
       if (payroll(buyerFinance) >= policy.wageCeiling) continue;
 
@@ -318,7 +318,7 @@ export function processGlobalMarket(career, {
       }
 
       // Se não há verba para compra, um empréstimo de elenco excedente pode cobrir uma carência.
-      if (needs.needs > 0 && buyerRecords.length < 20) {
+      if (needs.needs > 0) {
         const loanTargets = market.players.filter(record => {
           if (!record?.player || record.movementType === "loan" || record.currentClubId === buyer.id ||
               !record.currentClubId || record.currentClubId === managerClubId) return false;
@@ -361,7 +361,7 @@ export function processGlobalMarket(career, {
       if (!finance || state.offers.some(item => item.status === "pending" && item.fromClubId === buyer.id)) continue;
       const records = getSquadRecords(market.players, buyer.id);
       const needs = getSquadNeeds(records);
-      if (records.length >= 35) continue;
+      if (records.length >= 60) continue;
       const policy = policyFor(career, buyer.id, finance);
       const targets = managerRecords.filter(record => !pendingPlayers.has(record.player.id) && (needs.shortages[positionGroup(record.player.position)] > 0 || isQualityUpgrade(record.player, records, positionGroup(record.player.position))))
         .map(record => ({ record, fee: estimateFee(record.player), wage: estimateWage(record.player), score: candidateScore(record.player, needs, records) }))
