@@ -1,6 +1,7 @@
 import { createSeasonEngine } from "./season-engine.js";
 import { createLiveMatchResult } from "./match-live-result.js";
 import { applyMatchFatigue } from "./player-development.js";
+import { processMatchDiscipline } from "./player-discipline.js";
 
 export function finalizeLiveMatch({ career, match, state, storage, playerMarketState, now = new Date().toISOString() }) {
   if (!career) return { ok: false, reason: "career-not-found" };
@@ -17,8 +18,11 @@ export function finalizeLiveMatch({ career, match, state, storage, playerMarketS
   if (!recorded.ok) return { ok: false, reason: recorded.reason };
   const careerWithSnapshot = { ...career, ...(playerMarketState ? { playerMarketState } : {}) };
   const fatiguedCareer = applyMatchFatigue(careerWithSnapshot, input.simulation?.playerRatings ?? [], match.id, now);
+  const roundMatches = season.getAvailableMatches().filter(item => item.phase === availableMatch.phase && String(item.round ?? "") === String(availableMatch.round ?? ""));
+  const roundComplete = roundMatches.length > 0 && roundMatches.every(item => recorded.results.some(savedResult => savedResult.matchId === item.id));
+  const disciplinedCareer = processMatchDiscipline(fatiguedCareer, availableMatch, recorded.result, { roundComplete });
   const updatedCareer = {
-    ...fatiguedCareer,
+    ...disciplinedCareer,
     matchResults: recorded.results,
     lastMatchReport: { matchId: match.id, date: match.date, home: match.home, away: match.away, homeGoals: recorded.result.homeGoals, awayGoals: recorded.result.awayGoals, simulation: recorded.result.simulation },
     updatedAt: now
