@@ -93,13 +93,13 @@ const afcFirstDivisions = [
   ["guam", "Guam Soccer League", "AFC Challenge League"],
   ["hong-kong", "Hong Kong Premier League", "AFC Champions League Two e AFC Challenge League"],
   ["india", "Indian Super League", "AFC Challenge League"],
-  ["indonesia", "Indonesia Super League", "AFC Champions League Two"],
+  ["indonesia", "BRI Super League", "AFC Champions League Two"],
   ["iran", "Persian Gulf Pro League", "AFC Champions League Elite e AFC Champions League Two"],
   ["iraq", "Iraq Stars League", "AFC Champions League Elite e AFC Champions League Two"],
   ["japan", "J1 League", "AFC Champions League Elite"],
   ["jordan", "Jordanian Pro League", "AFC Champions League Elite e AFC Champions League Two"],
   ["kuwait", "Kuwait Premier League", "AFC Champions League Two"],
-  ["kyrgyzstan", "Kyrgyz Premier League (Jogorku Liga)", "AFC Challenge League"],
+  ["kyrgyzstan", "Kyrgyz Higher League (Jogorku Liga)", "AFC Challenge League"],
   ["laos", "Lao League 1", "AFC Challenge League"],
   ["lebanon", "Lebanese Premier League", "AFC Challenge League"],
   ["macau", "Liga de Elite", "AFC Challenge League"],
@@ -135,9 +135,9 @@ const afcPathways = afcFirstDivisions.map(([associationId, name, continentalComp
     continentalCompetition,
     qualificationPath: "national-champion",
     status: "planned",
-    source: AFC_SOURCE,
+    source: AFC_REGULATIONS_REFERENCE,
     reference: AFC_SLOT_REFERENCE,
-    notes: "A primeira divisão é a referência esportiva principal: o clube de maior prioridade indicado pela associação deve ser o campeão da liga. Vagas adicionais dependem da metodologia nacional, da classificação e do licenciamento AFC."
+    notes: "A distribuição AFC 2027/28 é provisória. O campeão da primeira divisão é o clube de maior prioridade indicado pela associação; vagas adicionais dependem da metodologia nacional, da classificação e do licenciamento AFC."
   })
 );
 const afcCupPathways = [
