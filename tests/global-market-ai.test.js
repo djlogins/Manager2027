@@ -215,8 +215,8 @@ test("um clube da IA mantém apenas uma proposta pendente por vez", () => {
     ],
     buyerPlayers: makePlayers("buyer", { goalkeeper: 2, defense: 3, midfield: 6, attack: 5 })
   });
-  const first = processGlobalMarket(career, { fromDate: "2027-01-31", toDate: "2027-01-31", [clubs[0], clubs[1]], getFinanceProfile });
-  const second = processGlobalMarket(first.career, { fromDate: "2027-02-01", toDate: "2027-02-28", [clubs[0], clubs[1]], getFinanceProfile });
+  const first = processGlobalMarket(career, { fromDate: "2027-01-31", toDate: "2027-01-31", clubs: [clubs[0], clubs[1]], getFinanceProfile });
+  const second = processGlobalMarket(first.career, { fromDate: "2027-02-01", toDate: "2027-02-28", clubs: [clubs[0], clubs[1]], getFinanceProfile });
   assert.equal(first.summary.offersCreated, 1);
   assert.equal(second.summary.offersCreated, 0);
   assert.equal(second.career.globalMarketState.offers.filter(item => item.status === "pending" && item.fromClubId === "buyer").length, 1);
