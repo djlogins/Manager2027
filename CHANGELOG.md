@@ -1,3 +1,59 @@
+## [0.64.6] — 2026-12-22
+
+### Corrigido
+- Simulação rápida passa a associar cada cartão amarelo ou vermelho a um atleta real do elenco da própria equipe, respeitando a escalação confirmada quando disponível.
+- Dois cartões amarelos para o mesmo jogador na partida geram expulsão pelo segundo amarelo; atletas expulsos deixam de receber novos cartões na simulação.
+- O resultado salva ID, nome e número da camisa do jogador advertido/expulso, permitindo construir estatísticas disciplinares e suspensões futuras.
+- Relatório pós-jogo identifica explicitamente quem foi advertido e quem foi expulso.
+- Teste de integração com elencos reais do Carioca verifica geração, persistência e exibição dos cartões.
+- Versão, histórico, HTML, cache do Service Worker e testes sincronizados.
+
+## [0.64.5] — 2026-12-23
+
+### Corrigido
+- Simulação de resultados garante um autor válido quando os IDs da escalação salva não correspondem aos atletas atuais do elenco; nesse caso, seleciona um jogador disponível do próprio clube.
+- Adicionado teste integrado com os elencos reais de Boavista e Nova Iguaçu, verificando autoria, persistência do evento e exibição no relatório pós-jogo.
+- Versão, cache offline e testes sincronizados.
+
+## [0.64.4] — 2026-12-23
+
+### Corrigido
+- Simulação tradicional agora atribui cada gol a um atleta da equipe que marcou e grava ID, nome e número da camisa no evento.
+- A seleção do autor considera os jogadores disponíveis e prioriza atacantes e meio-campistas; quando há escalação pré-jogo salva, utiliza os 11 titulares escolhidos.
+- Relatório pós-jogo exibe a autoria já registrada no evento, sem inventar nomes na tela.
+- Versão, cache e testes sincronizados.
+
+## [0.64.3] — 2026-12-23
+
+### Corrigido
+- A escalação pré-jogo agora preserva as escolhas de titulares após trocas de posição e substituições por reservas, mesmo quando os jogadores atuam fora da posição natural.
+- Mantidas as validações de disponibilidade, duplicidade e quantidade de titulares.
+- Adicionados testes de regressão para trocas entre posições diferentes e substituições por reservas.
+
+## [0.64.2] — 2026-12-22
+
+### Corrigido
+- Corrige o fechamento da expressão condicional da tela de calendário, que causava erro de sintaxe e impedia a inicialização do aplicativo.
+
+## [0.64.1] — 2026-12-22
+
+### Corrigido
+- Botão de retorno da central de mensagens agora volta ao painel da carreira.
+
+### Desempenho
+- Telas da carreira deixam de reconstruir tabelas, mercado, elenco e contratos quando esses painéis não estão abertos.
+- Preparação de partida e cálculo de força dos titulares são executados somente nas telas que precisam desses dados.
+- Atualização visual da partida ao vivo limitada a 30 FPS para reduzir a carga de processamento em celulares.
+
+## [0.64.0] — 2026-12-22
+
+### Adicionado
+- Relatório pós-jogo exibe escudos oficiais dos clubes e identifica o autor do gol quando o motor registra o jogador.
+- Cabeçalho da carreira exibe escudo do clube, caixa, indicadores de confiança da diretoria, torcida e elenco, além do atalho de mensagens com contador de não lidas.
+- Central de mensagens reúne avisos contratuais e mensagens da carreira, com leitura, arquivamento e restauração.
+- Sistema inicial de confiança do manager reage aos resultados; sequência persistente de derrotas pode levar à demissão e ao encerramento da carreira.
+- Novos módulos e testes incluídos no cache offline.
+
 ## [0.63.0] — 2026-12-22
 
 ### Adicionado

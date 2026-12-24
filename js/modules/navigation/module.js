@@ -28,6 +28,7 @@ const PAGE_TITLES = {
   "career-area-club": "Clube",
   "career-area-board": "Diretoria",
   "career-area-inbox": "Central de mensagens",
+  "career-area-inbox-archived": "Mensagens arquivadas",
   "career-area-settings": "Configurações",
   clubs: "Clubes e elencos",
   "clubs-country": "Seleção de país",

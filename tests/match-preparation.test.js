@@ -6,3 +6,23 @@ test("permite iniciar a troca pelo reserva ou pelo titular",()=>{const p=createM
 test("define posições específicas para cada vaga da formação",()=>{assert.deepEqual(getFormationPositionSlots("4-3-3"),["GOL","LE","ZAG","ZAG","LD","VOL","MC","MEI","PE","ATA","PD"]);});
 test("prioriza atletas na posição natural antes de recorrer a outras funções",()=>{const positions=getFormationPositionSlots("4-3-3");const squad=positions.map((position,i)=>({id:"natural-"+i,name:"Natural "+position,position,overall:55+i,currentClubId:"vasco"}));squad.push({id:"high-zag",name:"Zagueiro nota alta",position:"ZAG",overall:99,currentClubId:"vasco"});const preparation=createMatchPreparation({players:squad});const chosen=preparation.playerIds.map(id=>squad.find(player=>player.id===id));assert.deepEqual(chosen.map(player=>player.position),positions);});
 test("mantém posições originais de lateral, volante e pontas no 4-2-3-1",()=>{assert.deepEqual(getFormationPositionSlots("4-2-3-1"),["GOL","LE","ZAG","ZAG","LD","VOL","VOL","MEI","PE","PD","ATA"]);});
+
+test("preserva a troca de posição entre titulares de funções diferentes",()=>{
+ const p=createMatchPreparation({players});
+ const before=[...p.playerIds];
+ const swapped=swapMatchPreparationPlayers(p,before[1],before[8]);
+ const rerendered=createMatchPreparation({players,formation:swapped.formation,playerIds:swapped.playerIds,tactics:swapped.tactics});
+ assert.equal(rerendered.playerIds[1],before[8]);
+ assert.equal(rerendered.playerIds[8],before[1]);
+ assert.equal(validateMatchPreparation(rerendered,players).ok,true);
+});
+test("preserva a substituição por reserva mesmo quando a posição natural é diferente",()=>{
+ const p=createMatchPreparation({players});
+ const reserve=players.find(x=>!p.playerIds.includes(x.id));
+ const starter=p.playerIds[8];
+ const swapped=swapMatchPreparationPlayers(p,reserve.id,starter);
+ const rerendered=createMatchPreparation({players,formation:swapped.formation,playerIds:swapped.playerIds,tactics:swapped.tactics});
+ assert.equal(rerendered.playerIds[8],reserve.id);
+ assert.equal(rerendered.playerIds.includes(starter),false);
+ assert.equal(validateMatchPreparation(rerendered,players).ok,true);
+});
