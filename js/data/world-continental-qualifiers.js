@@ -173,7 +173,169 @@ export const afcExcludedAssociations = Object.freeze([
   Object.freeze({ associationId: "palestine", reason: "As ligas profissionais seguem suspensas; o retorno anunciado em 2026 foi uma copa de retomada, sem temporada de primeira divisão confirmada nem rota AFC identificada.", source: "https://www.aljazeera.com/sports/2026/8/10/palestinian-club-football-to-restart-in-september-after-war-suspension" }),
   Object.freeze({ associationId: "yemen", reason: "A liga 2025/26 foi interrompida e permanece suspensa; não há retomada confirmada que permita registrar uma rota doméstica ativa para 2027/28.", source: "https://en.wikipedia.org/wiki/2025%E2%80%9326_Yemeni_League" })
 ]);
-export const worldContinentalPathways = Object.freeze([...cafPathways, ...afcPathways, ...afcCupPathways]);
+
+const UEFA_ACCESS_LIST_REFERENCE = "https://www.uefa.com/nationalassociations/uefarankings/accesslist/allcompetitions/";
+const UEFA_REGULATIONS_REFERENCE = "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-3-Entries-for-the-competition-Online";
+const EUROPEAN_LEAGUE_REFERENCE = "https://en.wikipedia.org/wiki/Geography_of_association_football";
+const EUROPEAN_CUP_REFERENCE = "https://en.wikipedia.org/wiki/National_cup";
+
+const uefaFirstDivisions = [
+  ["albania", "Albanian Superliga"],
+  ["andorra", "Primera Divisió"],
+  ["armenia", "Armenian Premier League"],
+  ["austria", "Austrian Bundesliga"],
+  ["azerbaijan", "Azerbaijan Premier League"],
+  ["belarus", "Belarusian Premier League"],
+  ["belgium", "Belgian Pro League"],
+  ["bosnia-and-herzegovina", "Premier League of Bosnia and Herzegovina"],
+  ["bulgaria", "First Professional Football League"],
+  ["croatia", "HNL"],
+  ["cyprus", "Cypriot First Division"],
+  ["czechia", "Czech First League"],
+  ["denmark", "Danish Superliga"],
+  ["england", "Premier League"],
+  ["estonia", "Meistriliiga"],
+  ["faroe-islands", "Betrideildin"],
+  ["finland", "Veikkausliiga"],
+  ["france", "Ligue 1"],
+  ["georgia", "Erovnuli Liga"],
+  ["germany", "Bundesliga"],
+  ["gibraltar", "Gibraltar Football League"],
+  ["greece", "Super League Greece"],
+  ["hungary", "Nemzeti Bajnokság I"],
+  ["iceland", "Besta deild karla"],
+  ["ireland", "League of Ireland Premier Division"],
+  ["israel", "Israeli Premier League"],
+  ["italy", "Serie A"],
+  ["kazakhstan", "Kazakhstan Premier League"],
+  ["kosovo", "Football Superleague of Kosovo"],
+  ["latvia", "Latvian Higher League"],
+  ["lithuania", "A Lyga"],
+  ["luxembourg", "Luxembourg National Division"],
+  ["malta", "Maltese Premier League"],
+  ["moldova", "Moldovan Super Liga"],
+  ["montenegro", "Montenegrin First League"],
+  ["netherlands", "Eredivisie"],
+  ["north-macedonia", "Macedonian First Football League"],
+  ["northern-ireland", "NIFL Premiership"],
+  ["norway", "Eliteserien"],
+  ["poland", "Ekstraklasa"],
+  ["portugal", "Primeira Liga"],
+  ["romania", "Liga I"],
+  ["san-marino", "Campionato Sammarinese di Calcio"],
+  ["scotland", "Scottish Premiership"],
+  ["serbia", "Serbian SuperLiga"],
+  ["slovakia", "Slovak First Football League"],
+  ["slovenia", "Slovenian PrvaLiga"],
+  ["spain", "La Liga"],
+  ["sweden", "Allsvenskan"],
+  ["switzerland", "Swiss Super League"],
+  ["turkey", "Süper Lig"],
+  ["ukraine", "Ukrainian Premier League"],
+  ["wales", "Cymru Premier"]
+];
+const uefaLeaguePathways = uefaFirstDivisions.map(([associationId, name]) =>
+  Object.freeze({
+    id: "uefa-" + associationId + "-first-division",
+    associationId,
+    name,
+    type: "league",
+    confederation: "UEFA",
+    continentalCompetition: "UEFA Champions League, UEFA Europa League e UEFA Conference League",
+    qualificationPath: "league-positions",
+    status: "planned",
+    source: UEFA_REGULATIONS_REFERENCE,
+    reference: UEFA_ACCESS_LIST_REFERENCE,
+    notes: "A classificação final da primeira divisão distribui as vagas europeias conforme o coeficiente da associação e a access list da temporada. O campeão é a via-base da Champions League; outras posições podem levar à Europa League ou Conference League. Quantidade e fase de entrada são variáveis."
+  })
+);
+const uefaNationalCups = [
+  ["albania", "Albanian Cup"],
+  ["andorra", "Copa Constitució"],
+  ["armenia", "Armenian Cup"],
+  ["austria", "Austrian Cup"],
+  ["azerbaijan", "Azerbaijan Cup"],
+  ["belarus", "Belarusian Cup"],
+  ["belgium", "Belgian Cup"],
+  ["bosnia-and-herzegovina", "Bosnia and Herzegovina Football Cup"],
+  ["bulgaria", "Bulgarian Cup"],
+  ["croatia", "Croatian Football Cup"],
+  ["cyprus", "Cypriot Cup"],
+  ["czechia", "MOL Cup"],
+  ["denmark", "Danish Cup"],
+  ["england", "FA Cup"],
+  ["estonia", "Estonian Cup"],
+  ["faroe-islands", "Løgmanssteypið"],
+  ["finland", "Finnish Cup"],
+  ["france", "Coupe de France"],
+  ["georgia", "Georgian Cup"],
+  ["germany", "DFB-Pokal"],
+  ["gibraltar", "Rock Cup"],
+  ["greece", "Greek Football Cup"],
+  ["hungary", "Magyar Kupa"],
+  ["iceland", "Icelandic Men's Football Cup"],
+  ["ireland", "FAI Cup"],
+  ["israel", "Israel State Cup"],
+  ["italy", "Coppa Italia"],
+  ["kazakhstan", "Kazakhstan Cup"],
+  ["kosovo", "Kosovar Cup"],
+  ["latvia", "Latvian Football Cup"],
+  ["liechtenstein", "Liechtenstein Football Cup"],
+  ["lithuania", "Lithuanian Football Cup"],
+  ["luxembourg", "Luxembourg Cup"],
+  ["malta", "Maltese FA Trophy"],
+  ["moldova", "Cupa Moldovei"],
+  ["montenegro", "Montenegrin Cup"],
+  ["netherlands", "KNVB Cup"],
+  ["north-macedonia", "Macedonian Football Cup"],
+  ["northern-ireland", "Irish Cup"],
+  ["norway", "Norwegian Football Cup"],
+  ["poland", "Polish Cup"],
+  ["portugal", "Taça de Portugal"],
+  ["ireland", "FAI Cup"],
+  ["romania", "Cupa României"],
+  ["san-marino", "Coppa Titano"],
+  ["scotland", "Scottish Cup"],
+  ["serbia", "Serbian Cup"],
+  ["slovakia", "Slovak Cup"],
+  ["slovenia", "Slovenian Football Cup"],
+  ["spain", "Copa del Rey"],
+  ["sweden", "Svenska Cupen"],
+  ["switzerland", "Swiss Cup"],
+  ["turkey", "Turkish Cup"],
+  ["ukraine", "Ukrainian Cup"],
+  ["wales", "Welsh Cup"]
+];
+const uefaCupPathways = uefaNationalCups.map(([associationId, name]) =>
+  Object.freeze({
+    id: "uefa-" + associationId + "-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") ,
+    associationId,
+    name,
+    type: "cup",
+    confederation: "UEFA",
+    continentalCompetition: "UEFA Europa League ou UEFA Conference League",
+    qualificationPath: "cup-winner",
+    status: "planned",
+    source: EUROPEAN_CUP_REFERENCE,
+    reference: UEFA_ACCESS_LIST_REFERENCE,
+    notes: "O campeão da copa nacional recebe a vaga europeia reservada ao vencedor da copa na access list. A competição de destino e a fase de entrada dependem do coeficiente da associação e dos ajustes da temporada."
+  })
+);
+export const uefaExcludedAssociations = Object.freeze([
+  Object.freeze({
+    associationId: "russia",
+    reason: "Clubes russos permanecem suspensos das competições UEFA; não há vaga continental ativa enquanto a suspensão estiver em vigor.",
+    source: "https://www.uefa.com/news-media/news/0272-148df1faf082-6e50b5ea1f84-1000--fifa-uefa-suspend-russian-clubs-and-national-teams-from-all-com/"
+  }),
+  Object.freeze({
+    associationId: "liechtenstein",
+    reason: "Liechtenstein não possui liga nacional; os clubes disputam a pirâmide suíça. A competição nacional é a Liechtenstein Football Cup, cujo campeão obtém a vaga europeia.",
+    source: "https://www.uefa.com/news-media/news/0259-0f8e74945960-7edf4396fa26-1000--aleksander-ceferin-encouraged-by-liechtenstein-s-progress/"
+  })
+]);
+export const uefaLeagueExcludedAssociations = Object.freeze(["russia", "liechtenstein"]);
+
+export const worldContinentalPathways = Object.freeze([...cafPathways, ...afcPathways, ...afcCupPathways, ...uefaLeaguePathways, ...uefaCupPathways]);
 
 export function getContinentalPathwaysForAssociation(associationId) {
   return worldContinentalPathways.filter(item => item.associationId === associationId);
