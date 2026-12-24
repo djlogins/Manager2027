@@ -201,9 +201,11 @@ export function processGlobalMarket(career, {
     const fromFinance = state.clubFinances[transaction.fromClubId];
     const toFinance = state.clubFinances[transaction.toClubId];
     const amount = Number.isSafeInteger(transaction.fee) ? transaction.fee : 0;
-    if (amount > 0 && fromFinance && transaction.fromClubId !== managerClubId) {
-      fromFinance.balance += amount;
-      fromFinance.transferBudget += amount;
+    if (fromFinance && transaction.fromClubId !== managerClubId) {
+      if (amount > 0) {
+        fromFinance.balance += amount;
+        fromFinance.transferBudget += amount;
+      }
       if (transaction.type === "transfer") delete fromFinance.contracts[transaction.playerId];
     }
     if (amount > 0 && toFinance && transaction.toClubId !== managerClubId) {
