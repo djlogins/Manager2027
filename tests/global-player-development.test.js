@@ -69,7 +69,12 @@ test("políticas administrativas geram planos e intensidades diferentes por club
   const growth = recordFor(result.career, "growth-player").player;
   const austerity = recordFor(result.career, "austerity-player").player;
   assert.equal(growth.developmentFocus, "shooting");
-  assert.equal(growth.trainingIntensity, "intense");
+  assert.ok(["moderate", "intense"].includes(growth.trainingIntensity));
+  const earlyGrowth = processGlobalPlayerDevelopment(makeCareer(), {
+    fromDate: "2027-01-01",
+    toDate: "2027-01-08"
+  });
+  assert.equal(recordFor(earlyGrowth.career, "growth-player").player.trainingIntensity, "intense");
   assert.equal(austerity.developmentFocus, "shooting");
   assert.equal(austerity.trainingIntensity, "light");
   assert.notDeepEqual(growth.developmentProgress, austerity.developmentProgress);
