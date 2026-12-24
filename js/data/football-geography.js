@@ -1,4 +1,5 @@
 // Catálogo geográfico expansível do futebol mundial.
+import { brazilianStateChampionships } from "./brazilian-state-competitions.js";
 // Somente competições já cadastradas no motor do jogo recebem status "available".
 const country = (id, name, competitions = []) => Object.freeze({ id, name, competitions: Object.freeze(competitions) });
 const planned = (id, name) => Object.freeze({ id, name, status: "planned" });
@@ -65,14 +66,14 @@ export const footballContinents = Object.freeze([
     country("argentina", "Argentina", [planned("argentina-primera", "Primera División")]),
     country("bolivia", "Bolívia", [planned("bolivia-division-profesional", "División Profesional")]),
     country("brazil", "Brasil", [
-      planned("baiano-2027", "Baiano"),
+      ...brazilianStateChampionships.map(item => item.id === "carioca-2027" || item.id === "paulista-a1-2027"
+        ? available(item.id, item.name)
+        : planned(item.id, item.name)),
       available("brasileirao-serie-a-2027", "Brasileirão Série A 2027"),
-      available("carioca-2027", "Carioca 2027"),
-      planned("cearense-2027", "Cearense"),
-      planned("copa-do-brasil-2027", "Copa do Brasil"),
-      planned("gaucho-2027", "Gaúcho"),
-      planned("mineiro-2027", "Mineiro"),
-      available("paulista-a1-2027", "Paulistão A1 2027")
+      planned("brasileirao-serie-b-2027", "Brasileirão Série B 2027"),
+      planned("brasileirao-serie-c-2027", "Brasileirão Série C 2027"),
+      planned("brasileirao-serie-d-2027", "Brasileirão Série D 2027"),
+      planned("copa-do-brasil-2027", "Copa do Brasil 2027")
     ]),
     country("chile", "Chile", [planned("chile-primera", "Primera División")]),
     country("colombia", "Colômbia", [planned("colombia-primera-a", "Primera A")]),
