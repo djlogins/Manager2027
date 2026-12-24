@@ -152,7 +152,7 @@ export function processGlobalMarket(career, {
   }
 
   const nextCareer = clone(career);
-  const market = clone(nextCareer.playerMarketState);
+  let market = clone(nextCareer.playerMarketState);
   const state = nextCareer.globalMarketState?.version === 1
     ? clone(nextCareer.globalMarketState)
     : { version: 1, processedMonths: [], clubFinances: {}, transactions: [], offers: [], lastSyncedManagerTransactionCount: 0 };
@@ -174,6 +174,7 @@ export function processGlobalMarket(career, {
     if (player.movementType === "loan" && validDate(player.loanEndDate) && player.loanEndDate <= toDate) {
       try {
         engine.endLoan(player.id, { date: player.loanEndDate });
+        market = engine.exportState();
         const transaction = {
           id: "ai-loan-return-" + player.id + "-" + player.loanEndDate,
           type: "loan-return",
@@ -288,6 +289,7 @@ export function processGlobalMarket(career, {
       if (chosen) {
         try {
           engine.registerTransfer(chosen.record.player.id, buyer.id, { date });
+          market = engine.exportState();
           buyerFinance.balance -= chosen.fee;
           buyerFinance.transferBudget = Math.max(0, buyerFinance.transferBudget - chosen.fee);
           buyerFinance.contracts[chosen.record.player.id] = { monthlyWage: chosen.wage, estimated: true };
@@ -332,6 +334,7 @@ export function processGlobalMarket(career, {
           try {
             const loanEndDate = addDays(date, 180);
             engine.registerLoan(loan.player.id, buyer.id, { date, loanEndDate });
+            market = engine.exportState();
             const transaction = {
               id: "ai-loan-" + month + "-" + buyer.id + "-" + loan.player.id,
               type: "loan",
