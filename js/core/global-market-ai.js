@@ -163,6 +163,19 @@ export function processGlobalMarket(career, {
     if (player.movementType === "loan" && validDate(player.loanEndDate) && player.loanEndDate <= toDate) {
       try {
         engine.endLoan(player.id, { date: player.loanEndDate });
+        const transaction = {
+          id: "ai-loan-return-" + player.id + "-" + player.loanEndDate,
+          type: "loan-return",
+          playerId: player.id,
+          playerName: player.name,
+          fromClubId: player.currentClubId,
+          toClubId: player.ownershipClubId,
+          date: player.loanEndDate,
+          fee: 0,
+          source: "global-ai"
+        };
+        addTransaction(state, transaction);
+        summary.transactions.push(transaction);
         summary.loanReturns++;
       } catch { /* Um vínculo inválido não interrompe o avanço da carreira. */ }
     }
