@@ -133,8 +133,9 @@ export function processClubAdministration(career, {
   const waiting = [];
   const months = monthsInRange(fromDate, toDate);
 
+  const managerIsDismissed = career.managerJourney?.dismissed === true || career.managerMorale?.dismissed === true;
   for (const club of clubs) {
-    if (!club?.id || club.id === career.clubId) continue;
+    if (!club?.id || (!managerIsDismissed && club.id === career.clubId)) continue;
     const saved = world.clubs[club.id];
     if (!saved || saved.management?.controlMode !== "computer") continue;
 
