@@ -299,6 +299,26 @@ export const careerModule = {
       return getUnavailableStartingPlayers(preparation, players, career, match.date);
     }
 
+    function requireRelatedRosterForMatch(career, matchId) {
+      if (!career || !activeMarketEngine) return null;
+      const match = createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId);
+      if (!match) return null;
+      const allPlayers = activeMarketEngine.getSelectablePlayers(career.clubId);
+      const relatedCheck = validateRelatedMatchRoster(allPlayers, career.squadRelatedPlayerIds);
+      if (!relatedCheck.ok) {
+        window.alert(relatedCheck.message + " Acesse Meu Elenco > Plantel e relacione de 20 a 25 atletas, incluindo pelo menos 2 goleiros.");
+        render("career-area-squad-plantel");
+        return null;
+      }
+      const availablePlayers = getAvailableMatchPlayers(relatedCheck.players, career, match.date);
+      if (availablePlayers.length < 11) {
+        window.alert("Há menos de 11 jogadores relacionados disponíveis para esta partida. Confira lesões e suspensões em Meu Elenco > Plantel.");
+        render("career-area-squad-plantel");
+        return null;
+      }
+      return { match, allPlayers, relatedPlayers: relatedCheck.players, availablePlayers };
+    }
+
     function showUnavailableStartersDialog(matchId, unavailable) {
       const dialog = document.createElement("div");
       dialog.className = "career-time-backdrop";
@@ -897,6 +917,11 @@ export const careerModule = {
       const data = new FormData(form);
       const allPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
       const relatedCheck = validateRelatedMatchRoster(allPlayers, career.squadRelatedPlayerIds);
+      if (!relatedCheck.ok) {
+        window.alert(relatedCheck.message + " Acesse Meu Elenco > Plantel para montar a lista antes de iniciar a partida.");
+        render("career-area-squad-plantel");
+        return;
+      }
       const settings = {
         formation: String(data.get("formation") ?? "4-3-3"),
         playerIds: Array.from({ length: 11 }, (_, i) => String(data.get("player-" + i) ?? "")),
@@ -1159,21 +1184,28 @@ root.addEventListener("submit", event => {
       const activeSeason = createCareerSeasonEngine(career);
       const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
       if (!match || match.date !== career.currentDate || match.status === "played") return { ok: false, reason: "match-not-ready" };
+      const related = requireRelatedRosterForMatch(career, matchId);
+      if (!related) return { ok: false, reason: "related-roster-incomplete" };
       const unavailable = getMatchUnavailableStarters(career, matchId);
       if (unavailable.length) return { ok: false, reason: "unavailable-starters", unavailable };
       activateCareerWorld(career);
       const home = getClubById(match.home)?.name ?? match.home;
       const away = getClubById(match.away)?.name ?? match.away;
+      const managedPlayers = applyCareerMorale(related.availablePlayers);
       const moraleSource = {
-        getSelectablePlayers: clubId => clubId === career.clubId ? applyCareerMorale(activeMarketEngine?.getSelectablePlayers(clubId) ?? []) : activeMarketEngine?.getSelectablePlayers(clubId) ?? [],
+        getSelectablePlayers: clubId => clubId === career.clubId ? managedPlayers : activeMarketEngine?.getSelectablePlayers(clubId) ?? [],
         hasRoster: clubId => activeMarketEngine?.hasRoster?.(clubId) ?? true
       };
       const homeStrength = calculateTeamStrength(match.home, moraleSource);
       const awayStrength = calculateTeamStrength(match.away, moraleSource);
-      const savedPreparation = career.matchPreparations?.[matchId] ?? null;
+      const savedPreparation = career.matchPreparations?.[matchId] ?? createMatchPreparation({ players: managedPlayers });
+      const lineupCheck = validateMatchPreparation(savedPreparation, managedPlayers);
+      if (!lineupCheck.ok) return { ok: false, reason: "invalid-match-preparation" };
       const homePreparation = match.home === career.clubId ? savedPreparation : null;
       const awayPreparation = match.away === career.clubId ? savedPreparation : null;
-      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength }, homePreparation, awayPreparation, homePlayers: moraleSource.getSelectablePlayers(match.home), awayPlayers: moraleSource.getSelectablePlayers(match.away) });
+      const homePlayers = match.home === career.clubId ? managedPlayers : moraleSource.getSelectablePlayers(match.home);
+      const awayPlayers = match.away === career.clubId ? managedPlayers : moraleSource.getSelectablePlayers(match.away);
+      const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeStrength.strength, awayStrength: awayStrength.strength, teamStrengths: { home: homeStrength, away: awayStrength }, homePreparation, awayPreparation, homePlayers, awayPlayers });
       if (!simulated.ok) return { ok: false, reason: "simulation-failed" };
       const saved = activeSeason.recordMatchResult(matchId, simulated);
       if (!saved.ok) return { ok: false, reason: saved.reason };
@@ -1604,6 +1636,8 @@ root.addEventListener("submit", event => {
         const matchId = startLiveMatchButton.dataset.startLiveMatch;
         const match = career ? createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId) : null;
         if (!career || !match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para início ao vivo hoje."); return; }
+        const related = requireRelatedRosterForMatch(career, matchId);
+        if (!related) return;
         const unavailable = getMatchUnavailableStarters(career, matchId);
         if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         const savedPreparation = career.matchPreparations?.[matchId];
@@ -1637,6 +1671,7 @@ root.addEventListener("submit", event => {
       if (openPreparationButton) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const matchId = openPreparationButton.dataset.openMatchPreparation;
+        if (!requireRelatedRosterForMatch(career, matchId)) return;
         const unavailable = getMatchUnavailableStarters(career, matchId);
         if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         render("career-match");
@@ -1716,6 +1751,14 @@ root.addEventListener("submit", event => {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const match = career ? createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId) : null;
         if (!match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para simulação hoje."); return; }
+        const related = requireRelatedRosterForMatch(career, matchId);
+        if (!related) return;
+        const savedPreparation = career.matchPreparations?.[matchId];
+        if (savedPreparation && !validateMatchPreparation(savedPreparation, related.availablePlayers).ok) {
+          window.alert("A escalação salva não corresponde mais aos relacionados disponíveis. Revise os titulares antes de simular.");
+          render("career-match");
+          return;
+        }
         const unavailable = getMatchUnavailableStarters(career, matchId);
         if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         const dialog = document.createElement("div");
@@ -1733,6 +1776,7 @@ root.addEventListener("submit", event => {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const match = career ? createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId) : null;
         if (!match || match.date !== career.currentDate) { window.alert("A data da partida mudou. Confira o calendário."); return; }
+        if (!requireRelatedRosterForMatch(career, matchId)) return;
         const unavailable = getMatchUnavailableStarters(career, matchId);
         if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         showSimulationLoading(match);
@@ -1859,6 +1903,7 @@ root.addEventListener("submit", event => {
         const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
         if (!match) return;
         if (match.home === career.clubId || match.away === career.clubId) {
+          if (!requireRelatedRosterForMatch(career, matchId)) return;
           const unavailable = getMatchUnavailableStarters(career, matchId);
           if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         }
@@ -1867,12 +1912,26 @@ root.addEventListener("submit", event => {
         const home = getClubById(match.home)?.name ?? match.home;
         const away = getClubById(match.away)?.name ?? match.away;
         const careerWorld = activateCareerWorld(career);
-        const homeTeamStrength = calculateTeamStrength(match.home, activeMarketEngine);
-        const awayTeamStrength = calculateTeamStrength(match.away, activeMarketEngine);
-        const savedPreparation = career.matchPreparations?.[matchId] ?? null;
+        const related = (match.home === career.clubId || match.away === career.clubId) ? requireRelatedRosterForMatch(career, matchId) : null;
+        if ((match.home === career.clubId || match.away === career.clubId) && !related) return;
+        const managedPlayers = related ? applyCareerMorale(related.availablePlayers) : null;
+        const matchMarket = {
+          getSelectablePlayers: clubId => clubId === career.clubId && managedPlayers ? managedPlayers : activeMarketEngine.getSelectablePlayers(clubId),
+          hasRoster: clubId => activeMarketEngine.hasRoster(clubId)
+        };
+        const homeTeamStrength = calculateTeamStrength(match.home, matchMarket);
+        const awayTeamStrength = calculateTeamStrength(match.away, matchMarket);
+        const savedPreparation = career.matchPreparations?.[matchId] ?? (managedPlayers ? createMatchPreparation({ players: managedPlayers }) : null);
+        if (managedPlayers && !validateMatchPreparation(savedPreparation, managedPlayers).ok) {
+          window.alert("A escalação salva não corresponde mais aos relacionados disponíveis. Revise os titulares antes de simular.");
+          render("career-match");
+          return;
+        }
         const homePreparation = match.home === career.clubId ? savedPreparation : null;
         const awayPreparation = match.away === career.clubId ? savedPreparation : null;
-        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength }, homePreparation, awayPreparation, homePlayers: activeMarketEngine.getSelectablePlayers(match.home), awayPlayers: activeMarketEngine.getSelectablePlayers(match.away) });
+        const homePlayers = match.home === career.clubId && managedPlayers ? managedPlayers : activeMarketEngine.getSelectablePlayers(match.home);
+        const awayPlayers = match.away === career.clubId && managedPlayers ? managedPlayers : activeMarketEngine.getSelectablePlayers(match.away);
+        const simulated = simulateMatch({ match, homeName: home, awayName: away, homeStrength: homeTeamStrength.strength, awayStrength: awayTeamStrength.strength, teamStrengths: { home: homeTeamStrength, away: awayTeamStrength }, homePreparation, awayPreparation, homePlayers, awayPlayers });
         if (!simulated.ok) {
           window.alert("Não foi possível simular esta partida.");
           return;
