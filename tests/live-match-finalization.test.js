@@ -12,3 +12,22 @@ test("duplo acionamento não registra nem salva a mesma partida novamente",()=>{
 test("não registra partida antes do apito final nem quando o armazenamento falha",()=>{const{career,match}=fixture();let saves=0;const storage={save(){saves++;return{ok:false};}};assert.equal(finalizeLiveMatch({career,match,state:{status:"playing"},storage}).reason,"match-not-finished");assert.equal(finalizeLiveMatch({career,match,state:finishedState(match),storage}).reason,"storage-unavailable");assert.equal(saves,1);});
 
 test("cartões da partida ao vivo alimentam o histórico disciplinar da carreira",()=>{const{career,match}=fixture();let saved=null;const outcome=finalizeLiveMatch({career,match,state:finishedState(match),storage:{save(value){saved=value;return{ok:true,career:value};}}});assert.equal(outcome.ok,true);const record=getPlayerDisciplineRecord(saved,"carioca-2027","p1");assert.equal(record.yellowCards,1);assert.equal(record.redCards,0);assert.equal(getPlayerDisciplineAvailability(saved,"p1"),null);});
+
+test("finalização ao vivo na Série A persiste a lista de resultados e atualiza a classificação", () => {
+ const career = { id:"career-brasileirao-finalization", competitionId:"brasileirao-serie-a-2027", clubId:"vasco", season:2027, currentDate:"2027-01-27", matchResults:[] };
+ const season = createSeasonEngine(career.competitionId, career.matchResults, { seasonYear:2027 });
+ const match = season.getAvailableMatches().find(item => item.home === career.clubId || item.away === career.clubId);
+ let saved = null;
+ const outcome = finalizeLiveMatch({
+  career, match, state:finishedState(match),
+  storage:{ save(value){ saved=value; return {ok:true,career:value}; } },
+  now:"2027-01-27T18:00:00.000Z"
+ });
+ assert.equal(outcome.ok,true);
+ assert.equal(saved.matchResults.length,1);
+ assert.equal(saved.matchResults[0].matchId,match.id);
+ const rebuilt = createSeasonEngine(career.competitionId,saved.matchResults,{seasonYear:2027});
+ const clubRow = rebuilt.getStandings().find(row => row.clubId === career.clubId);
+ assert.equal(clubRow.played,1);
+ assert.equal(rebuilt.getFixtures().find(item => item.id === match.id).status,"played");
+});
