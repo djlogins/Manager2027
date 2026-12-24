@@ -93,11 +93,13 @@ export function processGlobalPlayerDevelopment(career, {
     playersTrained: 0,
     attributeGains: 0,
     matchAppearances: 0,
+    matchesProcessed: 0,
     playersFatigued: 0,
     clubs: []
   };
   const clubSummaries = new Map();
   const matchesByDate = new Map();
+  const processedMatchIds = new Set(Array.isArray(previous.processedMatchIds) ? previous.processedMatchIds : []);
 
   for (const match of matchResults) {
     if (!match || match.source !== "global-ai" || !validDate(match.date) ||
@@ -115,6 +117,9 @@ export function processGlobalPlayerDevelopment(career, {
 
   function applyMatchFatigue(date) {
     for (const match of matchesByDate.get(date) ?? []) {
+      if (!match.matchId || processedMatchIds.has(match.matchId)) continue;
+      processedMatchIds.add(match.matchId);
+      summary.matchesProcessed++;
       for (const rating of match.simulation.playerRatings) {
         if (!rating?.id || !rating.teamId) continue;
         const record = market.players.find(item =>
@@ -212,6 +217,7 @@ export function processGlobalPlayerDevelopment(career, {
     version: 1,
     lastProcessedDate,
     lastConditionDate: conditionCursor,
+    processedMatchIds: [...processedMatchIds].slice(-5000),
     updatedAt: toDate,
     lastSummary: { ...summary, clubs: summary.clubs.map(item => ({ ...item })) }
   };
