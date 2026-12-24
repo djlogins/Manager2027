@@ -288,8 +288,8 @@ export const careerModule = {
             const latest = storage.get(savedCareer.id) ?? savedCareer;
             return getCareerSchedule(latest);
           },
-          getCalendarEvents: date => {
-            const latest = storage.get(savedCareer.id) ?? savedCareer;
+          getCalendarEvents: (date, careerOverride) => {
+            const latest = careerOverride ?? storage.get(savedCareer.id) ?? savedCareer;
             const key = [
               latest.currentDate,
               latest.updatedAt,
