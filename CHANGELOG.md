@@ -1,3 +1,13 @@
+## [0.84.1] — 2026-12-24
+
+### Corrigido
+- Motor do Brasileirão Série A agora retorna o histórico completo de resultados no mesmo formato esperado pelo fluxo geral de finalização de partidas.
+- A finalização de partidas ao vivo passa a persistir corretamente `matchResults`, permitindo reconstruir calendário e classificação após o jogo.
+- Testes de regressão cobrem a finalização ao vivo da Série A, persistência do placar e atualização da tabela.
+
+### Processo
+- Versão 0.84.1 e cache do Service Worker v158.
+
 ## [0.84.0] — 2026-12-24
 
 ### Adicionado
