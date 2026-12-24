@@ -1,3 +1,15 @@
+## [0.86.0] — 2026-12-24
+
+### Adicionado
+- Seleção hierárquica de carreira por continente, país, competição jogável e clube, com ícones, bandeiras e escudos.
+- Cadastro obrigatório de nome e data de nascimento do treinador.
+- Validação de idade mínima de 18 anos; o treinador pode iniciar com até 84 anos.
+- Aposentadoria obrigatória ao completar 85 anos, registrada na carreira e com bloqueio de avanços e propostas profissionais.
+- Saves existentes preservados; carreiras antigas sem data de nascimento permanecem compatíveis.
+
+### Processo
+- Versão 0.86.0 e cache do Service Worker v160.
+
 ## [0.85.0] — 2026-12-24
 
 ### Adicionado
