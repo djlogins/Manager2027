@@ -1,3 +1,15 @@
+## [0.83.0] — 2026-12-24
+
+### Adicionado
+- Catálogo-base das competições nacionais brasileiras: Séries A, B, C e D e Copa do Brasil.
+- Cadastro dos 20 participantes confirmados da Série A 2027.
+- Motor genérico de pontos corridos com turno e returno, 38 rodadas, 380 partidas, classificação, critérios de desempate e definição de campeão/rebaixados ao concluir a temporada.
+- Calendário-base da Série A respeita a pausa nacional de junho/julho e as datas de retorno e encerramento.
+- Primeira rodada reproduz os dez confrontos divulgados pela CBF; tabela completa oficial fica identificada como pendente de importação, sem apresentar confrontos gerados como oficiais.
+
+### Processo
+- Versão 0.83.0, cache do Service Worker v156 e testes sincronizados.
+
 ## [0.82.0] — 2026-12-24
 
 ### Adicionado
