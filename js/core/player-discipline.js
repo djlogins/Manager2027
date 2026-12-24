@@ -88,7 +88,14 @@ export function processMatchDiscipline(career, match, result, options = {}) {
       suspendedMatches,
       suspensionReason,
       suspensionFromDate,
-      lastCardMatchId: match.id
+      lastCardMatchId: match.id,
+      history: [...(oldRecord.history ?? []), {
+        matchId: match.id,
+        date: match.date ?? result.recordedAt ?? null,
+        yellowCards: item.yellow,
+        redCard: item.red,
+        redCardType: item.red ? (item.secondYellow ? "second-yellow" : "direct") : null
+      }].slice(-12)
     };
   }
   const resetRound = Number(rules.yellowResetAfterRound);
