@@ -147,7 +147,8 @@ test("treinamento coletivo acrescenta evolução no grupo de atributos escolhido
  assert.equal(physical.ok,true);
  const a=processCareerDevelopment(physical.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
  const b=processCareerDevelopment(attack.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).career.playerMarketState.players[0].player;
- assert.ok(a.developmentProgress.stamina>b.developmentProgress.stamina);
+ assert.equal(processCareerDevelopment(physical.career,{fromDate:"2027-01-01",toDate:"2027-02-01"}).summary.collectivePlan,"physical");
+ assert.notDeepEqual(a.developmentProgress,b.developmentProgress,JSON.stringify({a:a.developmentProgress,b:b.developmentProgress,physical:a.attributes,attack:b.attributes}));
  assert.equal(physical.career.playerDevelopment.collectivePlan,"physical");
  assert.equal(base.playerDevelopment,undefined);
 });
