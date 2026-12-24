@@ -101,7 +101,7 @@ export function createCareerTime({ career, storage, getMatches = () => [], proce
     const progressed = applyAdvancement(saved, fromDate, nextMatch.date);
     if (!progressed.ok) return { ok: false, reason: progressed.reason, preview };
     const base = progressed.career;
-    const updated = { ...base, currentDate: nextMatch.date, lastAdvancedDate: nextMatch.date, dayHistory: [...(Array.isArray(base.dayHistory) ? base.dayHistory : []), ...summaries], updatedAt: new Date().toISOString() };
+    const updated = { ...base, currentDate: nextMatch.date, season: Number(nextMatch.date.slice(0, 4)), lastAdvancedDate: nextMatch.date, dayHistory: [...(Array.isArray(base.dayHistory) ? base.dayHistory : []), ...summaries], updatedAt: new Date().toISOString() };
     const result = storage.save(updated);
     if (!result.ok) return { ok: false, reason: "storage-unavailable", preview };
     currentCareer = result.career;
@@ -128,6 +128,7 @@ export function createCareerTime({ career, storage, getMatches = () => [], proce
     const updated = {
       ...base,
       currentDate: preview.toDate,
+      season: Number(preview.toDate.slice(0, 4)),
       lastAdvancedDate: preview.toDate,
       dayHistory: [...(Array.isArray(base.dayHistory) ? base.dayHistory : []), summary],
       updatedAt: new Date().toISOString()

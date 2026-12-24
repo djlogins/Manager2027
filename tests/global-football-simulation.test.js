@@ -24,7 +24,7 @@ test("simula os confrontos de outros clubes no dia e salva os resultados por car
 
   assert.equal(result.ok, true);
   assert.equal(result.summary.simulatedMatches, 8);
-  assert.equal(result.career.globalFootballState.version, 1);
+  assert.equal(result.career.globalFootballState.version, 2);
   assert.equal(result.career.globalFootballState.competitions["paulista-a1-2027"].results.length, 8);
   assert.ok(result.career.globalFootballState.competitions["paulista-a1-2027"].results.every(item => item.source === "global-ai"));
   assert.equal(result.career.matchResults.length, 0);
@@ -132,4 +132,19 @@ test("clube do treinador passa a ser simulado pela IA depois da demissão", () =
   assert.equal(result.ok, true);
   assert.equal(result.summary.simulatedMatches, dayMatches.length);
   assert.ok(result.summary.results.some(item => item.home === "vasco" || item.away === "vasco"));
+});
+
+
+test("atravessa a virada do ano, simula a temporada seguinte e arquiva a classificação", () => {
+  const first2028 = createSeasonEngine("paulista-a1-2027", [], { seasonYear: 2028 }).getAvailableMatches()[0];
+  const career = { id: "career-global-rollover", clubId: "vasco", competitionId: "carioca-2027", currentDate: "2027-12-31", managerJourney: { dismissed: true }, matchResults: [] };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31", toDate: first2028.date, competitionIds: ["paulista-a1-2027"],
+    getPlayers: neutralSquads, getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, 8);
+  assert.equal(result.career.season, 2028);
+  assert.equal(result.career.globalFootballState.version, 2);
+  assert.equal(result.career.globalFootballState.seasons["2028"].competitions["paulista-a1-2027"].matchesWithResults, 8);
 });

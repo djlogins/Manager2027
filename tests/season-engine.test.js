@@ -111,3 +111,21 @@ test("Carioca não duplica vaga da Copa do Brasil se o campeão da Taça Rio já
   const places=allocateNationalPlaces({competitionId:"carioca-2027",finalRanking:["campeao","vice","terceiro","quarto"],tacaRioChampion:"terceiro"});
   assert.deepEqual(places.places.copaDoBrasil2028.clubs,["campeao","vice","terceiro","quarto"]);
 });
+
+
+test("gera calendário da temporada seguinte com datas e identificadores próprios", () => {
+  const first2027 = createSeasonEngine("paulista-a1-2027");
+  const first2028 = createSeasonEngine("paulista-a1-2027", [], { seasonYear: 2028 });
+  assert.equal(first2027.getFixtures()[0].date, "2027-01-10");
+  assert.equal(first2028.getFixtures()[0].date, "2028-01-10");
+  assert.notEqual(first2027.getFixtures()[0].id, first2028.getFixtures()[0].id);
+  const match = first2028.getAvailableMatches()[0];
+  record(first2028, match);
+  assert.equal(first2028.getStandings("geral").reduce((sum, row) => sum + row.played, 0), 2);
+});
+test("fases geradas do Carioca usam o ano correto e não colidem com temporadas anteriores", () => {
+  const engine = createSeasonEngine("carioca-2027", [], { seasonYear: 2028 });
+  const progress = completeSeason(engine, "carioca-2027");
+  assert.equal(progress.competitionComplete, true);
+  assert.ok(engine.getAvailableMatches().every(match => match.id.includes("2028")));
+});
