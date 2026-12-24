@@ -1,4 +1,151 @@
+## [0.63.0] — 2026-12-22
+
+### Adicionado
+- Contratos passam a registrar uma multa rescisória padrão equivalente a três salários mensais, preservando valores já definidos.
+- Dispensa por decisão do clube passa a pagar a multa, validar o saldo e registrar a despesa no histórico financeiro.
+- Atletas com moral crítica podem solicitar rescisão; o clube pode aceitar com compensação ou recusar mantendo o vínculo.
+- Mensagens de pedido de rescisão oferecem ações diretas para aceitar ou recusar.
+- Versão, histórico, cache do Service Worker e testes sincronizados.
+
+## [0.62.0] — 2026-12-22\n\n### Adicionado\n- Moral individual dos atletas, com escala de 0 a 100, histórico de alterações e efeitos de participação, desempenho e decisões contratuais.\n- Mensagens personalizadas dos jogadores com foto quando disponível, reação à proposta e atalho para a negociação.\n- Recusas com níveis de insatisfação, bloqueios temporários e possibilidade de o atleta retomar espontaneamente as conversas.\n- Preparação da estrutura de pré-contratos para atletas nos últimos seis meses de vínculo; a interface será integrada à futura área de transferências.\n- Versão, testes, cache offline e histórico sincronizados.\n\n## [0.61.0] — 2026-12-22
+
+### Adicionado
+- Dispensa de atleta pela ficha contratual, com confirmação explícita.
+- A dispensa encerra o contrato ativo, libera a folha salarial e registra a saída no histórico do mercado.
+- O jogador passa a ficar sem clube e deixa de estar disponível para escalação; negociações pendentes são canceladas.
+- Versão, cache e testes sincronizados.
+
+## [0.60.0] — 2026-12-22
+
+### Adicionado
+- Gestão da contraproposta: aceitar, recusar ou enviar nova oferta.
+- O aceite atualiza salário e vencimento respeitando o teto salarial.
+- Uma nova oferta substitui a contraproposta anterior e inicia novo prazo, mantendo o vínculo vigente até a decisão.
+
+## [0.59.1] — 2026-12-22
+
+### Corrigido
+- Carreiras sem contratos financeiros iniciais agora recebem vínculos estimados para os atletas do elenco atual.
+- Salários iniciais estimados são distribuídos conforme o overall, respeitando o orçamento salarial e identificados na ficha do atleta.
+- Propostas de renovação passam a encontrar um contrato ativo desde o início da carreira.
+
+## [0.59.0] — 2026-12-22
+
+### Adicionado
+- Propostas de renovação contratual com duração de 1 a 5 anos e salário mensal validado pelo teto salarial disponível.
+- O contrato vigente permanece ativo enquanto a proposta aguarda resposta; o jogador responde após 1 a 3 dias do calendário da carreira.
+- Respostas iniciais de aceite, recusa ou contraproposta, com atualização do vínculo e da folha salarial quando aceita.
+- Versão, histórico, testes e cache offline sincronizados.
+
 # Histórico de versões — Manager2027
+
+## [0.58.0] — 2026-12-22
+
+### Melhorado
+- Contratos lista todos os jogadores vinculados ao clube, ordenados pelo vencimento mais próximo.
+- Prazos sem dados reais são estimados entre 1 e 5 anos e identificados como estimativas, sem alterar vínculos.
+- Ficha individual em janela sobreposta com idade, posição, overall, potencial, salário cadastrado e prazo.
+- Resumo usa o sistema financeiro existente para folha cadastrada e teto salarial disponível.
+- Renovação, propostas e dispensa ficam para a próxima fase, após validação desta tela.
+- Corrigido teste de sincronização da versão e do cache.
+
+# Histórico de versões — Manager2027
+
+## [0.57.0] — 2026-12-22
+
+### Melhorado
+- Banco de reservas da partida passa a conter somente atletas da lista permanente de relacionados.
+- Jogadores lesionados ou suspensos na data da partida são retirados do elenco disponível para substituições.
+- Preservadas as regras já existentes de cinco substituições e três oportunidades.
+- Motor de paralisações e regras de substituição não foram alterados.
+
+## [0.56.0] — 2026-12-22
+
+### Corrigido
+- Botão SALVAR E JOGAR PARTIDA permanece clicável mesmo quando há pendências na lista de relacionados.
+- Requisitos e indisponibilidades são explicados na janela sobreposta após a tentativa de confirmação, sem mensagem de bloqueio inline.
+- Texto auxiliar do pré-jogo orienta que a validação será feita ao confirmar.
+- Cache e testes atualizados.
+
+## [0.55.0] — 2026-12-22
+
+### Melhorado
+- Pré-jogo agora apresenta uma janela explicativa quando a lista de relacionados está fora das regras ou há titular lesionado/suspenso.
+- A janela identifica os atletas indisponíveis, informa lesão ou suspensão e mostra o motivo cadastrado.
+- A identificação de indisponibilidades acontece antes da validação genérica da escalação, evitando mensagens pouco claras.
+- Versão, cache e testes sincronizados.
+
+## [0.54.0] — 2026-12-22
+
+### Corrigido
+- Leitura defensiva da preparação temporária de partida quando não há rascunho ativo.
+- Cache do aplicativo atualizado para garantir entrega dos módulos corrigidos.
+
+## [0.53.0] — 2026-12-22
+
+### Adicionado
+- Pré-jogo mostra somente os relacionados entre titulares e banco.
+- Escalações antigas são readequadas à lista atual; atletas fora dela não podem ser escolhidos nem iniciar a partida.
+- Início bloqueado quando a lista não tem entre 20 e 25 atletas ou menos de dois goleiros.
+- Lesões e suspensões continuam impedindo titulares indisponíveis.
+- Escalação e táticas continuam salvas individualmente por partida.
+- Versão, cache e testes sincronizados.
+
+## [0.52.0] — 2026-12-22
+
+### Corrigido
+- Bloqueada a tradução automática do navegador dentro do aplicativo para preservar nomes próprios e termos do futebol em português.
+- Mantidos os textos oficiais da área Meu Elenco: Meu Elenco, Plantel e Categorias de base.
+- Confirmado o cadastro do atleta do Vasco como Breno Sales; adicionada cobertura automatizada para impedir alteração acidental do nome.
+- Versão, cache e testes sincronizados.
+
+
+## [0.51.0] — 2026-12-21
+
+### Melhorado
+- Plantel passa a usar somente Profissional e Categorias de base.
+- Criada lista permanente de relacionados por carreira, com salvamento automático.
+- Limites universais: mínimo de 20, máximo de 25 e pelo menos 2 goleiros.
+- Integração com pré-jogo e substituições ao vivo ficará para etapas posteriores.
+
+## [0.50.0] — 2026-12-21
+
+### Corrigido
+- Corrigida a rota de Contratos, que antes era tratada como desconhecida e redirecionava para o início.
+- Reforçada a atualização do Service Worker, desativando o cache HTTP do script e solicitando atualização no carregamento.
+- Incrementada a versão do cache para substituir os arquivos antigos.
+
+### Melhorado
+- Meu Elenco passa a funcionar como uma central de áreas independentes: Plantel, Contratos, Desenvolvimento, Treinamento individual, Departamento médico e Estatísticas.
+- Cada área possui rota própria e navegação de retorno para Meu Elenco.
+- Plantel e Contratos mantêm seus painéis próprios; as demais telas ficam preparadas para receber seus respectivos sistemas sem duplicar motores existentes.
+
+## [0.49.0] — 2026-12-21
+
+### Adicionado
+- Primeira área de Contratos dentro de Meu Elenco, conectada ao motor financeiro existente.
+- Resumo de contratos ativos, folha mensal e saldo disponível da folha.
+- Cadastro de vínculo com salário, início e data final opcional, respeitando o limite salarial.
+- Listagem de contratos vigentes, alertas de vencimento em até 90 dias e histórico de vínculos encerrados.
+- Navegação interna entre Plantel e Contratos.
+- Versão, cache, histórico e testes sincronizados.
+
+### Observação
+- Renovação e negociação de novos termos ficam para uma evolução posterior; esta entrega não simula essas ações.
+
+
+## [0.48.0] — 2026-12-21
+
+### Adicionado
+- Primeira versão funcional da área Meu Elenco na carreira.
+- Jogadores organizados por setores, com camisa, idade, posição, overall e potencial.
+- Filtros por categoria e busca por nome/posição.
+- Ficha individual com atributos disponíveis, situação no elenco e dados contratuais existentes.
+- Empréstimos recebidos e jogadores emprestados pelo clube identificados sem alterar o motor de mercado.
+- Versão, cache do Service Worker e arquivos de entrada sincronizados.
+
+### Processo
+- Esta entrega permanece em branch de desenvolvimento e depende de testes automatizados e validação manual antes de qualquer merge.
 
 ## [0.47.3] — 2026-12-21
 

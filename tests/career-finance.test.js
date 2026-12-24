@@ -29,6 +29,7 @@ test("registra contrato, calcula folha e persiste na carreira", () => {
   assert.equal(result.ok, true);
   assert.equal(finance.getSummary().monthlyWageBill, 30000);
   assert.equal(storage.get(career.id).clubFinanceState.contracts.length, 1);
+  assert.equal(finance.getContracts()[0].releaseClause, 90000);
 });
 
 test("não permite contrato acima da folha e permite encerrar contrato", () => {

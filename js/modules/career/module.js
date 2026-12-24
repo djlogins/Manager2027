@@ -13,7 +13,11 @@ import { createCareerMarket } from "../../core/career-market.js";
 import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
 import { renderCareerMarketPanel } from "./market-view.js";
+import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "./squad-view.js";
+import { renderCareerContractsPanel, getCareerContractRows, renderCareerContractProfile, renderCareerPlayerPortrait } from "./contracts-view.js";
 import { createCareerFinance } from "../../core/career-finance.js";
+import { createCareerContractNegotiations } from "../../core/career-contract-negotiations.js";
+import { createCareerPlayerMorale, applyPlayerMorale } from "../../core/career-player-morale.js";
 import { renderCareerFinancePanel } from "./finance-view.js";
 import { renderMatchView } from "./match-view.js";
 import { createLiveMatch } from "../../core/match-live-engine.js";
@@ -39,6 +43,23 @@ function formatCareerMoney(value) {
   return Number.isFinite(Number(value)) ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(Number(value)) : "Não configurado";
 }
 
+export function getRelatedMatchRoster(players = [], relatedIds = []) {
+ const ids = new Set(Array.isArray(relatedIds) ? relatedIds : []);
+ return (Array.isArray(players) ? players : []).filter(player => player?.id && ids.has(player.id));
+}
+export function getManagedMatchdayRoster(players = [], relatedIds = [], career = null, matchDate = null) {
+ const relatedPlayers = getRelatedMatchRoster(players, relatedIds);
+ return getAvailableMatchPlayers(relatedPlayers, career, matchDate);
+}
+export function validateRelatedMatchRoster(players = [], relatedIds = []) {
+ const relatedPlayers = getRelatedMatchRoster(players, relatedIds), count = relatedPlayers.length;
+ const goalkeepers = relatedPlayers.filter(player => String(player.position ?? "").toUpperCase() === "GOL").length;
+ if (count < 20) return { ok:false, reason:"minimum-related", count, goalkeepers, players:relatedPlayers, message:`A lista de relacionados precisa ter pelo menos 20 atletas. Atualmente: ${count}.` };
+ if (count > 25) return { ok:false, reason:"maximum-related", count, goalkeepers, players:relatedPlayers, message:`A lista de relacionados permite no máximo 25 atletas. Atualmente: ${count}.` };
+ if (goalkeepers < 2) return { ok:false, reason:"missing-related-goalkeepers", count, goalkeepers, players:relatedPlayers, message:`A lista precisa ter pelo menos 2 goleiros. Atualmente: ${goalkeepers}.` };
+ return { ok:true, reason:null, count, goalkeepers, players:relatedPlayers, message:"Lista de relacionados válida." };
+}
+
 export const careerModule = {
   id: "career",
   name: "Modo carreira",
@@ -52,6 +73,10 @@ export const careerModule = {
     let activeMarketEngine = null;
     let activeCareerMarket = null;
     let activeCareerFinance = null;
+    let activeContractNegotiations = null;
+    let activeContractNegotiationsCareerId = null;
+    let activePlayerMorale = null;
+    let activePlayerMoraleCareerId = null;
     let activeCareerTime = null;
     let navigationHandler = null;
     let selectedContinentId = "";
@@ -99,6 +124,34 @@ export const careerModule = {
       } else {
         activeCareerFinance.refreshCareer(savedCareer);
       }
+      // Registra contratos estimados para atletas do elenco inicial quando ainda não há vínculo financeiro.
+      const registeredIds = new Set(activeCareerFinance.getContracts().filter(item => item.active !== false).map(item => item.playerId));
+      const rosterPlayers = activeMarketEngine.getClubRoster(savedCareer.clubId).filter(player => player.currentClubId === savedCareer.clubId && player.rosterRole !== "owner" && !registeredIds.has(player.id));
+      if (rosterPlayers.length) {
+        const summary = activeCareerFinance.getSummary();
+        const budget = summary.wageBudgetMonthly;
+        const targetPayroll = Number.isFinite(budget) ? Math.floor(budget * 0.55) : 0;
+        const pool = Number.isFinite(summary.wageBudgetAvailable) ? Math.max(0, Math.min(summary.wageBudgetAvailable, targetPayroll - (summary.monthlyWageBill ?? 0))) : 0;
+        const weights = rosterPlayers.map(player => Math.max(1, 0.75 + (Number(player.overall) - 50) * 0.025));
+        const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+        const contractStart = /^\d{4}-\d{2}-\d{2}$/.test(savedCareer.currentDate ?? "") ? savedCareer.currentDate : `${savedCareer.season ?? 2027}-01-01`;
+        rosterPlayers.forEach((player, index) => {
+          const monthlyWage = Math.max(1, Math.floor(pool * weights[index] / totalWeight));
+          const hash = [...String(savedCareer.id) + ":" + String(player.id)].reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 0);
+          const end = new Date(contractStart + "T12:00:00Z");
+          end.setUTCFullYear(end.getUTCFullYear() + 1 + hash % 5);
+          activeCareerFinance.registerContract({ playerId: player.id, playerName: player.name, monthlyWage, startDate: contractStart, endDate: end.toISOString().slice(0, 10), wageEstimated: true });
+        });
+        savedCareer = activeCareerFinance.getCareer();
+      }
+      if (!activePlayerMorale || activePlayerMoraleCareerId !== savedCareer.id) {
+        activePlayerMorale = createCareerPlayerMorale({ career: savedCareer, storage });
+        activePlayerMoraleCareerId = savedCareer.id;
+      }
+      if (!activeContractNegotiations || activeContractNegotiationsCareerId !== savedCareer.id) {
+        activeContractNegotiations = createCareerContractNegotiations({ career: savedCareer, storage, finance: activeCareerFinance, getPlayer: playerId => activeMarketEngine?.getPlayer(playerId) ?? null, morale: activePlayerMorale });
+        activeContractNegotiationsCareerId = savedCareer.id;
+      }
       if (!activeCareerTime || activeCareerTime.getCareer().id !== savedCareer.id) {
         activeCareerTime = createCareerTime({
           career: savedCareer,
@@ -134,6 +187,42 @@ export const careerModule = {
       const rows = unavailable.map(item => '<li class="match-unavailable-item"><strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.position) + ' • GER ' + escapeHtml(item.overall ?? "—") + '</span><small>' + (item.status === "injured" ? "LESÃO" : "SUSPENSÃO") + ' — ' + escapeHtml(item.reason) + '</small></li>').join("");
       dialog.innerHTML = '<section class="career-time-dialog match-unavailable-dialog" role="dialog" aria-modal="true" aria-labelledby="match-unavailable-title"><p class="eyebrow">ATENÇÃO • ESCALAÇÃO</p><h3 id="match-unavailable-title">Titular(es) indisponível(is)</h3><p>Não é possível iniciar ou simular a partida enquanto houver jogador lesionado ou suspenso entre os 11 titulares.</p><ul class="match-unavailable-list">' + rows + '</ul><p>Faça a substituição manualmente no pré-jogo. Nenhum jogador será trocado automaticamente.</p><div class="career-time-actions"><button type="button" class="primary-button" data-go-match-preparation="' + escapeHtml(matchId) + '">Ir para a preparação</button></div></section>';
       root.append(dialog);
+    }
+
+    function showMatchPreparationIssuesDialog(matchId, relatedCheck, unavailable, lineupCheck) {
+      const sections = [];
+      if (!relatedCheck.ok) sections.push('<div class="match-preparation-issue"><strong>Lista de relacionados incompleta</strong><p>' + escapeHtml(relatedCheck.message) + '</p><small>' + relatedCheck.count + ' atletas relacionados • ' + relatedCheck.goalkeepers + ' goleiros</small></div>');
+      if (unavailable.length) {
+        const rows = unavailable.map(item => '<li class="match-unavailable-item"><strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(item.position) + ' • GER ' + escapeHtml(item.overall ?? "—") + '</span><small>' + (item.status === "injured" ? "LESÃO" : "SUSPENSÃO") + ' — ' + escapeHtml(item.reason) + '</small></li>').join("");
+        sections.push('<div class="match-preparation-issue"><strong>Titular(es) indisponível(is)</strong><p>Retire da escalação os atletas abaixo antes de iniciar a partida.</p><ul class="match-unavailable-list">' + rows + '</ul></div>');
+      }
+      if (relatedCheck.ok && !unavailable.length && lineupCheck && !lineupCheck.ok) sections.push('<div class="match-preparation-issue"><strong>Escalação incompleta</strong><p>' + escapeHtml(lineupCheck.message) + '</p></div>');
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.matchPreparationIssuesDialog = "true";
+      dialog.innerHTML = '<section class="career-time-dialog match-unavailable-dialog match-preparation-issues-dialog" role="dialog" aria-modal="true" aria-labelledby="match-preparation-issues-title"><p class="eyebrow">ATENÇÃO • PREPARAÇÃO</p><h3 id="match-preparation-issues-title">Não é possível iniciar a partida</h3><p>Confira e corrija as pendências abaixo. Nenhum atleta será substituído automaticamente.</p>' + sections.join("") + '<div class="career-time-actions"><button type="button" class="primary-button" data-go-match-preparation="' + escapeHtml(matchId) + '">Voltar à preparação</button></div></section>';
+      root.append(dialog);
+    }
+
+    function showContractMessages(items = []) {
+      if (!items.length) return;
+      const message = items[items.length - 1];
+      const player = activeMarketEngine?.getPlayer(message.playerId);
+      const photoUrl = message.playerPhotoUrl ?? player?.photoUrl;
+      const portrait = renderCareerPlayerPortrait(player ?? { id: message.playerId, name: message.playerName }, photoUrl);
+      const dialog = document.createElement("div");
+      dialog.className = "career-time-backdrop";
+      dialog.dataset.contractMessageDialog = "true";
+      dialog.innerHTML = '<section class="career-time-dialog contract-message-dialog" role="dialog" aria-modal="true" aria-labelledby="contract-message-title">' +
+        '<p class="eyebrow">CENTRAL DE MENSAGENS • CONTRATOS</p><div class="contract-message-card contract-message-' + escapeHtml(message.tone ?? "neutral") + '">' + portrait +
+        '<div class="contract-message-copy"><div class="contract-message-meta"><strong>' + escapeHtml(message.playerName) + '</strong><span>' + escapeHtml(formatCareerDate(message.date, { day: "2-digit", month: "short" })) + '</span></div>' +
+        '<h5 id="contract-message-title">' + escapeHtml(message.title) + '</h5><p>' + escapeHtml(message.body) + '</p></div></div>' +
+        '<div class="career-time-actions"><button type="button" class="secondary-button" data-close-contract-message>Fechar</button><button type="button" class="primary-button" data-contract-message-open="' + escapeHtml(message.playerId) + '" data-contract-message-id="' + escapeHtml(message.id) + '">Ver negociação</button></div></section>';
+      root.append(dialog);
+    }
+
+    function applyCareerMorale(players = []) {
+      return players.map(player => applyPlayerMorale(player, activePlayerMorale?.get(player.id, player) ?? 70));
     }
 
     function careerWorldSnapshot() {
@@ -233,9 +322,28 @@ export const careerModule = {
             getClubName: clubId => getClubById(clubId)?.name ?? clubId
           })
         : "";
+      const squadPanel = currentCareer && activeMarketEngine ? renderCareerSquadPanel({ career: currentCareer, engine: activeMarketEngine, getClubName: clubId => getClubById(clubId)?.name ?? clubId }) : "";
       const financePanel = currentCareer && activeCareerFinance
         ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
+      const contractsPanel = currentCareer && activeCareerFinance && activeMarketEngine
+        ? renderCareerContractsPanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime?.getCurrentDate() ?? currentCareer.currentDate, morale: activePlayerMorale, messages: activeContractNegotiations?.getMessages() ?? [] })
+        : "";
+      const squadAreaMenu = `
+        <section class="career-menu-grid squad-subarea-grid" aria-label="Áreas do Meu Elenco">
+          <button class="career-menu-card" type="button" data-route="career-area-squad-plantel"><span>♟</span><strong>PLANTEL</strong><small>Jogadores, posições, fichas e categorias</small></button>
+          <button class="career-menu-card" type="button" data-route="career-area-squad-contracts"><span>▤</span><strong>CONTRATOS</strong><small>Vínculos, salários, prazos e renovações</small></button>
+          <button class="career-menu-card" type="button" data-route="career-area-squad-development"><span>↗</span><strong>DESENVOLVIMENTO</strong><small>Evolução, potencial e progresso dos atletas</small></button>
+          <button class="career-menu-card" type="button" data-route="career-area-squad-training"><span>⚽</span><strong>TREINAMENTO</strong><small>Planos individuais e evolução técnica</small></button>
+          <button class="career-menu-card" type="button" data-route="career-area-squad-medical"><span>✚</span><strong>DEPARTAMENTO MÉDICO</strong><small>Lesões, recuperação e disponibilidade</small></button>
+          <button class="career-menu-card" type="button" data-route="career-area-squad-stats"><span>▥</span><strong>ESTATÍSTICAS</strong><small>Desempenho individual e números do elenco</small></button>
+        </section>`;
+      const squadAreaPlaceholders = {
+        "career-area-squad-development": ["DESENVOLVIMENTO DO ATLETA", "Esta área será dedicada à evolução individual, potencial, progresso e evolução dos atributos. Será conectada ao sistema de desenvolvimento, sem criar dados paralelos."],
+        "career-area-squad-training": ["TREINAMENTO INDIVIDUAL", "Aqui ficarão os planos de treino por atleta, foco de desenvolvimento e acompanhamento da evolução. A tela será conectada ao motor de treinamento quando essa etapa for implementada."],
+        "career-area-squad-medical": ["DEPARTAMENTO MÉDICO", "Esta área reunirá lesões, prazos de recuperação, avaliações e disponibilidade dos jogadores, aproveitando os registros médicos já existentes na carreira."],
+        "career-area-squad-stats": ["ESTATÍSTICAS DO ELENCO", "Aqui serão reunidos números e desempenho individual dos atletas, com dados vindos das partidas e da temporada."]
+      };
 
       const careerDate = currentCareer && activeCareerTime ? activeCareerTime.getCurrentDate() : null;
       const careerDateLabel = careerDate ? formatCareerDate(careerDate) : "Data não definida";
@@ -335,7 +443,12 @@ export const careerModule = {
 
       const progressSummary = progress?.firstPhaseComplete ? `<p class="career-muted">Classificados: ${(progress.qualified??[]).map(id=>escapeHtml(getClubById(id)?.name??id)).join(", ")}.</p>${progress.tacaGuanabaraChampion ? `<p class="career-muted">Taça Guanabara: <strong>${escapeHtml(getClubById(progress.tacaGuanabaraChampion)?.name??progress.tacaGuanabaraChampion)}</strong>.</p>` : ""}${progress.tacaRioChampion ? `<p class="career-muted">Taça Rio: <strong>${escapeHtml(getClubById(progress.tacaRioChampion)?.name??progress.tacaRioChampion)}</strong>.</p>` : ""}${progress.champion ? `<p class="career-muted">Campeão estadual: <strong>${escapeHtml(getClubById(progress.champion)?.name??progress.champion)}</strong>.</p>` : ""}${progress.relegated ? `<p class="career-muted">Rebaixado: <strong>${escapeHtml(getClubById(progress.relegated)?.name??progress.relegated)}</strong>.</p>` : ""}` : "";
 
-      const matchViewHtml = nextMatchIsToday && nextMatch ? renderMatchView({ match: nextMatch, competitionName: selectedCompetition?.name, homeClub: getClubById(nextMatch.home), awayClub: getClubById(nextMatch.away), homePlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.home) ?? [], awayPlayers: activeMarketEngine?.getSelectablePlayers(nextMatch.away) ?? [], managedClubId: currentCareer.clubId, preparation: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationDraft.settings : getCareerMatchPreparation(currentCareer, nextMatch.id), availability: getCareerAvailability(currentCareer, nextMatch.date), selectedPlayerId: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationSelectedPlayerId : null }) : `<section class="season-panel"><p class="career-muted">Não há partida pendente para hoje. Volte à Central do Treinador para consultar o próximo compromisso.</p><button type="button" class="primary-button" data-route="career-dashboard">Voltar à central</button></section>`;
+      const managedSquad = currentCareer && activeMarketEngine ? activeMarketEngine.getSelectablePlayers(currentCareer.clubId) : [];
+      const relatedRoster = validateRelatedMatchRoster(managedSquad, currentCareer?.squadRelatedPlayerIds);
+      const draftPreparation = matchPreparationDraft?.matchId === nextMatch?.id ? matchPreparationDraft?.settings ?? null : null;
+      const savedPreparationForView = draftPreparation ?? (nextMatch && currentCareer ? getCareerMatchPreparation(currentCareer, nextMatch.id) : null);
+      const normalizedPreparation = savedPreparationForView ? createMatchPreparation({ players: relatedRoster.players, formation: savedPreparationForView.formation, playerIds: savedPreparationForView.playerIds, tactics: savedPreparationForView.tactics }) : createMatchPreparation({ players: relatedRoster.players });
+      const matchViewHtml = nextMatchIsToday && nextMatch ? renderMatchView({ match: nextMatch, competitionName: selectedCompetition?.name, homeClub: getClubById(nextMatch.home), awayClub: getClubById(nextMatch.away), homePlayers: nextMatch.home === currentCareer.clubId ? relatedRoster.players : activeMarketEngine?.getSelectablePlayers(nextMatch.home) ?? [], awayPlayers: nextMatch.away === currentCareer.clubId ? relatedRoster.players : activeMarketEngine?.getSelectablePlayers(nextMatch.away) ?? [], managedClubId: currentCareer.clubId, preparation: normalizedPreparation, relatedStatus: relatedRoster, availability: getCareerAvailability(currentCareer, nextMatch.date), selectedPlayerId: matchPreparationDraft?.matchId === nextMatch.id ? matchPreparationSelectedPlayerId : null }) : `<section class="season-panel"><p class="career-muted">Não há partida pendente para hoje. Volte à Central do Treinador para consultar o próximo compromisso.</p><button type="button" class="primary-button" data-route="career-dashboard">Voltar à central</button></section>`;
 
       root.innerHTML = `
         ${currentCareer ? "" : `
@@ -386,16 +499,19 @@ export const careerModule = {
           ` : `
             <section class="career-area-panel">
               <div class="career-area-heading">
-                <button type="button" class="secondary-button" data-route="career-dashboard">← Painel da carreira</button>
+                <button type="button" class="secondary-button" data-route="${view.startsWith("career-area-squad-") ? "career-area-squad" : "career-dashboard"}">← ${view.startsWith("career-area-squad-") ? "Meu Elenco" : "Painel da carreira"}</button>
                 <p class="eyebrow">ÁREA DO CLUBE</p>
-                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
+                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-squad-contracts":"Contratos do elenco", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
               </div>
               ${view === "career-area-market" ? marketPanel : ""}
               ${view === "career-area-finance" ? financePanel : ""}
               ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section><section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
-              ${view === "career-area-squad" ? `<section class="season-panel"><p class="eyebrow">ELENCO</p><p>O painel de elenco será organizado na próxima etapa, com os jogadores da sua carreira e suas informações.</p><button type="button" class="secondary-button" data-route="career-area-market">Abrir gestão do elenco e mercado</button></section>` : ""}
+              ${view === "career-area-squad" ? squadAreaMenu : ""}
+              ${view === "career-area-squad-plantel" ? squadPanel : ""}
+              ${view === "career-area-squad-contracts" ? contractsPanel : ""}
+              ${squadAreaPlaceholders[view] ? `<section class="season-panel squad-subarea-panel"><p class="eyebrow">MEU ELENCO</p><h3>${squadAreaPlaceholders[view][0]}</h3><p class="career-muted">${squadAreaPlaceholders[view][1]}</p><p class="career-muted">Esta opção já possui uma tela própria na navegação; seus recursos serão implementados em uma próxima etapa.</p></section>` : ""}
               ${["career-area-tactics", "career-area-training", "career-area-staff", "career-area-scouting", "career-area-youth", "career-area-club", "career-area-inbox", "career-area-board", "career-area-settings"].includes(view) ? `<section class="season-panel"><p class="career-muted">Esta área terá seus recursos próprios nas próximas etapas. Sua carreira e seus dados continuam preservados.</p></section>` : ""}
             </section>
           `}
@@ -549,7 +665,7 @@ export const careerModule = {
 
       const data = new FormData(form);
       const allPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
-      const players = getAvailableMatchPlayers(allPlayers, career, career.currentDate);
+      const relatedCheck = validateRelatedMatchRoster(allPlayers, career.squadRelatedPlayerIds);
       const settings = {
         formation: String(data.get("formation") ?? "4-3-3"),
         playerIds: Array.from({ length: 11 }, (_, i) => String(data.get("player-" + i) ?? "")),
@@ -561,22 +677,20 @@ export const careerModule = {
           defensiveLine: String(data.get("defensiveLine") ?? "normal")
         }
       };
-
+      // Detecta indisponibilidades antes da validação genérica da escalação.
+      const unavailable = getUnavailableStartingPlayers(settings, relatedCheck.players, career, match.date);
+      const players = getAvailableMatchPlayers(relatedCheck.players, career, match.date);
       const check = validateMatchPreparation(settings, players);
-      if (!check.ok) {
-        window.alert(check.message);
-        return;
-      }
-
-      const unavailable = getUnavailableStartingPlayers(settings, allPlayers, career, match.date);
-      if (unavailable.length) {
-        showUnavailableStartersDialog(matchId, unavailable);
+      if (!relatedCheck.ok || unavailable.length || !check.ok) {
+        showMatchPreparationIssuesDialog(matchId, relatedCheck, unavailable, check);
         return;
       }
 
       const confirmedPreparation = { ...settings, confirmedAt: new Date().toISOString() };
-      const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
-      const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+      // O elenco levado ao jogo contém apenas relacionados disponíveis: isso define também o banco de reservas.
+      const managedMatchPlayers = getManagedMatchdayRoster(allPlayers, career.squadRelatedPlayerIds, career, match.date);
+      const homePlayers = match.home === career.clubId ? managedMatchPlayers : activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+      const awayPlayers = match.away === career.clubId ? managedMatchPlayers : activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
       let liveEngine;
       try {
         liveEngine = createLiveMatch({
@@ -678,6 +792,7 @@ root.addEventListener("submit", event => {
           return createSeasonEngine(latest.competitionId, latest.matchResults ?? []).getAvailableMatches().filter(match => match.home === latest.clubId || match.away === latest.clubId);
         }
       });
+      activateCareerWorld(result.career);
       gameState.setCareer(result.career);
       if (navigationHandler) navigationHandler("career-dashboard");
       else render();
@@ -760,7 +875,8 @@ root.addEventListener("submit", event => {
           playerId,
           playerName: player.name,
           monthlyWage: Number(data.get("monthlyWage")),
-          startDate: String(data.get("startDate") ?? "")
+          startDate: String(data.get("startDate") ?? ""),
+          endDate: String(data.get("endDate") ?? "") || null
         });
         if (!result.ok) {
           const message = result.reason === "wage-budget-exceeded" ? "Esse salário ultrapassa o limite mensal da folha." : result.reason === "active-contract-exists" ? "Este jogador já possui contrato cadastrado." : "Não foi possível registrar o contrato. Confira os dados e tente novamente.";
@@ -815,8 +931,12 @@ root.addEventListener("submit", event => {
       activateCareerWorld(career);
       const home = getClubById(match.home)?.name ?? match.home;
       const away = getClubById(match.away)?.name ?? match.away;
-      const homeStrength = calculateTeamStrength(match.home, activeMarketEngine);
-      const awayStrength = calculateTeamStrength(match.away, activeMarketEngine);
+      const moraleSource = {
+        getSelectablePlayers: clubId => clubId === career.clubId ? applyCareerMorale(activeMarketEngine?.getSelectablePlayers(clubId) ?? []) : activeMarketEngine?.getSelectablePlayers(clubId) ?? [],
+        hasRoster: clubId => activeMarketEngine?.hasRoster?.(clubId) ?? true
+      };
+      const homeStrength = calculateTeamStrength(match.home, moraleSource);
+      const awayStrength = calculateTeamStrength(match.away, moraleSource);
       const savedPreparation = career.matchPreparations?.[matchId] ?? null;
       const homePreparation = match.home === career.clubId ? savedPreparation : null;
       const awayPreparation = match.away === career.clubId ? savedPreparation : null;
@@ -938,7 +1058,14 @@ root.addEventListener("submit", event => {
 
         const squadSnapshot = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
         if (!Array.isArray(squadSnapshot)) throw new Error("Não foi possível consultar o elenco.");
-        updatePostMatchProgress(75, "Elenco consultado. Nenhum atributo foi alterado.");
+        const playerRatings = Array.isArray(savedResult.simulation?.playerRatings) ? savedResult.simulation.playerRatings : [];
+        const isHome = postMatchFlow.match.home === career.clubId;
+        const teamOutcome = savedResult.homeGoals === savedResult.awayGoals ? "draw" : ((isHome && savedResult.homeGoals > savedResult.awayGoals) || (!isHome && savedResult.awayGoals > savedResult.homeGoals) ? "win" : "loss");
+        const participation = squadSnapshot.map(player => { const performance = playerRatings.find(item => item.id === player.id && item.teamId === career.clubId); return { playerId: player.id, minutes: Number(performance?.minutesPlayed ?? 0), rating: performance ? Number(performance.rating) : null, teamOutcome }; });
+        const moraleResult = activePlayerMorale?.recordMatch({ matchId, date: savedResult.date ?? postMatchFlow.match.date, players: participation });
+        if (moraleResult && !moraleResult.ok) throw new Error("Não foi possível atualizar a moral dos atletas.");
+        if (moraleResult?.career) career = moraleResult.career;
+        updatePostMatchProgress(75, "Participação e desempenho individual refletidos na moral dos atletas.");
         await waitForPaint();
 
         const processedIds = Array.isArray(career.postMatchProcessedMatchIds) ? career.postMatchProcessedMatchIds : [];
@@ -975,7 +1102,96 @@ root.addEventListener("submit", event => {
     }
 
 
+    root.addEventListener("input", event => {
+      if (event.target.id !== "squad-search") return;
+      const query = event.target.value.trim().toLocaleLowerCase("pt-BR");
+      root.querySelectorAll(".squad-player-entry").forEach(card => { const categoryVisible = root.querySelector("[data-squad-filter].is-active")?.dataset.squadFilter || "all"; card.hidden = (categoryVisible!=="all" && card.dataset.squadCategory!==categoryVisible) || !card.dataset.squadSearch.includes(query); });
+      root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll(".squad-player-entry")].some(card=>!card.hidden); });
+    });
+    root.addEventListener("submit", event => {
+      const counterForm = event.target.closest("[data-contract-counter-form]");
+      if (counterForm && activeContractNegotiations && activeCareerTime) {
+        event.preventDefault(); const playerId=counterForm.dataset.contractCounterForm;
+        const result=activeContractNegotiations.respondToCounteroffer({playerId,decision:"new-offer",durationYears:Number(counterForm.elements.durationYears.value),monthlyWage:Number(counterForm.elements.monthlyWage.value),currentDate:activeCareerTime.getCurrentDate()});
+        if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A nova oferta ultrapassa o teto salarial disponível.":"Não foi possível enviar a nova oferta.");return;}
+        const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();gameState.setCareer(result.career);render(currentView);
+        const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate(),morale:activePlayerMorale}),row=rows.find(item=>item.player.id===playerId);
+        if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;
+      }
+      const form = event.target.closest("[data-contract-renew-form]");
+      if (!form || !activeContractNegotiations || !activeCareerTime) return;
+      event.preventDefault();
+      const career = storage.get(selectedCareerId);
+      const player = activeMarketEngine?.getPlayer(form.dataset.contractRenewForm);
+      if (!career || !player) return;
+      const result = activeContractNegotiations.submitRenewalOffer({
+        playerId: player.id, playerName: player.name, playerPhotoUrl: player.photoUrl ?? null,
+        durationYears: Number(form.elements.durationYears.value),
+        monthlyWage: Number(form.elements.monthlyWage.value),
+        currentDate: activeCareerTime.getCurrentDate()
+      });
+      if (!result.ok) {
+        const messages = {
+          "wage-budget-exceeded": "A proposta ultrapassa o teto salarial disponível.",
+          "offer-already-pending": "Já existe uma proposta aguardando resposta.",
+          "cooldown-active": "Este jogador pediu um tempo antes de voltar a negociar. Ele poderá procurar o clube espontaneamente ou receber nova proposta após " + formatCareerDate(result.untilDate) + ".",
+          "active-contract-not-found": "Não foi encontrado um contrato ativo para este atleta."
+        };
+        window.alert(messages[result.reason] ?? "Não foi possível enviar a proposta.");
+        return;
+      }
+      root.querySelector("[data-contract-profile-backdrop]")?.remove();
+      gameState.setCareer(result.career);
+      render(currentView);
+      const rows = getCareerContractRows({ career: result.career, finance: activeCareerFinance, engine: activeMarketEngine, currentDate: activeCareerTime.getCurrentDate(), morale: activePlayerMorale });
+      const row = rows.find(item => item.player.id === player.id);
+      if (row) root.insertAdjacentHTML("beforeend", renderCareerContractProfile(row, getClubById(career.clubId)?.name ?? "Clube", {
+        negotiation: activeContractNegotiations.getForPlayer(player.id),
+        wageBudgetAvailable: activeCareerFinance.getSummary().wageBudgetAvailable
+      }));
+    });
+
     root.addEventListener("click", event => {
+      if (event.target.closest("[data-squad-profile-close]") || event.target.matches("[data-squad-profile-backdrop]")) { root.querySelector("[data-squad-profile-container]")?.replaceChildren(); return; }
+      const relatedToggle = event.target.closest("[data-squad-related-toggle]");
+      if (relatedToggle) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career || !activeMarketEngine) return;
+        const playerId = relatedToggle.dataset.squadRelatedToggle;
+        const relatedIds = Array.isArray(career.squadRelatedPlayerIds) ? [...career.squadRelatedPlayerIds] : [];
+        const index = relatedIds.indexOf(playerId);
+        if (index >= 0) relatedIds.splice(index, 1);
+        else { if (relatedIds.length >= 25) { window.alert("A lista permanente permite no máximo 25 atletas."); return; } relatedIds.push(playerId); }
+        const saved = storage.save({ ...career, squadRelatedPlayerIds: relatedIds, updatedAt: new Date().toISOString() });
+        if (!saved.ok) { window.alert("Não foi possível salvar a lista de relacionados nesta carreira."); return; }
+        gameState.setCareer(saved.career);
+        const status = getRelatedRosterStatus(activeMarketEngine.getSelectablePlayers(career.clubId), relatedIds);
+        relatedToggle.classList.toggle("is-selected", index < 0);
+        relatedToggle.setAttribute("aria-pressed", String(index < 0));
+        relatedToggle.textContent = index < 0 ? "REMOVER" : "RELACIONAR";
+        const count = root.querySelector("[data-squad-related-count]");
+        const feedback = root.querySelector("[data-squad-related-status]");
+        if (count) count.textContent = `${status.count}/25`;
+        if (feedback) feedback.textContent = status.ready ? "Lista pronta para o pré-jogo." : `${Math.max(0,20-status.count)} atleta(s) para atingir o mínimo de 20 • ${Math.max(0,2-status.goalkeepers)} goleiro(s) para cumprir o mínimo de 2.`;
+        return;
+      }
+      const squadPlayerButton = event.target.closest("[data-squad-player-id]");
+      if (squadPlayerButton) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        const player = career ? activeMarketEngine?.getClubRoster(career.clubId).find(item => item.id === squadPlayerButton.dataset.squadPlayerId) : null;
+        const container = root.querySelector("[data-squad-profile-container]");
+        if (player && container) { container.innerHTML = renderCareerSquadProfile(player, getClubById(career.clubId)?.name ?? career.clubId); container.querySelector(".player-profile-modal")?.focus(); }
+        return;
+      }
+      const squadFilter = event.target.closest("[data-squad-filter]");
+      if (squadFilter) {
+        const filter = squadFilter.dataset.squadFilter;
+        root.querySelectorAll("[data-squad-filter]").forEach(button => { const active=button===squadFilter; button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active)); });
+        const query = root.querySelector("#squad-search")?.value.trim().toLocaleLowerCase("pt-BR") || "";
+        root.querySelectorAll(".squad-player-entry").forEach(card => { card.hidden = (filter!=="all" && card.dataset.squadCategory!==filter) || !card.dataset.squadSearch.includes(query); });
+        root.querySelectorAll(".squad-position-group").forEach(group => { group.hidden = ![...group.querySelectorAll(".squad-player-entry")].some(card=>!card.hidden); });
+        return;
+      }
       if (event.target.closest("[data-live-match-pause]")) { liveMatchController?.togglePause(); return; }
       if (event.target.closest("[data-live-match-exit]")) { render("career-match"); return; }
       const startLiveMatchButton = event.target.closest("[data-start-live-match]");
@@ -988,8 +1204,16 @@ root.addEventListener("submit", event => {
         if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         const savedPreparation = career.matchPreparations?.[matchId];
         if (!savedPreparation?.confirmedAt) { window.alert("Salve a preparação antes de iniciar a partida."); return; }
-        const homePlayers = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
-        const awayPlayers = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+        const clubPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
+        const relatedCheck = validateRelatedMatchRoster(clubPlayers, career.squadRelatedPlayerIds);
+        if (!relatedCheck.ok) { window.alert(relatedCheck.message); return; }
+        const availableRelated = getAvailableMatchPlayers(relatedCheck.players, career, match.date);
+        const savedLineupCheck = validateMatchPreparation(savedPreparation, availableRelated);
+        if (!savedLineupCheck.ok) { window.alert("A escalação salva não corresponde mais à lista de relacionados ou possui jogador indisponível. Volte à preparação e ajuste os titulares."); return; }
+        const homeRoster = activeMarketEngine?.getSelectablePlayers(match.home) ?? [];
+        const awayRoster = activeMarketEngine?.getSelectablePlayers(match.away) ?? [];
+        const homePlayers = match.home === career.clubId ? applyCareerMorale(homeRoster) : homeRoster;
+        const awayPlayers = match.away === career.clubId ? applyCareerMorale(awayRoster) : awayRoster;
         try {
           activeLiveMatchEngine = createLiveMatch({
             match,
@@ -1017,6 +1241,7 @@ root.addEventListener("submit", event => {
       const goPreparationButton = event.target.closest("[data-go-match-preparation]");
       if (goPreparationButton) {
         root.querySelector("[data-unavailable-starters-dialog]")?.remove();
+        root.querySelector("[data-match-preparation-issues-dialog]")?.remove();
         render("career-match");
         return;
       }
@@ -1027,7 +1252,8 @@ root.addEventListener("submit", event => {
         if (!form || !career) return;
         const matchId = form.dataset.matchPreparation;
         const allPlayers = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
-        const players = getAvailableMatchPlayers(allPlayers, career, career.currentDate);
+        const relatedPlayers = getRelatedMatchRoster(allPlayers, career.squadRelatedPlayerIds);
+        const players = getAvailableMatchPlayers(relatedPlayers, career, career.currentDate);
         const data = new FormData(form);
         const settings = {
           formation: String(data.get("formation") ?? "4-3-3"),
@@ -1048,8 +1274,8 @@ root.addEventListener("submit", event => {
           return;
         }
         const firstId = matchPreparationSelectedPlayerId;
-        const firstKnown = allPlayers.some(player => player.id === firstId);
-        const secondKnown = allPlayers.some(player => player.id === tappedId);
+        const firstKnown = relatedPlayers.some(player => player.id === firstId);
+        const secondKnown = relatedPlayers.some(player => player.id === tappedId);
         const firstUnavailableStarter = settings.playerIds.includes(firstId) && !players.some(player => player.id === firstId);
         const secondUnavailableStarter = settings.playerIds.includes(tappedId) && !players.some(player => player.id === tappedId);
         const firstIsAvailable = players.some(player => player.id === firstId) || firstUnavailableStarter;
@@ -1141,8 +1367,12 @@ root.addEventListener("submit", event => {
         const result = activeCareerTime.advanceUntilNextMatch({ confirmed: true });
         root.querySelector("[data-advance-until-dialog]")?.remove();
         if (!result.ok) { window.alert(result.reason === "storage-unavailable" ? "Não foi possível salvar o avanço. A data não foi alterada." : "O calendário encontrou uma partida pendente. Nenhum dia foi avançado."); return; }
-        gameState.setCareer(result.career);
+        const processed = activeContractNegotiations?.processDueOffers(result.career.currentDate);
+        const updatedCareer = processed?.ok ? processed.career : result.career;
+        activeCareerFinance?.refreshCareer(updatedCareer);
+        gameState.setCareer(updatedCareer);
         render(currentView);
+        if (processed?.messages?.length) showContractMessages(processed.messages);
         return;
       }
 
@@ -1163,10 +1393,26 @@ root.addEventListener("submit", event => {
         const result = activeCareerTime.advanceDay({ confirmed: true });
         root.querySelector("[data-career-time-dialog]")?.remove();
         if (!result.ok) { window.alert(result.reason === "storage-unavailable" ? "Não foi possível salvar o avanço do dia neste aparelho. A data não foi alterada." : "Não foi possível avançar a data."); return; }
-        gameState.setCareer(result.career);
+        const processed = activeContractNegotiations?.processDueOffers(result.career.currentDate);
+        const updatedCareer = processed?.ok ? processed.career : result.career;
+        activeCareerFinance?.refreshCareer(updatedCareer);
+        gameState.setCareer(updatedCareer);
         render(currentView);
+        if (processed?.messages?.length) showContractMessages(processed.messages);
         return;
       }
+      const counterDecision=event.target.closest("[data-contract-counter-decision]");
+      if(counterDecision&&activeContractNegotiations&&activeCareerTime){const playerId=counterDecision.dataset.contractCounterPlayer,decision=counterDecision.dataset.contractCounterDecision;const result=activeContractNegotiations.respondToCounteroffer({playerId,decision,currentDate:activeCareerTime.getCurrentDate()});if(!result.ok){window.alert(result.reason==="wage-budget-exceeded"?"A contraproposta ultrapassa o teto salarial disponível.":"Não foi possível registrar sua decisão.");return;}const career=storage.get(selectedCareerId),player=activeMarketEngine?.getPlayer(playerId);root.querySelector("[data-contract-profile-backdrop]")?.remove();activeCareerFinance?.refreshCareer(result.career);gameState.setCareer(result.career);render(currentView);const rows=getCareerContractRows({career:result.career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime.getCurrentDate(),morale:activePlayerMorale}),row=rows.find(item=>item.player.id===playerId);if(row&&player)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable}));return;}
+      if(event.target.closest("[data-close-contract-message]")){root.querySelector("[data-contract-message-dialog]")?.remove();return;}
+      const messageButton=event.target.closest("[data-contract-message-open]");
+      if(messageButton&&activeCareerFinance&&activeMarketEngine){const playerId=messageButton.dataset.contractMessageOpen,career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const messageId=messageButton.dataset.contractMessageId;if(messageId)activeContractNegotiations?.markMessageRead(messageId);root.querySelector("[data-contract-message-dialog]")?.remove();root.querySelector("[data-contract-profile-backdrop]")?.remove();const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate,morale:activePlayerMorale});const row=rows.find(item=>item.player.id===playerId);const player=activeMarketEngine.getPlayer(playerId);const message=activeContractNegotiations?.getMessages().filter(item=>item.playerId===playerId).slice(-1)[0]??null;if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(playerId),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable,morale:activePlayerMorale?.getProfile(playerId,player),message,cooldown:activeContractNegotiations?.getCooldownForPlayer(playerId,activeCareerTime?.getCurrentDate())}));return;}
+      const contractPlayer=event.target.closest("[data-contract-player]");
+      if(contractPlayer&&activeCareerFinance&&activeMarketEngine){const career=selectedCareerId?storage.get(selectedCareerId):null;if(!career)return;const rows=getCareerContractRows({career,finance:activeCareerFinance,engine:activeMarketEngine,currentDate:activeCareerTime?.getCurrentDate()??career.currentDate,morale:activePlayerMorale});const row=rows.find(item=>item.player.id===contractPlayer.dataset.contractPlayer);if(row)root.insertAdjacentHTML("beforeend",renderCareerContractProfile(row,getClubById(career.clubId)?.name??"Clube",{negotiation:activeContractNegotiations?.getForPlayer(row.player.id),wageBudgetAvailable:activeCareerFinance.getSummary().wageBudgetAvailable,morale:activePlayerMorale?.getProfile(row.player.id,row.player),message:activeContractNegotiations?.getMessages().filter(item=>item.playerId===row.player.id).slice(-1)[0]??null,cooldown:activeContractNegotiations?.getCooldownForPlayer(row.player.id,activeCareerTime?.getCurrentDate())}));return;}
+      if(event.target.closest("[data-contract-profile-close]")||event.target.matches("[data-contract-profile-backdrop]")){root.querySelector("[data-contract-profile-backdrop]")?.remove();return;}
+      const releaseContractPlayer=event.target.closest("[data-contract-release]");
+      if(releaseContractPlayer&&activeCareerMarket&&activeCareerTime){const playerId=releaseContractPlayer.dataset.contractRelease,player=activeMarketEngine?.getPlayer(playerId),career=selectedCareerId?storage.get(selectedCareerId):null;if(!player||!career)return;const fee=Number(releaseContractPlayer.dataset.contractReleaseFee)||0;if(!window.confirm("Dispensar "+player.name+"? O clube pagará "+formatCareerMoney(fee)+" de multa rescisória. O contrato será encerrado e o atleta ficará sem clube. Esta ação não poderá ser desfeita nesta carreira."))return;const date=activeCareerTime.getCurrentDate();const released=activeCareerMarket.release(playerId,date,fee);if(!released.ok){window.alert(released.reason==="insufficient-balance"?"O clube não tem saldo suficiente para pagar a multa rescisória.":"Não foi possível dispensar o jogador. Confira o contrato e o orçamento do clube.");return;}const cancelled=activeContractNegotiations?.cancelForPlayer(playerId,date);const updatedCareer=cancelled?.ok?cancelled.career:released.career;activeCareerFinance?.refreshCareer(updatedCareer);root.querySelector("[data-contract-profile-backdrop]")?.remove();gameState.setCareer(updatedCareer);render(currentView);window.alert(player.name+" foi dispensado. O clube pagou "+formatCareerMoney(fee)+" de multa, o contrato foi encerrado e o salário liberado.");return;}
+      const terminationDecision=event.target.closest("[data-contract-termination-decision]");
+      if(terminationDecision&&activeCareerMarket&&activeCareerTime&&activeContractNegotiations){const playerId=terminationDecision.dataset.contractTerminationPlayer,decision=terminationDecision.dataset.contractTerminationDecision,contract=activeCareerFinance?.getContracts().find(item=>item.playerId===playerId&&item.active!==false),player=activeMarketEngine?.getPlayer(playerId);if(!contract||!player)return;const date=activeCareerTime.getCurrentDate();if(decision==="accept"){const fee=Number(contract.releaseClause)||Math.max(1,contract.monthlyWage*3);if(!window.confirm("Aceitar o pedido de rescisão de "+player.name+"? O clube receberá "+formatCareerMoney(fee)+" de compensação e o atleta ficará livre."))return;const ended=activeCareerMarket.playerTermination(playerId,date,fee);if(!ended.ok){window.alert("Não foi possível concluir a rescisão. Confira o contrato e tente novamente.");return;}activeContractNegotiations.respondToTerminationRequest({playerId,decision,currentDate:date});const cancelled=activeContractNegotiations.cancelForPlayer(playerId,date);const updated=cancelled?.ok?cancelled.career:ended.career;activeCareerFinance?.refreshCareer(updated);gameState.setCareer(updated);render(currentView);window.alert("Rescisão aceita. "+formatCareerMoney(fee)+" foram registrados como compensação ao clube.");return;}const refused=activeContractNegotiations.respondToTerminationRequest({playerId,decision,currentDate:date});if(!refused.ok){window.alert("Não foi possível registrar a decisão.");return;}activeCareerFinance?.refreshCareer(refused.career);gameState.setCareer(refused.career);render(currentView);window.alert("Pedido de rescisão recusado. O contrato continua válido.");return;}
       const terminateContract = event.target.closest("[data-finance-terminate]");
       if (terminateContract && activeCareerFinance) {
         const result = activeCareerFinance.terminateContract(terminateContract.dataset.financeTerminate, new Date().toISOString().slice(0, 10));
@@ -1286,7 +1532,7 @@ root.addEventListener("submit", event => {
       }
     });
 
-    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeCareerTime = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
     function renderSaved() { selectedCareerId = null; activeCareerTime = null; render("load"); }
 
     return {

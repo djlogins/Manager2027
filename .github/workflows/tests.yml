@@ -7,6 +7,7 @@ on:
       - etapa-06-motor-partidas
       - etapa-07-elencos-jogadores
       - etapa-08-escudos-oficiais
+      - etapa-09-meu-elenco
   pull_request:
   workflow_dispatch:
 permissions:

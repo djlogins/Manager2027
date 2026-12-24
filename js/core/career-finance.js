@@ -36,6 +36,14 @@ export function createCareerFinance({ career, storage }) {
     return saved.ok ? { ...result, career: saved.career, summary: saved.summary } : saved;
   }
 
+  function updateContract(details) {
+    const candidate = createClubFinance(finance.exportState());
+    const result = candidate.updateContract(details);
+    if (!result.ok) return result;
+    const saved = persist(candidate);
+    return saved.ok ? { ...result, career: saved.career, summary: saved.summary } : saved;
+  }
+
   function terminateContract(playerId, date) {
     const candidate = createClubFinance(finance.exportState());
     const result = candidate.terminateContract(playerId, date);
@@ -83,6 +91,7 @@ export function createCareerFinance({ career, storage }) {
     getState() { return finance.exportState(); },
     registerContract,
     terminateContract,
+    updateContract,
     postEntry,
     processMonth,
     refreshCareer(career) {

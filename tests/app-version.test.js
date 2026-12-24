@@ -28,19 +28,27 @@ test("versão exibida pelo aplicativo acompanha a versão do pacote", () => {
   assert.ok(index.includes('id="app-version">' + packageVersion + '<'));
 });
 
+test("interface do jogo não deve ser traduzida automaticamente pelo navegador", () => {
+  assert.match(index, /<html lang="pt-BR" translate="no" class="notranslate">/);
+  assert.match(index, /<meta name="google" content="notranslate">/);
+  assert.match(index, /<body translate="no">/);
+  assert.match(index, /id="app" class="main-content notranslate" translate="no"/);
+});
+
 test("HTML identifica os arquivos de entrada com a versão atual para evitar cache antigo", () => {
   assert.ok(index.includes("./css/global.css?v=" + packageVersion));
   assert.ok(index.includes("./js/core/app.js?v=" + packageVersion));
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v110`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v127`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
   const requiredRuntimeFiles = [
     "./js/ui/club-crest.js",
     "./js/core/career-finance.js",
+    "./js/core/career-contract-negotiations.js",
     "./js/core/career-market.js",
     "./js/core/club-finance.js",
     "./js/core/player-market-engine.js",
@@ -48,7 +56,9 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/data/club-finance-profiles.js",
     "./js/data/rosters/index.js",
     "./js/modules/career/finance-view.js",
-    "./js/modules/career/market-view.js"
+    "./js/modules/career/market-view.js",
+    "./js/modules/career/squad-view.js",
+    "./js/modules/career/contracts-view.js"
   ];
   for (const file of requiredRuntimeFiles) assert.ok(serviceWorker.includes(file), "arquivo ausente do cache offline: " + file);
 });

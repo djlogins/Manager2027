@@ -1,0 +1,110 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { renderCareerSquadPanel, renderCareerSquadProfile, getRelatedRosterStatus } from "../js/modules/career/squad-view.js";
+import { getRelatedMatchRoster, getManagedMatchdayRoster, validateRelatedMatchRoster } from "../js/modules/career/module.js";
+import { vascoRoster } from "../js/data/rosters/vasco.js";
+
+const view = readFileSync(new URL("../js/modules/career/squad-view.js", import.meta.url), "utf8");
+const matchView = readFileSync(new URL("../js/modules/career/match-view.js", import.meta.url), "utf8");
+const career = readFileSync(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const app = readFileSync(new URL("../js/core/app.js", import.meta.url), "utf8");
+const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const sw = readFileSync(new URL("../service-worker.js", import.meta.url), "utf8");
+
+test("Meu Elenco usa o elenco da carreira ativa e separa os setores", () => {
+  assert.match(view, /engine\.getClubRoster\(career\.clubId\)/);
+  for (const label of ["GOLEIROS","DEFESA","MEIO-CAMPO","ATAQUE"]) assert.match(view, new RegExp(label));
+  assert.match(career, /view === "career-area-squad-plantel" \? squadPanel/);
+});
+
+test("nomes e categorias são exibidos com a grafia original do cadastro", () => {
+  const breno = vascoRoster.players.find(player => player.id === "vasco-breno-sales");
+  assert.ok(breno);
+  assert.equal(breno.name, "Breno Sales");
+  assert.equal(breno.fullName, "Breno Sales do Nascimento");
+  assert.match(view, /Categorias de base/);
+  assert.doesNotMatch(view, /Categorias básicas/);
+});
+
+test("Meu Elenco oferece busca, filtros e ficha individual", () => {
+  assert.match(view, /data-squad-filter/);
+  assert.match(view, /type="search"/);
+  assert.match(view, /renderCareerSquadProfile/);
+  assert.match(career, /data-squad-player-id/);
+});
+
+test("versão 0.63.0 e cache do aplicativo estão sincronizados", () => {
+  assert.equal(pkg.version, "0.63.0");
+  assert.match(html, /0\.63\.0/);
+  assert.match(app, /0\.63\.0/);
+  assert.match(sw, /CACHE_PREFIX.*v127/);
+  assert.match(sw, /squad-view\.js/);
+});
+
+test("renderiza o elenco da carreira com dados reais do motor sem inventar campos", () => {
+  const roster = [
+    { id:"gk-1", name:"Goleiro Teste", position:"GOL", age:25, shirtNumber:1, overall:70, potential:75, squadCategory:"professional", contractStatus:"confirmed", rosterRole:"current", movementType:"none", attributes:{diving:70,handling:70,kicking:70,reflexes:70,speed:70,positioning:70} },
+    { id:"fw-1", name:"Atacante Base", position:"ATA", age:18, shirtNumber:null, overall:64, potential:82, squadCategory:"sub20", contractStatus:"youth", rosterRole:"current", movementType:"none", attributes:null }
+  ];
+  const html = renderCareerSquadPanel({ career:{clubId:"vasco"}, engine:{getClubRoster:()=>roster,getSelectablePlayers:()=>roster}, getClubName:()=> "Vasco" });
+  assert.match(html, /GOLEIROS/);
+  assert.match(html, /DEFESA|ATAQUE/);
+  assert.match(html, /Goleiro Teste/);
+  assert.match(html, /Atacante Base/);
+  assert.match(html, /data-squad-category="base"/);
+  assert.match(html, /class="club-crest/);
+  const profile=renderCareerSquadProfile(roster[0],"Vasco");
+  assert.match(profile,/FICHA DO JOGADOR/);
+  assert.match(profile,/Defesas/);
+});
+
+test("pré-jogo usa somente relacionados e bloqueia regras incompletas", () => {
+  const roster=[{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:24},(_,i)=>({id:"p"+i,position:"ATA"}))];
+  const ids=roster.slice(0,20).map(p=>p.id);
+  assert.equal(validateRelatedMatchRoster(roster,ids).ok,true);
+  assert.equal(validateRelatedMatchRoster(roster,ids.slice(0,19)).reason,"minimum-related");
+  assert.equal(validateRelatedMatchRoster(roster,roster.map(p=>p.id)).reason,"maximum-related");
+  assert.equal(validateRelatedMatchRoster(roster,ids.filter(id=>id!=="g2").concat("p20")).reason,"missing-related-goalkeepers");
+  assert.deepEqual(getRelatedMatchRoster(roster,["g1","p0","missing"]).map(p=>p.id),["g1","p0"]);
+  assert.match(career,/savedLineupCheck = validateMatchPreparation/);
+});
+
+test("banco de reservas contém somente relacionados disponíveis para a partida", () => {
+  const roster = [{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:20},(_,i)=>({id:"p"+i,position:"ATA"})),{id:"fora-da-lista",position:"ATA"}];
+  const relatedIds = roster.slice(0,20).map(player=>player.id);
+  const careerData = {playerAvailability:{p3:{status:"injured",reason:"Lesão muscular",fromDate:"2027-01-01",untilDate:"2027-01-20"},p4:{status:"suspended",reason:"Suspensão",fromDate:"2027-01-01",untilDate:"2027-01-20"}}};
+  const matchday = getManagedMatchdayRoster(roster,relatedIds,careerData,"2027-01-10");
+  assert.equal(matchday.length,18);
+  assert.ok(matchday.every(player=>relatedIds.includes(player.id)));
+  assert.ok(!matchday.some(player=>["p3","p4","fora-da-lista"].includes(player.id)));
+  assert.match(career,/const managedMatchPlayers = getManagedMatchdayRoster/);
+  assert.match(career,/players: homePlayers/);
+});
+
+test("pré-jogo mantém o botão clicável e não exibe bloqueio de goleiros inline", () => {
+  assert.ok(matchView.includes('type="submit">SALVAR E JOGAR PARTIDA'));
+  assert.doesNotMatch(matchView, /relatedReady/);
+  assert.doesNotMatch(matchView, /relatedStatus\\.message/);
+  assert.match(matchView, /o jogo verificará os requisitos da lista e da escalação/);
+});
+
+test("pré-jogo explica pendências de relacionados, lesões e suspensões antes de bloquear", () => {
+  assert.match(career, /showMatchPreparationIssuesDialog/);
+  assert.match(career, /Não é possível iniciar a partida/);
+  assert.match(career, /LESÃO/);
+  assert.match(career, /SUSPENSÃO/);
+  const submit = career.slice(career.indexOf('root.addEventListener("submit"'));
+  assert.ok(submit.indexOf("getUnavailableStartingPlayers(settings") < submit.indexOf("validateMatchPreparation(settings, players)"));
+  assert.match(career, /data-go-match-preparation/);
+});
+
+test("lista permanente respeita mínimo, máximo e goleiros", () => {
+  const roster = [{id:"g1",position:"GOL"},{id:"g2",position:"GOL"},...Array.from({length:23},(_,i)=>({id:"p"+i,position:"ATA"}))];
+  const ids = roster.slice(0,20).map(p=>p.id);
+  assert.equal(getRelatedRosterStatus(roster,ids).ready,true);
+  assert.equal(getRelatedRosterStatus(roster,ids.slice(0,19)).ready,false);
+  assert.equal(getRelatedRosterStatus(roster,roster.slice(2,22).map(p=>p.id)).ready,false);
+  assert.equal(getRelatedRosterStatus(roster,roster.map(p=>p.id)).ready,true);
+});
