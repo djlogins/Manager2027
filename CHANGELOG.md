@@ -1,3 +1,19 @@
+## [0.95.0] — 2026-12-24
+
+### Adicionado
+- Catálogo das competições regionais brasileiras de 2027: Copa do Nordeste, Copa Sul-Sudeste, Copa Norte e Copa Centro-Oeste.
+- Copa Verde registrada como decisão geral entre os campeões da Copa Norte e da Copa Centro-Oeste, seguindo a estrutura de referência de 2026.
+- Janela oficial de realização das competições regionais (24 de março a 13 de junho de 2027) aplicada conforme o calendário CBF 2027.
+- Quando o regulamento de 2027 ainda não foi publicado, o formato mais recente conhecido é identificado como projeção baseada em 2026, sem confundir projeções com dados oficiais.
+
+### Limites e preservação
+- Participantes, datas de partidas e detalhes não confirmados para 2027 permanecem pendentes; não são inventados.
+- As cinco entradas regionais permanecem planejadas e indisponíveis para jogar; nenhuma alteração no motor de partidas ou nos saves.
+- PR #21 permanece em draft; nenhuma alteração na main.
+
+### Processo
+- Versão 0.95.0 e cache do Service Worker v172 sincronizados.
+
 ## [0.94.0] — 2026-12-24
 
 ### Adicionado
