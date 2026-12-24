@@ -122,6 +122,30 @@ test("o resumo diário pode incluir a agenda mundial sem bloquear o jogo do trei
   assert.equal(advanced.summary.events[0].id, "global-match");
 });
 
+test("o resumo diário reflete os resultados globais processados antes de salvar o dia", () => {
+  const career = { id: "career-global-summary", currentDate: "2027-01-12", dayHistory: [] };
+  const storage = mockStorage(career);
+  const time = createCareerTime({
+    career,
+    storage,
+    getCalendarEvents: (date, processedCareer) => [{
+      id: "ai-match",
+      type: "match",
+      title: "Partida da IA",
+      date,
+      status: processedCareer?.globalFootballState ? "completed" : "scheduled"
+    }],
+    processAdvancement: saved => ({
+      ok: true,
+      career: { ...saved, globalFootballState: { version: 2, updatedAt: "2027-01-13" } }
+    })
+  });
+
+  const result = time.advanceDay({ confirmed: true });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.events[0].status, "completed");
+});
+
 test("a linha do tempo não altera saves ao ser apenas consultada", () => {
   const career = { id: "career-calendar-readonly", currentDate: "2027-01-01", competitionId: "carioca-2027", matchResults: [] };
   const calendar = buildCareerGlobalCalendar(career, { futureSeasonYears: 0 });
