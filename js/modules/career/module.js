@@ -125,21 +125,30 @@ export const careerModule = {
       });
       if (!administration.ok) return administration;
 
-      const globalDevelopment = processGlobalPlayerDevelopment(administration.career, dates);
-      if (!globalDevelopment.ok) return globalDevelopment;
-
-      const simulationMarket = createPlayerMarketEngine([], globalDevelopment.career.playerMarketState ?? playerMarketEngine.exportState());
-      const globalSimulation = simulateGlobalFootball(globalDevelopment.career, {
+      const simulationMarket = createPlayerMarketEngine([], administration.career.playerMarketState ?? playerMarketEngine.exportState());
+      const globalSimulation = simulateGlobalFootball(administration.career, {
         ...dates,
         competitionIds: competitions.map(competition => competition.id),
         getPlayers: clubId => simulationMarket.getSelectablePlayers(clubId),
         getTeamStrength: clubId => calculateTeamStrength(clubId, simulationMarket)
       });
       if (!globalSimulation.ok) return globalSimulation;
+
+      const simulatedMatchResults = globalSimulation.summary.results
+        .map(item => globalSimulation.career.globalFootballState?.competitions?.[item.competitionId]?.results
+          ?.find(result => result.matchId === item.matchId))
+        .filter(Boolean);
+      const globalDevelopment = processGlobalPlayerDevelopment(globalSimulation.career, {
+        ...dates,
+        matchResults: simulatedMatchResults
+      });
+      if (!globalDevelopment.ok) return globalDevelopment;
+
       return {
-        ...globalSimulation,
+        ...globalDevelopment,
         worldDevelopmentSummary: globalDevelopment.summary,
-        administrationSummary: administration.summary
+        administrationSummary: administration.summary,
+        globalSimulationSummary: globalSimulation.summary
       };
     }
 
