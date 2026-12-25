@@ -29,7 +29,7 @@ export const competitionRules = Object.freeze({
     source: "FAF — Regulamento Específico do Amapazão Série A 2027",
     firstPhase: { type: "single-table", rounds: 7, matchesPerClub: 7, qualifiers: 4, relegated: 2 },
     tiebreakers: ["wins","goalDifference","goalsFor","headToHead"],
-    knockout: { semiFinal: "two-legs", final: "single", penaltiesOnDraw: true },
+    knockout: { semiFinal: "two-legs-seed-advantage", final: "single", finalPenaltiesOnDraw: true },
     semiFinalAdvantage: "Os dois clubes mais bem classificados fazem o segundo jogo em casa e avançam em caso de empate no placar agregado.",
     relegation: { places: 2, season: 2028 },
     nationalQualification: {
