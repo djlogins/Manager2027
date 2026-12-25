@@ -48,7 +48,7 @@ export const clubs = Object.freeze([
   { id: "trem-ap", name: "Trem", state: "AP", competitionIds: ["amapaense-2027"], crestSource: "https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/trem.svg" },
   { id: "ypiranga-ap", name: "Ypiranga-AP", state: "AP", competitionIds: ["amapaense-2027"], crestSource: "https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/ypiranga.svg" },
   { id: "portuguesa-ap", name: "Portuguesa-AP", state: "AP", competitionIds: ["amapaense-2027"], crest: "assets/crests/portuguesa-ap.webp" },
-  { id: "rio-norte-ap", name: "Rio Norte", state: "AP", competitionIds: ["amapaense-2027"], crest: "assets/crests/rio-norte-ap.webp" }
+  { id: "rio-norte-ap", name: "Rio Norte", state: "AP", competitionIds: ["amapaense-2027"], crest: "assets/crests/rio-norte-ap.webp" },
   { id: "atletico-go", name: "Atlético Goianiense", state: "GO", competitionIds: ["brasileirao-serie-b-2027"] },
   { id: "athletic", name: "Athletic Club", state: "MG", competitionIds: ["brasileirao-serie-b-2027"] },
   { id: "ceara", name: "Ceará", state: "CE", competitionIds: ["brasileirao-serie-b-2027"] },
