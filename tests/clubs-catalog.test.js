@@ -56,6 +56,7 @@ test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos h
   const ap = getClubsForCompetition("amapaense-2027");
   assert.deepEqual(ap.map(club => club.id).sort(), ["independente-ap","oratorio-ap","portuguesa-ap","rio-norte-ap","santos-ap","sao-jose-ap","trem-ap","ypiranga-ap"].sort());
   assert.ok(ap.every(club => club.state === "AP"));
+  assert.ok(ap.every(club => club.crestSource?.startsWith("https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/")));
   assert.equal(getClubById("santos-ap")?.name, "Santos-AP");
   assert.equal(getClubById("santos")?.state, "SP");
 });
