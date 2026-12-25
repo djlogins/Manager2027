@@ -104,3 +104,22 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Brasileirão Série A 2027: 20/20 escudos locais.
 - Total: 48 escudos locais vinculados ao catálogo.
 - Os 10 novos SVGs foram adicionados ao app shell do service worker, com cache offline v180.
+
+
+## Amapazão Série A 2027 — cadastro em andamento na Etapa 31
+
+| Clube | ID no jogo | Escudo oficial da FAF |
+|---|---|---|
+| Santos-AP | santos-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/santos.svg |
+| São José-AP | sao-jose-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/sao-jose.svg |
+| Oratório | oratorio-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/oratorio.svg |
+| Independente-AP | independente-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/independente.svg |
+| Trem | trem-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/trem.svg |
+| Ypiranga-AP | ypiranga-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/ypiranga.svg |
+| Portuguesa-AP | portuguesa-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/portuguesa.svg |
+| Rio Norte | rio-norte-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/rio-norte.svg |
+
+- Participantes, imagens e tabela consultados no portal oficial da Federação Amapaense de Futebol: https://fafamapa.com.br/tabela-do-campeonato-amapaense-de-futebol-profissional-amapazao-serie-a-2027/
+- Regulamento específico: https://fafamapa.com.br/regulamento-especifico-amapazao-serie-a-2027/
+- As URLs acima identificam os SVGs oficiais servidos pelo site da FAF. Os arquivos ainda precisam ser obtidos e validados para inclusão como assets locais offline; não marcar como escudos locais concluídos até essa validação.
+- Os locais dos jogos constam como “a definir” na tabela consultada.
