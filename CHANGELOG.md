@@ -1,3 +1,34 @@
+## [0.99.0] — 2026-12-24
+
+### Corrigido
+- Etapa 29 — alinhada a lista de reservas exibida na preparação com os mesmos critérios de elegibilidade usados na validação dos 11 titulares.
+- Jogadores sem vínculo atual com o clube, não selecionáveis ou indisponíveis não aparecem como reservas que possam ser promovidos à escalação.
+- A validação realizada ao concluir uma troca agora considera os jogadores relacionados e disponíveis para a partida, em vez de validar contra o elenco completo.
+
+### Testes e preservação
+- Testes automatizados cobrem substituição titular ↔ reserva elegível e exclusão de jogador sem vínculo atual.
+- Versão 0.99.0 e cache do Service Worker v176 sincronizados.
+- Nenhuma carreira ou save é migrado, apagado ou reiniciado.
+
+## [0.98.0] — 2026-12-24
+
+### Adicionado
+- Etapa 28 — primeira fundação da linha do tempo mundial: calendário único por carreira, com temporadas nacionais, continentais e FIFA coexistindo na mesma data global.
+- Novo motor normaliza temporadas de ano-calendário, temporadas cruzadas (ex.: 2026/27) e janelas de torneios, sem exigir que comecem ou terminem no mesmo ano.
+- Calendário reúne as partidas de todas as competições que já possuem motor ativo, não apenas a competição do clube controlado pelo treinador.
+- Datas confirmadas da Copa do Mundo FIFA 2030 entram como janela de competição; competições sem datas publicadas não recebem partidas ou datas inventadas.
+- Prévia e histórico diário passam a registrar os compromissos do calendário mundial, mantendo o avanço até o próximo jogo restrito às partidas do clube do treinador.
+
+### Limites e preservação
+- Esta etapa estabelece a arquitetura e conecta o fluxo diário; não ativa motores, participantes ou tabelas de ligas mundiais ainda planejadas.
+- Competições sem fixtures/datas confirmadas permanecem sem eventos no calendário até suas respectivas etapas de implementação.
+- Nenhum save é apagado ou reiniciado; a consulta do calendário é somente leitura e não cria estado paralelo na carreira.
+- PR #23 é empilhada sobre a PR #22; PRs anteriores permanecem abertas e em draft; a main não foi alterada.
+
+### Processo
+- Versão 0.98.0 e cache do Service Worker v175 sincronizados.
+- Testes cobrem linha do tempo única, temporadas cruzadas, eventos com duração, calendário de múltiplas competições e preservação do avanço da carreira.
+
 ## [0.97.0] — 2026-12-24
 
 ### Adicionado

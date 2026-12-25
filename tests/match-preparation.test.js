@@ -26,3 +26,20 @@ test("preserva a substituição por reserva mesmo quando a posição natural é 
  assert.equal(rerendered.playerIds.includes(starter),false);
  assert.equal(validateMatchPreparation(rerendered,players).ok,true);
 });
+
+test("não considera elegível jogador sem vínculo atual com o clube",()=>{
+ const squad=[...players,{id:"former-player",name:"Sem vínculo",position:"ATA",overall:99,currentClubId:null}];
+ const prep=createMatchPreparation({players:squad});
+ assert.equal(prep.playerIds.includes("former-player"),false);
+ const invalid={...prep,playerIds:prep.playerIds.map((id,index)=>index===10?"former-player":id)};
+ assert.equal(validateMatchPreparation(invalid,squad).reason,"unavailable-player");
+});
+test("substituição por reserva relacionado e elegível mantém os onze válidos",()=>{
+ const prep=createMatchPreparation({players});
+ const reserve=players.find(player=>!prep.playerIds.includes(player.id));
+ const updated=swapMatchPreparationPlayers(prep,reserve.id,prep.playerIds[10]);
+ const result=validateMatchPreparation(updated,players);
+ assert.equal(result.ok,true);
+ assert.equal(result.players.length,11);
+ assert.equal(updated.playerIds.includes(reserve.id),true);
+});
