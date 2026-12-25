@@ -520,7 +520,8 @@ export const careerModule = {
         round,
         matches: season.getFixtures().filter(match => match.round === round)
       })) : [];
-      const savedResultById = new Map((currentCareer?.matchResults ?? []).map(result => [result.matchId, result]));
+      const globalSavedResults = Object.values(currentCareer?.globalFootballState?.competitions ?? {}).flatMap(item => Array.isArray(item?.results) ? item.results : []);
+      const savedResultById = new Map([...globalSavedResults, ...(currentCareer?.matchResults ?? [])].map(result => [result.matchId, result]));
       const resultForm = (match, result = null) => `<details class="match-entry"><summary>${result ? "Editar placar" : "Registrar placar"}</summary><form class="match-result-form" data-match-result="${escapeHtml(match.id)}"><label>Placar da partida</label><div class="score-inputs"><input name="homeGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Gols do mandante" value="${result?.homeGoals ?? match.homeGoals ?? ""}" required><span>x</span><input name="awayGoals" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Gols do visitante" value="${result?.awayGoals ?? match.awayGoals ?? ""}" required></div><details><summary>Pênaltis (somente em caso de empate)</summary><div class="score-inputs"><input name="homePenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Casa" aria-label="Pênaltis do mandante" value="${result?.homePenalties ?? ""}"><span>x</span><input name="awayPenalties" type="number" min="0" max="99" inputmode="numeric" placeholder="Fora" aria-label="Pênaltis do visitante" value="${result?.awayPenalties ?? ""}"></div></details><details><summary>Cartões da partida (opcional)</summary><div class="score-inputs"><label>Amarelos casa<input name="homeYellowCards" type="number" min="0" max="30" value="${result?.homeYellowCards ?? 0}"></label><label>Amarelos fora<input name="awayYellowCards" type="number" min="0" max="30" value="${result?.awayYellowCards ?? 0}"></label><label>Vermelhos casa<input name="homeRedCards" type="number" min="0" max="10" value="${result?.homeRedCards ?? 0}"></label><label>Vermelhos fora<input name="awayRedCards" type="number" min="0" max="10" value="${result?.awayRedCards ?? 0}"></label></div></details><button class="secondary-button" type="submit">${result ? "Atualizar resultado" : "Salvar resultado"}</button></form></details>`;
       const fixtureHtml = view === "career-area-calendar" ? fixtureGroups.map(group => {
         const firstMatch = group.matches[0];
@@ -651,7 +652,7 @@ export const careerModule = {
       const standingsRows = view === "career-area-overview" && season ? groups.flatMap(group => season.getStandings(group.id)) : [];
       const clubStandingIndex = standingsRows.findIndex(row => row.clubId === currentCareer?.clubId);
       const clubStanding = clubStandingIndex >= 0 ? standingsRows[clubStandingIndex] : null;
-      const allCareerMatches = needsDashboardData && season ? season.getAvailableMatches() : [];
+      const allCareerMatches = needsDashboardData && currentCareer ? getCareerSchedule(currentCareer) : [];
       const pendingTodayMatches = careerDate ? allCareerMatches.filter(match => match.date === careerDate && match.status !== "played") : [];
       const upcomingAgenda = season && careerDate ? allCareerMatches.filter(match => (match.home === currentCareer.clubId || match.away === currentCareer.clubId) && match.status !== "played" && match.date > careerDate && match.date <= addCalendarDays(careerDate, 7)).slice(0, 5) : [];
       const clubForm = clubId => allCareerMatches
@@ -709,7 +710,7 @@ export const careerModule = {
             <div class="coach-command-heading"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>${nextMatchIsToday ? "É DIA DE JOGO!" : "Próximo compromisso"}</h2></div><span class="coach-command-status ${nextMatchIsToday ? "is-matchday" : "is-upcoming"}">${nextMatchIsToday ? "DIA DE JOGO" : "PRÓXIMO JOGO"}</span></div>
             <div class="coach-command-date"><span>DATA DE HOJE</span><strong>${escapeHtml(careerDateLabel)}</strong></div>
             <div class="coach-command-match">
-              <p class="coach-command-competition">${escapeHtml(selectedCompetition?.name ?? "Competição")}${nextMatch.round ? ` • Rodada ${escapeHtml(nextMatch.round)}` : nextMatchPhase ? ` • ${escapeHtml(nextMatchPhase)}` : ""}${nextMatch.leg ? ` • Jogo ${escapeHtml(nextMatch.leg)}` : ""}</p>
+              <p class="coach-command-competition">${escapeHtml(getCompetitionById(nextMatch.competitionId ?? currentCareer.competitionId)?.name ?? selectedCompetition?.name ?? "Competição")}${nextMatch.round ? ` • Rodada ${escapeHtml(nextMatch.round)}` : nextMatchPhase ? ` • ${escapeHtml(nextMatchPhase)}` : ""}${nextMatch.leg ? ` • Jogo ${escapeHtml(nextMatch.leg)}` : ""}</p>
               <div class="coach-command-teams">
                 <div class="coach-command-team">${renderClubCrest(nextMatch.home, { className: "coach-team-crest" })}<strong>${escapeHtml(nextMatchHome)}</strong><small>${nextMatch.home === currentCareer.clubId ? "Seu clube • Mandante" : "Mandante"}</small><span class="coach-team-form">${formHtml(nextMatch.home)}</span><span class="coach-team-ger"><small>GER DOS 11 TITULARES</small><strong>${escapeHtml(homeStartingGer)}</strong></span></div>
                 <div class="coach-command-vs">VS</div>
