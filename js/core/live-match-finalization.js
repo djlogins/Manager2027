@@ -7,7 +7,10 @@ export function finalizeLiveMatch({ career, match, state, storage, playerMarketS
   if (!career) return { ok: false, reason: "career-not-found" };
   if (!match?.id) return { ok: false, reason: "match-not-found" };
   if (state?.status !== "finished") return { ok: false, reason: "match-not-finished" };
-  const previous = (career.matchResults ?? []).find(item => item.matchId === match.id);
+  const previous = [
+    ...(career.globalFootballState?.competitions?.[match.competitionId ?? career.competitionId]?.results ?? []),
+    ...(career.competitionId === (match.competitionId ?? career.competitionId) ? career.matchResults ?? [] : [])
+  ].find(item => item.matchId === match.id);
   if (previous) return { ok: true, alreadyRecorded: true, career, match, result: previous };
   const input = createLiveMatchResult(state);
   if (!input) return { ok: false, reason: "invalid-live-result" };
