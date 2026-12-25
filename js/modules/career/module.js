@@ -1078,7 +1078,7 @@ export const careerModule = {
       activeLiveMatchData = {
         match,
         managedTeamId: career.clubId,
-        competitionName: getCompetitionById(career.competitionId)?.name,
+        competitionName: getCompetitionById(match.competitionId ?? career.competitionId)?.name,
         homeClub: getClubById(match.home),
         awayClub: getClubById(match.away)
       };
@@ -1386,9 +1386,9 @@ root.addEventListener("submit", event => {
       if (!postMatchFlow) return;
       const career = selectedCareerId ? storage.get(selectedCareerId) : null;
       if (!career) return;
-      const season = createCareerSeasonEngine(career);
+      const season = createCareerMatchSeasonEngine(career, postMatchFlow.match);
       const players = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
-      const competition = getCompetitionById(career.competitionId);
+      const competition = getCompetitionById(postMatchFlow.match.competitionId ?? career.competitionId);
       const html = renderPostMatchScreen({
         step: postMatchFlow.step,
         match: postMatchFlow.match,
@@ -1896,7 +1896,7 @@ root.addEventListener("submit", event => {
         const matchId = confirmCentralSimulation.dataset.confirmCentralSim;
         root.querySelector("[data-central-simulation-confirm]")?.remove();
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
-        const match = career ? createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId) : null;
+        const match = career ? getCareerSchedule(career).find(item => item.id === matchId) : null;
         if (!match || match.date !== career.currentDate) { window.alert("A data da partida mudou. Confira o calendário."); return; }
         if (!requireRelatedRosterForMatch(career, matchId)) return;
         const unavailable = getMatchUnavailableStarters(career, matchId);
@@ -2107,7 +2107,7 @@ root.addEventListener("submit", event => {
           else render();
           const pending = getPendingPostMatch(
             activatedCareer,
-            createCareerSeasonEngine(activatedCareer).getAvailableMatches()
+            getCareerSchedule(activatedCareer)
           );
           if (pending) {
             postMatchFlow = pending;
