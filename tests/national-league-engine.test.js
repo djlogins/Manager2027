@@ -134,12 +134,12 @@ test("catálogo brasileiro contém os 26 estados e o Distrito Federal, sem dupli
   assert.ok(brazilianStateChampionships.every(item => item.season === 2027 && item.tier === "first-division"));
 });
 
-test("as 27 primeiras divisões estaduais aparecem no Brasil; somente Carioca e Paulistão seguem disponíveis", () => {
+test("as 27 primeiras divisões estaduais aparecem no Brasil; Carioca, Paulistão e Amapazão seguem disponíveis", () => {
   const catalog = getCompetitionsForCountry("brazil");
   for (const stateCompetition of brazilianStateChampionships) {
     const entry = catalog.find(item => item.id === stateCompetition.id);
     assert.ok(entry, stateCompetition.id);
-    assert.equal(entry.status, ["carioca-2027", "paulista-a1-2027"].includes(entry.id) ? "available" : "planned");
+    assert.equal(entry.status, ["carioca-2027", "paulista-a1-2027", "amapaense-2027"].includes(entry.id) ? "available" : "planned");
   }
   for (const tier of ["b", "c", "d"]) {
     assert.equal(catalog.find(item => item.id === `brasileirao-serie-${tier}-2027`)?.status, "planned");
