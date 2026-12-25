@@ -1456,7 +1456,7 @@ root.addEventListener("submit", event => {
           });
           if (!persistedRecovery?.ok) throw new Error("O resultado foi localizado, mas não foi possível recuperá-lo no armazenamento.");
           career = persistedRecovery.career;
-          savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+          savedResult = getCareerMatchResult(career, matchId, postMatchFlow.match);
         }
         if (!savedResult) throw new Error("O resultado salvo não foi encontrado. Nenhum processamento foi confirmado.");
         updatePostMatchProgress(25, "Resultado oficial da partida conferido e salvo.");
