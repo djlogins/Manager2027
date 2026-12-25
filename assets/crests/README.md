@@ -123,3 +123,15 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Regulamento específico: https://fafamapa.com.br/regulamento-especifico-amapazao-serie-a-2027/
 - As URLs acima identificam os SVGs oficiais servidos pelo site da FAF. Os arquivos ainda precisam ser obtidos e validados para inclusão como assets locais offline; não marcar como escudos locais concluídos até essa validação.
 - Os locais dos jogos constam como “a definir” na tabela consultada.
+
+
+## Amapazão Série A 2027 — primeiros escudos locais
+
+| Clube | Arquivo local | Situação | Origem |
+|---|---|---|---|
+| Portuguesa-AP | portuguesa-ap.webp | Incluído | Imagem de referência enviada pelo usuário; otimizada para WebP, mantendo transparência |
+| Rio Norte | rio-norte-ap.webp | Incluído | Imagem de referência enviada pelo usuário; otimizada para WebP |
+
+- Os dois arquivos estão vinculados aos IDs específicos `portuguesa-ap` e `rio-norte-ap`, sem confusão com homônimos de outros estados.
+- Os arquivos foram adicionados ao app shell do service worker para disponibilidade offline.
+- Os outros seis escudos do Amapazão permanecem pendentes de obtenção e validação como arquivos locais.

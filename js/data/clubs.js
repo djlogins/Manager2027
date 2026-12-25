@@ -47,8 +47,8 @@ export const clubs = Object.freeze([
   { id: "independente-ap", name: "Independente-AP", state: "AP", competitionIds: ["amapaense-2027"], crestSource: "https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/independente.svg" },
   { id: "trem-ap", name: "Trem", state: "AP", competitionIds: ["amapaense-2027"], crestSource: "https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/trem.svg" },
   { id: "ypiranga-ap", name: "Ypiranga-AP", state: "AP", competitionIds: ["amapaense-2027"], crestSource: "https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/ypiranga.svg" },
-  { id: "portuguesa-ap", name: "Portuguesa-AP", state: "AP", competitionIds: ["amapaense-2027"], crestSource: "https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/portuguesa.svg" },
-  { id: "rio-norte-ap", name: "Rio Norte", state: "AP", competitionIds: ["amapaense-2027"], crestSource: "https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/rio-norte.svg" }
+  { id: "portuguesa-ap", name: "Portuguesa-AP", state: "AP", competitionIds: ["amapaense-2027"], crest: "assets/crests/portuguesa-ap.webp" },
+  { id: "rio-norte-ap", name: "Rio Norte", state: "AP", competitionIds: ["amapaense-2027"], crest: "assets/crests/rio-norte-ap.webp" }
 ]);
 
 export function getClubsForCompetition(competitionId) {
