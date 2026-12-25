@@ -157,6 +157,7 @@ export const careerModule = {
     let selectedClubId = "";
     let careerSelectionStep = "continent";
     let currentView = "active";
+    let calendarMonthOffset = 0;
     let matchPreparationDraft = null;
     let matchPreparationSelectedPlayerId = null;
     let activeLiveMatchEngine = null;
@@ -537,6 +538,32 @@ export const careerModule = {
           return `<div class="fixture-row"><span>${escapeHtml(home)}</span><strong>${match.status === "played" ? `${match.homeGoals} x ${match.awayGoals}` : "x"}</strong><span>${escapeHtml(away)}</span></div>${eventsHtml}<button type="button" class="secondary-button simulate-match-button" data-simulate-match="${escapeHtml(match.id)}">${simulateLabel}</button>${resultForm(match, result)}`;
         }).join("")}</div>`;
       }).join("") : "";
+      const calendarAnchor = currentCareer?.currentDate ?? "2027-01-01";
+      const calendarCursor = new Date(calendarAnchor + "T12:00:00Z");
+      calendarCursor.setUTCDate(1);
+      calendarCursor.setUTCMonth(calendarCursor.getUTCMonth() + calendarMonthOffset);
+      const calendarYear = calendarCursor.getUTCFullYear();
+      const calendarMonth = calendarCursor.getUTCMonth() + 1;
+      const calendarFixtures = currentCareer ? getCareerSchedule(currentCareer).filter(match => String(match.date ?? "").startsWith(
+        String(calendarYear).padStart(4, "0") + "-" + String(calendarMonth).padStart(2, "0")
+      )) : [];
+      const monthlyGrid = buildCalendarMonth(calendarYear, calendarMonth, calendarFixtures);
+      const monthLabel = calendarCursor.toLocaleDateString("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" });
+      const monthlyCalendarHtml = monthlyGrid.weeks.map(week => '<div class="career-month-week">' + week.map(cell => {
+        if (!cell) return '<div class="career-month-day is-empty" aria-hidden="true"></div>';
+        const dayEvents = cell.events.map(match => {
+          const opponentId = match.home === currentCareer.clubId ? match.away : match.home;
+          const homeAway = match.home === currentCareer.clubId ? "C" : "F";
+          const opponentName = getClubById(opponentId)?.name ?? opponentId;
+          const competitionName = match.competitionShortName ?? match.competitionName ?? getCompetitionById(match.competitionId)?.shortName ?? "Jogo";
+          const result = getCareerMatchResult(currentCareer, match.id, match);
+          const score = result ? (match.home === currentCareer.clubId ? result.homeGoals + " x " + result.awayGoals : result.awayGoals + " x " + result.homeGoals) : "";
+          return '<div class="career-month-event career-month-match" title="' + escapeHtml(competitionName + " • " + opponentName + " • " + (homeAway === "C" ? "Casa" : "Fora")) + '"><span class="career-month-home-away">' + homeAway + '</span>' + renderClubCrest(opponentId, { className: "career-month-opponent-crest" }) + '<span class="career-month-event-copy"><strong>' + escapeHtml(opponentName) + '</strong><small>' + escapeHtml(competitionName) + (score ? " • " + escapeHtml(score) : "") + '</small></span></div>';
+        }).join("");
+        const market = cell.transferWindow ? '<div class="career-month-market" title="' + escapeHtml(cell.transferWindow.label) + '">🤝🏼</div>' : "";
+        return '<div class="career-month-day' + (cell.date === careerDate ? ' is-today' : '') + '"><span class="career-month-day-number">' + cell.day + '</span>' + market + '<div class="career-month-events">' + dayEvents + '</div></div>';
+      }).join("") + '</div>').join("");
+      const monthlyCalendarPanel = '<section class="season-panel career-month-calendar"><div class="career-month-heading"><div><p class="eyebrow">CALENDÁRIO GLOBAL</p><h3>' + escapeHtml(monthLabel) + '</h3></div><div class="career-month-navigation"><button type="button" class="secondary-button" data-calendar-month-shift="-1" aria-label="Mês anterior">‹</button><button type="button" class="secondary-button" data-calendar-month-shift="1" aria-label="Próximo mês">›</button></div></div><div class="career-month-weekdays">' + monthlyGrid.weekdays.map(day => '<span>' + day + '</span>').join("") + '</div><div class="career-month-grid">' + monthlyCalendarHtml + '</div><p class="career-month-legend"><span>🤝🏼 Mercado aberto</span><span>C = Casa</span><span>F = Fora</span></p><p class="career-muted">Os jogos exibidos pertencem às competições em que seu clube está inscrito. A agenda mantém os compromissos de cada torneio na mesma linha do tempo.</p></section>';
       const progress = view === "career-area-competitions" ? season?.getProgress() ?? null : null;
       const progressHtml = progress ? progress.phases.map(phase => {
         const stateLabel = phase.state === "completed" ? "Concluída" : phase.state === "in-progress" ? "Em andamento" : phase.state === "awaiting-tiebreak" ? "Aguardando desempate" : phase.matches.length ? "Programada" : "Aguardando fase anterior";
@@ -777,7 +804,7 @@ export const careerModule = {
               ${view === "career-area-market" ? marketPanel : ""}
               ${view === "career-area-finance" ? financePanel : ""}
               ${view === "career-area-board" ? managerJourneyPanel : ""}
-              ${view === "career-area-calendar" ? `<section class="season-panel"><p class="eyebrow">CALENDÁRIO • PRIMEIRA FASE</p><div class="fixture-list">${fixtureHtml || "<p class=\"career-muted\">Tabela ainda não disponível.</p>"}</div><p class="career-muted">${escapeHtml(season.getCoverage())}</p></section>` : ""}
+              ${view === "career-area-calendar" ? monthlyCalendarPanel : ""}
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>${competitionStatsHtml}<section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
               ${view === "career-area-squad" ? squadAreaMenu : ""}
@@ -1570,6 +1597,12 @@ root.addEventListener("submit", event => {
     });
 
     root.addEventListener("click", event => {
+      const monthShift = event.target.closest("[data-calendar-month-shift]");
+      if (monthShift) {
+        calendarMonthOffset += Number(monthShift.dataset.calendarMonthShift) || 0;
+        render("career-area-calendar");
+        return;
+      }
       const consultManagerOffers = event.target.closest("[data-manager-consult-offers]");
       if (consultManagerOffers) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
@@ -1838,7 +1871,7 @@ root.addEventListener("submit", event => {
       if (centralSimulateButton) {
         const matchId = centralSimulateButton.dataset.centralSimulate;
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
-        const match = career ? createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId) : null;
+        const match = career ? getCareerSchedule(career).find(item => item.id === matchId) : null;
         if (!match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para simulação hoje."); return; }
         const related = requireRelatedRosterForMatch(career, matchId);
         if (!related) return;
