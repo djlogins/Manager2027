@@ -52,7 +52,7 @@ test("Carioca group lists contain six registered club ids each and match the clu
   }
 });
 
-test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos homônimos", () => {
+test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos homônimos", async () => {
   const ap = getClubsForCompetition("amapaense-2027");
   assert.deepEqual(ap.map(club => club.id).sort(), ["independente-ap","oratorio-ap","portuguesa-ap","rio-norte-ap","santos-ap","sao-jose-ap","trem-ap","ypiranga-ap"].sort());
   assert.ok(ap.every(club => club.state === "AP"));
