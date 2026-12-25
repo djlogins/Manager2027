@@ -28,3 +28,13 @@ test("clube sem escudo mantém fallback tipográfico acessível", () => {
   const underscoreHtml = renderClubCrest("clube_sem_escudo");
   assert.match(underscoreHtml, /<span aria-hidden="true">CS<\/span>/);
 });
+
+
+test("os 10 escudos do Brasileirão Série A 2027 usam o componente central sem moldura", () => {
+  for (const id of ["athletico-pr","atletico-mg","bahia","coritiba","cruzeiro","fortaleza","gremio","juventude","vila-nova","vitoria"]) {
+    const html = renderClubCrest(id, { className: "match-prep-club-crest" });
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.ok(html.includes('assets/crests/' + id + '.svg'));
+    assert.doesNotMatch(html, /background|clip-path|border-radius/);
+  }
+});
