@@ -27,7 +27,7 @@ test("caminhos CAF são referências planejadas e não liberam carreira jogável
 
 test("Brasil e competições já jogáveis permanecem inalterados", () => {
   assert.deepEqual(getPlayableCompetitionsForCountry("brazil").map(item => item.id), [
-    "brasileirao-serie-a-2027", "carioca-2027", "paulista-a1-2027"
+    "amapaense-2027", "brasileirao-serie-a-2027", "carioca-2027", "paulista-a1-2027"
   ]);
 });
 
