@@ -3,7 +3,7 @@
 export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "acreano-2027", name: "Campeonato Acreano 2027", state: "AC", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "baiano-2027", name: "Baiano 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "cearense-2027", name: "Cearense 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
