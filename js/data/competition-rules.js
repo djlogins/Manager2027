@@ -25,6 +25,19 @@ export const competitionRules = Object.freeze({
       copaDoBrasil: { places: 5, excludeNationalSeries: ["A"], season: 2028, fallbackToA2WhenAllA1Qualified: true }
     }
   }
+  ,"amapaense-2027": {
+    source: "FAF — Regulamento Específico do Amapazão Série A 2027",
+    firstPhase: { type: "single-table", rounds: 7, matchesPerClub: 7, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead"],
+    knockout: { semiFinal: "two-legs", final: "single", penaltiesOnDraw: true },
+    semiFinalAdvantage: "Os dois clubes mais bem classificados fazem o segundo jogo em casa e avançam em caso de empate no placar agregado.",
+    relegation: { places: 2, season: 2028 },
+    nationalQualification: {
+      serieD: { championAndRunnerUp: true, season: 2028 },
+      copaDoBrasil: { championRunnerUpAndThird: true, season: 2028 },
+      copaNorte: { champion: true, season: 2028 }
+    }
+  }
 });
 
 export function getCompetitionRules(competitionId) {
