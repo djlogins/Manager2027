@@ -4,7 +4,7 @@ import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js
 
 test("Brasil oferece somente competições cadastradas e jogáveis", () => {
   const options = getPlayableCompetitionsForCountry("brazil");
-  assert.deepEqual(options.map(item => item.id), ["amapaense-2027", "brasileirao-serie-a-2027", "carioca-2027", "paulista-a1-2027"]);
+  assert.deepEqual(options.map(item => item.id), ["amapaense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "carioca-2027", "paulista-a1-2027"]);
 });
 
 test("países sem competição implementada não liberam opções de carreira", () => {
