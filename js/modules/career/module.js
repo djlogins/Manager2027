@@ -350,7 +350,7 @@ export const careerModule = {
 
     function requireRelatedRosterForMatch(career, matchId) {
       if (!career || !activeMarketEngine) return null;
-      const match = createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId);
+      const match = getCareerSchedule(career).find(item => item.id === matchId);
       if (!match) return null;
       const allPlayers = activeMarketEngine.getSelectablePlayers(career.clubId);
       const relatedCheck = validateRelatedMatchRoster(allPlayers, career.squadRelatedPlayerIds);
@@ -979,7 +979,7 @@ export const careerModule = {
       if (!career) return;
 
       const matchId = form.dataset.matchPreparation;
-      const match = createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId);
+      const match = getCareerSchedule(career).find(item => item.id === matchId);
       if (!match || match.date !== career.currentDate || match.status === "played") {
         window.alert("Esta partida não está disponível para início ao vivo hoje.");
         return;
@@ -1238,7 +1238,9 @@ root.addEventListener("submit", event => {
       const career = selectedCareerId ? storage.get(selectedCareerId) : null;
       if (!career) return;
       const data = new FormData(form);
-      const season = createCareerSeasonEngine(career);
+      const match = getCareerSchedule(career).find(item => item.id === form.dataset.matchResult);
+      if (!match) { window.alert("Partida não encontrada na agenda global."); return; }
+      const season = createCareerMatchSeasonEngine(career, match);
       const payload = {
         homeGoals: Number(data.get("homeGoals")),
         awayGoals: Number(data.get("awayGoals")),
@@ -1254,7 +1256,7 @@ root.addEventListener("submit", event => {
         window.alert(saved.reason === "invalid-penalty-decision" ? "Os pênaltis só podem ser registrados em caso de empate e precisam ter um vencedor." : saved.reason === "penalties-not-allowed" ? "Pênaltis só podem ser registrados nas fases eliminatórias." : saved.reason === "dependent-results-exist" ? "Este placar não pode ser alterado porque já existem resultados registrados em fases posteriores. Para preservar a chave, conclua a competição sem alterar esta partida." : "Confira o placar e os dados informados.");
         return;
       }
-      const updatedCareer = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, updatedAt: new Date().toISOString() };
+      const updatedCareer = { ...saveCareerMatchResults({ ...career, playerMarketState: careerWorldSnapshot() }, match, saved.results), updatedAt: new Date().toISOString() };
       const persisted = storage.save(updatedCareer);
       if (!persisted.ok) {
         window.alert("Não foi possível salvar o resultado neste aparelho.");
@@ -1268,8 +1270,8 @@ root.addEventListener("submit", event => {
     function simulateCareerMatch(matchId) {
       const career = selectedCareerId ? storage.get(selectedCareerId) : null;
       if (!career) return { ok: false, reason: "career-not-found" };
-      const activeSeason = createCareerSeasonEngine(career);
-      const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
+      const match = getCareerSchedule(career).find(item => item.id === matchId);
+      const activeSeason = match ? createCareerMatchSeasonEngine(career, match) : null;
       if (!match || match.date !== career.currentDate || match.status === "played") return { ok: false, reason: "match-not-ready" };
       const related = requireRelatedRosterForMatch(career, matchId);
       if (!related) return { ok: false, reason: "related-roster-incomplete" };
@@ -1299,7 +1301,7 @@ root.addEventListener("submit", event => {
       const careerSnapshot = { ...career, playerMarketState: careerWorldSnapshot() };
       const fatiguedCareer = applyMatchFatigue(careerSnapshot, simulated.simulation.playerRatings ?? [], matchId);
       const disciplinedCareer = processMatchDiscipline(fatiguedCareer, match, saved.result);
-      const updated = { ...disciplinedCareer, matchResults: saved.results, lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
+      const updated = { ...saveCareerMatchResults(disciplinedCareer, match, saved.results), lastMatchReport: { matchId, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals, simulation: simulated.simulation }, updatedAt: new Date().toISOString() };
       const persisted = storage.save(updated);
       if (!persisted.ok) return { ok: false, reason: "storage-unavailable" };
       activeCareerFinance?.refreshCareer(persisted.career);
@@ -1402,7 +1404,7 @@ root.addEventListener("submit", event => {
         let career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const matchId = postMatchFlow.match?.id;
         if (!career || !matchId) throw new Error("Carreira ou partida não encontrada.");
-        let savedResult = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        let savedResult = getCareerMatchResult(career, matchId, postMatchFlow.match);
         if (!savedResult && career.lastMatchReport?.matchId === matchId &&
             career.lastMatchReport.home === postMatchFlow.match.home &&
             career.lastMatchReport.away === postMatchFlow.match.away &&
@@ -1410,7 +1412,7 @@ root.addEventListener("submit", event => {
             Number.isInteger(career.lastMatchReport.awayGoals) && career.lastMatchReport.awayGoals >= 0) {
           // Recupera resultados de saves afetados pelo retorno antigo do motor nacional,
           // que gravava lastMatchReport, mas não entregava a lista matchResults.
-          const recoveryEngine = createCareerSeasonEngine(career);
+          const recoveryEngine = createCareerMatchSeasonEngine(career, postMatchFlow.match);
           const recovered = recoveryEngine.recordMatchResult(matchId, {
             homeGoals: career.lastMatchReport.homeGoals,
             awayGoals: career.lastMatchReport.awayGoals,
@@ -1421,7 +1423,7 @@ root.addEventListener("submit", event => {
           }
           const persistedRecovery = storage.save({
             ...career,
-            matchResults: recovered.results,
+            ...saveCareerMatchResults(career, postMatchFlow.match, recovered.results),
             updatedAt: new Date().toISOString()
           });
           if (!persistedRecovery?.ok) throw new Error("O resultado foi localizado, mas não foi possível recuperá-lo no armazenamento.");
@@ -1432,7 +1434,7 @@ root.addEventListener("submit", event => {
         updatePostMatchProgress(25, "Resultado oficial da partida conferido e salvo.");
         await waitForPaint();
 
-        const season = createCareerSeasonEngine(career);
+        const season = createCareerMatchSeasonEngine(career, postMatchFlow.match);
         season.getAvailableMatches();
         season.getGroups().forEach(group => season.getStandings(group.id));
         updatePostMatchProgress(50, "Calendário e classificação recalculados a partir dos resultados salvos.");
@@ -1721,7 +1723,7 @@ root.addEventListener("submit", event => {
       if (startLiveMatchButton) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         const matchId = startLiveMatchButton.dataset.startLiveMatch;
-        const match = career ? createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId) : null;
+        const match = career ? getCareerSchedule(career).find(item => item.id === matchId) : null;
         if (!career || !match || match.date !== career.currentDate || match.status === "played") { window.alert("Esta partida não está disponível para início ao vivo hoje."); return; }
         const related = requireRelatedRosterForMatch(career, matchId);
         if (!related) return;
@@ -1985,16 +1987,16 @@ root.addEventListener("submit", event => {
       if (simulateButton) {
         const career = selectedCareerId ? storage.get(selectedCareerId) : null;
         if (!career) return;
-        const activeSeason = createCareerSeasonEngine(career);
         const matchId = simulateButton.dataset.simulateMatch;
-        const match = activeSeason.getAvailableMatches().find(item => item.id === matchId);
+        const match = getCareerSchedule(career).find(item => item.id === matchId);
+        const activeSeason = match ? createCareerMatchSeasonEngine(career, match) : null;
         if (!match) return;
         if (match.home === career.clubId || match.away === career.clubId) {
           if (!requireRelatedRosterForMatch(career, matchId)) return;
           const unavailable = getMatchUnavailableStarters(career, matchId);
           if (unavailable.length) { showUnavailableStartersDialog(matchId, unavailable); return; }
         }
-        const previous = (career.matchResults ?? []).find(item => item.matchId === matchId);
+        const previous = getCareerMatchResult(career, matchId, match);
         if (previous && !window.confirm("Esta ação vai substituir o resultado atual por uma nova simulação. Deseja continuar?")) return;
         const home = getClubById(match.home)?.name ?? match.home;
         const away = getClubById(match.away)?.name ?? match.away;
@@ -2028,7 +2030,7 @@ root.addEventListener("submit", event => {
           window.alert(saved.reason === "dependent-results-exist" ? "Esta partida não pode ser alterada porque já existem resultados registrados em fases posteriores." : "Não foi possível registrar o resultado da simulação.");
           return;
         }
-        const updatedCareer = { ...career, playerMarketState: careerWorldSnapshot(), matchResults: saved.results, updatedAt: new Date().toISOString() };
+        const updatedCareer = { ...saveCareerMatchResults({ ...career, playerMarketState: careerWorldSnapshot() }, match, saved.results), updatedAt: new Date().toISOString() };
         const persisted = storage.save(updatedCareer);
         if (!persisted.ok) {
           window.alert("A simulação foi concluída, mas não foi possível salvar o resultado neste aparelho.");
