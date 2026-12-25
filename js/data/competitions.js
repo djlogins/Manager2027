@@ -57,8 +57,7 @@ export const competitions = Object.freeze([
     rulesStatus: "official-regulation-published-final-format-pending",
     calendarPolicy: "Datas-base oficiais da FPF; datas e horários individuais podem sofrer alterações por decisão da federação.",
     officialSource: "FPF — REC e tabela oficial do Paulistão Série A1 2027"
-  }
-
+  },
   {
     id: "amapaense-2027",
     name: "Campeonato Amapaense Série A",
