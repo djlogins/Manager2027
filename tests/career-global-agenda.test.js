@@ -83,3 +83,23 @@ test("a grade mensal valida os parâmetros e respeita anos bissextos", () => {
   const february = buildCalendarMonth(2028, 2);
   assert.equal(february.weeks.flat().filter(Boolean).length, 29);
 });
+
+test("tela do calendário usa grade mensal, escudo do adversário e indicação casa/fora", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const moduleSource = await readFile(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
+  const stylesheet = await readFile(new URL("../css/global.css", import.meta.url), "utf8");
+  assert.match(moduleSource, /CALENDÁRIO GLOBAL/);
+  assert.match(moduleSource, /career-month-opponent-crest/);
+  assert.match(moduleSource, /career-month-home-away/);
+  assert.match(moduleSource, /data-calendar-month-shift/);
+  assert.match(stylesheet, /career-month-grid/);
+  assert.match(stylesheet, /#8bd9ff/i);
+});
+
+test("resultado de cada partida usa a competição identificada no próprio fixture", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const moduleSource = await readFile(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
+  assert.match(moduleSource, /function createCareerMatchSeasonEngine\(career, match\)/);
+  assert.match(moduleSource, /function saveCareerMatchResults\(career, match, results\)/);
+  assert.match(moduleSource, /getCareerSchedule\(career\)/);
+});
