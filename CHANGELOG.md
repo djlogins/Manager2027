@@ -1,3 +1,138 @@
+## [0.96.0] — 2026-12-24
+
+### Adicionado
+- Bloco OFC da Etapa 26: primeiras divisões das 11 associações-membro da Oceania com caminho para a OFC Men's Champions League 2027.
+- Estrutura de classificação identifica o campeão nacional como via-base; quatro associações passam pela etapa qualificatória e sete entram na fase de grupos em 2027, conforme o sorteio oficial.
+- Austrália permanece geograficamente na Oceania, mas sua rota continental continua na AFC, sem ser confundida com a OFC.
+
+### Limites e preservação
+- As 11 ligas da OFC e os caminhos continentais permanecem planejados e indisponíveis para jogar; não foram inventados participantes nacionais, calendários locais ou regulamentos domésticos.
+- Nenhuma alteração no motor de partidas, no calendário global ou nos saves existentes.
+- PR #21 permanece em draft; nenhuma alteração na main.
+
+### Processo
+- Versão 0.96.0 e cache do Service Worker v173 sincronizados.
+
+## [0.95.0] — 2026-12-24
+
+### Adicionado
+- Catálogo das competições regionais brasileiras de 2027: Copa do Nordeste, Copa Sul-Sudeste, Copa Norte e Copa Centro-Oeste.
+- Copa Verde registrada como decisão geral entre os campeões da Copa Norte e da Copa Centro-Oeste, seguindo a estrutura de referência de 2026.
+- Janela oficial de realização das competições regionais (24 de março a 13 de junho de 2027) aplicada conforme o calendário CBF 2027.
+- Quando o regulamento de 2027 ainda não foi publicado, o formato mais recente conhecido é identificado como projeção baseada em 2026, sem confundir projeções com dados oficiais.
+
+### Limites e preservação
+- Participantes, datas de partidas e detalhes não confirmados para 2027 permanecem pendentes; não são inventados.
+- As cinco entradas regionais permanecem planejadas e indisponíveis para jogar; nenhuma alteração no motor de partidas ou nos saves.
+- PR #21 permanece em draft; nenhuma alteração na main.
+
+### Processo
+- Versão 0.95.0 e cache do Service Worker v172 sincronizados.
+
+## [0.94.0] — 2026-12-24
+
+### Adicionado
+- Catálogo das primeiras divisões dos 26 estados e do Distrito Federal, totalizando os 27 campeonatos estaduais de 2027.
+- Inclusão das Séries B, C e D do Brasileirão no seletor nacional, mantendo-as planejadas e indisponíveis para carreira.
+- Datas oficiais de início e encerramento das Séries B, C e D registradas conforme o calendário CBF 2027; playoffs de acesso da Série B identificados.
+
+### Preservação e limites
+- Carioca, Paulistão e Brasileirão Série A permanecem com seus estados atuais; os demais estaduais e as Séries B, C e D não foram liberados para jogar.
+- Não foram inventados clubes participantes, tabelas, regulamentos detalhados ou datas específicas dos estaduais.
+- Nenhum save ou motor de competição foi alterado.
+
+### Processo
+- Versão 0.94.0 e cache do Service Worker v171 sincronizados.
+- PR #21 permanece em draft; nenhuma alteração na main.
+
+## [0.93.0] — 2026-12-24
+
+### Adicionado
+- Bloco CONMEBOL da Etapa 26: caminhos nacionais das dez associações-membro para Libertadores e Sul-Americana 2027.
+- Cadastro restrito às primeiras divisões; as associações definem as vagas conforme o sistema de seus campeonatos locais.
+- Quantidade de vagas por posição não é inferida nem fixada no catálogo.
+
+### Processo
+- Todas as referências CONMEBOL permanecem planejadas; nenhuma competição nova foi liberada para jogar.
+- As competições brasileiras já jogáveis e os saves existentes permanecem preservados.
+
+## [0.92.0] — 2026-12-24
+
+### Adicionado
+- Bloco CONCACAF da Etapa 26: sete primeiras divisões da América Central com caminho intermediário pela Central American Cup.
+- Canadá: Canadian Premier League, Canadian Championship e caminho de clubes canadenses pela MLS.
+- Estados Unidos: MLS, U.S. Open Cup e Leagues Cup.
+- México: Liga MX e Leagues Cup.
+- Caribe: 16 ligas nacionais com caminho intermediário documentado via CFU Club Shield, além das competições domésticas de Haiti, Jamaica, República Dominicana, Suriname e Trinidad e Tobago que alimentam a Caribbean Cup.
+- Rotas identificam as etapas intermediárias e a progressão à Concacaf Champions Cup; vagas e critérios permanecem sujeitos ao regulamento de cada edição.
+
+### Processo
+- Todas as entradas CONCACAF permanecem planejadas e indisponíveis para iniciar carreira.
+- Nenhuma competição, elenco ou clube foi tornado jogável; saves e competições existentes preservados.
+- Versão 0.92.0 e cache do Service Worker v169.
+
+## [0.91.2] — 2026-12-24\n\n### Corrigido\n- A seleção de competições remove duplicidades quando o nome da mesma competição aparece com grafias equivalentes entre o catálogo nacional e o caminho continental. Na Espanha, LaLiga/La Liga passa a aparecer uma única vez.\n\n### Processo\n- Versão 0.91.2 e cache do Service Worker v168.\n- Mantidas as divisões adicionais solicitadas, as competições planejadas indisponíveis e os saves existentes.\n\n## [0.91.1] — 2026-12-24
+
+### Corrigido
+- A tela de criação de carreira agora combina os caminhos continentais com o catálogo nacional de competições planejadas. As divisões adicionais da Europa e a primeira divisão russa passam a aparecer na escolha da competição, sem se tornarem jogáveis.
+- Rússia identificada como competição doméstica sem classificação UEFA.
+
+### Processo
+- Versão 0.91.1 e cache do Service Worker v167.
+- Correção restrita à listagem; saves e competições jogáveis existentes preservados.
+
+## [0.91.0] — 2026-12-24
+
+### Adicionado
+- Expansão do catálogo europeu com as divisões nacionais solicitadas: Alemanha (2ª e 3ª), Itália (2ª e 3ª), Inglaterra (2ª, 3ª e 4ª), Espanha (2ª e 3ª), França (2ª e 3ª), Portugal (2ª) e Países Baixos (2ª).
+- Primeira divisão russa incluída como competição doméstica planejada, sem caminho para torneios UEFA enquanto durar a suspensão.
+- Todas as novas competições permanecem planejadas e indisponíveis para iniciar carreira; nenhuma competição ou elenco foi marcado como jogável nesta atualização.
+
+### Processo
+- Versão 0.91.0 e cache do Service Worker v166.
+- Preservados os blocos CAF/AFC/UEFA, as competições já existentes e os saves das carreiras.
+
+## [0.90.0] — 2026-12-24
+
+### Adicionado
+- Bloco UEFA da Etapa 26: 53 primeiras divisões nacionais ativas com rotas de classificação às competições europeias.
+- 54 copas nacionais com rota europeia, incluindo a Liechtenstein Football Cup.
+- As primeiras divisões apontam para as três competições UEFA; o destino exato e o número de vagas dependem do coeficiente da associação e da access list.
+- Copas nacionais identificadas como via de classificação do campeão da copa para Europa League ou Conference League, conforme a access list.
+- Rússia sem rota UEFA enquanto durar a suspensão dos clubes russos.
+- Liechtenstein sem liga fictícia: mantém somente a copa nacional, pois seus clubes disputam a pirâmide suíça.
+
+### Interface e processo
+- Cartões identificam separadamente "Classificação pela liga" e "Campeão da copa nacional".
+- Competições UEFA permanecem planejadas e indisponíveis para iniciar carreira.
+- Versão 0.90.0 e cache do Service Worker v165.
+- Preservados os blocos CAF/AFC e os saves existentes.
+
+## [0.89.0] — 2026-12-24
+
+### Adicionado
+- Bloco AFC da Etapa 26 com 43 primeiras divisões nacionais que possuem competição doméstica ativa identificada e vaga atribuída no quadro AFC 2027/28.
+- Rotas nacionais exibem a competição continental correspondente conforme a distribuição AFC 2027/28.
+- Australia Cup e Emperor's Cup registradas como caminhos específicos para a AFC Champions League Two 2027/28.
+- Associações sem primeira divisão ativa confirmada (Paquistão, Palestina e Iêmen) ficam sem registro fictício e com justificativa documentada no catálogo.
+
+### Processo
+- Competições asiáticas permanecem planejadas e indisponíveis para iniciar carreira.
+- Versão 0.89.0 e cache do Service Worker v164.
+- Preservados os dados das carreiras salvas e o catálogo CAF já aprovado.
+
+## [0.88.0] — 2026-12-24
+
+### Melhorado
+- Criação de carreira reorganizada em etapas progressivas: continente, país, competição e clube.
+- Etapas anteriores ficam recolhidas após a escolha, com ação para reabri-las e alterar a seleção sem reiniciar todo o fluxo.
+- Competições jogáveis e planejadas aparecem juntas em “Escolha a competição”; as planejadas ficam claramente identificadas e não podem ser selecionadas.
+- Removida a seção separada de caminhos continentais da tela de criação de carreira.
+
+### Processo
+- Versão 0.88.0 e cache do Service Worker v163.
+- Preservados os dados das carreiras salvas e as regras de validação das competições jogáveis.
+
 ## [0.87.0] — 2026-12-24
 
 ### Adicionado

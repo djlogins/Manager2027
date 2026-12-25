@@ -1,4 +1,5 @@
 // Catálogo geográfico expansível do futebol mundial.
+import { brazilianStateChampionships } from "./brazilian-state-competitions.js";
 // Somente competições já cadastradas no motor do jogo recebem status "available".
 const country = (id, name, competitions = []) => Object.freeze({ id, name, competitions: Object.freeze(competitions) });
 const planned = (id, name) => Object.freeze({ id, name, status: "planned" });
@@ -13,29 +14,71 @@ export const footballContinents = Object.freeze([
     country("tunisia", "Tunísia", [planned("tunisia-ligue-1", "Ligue Professionnelle 1")])
   ]) }),
   Object.freeze({ id: "central-america", name: "América Central", countries: Object.freeze([
+    country("belize", "Belize", [planned("belize-premier-league", "Premier League of Belize")]),
     country("costa-rica", "Costa Rica", [planned("costa-rica-primera", "Primera División")]),
     country("el-salvador", "El Salvador", [planned("el-salvador-primera", "Primera División")]),
     country("guatemala", "Guatemala", [planned("guatemala-liga-nacional", "Liga Nacional")]),
     country("honduras", "Honduras", [planned("honduras-liga-nacional", "Liga Nacional")]),
+    country("nicaragua", "Nicarágua", [planned("nicaragua-liga-primera", "Liga Primera")]),
     country("panama", "Panamá", [planned("panama-lpf", "Liga Panameña de Fútbol")])
   ]) }),
   Object.freeze({ id: "north-america", name: "América do Norte", countries: Object.freeze([
-    country("canada", "Canadá", [planned("canada-premier-league", "Canadian Premier League")]),
-    country("united-states", "Estados Unidos", [planned("united-states-mls", "Major League Soccer")]),
-    country("mexico", "México", [planned("mexico-liga-mx", "Liga MX")])
+    country("canada", "Canadá", [
+      planned("canada-premier-league", "Canadian Premier League"),
+      planned("canada-championship", "Canadian Championship"),
+      planned("canada-mls", "Major League Soccer (clubes canadenses)")
+    ]),
+    country("united-states", "Estados Unidos", [
+      planned("united-states-mls", "Major League Soccer"),
+      planned("united-states-open-cup", "U.S. Open Cup"),
+      planned("united-states-leagues-cup", "Leagues Cup")
+    ]),
+    country("mexico", "México", [
+      planned("mexico-liga-mx", "Liga MX"),
+      planned("mexico-leagues-cup", "Leagues Cup")
+    ]),
+    country("anguilla", "Anguilla", [planned("anguilla-football-league", "AFA Senior Male League")]),
+    country("antigua-and-barbuda", "Antígua e Barbuda", [planned("antigua-premier-division", "Antigua and Barbuda Premier Division")]),
+    country("aruba", "Aruba", [planned("aruba-division-di-honor", "Division di Honor")]),
+    country("barbados", "Barbados", [planned("barbados-premier-league", "Barbados Premier League")]),
+    country("british-virgin-islands", "Ilhas Virgens Britânicas", [planned("bvi-national-league", "BVIFA National Football League")]),
+    country("cayman-islands", "Ilhas Cayman", [planned("cayman-premier-league", "Cayman Islands Premier League")]),
+    country("curacao", "Curaçao", [planned("curacao-prome-divishon", "Promé Divishon")]),
+    country("dominica", "Dominica", [planned("dominica-premier-league", "DFA Premier League")]),
+    country("grenada", "Granada", [planned("grenada-premier-league", "GFA Premier League")]),
+    country("guyana", "Guiana", [planned("guyana-elite-league", "GFF Elite League")]),
+    country("puerto-rico", "Porto Rico", [planned("puerto-rico-liga", "Liga Puerto Rico")]),
+    country("saint-kitts-and-nevis", "São Cristóvão e Névis", [planned("sknfa-premier-league", "SKNFA Premier League")]),
+    country("saint-lucia", "Santa Lúcia", [planned("saint-lucia-first-division", "SLFA First Division")]),
+    country("saint-vincent-and-the-grenadines", "São Vicente e Granadinas", [planned("st-vincent-nla-premier", "NLA Premier League")]),
+    country("turks-and-caicos-islands", "Ilhas Turcas e Caicos", [planned("turks-caicos-provo-premier", "Provo Premier League")]),
+    country("us-virgin-islands", "Ilhas Virgens Americanas", [planned("usvi-premier-league", "USVISF Premier League")]),
+    country("haiti", "Haiti", [planned("haiti-champion-des-champions", "Champion des Champions")]),
+    country("jamaica", "Jamaica", [planned("jamaica-premier-league", "Jamaica Premier League")]),
+    country("dominican-republic", "República Dominicana", [
+      planned("dominican-republic-liga", "Liga Dominicana de Fútbol"),
+      planned("dominican-republic-copa-liga", "Copa de la Liga Dominicana de Fútbol")
+    ]),
+    country("suriname", "Suriname", [planned("suriname-major-league", "Suriname Major League")]),
+    country("trinidad-and-tobago", "Trinidad e Tobago", [planned("trinidad-ttpfl", "TT Premier Football League")])
   ]) }),
   Object.freeze({ id: "south-america", name: "América do Sul", countries: Object.freeze([
     country("argentina", "Argentina", [planned("argentina-primera", "Primera División")]),
     country("bolivia", "Bolívia", [planned("bolivia-division-profesional", "División Profesional")]),
     country("brazil", "Brasil", [
-      planned("baiano-2027", "Baiano"),
+      ...brazilianStateChampionships.map(item => item.id === "carioca-2027" || item.id === "paulista-a1-2027"
+        ? available(item.id, item.name)
+        : planned(item.id, item.name)),
       available("brasileirao-serie-a-2027", "Brasileirão Série A 2027"),
-      available("carioca-2027", "Carioca 2027"),
-      planned("cearense-2027", "Cearense"),
-      planned("copa-do-brasil-2027", "Copa do Brasil"),
-      planned("gaucho-2027", "Gaúcho"),
-      planned("mineiro-2027", "Mineiro"),
-      available("paulista-a1-2027", "Paulistão A1 2027")
+      planned("brasileirao-serie-b-2027", "Brasileirão Série B 2027"),
+      planned("brasileirao-serie-c-2027", "Brasileirão Série C 2027"),
+      planned("brasileirao-serie-d-2027", "Brasileirão Série D 2027"),
+      planned("copa-do-brasil-2027", "Copa do Brasil 2027"),
+      planned("copa-do-nordeste-2027", "Copa do Nordeste 2027"),
+      planned("copa-norte-2027", "Copa Norte 2027"),
+      planned("copa-centro-oeste-2027", "Copa Centro-Oeste 2027"),
+      planned("copa-verde-2027", "Copa Verde 2027 — decisão geral"),
+      planned("copa-sul-sudeste-2027", "Copa Sul-Sudeste 2027")
     ]),
     country("chile", "Chile", [planned("chile-primera", "Primera División")]),
     country("colombia", "Colômbia", [planned("colombia-primera-a", "Primera A")]),
@@ -53,20 +96,58 @@ export const footballContinents = Object.freeze([
     country("japan", "Japão", [planned("japan-j1-league", "J1 League")])
   ]) }),
   Object.freeze({ id: "europe", name: "Europa", countries: Object.freeze([
-    country("germany", "Alemanha", [planned("germany-bundesliga", "Bundesliga")]),
+    country("germany", "Alemanha", [
+      planned("germany-bundesliga", "Bundesliga"),
+      planned("germany-2-bundesliga", "2. Bundesliga"),
+      planned("germany-3-liga", "3. Liga")
+    ]),
     country("belgium", "Bélgica", [planned("belgium-pro-league", "Pro League")]),
     country("scotland", "Escócia", [planned("scotland-premiership", "Premiership")]),
-    country("spain", "Espanha", [planned("spain-laliga", "LaLiga")]),
-    country("france", "França", [planned("france-ligue-1", "Ligue 1")]),
-    country("netherlands", "Países Baixos", [planned("netherlands-eredivisie", "Eredivisie")]),
-    country("england", "Inglaterra", [planned("england-premier-league", "Premier League")]),
-    country("italy", "Itália", [planned("italy-serie-a", "Serie A")]),
-    country("portugal", "Portugal", [planned("portugal-primeira-liga", "Primeira Liga")]),
+    country("spain", "Espanha", [
+      planned("spain-laliga", "LaLiga"),
+      planned("spain-segunda-division", "Segunda División"),
+      planned("spain-primera-federacion", "Primera Federación")
+    ]),
+    country("france", "França", [
+      planned("france-ligue-1", "Ligue 1"),
+      planned("france-ligue-2", "Ligue 2"),
+      planned("france-ligue-3", "Ligue 3")
+    ]),
+    country("netherlands", "Países Baixos", [
+      planned("netherlands-eredivisie", "Eredivisie"),
+      planned("netherlands-eerste-divisie", "Eerste Divisie")
+    ]),
+    country("england", "Inglaterra", [
+      planned("england-premier-league", "Premier League"),
+      planned("england-championship", "EFL Championship"),
+      planned("england-league-one", "EFL League One"),
+      planned("england-league-two", "EFL League Two")
+    ]),
+    country("italy", "Itália", [
+      planned("italy-serie-a", "Serie A"),
+      planned("italy-serie-b", "Serie B"),
+      planned("italy-serie-c", "Serie C")
+    ]),
+    country("portugal", "Portugal", [
+      planned("portugal-primeira-liga", "Primeira Liga"),
+      planned("portugal-liga-2", "Liga Portugal 2")
+    ]),
+    country("russia", "Rússia", [planned("russia-premier-league", "Russian Premier League")]),
     country("turkey", "Turquia", [planned("turkey-super-lig", "Süper Lig")])
   ]) }),
   Object.freeze({ id: "oceania", name: "Oceania", countries: Object.freeze([
     country("australia", "Austrália", [planned("australia-a-league", "A-League Men")]),
-    country("new-zealand", "Nova Zelândia", [planned("new-zealand-national-league", "National League")])
+    country("american-samoa", "Samoa Americana", [planned("american-samoa-ffas-senior-league", "FFAS Senior League")]),
+    country("cook-islands", "Ilhas Cook", [planned("cook-islands-round-cup", "Cook Islands Round Cup")]),
+    country("fiji", "Fiji", [planned("fiji-premier-league", "Fiji Premier League")]),
+    country("new-caledonia", "Nova Caledônia", [planned("new-caledonia-super-ligue", "Super Ligue")]),
+    country("new-zealand", "Nova Zelândia", [planned("new-zealand-national-league", "National League")]),
+    country("papua-new-guinea", "Papua-Nova Guiné", [planned("papua-new-guinea-premier-soccer-league", "Premier Soccer League")]),
+    country("samoa", "Samoa", [planned("samoa-premier-league", "Samoa Premier League")]),
+    country("solomon-islands", "Ilhas Salomão", [planned("solomon-islands-s-league", "S-League")]),
+    country("tahiti", "Taiti", [planned("tahiti-ligue-1", "Ligue 1")]),
+    country("tonga", "Tonga", [planned("tonga-major-league", "Tonga Major League")]),
+    country("vanuatu", "Vanuatu", [planned("vanuatu-premier-league", "Vanuatu Premier League")])
   ]) })
 ]);
 

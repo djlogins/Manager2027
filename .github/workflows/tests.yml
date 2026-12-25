@@ -20,6 +20,7 @@ on:
       - etapa-22-brasileirao-serie-a-jogavel
       - correcao-pos-jogo-serie-a
       - etapa-23-relacionados-e-escalacao
+      - etapa-26-primeiras-divisoes-mundiais
   pull_request:
   workflow_dispatch:
 permissions:

@@ -1,6 +1,7 @@
 import { competitions, getCompetitionById } from "../../data/competitions.js";
 import { footballContinents, getCountriesForContinent, getCountryById, getCompetitionsForCountry } from "../../data/football-geography.js";
 import { getFifaAssociationsByConfederation, getFifaAssociationFlag, getFifaAssociationById } from "../../data/fifa-associations.js";
+import { getContinentalPathwaysForAssociation } from "../../data/world-continental-qualifiers.js";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../../core/career-selection.js";
 import { clubs as clubCatalog, getClubsForCompetition, getClubById } from "../../data/clubs.js";
 import { createCareerStorage } from "../../core/career-storage.js";
@@ -128,6 +129,7 @@ export const careerModule = {
     let selectedCountryId = "";
     let selectedCompetitionId = "";
     let selectedClubId = "";
+    let careerSelectionStep = "continent";
     let currentView = "active";
     let matchPreparationDraft = null;
     let matchPreparationSelectedPlayerId = null;
@@ -402,15 +404,31 @@ export const careerModule = {
     const countryFlags={algeria:"🇩🇿",egypt:"🇪🇬",morocco:"🇲🇦","south-africa":"🇿🇦",tunisia:"🇹🇳","costa-rica":"🇨🇷","el-salvador":"🇸🇻",guatemala:"🇬🇹",honduras:"🇭🇳",panama:"🇵🇦",canada:"🇨🇦","united-states":"🇺🇸",mexico:"🇲🇽",argentina:"🇦🇷",bolivia:"🇧🇴",brazil:"🇧🇷",chile:"🇨🇱",colombia:"🇨🇴",ecuador:"🇪🇨",paraguay:"🇵🇾",peru:"🇵🇪",uruguay:"🇺🇾",venezuela:"🇻🇪","saudi-arabia":"🇸🇦",china:"🇨🇳","south-korea":"🇰🇷",uae:"🇦🇪",japan:"🇯🇵",germany:"🇩🇪",belgium:"🇧🇪",scotland:"🏴",spain:"🇪🇸",france:"🇫🇷",netherlands:"🇳🇱",england:"🏴",italy:"🇮🇹",portugal:"🇵🇹",turkey:"🇹🇷",australia:"🇦🇺","new-zealand":"🇳🇿"};
     const careerContinentIdByConfederation={CAF:"africa",CONCACAF:"north-america",CONMEBOL:"south-america",AFC:"asia",UEFA:"europe",OFC:"oceania"};
     function countriesForGroup(id){const g=careerContinentGroups.find(x=>x.id===id);return g?getFifaAssociationsByConfederation(g.confederation).map(item=>{const legacy=getCountryById(item.id);return legacy??{id:item.id,name:item.displayName,competitions:[]};}):[];}
+    function normalizeCompetitionName(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
     function renderCareerSelectionHierarchy(){
-      const g=careerContinentGroups.find(x=>x.id===selectedContinentGroupId),countries=g?countriesForGroup(g.id):[],comps=selectedCountryId?playableCompetitionOptions(selectedCountryId):[],clubs=selectedCompetitionId?clubOptions(selectedCompetitionId):[];
+      const g=careerContinentGroups.find(x=>x.id===selectedContinentGroupId);
+      const countries=g?countriesForGroup(g.id):[];
+      const playable=selectedCountryId?playableCompetitionOptions(selectedCountryId):[];
+      const pathways=selectedCountryId?getContinentalPathwaysForAssociation(selectedCountryId):[];
+      const nationalCatalog=selectedCountryId?getCompetitionsForCountry(selectedCountryId):[];
+      const clubs=selectedCompetitionId?clubOptions(selectedCompetitionId):[];
+      const countryName=getCountryById(selectedCountryId)?.name??getFifaAssociationById(selectedCountryId)?.displayName??"";
+      const continentSummary=g?`<div class="career-choice-summary"><span>${g.icon}</span><strong>${escapeHtml(g.name)}</strong><button type="button" class="career-choice-edit" data-career-edit="continent">Alterar</button></div>`:"";
+      const countrySummary=selectedCountryId?`<div class="career-choice-summary"><span>${countryFlags[selectedCountryId]??getFifaAssociationFlag(selectedCountryId)}</span><strong>${escapeHtml(countryName)}</strong><button type="button" class="career-choice-edit" data-career-edit="country">Alterar</button></div>`:"";
+      const competitionSummary=selectedCompetitionId?`<div class="career-choice-summary"><span>🏆</span><strong>${escapeHtml(getCompetitionById(selectedCompetitionId)?.shortName??selectedCompetitionId)}</strong><button type="button" class="career-choice-edit" data-career-edit="competition">Alterar</button></div>`:"";
+      const clubSummary=selectedClubId?`<div class="career-choice-summary"><span>🛡️</span><strong>${escapeHtml(getClubById(selectedClubId)?.name??selectedClubId)}</strong><button type="button" class="career-choice-edit" data-career-edit="club">Alterar</button></div>`:"";
+      const competitionCards=[
+        ...playable.map(x=>{const comp=getCompetitionById(x.id),mark=(comp?.shortName??x.name).split(/\s+/).slice(0,2).map(w=>w[0]??"").join("").toUpperCase();return `<button type="button" class="career-choice-card career-competition-card ${selectedCompetitionId===x.id?"is-selected":""}" data-career-competition="${x.id}" aria-pressed="${selectedCompetitionId===x.id}"><span class="career-competition-mark">${escapeHtml(mark||"🏆")}</span><strong>${escapeHtml(comp?.shortName??x.name)}</strong><small>${comp?.season??"Temporada"} • ${comp?.participantCount??"—"} clubes</small><span class="career-competition-status is-playable">Jogável</span></button>`;}),
+        ...pathways.filter(item=>!playable.some(x=>x.name===item.name||x.id===item.id)).map(item=>`<article class="career-choice-card career-competition-card is-planned" aria-disabled="true"><span class="career-competition-mark">🏆</span><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.continentalCompetition)} • ${item.qualificationPath==="national-champion"?"Campeão nacional":item.qualificationPath==="cup-winner"?"Campeão da copa nacional":item.qualificationPath==="league-positions"?"Classificação pela liga":item.qualificationPath==="regional-qualifier"?"Classificação intermediária":"Classificação nacional"}</small><span class="career-competition-status is-planned-label">Planejada • indisponível</span></article>`),
+        ...nationalCatalog.filter(item=>item.status==="planned"&&!playable.some(x=>x.id===item.id||x.name===item.name)&&!pathways.some(path=>path.id===item.id||path.name===item.name||normalizeCompetitionName(path.name)===normalizeCompetitionName(item.name))).map(item=>`<article class="career-choice-card career-competition-card is-planned" aria-disabled="true"><span class="career-competition-mark">🏆</span><strong>${escapeHtml(item.name)}</strong><small>Competição nacional • ${selectedCountryId==="russia"?"sem classificação UEFA":"planejada para implementação"}</small><span class="career-competition-status is-planned-label">Planejada • indisponível</span></article>`)
+      ];
       return `
-      <section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">01</span><div><strong>Escolha o continente</strong><small>Onde você quer começar sua carreira?</small></div></div><div class="career-choice-grid career-continent-grid">${careerContinentGroups.map(x=>`<button type="button" class="career-choice-card career-continent-card ${selectedContinentGroupId===x.id?"is-selected":""}" data-career-continent="${x.id}" aria-pressed="${selectedContinentGroupId===x.id}"><span class="career-continent-icon">${x.icon}</span><strong>${x.name}</strong><small>${getFifaAssociationsByConfederation(x.confederation).length} associações</small></button>`).join("")}</div></section>
-      ${g?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">02</span><div><strong>Escolha o país</strong><small>${g.name}</small></div></div><div class="career-choice-grid career-country-grid">${countries.map(x=>`<button type="button" class="career-choice-card career-country-card ${selectedCountryId===x.id?"is-selected":""}" data-career-country="${x.id}" aria-pressed="${selectedCountryId===x.id}"><span class="career-country-flag">${countryFlags[x.id]??getFifaAssociationFlag(x.id)}</span><strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div></section>`:""}
-      ${selectedCountryId?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">03</span><div><strong>Escolha a competição</strong><small>${escapeHtml(getCountryById(selectedCountryId)?.name??getFifaAssociationById(selectedCountryId)?.displayName??"")} • Jogáveis</small></div></div>${comps.length?`<div class="career-choice-grid career-competition-grid">${comps.map(x=>{const comp=getCompetitionById(x.id),mark=(comp?.shortName??x.name).split(/\s+/).slice(0,2).map(w=>w[0]??"").join("").toUpperCase();return `<button type="button" class="career-choice-card career-competition-card ${selectedCompetitionId===x.id?"is-selected":""}" data-career-competition="${x.id}" aria-pressed="${selectedCompetitionId===x.id}"><span class="career-competition-mark">${escapeHtml(mark||"🏆")}</span><strong>${escapeHtml(comp?.shortName??x.name)}</strong><small>${comp?.season??"Temporada"} • ${comp?.participantCount??"—"} clubes</small></button>`;}).join("")}</div>`:`<p class="career-choice-empty">Ainda não há competições jogáveis cadastradas neste país.</p>`}</section>`:""}
-      ${selectedCompetitionId?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">04</span><div><strong>Escolha seu clube</strong><small>${clubs.length} clubes disponíveis</small></div></div><div class="career-choice-grid career-club-grid">${clubs.map(x=>`<button type="button" class="career-choice-card career-club-card ${selectedClubId===x.id?"is-selected":""}" data-career-club="${x.id}" aria-pressed="${selectedClubId===x.id}">${renderClubCrest(x.id,{className:"career-choice-crest"})}<strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div></section>`:""}`;
+      <section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">01</span><div><strong>Continente</strong><small>Escolha onde deseja começar.</small></div></div>${careerSelectionStep==="continent"?`<div class="career-choice-grid career-continent-grid">${careerContinentGroups.map(x=>`<button type="button" class="career-choice-card career-continent-card ${selectedContinentGroupId===x.id?"is-selected":""}" data-career-continent="${x.id}" aria-pressed="${selectedContinentGroupId===x.id}"><span class="career-continent-icon">${x.icon}</span><strong>${x.name}</strong><small>${getFifaAssociationsByConfederation(x.confederation).length} associações</small></button>`).join("")}</div>`:continentSummary}</section>
+      ${g&&careerSelectionStep!=="continent"?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">02</span><div><strong>País</strong><small>${g.name}</small></div></div>${careerSelectionStep==="country"?`<div class="career-choice-grid career-country-grid">${countries.map(x=>`<button type="button" class="career-choice-card career-country-card ${selectedCountryId===x.id?"is-selected":""}" data-career-country="${x.id}" aria-pressed="${selectedCountryId===x.id}"><span class="career-country-flag">${countryFlags[x.id]??getFifaAssociationFlag(x.id)}</span><strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div>`:countrySummary}</section>`:""}
+      ${selectedCountryId&&careerSelectionStep!=="continent"&&careerSelectionStep!=="country"?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">03</span><div><strong>Escolha a competição</strong><small>${escapeHtml(countryName)} • ligas e copas nacionais</small></div></div>${careerSelectionStep==="competition"?competitionCards.length?`<div class="career-choice-grid career-competition-grid">${competitionCards.join("")}</div><p class="career-choice-empty">As competições planejadas aparecem desabilitadas. Somente as identificadas como jogáveis podem ser escolhidas.</p>`:`<p class="career-choice-empty">Ainda não há competições cadastradas para este país.</p>`:competitionSummary}</section>`:""}
+      ${selectedCompetitionId&&(careerSelectionStep==="club"||careerSelectionStep==="complete")?`<section class="career-choice-section"><div class="career-choice-heading"><span class="career-selection-number">04</span><div><strong>Escolha seu clube</strong><small>${clubs.length} clubes disponíveis</small></div></div>${careerSelectionStep==="complete"?clubSummary:clubs.length?`<div class="career-choice-grid career-club-grid">${clubs.map(x=>`<button type="button" class="career-choice-card career-club-card ${selectedClubId===x.id?"is-selected":""}" data-career-club="${x.id}" aria-pressed="${selectedClubId===x.id}">${renderClubCrest(x.id,{className:"career-choice-crest"})}<strong>${escapeHtml(x.name)}</strong></button>`).join("")}</div>`:`<p class="career-choice-empty">Nenhum clube disponível nesta competição.</p>`}</section>`:selectedCompetitionId?clubSummary:""}
+      `;
     }
-
     function renderSavedCareers() {
       const careers = storage.list();
       return `<section class="system-panel" id="saved-careers-panel"><div class="section-heading"><h2>Minhas carreiras • 5 espaços</h2></div><div class="saved-career-list">${[1,2,3,4,5].map(slot => {
@@ -999,10 +1017,16 @@ export const careerModule = {
       render("career-live-match");
     });
 root.addEventListener("click", event => {
-      const c=event.target.closest?.("[data-career-continent]");if(c){selectedContinentGroupId=c.dataset.careerContinent;selectedContinentId="";selectedCountryId="";selectedCompetitionId="";selectedClubId="";render("create");return;}
-      const p=event.target.closest?.("[data-career-country]");if(p){const id=p.dataset.careerCountry,association=getFifaAssociationById(id);selectedContinentId=careerContinentIdByConfederation[association?.confederation]??"";selectedCountryId=id;selectedCompetitionId="";selectedClubId="";render("create");return;}
-      const l=event.target.closest?.("[data-career-competition]");if(l){selectedCompetitionId=l.dataset.careerCompetition;selectedClubId="";render("create");return;}
-      const b=event.target.closest?.("[data-career-club]");if(b){selectedClubId=b.dataset.careerClub;render("create");}
+      const edit=event.target.closest?.("[data-career-edit]");
+      if(edit){careerSelectionStep=edit.dataset.careerEdit;render("create");return;}
+      const c=event.target.closest?.("[data-career-continent]");
+      if(c){selectedContinentGroupId=c.dataset.careerContinent;selectedContinentId="";selectedCountryId="";selectedCompetitionId="";selectedClubId="";careerSelectionStep="country";render("create");return;}
+      const p=event.target.closest?.("[data-career-country]");
+      if(p){const id=p.dataset.careerCountry,association=getFifaAssociationById(id);selectedContinentId=careerContinentIdByConfederation[association?.confederation]??"";selectedCountryId=id;selectedCompetitionId="";selectedClubId="";careerSelectionStep="competition";render("create");return;}
+      const l=event.target.closest?.("[data-career-competition]");
+      if(l){selectedCompetitionId=l.dataset.careerCompetition;selectedClubId="";careerSelectionStep="club";render("create");return;}
+      const b=event.target.closest?.("[data-career-club]");
+      if(b){selectedClubId=b.dataset.careerClub;careerSelectionStep="complete";render("create");}
     });
 root.addEventListener("submit", event => {
       if (event.target.id !== "career-form") return;
@@ -2027,7 +2051,7 @@ root.addEventListener("submit", event => {
       }
     });
 
-    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedContinentGroupId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; render("create"); }
+    function renderCreate() { selectedCareerId = null; activeMarketCareerId = null; activeMarketEngine = null; activeCareerMarket = null; activeCareerFinance = null; activeContractNegotiations = null; activeContractNegotiationsCareerId = null; activeCareerTime = null; selectedContinentId = ""; selectedContinentGroupId = ""; selectedCountryId = ""; selectedCompetitionId = ""; selectedClubId = ""; careerSelectionStep = "continent"; render("create"); }
     function renderSaved() { selectedCareerId = null; activeCareerTime = null; render("load"); }
 
     return {

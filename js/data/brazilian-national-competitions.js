@@ -42,7 +42,11 @@ export const brazilianNationalCompetitions = Object.freeze([
     rounds: 38,
     promotionPlaces: 4,
     relegationPlaces: 4,
-    officialSource: "CBF — calendário nacional 2027; participantes e regulamento em conferência"
+    startDate: "2027-03-20",
+    endDate: "2027-11-27",
+    accessPlayoffDates: ["2027-11-23", "2027-11-27"],
+    scheduleStatus: "official-season-window-published-pending-participants-and-detailed-regulation",
+    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
   }),
   Object.freeze({
     id: "brasileirao-serie-c-2027",
@@ -56,7 +60,10 @@ export const brazilianNationalCompetitions = Object.freeze([
     participantCount: 24,
     promotionPlaces: 4,
     relegationPlaces: 4,
-    officialSource: "CBF — reformulação da Série C anunciada para 2027; REC específico em conferência"
+    startDate: "2027-04-04",
+    endDate: "2027-10-31",
+    scheduleStatus: "official-season-window-and-24-clubs-published-pending-detailed-regulation",
+    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
   }),
   Object.freeze({
     id: "brasileirao-serie-d-2027",
@@ -70,7 +77,10 @@ export const brazilianNationalCompetitions = Object.freeze([
     participantCount: 96,
     promotionPlaces: 6,
     relegationPlaces: 0,
-    officialSource: "CBF — formato ampliado da Série D; participantes de 2027 em conferência"
+    startDate: "2027-04-04",
+    endDate: "2027-09-12",
+    scheduleStatus: "official-season-window-published-pending-participants-and-detailed-regulation",
+    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
   }),
   Object.freeze({
     id: "copa-do-brasil-2027",
@@ -89,6 +99,113 @@ export const brazilianNationalCompetitions = Object.freeze([
       final: "single-match"
     },
     officialSource: "CBF — REC Copa do Brasil 2027"
+  }),
+  Object.freeze({
+      id: "copa-do-nordeste-2027",
+      name: "Copa do Nordeste 2027",
+      shortName: "Copa do Nordeste",
+      season: 2027,
+      countryId: "brazil",
+      federation: "CBF",
+      tier: "Regional Cup",
+      status: "planned",
+      startDate: "2027-03-24",
+      endDate: "2027-06-13",
+      participantCount: 20,
+      projectedFormat: {
+          referenceSeason: 2026,
+          participantModel: "9 campeões estaduais + 9 vice-campeões estaduais + 2 clubes adicionais das duas federações nordestinas mais bem colocadas no RNC",
+          qualificationProjection: "campeão classificado à terceira fase da Copa do Brasil 2028"
+      },
+      scheduleStatus: "official-2027-window-published-format-and-participants-projected-from-2026",
+      officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
+  }),
+  Object.freeze({
+      id: "copa-norte-2027",
+      name: "Copa Norte 2027",
+      shortName: "Copa Norte",
+      season: 2027,
+      countryId: "brazil",
+      federation: "CBF",
+      tier: "Regional Cup",
+      status: "planned",
+      startDate: "2027-03-24",
+      endDate: "2027-06-13",
+      participantCount: null,
+      projectedFormat: {
+          referenceSeason: 2026,
+          regionalScope: "clubes das regiões Norte",
+          qualificationProjection: "campeão classificado à terceira fase da Copa do Brasil 2028",
+          relationship: "bloco regional da Copa Verde; campeão enfrenta o campeão da Copa Centro-Oeste pelo título geral da Copa Verde"
+      },
+      scheduleStatus: "projected-from-2026-official-format; 2027-window-aligned-to-official-cbf-calendar",
+      officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
+  }),
+  Object.freeze({
+      id: "copa-centro-oeste-2027",
+      name: "Copa Centro-Oeste 2027",
+      shortName: "Copa Centro-Oeste",
+      season: 2027,
+      countryId: "brazil",
+      federation: "CBF",
+      tier: "Regional Cup",
+      status: "planned",
+      startDate: "2027-03-24",
+      endDate: "2027-06-13",
+      participantCount: null,
+      projectedFormat: {
+          referenceSeason: 2026,
+          regionalScope: "clubes das regiões Centro-Oeste e Espírito Santo",
+          qualificationProjection: "campeão classificado à terceira fase da Copa do Brasil 2028",
+          relationship: "bloco regional da Copa Verde; campeão enfrenta o campeão da Copa Norte pelo título geral da Copa Verde"
+      },
+      scheduleStatus: "projected-from-2026-official-format; 2027-window-aligned-to-official-cbf-calendar",
+      officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
+  }),
+  Object.freeze({
+      id: "copa-verde-2027",
+      name: "Copa Verde 2027 — decisão geral",
+      shortName: "Copa Verde",
+      season: 2027,
+      countryId: "brazil",
+      federation: "CBF",
+      tier: "Regional Cup Final",
+      status: "planned",
+      startDate: "2027-03-24",
+      endDate: "2027-06-13",
+      participantCount: 2,
+      projectedFormat: {
+          referenceSeason: 2026,
+          participants: "campeões da Copa Norte e da Copa Centro-Oeste",
+          format: "decisão do título geral entre os dois campeões regionais"
+      },
+      scheduleStatus: "projected-from-2026-official-format; 2027-window-aligned-to-official-cbf-calendar",
+      officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
+  }),
+  Object.freeze({
+      id: "copa-sul-sudeste-2027",
+      name: "Copa Sul-Sudeste 2027",
+      shortName: "Copa Sul-Sudeste",
+      season: 2027,
+      countryId: "brazil",
+      federation: "CBF",
+      tier: "Regional Cup",
+      status: "planned",
+      startDate: "2027-03-24",
+      endDate: "2027-06-13",
+      participantCount: 12,
+      projectedFormat: {
+          referenceSeason: 2026,
+          regionalScope: "clubes das regiões Sul e Sudeste",
+          qualificationProjection: "campeão classificado à terceira fase da Copa do Brasil 2028"
+      },
+      scheduleStatus: "official-2027-window-published-format-and-participants-projected-from-2026",
+      officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
+      formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
   })
 ]);
 
