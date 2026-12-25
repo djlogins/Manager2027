@@ -1,3 +1,20 @@
+## [0.100.0] — 2026-12-25
+
+### Adicionado
+- Etapa 30 — agenda pessoal reúne partidas do clube em competições com calendário ativo, identificando a competição de cada partida.
+- Calendário mensal em grade de segunda a domingo, com escudo do adversário e indicação C (casa) ou F (fora).
+- Marcador 🤝🏼 azul-claro em todos os dias das janelas globais de transferências: 1º a 31 de janeiro e 1º de julho a 31 de agosto.
+- Mais de um compromisso pode aparecer na mesma data; navegação mensal disponível na tela Calendário.
+
+### Integração e preservação
+- Preparação, simulação e registro de partidas passam a resolver o motor da competição correspondente.
+- Resultados de competições adicionais são armazenados em seus próprios registros dentro do estado global, sem misturar as tabelas.
+- Versão 0.100.0 e cache do Service Worker v178 sincronizados.
+- Nenhuma carreira ou save é apagado, reiniciado ou migrado destrutivamente.
+
+### Validação
+- Testes automatizados cobrem a agenda multicompetição, janelas de transferências, grade mensal e arquivos offline.
+
 ## [0.99.0] — 2026-12-24
 
 ### Corrigido
