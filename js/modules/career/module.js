@@ -9,6 +9,7 @@ import { createClubWorldState, isValidClubWorldState } from "../../core/club-wor
 import { processClubAdministration } from "../../core/club-administration-ai.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { buildCareerGlobalCalendar } from "../../core/global-calendar.js";
+import { getCareerCompetitionFixtures, getCareerCompetitionResults, buildCalendarMonth, getTransferWindowForDate } from "../../core/career-global-agenda.js";
 import { validateManagerBirthDate, applyManagerRetirement } from "../../core/manager-lifecycle.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
@@ -97,10 +98,34 @@ function createCareerSeasonEngine(career) {
   return createSeasonEngine(career.competitionId, career.matchResults ?? [], { seasonYear: getCareerSeasonYear(career) });
 }
 function getCareerSchedule(career) {
-  const seasonYear = getCareerSeasonYear(career);
-  return [seasonYear, seasonYear + 1].flatMap(year => createSeasonEngine(
-    career.competitionId, year === seasonYear ? career.matchResults ?? [] : [], { seasonYear: year }
-  ).getAvailableMatches()).filter(match => match.home === career.clubId || match.away === career.clubId);
+  return getCareerCompetitionFixtures(career);
+}
+function createCareerMatchSeasonEngine(career, match) {
+  const competitionId = match?.competitionId ?? career?.competitionId;
+  const seasonYear = Number(match?.seasonYear ?? String(match?.date ?? career?.currentDate ?? "").slice(0, 4)) || getCareerSeasonYear(career);
+  return createSeasonEngine(competitionId, getCareerCompetitionResults(career, competitionId), { seasonYear });
+}
+function saveCareerMatchResults(career, match, results) {
+  const competitionId = match?.competitionId ?? career?.competitionId;
+  const previousState = career.globalFootballState ?? {};
+  const previousCompetitions = previousState.competitions ?? {};
+  const previousCompetition = previousCompetitions[competitionId] ?? {};
+  const updated = {
+    ...career,
+    globalFootballState: {
+      ...previousState,
+      competitions: {
+        ...previousCompetitions,
+        [competitionId]: { ...previousCompetition, results: results ?? [] }
+      }
+    }
+  };
+  if (competitionId === career.competitionId) updated.matchResults = results ?? [];
+  return updated;
+}
+function getCareerMatchResult(career, matchId, match = null) {
+  const competitionId = match?.competitionId ?? career?.competitionId;
+  return getCareerCompetitionResults(career, competitionId).find(result => result.matchId === matchId) ?? null;
 }
 export const careerModule = {
   id: "career",
@@ -316,7 +341,7 @@ export const careerModule = {
 
     function getMatchUnavailableStarters(career, matchId) {
       if (!career) return [];
-      const match = createCareerSeasonEngine(career).getAvailableMatches().find(item => item.id === matchId);
+      const match = createCareerMatchSeasonEngine(career, getCareerSchedule(career).find(item => item.id === matchId) ?? { id: matchId }).getAvailableMatches().find(item => item.id === matchId);
       if (!match) return [];
       const players = activeMarketEngine?.getSelectablePlayers(career.clubId) ?? [];
       const preparation = career.matchPreparations?.[matchId] ?? createMatchPreparation({ players: getAvailableMatchPlayers(players, career, match.date) });
