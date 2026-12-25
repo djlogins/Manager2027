@@ -5,7 +5,8 @@ function normalizePosition(value){const code=String(value??"").trim().toUpperCas
 function positionOf(player){return normalizePosition(player?.position);}
 function familyOf(position){const code=normalizePosition(position);if(code==="GOL")return"GOL";if(["ZAG","LE","LD"].includes(code))return"DEF";if(["VOL","MC","MEI"].includes(code))return"MEI";if(["PE","PD","ATA"].includes(code))return"ATA";return"UNK";}
 function roleOf(player){return familyOf(positionOf(player));}
-function eligible(players){return(Array.isArray(players)?players:[]).filter(p=>p&&p.id&&p.selectable!==false&&p.selectionStatus!=="unavailable"&&p.currentClubId!==null);}
+export function isMatchPreparationEligible(player){return Boolean(player&&player.id&&player.selectable!==false&&player.selectionStatus!=="unavailable"&&player.currentClubId!==null);}
+function eligible(players){return(Array.isArray(players)?players:[]).filter(isMatchPreparationEligible);}
 function byOverall(a,b){return(Number(b.overall)||0)-(Number(a.overall)||0);}
 export function getFormationSlots(formation="4-3-3"){return[...(FORMATIONS[formation]??FORMATIONS["4-3-3"])];}
 export function getFormationPositionSlots(formation="4-3-3"){return[...(FORMATION_POSITIONS[formation]??FORMATION_POSITIONS["4-3-3"])];}
