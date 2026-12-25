@@ -705,7 +705,7 @@
 .career-month-day.is-today{border-color:#68c9a0;box-shadow:inset 0 0 0 1px rgba(104,201,160,.25);background:rgba(104,201,160,.08)}
 .career-month-day.is-empty{border:0;background:transparent}
 .career-month-day-number{font-size:.78rem;font-weight:800;display:inline-block}
-.career-month-market{position:absolute;top:3px;right:4px;color:#8bd9ff;font-size:.85rem;line-height:1.2}
+.career-month-market{position:absolute;top:3px;right:4px;color:#24536b;background:#d9f3ff;border:1px solid #8bd9ff;border-radius:7px;padding:1px 3px;font-size:.85rem;line-height:1.2}
 .career-month-events{display:grid;gap:4px;margin-top:5px}
 .career-month-event{display:flex;align-items:center;gap:3px;min-width:0;padding:4px 3px;border-radius:6px;background:rgba(255,255,255,.055)}
 .career-month-home-away{flex:0 0 15px;text-align:center;font-size:.65rem;font-weight:900;color:#b9d8ff}
