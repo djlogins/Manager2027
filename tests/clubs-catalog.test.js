@@ -10,9 +10,10 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the 12 Carioca, 16 Paulista A1 and 10 additional national clubs", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 46);
+  assert.equal(clubs.length, 62);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
+  assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
@@ -65,6 +66,13 @@ test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos h
   }
   assert.equal(getClubById("santos-ap")?.name, "Santos-AP");
   assert.equal(getClubById("santos")?.state, "SP");
+});
+
+test("Série B compartilha clubes já cadastrados sem duplicar IDs", () => {
+  assert.equal(getClubById("botafogo-rj")?.competitionIds.includes("brasileirao-serie-b-2027"), true);
+  assert.equal(getClubById("botafogo-sp")?.competitionIds.includes("brasileirao-serie-b-2027"), true);
+  assert.equal(getClubById("internacional")?.state, "RS");
+  assert.equal(getClubById("inter-de-limeira")?.state, "SP");
 });
 
 test("club lookup returns null for unknown ids and known clubs for valid ids", () => {

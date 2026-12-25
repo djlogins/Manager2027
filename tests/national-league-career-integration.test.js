@@ -4,7 +4,7 @@ import { createSeasonEngine } from "../js/core/season-engine.js";
 import { simulateGlobalFootball } from "../js/core/global-football-simulation.js";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
-import { getBrazilianNationalCompetition } from "../js/data/brazilian-national-competitions.js";
+import { getBrazilianNationalCompetition, brasileiraoSerieB2027Clubs } from "../js/data/brazilian-national-competitions.js";
 
 test("Brasileirão Série A está disponível com os 20 participantes no catálogo de clubes", () => {
   const competition = getBrazilianNationalCompetition("brasileirao-serie-a-2027");
@@ -29,6 +29,34 @@ test("Série A integra o motor de temporada e atualiza classificação com resul
   assert.equal(engine.getStandings().reduce((sum, row) => sum + row.played, 0), 2);
   assert.equal(engine.recordMatchResult(first.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
   assert.equal(engine.getResults()[0].homeGoals, 1);
+});
+
+test("Brasileirão Série B está disponível com 20 participantes confirmados", () => {
+  const competition = getBrazilianNationalCompetition("brasileirao-serie-b-2027");
+  assert.equal(competition.status, "available");
+  assert.equal(competition.participantCount, 20);
+  assert.equal(competition.directPromotionPlaces, 2);
+  assert.deepEqual(competition.accessPlayoffPlaces, [3, 4, 5, 6]);
+  assert.equal(brasileiraoSerieB2027Clubs.length, 20);
+  assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
+  assert.equal(new Set(brasileiraoSerieB2027Clubs.map(club => club.id)).size, 20);
+});
+
+test("Série B gera 380 partidas e reconhece as zonas de acesso e rebaixamento", () => {
+  const engine = createSeasonEngine("brasileirao-serie-b-2027");
+  const fixtures = engine.getFixtures();
+  assert.equal(fixtures.length, 380);
+  assert.equal(new Set(fixtures.map(match => match.round)).size, 38);
+  assert.ok(Array.from({ length: 38 }, (_, index) => fixtures.filter(match => match.round === index + 1).length).every(count => count === 10));
+  assert.equal(engine.getStandings().length, 20);
+  assert.deepEqual(engine.getRules().accessPlayoffPlaces, [3, 4, 5, 6]);
+  assert.equal(engine.getProgress().competitionComplete, false);
+});
+
+test("Série B aparece como opção de carreira e aceita seus clubes", () => {
+  const options = getPlayableCompetitionsForCountry("brazil");
+  assert.ok(options.some(item => item.id === "brasileirao-serie-b-2027"));
+  assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-b-2027", clubId: "internacional" }), true);
 });
 
 test("simulação global processa partidas da Série A sem simular a partida do treinador", () => {

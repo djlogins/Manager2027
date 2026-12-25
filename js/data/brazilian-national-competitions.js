@@ -36,17 +36,20 @@ export const brazilianNationalCompetitions = Object.freeze([
     countryId: "brazil",
     federation: "CBF",
     tier: "B",
-    status: "planned",
+    status: "available",
     participantCount: 20,
     format: "double-round-robin",
     rounds: 38,
+    matches: 380,
     promotionPlaces: 4,
+    directPromotionPlaces: 2,
+    accessPlayoffPlaces: [3, 4, 5, 6],
     relegationPlaces: 4,
     startDate: "2027-03-20",
     endDate: "2027-11-27",
     accessPlayoffDates: ["2027-11-23", "2027-11-27"],
-    scheduleStatus: "official-season-window-published-pending-participants-and-detailed-regulation",
-    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
+    scheduleStatus: "participants-confirmed; season-window-official; detailed-table-pending",
+    officialSource: "CBF — calendário nacional 2027; participantes confirmados em 02/12/2026"
   }),
   Object.freeze({
     id: "brasileirao-serie-c-2027",
@@ -231,6 +234,31 @@ export const brasileiraoSerieA2027Clubs = Object.freeze([
   { id: "fortaleza", name: "Fortaleza", state: "CE" },
   { id: "corinthians", name: "Corinthians", state: "SP" },
   { id: "mirassol", name: "Mirassol", state: "SP" }
+]);
+
+
+// Relação dos 20 participantes confirmados da Série B 2027.
+export const brasileiraoSerieB2027Clubs = Object.freeze([
+  { id: "atletico-go", name: "Atlético Goianiense", state: "GO" },
+  { id: "athletic", name: "Athletic Club", state: "MG" },
+  { id: "botafogo-rj", name: "Botafogo", state: "RJ" },
+  { id: "botafogo-sp", name: "Botafogo-SP", state: "SP" },
+  { id: "ceara", name: "Ceará", state: "CE" },
+  { id: "chapecoense", name: "Chapecoense", state: "SC" },
+  { id: "crb", name: "CRB", state: "AL" },
+  { id: "criciuma", name: "Criciúma", state: "SC" },
+  { id: "cuiaba", name: "Cuiabá", state: "MT" },
+  { id: "ferroviaria", name: "Ferroviária", state: "SP" },
+  { id: "goias", name: "Goiás", state: "GO" },
+  { id: "internacional", name: "Internacional", state: "RS" },
+  { id: "inter-de-limeira", name: "Inter de Limeira", state: "SP" },
+  { id: "maringa", name: "Maringá", state: "PR" },
+  { id: "nautico", name: "Náutico", state: "PE" },
+  { id: "operario-pr", name: "Operário-PR", state: "PR" },
+  { id: "remo", name: "Remo", state: "PA" },
+  { id: "santa-cruz", name: "Santa Cruz", state: "PE" },
+  { id: "sao-bernardo", name: "São Bernardo", state: "SP" },
+  { id: "sport", name: "Sport", state: "PE" }
 ]);
 
 export function getBrazilianNationalCompetition(competitionId) {

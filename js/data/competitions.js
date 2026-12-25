@@ -2,6 +2,15 @@
 // O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
   {
+    id: "brasileirao-serie-b-2027", name: "Campeonato Brasileiro Série B", shortName: "Brasileirão Série B",
+    season: 2027, federation: "CBF", tier: "Série B", participantCount: 20, startDate: "2027-03-20", endDate: "2027-11-27",
+    format: { firstPhase: "Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", directPromotion: 2, accessPlayoffs: "3º x 6º e 4º x 5º, em ida e volta; vencedores completam as quatro vagas de acesso.", relegated: 4 },
+    gameCalendar: { roundIntervals: Array(37).fill(7), minRestDays: 3, reservedDates: ["2027-06-24", "2027-07-25"] },
+    rulesStatus: "participants-confirmed-league-engine-integrated-playoffs-pending",
+    calendarPolicy: "Janela oficial da temporada; confrontos e datas individuais gerados pelo Manager2027 até publicação da tabela detalhada.",
+    officialSource: "CBF — calendário nacional 2027; participantes confirmados em 02/12/2026"
+  },
+  {
     id: "brasileirao-serie-a-2027", name: "Campeonato Brasileiro Série A", shortName: "Brasileirão Série A",
     season: 2027, federation: "CBF", tier: "Série A", participantCount: 20, startDate: "2027-01-27",
     format: { firstPhase: "Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegated: 4 },
