@@ -40,6 +40,15 @@ export const clubs = Object.freeze([
   { id: "coritiba", name: "Coritiba", state: "PR", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/coritiba.svg" },
   { id: "bahia", name: "Bahia", state: "BA", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/bahia.svg" },
   { id: "fortaleza", name: "Fortaleza", state: "CE", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/fortaleza.svg" }
+
+  { id: "santos-ap", name: "Santos-AP", state: "AP", competitionIds: ["amapaense-2027"] },
+  { id: "sao-jose-ap", name: "São José-AP", state: "AP", competitionIds: ["amapaense-2027"] },
+  { id: "oratorio-ap", name: "Oratório", state: "AP", competitionIds: ["amapaense-2027"] },
+  { id: "independente-ap", name: "Independente-AP", state: "AP", competitionIds: ["amapaense-2027"] },
+  { id: "trem-ap", name: "Trem", state: "AP", competitionIds: ["amapaense-2027"] },
+  { id: "ypiranga-ap", name: "Ypiranga-AP", state: "AP", competitionIds: ["amapaense-2027"] },
+  { id: "portuguesa-ap", name: "Portuguesa-AP", state: "AP", competitionIds: ["amapaense-2027"] },
+  { id: "rio-norte-ap", name: "Rio Norte", state: "AP", competitionIds: ["amapaense-2027"] }
 ]);
 
 export function getClubsForCompetition(competitionId) {
