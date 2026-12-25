@@ -13,7 +13,7 @@ function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
 }
 
-function compareByCriteria(a, b, criteria, competitionId) {
+function compareByCriteria(a, b, criteria, competitionId, includeName = true) {
   for (const criterion of criteria) {
     let difference = 0;
     if (criterion === "wins") difference = b.wins - a.wins;
@@ -27,7 +27,7 @@ function compareByCriteria(a, b, criteria, competitionId) {
     }
     if (difference) return difference;
   }
-  return a.clubName.localeCompare(b.clubName, "pt-BR");
+  return includeName ? a.clubName.localeCompare(b.clubName, "pt-BR") : 0;
 }
 
 function shiftDateYear(value, seasonYear) {
@@ -96,7 +96,27 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     const criteria = rules?.tiebreakers ?? ["wins","goalDifference","goalsFor"];
     return [...rows.values()]
       .map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst }))
-      .sort((a,b) => b.points-a.points || compareByCriteria(a,b,criteria,competitionId));
+      .sort((a,b) => {
+        const primary = b.points-a.points;
+        if (primary) return primary;
+        if (competitionId === "amapaense-2027") {
+          const sporting = compareByCriteria(a,b,criteria.filter(item => item !== "headToHead"),competitionId,false);
+          if (sporting) return sporting;
+          const directMatches = fixtures.filter(match => [match.home,match.away].includes(a.clubId) && [match.home,match.away].includes(b.clubId));
+          let aDirect=0,bDirect=0;
+          for (const match of directMatches) {
+            const result=resultById().get(match.id);
+            if (!result) continue;
+            const aGoals=match.home===a.clubId?result.homeGoals:result.awayGoals;
+            const bGoals=match.home===b.clubId?result.homeGoals:result.awayGoals;
+            if (aGoals>bGoals) aDirect+=3;
+            else if (aGoals<bGoals) bDirect+=3;
+            else { aDirect++; bDirect++; }
+          }
+          if (aDirect!==bDirect) return bDirect-aDirect;
+        }
+        return compareByCriteria(a,b,criteria,competitionId);
+      });
   }
 
   function getFixtures() {
