@@ -58,6 +58,29 @@ export const competitions = Object.freeze([
     calendarPolicy: "Datas-base oficiais da FPF; datas e horários individuais podem sofrer alterações por decisão da federação.",
     officialSource: "FPF — REC e tabela oficial do Paulistão Série A1 2027"
   }
+
+  {
+    id: "amapaense-2027",
+    name: "Campeonato Amapaense Série A",
+    shortName: "Amapazão",
+    season: 2027,
+    federation: "FAF",
+    tier: "Série A",
+    participantCount: 8,
+    startDate: "2027-01-23",
+    endDate: "2027-03-27",
+    gameCalendar: { minRestDays: 2, reservedDates: [] },
+    format: {
+      firstPhase: "Turno único entre os oito clubes, em sete rodadas; os quatro primeiros avançam às semifinais.",
+      qualified: 4,
+      semiFinals: "Ida e volta: 4º x 1º e 3º x 2º; os dois primeiros fazem o jogo de volta em casa e têm vantagem de classificação em caso de empate no agregado.",
+      final: "Partida única; empate decidido nos pênaltis.",
+      relegated: 2
+    },
+    rulesStatus: "official-regulation-and-fixture-list-verified",
+    calendarPolicy: "Datas e horários conforme tabela publicada pela FAF; estádios ainda a definir.",
+    officialSource: "FAF — Regulamento Específico e Tabela do Amapazão Série A 2027"
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
