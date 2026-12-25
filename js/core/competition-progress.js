@@ -77,6 +77,20 @@ function rankByCampaign(rows, qfMatches, results) {
   return rows.map(row=>({...row,points:points.get(row.clubId)??row.points,wins:wins.get(row.clubId)??row.wins,goalsFor:gf.get(row.clubId)??row.goalsFor,redCards:red.get(row.clubId)??row.redCards,yellowCards:yellow.get(row.clubId)??row.yellowCards,goalDifference:(gf.get(row.clubId)??row.goalsFor)-(ga.get(row.clubId)??row.goalsAgainst)}))
     .sort((a,b)=>b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR"));
 }
+
+function shiftDateForAmapa(seasonYear, monthDay) { return String(seasonYear) + "-" + monthDay; }
+function twoLegWinnerWithSeedAdvantage(first, second, results, higherSeed) {
+  const a = results.get(first.id), b = results.get(second.id);
+  if (!a || !b || !Number.isInteger(a.homeGoals) || !Number.isInteger(a.awayGoals) || !Number.isInteger(b.homeGoals) || !Number.isInteger(b.awayGoals)) return null;
+  const goals = { [first.home]: 0, [first.away]: 0 };
+  goals[first.home] += a.homeGoals; goals[first.away] += a.awayGoals;
+  goals[second.home] += b.homeGoals; goals[second.away] += b.awayGoals;
+  const other = first.home === higherSeed ? first.away : first.home;
+  if (goals[higherSeed] === goals[other]) return { winner: higherSeed, loser: other, decidedBy: "higher-seed" };
+  const winner = goals[higherSeed] > goals[other] ? higherSeed : other;
+  return { winner, loser: winner === higherSeed ? other : higherSeed, decidedBy: "aggregate" };
+}
+
 function roundRobinDouble(clubIds, startDate, seasonYear = 2027) {
   const first = [
     [[0,1],[2,3]], [[0,2],[1,3]], [[0,3],[1,2]]
@@ -102,6 +116,42 @@ export function buildCompetitionProgress({ competitionId, seasonYear = 2027, fir
   const firstComplete=firstPhaseFixtures.length>0&&firstPhaseFixtures.every(match=>hasScore(resultById,match.id));
   const phases=[];
   const addPhase=(id,name,matches,extra={})=>phases.push({id,name,matches,state:matches.length?phaseState(matches,resultById):"pending",...extra});
+  if(competitionId==="amapaense-2027") {
+    const table=overallStandings;
+    if(!firstComplete) {
+      addPhase("semifinals","Semifinais",[],{note:"Os quatro semifinalistas serão definidos ao fim das sete rodadas."});
+      addPhase("final","Final",[],{note:"Aguardando as semifinais."});
+      return { phases, firstPhaseComplete:false, qualified:[], relegated:null, champion:null, finalRanking:null, competitionComplete:false };
+    }
+    const qualified=table.slice(0,4);
+    const semi1=[
+      makeFixture("amapa-2027-semi-1-leg-1","semifinal",1,qualified[3]?.clubId,qualified[0]?.clubId,shiftDateForAmapa(seasonYear,"03-13")),
+      makeFixture("amapa-2027-semi-1-leg-2","semifinal",2,qualified[0]?.clubId,qualified[3]?.clubId,shiftDateForAmapa(seasonYear,"03-18"),2)
+    ];
+    const semi2=[
+      makeFixture("amapa-2027-semi-2-leg-1","semifinal",1,qualified[2]?.clubId,qualified[1]?.clubId,shiftDateForAmapa(seasonYear,"03-15")),
+      makeFixture("amapa-2027-semi-2-leg-2","semifinal",2,qualified[1]?.clubId,qualified[2]?.clubId,shiftDateForAmapa(seasonYear,"03-20"),2)
+    ];
+    const semi1Winner=twoLegWinnerWithSeedAdvantage(semi1[0],semi1[1],resultById,qualified[0]?.clubId);
+    const semi2Winner=twoLegWinnerWithSeedAdvantage(semi2[0],semi2[1],resultById,qualified[1]?.clubId);
+    const semis=[...semi1,...semi2];
+    addPhase("semifinals","Semifinais",semis,{state:phaseState(semis,resultById,()=>Boolean(semi1Winner&&semi2Winner)),format:"two-legs"});
+    let final=[];
+    let finalDecision=null;
+    if(semi1Winner&&semi2Winner) {
+      final=[makeFixture("amapa-2027-final","final",1,semi1Winner.winner,semi2Winner.winner,shiftDateForAmapa(seasonYear,"03-27"))];
+      finalDecision=singleWinner(final[0],resultById);
+      addPhase("final","Final",final,{state:phaseState(final,resultById,()=>Boolean(finalDecision)),champion:finalDecision?.winner??null,format:"single"});
+    } else addPhase("final","Final",[],{note:"Aguardando a definição dos finalistas."});
+    const semifinalLosers=[semi1Winner?.loser,semi2Winner?.loser].filter(Boolean).sort((a,b)=>{
+      const ia=table.findIndex(row=>row.clubId===a),ib=table.findIndex(row=>row.clubId===b); return ia-ib;
+    });
+    const relegated=table.slice(-2).map(row=>row.clubId);
+    const finalRanking=finalDecision
+      ? [finalDecision.winner,finalDecision.loser,...semifinalLosers,...table.slice(4).map(row=>row.clubId)]
+      : null;
+    return { phases, firstPhaseComplete:true, qualified:qualified.map(row=>row.clubId), relegated, champion:finalDecision?.winner??null, finalRanking, competitionComplete:Boolean(finalRanking) };
+  }
   if(!firstComplete){
     if(competitionId==="carioca-2027") addPhase("grupo-x","Grupo X",[],{note:"Os quatro clubes de 5º e 6º lugares serão definidos ao fim da Taça Guanabara."});
     addPhase("quarterfinals","Quartas de final",[],{note:"Aguardando o encerramento da primeira fase."});
