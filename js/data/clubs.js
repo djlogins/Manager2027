@@ -30,16 +30,16 @@ export const clubs = Object.freeze([
   { id: "santos", name: "Santos", state: "SP", competitionIds: ["paulista-a1-2027", "brasileirao-serie-a-2027"], crest: "assets/crests/santos.svg" },
   { id: "sao-bernardo", name: "São Bernardo", state: "SP", competitionIds: ["paulista-a1-2027"], crest: "assets/crests/sao-bernardo.svg" },
   { id: "sao-paulo", name: "São Paulo", state: "SP", competitionIds: ["paulista-a1-2027", "brasileirao-serie-a-2027"], crest: "assets/crests/sao-paulo.svg" },
-  { id: "atletico-mg", name: "Atlético Mineiro", state: "MG", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "gremio", name: "Grêmio", state: "RS", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "athletico-pr", name: "Athletico Paranaense", state: "PR", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "vitoria", name: "Vitória", state: "BA", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "vila-nova", name: "Vila Nova", state: "GO", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "cruzeiro", name: "Cruzeiro", state: "MG", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "juventude", name: "Juventude", state: "RS", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "coritiba", name: "Coritiba", state: "PR", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "bahia", name: "Bahia", state: "BA", competitionIds: ["brasileirao-serie-a-2027"] },
-  { id: "fortaleza", name: "Fortaleza", state: "CE", competitionIds: ["brasileirao-serie-a-2027"] }
+  { id: "atletico-mg", name: "Atlético Mineiro", state: "MG", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/atletico-mg.svg" },
+  { id: "gremio", name: "Grêmio", state: "RS", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/gremio.svg" },
+  { id: "athletico-pr", name: "Athletico Paranaense", state: "PR", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/athletico-pr.svg" },
+  { id: "vitoria", name: "Vitória", state: "BA", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/vitoria.svg" },
+  { id: "vila-nova", name: "Vila Nova", state: "GO", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/vila-nova.svg" },
+  { id: "cruzeiro", name: "Cruzeiro", state: "MG", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/cruzeiro.svg" },
+  { id: "juventude", name: "Juventude", state: "RS", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/juventude.svg" },
+  { id: "coritiba", name: "Coritiba", state: "PR", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/coritiba.svg" },
+  { id: "bahia", name: "Bahia", state: "BA", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/bahia.svg" },
+  { id: "fortaleza", name: "Fortaleza", state: "CE", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/fortaleza.svg" }
 ]);
 
 export function getClubsForCompetition(competitionId) {
