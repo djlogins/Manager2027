@@ -76,3 +76,31 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Paulistão A1: 16/16 escudos SVG integrados.
 - Total: 28/28 clubes com arquivo local.
 - Todos os SVGs estão incluídos no app shell do service worker para uso offline.
+
+
+## Brasileirão Série A 2027 — escudos adicionados na Etapa 31
+
+| Clube | Arquivo local | Situação | Origem do SVG |
+|---|---|---|---|
+| Athletico Paranaense | athletico-pr.svg | Incluído | JoseArroyave/football-logos — Athletico_Paranaense.svg |
+| Atlético Mineiro | atletico-mg.svg | Incluído | JoseArroyave/football-logos — Atlético_Mineiro.svg |
+| Bahia | bahia.svg | Incluído | JoseArroyave/football-logos — Bahia.svg |
+| Coritiba | coritiba.svg | Incluído | JoseArroyave/football-logos — Coritiba.svg |
+| Cruzeiro | cruzeiro.svg | Incluído | JoseArroyave/football-logos — Cruzeiro.svg |
+| Fortaleza | fortaleza.svg | Incluído | JoseArroyave/football-logos — Fortaleza.svg |
+| Grêmio | gremio.svg | Incluído | JoseArroyave/football-logos — Grêmio.svg |
+| Juventude | juventude.svg | Incluído | JoseArroyave/football-logos — Juventude.svg |
+| Vila Nova | vila-nova.svg | Incluído | JoseArroyave/football-logos — Vila_Nova.svg |
+| Vitória | vitoria.svg | Incluído | JoseArroyave/football-logos — Vitória.svg |
+
+- Participantes conferidos no Regulamento Específico da Competição da CBF para 2027, Anexo A: https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2027_bf53ea2cb5.pdf
+- Os 10 SVGs desta etapa vieram do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
+- Licença MIT do repositório de origem em `SOURCE-LICENSE-MIT.txt`. Marcas e escudos continuam pertencendo aos clubes.
+
+## Estado real após a Etapa 31
+
+- Carioca 2027: 12/12 escudos locais.
+- Paulistão A1 2027: 16/16 escudos locais.
+- Brasileirão Série A 2027: 20/20 escudos locais.
+- Total: 48 escudos locais vinculados ao catálogo.
+- Os 10 novos SVGs foram adicionados ao app shell do service worker, com cache offline v180.
