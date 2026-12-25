@@ -10,7 +10,8 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the 12 Carioca, 16 Paulista A1 and 10 additional national clubs", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 38);
+  assert.equal(clubs.length, 46);
+  assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
 });
 
@@ -49,6 +50,14 @@ test("Carioca group lists contain six registered club ids each and match the clu
   for (const id of [...groupA, ...groupB]) {
     assert.equal(getClubById(id)?.competitionIds.includes("carioca-2027"), true);
   }
+});
+
+test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos homônimos", () => {
+  const ap = getClubsForCompetition("amapaense-2027");
+  assert.deepEqual(ap.map(club => club.id).sort(), ["independente-ap","oratorio-ap","portuguesa-ap","rio-norte-ap","santos-ap","sao-jose-ap","trem-ap","ypiranga-ap"].sort());
+  assert.ok(ap.every(club => club.state === "AP"));
+  assert.equal(getClubById("santos-ap")?.name, "Santos-AP");
+  assert.equal(getClubById("santos")?.state, "SP");
 });
 
 test("club lookup returns null for unknown ids and known clubs for valid ids", () => {
