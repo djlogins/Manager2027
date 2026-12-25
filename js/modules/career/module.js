@@ -484,6 +484,7 @@ export const careerModule = {
     }
 
     function render(view = currentView) {
+      if (view === "career-area-calendar" && currentView !== view) calendarMonthOffset = 0;
       if (view !== "career-live-match" && liveMatchController) { liveMatchController.dispose(); liveMatchController = null; }
       currentView = view;
       const currentCareer = selectedCareerId ? storage.get(selectedCareerId) : null;
@@ -562,7 +563,7 @@ export const careerModule = {
           return '<div class="career-month-event career-month-match" title="' + escapeHtml(competitionName + " • " + opponentName + " • " + (homeAway === "C" ? "Casa" : "Fora")) + '"><span class="career-month-home-away">' + homeAway + '</span>' + renderClubCrest(opponentId, { className: "career-month-opponent-crest" }) + '<span class="career-month-event-copy"><strong>' + escapeHtml(opponentName) + '</strong><small>' + escapeHtml(competitionName) + (score ? " • " + escapeHtml(score) : "") + '</small></span></div>';
         }).join("");
         const market = cell.transferWindow ? '<div class="career-month-market" title="' + escapeHtml(cell.transferWindow.label) + '">🤝🏼</div>' : "";
-        return '<div class="career-month-day' + (cell.date === currentCareer?.currentDate ? ' is-today' : '') + '"><span class="career-month-day-number">' + cell.day + '</span>' + market + '<div class="career-month-events">' + dayEvents + '</div></div>';
+        return '<button type="button" class="career-month-day' + (cell.date === currentCareer?.currentDate ? ' is-today' : '') + '" data-calendar-day="' + cell.date + '" aria-label="Ver compromissos de ' + cell.day + '"><span class="career-month-day-number">' + cell.day + '</span>' + market + '<div class="career-month-events">' + dayEvents + '</div></button>';
       }).join("") + '</div>').join("");
       const monthlyCalendarPanel = '<section class="season-panel career-month-calendar"><div class="career-month-heading"><div><p class="eyebrow">CALENDÁRIO GLOBAL</p><h3>' + escapeHtml(monthLabel) + '</h3></div><div class="career-month-navigation"><button type="button" class="secondary-button" data-calendar-month-shift="-1" aria-label="Mês anterior">‹</button><button type="button" class="secondary-button" data-calendar-month-shift="1" aria-label="Próximo mês">›</button></div></div><div class="career-month-weekdays">' + monthlyGrid.weekdays.map(day => '<span>' + day + '</span>').join("") + '</div><div class="career-month-grid">' + monthlyCalendarHtml + '</div><p class="career-month-legend"><span>🤝🏼 Mercado aberto</span><span>C = Casa</span><span>F = Fora</span></p><p class="career-muted">Os jogos exibidos pertencem às competições em que seu clube está inscrito. A agenda mantém os compromissos de cada torneio na mesma linha do tempo.</p></section>';
       const progress = view === "career-area-competitions" ? season?.getProgress() ?? null : null;
@@ -1598,6 +1599,41 @@ root.addEventListener("submit", event => {
     });
 
     root.addEventListener("click", event => {
+      const calendarDay = event.target.closest("[data-calendar-day]");
+      if (calendarDay) {
+        const career = selectedCareerId ? storage.get(selectedCareerId) : null;
+        if (!career) return;
+        const date = calendarDay.dataset.calendarDay;
+        const dayMatches = getCareerSchedule(career).filter(match => match.date === date);
+        const transferWindow = getTransferWindowForDate(date);
+        const dateLabel = new Date(date + "T12:00:00Z").toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
+        const matchDetails = dayMatches.length ? dayMatches.map(match => {
+          const isHome = match.home === career.clubId;
+          const opponentId = isHome ? match.away : match.home;
+          const opponentName = getClubById(opponentId)?.name ?? opponentId;
+          const competitionName = match.competitionName ?? getCompetitionById(match.competitionId)?.name ?? "Competição";
+          const result = getCareerMatchResult(career, match.id, match);
+          const score = result ? (isHome ? result.homeGoals + " x " + result.awayGoals : result.awayGoals + " x " + result.homeGoals) : "A realizar";
+          const round = match.round ? '<small>Rodada ' + escapeHtml(match.round) + '</small>' : "";
+          const leg = match.leg ? '<small> • Jogo ' + escapeHtml(match.leg) + '</small>' : "";
+          const time = match.time ?? match.kickoffTime ?? match.startTime ?? "";
+          const timeLabel = typeof time === "string" && time ? '<small> • ' + escapeHtml(time) + '</small>' : "";
+          return '<article class="career-day-detail-match"><div class="career-day-detail-opponent">' + renderClubCrest(opponentId, { className: "career-day-detail-crest" }) + '<div><strong>' + escapeHtml(opponentName) + '</strong><small>' + escapeHtml(competitionName) + '</small></div><span class="career-day-detail-venue">' + (isHome ? "CASA (C)" : "FORA (F)") + '</span></div><p class="career-day-detail-score">' + escapeHtml(score) + '</p><div class="career-day-detail-meta">' + round + leg + timeLabel + '</div></article>';
+        }).join("") : "";
+        const marketDetails = transferWindow ? '<article class="career-day-detail-market"><strong>🤝🏼 ' + escapeHtml(transferWindow.label) + '</strong><p>Janela de transferências aberta neste dia.</p></article>' : "";
+        const emptyDetails = !dayMatches.length && !transferWindow ? '<p class="career-muted career-day-detail-empty">Nenhum compromisso registrado para este dia.</p>' : "";
+        const dialog = document.createElement("div");
+        dialog.className = "career-day-detail-backdrop";
+        dialog.dataset.calendarDayDialog = "true";
+        dialog.innerHTML = '<section class="career-day-detail-dialog" role="dialog" aria-modal="true" aria-label="Compromissos do dia"><header><div><p class="eyebrow">AGENDA DO DIA</p><h3>' + escapeHtml(dateLabel) + '</h3></div><button type="button" class="secondary-button" data-close-calendar-day aria-label="Fechar">×</button></header><div class="career-day-detail-content">' + matchDetails + marketDetails + emptyDetails + '</div><button type="button" class="primary-button career-day-detail-close" data-close-calendar-day>Fechar</button></section>';
+        root.querySelector("[data-calendar-day-dialog]")?.remove();
+        root.append(dialog);
+        return;
+      }
+      if (event.target.closest("[data-close-calendar-day]") || event.target.matches("[data-calendar-day-dialog]")) {
+        root.querySelector("[data-calendar-day-dialog]")?.remove();
+        return;
+      }
       const monthShift = event.target.closest("[data-calendar-month-shift]");
       if (monthShift) {
         calendarMonthOffset += Number(monthShift.dataset.calendarMonthShift) || 0;

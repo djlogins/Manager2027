@@ -103,3 +103,18 @@ test("resultado de cada partida usa a competição identificada no próprio fixt
   assert.match(moduleSource, /function saveCareerMatchResults\(career, match, results\)/);
   assert.match(moduleSource, /getCareerSchedule\(career\)/);
 });
+
+
+test("calendário permite abrir detalhes sobrepostos de uma data e voltar ao mês atual ao reentrar", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const moduleSource = await readFile(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
+  const stylesheet = await readFile(new URL("../css/global.css", import.meta.url), "utf8");
+  assert.match(moduleSource, /data-calendar-day/);
+  assert.match(moduleSource, /data-calendar-day-dialog/);
+  assert.match(moduleSource, /getCareerSchedule\(career\)\.filter\(match => match\.date === date\)/);
+  assert.match(moduleSource, /calendarMonthOffset = 0/);
+  assert.match(moduleSource, /currentView !== view/);
+  assert.match(moduleSource, /data-close-calendar-day/);
+  assert.match(stylesheet, /career-day-detail-backdrop/);
+  assert.match(stylesheet, /career-day-detail-dialog/);
+});

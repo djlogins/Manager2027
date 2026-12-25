@@ -1073,3 +1073,10 @@
 
 ### Processo
 - Atualização do app shell offline, versão, histórico e testes do catálogo.
+
+
+## 0.101.0 — Calendário: detalhes diários e retorno à data atual
+- Cada dia do calendário agora pode ser selecionado para abrir uma janela sobreposta com jogos, competição, adversário, mando de campo, placar e informações de mercado.
+- Datas sem compromissos exibem uma mensagem clara; múltiplos compromissos do mesmo dia são reunidos na mesma janela.
+- Ao entrar novamente no calendário, a visualização retorna ao mês e ano da data atual da carreira, sem alterar o andamento do tempo.
+- Atualização do cache do aplicativo para v179.
