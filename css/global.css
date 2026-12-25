@@ -693,6 +693,7 @@
 .career-choice-section .career-choice-heading{margin-bottom:10px}
 
 /* Etapa 30 — calendário mensal global */
+.career-month-grid{display:grid;gap:5px}
 .career-month-calendar{overflow:hidden}
 .career-month-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .career-month-heading h3{margin:4px 0 0;text-transform:capitalize}
