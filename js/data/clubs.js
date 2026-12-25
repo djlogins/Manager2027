@@ -39,7 +39,7 @@ export const clubs = Object.freeze([
   { id: "juventude", name: "Juventude", state: "RS", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/juventude.svg" },
   { id: "coritiba", name: "Coritiba", state: "PR", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/coritiba.svg" },
   { id: "bahia", name: "Bahia", state: "BA", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/bahia.svg" },
-  { id: "fortaleza", name: "Fortaleza", state: "CE", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/fortaleza.svg" }
+  { id: "fortaleza", name: "Fortaleza", state: "CE", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/fortaleza.svg" },
 
   { id: "santos-ap", name: "Santos-AP", state: "AP", competitionIds: ["amapaense-2027"] },
   { id: "sao-jose-ap", name: "São José-AP", state: "AP", competitionIds: ["amapaense-2027"] },
