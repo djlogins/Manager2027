@@ -163,4 +163,8 @@ test("Amapazão: define quatro semifinalistas, respeita vantagem dos dois primei
   assert.equal(completed.finalRanking.length,8);
   assert.equal(completed.relegated.length,2);
   assert.ok(completed.champion);
+  const places=engine.getNationalPlaces();
+  assert.deepEqual(places.places.brasileiraoSerieD2028.clubs,completed.finalRanking.slice(0,2));
+  assert.deepEqual(places.places.copaDoBrasil2028.clubs,completed.finalRanking.slice(0,3));
+  assert.deepEqual(places.places.copaNorte2028.clubs,[completed.finalRanking[0]]);
 });
