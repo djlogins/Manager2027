@@ -1,0 +1,36 @@
+name: Manager2027 tests # inclui validação dos dados de elencos
+on:
+  push:
+    branches:
+      - etapa-04-calendario-regras-integradas
+      - etapa-05-cinco-slots-carreira
+      - etapa-06-motor-partidas
+      - etapa-07-elencos-jogadores
+      - etapa-08-escudos-oficiais
+      - etapa-09-meu-elenco
+      - etapa-11-sistema-atributos
+      - etapa-12-sistema-disciplinar
+      - etapa-14-estrutura-universal-clubes
+      - etapa-15-ia-administrativa-clubes
+      - etapa-16-simulacao-global-futebol
+      - etapa-17-evolucao-global-jogadores
+      - etapa-18-mercado-global-inteligente
+      - etapa-19-carreira-treinador
+      - etapa-21-competicoes-nacionais
+      - etapa-22-brasileirao-serie-a-jogavel
+      - correcao-pos-jogo-serie-a
+      - etapa-23-relacionados-e-escalacao
+      - etapa-26-primeiras-divisoes-mundiais
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test

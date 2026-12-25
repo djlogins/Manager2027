@@ -1,0 +1,78 @@
+# Escudos do Manager2027 — Etapa 08
+
+Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo para não depender de serviços externos durante o jogo.
+
+## Carioca 2027 — situação dos arquivos
+
+| Clube | Arquivo local | Situação | Origem do SVG |
+|---|---|---|---|
+| Americano FC (Campos) | americano.svg | Incluído | football-logos.cc — https://football-logos.cc/pt/brazil/americano-rj/ |
+| Bangu | bangu.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Bangu.svg |
+| Boavista SC (Saquarema) | boavista.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Boavista_SC.svg |
+| Botafogo FR | botafogo-rj.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Botafogo_FR.svg |
+| Flamengo | flamengo.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Flamengo.svg |
+| Fluminense | fluminense.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Fluminense.svg |
+| Madureira EC | madureira.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Madureira_Esporte_Clube.svg |
+| Nova Iguaçu FC | nova-iguacu.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Nova_Iguaçu_FC.svg |
+| Portuguesa-RJ | portuguesa-rj.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Associação_Atlética_Portuguesa_(RJ).svg |
+| Sampaio Corrêa-RJ (Saquarema) | sampaio-correa-rj.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Sampaio_Corrêa-RJ.svg |
+| Vasco da Gama | vasco.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Vasco_da_Gama.svg |
+| Volta Redonda FC | volta-redonda.svg | Incluído | JoseArroyave/football-logos — logos/brazil/Volta_Redonda.svg |
+
+## Fontes e créditos
+
+- Escudo do Americano FC (Campos): https://football-logos.cc/pt/brazil/americano-rj/ (arquivo SVG fornecido pelo usuário).
+- Escudo moderno do Corinthians: football-logos.cc (arquivo SVG fornecido pelo usuário; substitui a versão anterior do catálogo).
+- Coleção de participantes do Carioca 2027: https://football-logos.cc/pt/brazil/campeonato-carioca/
+- Repositório dos demais SVGs incluídos: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
+- O repositório JoseArroyave declara licença MIT; a licença foi copiada para `SOURCE-LICENSE-MIT.txt`.
+- Os escudos, nomes e marcas continuam pertencendo aos respectivos clubes. A licença do repositório de origem não substitui direitos sobre as marcas dos clubes.
+
+## Regras técnicas
+
+- Preferir SVG vetorial e preservar viewBox, proporção, cores e detalhes.
+- Não redesenhar nem usar imagens de clubes homônimos.
+- Conferir visualmente todos os arquivos antes de ligar os escudos à interface.
+- Testar carregamento, tamanhos e funcionamento offline.
+
+## Estado real
+
+- Arquivos SVG adicionados: 12/12.
+- Catálogo de arquivos do Carioca completo.
+- Integração com os cadastros e componentes da interface: ainda não iniciada.
+- Trabalho exclusivo na branch `etapa-08-escudos-oficiais`; a `main` permanece preservada.
+
+
+## Paulistão A1 2027 — situação dos arquivos
+
+| Clube | Arquivo local | Situação | Origem do SVG |
+|---|---|---|---|
+| Botafogo-SP | botafogo-sp.svg | Incluído | JoseArroyave/football-logos — Botafogo_SP.svg |
+| Capivariano | capivariano.svg | Incluído | VinuBolao/VinuBolao — public/images/logos/capivariano.svg; identidade conferida com referências do clube |
+| Corinthians | corinthians.svg | Atualizado para o escudo moderno | football-logos.cc — SVG fornecido pelo usuário |
+| Ferroviária | ferroviaria.svg | Incluído | JoseArroyave/football-logos — Ferroviaria.svg |
+| Guarani | guarani.svg | Incluído | JoseArroyave/football-logos — Guarani.svg |
+| Juventus-SP | juventus-sp.svg | Incluído | JoseArroyave/football-logos — Juventus_da_Mooca.svg |
+| Mirassol | mirassol.svg | Incluído | JoseArroyave/football-logos — Mirassol.svg |
+| Noroeste | noroeste.svg | Incluído | JoseArroyave/football-logos — Noroeste.svg |
+| Novorizontino | novorizontino.svg | Incluído | JoseArroyave/football-logos — Grêmio_Novorizontino.svg |
+| Palmeiras | palmeiras.svg | Incluído | JoseArroyave/football-logos — Palmeiras.svg |
+| Portuguesa-SP | portuguesa-sp.svg | Incluído | JoseArroyave/football-logos — Associação_Portuguesa_de_Desportos.svg |
+| Primavera | primavera.svg | Incluído | JoseArroyave/football-logos — Primavera_Atlético_Clube.svg |
+| Red Bull Bragantino | red-bull-bragantino.svg | Incluído | JoseArroyave/football-logos — RB_Bragantino.svg |
+| Santos | santos.svg | Incluído | JoseArroyave/football-logos — Santos_FC.svg |
+| São Bernardo | sao-bernardo.svg | Incluído | JoseArroyave/football-logos — São_Bernardo.svg |
+| São Paulo | sao-paulo.svg | Incluído | JoseArroyave/football-logos — São_Paulo.svg |
+
+- Coleção principal fixada: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
+- Capivariano: https://github.com/VinuBolao/VinuBolao/blob/1d46b1d7c61c23e72b4b75a5826a50520dacfb0f/public/images/logos/capivariano.svg
+- Referência oficial do Capivariano: https://www.capivarianofc.com.br/escudo-hino-mascote/ e press kit do Paulistão 2026.
+- A licença MIT do repositório JoseArroyave aplica-se àquele repositório; não se presume que cubra o SVG de Capivariano de outra origem.
+- Os escudos, nomes e marcas permanecem pertencendo aos respectivos clubes.
+
+## Estado real
+
+- Carioca: 12/12 escudos SVG integrados.
+- Paulistão A1: 16/16 escudos SVG integrados.
+- Total: 28/28 clubes com arquivo local.
+- Todos os SVGs estão incluídos no app shell do service worker para uso offline.

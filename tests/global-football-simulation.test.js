@@ -1,0 +1,150 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { simulateGlobalFootball } from "../js/core/global-football-simulation.js";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+
+const neutralSquads = () => [];
+const neutralStrength = () => 70;
+
+test("simula os confrontos de outros clubes no dia e salva os resultados por carreira", () => {
+  const career = {
+    id: "career-global-1",
+    clubId: "vasco",
+    competitionId: "carioca-2027",
+    matchResults: []
+  };
+  const firstPaulistaMatch = createSeasonEngine("paulista-a1-2027").getAvailableMatches()[0];
+  const result = simulateGlobalFootball(career, {
+    fromDate: firstPaulistaMatch.date,
+    toDate: firstPaulistaMatch.date,
+    competitionIds: ["paulista-a1-2027"],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, 8);
+  assert.equal(result.career.globalFootballState.version, 2);
+  assert.equal(result.career.globalFootballState.competitions["paulista-a1-2027"].results.length, 8);
+  assert.ok(result.career.globalFootballState.competitions["paulista-a1-2027"].results.every(item => item.source === "global-ai"));
+  assert.equal(result.career.matchResults.length, 0);
+});
+
+test("preserva a partida do treinador e inclui seu resultado manual na classificação global", () => {
+  const engine = createSeasonEngine("carioca-2027");
+  const firstDate = engine.getAvailableMatches()[0].date;
+  const dayMatches = engine.getAvailableMatches().filter(match => match.date === firstDate);
+  const managerMatch = dayMatches.find(match => match.home === "vasco" || match.away === "vasco");
+  assert.ok(managerMatch, "a rodada inicial deve conter a partida do Vasco");
+  const managerResult = {
+    matchId: managerMatch.id,
+    homeGoals: 2,
+    awayGoals: 1,
+    homeYellowCards: 1,
+    awayYellowCards: 0,
+    homeRedCards: 0,
+    awayRedCards: 0
+  };
+  const career = {
+    id: "career-global-manager",
+    clubId: "vasco",
+    competitionId: "carioca-2027",
+    matchResults: [managerResult]
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: firstDate,
+    toDate: firstDate,
+    competitionIds: ["carioca-2027"],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, dayMatches.length - 1);
+  const saved = result.career.globalFootballState.competitions["carioca-2027"].results;
+  assert.equal(saved.length, dayMatches.length);
+  assert.equal(saved.find(item => item.matchId === managerMatch.id).homeGoals, 2);
+  assert.equal(saved.find(item => item.matchId === managerMatch.id).source, "career-result");
+  assert.equal(result.career.matchResults.find(item => item.matchId === managerMatch.id).homeGoals, 2);
+  assert.ok(!result.summary.results.some(item => item.matchId === managerMatch.id));
+});
+
+test("não duplica partidas quando o mesmo intervalo é processado novamente", () => {
+  const career = {
+    id: "career-global-idempotent",
+    clubId: "vasco",
+    competitionId: "carioca-2027",
+    matchResults: []
+  };
+  const date = createSeasonEngine("paulista-a1-2027").getAvailableMatches()[0].date;
+  const first = simulateGlobalFootball(career, {
+    fromDate: date,
+    toDate: date,
+    competitionIds: ["paulista-a1-2027"],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  const second = simulateGlobalFootball(first.career, {
+    fromDate: date,
+    toDate: date,
+    competitionIds: ["paulista-a1-2027"],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+
+  assert.equal(first.summary.simulatedMatches, 8);
+  assert.equal(second.summary.simulatedMatches, 0);
+  assert.equal(second.career.globalFootballState.competitions["paulista-a1-2027"].results.length, 8);
+});
+
+test("rejeita intervalo de datas inválido sem alterar a carreira", () => {
+  const career = { id: "career-global-invalid", clubId: "vasco", competitionId: "carioca-2027" };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-02-30",
+    toDate: "2027-02-31",
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, "invalid-global-simulation-context");
+  assert.equal(career.globalFootballState, undefined);
+});
+
+
+test("clube do treinador passa a ser simulado pela IA depois da demissão", () => {
+  const engine = createSeasonEngine("carioca-2027");
+  const firstDate = engine.getAvailableMatches()[0].date;
+  const dayMatches = engine.getAvailableMatches().filter(match => match.date === firstDate);
+  const career = {
+    id: "career-global-dismissed",
+    clubId: "vasco",
+    competitionId: "carioca-2027",
+    matchResults: [],
+    managerJourney: { dismissed: true }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: firstDate,
+    toDate: firstDate,
+    competitionIds: ["carioca-2027"],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, dayMatches.length);
+  assert.ok(result.summary.results.some(item => item.home === "vasco" || item.away === "vasco"));
+});
+
+
+test("atravessa a virada do ano, simula a temporada seguinte e arquiva a classificação", () => {
+  const first2028 = createSeasonEngine("paulista-a1-2027", [], { seasonYear: 2028 }).getAvailableMatches()[0];
+  const career = { id: "career-global-rollover", clubId: "vasco", competitionId: "carioca-2027", currentDate: "2027-12-31", managerJourney: { dismissed: true }, matchResults: [] };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31", toDate: first2028.date, competitionIds: ["paulista-a1-2027"],
+    getPlayers: neutralSquads, getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, 8);
+  assert.equal(result.career.season, 2028);
+  assert.equal(result.career.globalFootballState.version, 2);
+  assert.equal(result.career.globalFootballState.seasons["2028"].competitions["paulista-a1-2027"].matchesWithResults, 8);
+});

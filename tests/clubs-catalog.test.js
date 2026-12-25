@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { clubs, getClubsForCompetition, getClubById } from "../js/data/clubs.js";
+import { competitions } from "../js/data/competitions.js";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
+
+test("club catalog contains the 12 Carioca, 16 Paulista A1 and 10 additional national clubs", () => {
+  assert.equal(getClubsForCompetition("carioca-2027").length, 12);
+  assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
+  assert.equal(clubs.length, 38);
+  assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
+});
+
+test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
+  const carioca = getClubsForCompetition("carioca-2027");
+  const paulista = getClubsForCompetition("paulista-a1-2027");
+  assert.equal(carioca.filter(club => club.crest).length, 12);
+  assert.ok(carioca.every(club => club.crest === "assets/crests/" + club.id + ".svg"));
+  assert.equal(paulista.filter(club => club.crest).length, 16);
+  assert.ok(paulista.every(club => club.crest === "assets/crests/" + club.id + ".svg"));
+  for (const club of [...carioca, ...paulista]) {
+    const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+});
+
+test("every club has a unique stable id and a valid competition reference", () => {
+  const ids = clubs.map(club => club.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const competitionIds = new Set(competitions.map(competition => competition.id));
+  for (const club of clubs) {
+    assert.ok(club.id);
+    assert.ok(club.name);
+    assert.ok(clubIdsAreValid(club, competitionIds), `Invalid competition reference for ${club.name}`);
+  }
+});
+
+test("Carioca group lists contain six registered club ids each and match the club catalog", () => {
+  const carioca = competitions.find(item => item.id === "carioca-2027");
+  const groupA = carioca.groups.A;
+  const groupB = carioca.groups.B;
+  assert.equal(groupA.length, 6);
+  assert.equal(groupB.length, 6);
+  assert.equal(new Set([...groupA, ...groupB]).size, 12);
+  for (const id of [...groupA, ...groupB]) {
+    assert.equal(getClubById(id)?.competitionIds.includes("carioca-2027"), true);
+  }
+});
+
+test("club lookup returns null for unknown ids and known clubs for valid ids", () => {
+  assert.equal(getClubById("not-a-club"), null);
+  assert.equal(getClubById("vasco")?.name, "Vasco da Gama");
+});
+
+function clubIdsAreValid(club, competitionIds) {
+  return Array.isArray(club.competitionIds)
+    && club.competitionIds.length > 0
+    && club.competitionIds.every(id => competitionIds.has(id));
+}
