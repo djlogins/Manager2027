@@ -47,3 +47,14 @@ test("carreira reabre o pós-jogo pendente após recarregar a página", () => {
  assert.equal(getPendingPostMatch({...career,postMatchProcessedMatchIds:["match-pending"]},[match]),null);
  assert.equal(getPendingPostMatch(career,[]),null);
 });
+
+test("partida ao vivo de outra competição grava resultado sem misturar o campeonato inicial", () => {
+ const career = { id:"career-multi-competition", competitionId:"carioca-2027", clubId:"vasco", season:2027, currentDate:"2027-01-27", matchResults:[{matchId:"old-carioca",homeGoals:0,awayGoals:0}] };
+ const match = { ...createSeasonEngine("brasileirao-serie-a-2027", [], {seasonYear:2027}).getAvailableMatches().find(item => item.home === career.clubId || item.away === career.clubId), competitionId:"brasileirao-serie-a-2027", seasonYear:2027 };
+ let saved = null;
+ const outcome = finalizeLiveMatch({ career, match, state:finishedState(match), storage:{save(value){saved=value;return{ok:true,career:value};}} });
+ assert.equal(outcome.ok,true);
+ assert.deepEqual(saved.matchResults,career.matchResults);
+ assert.equal(saved.globalFootballState.competitions["brasileirao-serie-a-2027"].results[0].matchId,match.id);
+ assert.equal(saved.globalFootballState.competitions["brasileirao-serie-a-2027"].results[0].homeGoals,1);
+});
