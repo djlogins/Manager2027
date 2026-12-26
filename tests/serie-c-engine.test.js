@@ -61,8 +61,8 @@ test("Série C: quatro acessos e final em ida e volta com decisão por pênaltis
   assert.deepEqual(final.map(match => match.date), ["2027-10-25", "2027-10-31"]);
   assert.equal(final[0].home, final[1].away);
   assert.equal(final[0].away, final[1].home);
-  recordAll(engine, [final[0]], { homeGoals: 1, awayGoals: 0 });
-  assert.equal(engine.recordMatchResult(final[1].id, { homeGoals: 0, awayGoals: 1, homePenalties: 5, awayPenalties: 4 }).ok, true);
+  recordAll(engine, [final[0]], { homeGoals: 1, awayGoals: 1 });
+  assert.equal(engine.recordMatchResult(final[1].id, { homeGoals: 0, awayGoals: 0, homePenalties: 5, awayPenalties: 4 }).ok, true);
   const completed = engine.getProgress();
   assert.equal(completed.phases.find(phase => phase.id === "final").state, "completed");
   assert.equal(completed.competitionComplete, true);
