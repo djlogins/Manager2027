@@ -67,13 +67,14 @@ export function createCopaVerdeSeasonEngine({ seasonYear = 2027, savedResults = 
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) {
     throw new RangeError("Temporada inválida.");
   }
-  const matchEngine = createMatchEngine(savedResults);
+  const linkedRegionalResults = Array.isArray(savedResults) ? savedResults.map(result => ({ ...result })) : [];
+  const matchEngine = createMatchEngine(linkedRegionalResults.filter(result => result.matchId?.startsWith(ID + "-")));
   const getResults = () => matchEngine.getResults();
   const resultMap = () => new Map(getResults().map(result => [result.matchId, result]));
 
   function regionalChampions() {
-    const north = createCopaNorteSeasonEngine({ seasonYear, savedResults }).getProgress();
-    const center = createCopaCentroOesteSeasonEngine({ seasonYear, savedResults }).getProgress();
+    const north = createCopaNorteSeasonEngine({ seasonYear, savedResults: linkedRegionalResults }).getProgress();
+    const center = createCopaCentroOesteSeasonEngine({ seasonYear, savedResults: linkedRegionalResults }).getProgress();
     return {
       north: north.competitionComplete ? north.champion : null,
       center: center.competitionComplete ? center.champion : null
