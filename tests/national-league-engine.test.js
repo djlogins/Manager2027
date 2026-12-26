@@ -163,11 +163,10 @@ test("competições regionais brasileiras 2027 usam janela CBF e identificam pro
   assert.equal(new Set(brazilianNationalCompetitions.map(item => item.id)).size, brazilianNationalCompetitions.length);
 });
 
-test("cinco competições regionais aparecem no seletor do Brasil sem serem liberadas para jogar", () => {
+test("copas regionais aparecem no seletor; Centro-Oeste está jogável e as demais seguem planejadas", () => {
   const catalog = getCompetitionsForCountry("brazil");
-  for (const id of ["copa-do-nordeste-2027","copa-sul-sudeste-2027","copa-norte-2027","copa-centro-oeste-2027","copa-verde-2027"]) {
-    assert.equal(catalog.find(item => item.id === id)?.status, "planned", id);
-  }
+  for (const id of ["copa-do-nordeste-2027","copa-sul-sudeste-2027","copa-norte-2027","copa-verde-2027"]) assert.equal(catalog.find(item => item.id === id)?.status, "planned", id);
+  assert.equal(catalog.find(item => item.id === "copa-centro-oeste-2027")?.status, "available");
 });
 
 
