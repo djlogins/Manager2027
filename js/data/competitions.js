@@ -158,6 +158,20 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela detalhada da FAF publicada em 18/12/2026: rodadas 1 a 7 com datas, horários e estádios; semifinais em 13/14 e 20/21 de fevereiro; final em 27 de fevereiro e 6 de março.",
     officialSource: "FAF — Regulamento Específico e tabela detalhada do Campeonato Alagoano Série A 2027"
   },
+  {
+    id: "brasiliense-2027", name: "Campeonato Candango Série A", shortName: "Candangão",
+    season: 2027, federation: "FFDF", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-09", endDate: "2027-03-20",
+    format: {
+      firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
+      qualified: 4, relegated: 2,
+      semiFinals: "Ida e volta: 1º x 4º e 2º x 3º; os dois primeiros fazem a volta em casa e avançam em caso de empate no agregado.",
+      final: "Jogo único em 20 de março de 2027, na Arena BRB Mané Garrincha; empate decidido nos pênaltis."
+    },
+    rulesStatus: "official-regulation-and-basic-fixture-table-published-2026-11-10",
+    calendarPolicy: "Tabela básica oficial da FFDF: rodadas 1 a 9 com datas-base; horários e estádios individuais não publicados na tabela básica ficam em aberto. Semifinais em 6/7 e 13/14 de março; final em 20 de março às 16h conforme o REC.",
+    officialSource: "FFDF — Regulamento Específico e tabela básica do Candangão Série A 2027"
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
