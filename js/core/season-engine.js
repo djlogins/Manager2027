@@ -12,6 +12,7 @@ import { createSerieDSeasonEngine } from "./serie-d-engine.js";
 import { createBaianoSeasonEngine } from "./baiano-engine.js";
 import { createAmazonenseSeasonEngine } from "./amazonense-engine.js";
 import { createAcreanoSeasonEngine } from "./acreano-engine.js";
+import { createAlagoanoSeasonEngine } from "./alagoano-engine.js";
 import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
@@ -43,6 +44,17 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027 } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "alagoano-2027") {
+    const league = createAlagoanoSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getGroups: league.getGroups,
+      getStandings: league.getStandings, getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics, getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage
+    });
+  }
   if (competitionId === "acreano-2027") {
     const league = createAcreanoSeasonEngine({ seasonYear, savedResults });
     return Object.freeze({
