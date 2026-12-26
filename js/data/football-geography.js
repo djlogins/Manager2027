@@ -66,7 +66,7 @@ export const footballContinents = Object.freeze([
     country("argentina", "Argentina", [planned("argentina-primera", "Primera División")]),
     country("bolivia", "Bolívia", [planned("bolivia-division-profesional", "División Profesional")]),
     country("brazil", "Brasil", [
-      ...brazilianStateChampionships.map(item => item.id === "carioca-2027" || item.id === "paulista-a1-2027" || item.id === "amapaense-2027"
+      ...brazilianStateChampionships.map(item => item.id === "baiano-2027" || item.id === "carioca-2027" || item.id === "paulista-a1-2027" || item.id === "amapaense-2027"
         ? available(item.id, item.name)
         : planned(item.id, item.name)),
       available("brasileirao-serie-a-2027", "Brasileirão Série A 2027"),
