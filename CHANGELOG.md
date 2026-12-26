@@ -1,3 +1,14 @@
+## [0.111.1] — 2026-12-26
+
+### Ajuste de vagas do Baianão
+- A terceira vaga da Copa do Nordeste 2028 agora é representada separadamente e pode ser definida pelo clube baiano melhor posicionado no Ranking Nacional de Clubes CBF 2027, conforme art. 13 do REC.
+- Quando a posição do RNC ainda não é fornecida ao motor, a vaga permanece explicitamente aguardando o dado, sem atribuição inventada.
+- Testes ampliados para validar a escolha do clube pelo RNC.
+
+### Validação e preservação
+- Versão 0.111.1; cache offline v202.
+- Continuidade na branch da Etapa 31 / PR #27; main e saves preservados.
+
 ## [0.111.0] — 2026-12-26
 
 ### Liberado para teste
