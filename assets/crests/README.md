@@ -314,3 +314,20 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - A lista segue a tabela atualizada da FBF em 20/12/2026. O clube antes chamado Barcelona de Ilhéus passou a usar a identidade Feira Forte Club após a união com o projeto Feira FC.
 - O escudo de Porto-BA foi obtido do repositório JoseArroyave/football-logos, licenciado sob MIT; origem: `logos/brazil/Porto-BA.svg`.
 - Não foram reaproveitados escudos de homônimos nem criados desenhos artificiais. Os quatro arquivos pendentes usam o fallback genérico até validação de uma fonte confiável.
+
+ 
+## Barezão Série A 2027 — escudos
+| Clube | Arquivo local | Situação |
+|---|---|---|
+| Amazonas | amazonas.svg | Reutilizado do cadastro da Série C |
+| Fast Clube | — | Pendente de arquivo confiável |
+| Itacoatiara | — | Escudo novo localizado, mas arquivo ainda não integrado |
+| Manauara | manauara.svg | Reutilizado do cadastro da Série D |
+| Manaus | manaus.svg | Reutilizado do cadastro da Série D |
+| Nacional-AM | nacional-am.svg | Reutilizado do cadastro da Série C |
+| Princesa do Solimões | — | Pendente de arquivo confiável |
+| RPE Parintins | — | Pendente de arquivo confiável |
+
+- Quatro dos oito participantes já têm escudos SVG locais reutilizáveis.
+- Os outros quatro permanecem com fallback genérico até integração de arquivos verificáveis. Não foram criados escudos artificiais.
+- A tabela de participantes segue a FAF. O escudo atualizado do Itacoatiara foi localizado em Wikimedia Commons (CC0 1.0), mas não foi incluído nesta versão porque o arquivo não foi incorporado ao repositório.
