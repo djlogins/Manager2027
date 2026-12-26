@@ -62,19 +62,24 @@ function makeTable(clubIds, fixtures, results, headToHead = true) {
     else { home.draws++; away.draws++; home.points++; away.points++; }
   }
   const ranked = [...rows.values()].map(row => ({...row,goalDifference:row.goalsFor-row.goalsAgainst}));
-  ranked.sort((a,b) => {
-    const base = compareRows(a,b);
-    if (base || !headToHead || a.points !== b.points) return base;
-    const direct = fixtures.filter(match => [match.home,match.away].includes(a.clubId) && [match.home,match.away].includes(b.clubId));
-    if (direct.length !== 2 || !direct.every(match => results.has(match.id))) return base;
-    let ap=0,bp=0,ag=0,bg=0;
-    for (const match of direct) {
-      const result=results.get(match.id), aHome=match.home===a.clubId;
-      const af=aHome?result.homeGoals:result.awayGoals, bf=aHome?result.awayGoals:result.homeGoals;
-      ag+=af; bg+=bf;
-      if(af>bf)ap+=3; else if(af<bf)bp+=3; else {ap++;bp++;}
+  ranked.sort((a,b)=>{
+    const basic=b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor;
+    if(basic)return basic;
+    if(headToHead&&a.points===b.points){
+      const direct=fixtures.filter(match=>[match.home,match.away].includes(a.clubId)&&[match.home,match.away].includes(b.clubId));
+      if(direct.length===2&&direct.every(match=>results.has(match.id))){
+        let ap=0,bp=0,ag=0,bg=0;
+        for(const match of direct){
+          const result=results.get(match.id),aHome=match.home===a.clubId;
+          const af=aHome?result.homeGoals:result.awayGoals,bf=aHome?result.awayGoals:result.homeGoals;
+          ag+=af;bg+=bf;
+          if(af>bf)ap+=3;else if(af<bf)bp+=3;else{ap++;bp++;}
+        }
+        const directResult=bp-ap||bg-ag;
+        if(directResult)return directResult;
+      }
     }
-    return bp-ap || bg-ag || base;
+    return a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR");
   });
   return ranked;
 }
