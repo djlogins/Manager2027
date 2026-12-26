@@ -1,3 +1,14 @@
+## [0.105.2] — 2026-12-26
+
+### Adicionado
+- Série C 2027: cadastrados os 24 participantes, com 22 novos clubes e 22 escudos SVG locais; Guarani e Volta Redonda reutilizam seus registros e escudos existentes.
+- Registrada a estrutura-base da competição: primeira fase com 24 clubes e 23 rodadas, dois quadrangulares na segunda fase, quatro acessos e dois rebaixamentos. Motor de fases ainda em desenvolvimento.
+- Escudos adicionados ao cache offline; fontes e licença MIT documentadas.
+
+### Validação e preservação
+- Trabalho mantido na branch `etapa-31-escudos-brasileirao-serie-a`; PR #27 permanece aberta e em rascunho.
+- Nenhuma alteração na `main` ou nos saves/carreiras.
+
 ## [0.104.0] — 2026-12-26
 
 ### Corrigido
