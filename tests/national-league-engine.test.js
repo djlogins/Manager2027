@@ -128,13 +128,13 @@ test("gravação nacional retorna o histórico completo no formato esperado pelo
 
 
 test("catálogo brasileiro contém os 26 estados e o Distrito Federal, sem duplicidades", () => {
-  assert.equal(brazilianStateChampionships.length, 28);
+  assert.equal(brazilianStateChampionships.length, 27);
   assert.equal(new Set(brazilianStateChampionships.map(item => item.state)).size, 27);
   assert.equal(new Set(brazilianStateChampionships.map(item => item.id)).size, 27);
   assert.ok(brazilianStateChampionships.every(item => item.season === 2027 && item.tier === "first-division"));
 });
 
-test("as 28 primeiras divisões estaduais aparecem no Brasil; Acreano, Alagoano, Amapazão, Baianão, Barezão, Brasiliense, Capixabão, Carioca e Paulistão seguem disponíveis", () => {
+test("as 27 primeiras divisões estaduais aparecem no Brasil; Acreano, Alagoano, Amapazão, Baianão, Barezão, Brasiliense, Capixabão, Carioca e Paulistão seguem disponíveis", () => {
   const catalog = getCompetitionsForCountry("brazil");
   for (const stateCompetition of brazilianStateChampionships) {
     const entry = catalog.find(item => item.id === stateCompetition.id);
