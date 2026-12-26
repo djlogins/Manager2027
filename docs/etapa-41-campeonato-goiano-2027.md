@@ -35,8 +35,8 @@ Conforme REC da FGF publicado em 19/11/2026:
 
 ## Permanência e rebaixamento
 - 12º colocado é rebaixado diretamente.
-- 10º x 11º disputam playoff se a diferença não ultrapassar seis pontos ou duas vitórias.
-- A volta só ocorre se, após a ida, a diferença não ultrapassar três pontos ou uma vitória.
+- 10º x 11º disputam playoff se a diferença não ultrapassar seis pontos e duas vitórias.
+- A volta só ocorre se, após a ida, a diferença não ultrapassar três pontos e uma vitória.
 - Ida na casa do 11º; eventual volta na casa do 10º.
 - Após os jogos, compara-se a soma de pontos de toda a competição; desempates por vitórias, saldo, gols pró, menos vermelhos, menos amarelos e sorteio. O 11º e o 12º caem para a Divisão de Acesso 2028.
 
@@ -54,7 +54,7 @@ Conforme REC da FGF publicado em 19/11/2026:
 ## Fontes
 - FGF — Conselho Técnico e formato: https://www.fgf.esp.br/pt/noticias/view.php?q=25528
 - FGF — Tabela e REC oficiais publicados em 19/11/2026: https://fgf.esp.br/pt/noticias/view.php?q=25537
-- FGF — REC específico 2027: https://fgf.esp.br/assets/uploads/file/2027%20-%20GOIAN%C3%83O%20-%20REGULAMENTO%20ESPEC%C3%8DFICO%20%28REC%29.pdf
+- FGF — REC específico 2027: https://fgf.esp.br/assets/uploads/file/2027%20-%20GOIAN%C3%83O%20-%20REGULAMENTO%20ESPEC%C3%8DFICO%20(REC).pdf
 - FGF — Tabela detalhada publicada em 18/12/2026: https://www.fgf.esp.br/pt/noticias/view.php?q=25551
 
 ## Validação

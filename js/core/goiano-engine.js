@@ -65,7 +65,7 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
   let rm=[],rd=false,relegated=[],rs="awaiting-first-phase",rp=null;
   if(firstDone){
    const t=table[9],e=table[10],tw=table[11],gap=Math.abs(t.points-e.points),winsGap=Math.abs(t.wins-e.wins);
-   if(gap>6&&winsGap>2){rd=true;relegated=[e.clubId,tw.clubId];rs="11th-relegated-directly-over-points-and-wins";}
+   if(gap>6||winsGap>2){rd=true;relegated=[e.clubId,tw.clubId];rs="11th-relegated-directly-over-points-and-wins";}
    else{
     const ida=fixture("goiano-2027-relegation-01","relegation",10,e.clubId,t.clubId,"2027-02-14",seasonYear,{dateSource:"manager-generated-window"});
     rm=[ida];const ir=map.get(ida.id);
@@ -73,7 +73,7 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
     else{
      const ta=playoffRow(first,[ida],map,t.clubId),ea=playoffRow(first,[ida],map,e.clubId);
      const after=Math.abs(ta.points-ea.points),winsAfter=Math.abs(ta.wins-ea.wins);
-     if(after>3&&winsAfter>1){
+     if(after>3||winsAfter>1){
       rd=true;const winner=comparePlayoffRows(ta,ea)<0?t.clubId:e.clubId,loser=winner===t.clubId?e.clubId:t.clubId;
       relegated=[loser,tw.clubId];rs="return-leg-cancelled-over-points-and-wins";
      }else{
@@ -120,7 +120,7 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
   getGroups:()=>Object.entries(GROUPS).map(([id,clubIds])=>({id,name:"Grupo "+id,clubIds})),
   getStandings:()=>getProgress().firstPhaseStandings,getTopScorers:()=>[],
   getStatistics:()=>({matches:66,firstPhaseMatches:48,quarterFinalMatches:4,semiFinalMatches:4,finalMatches:2,copaGoiasMatches:6,relegationMatches:2,matchesPlayed:getResults().length,matchesRemaining:Math.max(0,66-getResults().length),clubs:12}),
-  getRules:()=>({firstPhase:{type:"three-cross-groups-single-round-robin",groups:GROUPS,clubs:12,rounds:8,matches:48,matchesPerClub:8,qualifiers:8},quarterFinal:{type:"single-match",pairings:["1º x 8º","2º x 7º","3º x 6º","4º x 5º"],higherSeedHome:true,tie:"penalties"},semiFinal:{type:"two-legs",campaignPhases:["first","quarterfinal"],tiebreakers:["points","aggregateGoalDifference","penalties"]},final:{type:"two-legs",higherCampaignHomeSecondLeg:true,tiebreakers:["points","aggregateGoalDifference","penalties"]},copaGoias:{type:"two-legs-semifinals-and-final",participants:"four-quarterfinal-losers"},relegation:{direct:1,playoff:"10º x 11º if points gap <= 6 OR wins gap <= 2; return only if cumulative points gap <= 3 OR wins gap <= 1"},interiorChampion:"first club from outside Goiânia in final ranking",tiebreakers:["wins","goalDifference","goalsFor","redCards","yellowCards","draw"]}),
+  getRules:()=>({firstPhase:{type:"three-cross-groups-single-round-robin",groups:GROUPS,clubs:12,rounds:8,matches:48,matchesPerClub:8,qualifiers:8},quarterFinal:{type:"single-match",pairings:["1º x 8º","2º x 7º","3º x 6º","4º x 5º"],higherSeedHome:true,tie:"penalties"},semiFinal:{type:"two-legs",campaignPhases:["first","quarterfinal"],tiebreakers:["points","aggregateGoalDifference","penalties"]},final:{type:"two-legs",higherCampaignHomeSecondLeg:true,tiebreakers:["points","aggregateGoalDifference","penalties"]},copaGoias:{type:"two-legs-semifinals-and-final",participants:"four-quarterfinal-losers"},relegation:{direct:1,playoff:"10º x 11º if points gap <= 6 AND wins gap <= 2; return only if cumulative points gap <= 3 AND wins gap <= 1"},interiorChampion:"first club from outside Goiânia in final ranking",tiebreakers:["wins","goalDifference","goalsFor","redCards","yellowCards","draw"]}),
   getNationalPlaces:()=>({status:"awaiting-cbf-technical-criteria",places:{},note:"O REC 2027, art. 25, determina que as vagas goianas para Série D, Copa do Brasil e Copa Verde de 2028 sigam os critérios técnicos dos regulamentos da CBF."}),
   getCoverage:()=>"FGF — grupos e fórmula definidos em 12/11/2026; tabela oficial publicada em 19/11/2026 e tabela detalhada da primeira fase em 18/12/2026. Vila Nova garantiu acesso à Série A de 2027 em 27/11/2026, portanto o Goianão usa quartas em jogo único. O REC específico de 2027 foi publicado em 19/11/2026 e rege os formatos, critérios de desempate, Copa Goiás, playoff de permanência e Campeão do Interior. As vagas nacionais de 2028 seguem os critérios técnicos da CBF."
  });
