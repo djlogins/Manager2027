@@ -90,7 +90,7 @@ export function createAlagoanoSeasonEngine({seasonYear=2027,savedResults=[]}={})
    fixture("alagoano-2027-final-leg-2","final",11,semiResults[1].winner,semiResults[0].winner,"2027-03-06",seasonYear,{dateSource:"official-date",allowPenalties:true})
   ];
   const finalResult=final.length?legWinner(final[0],final[1],map):null;
-  const ranking=finalResult?[finalResult.winner,finalResult.loser,...table.slice(4).map(r=>r.clubId)]:null;
+  const ranking=finalResult?[finalResult.winner,finalResult.loser,...semiResults.map(result=>result.loser),...table.slice(4).map(r=>r.clubId)]:null;
   const phases=[
    {id:"first",name:"1ª fase — turno único",state:phaseState(first,map),matches:withResults(first,map),note:"Oito clubes em turno único, sete rodadas e 28 partidas. Os quatro primeiros avançam às semifinais; o último colocado é rebaixado."},
    {id:"semifinal",name:"Semifinais — ida e volta",state:phaseState(semis,map),matches:withResults(semis,map),note:"1º x 4º e 2º x 3º. Os clubes de melhor campanha fazem o segundo jogo em casa; empate no agregado decidido nos pênaltis."},
