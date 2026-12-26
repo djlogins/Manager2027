@@ -32,13 +32,13 @@ test("mata-mata libera quartas, semifinais e final até completar 60 partidas", 
   const semis = engine.getAvailableMatches().filter(match => match.phase === "semifinal");
   assert.equal(semis.length, 4);
   record(engine, semis[0], { homeGoals: 0, awayGoals: 1 });
-  record(engine, semis[1], { homeGoals: 0, awayGoals: 1 });
+  record(engine, semis[1], { homeGoals: 0, awayGoals: 0 });
   record(engine, semis[2], { homeGoals: 0, awayGoals: 1 });
-  record(engine, semis[3], { homeGoals: 0, awayGoals: 1 });
+  record(engine, semis[3], { homeGoals: 0, awayGoals: 0 });
   const final = engine.getAvailableMatches().filter(match => match.phase === "final");
   assert.equal(final.length, 2);
   record(engine, final[0], { homeGoals: 0, awayGoals: 1 });
-  record(engine, final[1], { homeGoals: 0, awayGoals: 1 });
+  record(engine, final[1], { homeGoals: 0, awayGoals: 0 });
   const progress = engine.getProgress();
   assert.equal(progress.competitionComplete, true);
   assert.equal(progress.finalRanking.length, 20);
@@ -55,8 +55,8 @@ test("pênaltis das quartas exigem empate e agregado das fases de ida e volta", 
   const first = engine.getAvailableMatches().find(match => match.phase === "semifinal" && match.leg === 1);
   record(engine, first, { homeGoals: 1, awayGoals: 0 });
   const second = engine.getAvailableMatches().find(match => match.phase === "semifinal" && match.leg === 2 && match.id.includes("-1-"));
-  assert.equal(engine.recordMatchResult(second.id, { homeGoals: 0, awayGoals: 1 }).reason, "aggregate-draw-requires-penalties");
-  record(engine, second, { homeGoals: 0, awayGoals: 1, homePenalties: 5, awayPenalties: 4 });
+  assert.equal(engine.recordMatchResult(second.id, { homeGoals: 1, awayGoals: 0 }).reason, "aggregate-draw-requires-penalties");
+  record(engine, second, { homeGoals: 1, awayGoals: 0, homePenalties: 5, awayPenalties: 4 });
 });
 
 test("temporadas futuras deslocam datas e IDs", () => {
