@@ -222,5 +222,5 @@ test("rotas CONMEBOL usam somente a primeira divisão e preservam as competiçõ
     for (const id of ids) assert.ok(competitions.some(item => item.id === id), countryId + " deve conter " + id);
     if (countryId !== "brazil") assert.deepEqual(getPlayableCompetitionsForCountry(countryId), []);
   }
-  assert.deepEqual(getPlayableCompetitionsForCountry("brazil").map(item => item.id), ["amapaense-2027", "brasileirao-serie-a-2027", "carioca-2027", "paulista-a1-2027"]);
+  assert.deepEqual(getPlayableCompetitionsForCountry("brazil").map(item => item.id), ["amapaense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "carioca-2027", "paulista-a1-2027"]);
 });
