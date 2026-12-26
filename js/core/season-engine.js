@@ -8,7 +8,8 @@ import { allocateNationalPlaces } from "./national-qualification.js";
 import { createMatchEngine } from "./match-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
-import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs } from "../data/brazilian-national-competitions.js";
+import { createSerieDSeasonEngine } from "./serie-d-engine.js";
+import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
@@ -39,6 +40,21 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027 } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "brasileirao-serie-d-2027") {
+    const national = getBrazilianNationalCompetition(competitionId);
+    const league = createSerieDSeasonEngine({ seasonYear, savedResults });
+    const nameById = new Map(brasileiraoSerieD2027Clubs.map(club => [club.id, club.name]));
+    const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
+    return Object.freeze({
+      getFixtures, getAvailableMatches: getFixtures,
+      recordMatchResult: league.recordMatchResult,
+      getResults: league.getResults, getProgress: league.getProgress,
+      getGroups: league.getGroups, getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers, getStatistics: league.getStatistics,
+      getRules: league.getRules, getNationalPlaces: league.getNationalPlaces,
+      getCoverage: league.getCoverage
+    });
+  }
   if (competitionId === "brasileirao-serie-c-2027") {
     const national = getBrazilianNationalCompetition(competitionId);
     const league = createSerieCSeasonEngine({ seasonYear, savedResults });
