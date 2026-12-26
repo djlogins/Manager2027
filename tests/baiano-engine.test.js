@@ -91,6 +91,8 @@ test("integração geral de temporada reconhece o Baianão e distribui vagas est
   assert.equal(progress.competitionComplete, true);
   const places = engine.getNationalPlaces();
   assert.equal(places.places.copaDoNordeste2028.clubs.length, 2);
+  assert.equal(places.places.copaDoNordeste2028.required, 3);
+  assert.equal(places.places.copaDoNordeste2028.thirdByRNC, null);
   assert.equal(places.places.copaDoBrasil2028.clubs.length, 3);
   assert.equal(places.places.copaDoBrasil2028.conditionalFourth, progress.finalRanking[3]);
   assert.equal(places.places.brasileiraoSerieD2028.required, 3);
@@ -103,4 +105,17 @@ test("calendário do Baianão pode ser reutilizado em outra temporada sem altera
   assert.equal(next.getFixtures()[0].date, "2028-01-09");
   assert.equal(first.getResults().length, 0);
   assert.equal(next.getResults().length, 0);
+});
+
+test("terceira vaga da Copa do Nordeste segue o melhor clube baiano no RNC 2027", () => {
+  const engine = createBaianoSeasonEngine();
+  completeFirstPhase(engine);
+  completeKnockout(engine);
+  const places = engine.getNationalPlaces({ nationalStatusByClub: {
+    bahia: { rnc2027: 4 },
+    vitoria: { rnc2027: 1 },
+    jacuipense: { rnc2027: 12 }
+  } });
+  assert.equal(places.places.copaDoNordeste2028.thirdByRNC, "vitoria");
+  assert.equal(places.places.copaDoNordeste2028.thirdPlaceStatus, "determined-from-rnc-2027");
 });
