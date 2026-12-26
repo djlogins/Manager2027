@@ -186,6 +186,10 @@ export const clubs = Object.freeze([
   { id: "adesg", name: "Adesg", state: "AC", competitionIds: ["acreano-2027"] },
   { id: "atletico-acreano", name: "Atlético Acreano", state: "AC", competitionIds: ["acreano-2027"] },
   { id: "placido-de-castro", name: "Plácido de Castro", state: "AC", competitionIds: ["acreano-2027"] },
+  { id: "cruzeiro-al", name: "Cruzeiro-AL", state: "AL", competitionIds: ["alagoano-2027"] },
+  { id: "coruripe", name: "Coruripe", state: "AL", competitionIds: ["alagoano-2027"] },
+  { id: "penedense", name: "Penedense", state: "AL", competitionIds: ["alagoano-2027"] },
+  { id: "sporting-al", name: "Sporting FC", state: "AL", competitionIds: ["alagoano-2027"] },
 ]);
 
 export function getClubsForCompetition(competitionId) {
