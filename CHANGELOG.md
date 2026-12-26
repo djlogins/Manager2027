@@ -1,3 +1,15 @@
+## [0.109.0] — 2026-12-26
+
+### Adicionado
+- Relação dos 96 participantes da Série D 2027, cobrindo os 26 estados e o Distrito Federal.
+- Registro dos 76 escudos locais disponíveis com origem identificada; 20 clubes permanecem sem escudo local confirmado, sem reconstruções artificiais.
+- Estrutura-base do regulamento de 2026 cadastrada como referência para o motor da Série D; a competição continua planejada e bloqueada para novas carreiras até implementação e validação do motor.
+- Calendário oficial da CBF: 04/04 a 12/09/2027, com pausa de calendário durante a Copa do Mundo Feminina.
+
+### Validação e preservação
+- Versão 0.109.0 e cache offline v196 sincronizados.
+- PR #27 permanece aberta e em rascunho; nenhuma alteração na main ou nos saves existentes.
+
 ## [0.108.1] — 2026-12-26
 
 ### Corrigido
