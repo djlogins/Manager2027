@@ -83,6 +83,11 @@ test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos h
   }
   assert.equal(getClubById("santos-ap")?.name, "Santos-AP");
   assert.equal(getClubById("santos")?.state, "SP");
+  assert.ok(ap.every(club => club.crest || club.crestSource), "todos os oito clubes do Amapazão devem ter escudo local ou fonte oficial");
+  for (const id of ["santos-ap", "sao-jose-ap", "oratorio-ap", "independente-ap", "ypiranga-ap"]) {
+    assert.match(getClubById(id)?.crestSource ?? "", /^https:\/\/fafamapa\\.com\\.br\\//);
+  }
+  assert.equal(getClubById("trem-ap")?.crest, "assets/crests/trem-ap.svg");
 });
 
 test("Série B compartilha clubes já cadastrados sem duplicar IDs", () => {
