@@ -97,6 +97,39 @@ test("não duplica partidas quando o mesmo intervalo é processado novamente", (
   assert.equal(second.career.globalFootballState.competitions["paulista-a1-2027"].results.length, 8);
 });
 
+function completeRegionalResults(competitionId, savedResults = []) {
+  const engine = createSeasonEngine(competitionId, savedResults);
+  for (const match of engine.getFixtures()) assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  for (const match of engine.getAvailableMatches().filter(item => item.phase === "quarterfinal")) {
+    assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  }
+  const final = engine.getAvailableMatches().filter(item => item.phase === "regional-final");
+  assert.equal(final.length, 2);
+  assert.equal(engine.recordMatchResult(final[0].id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  assert.equal(engine.recordMatchResult(final[1].id, { homeGoals: 0, awayGoals: 1 }).ok, true);
+  return engine.getResults().filter(item => item.matchId.startsWith(competitionId));
+}
+
+test("simulação global conecta os campeões regionais e disputa a final da Copa Verde", () => {
+  const north = completeRegionalResults("copa-norte-2027");
+  const center = completeRegionalResults("copa-centro-oeste-2027", north);
+  const career = {
+    id: "career-global-copa-verde", clubId: "vasco", competitionId: "carioca-2027", matchResults: [],
+    globalFootballState: { version: 2, competitions: {
+      "copa-norte-2027": { results: north },
+      "copa-centro-oeste-2027": { results: center }
+    } }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-06-03", toDate: "2027-06-07", competitionIds: ["copa-verde-2027"],
+    getPlayers: neutralSquads, getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, 2);
+  assert.equal(result.career.globalFootballState.competitions["copa-verde-2027"].results.length, 2);
+  assert.equal(result.career.globalFootballState.seasons["2027"].competitions["copa-verde-2027"].competitionComplete, true);
+});
+
 test("rejeita intervalo de datas inválido sem alterar a carreira", () => {
   const career = { id: "career-global-invalid", clubId: "vasco", competitionId: "carioca-2027" };
   const result = simulateGlobalFootball(career, {
