@@ -219,6 +219,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     const downstream=fixtures.filter(item=>PHASE_ORDER.indexOf(item.phase)>phaseIndex);
     if(downstream.some(item=>results.has(item.id)))return {ok:false,reason:"dependent-results-exist"};
     const sameTie=fixtures.filter(item=>item.tieId===match.tieId);
+    if(match.tieId&&match.leg===1&&(input?.homePenalties!==undefined||input?.awayPenalties!==undefined))return {ok:false,reason:"penalties-only-after-second-leg"};
     if(match.tieId&&match.leg===2){
       const first=sameTie.find(item=>item.leg===1),firstResult=first?results.get(first.id):null;
       if(!firstResult)return {ok:false,reason:"first-leg-required"};
