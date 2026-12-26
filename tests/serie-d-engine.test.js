@@ -56,6 +56,8 @@ test("Série D conclui as sete fases, os playoffs, seis acessos e a classificaç
   assert.equal(engine.getFixtures().filter(match=>match.phase==="second").length,64);
   playTies(engine,"second");
   assert.equal(engine.getFixtures().filter(match=>match.phase==="third").length,32);
+  assert.equal(engine.getProgress().qualifiedFor2028D.length,32);
+  assert.equal(engine.getNationalPlaces().qualifiedFor2028D.length,32);
   playTies(engine,"third");
   assert.equal(engine.getFixtures().filter(match=>match.phase==="fourth").length,16);
   playTies(engine,"fourth");
