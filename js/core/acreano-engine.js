@@ -6,18 +6,18 @@ const CLUBS = new Map(acreano2027Clubs.map(club => [club.id, club]));
 const clone = value => JSON.parse(JSON.stringify(value));
 const WINDOWS = ["2027-01-09","2027-01-23","2027-01-30","2027-02-06","2027-02-13","2027-02-20","2027-02-27"];
 const KNOWN = new Map([
-  ["santa-cruz-ac|atletico-acreano",["2027-01-09","15:30","Tonicão"]],
-  ["rio-branco-ac|placido-de-castro",["2027-01-12","17:00","Arena da Floresta"]],
-  ["galvez|adesg",["2027-01-12","19:15","Arena da Floresta"]],
-  ["independencia-ac|atletico-acreano",["2027-01-16","15:30","Tonicão"]],
-  ["adesg|rio-branco-ac",["2027-01-16","17:45","Tonicão"]],
-  ["galvez|humaita",["2027-01-17","16:00","Arena da Floresta"]],
-  ["santa-cruz-ac|placido-de-castro",["2027-01-17","18:15","Arena da Floresta"]],
-  ["placido-de-castro|adesg",["2027-01-23","15:30","Tonicão"]],
-  ["placido-de-castro|humaita",["2027-01-30","15:30","Tonicão"]],
-  ["rio-branco-ac|independencia-ac",["2027-02-13","15:30","Tonicão"]],
-  ["rio-branco-ac|galvez",["2027-02-20","15:30","Tonicão"]],
-  ["santa-cruz-ac|rio-branco-ac",["2027-02-27","15:30","Tonicão"]]
+  ["atletico-acreano|santa-cruz-ac",["santa-cruz-ac","atletico-acreano","2027-01-09","15:30","Tonicão"]],
+  ["placido-de-castro|rio-branco-ac",["rio-branco-ac","placido-de-castro","2027-01-12","17:00","Arena da Floresta"]],
+  ["adesg|galvez",["galvez","adesg","2027-01-12","19:15","Arena da Floresta"]],
+  ["atletico-acreano|independencia-ac",["independencia-ac","atletico-acreano","2027-01-16","15:30","Tonicão"]],
+  ["adesg|rio-branco-ac",["adesg","rio-branco-ac","2027-01-16","17:45","Tonicão"]],
+  ["galvez|humaita",["galvez","humaita","2027-01-17","16:00","Arena da Floresta"]],
+  ["placido-de-castro|santa-cruz-ac",["santa-cruz-ac","placido-de-castro","2027-01-17","18:15","Arena da Floresta"]],
+  ["adesg|placido-de-castro",["placido-de-castro","adesg","2027-01-23","15:30","Tonicão"]],
+  ["humaita|placido-de-castro",["placido-de-castro","humaita","2027-01-30","15:30","Tonicão"]],
+  ["independencia-ac|rio-branco-ac",["rio-branco-ac","independencia-ac","2027-02-13","15:30","Tonicão"]],
+  ["galvez|rio-branco-ac",["rio-branco-ac","galvez","2027-02-20","15:30","Tonicão"]],
+  ["rio-branco-ac|santa-cruz-ac",["santa-cruz-ac","rio-branco-ac","2027-02-27","15:30","Tonicão"]]
 ]);
 const pairKey = (a,b) => [a,b].sort().join("|");
 function makeFixture(id, phase, round, home, away, date, year, extra={}) {
@@ -32,16 +32,21 @@ function makeFixture(id, phase, round, home, away, date, year, extra={}) {
   };
 }
 function firstFixtures(year) {
-  const ids=acreano2027Clubs.map(c=>c.id), matches=[];
-  for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++) {
-    const a=ids[i],b=ids[j],key=pairKey(a,b),known=KNOWN.get(key);
-    const index=matches.length, date=known?.[0]??WINDOWS[Math.min(6,Math.floor(index/4))];
-    const home=known?a:((index%2===0)?a:b), away=known?b:((index%2===0)?b:a);
-    matches.push(makeFixture(`acreano-2027-first-${index+1}`,"first",Math.floor(index/4)+1,home,away,date,year,{
-      dateSource:known?"official-updated-table":"manager-generated-window",
-      time:known?.[1]??undefined,venue:known?.[2]??undefined,
-      dateWindow:known?undefined:[date,date]
-    }));
+  const rotation=acreano2027Clubs.map(c=>c.id), matches=[];
+  for(let round=0;round<7;round++){
+    for(let i=0;i<4;i++){
+      let home=rotation[i],away=rotation[7-i];
+      if((round+i)%2===1)[home,away]=[away,home];
+      const known=KNOWN.get(pairKey(home,away));
+      if(known){home=known[0];away=known[1];}
+      const index=matches.length, date=known?.[2]??WINDOWS[round];
+      matches.push(makeFixture(`acreano-2027-first-${index+1}`,"first",round+1,home,away,date,year,{
+        dateSource:known?"official-updated-table":"manager-generated-window",
+        time:known?.[3]??undefined,venue:known?.[4]??undefined,
+        dateWindow:known?undefined:[date,date]
+      }));
+    }
+    rotation.splice(1,0,rotation.pop());
   }
   return matches;
 }
