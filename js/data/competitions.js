@@ -56,6 +56,7 @@ export const competitions = Object.freeze([
     officialSource: "FERJ — REC Série A de Profissionais 2027, aprovado em 27/11/2026"
   },
   { id: "copa-centro-oeste-2027", name: "Copa Centro-Oeste", shortName: "Copa Centro-Oeste", season: 2027, federation: "CBF", tier: "Regional", participantCount: 12, startDate: "2027-03-24", endDate: "2027-06-13", format: { firstPhase: "Dois grupos de seis, turno único e cinco rodadas; os dois primeiros avançam.", quarterFinals: "1º A x 2º B e 1º B x 2º A, jogo único com mando dos líderes.", final: "Vencedores das quartas decidem o título regional em ida e volta.", qualification: "Campeão garante vaga direta na terceira fase da Copa do Brasil 2028." }, rulesStatus: "2027-participants-reported; 2027-regulation-and-draw-pending; 2026-rec-reference", calendarPolicy: "Janela regional CBF de 24/03 a 13/06/2027; grupos, confrontos e datas individuais gerados até publicação oficial.", officialSource: "CBF — REC Copa Verde 2026 como referência; relação de participantes 2027 publicada em 07/12/2026." },
+  {
     id: "paulista-a1-2027",
     name: "Paulistão A1",
     shortName: "Paulistão",
