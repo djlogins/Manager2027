@@ -1,4 +1,4 @@
-# Etapa 38 — Copa Verde 2027
+# Etapa 39 — Copa Verde 2027
 
 ## Escopo
 
@@ -35,5 +35,5 @@ A CBF ainda não publicou, nesta etapa, o REC, os participantes homologados, o s
 - Testes específicos cobrem a espera pelos campeões regionais, criação das duas partidas, critérios de desempate e temporadas futuras.
 - Testes de integração cobrem a propagação dos resultados regionais para a agenda, o calendário global e a simulação autônoma.
 - Saves existentes não são migrados nem alterados por esta etapa.
-- Branch de trabalho: `etapa-32-campeonato-capixaba-2027`.
-- PR: #28, aberta e sem merge.
+- Branch de integração: `integracao-etapa-39-copa-verde`.
+- PR de integração: #36, pendente de CI; PR #28 permanece aberta e sem merge.
