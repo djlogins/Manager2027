@@ -38,3 +38,15 @@ test("os 10 escudos do Brasileirão Série A 2027 usam o componente central sem 
     assert.doesNotMatch(html, /background|clip-path|border-radius/);
   }
 });
+
+test("escudos do Baianão usam o componente central apenas quando há arquivo local", () => {
+  for (const id of ["bahia","jacuipense","jequie","juazeirense","porto-ba","vitoria"]) {
+    const html = renderClubCrest(id, { className: "match-prep-club-crest" });
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.ok(html.includes('assets/crests/' + id + '.svg'));
+  }
+  for (const id of ["feira-forte","fluminense-de-feira","galicia","ssa"]) {
+    const html = renderClubCrest(id);
+    assert.match(html, /role="img"/);
+  }
+});
