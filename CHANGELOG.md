@@ -1,4 +1,4 @@
-## 0.120.0 — Etapa 35: Copa Centro-Oeste 2027
+## [0.120.0] — 2026-12-26 — Etapa 35: Copa Centro-Oeste 2027
 
 - Cadastro dos 12 participantes reportados para 2027 e integração à seleção de carreira.
 - Motor jogável com dois grupos de seis, cinco rodadas, quartas em jogo único e final regional em ida e volta.
