@@ -1,3 +1,12 @@
+## [0.121.0] — 2026-12-26 — Etapa 36: Copa do Nordeste 2027
+
+- Integração dos 20 participantes reportados para a edição de 2027.
+- Motor jogável com quatro grupos de cinco, cruzamentos A x B e C x D, 50 jogos na fase de grupos e mata-mata até 60 partidas.
+- Quartas em jogo único; semifinais e final em ida e volta, com pênaltis nos empates previstos.
+- Janela oficial CBF de 24/03 a 13/06/2027; grupos, confrontos e datas individuais gerados até publicação do REC e do sorteio oficiais.
+- Formato de referência: REC da Copa do Nordeste 2026 (CBF); participantes reportados em 03/12/2026, ainda sujeitos à homologação.
+- Escudos existentes reaproveitados; nenhum escudo artificial criado.
+
 ## [0.120.0] — 2026-12-26 — Etapa 35: Copa Centro-Oeste 2027
 
 - Cadastro dos 12 participantes reportados para 2027 e integração à seleção de carreira.
