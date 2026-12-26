@@ -12,9 +12,10 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 220);
+  assert.equal(clubs.length, 223);
   assert.equal(getClubsForCompetition("maranhense-2027").length, 8);
   assert.equal(getClubsForCompetition("mato-grossense-2027").length, 10);
+  assert.equal(getClubsForCompetition("mineiro-2027").length, 12);
   assert.equal(getClubsForCompetition("gaucho-2027").length, 12);
   assert.equal(getClubsForCompetition("goiano-2027").length, 12);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
@@ -30,6 +31,9 @@ test("club catalog contains the Carioca, Paulista A1, Cearense and national comp
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
   assert.equal(getClubsForCompetition("brasileirao-serie-d-2027").length, 96);
+  assert.equal(getClubById("minas-do-sul")?.name, "Minas do Sul");
+  assert.equal(getClubById("minas-do-sul")?.competitionIds.includes("mineiro-2027"), true);
+  assert.equal(getClubById("atletico-mg")?.competitionIds.includes("mineiro-2027"), true);
 });
 
 test("Capixabão, Catarinense e Cearense 2027 aparecem como competições jogáveis na seleção de carreira do Brasil", () => {
@@ -37,6 +41,7 @@ test("Capixabão, Catarinense e Cearense 2027 aparecem como competições jogáv
   assert.ok(available.some(item => item.id === "capixaba-2027"));
   assert.ok(available.some(item => item.id === "catarinense-2027"));
   assert.ok(available.some(item => item.id === "cearense-2027"));
+  assert.ok(available.some(item => item.id === "mineiro-2027"));
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
