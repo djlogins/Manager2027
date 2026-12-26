@@ -110,14 +110,17 @@ test("Série C está disponível para carreira com todos os 24 participantes sel
   }
 });
 
-test("Série D 2027 tem 96 participantes registrados e permanece bloqueada até validação final", () => {
+test("Série D 2027 tem 96 participantes registrados e disponíveis para carreira", () => {
   const competition = getBrazilianNationalCompetition("brasileirao-serie-d-2027");
-  assert.equal(competition.status, "planned");
+  assert.equal(competition.status, "available");
   assert.equal(competition.participantCount, 96);
   assert.equal(brasileiraoSerieD2027Clubs.length, 96);
   assert.equal(new Set(brasileiraoSerieD2027Clubs.map(club => club.id)).size, 96);
   const catalog = getClubsForCompetition("brasileirao-serie-d-2027");
   assert.equal(catalog.length, 96);
   assert.deepEqual(new Set(catalog.map(club => club.id)), new Set(brasileiraoSerieD2027Clubs.map(club => club.id)));
-  assert.equal(getPlayableCompetitionsForCountry("brazil").some(item => item.id === "brasileirao-serie-d-2027"), false);
+  assert.equal(getPlayableCompetitionsForCountry("brazil").some(item => item.id === "brasileirao-serie-d-2027"), true);
+  for (const club of brasileiraoSerieD2027Clubs) {
+    assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-d-2027", clubId: club.id }), true, club.name + " deve estar disponível para seleção");
+  }
 });
