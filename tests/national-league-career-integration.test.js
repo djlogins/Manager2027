@@ -4,7 +4,7 @@ import { createSeasonEngine } from "../js/core/season-engine.js";
 import { simulateGlobalFootball } from "../js/core/global-football-simulation.js";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
-import { getBrazilianNationalCompetition, brasileiraoSerieB2027Clubs } from "../js/data/brazilian-national-competitions.js";
+import { getBrazilianNationalCompetition, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs } from "../js/data/brazilian-national-competitions.js";
 
 test("Brasileirão Série A está disponível com os 20 participantes no catálogo de clubes", () => {
   const competition = getBrazilianNationalCompetition("brasileirao-serie-a-2027");
@@ -88,4 +88,16 @@ test("estatísticas e artilharia são agregadas a partir dos lances simulados", 
   assert.equal(engine.getStatistics().shots, 18);
   assert.equal(engine.getStatistics().shotsOnTarget, 8);
   assert.equal(engine.getStatistics().yellowCards, 3);
+});
+
+
+test("Série C 2027 tem 24 participantes confirmados, sem duplicidade, no catálogo nacional e de clubes", () => {
+  const competition = getBrazilianNationalCompetition("brasileirao-serie-c-2027");
+  assert.equal(competition.status, "planned");
+  assert.equal(competition.participantCount, 24);
+  assert.equal(brasileiraoSerieC2027Clubs.length, 24);
+  assert.equal(new Set(brasileiraoSerieC2027Clubs.map(club => club.id)).size, 24);
+  const catalog = getClubsForCompetition("brasileirao-serie-c-2027");
+  assert.equal(catalog.length, 24);
+  assert.deepEqual(new Set(catalog.map(club => club.id)), new Set(brasileiraoSerieC2027Clubs.map(club => club.id)));
 });
