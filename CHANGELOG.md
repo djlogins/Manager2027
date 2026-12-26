@@ -1,3 +1,13 @@
+## [0.116.0] — 2026-12-26
+
+### Adicionado
+- Campeonato Capixaba Série A 2027 integrado: dez clubes, nove rodadas em turno único (45 jogos), quartas, semifinais e final em ida e volta.
+- Tabela detalhada e regulamento oficial da FES incorporados, com 59 partidas no total e critérios de desempate da competição.
+- Vagas estaduais de 2028 e rebaixamento à Série B registrados; escudos sem fonte local confiável permanecem como placeholders.
+
+### Processo
+- Versão 0.116.0 e cache offline v207; Etapa 32 isolada na PR #28, sem merge na main.
+
 ## [0.115.0] — 2026-12-26
 
 ### Adicionado
