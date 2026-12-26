@@ -1,3 +1,12 @@
+## 0.120.0 — Etapa 35: Copa Centro-Oeste 2027
+
+- Cadastro dos 12 participantes reportados para 2027 e integração à seleção de carreira.
+- Motor jogável com dois grupos de seis, cinco rodadas, quartas em jogo único e final regional em ida e volta.
+- Grupos, confrontos e datas individuais gerados até publicação do REC e do sorteio oficiais de 2027.
+- Formato de referência: REC da Copa Verde 2026 (CBF).
+- Campeão com vaga prevista na terceira fase da Copa do Brasil 2028, conforme referência do regulamento regional.
+- Cache offline v213.
+
 ## [0.119.0] — 2026-12-26
 
 ### Adicionado
