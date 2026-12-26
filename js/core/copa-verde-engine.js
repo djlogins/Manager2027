@@ -1,6 +1,7 @@
 import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
 import { createCopaCentroOesteSeasonEngine } from "./copa-centro-oeste-engine.js";
 import { createMatchEngine } from "./match-engine.js";
+import { getClubById } from "../data/clubs.js";
 
 const ID = "copa-verde-2027";
 const FIRST_LEG = "2027-06-03";
@@ -19,8 +20,8 @@ function makeFixture(id, home, away, date, seasonYear, leg) {
     leg,
     home,
     away,
-    homeName: home,
-    awayName: away,
+    homeName: getClubById(home)?.name ?? home,
+    awayName: getClubById(away)?.name ?? away,
     date: String(seasonYear) + date.slice(4),
     dateSource: "manager-generated-window",
     status: "scheduled",
@@ -156,7 +157,7 @@ export function createCopaVerdeSeasonEngine({ seasonYear = 2027, savedResults = 
     const matches = fixtures(), results = resultMap();
     const ids = matches.length ? [matches[0].home, matches[0].away] : [];
     const rows = new Map(ids.map(clubId => [clubId, {
-      clubId, clubName: clubId, played: 0, wins: 0, draws: 0, losses: 0,
+      clubId, clubName: getClubById(clubId)?.name ?? clubId, played: 0, wins: 0, draws: 0, losses: 0,
       goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0
     }]));
     for (const match of matches) {
