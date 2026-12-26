@@ -295,3 +295,22 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Os novos SVGs foram obtidos do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`, em `logos/brazil/`.
 - A licença MIT da origem está registrada em `SOURCE-LICENSE-MIT.txt`; os direitos das marcas e escudos pertencem aos respectivos clubes.
 - Não foram usados escudos aproximados ou reconstruções artificiais.
+
+
+## Campeonato Baiano Série A 2027 — escudos
+| Clube | Arquivo local | Situação |
+|---|---|---|
+| Bahia | bahia.svg | Incluído |
+| Feira Forte Club | — | Pendente de arquivo confiável da nova identidade |
+| Fluminense de Feira | — | Pendente de arquivo confiável |
+| Galícia | — | Pendente de arquivo confiável |
+| Jacuipense | jacuipense.svg | Reutilizado do cadastro da Série D |
+| Jequié | jequie.svg | Reutilizado do cadastro da Série D |
+| Juazeirense | juazeirense.svg | Reutilizado do cadastro da Série D |
+| Porto | porto-ba.svg | Incluído |
+| SSA FC | — | Pendente de arquivo confiável |
+| Vitória | vitoria.svg | Incluído |
+
+- A lista segue a tabela atualizada da FBF em 20/12/2026. O clube antes chamado Barcelona de Ilhéus passou a usar a identidade Feira Forte Club após a união com o projeto Feira FC.
+- O escudo de Porto-BA foi obtido do repositório JoseArroyave/football-logos, licenciado sob MIT; origem: `logos/brazil/Porto-BA.svg`.
+- Não foram reaproveitados escudos de homônimos nem criados desenhos artificiais. Os quatro arquivos pendentes usam o fallback genérico até validação de uma fonte confiável.
