@@ -98,17 +98,24 @@ export function createGauchoSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
   const getAvailableMatches=()=>getProgress().phases.flatMap(p=>p.matches??[]);
   function recordMatchResult(matchId,input){
     const match=getAvailableMatches().find(m=>m.id===matchId);if(!match)return{ok:false,reason:"match-not-available"};
-    const map=mapResults();
-    if(map.has(matchId)){const later=getAvailableMatches().some(m=>m.id!==matchId&&map.has(m.id)&&(["first","quarterfinal"].includes(match.phase)?["quarterfinal","semifinal","final","farroupilha-semifinal","farroupilha-final","relegation"].includes(m.phase):match.phase==="semifinal"?["final"].includes(m.phase):match.phase==="farroupilha-semifinal"?["farroupilha-final"].includes(m.phase):false));if(later)return{ok:false,reason:"dependent-results-exist"};}
-    if(match.phase==="quarterfinal"&&input.homeGoals===input.awayGoals&&(!Number.isInteger(input.homePenalties)||!Number.isInteger(input.awayPenalties)))return{ok:false,reason:"draw-requires-penalties"};
+    const map=mapResults(),hasPens=input?.homePenalties!==undefined&&input?.homePenalties!==null&&input?.homePenalties!==""||input?.awayPenalties!==undefined&&input?.awayPenalties!==null&&input?.awayPenalties!=="";
+    if(map.has(matchId)){const dependent=getAvailableMatches().some(m=>m.id!==matchId&&map.has(m.id)&&(["first","quarterfinal"].includes(match.phase)?["quarterfinal","semifinal","final","farroupilha-semifinal","farroupilha-final","relegation"].includes(m.phase):match.phase==="semifinal"?m.phase==="final":match.phase==="farroupilha-semifinal"?m.phase==="farroupilha-final":false));if(dependent)return{ok:false,reason:"dependent-results-exist"};}
+    if(match.phase==="quarterfinal"){
+      if(input.homeGoals===input.awayGoals&&!hasPens)return{ok:false,reason:"draw-requires-penalties"};
+      if(input.homeGoals!==input.awayGoals&&hasPens)return{ok:false,reason:"penalties-not-required"};
+    }
     if(["semifinal","final","farroupilha-semifinal","farroupilha-final"].includes(match.phase)){
-      const firstLegId=match.id.replace(/-02$/,"-01"),firstLeg=map.get(firstLegId);
-      if(match.leg===2&&firstLeg){
-        const firstPoints=pointsFor({home:match.away,away:match.home},firstLeg,match.home)+pointsFor(match, input, match.home);
+      if(match.leg===1&&hasPens)return{ok:false,reason:"penalties-only-in-return-leg"};
+      if(match.leg===2){
+        const firstLeg=map.get(match.id.replace(/-02$/,"-01"));
+        if(!firstLeg)return{ok:false,reason:"first-leg-not-played"};
+        const firstPoints=pointsFor({home:match.away,away:match.home},firstLeg,match.home)+pointsFor(match,input,match.home);
         const secondPoints=pointsFor({home:match.away,away:match.home},firstLeg,match.away)+pointsFor(match,input,match.away);
         const firstGd=match.home===firstLeg.home?firstLeg.homeGoals-firstLeg.awayGoals:firstLeg.awayGoals-firstLeg.homeGoals;
-        const gd=firstGd+(input.homeGoals-input.awayGoals);
-        if(firstPoints===secondPoints&&gd===0&&(!Number.isInteger(input.homePenalties)||!Number.isInteger(input.awayPenalties)))return{ok:false,reason:"aggregate-tie-requires-penalties"};
+        const aggregateGd=firstGd+(input.homeGoals-input.awayGoals);
+        const penaltiesRequired=firstPoints===secondPoints&&aggregateGd===0;
+        if(penaltiesRequired&&!hasPens)return{ok:false,reason:"aggregate-tie-requires-penalties"};
+        if(!penaltiesRequired&&hasPens)return{ok:false,reason:"penalties-not-required"};
       }
     }
     return engine.record(match,input);

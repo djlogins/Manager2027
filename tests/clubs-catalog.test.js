@@ -12,7 +12,8 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 206);
+  assert.equal(clubs.length, 208);
+  assert.equal(getClubsForCompetition("gaucho-2027").length, 12);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("baiano-2027").length, 10);
   assert.equal(getClubsForCompetition("amazonense-2027").length, 8);
