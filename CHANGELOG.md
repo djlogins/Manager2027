@@ -1,3 +1,12 @@
+## [0.118.0] — 2026-12-26
+
+### Adicionado
+- Escudos do Amapazão 2027 vinculados aos oito participantes: Santos-AP, São José-AP, Oratório, Independente-AP, Trem, Ypiranga-AP, Portuguesa-AP e Rio Norte.
+- O renderizador de escudos agora utiliza as fontes oficiais da FAF quando o clube ainda não possui arquivo local; os arquivos locais de Portuguesa-AP, Rio Norte e Trem foram preservados.
+
+### Processo
+- Versão 0.118.0 e cache offline v210; alteração restrita à branch da PR #28, sem merge na main.
+
 ## [0.117.0] — 2026-12-26
 
 ### Adicionado
