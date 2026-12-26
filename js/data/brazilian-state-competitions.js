@@ -24,7 +24,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "gaucho-2027", name: "Gaúcho 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "catarinense-2027", name: "Catarinense 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "catarinense-2027", name: "Campeonato Catarinense Série A 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "tocantinense-2027", name: "Tocantinense 2027", state: "TO", federation: "FTF", season: 2027, tier: "first-division", status: "planned" })
@@ -110,4 +110,19 @@ export const capixaba2027Clubs = Object.freeze([
   { id: "serra-es", name: "Serra", state: "ES", city: "Serra" },
   { id: "vilavelhense", name: "Vilavelhense", state: "ES", city: "Vila Velha" },
   { id: "vitoria-es", name: "Vitória-ES", state: "ES", city: "Vitória" }
+]);
+
+ 
+// Participantes oficiais do Catarinense Fort Atacadista Série A 2027, conforme o REC homologado pela FCF.
+export const catarinense2027Clubs = Object.freeze([
+  { id: "barra-sc", name: "Barra FC", state: "SC", city: "Itajaí" },
+  { id: "chapecoense", name: "Chapecoense", state: "SC", city: "Chapecó" },
+  { id: "criciuma", name: "Criciúma", state: "SC", city: "Criciúma" },
+  { id: "camboriu", name: "Camboriú", state: "SC", city: "Camboriú" },
+  { id: "avai", name: "Avaí", state: "SC", city: "Florianópolis" },
+  { id: "brusque", name: "Brusque", state: "SC", city: "Brusque" },
+  { id: "santa-catarina", name: "Santa Catarina", state: "SC", city: "Rio do Sul" },
+  { id: "concordia-sc", name: "Concórdia", state: "SC", city: "Concórdia" },
+  { id: "marcilio-dias", name: "Marcílio Dias", state: "SC", city: "Itajaí" },
+  { id: "hercilio-luz", name: "Hercílio Luz", state: "SC", city: "Tubarão" }
 ]);

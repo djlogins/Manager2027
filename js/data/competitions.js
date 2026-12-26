@@ -187,6 +187,21 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela detalhada da FES publicada em 07/12/2026: 45 jogos da primeira fase com datas, horários e estádios; mata-mata em 24/27 de fevereiro, 6/13 de março e 20/27 de março. Horários e estádios das fases finais ainda não publicados.",
     officialSource: "FES — Regulamento Específico do Campeonato Estadual Série A 2027 e Tabela Detalhada publicada em 07/12/2026"
   },
+  {
+    id: "catarinense-2027", name: "Campeonato Catarinense Série A", shortName: "Catarinense",
+    season: 2027, federation: "FCF", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-09", endDate: "2027-03-07",
+    format: {
+      firstPhase: "Dez clubes em turno único, nove rodadas e 45 partidas.",
+      qualified: 4, relegated: 2,
+      semiFinals: "Jogo único: 1º x 4º e 2º x 3º, com mando dos dois melhores da primeira fase; empate decidido nos pênaltis.",
+      thirdPlace: "Os eliminados das semifinais disputam o terceiro lugar em ida e volta; decisão por pontos, saldo de gols e pênaltis.",
+      final: "Ida e volta, com mando da volta para o clube de melhor campanha; decisão por pontos, saldo de gols e pênaltis."
+    },
+    rulesStatus: "official-regulation-and-detailed-first-phase-fixtures-published",
+    calendarPolicy: "Tabela detalhada oficial da FCF para os 45 jogos da primeira fase. Datas, horários e estádios das fases finais ainda não publicados; janelas geradas pelo Manager2027 respeitam o encerramento previsto para 07/03/2027.",
+    officialSource: "FCF — Regulamento Específico homologado em 10/12/2026 e tabela detalhada publicada em 24/11/2026"
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
