@@ -126,3 +126,18 @@ export const catarinense2027Clubs = Object.freeze([
   { id: "marcilio-dias", name: "Marcílio Dias", state: "SC", city: "Itajaí" },
   { id: "hercilio-luz", name: "Hercílio Luz", state: "SC", city: "Tubarão" }
 ]);
+
+
+// Participantes oficiais do Cearense Zenir Série A 2027, conforme a FCF.
+export const cearense2027Clubs = Object.freeze([
+  { id: "ceara", name: "Ceará", state: "CE", city: "Fortaleza" },
+  { id: "fortaleza", name: "Fortaleza", state: "CE", city: "Fortaleza" },
+  { id: "ferroviario-ce", name: "Ferroviário", state: "CE", city: "Fortaleza" },
+  { id: "floresta", name: "Floresta", state: "CE", city: "Fortaleza" },
+  { id: "horizonte", name: "Horizonte", state: "CE", city: "Horizonte" },
+  { id: "icasa", name: "Icasa", state: "CE", city: "Juazeiro do Norte" },
+  { id: "iguatu", name: "Iguatu", state: "CE", city: "Iguatu" },
+  { id: "itapipoca", name: "Itapipoca", state: "CE", city: "Itapipoca" },
+  { id: "maracana", name: "Maracanã", state: "CE", city: "Maracanaú" },
+  { id: "maranguape", name: "Maranguape", state: "CE", city: "Maranguape" }
+]);
