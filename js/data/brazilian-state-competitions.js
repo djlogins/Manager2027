@@ -221,3 +221,18 @@ export const mineiro2027Clubs = Object.freeze([
   { id: "minas-do-sul", name: "Minas do Sul", state: "MG", city: "Varginha", group: "B", formerName: "Itabirito" },
   { id: "democrata-sl", name: "Democrata-SL", state: "MG", city: "Sete Lagoas", group: "B" }
 ]);
+
+// Participantes do Campeonato Paraibano 2027 conforme a relação divulgada pela FPF-PB após o Conselho Técnico.
+export const paraibano2027Clubs = Object.freeze([
+  { id: "atletico-pb", name: "Atlético-PB", state: "PB", city: "Cajazeiras" },
+  { id: "atletico-santa-rita", name: "Atlético Santa Rita", state: "PB", city: "Itapororoca" },
+  { id: "botafogo-pb", name: "Botafogo-PB", state: "PB", city: "João Pessoa" },
+  { id: "campinense", name: "Campinense", state: "PB", city: "Campina Grande" },
+  { id: "cruzeiro-pb", name: "Cruzeiro-PB", state: "PB", city: "João Pessoa" },
+  { id: "esporte-de-patos", name: "Esporte de Patos", state: "PB", city: "Patos" },
+  { id: "nacional-de-patos", name: "Nacional de Patos", state: "PB", city: "Patos" },
+  { id: "serra-branca", name: "Serra Branca", state: "PB", city: "Serra Branca" },
+  { id: "sousa", name: "Sousa", state: "PB", city: "Sousa" },
+  { id: "treze", name: "Treze", state: "PB", city: "Campina Grande" }
+]);
+
