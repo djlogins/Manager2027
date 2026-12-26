@@ -42,7 +42,8 @@ test("quatro semifinalistas, um rebaixado e mata-mata em ida e volta",()=>{
  const semis=engine.getAvailableMatches().filter(m=>m.phase==="semifinal");
  assert.equal(semis.length,4);
  assert.deepEqual(semis.map(m=>m.dateWindow?.length??0),[2,2,2,2]);
- play(engine,semis,{homeGoals:1,awayGoals:0});
+ for(const match of semis.filter(m=>m.round===8))record(engine,match,{homeGoals:0,awayGoals:0});
+ for(const match of semis.filter(m=>m.round===9))record(engine,match,{homeGoals:1,awayGoals:0});
  const finals=engine.getAvailableMatches().filter(m=>m.phase==="final");
  assert.equal(finals.length,2);
  record(engine,finals[0],{homeGoals:0,awayGoals:0});
