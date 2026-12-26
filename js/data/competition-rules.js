@@ -109,6 +109,16 @@ export const competitionRules = Object.freeze({
     nationalPlaces: { champion: ["brasileirao-serie-d-2028","copa-do-brasil-2028","copa-centro-oeste-2028"], runnerUp: "conditional-on-available-spots" },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-20", roundWindows: [["2027-01-09","2027-01-10"],["2027-01-16","2027-01-17"],["2027-01-20"],["2027-01-23","2027-01-24"],["2027-01-30","2027-01-31"],["2027-02-04","2027-02-06"],["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"],["2027-02-27","2027-02-28"]], carnivalPause: ["2027-02-07","2027-02-11"] }
   },
+  "goiano-2027": {
+    source: "FGF — formato aprovado em 12/11/2026 e tabela detalhada publicada em 18/12/2026; REC 2027 detalhado pendente; REC 2026 usado como referência provisória para critérios complementares",
+    firstPhase: { type: "three-cross-groups-single-round-robin", groups: 3, clubsPerGroup: 4, clubs: 12, matchesPerClub: 8, rounds: 8, matches: 48, qualifiers: 8, directRelegated: 1 },
+    quarterFinal: { type: "single-match", pairings: ["1º x 8º", "2º x 7º", "3º x 6º", "4º x 5º"], higherSeedHome: true, tie: "penalties" },
+    semiFinal: { type: "two-legs", pairing: "melhor campanha x 4ª; 2ª x 3ª", tiebreakers: ["points", "aggregateGoalDifference", "penalties"] },
+    final: { type: "two-legs", higherCampaignHomeSecondLeg: true, tiebreakers: ["points", "aggregateGoalDifference", "penalties"] },
+    copaGoias: { type: "two-legs-semifinals-and-final", participants: "four-quarterfinal-losers", purpose: "define-5th-through-8th-place" },
+    relegation: { direct: 1, playoff: "10º x 11º if first-phase points gap <= 6; return leg only if cumulative gap after first leg <= 3", legs: 2 },
+    tiebreakers: ["wins", "goalDifference", "goalsFor", "redCards", "yellowCards", "draw"]
+  },
   "capixaba-2027": {
     source: "FES — Regulamento Específico do Campeonato Estadual Série A 2027 e tabela detalhada publicada em 07/12/2026",
     firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 8, relegated: 2 },
