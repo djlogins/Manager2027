@@ -1,3 +1,19 @@
+## [0.112.0] — 2026-12-26
+
+### Campeonato Amazonense Série A 2027 — Barezão
+- Oito participantes confirmados pela FAF cadastrados na seleção de carreira.
+- Motor de temporada integrado com 28 jogos em turno único, dois classificados diretamente às semifinais, playoffs 3º x 6º e 4º x 5º em ida e volta, semifinais em ida e volta e final em jogo único.
+- Playoffs: em empate no agregado, vantagem para o clube de melhor campanha na primeira fase.
+- Semifinais: sem vantagem; empate no agregado decidido nos pênaltis. Final: empate decidido nos pênaltis.
+- 7º colocado permanece na Série A e 8º é rebaixado.
+- Datas, horários e estádios publicados na tabela detalhada da FAF preservados; horários e locais ainda não publicados continuam pendentes.
+- Quatro dos oito clubes têm escudos locais reutilizados (Amazonas, Nacional-AM, Manauara e Manaus); os outros quatro mantêm fallback genérico, sem escudos inventados.
+- Versão 0.112.0 e cache offline v203.
+
+### Validação e preservação
+- Trabalho permanece na branch da Etapa 31 / PR #27; main e saves preservados.
+- Aguardando CI e avaliação manual do usuário.
+
 ## [0.111.1] — 2026-12-26
 
 ### Ajuste de vagas do Baianão
