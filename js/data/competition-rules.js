@@ -1,6 +1,17 @@
 // Critérios oficiais resumidos dos regulamentos específicos 2027.
 // Datas-base oficiais são preservadas; datas sem tabela oficial permanecem identificadas como simulação.
 export const competitionRules = Object.freeze({
+  "brasileirao-serie-d-2027": { source: "REC Série D 2026 como referência; REC 2027 pendente", firstPhase: { groups: 16, clubsPerGroup: 6, rounds: 10, matchesPerGroup: 30, qualifiersPerGroup: 4, totalMatches: 480 }, secondPhase: { clubs: 64, ties: 32, format: "two-legs" }, thirdPhase: { clubs: 32, ties: 16, format: "two-legs", guaranteedSerieD2028: true }, fourthPhase: { clubs: 16, ties: 8, format: "two-legs" }, fifthPhase: { clubs: 8, ties: 4, format: "two-legs" }, playoffs: { clubs: 4, ties: 2, format: "two-legs", promotionPlaces: 2 }, sixthPhase: { clubs: 4, ties: 2, format: "two-legs", promotionPlaces: 4 }, seventhPhase: { clubs: 2, ties: 1, format: "two-legs" }, promotionPlaces: 6, championCopaDoBrasil2028: "third-phase-provisional", calendar: { startDate: "2027-04-04", endDate: "2027-09-12", pauseStart: "2027-06-19", pauseEnd: "2027-07-10" } },
+  "brasileirao-serie-c-2027": {
+    source: "CBF — comunicado de manutenção do formato em 2027 + REC Série C 2026 como referência provisória; REC 2027 detalhado pendente",
+    firstPhase: { type: "single-round-robin", clubs: 24, rounds: 23, matches: 276, qualifiers: 8, relegated: 2 },
+    secondPhase: { type: "two-groups", groups: 2, clubsPerGroup: 4, format: "double-round-robin", matchesPerGroup: 12, matchesPerClub: 6, promotionPerGroup: 2, tiebreakers: ["wins", "goalDifference", "goalsFor", "headToHead", "redCards", "yellowCards"] },
+    final: { type: "two-legs", firstLegDate: "2027-10-25", secondLegDate: "2027-10-31", tiebreakers: ["points", "aggregateGoalDifference", "penalties"] },
+    promotion: { places: 4, destination: "brasileirao-serie-b-2028" },
+    relegation: { places: 2, destination: "brasileirao-serie-d-2028" },
+    calendar: { startDate: "2027-04-04", endDate: "2027-10-31", pauseStart: "2027-06-19", pauseEnd: "2027-07-10" },
+    tiebreakers: ["wins", "goalDifference", "goalsFor", "redCards", "yellowCards"]
+  },
   "carioca-2027": {
     source: "FERJ — REC Estadual Série A 2027",
     firstPhase: { type: "cross-groups", rounds: 6, qualifiersPerGroup: 4, relegationPerGroup: 2 },
@@ -24,6 +35,79 @@ export const competitionRules = Object.freeze({
       serieD: { places: 3, excludeNationalSeries: ["A","B","C","D"], excludeSeason: 2027, season: 2028, fillFromA1WithoutNationalPlace: true, fallbackToA2: true },
       copaDoBrasil: { places: 5, excludeNationalSeries: ["A"], season: 2028, fallbackToA2WhenAllA1Qualified: true }
     }
+  }
+  ,"amapaense-2027": {
+    source: "FAF — Regulamento Específico do Amapazão Série A 2027",
+    firstPhase: { type: "single-table", rounds: 7, matchesPerClub: 7, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead"],
+    knockout: { semiFinal: "two-legs-seed-advantage", final: "single", finalPenaltiesOnDraw: true },
+    semiFinalAdvantage: "Os dois clubes mais bem classificados fazem o segundo jogo em casa e avançam em caso de empate no placar agregado.",
+    relegation: { places: 2, season: 2028 },
+    nationalQualification: {
+      serieD: { championAndRunnerUp: true, season: 2028 },
+      copaDoBrasil: { championRunnerUpAndThird: true, season: 2028 },
+      copaNorte: { champion: true, season: 2028 }
+    }
+  },
+  "amazonense-2027": {
+    source: "FAF — Barezão Sicredi 2027; Conselho Técnico de 10/11/2026 e tabela detalhada publicada em 25/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, directSemiFinalists: 2, playoffPlaces: [3,6], preservedPlace: 7, relegated: 1 },
+    playoffs: { pairings: "3º x 6º; 4º x 5º", legs: 2, higherSeedAdvantageOnAggregateTie: true },
+    semiFinals: { pairings: "1º x vencedor de 4º x 5º; 2º x vencedor de 3º x 6º", legs: 2, higherSeedAdvantage: false, penaltiesOnAggregateTie: true },
+    final: { legs: 1, neutralVenue: "Arena da Amazônia", penaltiesOnDraw: true, dateWindow: ["2027-03-20","2027-03-21"] },
+    relegation: { places: 1, destination: "amazonense-serie-b-2028" },
+    calendar: {
+      startDate: "2027-01-09", endDate: "2027-03-21",
+      roundDates: ["2027-01-09/2027-01-10","2027-01-13/2027-01-14","2027-01-16/2027-01-18","2027-01-22/2027-01-24","2027-01-30/2027-01-31","2027-02-12/2027-02-15","2027-02-20"],
+      playoffDates: ["2027-02-27/2027-02-28","2027-03-06/2027-03-07"],
+      semiFinalDates: ["2027-03-10/2027-03-11","2027-03-13/2027-03-14"],
+      finalDates: ["2027-03-20","2027-03-21"]
+    },
+    var: { knockoutPhases: "FAF-funded", firstPhase: "club-request-and-cost" }
+  },
+  "baiano-2027": {
+    source: "FBF — Regulamento Baianão Série A 2027 e tabela atualizada em 20/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHeadPoints","headToHeadGoalDifference","redCards","yellowCards","draw"],
+    knockout: { semiFinal: "single", final: "single", penaltiesOnDraw: true },
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", homeAdvantage: "top-two-first-phase" },
+    final: { homeAdvantage: "best-campaign-across-first-phase-and-semifinal", dateWindow: ["2027-03-06","2027-03-07"] },
+    relegation: { places: 2, destination: "baiano-serie-b-2028" },
+    nationalQualification: {
+      copaDoNordeste: { championAndRunnerUp: true, thirdPlaceByRNC: 2027, season: 2028 },
+      copaDoBrasil: { championRunnerUpAndThird: true, fourthIfCopaGovernadorNotHeld: true, season: 2028 },
+      serieD: { places: 3, excludeNationalSeries: ["A","B","C","D"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-07", detailedRounds: [1,2,3,4,9], roundWindows: ["2027-01-23/2027-01-24","2027-01-30/2027-01-31","2027-02-06/2027-02-07","2027-02-13/2027-02-14"], semiFinalWindow: ["2027-02-27","2027-02-28"], finalWindow: ["2027-03-06","2027-03-07"] }
+  }
+  ,"acreano-2027": {
+    source: "FFAC — formato aprovado no congresso técnico e tabela atualizada em 21/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherSeedAdvantageOnEqualPointsAndGoalDifference: true },
+    thirdPlace: { legs: 1, winnerCopaDoBrasil2028Place: 3 },
+    final: { legs: 1, penaltiesOnDraw: true },
+    relegation: { places: 2, destination: "acreano-serie-b-2028" },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-22", semiFinalDates: ["2027-03-06","2027-03-13"], thirdPlaceDate: "2027-03-19", finalDate: "2027-03-22", updatedFirstFixtures: true }
+  }
+  ,"alagoano-2027": {
+    source: "FAF — regulamento específico e tabela detalhada do Alagoano Série A 2027, publicada em 18/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, qualifiers: 4, relegated: 1 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherSeedHomeSecondLeg: true, penaltiesOnAggregateTie: true },
+    final: { legs: 2, firstLegDate: "2027-02-27", secondLegDate: "2027-03-06", penaltiesOnAggregateTie: true },
+    relegation: { places: 1, destination: "alagoano-serie-b-2028" },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-06", semiFinalWindows: [["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"]], finalDates: ["2027-02-27","2027-03-06"] }
+  }
+  ,"brasiliense-2027": {
+    source: "FFDF — Regulamento Específico do Candangão Série A 2027 e tabela básica publicada em 10/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","draw"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherSeedHomeSecondLeg: true, higherSeedAdvantageOnAggregateTie: true, dates: [["2027-03-06","2027-03-07"],["2027-03-13","2027-03-14"]] },
+    final: { legs: 1, date: "2027-03-20", time: "16:00", venue: "Arena BRB Mané Garrincha", penaltiesOnDraw: true },
+    relegation: { places: 2, destination: "candangao-serie-b-2028" },
+    nationalPlaces: { champion: ["brasileirao-serie-d-2028","copa-do-brasil-2028","copa-centro-oeste-2028"], runnerUp: "conditional-on-available-spots" },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-20", roundWindows: [["2027-01-09","2027-01-10"],["2027-01-16","2027-01-17"],["2027-01-20"],["2027-01-23","2027-01-24"],["2027-01-30","2027-01-31"],["2027-02-04","2027-02-06"],["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"],["2027-02-27","2027-02-28"]], carnivalPause: ["2027-02-07","2027-02-11"] }
   }
 });
 

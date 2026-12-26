@@ -20,7 +20,7 @@ function dateForRound(round, startDate, calendar, seasonYear) {
   date.setUTCDate(date.getUTCDate() + (round - 1) * 7);
   return date.toISOString().slice(0, 10);
 }
-function makeFixtures(teams, seasonYear, startDate, calendar = {}) {
+function makeFixtures(competitionId, teams, seasonYear, startDate, calendar = {}) {
   const rotation = teams.map(team => team.id);
   const half = rotation.length - 1;
   const firstLeg = [];
@@ -29,13 +29,13 @@ function makeFixtures(teams, seasonYear, startDate, calendar = {}) {
     for (let index = 0; index < rotation.length / 2; index++) {
       let home = rotation[index], away = rotation[rotation.length - 1 - index];
       if (round > 1 && (round + index) % 2 === 0) [home, away] = [away, home];
-      games.push({ id: `br-${seasonYear}-r${round}-${index + 1}`, round, phase: "first-leg", home, away });
+      games.push({ id: `${competitionId}-${seasonYear}-r${round}-${index + 1}`, round, phase: "first-leg", home, away });
     }
     firstLeg.push(games);
     rotation.splice(1, 0, rotation.pop());
   }
   const secondLeg = firstLeg.map((games, index) => games.map((match, gameIndex) => ({
-    id: `br-${seasonYear}-r${index + half + 1}-${gameIndex + 1}`,
+    id: `${competitionId}-${seasonYear}-r${index + half + 1}-${gameIndex + 1}`,
     round: index + half + 1,
     phase: "second-leg",
     home: match.away,
@@ -110,7 +110,7 @@ export function createNationalLeagueEngine({
   if (typeof competitionId !== "string" || !competitionId || !Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100 || !validTeams(teams) || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !Number.isInteger(relegationPlaces) || relegationPlaces < 0 || relegationPlaces >= teams.length) {
     throw new TypeError("Configuração inválida para a liga nacional.");
   }
-  const fixtures = makeFixtures(teams, seasonYear, startDate, calendar);
+  const fixtures = makeFixtures(competitionId, teams, seasonYear, startDate, calendar);
   const results = new Map();
   for (const result of savedResults) {
     if (!result || typeof result.matchId !== "string" || !validScore(result.homeGoals) || !validScore(result.awayGoals)) continue;

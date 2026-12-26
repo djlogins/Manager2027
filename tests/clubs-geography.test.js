@@ -27,7 +27,9 @@ test("Brasil apresenta competições ativas e planejadas sem confundi-las", () =
   const competitions = getCompetitionsForCountry("brazil");
   assert.ok(competitions.some(item => item.id === "carioca-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "paulista-a1-2027" && item.status === "available"));
+  assert.ok(competitions.some(item => item.id === "amapaense-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "brasileirao-serie-a-2027" && item.status === "available"));
+  assert.ok(competitions.some(item => item.id === "brasileirao-serie-b-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "copa-do-brasil-2027" && item.status === "planned"));
 });
 

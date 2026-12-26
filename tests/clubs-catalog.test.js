@@ -2,16 +2,26 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { clubs, getClubsForCompetition, getClubById } from "../js/data/clubs.js";
 import { competitions } from "../js/data/competitions.js";
+import { brasileiraoSerieD2027Clubs } from "../js/data/brazilian-national-competitions.js";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 
-test("club catalog contains the 12 Carioca, 16 Paulista A1 and 10 additional national clubs", () => {
+test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national competitions catalog", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 38);
+  assert.equal(clubs.length, 192);
+  assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
+  assert.equal(getClubsForCompetition("baiano-2027").length, 10);
+  assert.equal(getClubsForCompetition("amazonense-2027").length, 8);
+  assert.equal(getClubsForCompetition("acreano-2027").length, 8);
+  assert.equal(getClubsForCompetition("alagoano-2027").length, 8);
+  assert.equal(getClubsForCompetition("brasiliense-2027").length, 10);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
+  assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
+  assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
+  assert.equal(getClubsForCompetition("brasileirao-serie-d-2027").length, 96);
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
@@ -51,6 +61,52 @@ test("Carioca group lists contain six registered club ids each and match the clu
   }
 });
 
+test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos homônimos", async () => {
+  const ap = getClubsForCompetition("amapaense-2027");
+  assert.deepEqual(ap.map(club => club.id).sort(), ["independente-ap","oratorio-ap","portuguesa-ap","rio-norte-ap","santos-ap","sao-jose-ap","trem-ap","ypiranga-ap"].sort());
+  assert.ok(ap.every(club => club.state === "AP"));
+  assert.equal(getClubById("portuguesa-ap")?.crest, "assets/crests/portuguesa-ap.webp");
+  assert.equal(getClubById("rio-norte-ap")?.crest, "assets/crests/rio-norte-ap.webp");
+  for (const id of ["portuguesa-ap", "rio-norte-ap"]) {
+    const bytes = await readFile(join(crestRoot, id + ".webp"));
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  }
+  assert.equal(getClubById("santos-ap")?.name, "Santos-AP");
+  assert.equal(getClubById("santos")?.state, "SP");
+});
+
+test("Série B compartilha clubes já cadastrados sem duplicar IDs", () => {
+  assert.equal(getClubById("botafogo-rj")?.competitionIds.includes("brasileirao-serie-b-2027"), true);
+  assert.equal(getClubById("botafogo-sp")?.competitionIds.includes("brasileirao-serie-b-2027"), true);
+  assert.equal(getClubById("internacional")?.state, "RS");
+  assert.equal(getClubById("inter-de-limeira")?.state, "SP");
+});
+
+test("Baianão 2027 usa dez clubes distintos e escudos locais somente para arquivos confirmados", async () => {
+  const baiano = getClubsForCompetition("baiano-2027");
+  assert.equal(baiano.length, 10);
+  assert.equal(new Set(baiano.map(club => club.id)).size, 10);
+  assert.equal(baiano.filter(club => club.crest).length, 6);
+  for (const club of baiano.filter(item => item.crest)) {
+    const svg = await readFile(join(crestRoot, club.crest.split("/").pop()), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+  assert.equal(getClubById("feira-forte")?.name, "Feira Forte Club");
+  assert.equal(getClubById("jacuipense")?.competitionIds.includes("baiano-2027"), true);
+  assert.equal(getClubById("bahia")?.competitionIds.includes("baiano-2027"), true);
+});
+
+test("Acreanão 2027 possui os oito clubes confirmados e compartilha clubes da Série D sem duplicar IDs", () => {
+  const acre = getClubsForCompetition("acreano-2027");
+  assert.deepEqual(acre.map(club => club.id).sort(), ["adesg","atletico-acreano","galvez","humaita","independencia-ac","placido-de-castro","rio-branco-ac","santa-cruz-ac"].sort());
+  assert.ok(acre.every(club => club.state === "AC"));
+  assert.equal(getClubById("humaita")?.competitionIds.includes("acreano-2027"), true);
+  assert.equal(getClubById("rio-branco-ac")?.competitionIds.includes("acreano-2027"), true);
+  assert.equal(getClubById("santa-cruz-ac")?.competitionIds.includes("acreano-2027"), true);
+});
+
 test("club lookup returns null for unknown ids and known clubs for valid ids", () => {
   assert.equal(getClubById("not-a-club"), null);
   assert.equal(getClubById("vasco")?.name, "Vasco da Gama");
@@ -61,3 +117,42 @@ function clubIdsAreValid(club, competitionIds) {
     && club.competitionIds.length > 0
     && club.competitionIds.every(id => competitionIds.has(id));
 }
+
+test("todos os 20 participantes da Série B têm escudo SVG local válido", async () => {
+  const serieB = getClubsForCompetition("brasileirao-serie-b-2027");
+  assert.equal(serieB.length, 20);
+  assert.equal(serieB.filter(club => club.crest).length, 20);
+  for (const club of serieB) {
+    assert.equal(club.crest, "assets/crests/" + club.id + ".svg");
+    const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+});
+
+
+test("todos os 24 participantes da Série C têm escudo SVG local válido", async () => {
+  const serieC = getClubsForCompetition("brasileirao-serie-c-2027");
+  assert.equal(serieC.length, 24);
+  assert.equal(serieC.filter(club => club.crest).length, 24);
+  for (const club of serieC) {
+    assert.equal(club.crest, "assets/crests/" + club.id + ".svg");
+    const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+});
+
+test("Série D 2027 tem 96 participantes únicos e escudos locais apenas quando a origem foi confirmada", async () => {
+  const serieD = getClubsForCompetition("brasileirao-serie-d-2027");
+  assert.equal(brasileiraoSerieD2027Clubs.length, 96);
+  assert.equal(serieD.length, 96);
+  assert.equal(new Set(serieD.map(club => club.id)).size, 96);
+  assert.equal(serieD.filter(club => club.crest).length, 76);
+  for (const club of serieD.filter(item => item.crest)) {
+    assert.equal(club.crest, "assets/crests/" + club.id + ".svg");
+    const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+});

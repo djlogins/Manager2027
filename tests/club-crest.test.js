@@ -28,3 +28,45 @@ test("clube sem escudo mantém fallback tipográfico acessível", () => {
   const underscoreHtml = renderClubCrest("clube_sem_escudo");
   assert.match(underscoreHtml, /<span aria-hidden="true">CS<\/span>/);
 });
+
+
+test("os 10 escudos do Brasileirão Série A 2027 usam o componente central sem moldura", () => {
+  for (const id of ["athletico-pr","atletico-mg","bahia","coritiba","cruzeiro","fortaleza","gremio","juventude","vila-nova","vitoria"]) {
+    const html = renderClubCrest(id, { className: "match-prep-club-crest" });
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.ok(html.includes('assets/crests/' + id + '.svg'));
+    assert.doesNotMatch(html, /background|clip-path|border-radius/);
+  }
+});
+
+test("escudos do Baianão usam o componente central apenas quando há arquivo local", () => {
+  for (const id of ["bahia","jacuipense","jequie","juazeirense","porto-ba","vitoria"]) {
+    const html = renderClubCrest(id, { className: "match-prep-club-crest" });
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.ok(html.includes('assets/crests/' + id + '.svg'));
+  }
+  for (const id of ["feira-forte","fluminense-de-feira","galicia","ssa"]) {
+    const html = renderClubCrest(id);
+    assert.match(html, /role="img"/);
+  }
+});
+
+test("Barezão reutiliza os quatro escudos locais existentes e mantém fallback nos demais", () => {
+  for (const id of ["amazonas","nacional-am","manauara","manaus"]) {
+    const html = renderClubCrest(id, { className: "match-prep-club-crest" });
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.ok(html.includes('assets/crests/' + id + '.svg'));
+  }
+  for (const id of ["princesa-solimoes","rpe-parintins","itacoatiara","fast-clube"]) {
+    const html = renderClubCrest(id);
+    assert.match(html, /role="img"/);
+  }
+});
+
+
+test("Acreanão mantém fallback nos clubes sem arquivo local confirmado", () => {
+  for (const id of ["santa-cruz-ac","rio-branco-ac","galvez","humaita","independencia-ac","adesg","atletico-acreano","placido-de-castro"]) {
+    const html = renderClubCrest(id);
+    assert.match(html, /role="img"/);
+  }
+});

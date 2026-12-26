@@ -4,7 +4,7 @@ import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js
 
 test("Brasil oferece somente competições cadastradas e jogáveis", () => {
   const options = getPlayableCompetitionsForCountry("brazil");
-  assert.deepEqual(options.map(item => item.id), ["brasileirao-serie-a-2027", "carioca-2027", "paulista-a1-2027"]);
+  assert.deepEqual(options.map(item => item.id), ["amapaense-2027", "amazonense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "brasileirao-serie-c-2027", "brasileirao-serie-d-2027", "acreano-2027", "alagoano-2027", "baiano-2027", "brasiliense-2027", "carioca-2027", "paulista-a1-2027"]);
 });
 
 test("países sem competição implementada não liberam opções de carreira", () => {
@@ -17,6 +17,30 @@ test("valida a sequência geográfica e clube participante", () => {
     continentId: "south-america", countryId: "brazil",
     competitionId: "carioca-2027", clubId: "vasco"
   }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "amapaense-2027", clubId: "santos-ap"
+  }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "amazonense-2027", clubId: "nacional-am"
+  }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "amazonense-2027", clubId: "fast-clube"
+  }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "baiano-2027", clubId: "bahia"
+  }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "baiano-2027", clubId: "feira-forte"
+  }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america", countryId: "brazil",
+    competitionId: "amapaense-2027", clubId: "santos"
+  }), false);
   assert.equal(isValidCareerSelection({
     continentId: "south-america", countryId: "brazil",
     competitionId: "paulista-a1-2027", clubId: "vasco"

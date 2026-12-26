@@ -19,6 +19,7 @@ import { simulateMatch } from "../../core/match-simulation.js";
 import { calculateTeamStrength } from "../../core/team-strength.js";
 import { playerMarketEngine } from "../../data/rosters/index.js";
 import { createPlayerMarketEngine } from "../../core/player-market-engine.js";
+import { createProvisionalPlayerMarketState } from "../../core/provisional-roster.js";
 import { createCareerMarket } from "../../core/career-market.js";
 import { createClubFinance } from "../../core/club-finance.js";
 import { getClubFinanceProfile } from "../../data/club-finance-profiles.js";
@@ -434,7 +435,7 @@ export const careerModule = {
 
     function clubOptions(competitionId) {
       const clubs = getClubsForCompetition(competitionId);
-      return competitionId === "brasileirao-serie-a-2027" ? clubs.filter(club => playerMarketEngine.hasRoster(club.id)) : clubs;
+      return clubs;
     }
     const careerContinentGroups = [
       {id:"africa",name:"África",icon:"🌍",confederation:"CAF"},
@@ -1136,8 +1137,8 @@ root.addEventListener("submit", event => {
         status: "created",
         worldVersion: 1,
         rosterSnapshotAt: new Date().toISOString(),
-        playerMarketState: playerMarketEngine.exportState(),
-        clubWorldState: createClubWorldState({ clubs: clubCatalog, managerClubId: clubId, hasRoster: id => playerMarketEngine.hasRoster(id), getFinanceProfile: getClubFinanceProfile }),
+        playerMarketState: createProvisionalPlayerMarketState(playerMarketEngine.exportState(), clubId),
+        clubWorldState: createClubWorldState({ clubs: clubCatalog, managerClubId: clubId, hasRoster: id => id === clubId || playerMarketEngine.hasRoster(id), getFinanceProfile: getClubFinanceProfile }),
         clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState(),
         currentDate: competition.startDate ?? `${competition.season ?? 2027}-01-01`,
         dayHistory: [],

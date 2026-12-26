@@ -88,7 +88,9 @@ test("calendário de carreira reúne partidas de todas as competições com moto
   assert.ok(competitionIds.has("carioca-2027"));
   assert.ok(competitionIds.has("paulista-a1-2027"));
   assert.ok(competitionIds.has("brasileirao-serie-a-2027"));
-  assert.ok(calendar.events.length > 400);
+  assert.ok(competitionIds.has("brasileirao-serie-b-2027"));
+  assert.equal(new Set(calendar.events.filter(item => item.type === "match").map(item => item.id)).size, calendar.events.filter(item => item.type === "match").length);
+  assert.ok(calendar.events.length > 800);
   assert.equal(calendar.careerId, career.id);
 });
 

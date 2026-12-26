@@ -1,6 +1,25 @@
 // Estrutura das competições baseada nos regulamentos oficiais publicados.
 // O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
+  { id: "brasileirao-serie-d-2027", name: "Campeonato Brasileiro Série D", season: 2027, country: "Brasil", federation: "CBF", status: "available", participantCount: 96, promotionPlaces: 6, relegationPlaces: 0, startDate: "2027-04-04", endDate: "2027-09-12", phases: ["1ª fase: 16 grupos de 6", "2ª fase: 64 clubes", "3ª fase: 32 clubes", "4ª fase: oitavas de final", "5ª fase: quartas de final", "playoffs de acesso", "6ª fase: semifinais", "7ª fase: final"], rulesStatus: "playable-2026-format-reference; 2027-rec-pending" },
+  {
+    id: "brasileirao-serie-c-2027", name: "Campeonato Brasileiro Série C", shortName: "Brasileirão Série C",
+    season: 2027, federation: "CBF", tier: "Série C", participantCount: 24, startDate: "2027-04-04", endDate: "2027-10-31",
+    format: { firstPhase: "24 clubes em turno único; 23 rodadas e 276 partidas.", qualifiers: 8, secondPhase: "Dois quadrangulares com jogos de ida e volta; os dois primeiros de cada grupo garantem acesso à Série B.", promotionPlaces: 4, final: "Os líderes dos quadrangulares disputam o título em dois jogos de ida e volta; critérios projetados a partir do REC 2026 e sujeitos à confirmação do REC 2027.", relegated: 2 },
+    gameCalendar: { roundIntervals: Array(22).fill(7), minRestDays: 3, reservedDates: ["2027-06-19", "2027-07-10"] },
+    rulesStatus: "playable-with-2027-transition-format; detailed-2027-rec-and-fixtures-pending",
+    calendarPolicy: "Janela oficial da CBF (4 de abril a 31 de outubro); datas de rodadas e confrontos serão geradas pelo Manager2027 até a publicação da tabela detalhada.",
+    officialSource: "CBF — calendário nacional 2027 e comunicado de expansão da Série C"
+  },
+  {
+    id: "brasileirao-serie-b-2027", name: "Campeonato Brasileiro Série B", shortName: "Brasileirão Série B",
+    season: 2027, federation: "CBF", tier: "Série B", participantCount: 20, startDate: "2027-03-20", endDate: "2027-11-27",
+    format: { firstPhase: "Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", directPromotion: 2, accessPlayoffs: "3º x 6º e 4º x 5º, em ida e volta; vencedores completam as quatro vagas de acesso.", relegated: 4 },
+    gameCalendar: { roundIntervals: Array(37).fill(7), minRestDays: 3, reservedDates: ["2027-06-24", "2027-07-25"] },
+    rulesStatus: "participants-confirmed-league-engine-integrated-playoffs-pending",
+    calendarPolicy: "Janela oficial da temporada; confrontos e datas individuais gerados pelo Manager2027 até publicação da tabela detalhada.",
+    officialSource: "CBF — calendário nacional 2027; participantes confirmados em 02/12/2026"
+  },
   {
     id: "brasileirao-serie-a-2027", name: "Campeonato Brasileiro Série A", shortName: "Brasileirão Série A",
     season: 2027, federation: "CBF", tier: "Série A", participantCount: 20, startDate: "2027-01-27",
@@ -57,7 +76,102 @@ export const competitions = Object.freeze([
     rulesStatus: "official-regulation-published-final-format-pending",
     calendarPolicy: "Datas-base oficiais da FPF; datas e horários individuais podem sofrer alterações por decisão da federação.",
     officialSource: "FPF — REC e tabela oficial do Paulistão Série A1 2027"
-  }
+  },
+  {
+    id: "amazonense-2027", name: "Campeonato Amazonense Série A", shortName: "Barezão",
+    season: 2027, federation: "FAF", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-21",
+    format: {
+      firstPhase: "Oito clubes em turno único, sete rodadas e 28 partidas.",
+      directSemiFinalists: 2, playoffs: "3º x 6º e 4º x 5º, em ida e volta; melhor campanha avança em caso de empate no agregado.",
+      semiFinals: "Vencedor de 4º x 5º enfrenta o 1º; vencedor de 3º x 6º enfrenta o 2º, em ida e volta, sem vantagem.",
+      final: "Jogo único em campo neutro; empate decidido nos pênaltis.",
+      relegated: 1, maintained: "7º colocado permanece na Série A; 8º é rebaixado."
+    },
+    rulesStatus: "official-format-and-detailed-fixtures-published",
+    calendarPolicy: "Tabela detalhada da FAF: rodadas 1 a 7, playoffs, semifinais e final com datas-base oficiais; horários da 7ª rodada e mata-mata ainda pendentes em parte.",
+    officialSource: "FAF — Conselho Técnico e tabela detalhada do Barezão Sicredi 2027, novembro de 2026"
+  },
+  {
+    id: "baiano-2027", name: "Campeonato Baiano Série A", shortName: "Baianão",
+    season: 2027, federation: "FBF", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-09", endDate: "2027-03-07",
+    format: {
+      firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
+      qualified: 4, relegated: 2,
+      semiFinals: "Jogo único: 1º x 4º e 2º x 3º, mando dos dois melhores da primeira fase.",
+      final: "Jogo único, mando do clube com melhor campanha somando primeira fase e semifinal; empate decidido nos pênaltis."
+    },
+    rulesStatus: "official-rec-and-updated-fixture-table-published",
+    calendarPolicy: "Tabela da FBF atualizada em 20/12/2026; datas detalhadas nas rodadas 1 a 4 e janelas oficiais nas rodadas 5 a 9.",
+    officialSource: "FBF — Regulamento do Baianão 2027 e tabela atualizada em 20/12/2026"
+  },
+  {
+    id: "amapaense-2027",
+    name: "Campeonato Amapaense Série A",
+    shortName: "Amapazão",
+    season: 2027,
+    federation: "FAF",
+    tier: "Série A",
+    participantCount: 8,
+    startDate: "2027-01-23",
+    endDate: "2027-03-27",
+    gameCalendar: { minRestDays: 2, reservedDates: [] },
+    format: {
+      firstPhase: "Turno único entre os oito clubes, em sete rodadas; os quatro primeiros avançam às semifinais.",
+      qualified: 4,
+      semiFinals: "Ida e volta: 4º x 1º e 3º x 2º; os dois primeiros fazem o jogo de volta em casa e têm vantagem de classificação em caso de empate no agregado.",
+      final: "Partida única; empate decidido nos pênaltis.",
+      relegated: 2
+    },
+    rulesStatus: "official-regulation-and-fixture-list-verified",
+    calendarPolicy: "Datas e horários conforme tabela publicada pela FAF; estádios ainda a definir.",
+    officialSource: "FAF — Regulamento Específico e Tabela do Amapazão Série A 2027"
+  },
+  {
+    id: "acreano-2027", name: "Campeonato Acreano Série A", shortName: "Acreanão",
+    season: 2027, federation: "FFAC", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-22",
+    format: {
+      firstPhase: "Oito clubes em turno único, sete rodadas e 28 partidas.",
+      qualified: 4,
+      semiFinals: "Ida e volta: 1º x 4º e 2º x 3º; os dois primeiros têm vantagem de dois resultados iguais.",
+      thirdPlace: "Jogo único entre os derrotados das semifinais; vencedor recebe a terceira vaga acreana na Copa do Brasil 2028.",
+      final: "Jogo único; empate decidido nos pênaltis.",
+      relegated: 2
+    },
+    rulesStatus: "official-format-and-updated-initial-fixtures-published; remaining-fixture-days-generated",
+    calendarPolicy: "Tabela FFAC atualizada em 21/12/2026; partidas divulgadas preservam datas, horários e estádios; jogos sem detalhe textual usam datas-base geradas pelo Manager2027.",
+    officialSource: "FFAC — Congresso técnico, tabela detalhada e alterações de 21/12/2026"
+  },
+  {
+    id: "alagoano-2027", name: "Campeonato Alagoano Série A", shortName: "Alagoano",
+    season: 2027, federation: "FAF", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-06",
+    format: {
+      firstPhase: "Oito clubes em turno único, sete rodadas e 28 partidas.",
+      qualified: 4, relegated: 1,
+      semiFinals: "Ida e volta: 1º x 4º e 2º x 3º; melhor campanha decide em casa.",
+      final: "Ida e volta; empate no placar agregado decidido nos pênaltis."
+    },
+    rulesStatus: "official-format-and-detailed-fixtures-published-2026-12-18",
+    calendarPolicy: "Tabela detalhada da FAF publicada em 18/12/2026: rodadas 1 a 7 com datas, horários e estádios; semifinais em 13/14 e 20/21 de fevereiro; final em 27 de fevereiro e 6 de março.",
+    officialSource: "FAF — Regulamento Específico e tabela detalhada do Campeonato Alagoano Série A 2027"
+  },
+  {
+    id: "brasiliense-2027", name: "Campeonato Candango Série A", shortName: "Candangão",
+    season: 2027, federation: "FFDF", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-09", endDate: "2027-03-20",
+    format: {
+      firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
+      qualified: 4, relegated: 2,
+      semiFinals: "Ida e volta: 1º x 4º e 2º x 3º; os dois primeiros fazem a volta em casa e avançam em caso de empate no agregado.",
+      final: "Jogo único em 20 de março de 2027, na Arena BRB Mané Garrincha; empate decidido nos pênaltis."
+    },
+    rulesStatus: "official-regulation-and-basic-fixture-table-published-2026-11-10",
+    calendarPolicy: "Tabela básica oficial da FFDF: rodadas 1 a 9 com datas-base; horários e estádios individuais não publicados na tabela básica ficam em aberto. Semifinais em 6/7 e 13/14 de março; final em 20 de março às 16h conforme o REC.",
+    officialSource: "FFDF — Regulamento Específico e tabela básica do Candangão Série A 2027"
+  },
 ]);
 
 export function getCompetitionById(competitionId) {

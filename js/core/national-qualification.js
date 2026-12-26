@@ -29,6 +29,19 @@ export function allocateNationalPlaces({ competitionId, finalRanking = [], tacaR
       }
     };
   }
+  if(competitionId==="amapaense-2027"){
+    const champion=finalRanking[0]?.clubId??null;
+    const runnerUp=finalRanking[1]?.clubId??null;
+    const thirdPlace=finalRanking[2]?.clubId??null;
+    return {
+      status:"determined-by-final-ranking",
+      places:{
+        brasileiraoSerieD2028:{clubs:unique([champion,runnerUp]),required:2,status:"determined",source:"FAF — campeão e vice-campeão do Amapazão Série A 2027"},
+        copaDoBrasil2028:{clubs:unique([champion,runnerUp,thirdPlace]),required:3,status:"determined",source:"FAF — campeão, vice-campeão e terceiro colocado do Amapazão Série A 2027"},
+        copaNorte2028:{clubs:unique([champion]),required:1,status:"determined",source:"FAF — campeão do Amapazão Série A 2027"}
+      }
+    };
+  }
   if(competitionId==="paulista-a1-2027"){
     const serieDInitial=takeEligible(finalRanking,3,clubId=>!hasSeries(nationalStatusByClub,clubId,["A","B","C","D"],2027));
     const serieD=[...serieDInitial];

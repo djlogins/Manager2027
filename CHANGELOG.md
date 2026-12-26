@@ -1,3 +1,238 @@
+## [0.115.0] — 2026-12-26
+
+### Adicionado
+- Candangão Série A 2027: dez clubes, nove rodadas em turno único (45 jogos), semifinais em ida e volta e final em jogo único.
+- Regulamento e tabela básica oficial da FFDF integrados; janelas de datas das nove rodadas e pausa de Carnaval preservadas.
+- Quatro semifinalistas, dois rebaixados, vantagem de classificação dos dois melhores em empate agregado e final com pênaltis.
+- Motor de temporada, classificação, progressão de fases e testes automatizados do Candangão.
+
+### Processo
+- Versão 0.115.0 e cache offline v206; PR #27 permanece aberta, em rascunho e sem merge na main.
+
+## [0.114.0] — 2026-12-26
+
+### Adicionado
+- Campeonato Alagoano Série A 2027: oito clubes, primeira fase em turno único (28 jogos), semifinais e final em ida e volta.
+- Tabela detalhada da FAF de 18/12/2026 integrada com datas, horários e estádios publicados; locais ainda indefinidos permanecem sem preenchimento inventado.
+- Um rebaixamento, conforme o regulamento divulgado.
+- Motor de temporada, progressão de fases, critérios de desempate e testes automatizados do Alagoano.
+
+### Processo
+- Versão 0.114.0 e cache offline v205; PR #27 continua aberta, em rascunho e sem merge na main.
+
+## [0.113.0] — 2026-12-26
+
+### Campeonato Acreano Série A 2027 — Acreanão
+- Oito participantes confirmados e motor de temporada integrado: 28 partidas em turno único, quatro semifinalistas, semifinais em ida e volta, terceiro lugar e final em jogo único.
+- Os dois primeiros têm vantagem de dois resultados iguais nas semifinais; os dois últimos são rebaixados.
+- Confrontos e detalhes publicados na tabela atualizada pela FFAC em 21/12/2026 preservados. Datas dos demais jogos seguem identificadas como janelas geradas até confirmação textual da tabela completa.
+- Escudos ainda sem arquivo local confirmado mantêm fallback genérico; nenhum distintivo foi inventado.
+- Versão 0.113.0 e cache offline v204.
+
+### Validação e preservação
+- PR #27 permanece aberta e em rascunho; aguardando CI e teste visual do usuário.
+- Trabalho isolado na branch da Etapa 31; main e saves preservados.
+
+## [0.112.0] — 2026-12-26
+
+### Campeonato Amazonense Série A 2027 — Barezão
+- Oito participantes confirmados pela FAF cadastrados na seleção de carreira.
+- Motor de temporada integrado com 28 jogos em turno único, dois classificados diretamente às semifinais, playoffs 3º x 6º e 4º x 5º em ida e volta, semifinais em ida e volta e final em jogo único.
+- Playoffs: em empate no agregado, vantagem para o clube de melhor campanha na primeira fase.
+- Semifinais: sem vantagem; empate no agregado decidido nos pênaltis. Final: empate decidido nos pênaltis.
+- 7º colocado permanece na Série A e 8º é rebaixado.
+- Datas, horários e estádios publicados na tabela detalhada da FAF preservados; horários e locais ainda não publicados continuam pendentes.
+- Quatro dos oito clubes têm escudos locais reutilizados (Amazonas, Nacional-AM, Manauara e Manaus); os outros quatro mantêm fallback genérico, sem escudos inventados.
+- Versão 0.112.0 e cache offline v203.
+
+### Validação e preservação
+- Trabalho permanece na branch da Etapa 31 / PR #27; main e saves preservados.
+- Aguardando CI e avaliação manual do usuário.
+
+## [0.111.1] — 2026-12-26
+
+### Ajuste de vagas do Baianão
+- A terceira vaga da Copa do Nordeste 2028 agora é representada separadamente e pode ser definida pelo clube baiano melhor posicionado no Ranking Nacional de Clubes CBF 2027, conforme art. 13 do REC.
+- Quando a posição do RNC ainda não é fornecida ao motor, a vaga permanece explicitamente aguardando o dado, sem atribuição inventada.
+- Testes ampliados para validar a escolha do clube pelo RNC.
+
+### Validação e preservação
+- Versão 0.111.1; cache offline v202.
+- Continuidade na branch da Etapa 31 / PR #27; main e saves preservados.
+
+## [0.111.0] — 2026-12-26
+
+### Liberado para teste
+- Campeonato Baiano Série A 2027 integrado à seleção de carreira com os dez participantes da tabela atualizada da FBF em 20/12/2026.
+- Motor de competição com nove rodadas em turno único (45 partidas), quatro semifinalistas, semifinais e final em jogo único, pênaltis em caso de empate e dois rebaixados.
+- Datas detalhadas da FBF preservadas nas rodadas 1 a 4 e 9; rodadas 5 a 8 usam as janelas oficiais publicadas, sem inventar horários ou dias exatos.
+- Vagas estaduais de 2028 registradas: Copa do Nordeste, Copa do Brasil e Série D, com critérios de elegibilidade conforme o REC.
+- Seis dos dez clubes têm escudos locais reutilizados ou adicionados; quatro ficam com fallback genérico até confirmação de arquivos confiáveis. Nenhum escudo foi inventado.
+- Feira Forte Club registrado como a identidade atual do clube anteriormente conhecido como Barcelona de Ilhéus.
+
+### Validação e preservação
+- Versão 0.111.0 e cache offline v201.
+- Trabalho continua na branch da Etapa 31 / PR #27; main e saves preservados.
+
+## [0.110.3] — 2026-12-26
+
+### Corrigido
+- Restabelecida a garantia de vaga na Série D 2028 para os 32 clubes que alcançam a terceira fase, conforme o calendário oficial da CBF para o novo formato.
+- Mantidas as seis vagas de acesso à Série C e a vaga do campeão na terceira fase da Copa do Brasil, conforme o REC 2026 usado como referência provisória.
+- A lista de 96 participantes e os grupos regionais gerados continuam sujeitos a eventuais ajustes da CBF.
+
+### Validação e preservação
+- Versão 0.110.3 e cache offline v200 sincronizados.
+- REC detalhado da Série D 2027 ainda pendente; nenhuma alteração na main ou nos saves existentes.
+
+## [0.110.2] — 2026-12-26
+
+### Corrigido
+- Nomes das fases e chaveamentos documentados conforme o REC 2026.
+
+### Validação e preservação
+- Versão 0.110.2 e cache offline v199 sincronizados.
+- O REC 2027 segue pendente e poderá exigir ajustes; nenhuma alteração na main ou nos saves existentes.
+
+## [0.110.1] — 2026-12-26
+
+### Liberado
+- Brasileirão Série D 2027 liberado para iniciar novas carreiras com qualquer um dos 96 participantes.
+- Motor completo validado: fase de grupos, mata-mata, playoffs, acessos, classificação final e pênaltis por placar agregado.
+- Datas de jogo geradas dentro da janela oficial de 04/04 a 12/09/2027 e com pausa de 19/06 a 10/07.
+- 76 dos 96 participantes têm escudos locais confirmados; os 20 restantes usam imagem genérica até localizar fonte confiável.
+
+### Ressalva de regulamento
+- O REC específico da Série D 2027 ainda não foi publicado; o Manager2027 usa o REC 2026 como referência e permite ajuste quando sair o documento de 2027.
+
+### Validação e preservação
+- Versão 0.110.1 e cache offline v198 sincronizados.
+- PR #27 continua aberta e em rascunho; nenhuma alteração na main ou nos saves existentes.
+
+## [0.110.0] — 2026-12-26
+
+### Adicionado
+- Motor da Série D integrado ao motor de temporadas da carreira.
+- 16 grupos de seis clubes, turno e returno, 480 jogos na primeira fase e classificação dos quatro primeiros de cada grupo.
+- Mata-mata em ida e volta: segunda, terceira, quarta e quinta fases; playoffs entre eliminados das quartas; semifinais e final.
+- Seis acessos à Série C 2028: quatro semifinalistas e dois vencedores dos playoffs.
+- Calendário simulado dentro da janela oficial de 04/04 a 12/09/2027, respeitando a pausa de 19/06 a 10/07.
+
+### Validação e ressalvas
+- Regulamento detalhado de 2027 ainda pendente; estrutura usa o REC 2026 como referência e ficará sujeita a ajustes.
+- Versão 0.110.0 e cache offline v197 sincronizados.
+- PR #27 segue aberta e em rascunho; main e saves existentes preservados.
+
+## [0.109.0] — 2026-12-26
+
+### Adicionado
+- Relação dos 96 participantes da Série D 2027, cobrindo os 26 estados e o Distrito Federal.
+- Registro dos 76 escudos locais disponíveis com origem identificada; 20 clubes permanecem sem escudo local confirmado, sem reconstruções artificiais.
+- Estrutura-base do regulamento de 2026 cadastrada como referência para o motor da Série D; a competição continua planejada e bloqueada para novas carreiras até implementação e validação do motor.
+- Calendário oficial da CBF: 04/04 a 12/09/2027, com pausa de calendário durante a Copa do Mundo Feminina.
+
+### Validação e preservação
+- Versão 0.109.0 e cache offline v196 sincronizados.
+- PR #27 permanece aberta e em rascunho; nenhuma alteração na main ou nos saves existentes.
+
+## [0.108.1] — 2026-12-26
+
+### Corrigido
+- Série C 2027 também marcada como disponível no catálogo geográfico usado pelo seletor de novas carreiras.
+
+### Validação e preservação
+- Versão 0.108.1 e cache offline v195 sincronizados.
+- Nenhuma alteração na main ou nos saves/carreiras existentes.
+
+## [0.108.0] — 2026-12-26
+
+### Adicionado
+- Brasileirão Série C 2027 liberado para iniciar novas carreiras com qualquer um dos 24 clubes confirmados.
+- Motor de temporada com 276 jogos na primeira fase, oito classificados, dois quadrangulares de ida e volta, quatro acessos, dois rebaixamentos e final em dois jogos.
+- Clubes sem elenco real cadastrado recebem elenco provisório isolado no save da nova carreira, sem alterar o catálogo global ou outras carreiras.
+
+### Validação e preservação
+- Testes de seleção cobrem os 24 participantes; a competição segue em branch de desenvolvimento para teste visual e de carreira.
+- Versão 0.108.0 e cache offline v194 sincronizados.
+- PR #27 permanece aberta e em rascunho; nenhuma alteração na main ou nos saves existentes.
+
+## [0.107.1] — 2026-12-26
+
+### Melhorado
+- Otimizada a leitura dos resultados da Série C para evitar reconstruir a classificação de resultados a cada partida ao carregar o calendário e avançar fases.
+
+### Validação e preservação
+- Versão 0.107.1 e cache offline v193 sincronizados.
+- Nenhuma alteração na main ou nos saves/carreiras; PR #27 segue aberta e em rascunho.
+
+## [0.107.0] — 2026-12-26
+
+### Melhorado
+- Final da Série C integrada em dois jogos de ida e volta, conforme a manutenção do formato anunciada pela CBF para 2027 e a estrutura do REC 2026 usada como referência provisória.
+- Decisão da final: pontos conquistados nos dois jogos; persistindo empate, saldo agregado; persistindo igualdade, pênaltis no jogo de volta.
+- Mando do jogo de volta definido pela melhor campanha somada nas fases anteriores; final prevista no calendário do jogo para 25 e 31 de outubro, dentro da janela oficial.
+- Critérios da primeira fase ajustados à ordem do REC 2026; confronto direto aplicado aos quadrangulares.
+
+### Validação e preservação
+- Versão 0.107.0 e cache offline v192 sincronizados.
+- O REC detalhado de 2027 ainda poderá exigir ajustes; a Série C permanece planejada até validação visual e regulamento final.
+- PR #27 segue aberta e em rascunho; nenhuma alteração na main ou nos saves.
+
+## [0.106.0] — 2026-12-26
+
+### Adicionado
+- Motor inicial da Série C 2027: 276 partidas em turno único, classificação dos oito melhores e rebaixamento dos dois últimos.
+- Segunda fase com dois quadrangulares de quatro clubes, em turno e returno; os dois primeiros de cada grupo conquistam o acesso à Série B.
+- Resultados das fases são recuperáveis pelo save da competição; alteração retroativa da primeira fase é bloqueada após início dos quadrangulares.
+- Final permanece aguardando o regulamento específico da CBF de 2027, sem inventar critério de decisão.
+
+### Validação e preservação
+- Motor ainda em validação; Série C permanece planejada e não selecionável para nova carreira.
+- Cache offline v191 e versão 0.106.0 sincronizados.
+- PR #27 continua aberta e em rascunho; nenhuma alteração na main ou nos saves.
+
+## [0.105.2] — 2026-12-26
+
+### Adicionado
+- Série C 2027: cadastrados os 24 participantes, com 22 novos clubes e 22 escudos SVG locais; Guarani e Volta Redonda reutilizam seus registros e escudos existentes.
+- Registrada a estrutura-base da competição: primeira fase com 24 clubes e 23 rodadas, dois quadrangulares na segunda fase, quatro acessos e dois rebaixamentos. Motor de fases ainda em desenvolvimento.
+- Escudos adicionados ao cache offline; fontes e licença MIT documentadas.
+
+### Validação e preservação
+- Trabalho mantido na branch `etapa-31-escudos-brasileirao-serie-a`; PR #27 permanece aberta e em rascunho.
+- Nenhuma alteração na `main` ou nos saves/carreiras.
+
+## [0.104.0] — 2026-12-26
+
+### Corrigido
+- A seleção do Brasileirão Série A agora exibe os 20 clubes, sem filtrar participantes pela existência de elenco real cadastrado.
+- Clubes sem elenco detalhado recebem 20 atletas provisórios identificados claramente como temporários, incluindo dois goleiros, para permitir montar relacionados e escalação.
+- Os atletas provisórios são gravados somente no save daquela carreira; o catálogo global e as carreiras existentes permanecem intactos.
+- Acrescentados testes para seleção dos 20 participantes e geração isolada do elenco provisório.
+- Versão, histórico, cache offline e testes sincronizados.
+
+## [0.103.0] — 2026-12-26
+
+### Corrigido
+- Removida a exigência indevida de elenco cadastrado para selecionar um clube do Brasileirão Série A.
+- Os 20 participantes da Série A agora passam pela validação de carreira; a ausência de elenco individual não bloqueia a escolha.
+- Teste de integração ampliado para validar a seleção dos 20 clubes.
+- Versão, histórico, cache offline e testes sincronizados.
+
+## [0.102.0] — 2026-12-26
+
+### Adicionado
+- Brasileirão Série B 2027: incluídos os 16 escudos SVG locais que faltavam; os quatro clubes que já tinham escudos no catálogo reutilizam seus arquivos existentes.
+- Os 20 participantes da Série B agora têm distintivos locais vinculados aos IDs estáveis dos clubes.
+- Os 16 novos arquivos foram incorporados ao cache offline do aplicativo.
+
+### Fontes, testes e preservação
+- Escudos obtidos do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`, sob a licença MIT declarada pelo repositório.
+- Testes verificam a presença e validade dos 20 SVGs da Série B.
+- Versão 0.102.0 e cache do Service Worker v185 sincronizados.
+- Trabalho exclusivo na branch `etapa-31-escudos-brasileirao-serie-a`; PR #27 continua aberta e em rascunho.
+- Nenhuma alteração na `main` ou nos arquivos de saves/carreiras.
+
 ## [0.101.0] — 2026-12-25
 
 ### Melhorado

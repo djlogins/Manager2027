@@ -7,13 +7,20 @@ import { buildCompetitionProgress } from "./competition-progress.js";
 import { allocateNationalPlaces } from "./national-qualification.js";
 import { createMatchEngine } from "./match-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
-import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs } from "../data/brazilian-national-competitions.js";
+import { createSerieCSeasonEngine } from "./serie-c-engine.js";
+import { createSerieDSeasonEngine } from "./serie-d-engine.js";
+import { createBaianoSeasonEngine } from "./baiano-engine.js";
+import { createAmazonenseSeasonEngine } from "./amazonense-engine.js";
+import { createAcreanoSeasonEngine } from "./acreano-engine.js";
+import { createAlagoanoSeasonEngine } from "./alagoano-engine.js";
+import { createBrasilienseSeasonEngine } from "./brasiliense-engine.js";
+import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
   return { clubId: club.id, clubName: club.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
 }
 
-function compareByCriteria(a, b, criteria, competitionId) {
+function compareByCriteria(a, b, criteria, competitionId, includeName = true) {
   for (const criterion of criteria) {
     let difference = 0;
     if (criterion === "wins") difference = b.wins - a.wins;
@@ -27,7 +34,7 @@ function compareByCriteria(a, b, criteria, competitionId) {
     }
     if (difference) return difference;
   }
-  return a.clubName.localeCompare(b.clubName, "pt-BR");
+  return includeName ? a.clubName.localeCompare(b.clubName, "pt-BR") : 0;
 }
 
 function shiftDateYear(value, seasonYear) {
@@ -38,6 +45,120 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027 } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "brasiliense-2027") {
+    const league = createBrasilienseSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getGroups: league.getGroups,
+      getStandings: league.getStandings, getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics, getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage
+    });
+  }
+  if (competitionId === "alagoano-2027") {
+    const league = createAlagoanoSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getGroups: league.getGroups,
+      getStandings: league.getStandings, getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics, getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage
+    });
+  }
+  if (competitionId === "acreano-2027") {
+    const league = createAcreanoSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getGroups: league.getGroups,
+      getStandings: league.getStandings, getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics, getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage
+    });
+  }
+  if (competitionId === "amazonense-2027") {
+    const league = createAmazonenseSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({
+      getFixtures: league.getFixtures,
+      getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult,
+      getResults: league.getResults,
+      getProgress: league.getProgress,
+      getGroups: league.getGroups,
+      getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics,
+      getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces,
+      getCoverage: league.getCoverage
+    });
+  }
+  if (competitionId === "baiano-2027") {
+    const league = createBaianoSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({
+      getFixtures: league.getFixtures,
+      getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult,
+      getResults: league.getResults,
+      getProgress: league.getProgress,
+      getGroups: league.getGroups,
+      getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics,
+      getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces,
+      getCoverage: league.getCoverage
+    });
+  }
+  if (competitionId === "brasileirao-serie-d-2027") {
+    const national = getBrazilianNationalCompetition(competitionId);
+    const league = createSerieDSeasonEngine({ seasonYear, savedResults });
+    const nameById = new Map(brasileiraoSerieD2027Clubs.map(club => [club.id, club.name]));
+    const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
+    return Object.freeze({
+      getFixtures, getAvailableMatches: getFixtures,
+      recordMatchResult: league.recordMatchResult,
+      getResults: league.getResults, getProgress: league.getProgress,
+      getGroups: league.getGroups, getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers, getStatistics: league.getStatistics,
+      getRules: league.getRules, getNationalPlaces: league.getNationalPlaces,
+      getCoverage: league.getCoverage
+    });
+  }
+  if (competitionId === "brasileirao-serie-c-2027") {
+    const national = getBrazilianNationalCompetition(competitionId);
+    const league = createSerieCSeasonEngine({ seasonYear, savedResults });
+    const nameById = new Map(brasileiraoSerieC2027Clubs.map(club => [club.id, club.name]));
+    const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
+    const getProgress = () => league.getProgress();
+    return Object.freeze({
+      getFixtures, getAvailableMatches: getFixtures,
+      recordMatchResult: league.recordMatchResult,
+      getResults: league.getResults, getProgress,
+      getGroups: league.getGroups,
+      getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics,
+      getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces,
+      getCoverage: league.getCoverage
+    });
+  }
+  if (competitionId === "brasileirao-serie-b-2027") {
+    const national = getBrazilianNationalCompetition(competitionId);
+    const teams = brasileiraoSerieB2027Clubs;
+    const league = createNationalLeagueEngine({ competitionId, seasonYear, teams, startDate: String(seasonYear) + "-03-20", calendar: {}, savedResults, relegationPlaces: national?.relegationPlaces ?? 4 });
+    const nameById = new Map(teams.map(club => [club.id, club.name]));
+    const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
+    const getGroups = () => [{ id: "geral", name: "Classificação geral", clubIds: teams.map(club => club.id) }];
+    const getProgress = () => {
+      const progress = league.getProgress();
+      return { ...progress, phases: [{ id: "league", name: "Pontos corridos — turno e returno", state: progress.competitionComplete ? "completed" : progress.matchesPlayed ? "in-progress" : "scheduled", matches: [], champion: progress.champion, note: progress.competitionComplete ? "Fase de pontos corridos concluída. Os dois primeiros garantem acesso direto; do 3º ao 6º disputam duas vagas nos playoffs. Quatro últimos rebaixados." : "38 rodadas geradas pelo Manager2027. Os dois primeiros sobem diretamente; 3º x 6º e 4º x 5º disputam as outras duas vagas em playoffs, cujas partidas ainda serão integradas." }] };
+    };
+    return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult: (matchId, input) => league.updateMatchResult(matchId, input), getResults: league.getResults, getProgress, getGroups, getStandings: () => league.getStandings(), getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: () => ({ tiebreakers: national?.tiebreakers ?? ["wins", "goalDifference", "goalsFor"], directPromotionPlaces: 2, accessPlayoffPlaces: [3, 4, 5, 6] }), getNationalPlaces: () => ({ status: "available-after-season", competitionId }), getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; janela oficial de março a novembro de 2027; playoffs de acesso pendentes de integração." });
+  }
   if (competitionId === "brasileirao-serie-a-2027") {
     const national = getBrazilianNationalCompetition(competitionId);
     const league = createNationalLeagueEngine({ competitionId, seasonYear, teams: brasileiraoSerieA2027Clubs, startDate: String(seasonYear) + "-01-27", calendar: national?.calendar ?? {}, savedResults, relegationPlaces: national?.relegationPlaces ?? 4 });
@@ -96,7 +217,27 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     const criteria = rules?.tiebreakers ?? ["wins","goalDifference","goalsFor"];
     return [...rows.values()]
       .map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst }))
-      .sort((a,b) => b.points-a.points || compareByCriteria(a,b,criteria,competitionId));
+      .sort((a,b) => {
+        const primary = b.points-a.points;
+        if (primary) return primary;
+        if (competitionId === "amapaense-2027") {
+          const sporting = compareByCriteria(a,b,criteria.filter(item => item !== "headToHead"),competitionId,false);
+          if (sporting) return sporting;
+          const directMatches = fixtures.filter(match => [match.home,match.away].includes(a.clubId) && [match.home,match.away].includes(b.clubId));
+          let aDirect=0,bDirect=0;
+          for (const match of directMatches) {
+            const result=resultById().get(match.id);
+            if (!result) continue;
+            const aGoals=match.home===a.clubId?result.homeGoals:result.awayGoals;
+            const bGoals=match.home===b.clubId?result.homeGoals:result.awayGoals;
+            if (aGoals>bGoals) aDirect+=3;
+            else if (aGoals<bGoals) bDirect+=3;
+            else { aDirect++; bDirect++; }
+          }
+          if (aDirect!==bDirect) return bDirect-aDirect;
+        }
+        return compareByCriteria(a,b,criteria,competitionId);
+      });
   }
 
   function getFixtures() {

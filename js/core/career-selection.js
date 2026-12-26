@@ -1,7 +1,6 @@
 import { footballContinents, getCountryById, getCompetitionsForCountry } from "../data/football-geography.js";
 import { getCompetitionById } from "../data/competitions.js";
 import { getClubsForCompetition, getClubById } from "../data/clubs.js";
-import { playerMarketEngine } from "../data/rosters/index.js";
 import { getFifaAssociationById } from "../data/fifa-associations.js";
 
 const confederationByContinent = Object.freeze({
@@ -33,7 +32,6 @@ export function isValidCareerSelection({ continentId, countryId, competitionId, 
     countryBelongsToSelection &&
     competition &&
     club &&
-    club.competitionIds.includes(competitionId) &&
-    (competitionId !== "brasileirao-serie-a-2027" || playerMarketEngine.hasRoster(clubId))
+    club.competitionIds.includes(competitionId)
   );
 }

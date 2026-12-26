@@ -76,3 +76,258 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Paulistão A1: 16/16 escudos SVG integrados.
 - Total: 28/28 clubes com arquivo local.
 - Todos os SVGs estão incluídos no app shell do service worker para uso offline.
+
+
+## Brasileirão Série A 2027 — escudos adicionados na Etapa 31
+
+| Clube | Arquivo local | Situação | Origem do SVG |
+|---|---|---|---|
+| Athletico Paranaense | athletico-pr.svg | Incluído | JoseArroyave/football-logos — Athletico_Paranaense.svg |
+| Atlético Mineiro | atletico-mg.svg | Incluído | JoseArroyave/football-logos — Atlético_Mineiro.svg |
+| Bahia | bahia.svg | Incluído | JoseArroyave/football-logos — Bahia.svg |
+| Coritiba | coritiba.svg | Incluído | JoseArroyave/football-logos — Coritiba.svg |
+| Cruzeiro | cruzeiro.svg | Incluído | JoseArroyave/football-logos — Cruzeiro.svg |
+| Fortaleza | fortaleza.svg | Incluído | JoseArroyave/football-logos — Fortaleza.svg |
+| Grêmio | gremio.svg | Incluído | JoseArroyave/football-logos — Grêmio.svg |
+| Juventude | juventude.svg | Incluído | JoseArroyave/football-logos — Juventude.svg |
+| Vila Nova | vila-nova.svg | Incluído | JoseArroyave/football-logos — Vila_Nova.svg |
+| Vitória | vitoria.svg | Incluído | JoseArroyave/football-logos — Vitória.svg |
+
+- Participantes conferidos no Regulamento Específico da Competição da CBF para 2027, Anexo A: https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2027_bf53ea2cb5.pdf
+- Os 10 SVGs desta etapa vieram do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
+- Licença MIT do repositório de origem em `SOURCE-LICENSE-MIT.txt`. Marcas e escudos continuam pertencendo aos clubes.
+
+## Estado real após a Etapa 31
+
+- Carioca 2027: 12/12 escudos locais.
+- Paulistão A1 2027: 16/16 escudos locais.
+- Brasileirão Série A 2027: 20/20 escudos locais.
+- Total: 48 escudos locais vinculados ao catálogo.
+- Os 10 novos SVGs foram adicionados ao app shell do service worker, com cache offline v180.
+
+
+## Amapazão Série A 2027 — cadastro em andamento na Etapa 31
+
+| Clube | ID no jogo | Escudo oficial da FAF |
+|---|---|---|
+| Santos-AP | santos-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/santos.svg |
+| São José-AP | sao-jose-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/sao-jose.svg |
+| Oratório | oratorio-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/oratorio.svg |
+| Independente-AP | independente-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/independente.svg |
+| Trem | trem-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/trem.svg |
+| Ypiranga-AP | ypiranga-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/ypiranga.svg |
+| Portuguesa-AP | portuguesa-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/portuguesa.svg |
+| Rio Norte | rio-norte-ap | https://fafamapa.com.br/wp-content/plugins/faf-credenciamento/assets/escudos/rio-norte.svg |
+
+- Participantes, imagens e tabela consultados no portal oficial da Federação Amapaense de Futebol: https://fafamapa.com.br/tabela-do-campeonato-amapaense-de-futebol-profissional-amapazao-serie-a-2027/
+- Regulamento específico: https://fafamapa.com.br/regulamento-especifico-amapazao-serie-a-2027/
+- As URLs acima identificam os SVGs oficiais servidos pelo site da FAF. Os arquivos ainda precisam ser obtidos e validados para inclusão como assets locais offline; não marcar como escudos locais concluídos até essa validação.
+- Os locais dos jogos constam como “a definir” na tabela consultada.
+
+
+## Amapazão Série A 2027 — primeiros escudos locais
+
+| Clube | Arquivo local | Situação | Origem |
+|---|---|---|---|
+| Portuguesa-AP | portuguesa-ap.webp | Incluído | Imagem de referência enviada pelo usuário; otimizada para WebP, mantendo transparência |
+| Rio Norte | rio-norte-ap.webp | Incluído | Imagem de referência enviada pelo usuário; otimizada para WebP |
+
+- Os dois arquivos estão vinculados aos IDs específicos `portuguesa-ap` e `rio-norte-ap`, sem confusão com homônimos de outros estados.
+- Os arquivos foram adicionados ao app shell do service worker para disponibilidade offline.
+- Os outros seis escudos do Amapazão permanecem pendentes de obtenção e validação como arquivos locais.
+
+
+## Brasileirão Série B 2027 — escudos adicionados
+
+| Clube | Arquivo local |
+|---|---|
+| Atlético Goianiense | `atletico-go.svg` |
+| Athletic Club | `athletic.svg` |
+| Botafogo (RJ) | `botafogo-rj.svg` — reutilizado |
+| Botafogo-SP | `botafogo-sp.svg` — reutilizado |
+| Ceará | `ceara.svg` |
+| Chapecoense | `chapecoense.svg` |
+| CRB | `crb.svg` |
+| Criciúma | `criciuma.svg` |
+| Cuiabá | `cuiaba.svg` |
+| Ferroviária | `ferroviaria.svg` — reutilizado |
+| Goiás | `goias.svg` |
+| Internacional | `internacional.svg` |
+| Inter de Limeira | `inter-de-limeira.svg` |
+| Maringá | `maringa.svg` |
+| Náutico | `nautico.svg` |
+| Operário-PR | `operario-pr.svg` |
+| Remo | `remo.svg` |
+| Santa Cruz | `santa-cruz.svg` |
+| São Bernardo | `sao-bernardo.svg` — reutilizado |
+| Sport | `sport.svg` |
+
+- Os 16 novos arquivos SVG vieram do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
+- O repositório declara licença MIT; a licença está registrada em `SOURCE-LICENSE-MIT.txt`. Os escudos e marcas permanecem pertencendo aos respectivos clubes.
+- Os 20 escudos estão vinculados ao catálogo e incluídos no cache offline.
+
+## Estado dos escudos após esta atualização
+
+- Carioca 2027: 12/12.
+- Paulistão A1 2027: 16/16.
+- Brasileirão Série A 2027: 20/20.
+- Brasileirão Série B 2027: 20/20.
+- Amapazão Série A 2027: 2/8 (os outros seis continuam pendentes).
+- Total de arquivos locais vinculados: 66.
+
+
+## Brasileirão Série C 2027 — escudos adicionados
+
+| Clube | Arquivo local |
+|---|---|
+| avai | `avai.svg` |
+| londrina | `londrina.svg` |
+| america-mg | `america-mg.svg` |
+| ponte-preta | `ponte-preta.svg` |
+| floresta | `floresta.svg` |
+| botafogo-pb | `botafogo-pb.svg` |
+| brusque | `brusque.svg` |
+| paysandu | `paysandu.svg` |
+| ypiranga-rs | `ypiranga-rs.svg` |
+| figueirense | `figueirense.svg` |
+| maranhao | `maranhao.svg` |
+| amazonas | `amazonas.svg` |
+| caxias | `caxias.svg` |
+| ituano | `ituano.svg` |
+| barra-sc | `barra-sc.svg` |
+| anapolis | `anapolis.svg` |
+| uberlandia | `uberlandia.svg` |
+| asa | `asa.svg` |
+| abc | `abc.svg` |
+| gama | `gama.svg` |
+| goiatuba | `goiatuba.svg` |
+| nacional-am | `nacional-am.svg` |
+
+- Os 22 arquivos SVG foram obtidos do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`, em `logos/brazil/`.
+- A licença MIT do repositório de origem está registrada em `SOURCE-LICENSE-MIT.txt`; marcas e escudos continuam pertencendo aos clubes.
+- Guarani e Volta Redonda reutilizam os escudos locais já existentes, sem duplicação.
+- Os 24 participantes da Série C têm agora arquivos locais vinculados ao catálogo.
+
+
+## Brasileirão Série D 2027 — escudos disponíveis
+
+| Clube | Arquivo local |
+|---|---|
+| Bangu | `bangu.svg` |
+| Boavista | `boavista.svg` |
+| Madureira | `madureira.svg` |
+| Nova Iguaçu | `nova-iguacu.svg` |
+| Portuguesa | `portuguesa-rj.svg` |
+| Capivariano | `capivariano.svg` |
+| Portuguesa | `portuguesa-sp.svg` |
+| Primavera | `primavera.svg` |
+| Trem | `trem-ap.svg` |
+| Humaitá | `humaita.svg` |
+| CSA | `csa.svg` |
+| Manauara | `manauara.svg` |
+| Manaus | `manaus.svg` |
+| Jacuipense | `jacuipense.svg` |
+| Jequié | `jequie.svg` |
+| Juazeirense | `juazeirense.svg` |
+| Ferroviário | `ferroviario-ce.svg` |
+| Iguatu | `iguatu.svg` |
+| Maracanã | `maracana.svg` |
+| Brasiliense | `brasiliense.svg` |
+| Capital-DF | `capital-df.svg` |
+| Ceilândia | `ceilandia.svg` |
+| Agro EC | `agro.svg` |
+| Anapolina | `anapolina.svg` |
+| Aparecidense | `aparecidense.svg` |
+| CRAC | `crac.svg` |
+| Jataiense | `jataiense.svg` |
+| IAPE | `iape.svg` |
+| Imperatriz | `imperatriz.svg` |
+| Moto Club | `moto-club.svg` |
+| Sampaio Corrêa | `sampaio-correa-ma.svg` |
+| Luverdense | `luverdense.svg` |
+| Mixto | `mixto.svg` |
+| Ivinhema | `ivinhema.svg` |
+| Operário-MS | `operario-ms.svg` |
+| Betim | `betim.svg` |
+| North | `north.svg` |
+| Pouso Alegre | `pouso-alegre.svg` |
+| Tombense | `tombense.svg` |
+| URT | `urt.svg` |
+| Águia de Marabá | `aguia-maraba.svg` |
+| Tuna Luso | `tuna-luso.svg` |
+| Campinense | `campinense.svg` |
+| Serra Branca | `serra-branca.svg` |
+| Sousa | `sousa.svg` |
+| Treze | `treze.svg` |
+| Azuriz | `azuriz.svg` |
+| Cianorte | `cianorte.svg` |
+| FC Cascavel | `fc-cascavel.svg` |
+| Foz do Iguaçu | `foz-do-iguacu.svg` |
+| São Joseense | `sao-joseense.svg` |
+| Maguary | `maguary.svg` |
+| Retrô | `retro.svg` |
+| Altos | `altos.svg` |
+| Fluminense-PI | `fluminense-pi.svg` |
+| Piauí | `piaui.svg` |
+| América-RN | `america-rn.svg` |
+| Brasil de Pelotas | `brasil-pelotas.svg` |
+| Guarany de Bagé | `guarany-bage.svg` |
+| Novo Hamburgo | `novo-hamburgo.svg` |
+| São José-RS | `sao-jose-rs.svg` |
+| São Luiz | `sao-luiz.svg` |
+| Guaporé | `guapore.svg` |
+| Porto Velho | `porto-velho.svg` |
+| GAS | `gas.svg` |
+| Joinville | `joinville.svg` |
+| Marcílio Dias | `marcilio-dias.svg` |
+| Santa Catarina | `santa-catarina.svg` |
+| São José-SP | `sao-jose-sp.svg` |
+| Velo Clube | `velo-clube.svg` |
+| XV de Piracicaba | `xv-piracicaba.svg` |
+| Confiança | `confianca.svg` |
+| Itabaiana | `itabaiana.svg` |
+| Sergipe | `sergipe.svg` |
+| Tocantinópolis | `tocantinopolis.svg` |
+| União-TO | `uniao-to.svg` |
+
+**Sem escudo local confirmado (20):** Santos-AP, São José-AP, Rio Branco-AC, Santa Cruz-AC, Murici, Horizonte, Sobradinho, Porto Vitória, Rio Branco VN, Bataguassu, Cametá, Castanhal, Decisão, Atlético-PI, Potiguar de Mossoró, Gramadense, Rondoniense, Baré, Camboriú, Desportiva Aracaju. Esses clubes permanecem cadastrados, mas usam o tratamento genérico do aplicativo até que uma imagem confiável seja localizada.
+
+- Os novos SVGs foram obtidos do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`, em `logos/brazil/`.
+- A licença MIT da origem está registrada em `SOURCE-LICENSE-MIT.txt`; os direitos das marcas e escudos pertencem aos respectivos clubes.
+- Não foram usados escudos aproximados ou reconstruções artificiais.
+
+
+## Campeonato Baiano Série A 2027 — escudos
+| Clube | Arquivo local | Situação |
+|---|---|---|
+| Bahia | bahia.svg | Incluído |
+| Feira Forte Club | — | Pendente de arquivo confiável da nova identidade |
+| Fluminense de Feira | — | Pendente de arquivo confiável |
+| Galícia | — | Pendente de arquivo confiável |
+| Jacuipense | jacuipense.svg | Reutilizado do cadastro da Série D |
+| Jequié | jequie.svg | Reutilizado do cadastro da Série D |
+| Juazeirense | juazeirense.svg | Reutilizado do cadastro da Série D |
+| Porto | porto-ba.svg | Incluído |
+| SSA FC | — | Pendente de arquivo confiável |
+| Vitória | vitoria.svg | Incluído |
+
+- A lista segue a tabela atualizada da FBF em 20/12/2026. O clube antes chamado Barcelona de Ilhéus passou a usar a identidade Feira Forte Club após a união com o projeto Feira FC.
+- O escudo de Porto-BA foi obtido do repositório JoseArroyave/football-logos, licenciado sob MIT; origem: `logos/brazil/Porto-BA.svg`.
+- Não foram reaproveitados escudos de homônimos nem criados desenhos artificiais. Os quatro arquivos pendentes usam o fallback genérico até validação de uma fonte confiável.
+
+ 
+## Barezão Série A 2027 — escudos
+| Clube | Arquivo local | Situação |
+|---|---|---|
+| Amazonas | amazonas.svg | Reutilizado do cadastro da Série C |
+| Fast Clube | — | Pendente de arquivo confiável |
+| Itacoatiara | — | Escudo novo localizado, mas arquivo ainda não integrado |
+| Manauara | manauara.svg | Reutilizado do cadastro da Série D |
+| Manaus | manaus.svg | Reutilizado do cadastro da Série D |
+| Nacional-AM | nacional-am.svg | Reutilizado do cadastro da Série C |
+| Princesa do Solimões | — | Pendente de arquivo confiável |
+| RPE Parintins | — | Pendente de arquivo confiável |
+
+- Quatro dos oito participantes já têm escudos SVG locais reutilizáveis.
+- Os outros quatro permanecem com fallback genérico até integração de arquivos verificáveis. Não foram criados escudos artificiais.
+- A tabela de participantes segue a FAF. O escudo atualizado do Itacoatiara foi localizado em Wikimedia Commons (CC0 1.0), mas não foi incluído nesta versão porque o arquivo não foi incorporado ao repositório.

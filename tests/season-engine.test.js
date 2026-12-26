@@ -129,3 +129,42 @@ test("fases geradas do Carioca usam o ano correto e não colidem com temporadas 
   assert.equal(progress.competitionComplete, true);
   assert.ok(engine.getAvailableMatches().every(match => match.id.includes("2028")));
 });
+
+
+test("Amapazão: importa os 28 jogos da tabela oficial em sete rodadas", () => {
+  const engine = createSeasonEngine("amapaense-2027");
+  const fixtures = engine.getFixtures();
+  assert.equal(fixtures.length, 28);
+  for (let round=1; round<=7; round++) {
+    const matches=fixtures.filter(match=>match.round===round);
+    assert.equal(matches.length,4);
+    assert.ok(matches.every(match=>match.dateSource==="official-base"));
+  }
+  assert.equal(fixtures[0].date,"2027-01-23");
+  assert.equal(fixtures[27].date,"2027-03-08");
+});
+
+test("Amapazão: define quatro semifinalistas, respeita vantagem dos dois primeiros e conclui a final", () => {
+  const engine=createSeasonEngine("amapaense-2027");
+  const first=engine.getAvailableMatches().filter(match=>match.phase==="first");
+  for(const match of first) record(engine,match,{homeGoals:1,awayGoals:0});
+  const progress=engine.getProgress();
+  assert.equal(progress.qualified.length,4);
+  const semis=engine.getAvailableMatches().filter(match=>match.phase==="semifinal");
+  assert.equal(semis.length,4);
+  assert.deepEqual(semis.map(match=>match.date).sort(),["2027-03-13","2027-03-15","2027-03-18","2027-03-20"]);
+  for(const match of semis) record(engine,match,{homeGoals:1,awayGoals:0});
+  const final=engine.getAvailableMatches().find(match=>match.phase==="final");
+  assert.ok(final);
+  assert.equal(final.date,"2027-03-27");
+  record(engine,final,{homeGoals:2,awayGoals:0});
+  const completed=engine.getProgress();
+  assert.equal(completed.competitionComplete,true);
+  assert.equal(completed.finalRanking.length,8);
+  assert.equal(completed.relegated.length,2);
+  assert.ok(completed.champion);
+  const places=engine.getNationalPlaces();
+  assert.deepEqual(places.places.brasileiraoSerieD2028.clubs,completed.finalRanking.slice(0,2));
+  assert.deepEqual(places.places.copaDoBrasil2028.clubs,completed.finalRanking.slice(0,3));
+  assert.deepEqual(places.places.copaNorte2028.clubs,[completed.finalRanking[0]]);
+});

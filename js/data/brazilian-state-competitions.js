@@ -1,13 +1,13 @@
 // Primeiras divisões dos 26 estados e do Distrito Federal para a temporada 2027.
 // Cadastro nominal planejado: participantes, regulamentos e tabelas só serão preenchidos após confirmação das federações.
 export const brazilianStateChampionships = Object.freeze([
-  Object.freeze({ id: "acreano-2027", name: "Campeonato Acreano 2027", state: "AC", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "baiano-2027", name: "Baiano 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "acreano-2027", name: "Campeonato Acreano Série A 2027", state: "AC", federation: "FFAC", season: 2027, tier: "first-division", status: "available" }),
+  Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano Série A 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
+  Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
+  Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
+  Object.freeze({ id: "baiano-2027", name: "Campeonato Baiano Série A 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "cearense-2027", name: "Cearense 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
@@ -28,4 +28,72 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "tocantinense-2027", name: "Tocantinense 2027", state: "TO", federation: "FTF", season: 2027, tier: "first-division", status: "planned" })
+]);
+
+
+// Participantes confirmados do Baianão 2027 conforme a tabela atualizada da FBF em 20/12/2026.
+// Feira Forte Club é a denominação atual do antigo Barcelona de Ilhéus após a união institucional.
+export const baiano2027Clubs = Object.freeze([
+  { id: "bahia", name: "Bahia", state: "BA", city: "Salvador" },
+  { id: "feira-forte", name: "Feira Forte Club", state: "BA", city: "Feira de Santana" },
+  { id: "fluminense-de-feira", name: "Fluminense de Feira", state: "BA", city: "Feira de Santana" },
+  { id: "galicia", name: "Galícia", state: "BA", city: "Salvador" },
+  { id: "jacuipense", name: "Jacuipense", state: "BA", city: "Riachão do Jacuípe" },
+  { id: "jequie", name: "Jequié", state: "BA", city: "Jequié" },
+  { id: "juazeirense", name: "Juazeirense", state: "BA", city: "Juazeiro" },
+  { id: "porto-ba", name: "Porto", state: "BA", city: "Porto Seguro" },
+  { id: "ssa", name: "SSA FC", state: "BA", city: "Salvador" },
+  { id: "vitoria", name: "Vitória", state: "BA", city: "Salvador" }
+]);
+
+ 
+// Participantes confirmados do Barezão Série A 2027 conforme a FAF.
+export const amazonense2027Clubs = Object.freeze([
+  { id: "nacional-am", name: "Nacional-AM", state: "AM", city: "Manaus" },
+  { id: "amazonas", name: "Amazonas", state: "AM", city: "Manaus" },
+  { id: "manaus", name: "Manaus", state: "AM", city: "Manaus" },
+  { id: "manauara", name: "Manauara", state: "AM", city: "Manaus" },
+  { id: "princesa-solimoes", name: "Princesa do Solimões", state: "AM", city: "Manacapuru" },
+  { id: "rpe-parintins", name: "RPE Parintins", state: "AM", city: "Rio Preto da Eva" },
+  { id: "itacoatiara", name: "Itacoatiara", state: "AM", city: "Itacoatiara" },
+  { id: "fast-clube", name: "Fast Clube", state: "AM", city: "Manaus" }
+]);
+
+
+// Participantes confirmados do Acreanão Série A 2027 pela FFAC.
+export const acreano2027Clubs = Object.freeze([
+  { id: "santa-cruz-ac", name: "Santa Cruz-AC", state: "AC", city: "Rio Branco" },
+  { id: "rio-branco-ac", name: "Rio Branco-AC", state: "AC", city: "Rio Branco" },
+  { id: "galvez", name: "Galvez", state: "AC", city: "Rio Branco" },
+  { id: "humaita", name: "Humaitá", state: "AC", city: "Porto Acre" },
+  { id: "independencia-ac", name: "Independência", state: "AC", city: "Rio Branco" },
+  { id: "adesg", name: "Adesg", state: "AC", city: "Senador Guiomard" },
+  { id: "atletico-acreano", name: "Atlético Acreano", state: "AC", city: "Rio Branco" },
+  { id: "placido-de-castro", name: "Plácido de Castro", state: "AC", city: "Plácido de Castro" }
+]);
+
+// Participantes confirmados do Campeonato Alagoano Série A 2027 conforme a tabela detalhada da FAF de 18/12/2026.
+export const alagoano2027Clubs = Object.freeze([
+  { id: "asa", name: "ASA", state: "AL", city: "Arapiraca" },
+  { id: "csa", name: "CSA", state: "AL", city: "Maceió" },
+  { id: "crb", name: "CRB", state: "AL", city: "Maceió" },
+  { id: "cruzeiro-al", name: "Cruzeiro-AL", state: "AL", city: "Arapiraca" },
+  { id: "coruripe", name: "Coruripe", state: "AL", city: "Coruripe" },
+  { id: "murici", name: "Murici", state: "AL", city: "Murici" },
+  { id: "penedense", name: "Penedense", state: "AL", city: "Penedo" },
+  { id: "sporting-al", name: "Sporting FC", state: "AL", city: "Teotônio Vilela" }
+]);
+
+// Participantes confirmados do Candangão Série A 2027 conforme a FFDF.
+export const brasiliense2027Clubs = Object.freeze([
+  { id: "brasiliense", name: "Brasiliense", state: "DF", city: "Taguatinga" },
+  { id: "canaa-df", name: "Canaã", state: "DF", city: "Ceilândia" },
+  { id: "capital-df", name: "Capital-DF", state: "DF", city: "Brasília" },
+  { id: "ceilandia", name: "Ceilândia", state: "DF", city: "Ceilândia" },
+  { id: "gama", name: "Gama", state: "DF", city: "Gama" },
+  { id: "paranoa-df", name: "Paranoá", state: "DF", city: "Paranoá" },
+  { id: "real-brasilia", name: "Real Brasília", state: "DF", city: "Brasília" },
+  { id: "samambaia-df", name: "Samambaia", state: "DF", city: "Samambaia" },
+  { id: "sobradinho", name: "Sobradinho", state: "DF", city: "Sobradinho" },
+  { id: "taguatinga-df", name: "Taguatinga", state: "DF", city: "Taguatinga" }
 ]);
