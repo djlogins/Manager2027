@@ -294,5 +294,7 @@ export const brasileiraoSerieC2027Clubs = Object.freeze([
   { id: "abc", name: "ABC", state: "RN" },
   { id: "gama", name: "Gama", state: "DF" },
   { id: "goiatuba", name: "Goiatuba", state: "GO" },
-  { id: "nacional-am", name: "Nacional-AM", state: "AM" }
+  { id: "nacional-am", name: "Nacional-AM", state: "AM" },
+  { id: "guarani", name: "Guarani", state: "SP" },
+  { id: "volta-redonda", name: "Volta Redonda", state: "RJ" }
 ]);
