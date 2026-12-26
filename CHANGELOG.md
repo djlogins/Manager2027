@@ -1,3 +1,14 @@
+## [0.115.0] — 2026-12-26
+
+### Adicionado
+- Candangão Série A 2027: dez clubes, nove rodadas em turno único (45 jogos), semifinais em ida e volta e final em jogo único.
+- Regulamento e tabela básica oficial da FFDF integrados; janelas de datas das nove rodadas e pausa de Carnaval preservadas.
+- Quatro semifinalistas, dois rebaixados, vantagem de classificação dos dois melhores em empate agregado e final com pênaltis.
+- Motor de temporada, classificação, progressão de fases e testes automatizados do Candangão.
+
+### Processo
+- Versão 0.115.0 e cache offline v206; PR #27 permanece aberta, em rascunho e sem merge na main.
+
 ## [0.114.0] — 2026-12-26
 
 ### Adicionado
