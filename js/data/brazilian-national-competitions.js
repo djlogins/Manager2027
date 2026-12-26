@@ -59,7 +59,7 @@ export const brazilianNationalCompetitions = Object.freeze([
     countryId: "brazil",
     federation: "CBF",
     tier: "C",
-    status: "planned",
+    status: "available",
     participantCount: 24,
     promotionPlaces: 4,
     directPromotionPlaces: 0,
