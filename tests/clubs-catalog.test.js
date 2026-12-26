@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { clubs, getClubsForCompetition, getClubById } from "../js/data/clubs.js";
 import { competitions } from "../js/data/competitions.js";
+import { brasileiraoSerieD2027Clubs } from "../js/data/brazilian-national-competitions.js";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
@@ -10,11 +11,12 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national competitions catalog", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 84);
+  assert.equal(clubs.length, 169);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
+  assert.equal(getClubsForCompetition("brasileirao-serie-d-2027").length, 96);
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
@@ -105,6 +107,20 @@ test("todos os 24 participantes da Série C têm escudo SVG local válido", asyn
   assert.equal(serieC.length, 24);
   assert.equal(serieC.filter(club => club.crest).length, 24);
   for (const club of serieC) {
+    assert.equal(club.crest, "assets/crests/" + club.id + ".svg");
+    const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+});
+
+test("Série D 2027 tem 96 participantes únicos e escudos locais apenas quando a origem foi confirmada", async () => {
+  const serieD = getClubsForCompetition("brasileirao-serie-d-2027");
+  assert.equal(brasileiraoSerieD2027Clubs.length, 96);
+  assert.equal(serieD.length, 96);
+  assert.equal(new Set(serieD.map(club => club.id)).size, 96);
+  assert.equal(serieD.filter(club => club.crest).length, 76);
+  for (const club of serieD.filter(item => item.crest)) {
     assert.equal(club.crest, "assets/crests/" + club.id + ".svg");
     const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
     assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
