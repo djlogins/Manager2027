@@ -119,7 +119,7 @@ export const competitionRules = Object.freeze({
     tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
     calendar: { startDate: "2027-01-09", endDate: "2027-03-13" }
   },
-  "goiano-2027":
+  "goiano-2027": {
     source: "FGF — REC oficial publicado em 19/11/2026 e tabela detalhada publicada em 18/12/2026",
     firstPhase: { type: "three-cross-groups-single-round-robin", groups: 3, clubsPerGroup: 4, clubs: 12, matchesPerClub: 8, rounds: 8, matches: 48, qualifiers: 8, directRelegated: 1 },
     quarterFinal: { type: "single-match", pairings: ["1º x 8º", "2º x 7º", "3º x 6º", "4º x 5º"], higherSeedHome: true, tie: "penalties" },
