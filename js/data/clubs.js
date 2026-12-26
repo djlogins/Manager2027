@@ -92,9 +92,9 @@ export const clubs = Object.freeze([
   { id: "gama", name: "Gama", state: "DF", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/gama.svg" },
   { id: "goiatuba", name: "Goiatuba", state: "GO", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/goiatuba.svg" },
   { id: "nacional-am", name: "Nacional-AM", state: "AM", competitionIds: ["brasileirao-serie-c-2027", "amazonense-2027"], crest: "assets/crests/nacional-am.svg" },
-  { id: "humaita", name: "Humaitá", state: "AC", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/humaita.svg" },
-  { id: "rio-branco-ac", name: "Rio Branco-AC", state: "AC", competitionIds: ["brasileirao-serie-d-2027"] },
-  { id: "santa-cruz-ac", name: "Santa Cruz-AC", state: "AC", competitionIds: ["brasileirao-serie-d-2027"] },
+  { id: "humaita", name: "Humaitá", state: "AC", competitionIds: ["brasileirao-serie-d-2027", "acreano-2027"], crest: "assets/crests/humaita.svg" },
+  { id: "rio-branco-ac", name: "Rio Branco-AC", state: "AC", competitionIds: ["brasileirao-serie-d-2027", "acreano-2027"] },
+  { id: "santa-cruz-ac", name: "Santa Cruz-AC", state: "AC", competitionIds: ["brasileirao-serie-d-2027", "acreano-2027"] },
   { id: "csa", name: "CSA", state: "AL", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/csa.svg" },
   { id: "murici", name: "Murici", state: "AL", competitionIds: ["brasileirao-serie-d-2027"] },
   { id: "manauara", name: "Manauara", state: "AM", competitionIds: ["brasileirao-serie-d-2027", "amazonense-2027"], crest: "assets/crests/manauara.svg" },
@@ -181,6 +181,11 @@ export const clubs = Object.freeze([
   { id: "rpe-parintins", name: "RPE Parintins", state: "AM", competitionIds: ["amazonense-2027"] },
   { id: "itacoatiara", name: "Itacoatiara", state: "AM", competitionIds: ["amazonense-2027"] },
   { id: "fast-clube", name: "Fast Clube", state: "AM", competitionIds: ["amazonense-2027"] },
+  { id: "galvez", name: "Galvez", state: "AC", competitionIds: ["acreano-2027", "brasileirao-serie-d-2027"] },
+  { id: "independencia-ac", name: "Independência", state: "AC", competitionIds: ["acreano-2027"] },
+  { id: "adesg", name: "Adesg", state: "AC", competitionIds: ["acreano-2027"] },
+  { id: "atletico-acreano", name: "Atlético Acreano", state: "AC", competitionIds: ["acreano-2027"] },
+  { id: "placido-de-castro", name: "Plácido de Castro", state: "AC", competitionIds: ["acreano-2027"] },
 ]);
 
 export function getClubsForCompetition(competitionId) {
