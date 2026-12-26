@@ -1,3 +1,12 @@
+## [0.128.0] — 2026-12-26 — Etapa 44: Campeonato Mineiro 2027
+
+- Doze participantes oficiais do Módulo I, com Atlético, Cruzeiro, América, Betim, North, Pouso Alegre, Tombense, Uberlândia e URT reutilizados no catálogo.
+- Minas do Sul cadastrado como identidade atual do antigo Itabirito; Democrata-SL e Villa Nova adicionados sem escudos artificiais.
+- Primeira fase em dois grupos de seis, confrontos cruzados em seis rodadas e 36 partidas, com datas, horários, mandos e estádios da tabela detalhada da FMF.
+- Quartas, semifinais e final em ida e volta; Troféu Inconfidência e disputa condicional do Campeão do Interior contemplados pelo motor.
+- Rebaixamento do último colocado de cada grupo; critérios de desempate e datas-base conforme REC oficial.
+- Versão 0.128.0 e cache offline v221; saves preservados.
+
 ## [0.127.0] — 2026-12-26 — Etapa 43: Campeonato Mato-grossense 2027
 
 - Dez participantes oficiais da FMF, com Cuiabá, Luverdense e Mixto compartilhados no catálogo sem duplicação.
