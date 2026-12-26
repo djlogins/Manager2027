@@ -144,6 +144,20 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela FFAC atualizada em 21/12/2026; partidas divulgadas preservam datas, horários e estádios; jogos sem detalhe textual usam datas-base geradas pelo Manager2027.",
     officialSource: "FFAC — Congresso técnico, tabela detalhada e alterações de 21/12/2026"
   },
+  {
+    id: "alagoano-2027", name: "Campeonato Alagoano Série A", shortName: "Alagoano",
+    season: 2027, federation: "FAF", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-06",
+    format: {
+      firstPhase: "Oito clubes em turno único, sete rodadas e 28 partidas.",
+      qualified: 4, relegated: 1,
+      semiFinals: "Ida e volta: 1º x 4º e 2º x 3º; melhor campanha decide em casa.",
+      final: "Ida e volta; empate no placar agregado decidido nos pênaltis."
+    },
+    rulesStatus: "official-format-and-detailed-fixtures-published-2026-12-18",
+    calendarPolicy: "Tabela detalhada da FAF publicada em 18/12/2026: rodadas 1 a 7 com datas, horários e estádios; semifinais em 13/14 e 20/21 de fevereiro; final em 27 de fevereiro e 6 de março.",
+    officialSource: "FAF — Regulamento Específico e tabela detalhada do Campeonato Alagoano Série A 2027"
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
