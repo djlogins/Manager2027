@@ -41,6 +41,8 @@ test("Gauchão gera quartas, semifinais, final, Troféu Farroupilha e quadrangul
  assert.equal(new Set(done.finalRanking).size,12);assert.ok(done.champion);assert.ok(done.farroupilhaChampion);
  assert.equal(done.relegated.length,2);assert.equal(engine.getStatistics().matches,64);
  assert.equal(engine.getNationalPlaces().places.copaDoBrasil2028.clubs.length,5);
+ const national=engine.getNationalPlaces({nationalStatusByClub:{[done.finalRanking[0]]:{series2028:["A"]}}});
+ assert.deepEqual(national.places.brasileiraoSerieD2028.clubs,done.finalRanking.slice(1,3));
 });
 
 test("temporada seguinte desloca os identificadores e mantém as datas-base",()=>{
