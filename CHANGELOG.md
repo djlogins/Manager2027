@@ -1,4 +1,13 @@
-## [0.122.0] — 2026-12-26 — Etapa 38: Copa Norte 2027
+## [0.123.0] — 2026-12-26 — Etapa 38: Copa Verde 2027
+
+- Motor da decisão geral em ida e volta entre os campeões da Copa Norte e da Copa Centro-Oeste, integrado à simulação autônoma, ao calendário global e à agenda pessoal.
+- Final liberada automaticamente somente após a conclusão dos dois campeonatos regionais.
+- Desempate por pontos ganhos nos dois jogos, saldo de gols e pênaltis na partida de volta.
+- Copa Verde disponibilizada no catálogo e na linha do tempo; a seleção de carreira continua vinculada aos campeões regionais, sem inventar clubes participantes.
+- Datas projetadas de 3 e 7 de junho de 2027, usando a edição 2026 como referência até publicação do REC e da tabela oficiais de 2027.
+- Testes específicos da progressão regional para a decisão geral; versão 0.123.0 e cache offline v216.
+
+## [0.122.0] — 2026-12-26 — Etapa 37: Copa Norte 2027
 
 - Integração dos 12 participantes reportados para 2027: Rio Branco-AC, Santa Cruz-AC, Santos-AP, Amazonas, Nacional-AM, Águia de Marabá, Paysandu, Remo, Guaporé, Rondoniense, Baré e GAS.
 - Motor jogável com dois grupos de seis, cinco rodadas, 30 partidas na fase de grupos, duas quartas em jogo único e final regional em ida e volta (34 partidas no total).
