@@ -120,6 +120,21 @@ export const competitionRules = Object.freeze({
     nationalPlaces: { champion: ["brasileirao-serie-d-2028","copa-do-brasil-2028","copa-regional-2028"], runnerUp: "copa-do-brasil-2028" },
     calendar: { startDate: "2027-01-12", endDate: "2027-03-27", firstPhaseLastRoundSimultaneous: true }
   }
+,
+  "catarinense-2027": {
+    source: "FCF — REC do Catarinense Fort Atacadista Série A 2027, homologado em 10/12/2026; tabela detalhada publicada em 24/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHeadPoints","redCards","yellowCards","draw"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 1, higherSeedHome: true, penaltiesOnDraw: true },
+    thirdPlace: { legs: 2, higherCampaignHomeSecondLeg: true, tiebreakers: ["points","aggregateGoalDifference","penalties"], copaDoBrasil2028Place: 3 },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, tiebreakers: ["points","aggregateGoalDifference","penalties"] },
+    relegation: { places: 2, destination: "catarinense-serie-b-2028" },
+    nationalQualification: {
+      copaDoBrasil: { places: 3, ranking: ["champion","runnerUp","thirdPlace"], season: 2028 },
+      serieD: { places: 2, excludeNationalSeries: ["A","B","C"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-07", firstPhaseLastRound: "2027-02-17", knockoutWindows: [["2027-02-20","2027-02-21"],["2027-02-24","2027-02-25"],["2027-03-06","2027-03-07"]] }
+  }
 });
  
 export function getCompetitionRules(competitionId) {
