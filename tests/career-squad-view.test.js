@@ -39,7 +39,7 @@ test("versão do pacote, interface e cache do aplicativo estão sincronizados", 
   assert.equal(pkg.version, "0.119.0");
   assert.ok(html.includes(pkg.version));
   assert.ok(app.includes(pkg.version));
-  assert.match(sw, /CACHE_NAME.*v209/);
+  assert.match(sw, /CACHE_NAME.*v212/);
   assert.match(sw, /squad-view\.js/);
   assert.match(sw, /brazilian-state-competitions\.js/);
 });
