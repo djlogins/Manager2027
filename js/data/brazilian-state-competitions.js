@@ -2,7 +2,7 @@
 // Cadastro nominal planejado: participantes, regulamentos e tabelas só serão preenchidos após confirmação das federações.
 export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "acreano-2027", name: "Campeonato Acreano Série A 2027", state: "AC", federation: "FFAC", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano Série A 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "baiano-2027", name: "Campeonato Baiano Série A 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "available" }),
@@ -70,4 +70,16 @@ export const acreano2027Clubs = Object.freeze([
   { id: "adesg", name: "Adesg", state: "AC", city: "Senador Guiomard" },
   { id: "atletico-acreano", name: "Atlético Acreano", state: "AC", city: "Rio Branco" },
   { id: "placido-de-castro", name: "Plácido de Castro", state: "AC", city: "Plácido de Castro" }
+]);
+
+// Participantes confirmados do Campeonato Alagoano Série A 2027 conforme a tabela detalhada da FAF de 18/12/2026.
+export const alagoano2027Clubs = Object.freeze([
+  { id: "asa", name: "ASA", state: "AL", city: "Arapiraca" },
+  { id: "csa", name: "CSA", state: "AL", city: "Maceió" },
+  { id: "crb", name: "CRB", state: "AL", city: "Maceió" },
+  { id: "cruzeiro-al", name: "Cruzeiro-AL", state: "AL", city: "Arapiraca" },
+  { id: "coruripe", name: "Coruripe", state: "AL", city: "Coruripe" },
+  { id: "murici", name: "Murici", state: "AL", city: "Murici" },
+  { id: "penedense", name: "Penedense", state: "AL", city: "Penedo" },
+  { id: "sporting-al", name: "Sporting FC", state: "AL", city: "São Miguel dos Campos" }
 ]);
