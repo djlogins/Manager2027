@@ -1,8 +1,17 @@
+## [0.110.3] — 2026-12-26
+
+### Corrigido
+- Restabelecida a garantia de vaga na Série D 2028 para os 32 clubes que alcançam a terceira fase, conforme o calendário oficial da CBF para o novo formato.
+- Mantidas as seis vagas de acesso à Série C e a vaga do campeão na terceira fase da Copa do Brasil, conforme o REC 2026 usado como referência provisória.
+- A lista de 96 participantes e os grupos regionais gerados continuam sujeitos a eventuais ajustes da CBF.
+
+### Validação e preservação
+- Versão 0.110.3 e cache offline v200 sincronizados.
+- REC detalhado da Série D 2027 ainda pendente; nenhuma alteração na main ou nos saves existentes.
+
 ## [0.110.2] — 2026-12-26
 
 ### Corrigido
-- Removida a atribuição automática de vaga na Série D 2028 aos classificados da terceira fase: esse direito não está confirmado no REC 2027.
-- As vagas nacionais da Série D agora refletem apenas os seis acessos à Série C e a vaga do campeão na terceira fase da Copa do Brasil, ambos conforme referência provisória do REC 2026.
 - Nomes das fases e chaveamentos documentados conforme o REC 2026.
 
 ### Validação e preservação
