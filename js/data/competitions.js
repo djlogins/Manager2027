@@ -78,6 +78,20 @@ export const competitions = Object.freeze([
     officialSource: "FPF — REC e tabela oficial do Paulistão Série A1 2027"
   },
   {
+    id: "baiano-2027", name: "Campeonato Baiano Série A", shortName: "Baianão",
+    season: 2027, federation: "FBF", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-09", endDate: "2027-03-07",
+    format: {
+      firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
+      qualified: 4, relegated: 2,
+      semiFinals: "Jogo único: 1º x 4º e 2º x 3º, mando dos dois melhores da primeira fase.",
+      final: "Jogo único, mando do clube com melhor campanha somando primeira fase e semifinal; empate decidido nos pênaltis."
+    },
+    rulesStatus: "official-rec-and-updated-fixture-table-published",
+    calendarPolicy: "Tabela da FBF atualizada em 20/12/2026; datas detalhadas nas rodadas 1 a 4 e janelas oficiais nas rodadas 5 a 9.",
+    officialSource: "FBF — Regulamento do Baianão 2027 e tabela atualizada em 20/12/2026"
+  },
+  {
     id: "amapaense-2027",
     name: "Campeonato Amapaense Série A",
     shortName: "Amapazão",
