@@ -202,6 +202,22 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela detalhada oficial da FCF para os 45 jogos da primeira fase. Datas, horários e estádios das fases finais ainda não publicados; janelas geradas pelo Manager2027 respeitam o encerramento previsto para 07/03/2027.",
     officialSource: "FCF — Regulamento Específico homologado em 10/12/2026 e tabela detalhada publicada em 24/11/2026"
   }
+
+  {
+    id: "cearense-2027", name: "Campeonato Cearense Série A", shortName: "Cearense Zenir",
+    season: 2027, federation: "FCF", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-03", endDate: "2027-03-07",
+    format: {
+      firstPhase: "Grupo único em turno único; dez clubes, nove rodadas e 45 partidas.",
+      qualified: 4, relegated: 2,
+      semiFinals: "Jogo único: 1º x 4º e 2º x 3º, com mando dos dois melhores; empate decidido nos pênaltis.",
+      thirdPlace: "Partida única entre os derrotados das semifinais, com mando do clube de melhor campanha acumulada; empate decidido nos pênaltis.",
+      final: "Ida e volta; o clube de melhor campanha acumulada faz a partida de volta em casa. Empate no agregado decidido nos pênaltis."
+    },
+    rulesStatus: "official-regulation-and-detailed-first-phase-fixtures-published",
+    calendarPolicy: "Tabela detalhada publicada pela FCF em 16/12/2026, com a alteração oficial de Icasa x Maranguape para 03/01. Datas oficiais das semifinais, terceiro lugar e final preservadas; horários e estádios das fases finais não informados na tabela consultada.",
+    officialSource: "FCF — Regulamento Específico do Cearense Série A 2027, Tabela Detalhada e IMT 01CSA/27"
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
