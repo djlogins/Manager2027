@@ -50,3 +50,15 @@ test("escudos do Baianão usam o componente central apenas quando há arquivo lo
     assert.match(html, /role="img"/);
   }
 });
+
+test("Barezão reutiliza os quatro escudos locais existentes e mantém fallback nos demais", () => {
+  for (const id of ["amazonas","nacional-am","manauara","manaus"]) {
+    const html = renderClubCrest(id, { className: "match-prep-club-crest" });
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.ok(html.includes('assets/crests/' + id + '.svg'));
+  }
+  for (const id of ["princesa-solimoes","rpe-parintins","itacoatiara","fast-clube"]) {
+    const html = renderClubCrest(id);
+    assert.match(html, /role="img"/);
+  }
+});
