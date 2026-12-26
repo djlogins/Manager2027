@@ -293,6 +293,20 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela oficial da FMF com datas, horários, mandos e estádios das seis rodadas. Mata-mata usa as datas-base do REC; horários e estádios ainda não publicados.",
     officialSource: "FMF — REC Campeonato Mineiro SICOOB 2027 e tabela detalhada; Notas Oficiais 297/2026, 298/2026 e 299/2026."
   },
+  {
+    id: "paraibano-2027", name: "Campeonato Paraibano", shortName: "Paraibano",
+    season: 2027, federation: "FPF-PB", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-16", endDate: "2027-03-28",
+    format: {
+      firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
+      semiFinals: "Os quatro primeiros avançam: 1º x 4º e 2º x 3º, em ida e volta; o clube de melhor campanha decide em casa.",
+      final: "Partida única na casa do finalista de melhor campanha; empate decidido nos pênaltis.",
+      relegation: "Os dois últimos colocados são rebaixados para a Segunda Divisão de 2028."
+    },
+    rulesStatus: "official-format-and-basic-fixtures-published-2026-11-23; detailed-dates-pending",
+    calendarPolicy: "Tabela básica oficial preserva todos os confrontos e mandos. O início está previsto para 16/01/2027; datas individuais da primeira fase e do mata-mata são janelas geradas até a publicação da tabela detalhada.",
+    officialSource: "FPF-PB — Conselho Técnico e tabela básica divulgada em 23/11/2026."
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
