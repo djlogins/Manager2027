@@ -1,7 +1,7 @@
 // Primeiras divisões dos 26 estados e do Distrito Federal para a temporada 2027.
 // Cadastro nominal planejado: participantes, regulamentos e tabelas só serão preenchidos após confirmação das federações.
 export const brazilianStateChampionships = Object.freeze([
-  Object.freeze({ id: "acreano-2027", name: "Campeonato Acreano 2027", state: "AC", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "acreano-2027", name: "Campeonato Acreano Série A 2027", state: "AC", federation: "FFAC", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
@@ -57,4 +57,17 @@ export const amazonense2027Clubs = Object.freeze([
   { id: "rpe-parintins", name: "RPE Parintins", state: "AM", city: "Rio Preto da Eva" },
   { id: "itacoatiara", name: "Itacoatiara", state: "AM", city: "Itacoatiara" },
   { id: "fast-clube", name: "Fast Clube", state: "AM", city: "Manaus" }
+]);
+
+
+// Participantes confirmados do Acreanão Série A 2027 pela FFAC.
+export const acreano2027Clubs = Object.freeze([
+  { id: "santa-cruz-ac", name: "Santa Cruz-AC", state: "AC", city: "Rio Branco" },
+  { id: "rio-branco-ac", name: "Rio Branco-AC", state: "AC", city: "Rio Branco" },
+  { id: "galvez", name: "Galvez", state: "AC", city: "Rio Branco" },
+  { id: "humaita", name: "Humaitá", state: "AC", city: "Porto Acre" },
+  { id: "independencia-ac", name: "Independência", state: "AC", city: "Rio Branco" },
+  { id: "adesg", name: "Adesg", state: "AC", city: "Senador Guiomard" },
+  { id: "atletico-acreano", name: "Atlético Acreano", state: "AC", city: "Rio Branco" },
+  { id: "placido-de-castro", name: "Plácido de Castro", state: "AC", city: "Plácido de Castro" }
 ]);
