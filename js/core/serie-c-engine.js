@@ -98,7 +98,7 @@ export function createSerieCSeasonEngine({ seasonYear = 2027, savedResults = [] 
   const firstFixtures = firstPhaseFixtures(seasonYear);
   const matchEngine = createMatchEngine(savedResults);
   const resultsById = () => new Map(matchEngine.getResults().map(result => [result.matchId, result]));
-  const firstComplete = () => firstFixtures.every(match => resultsById().has(match.id));
+  const firstComplete = () => { const results = resultsById(); return firstFixtures.every(match => results.has(match.id)); };
   const firstStandings = () => table(brasileiraoSerieC2027Clubs.map(club => club.id), firstFixtures, resultsById());
   const groups = () => {
     if (!firstComplete()) return [];
@@ -135,10 +135,13 @@ export function createSerieCSeasonEngine({ seasonYear = 2027, savedResults = [] 
     ];
   };
   const allFixtures = () => [...firstFixtures, ...quadrangularFixtures(), ...finalFixtures()];
-  const getFixtures = () => allFixtures().map(match => {
-    const result = resultsById().get(match.id);
-    return result ? { ...match, ...clone(result), status: "played" } : { ...match };
-  });
+  const getFixtures = () => {
+    const results = resultsById();
+    return allFixtures().map(match => {
+      const result = results.get(match.id);
+      return result ? { ...match, ...clone(result), status: "played" } : { ...match };
+    });
+  };
   const finalOutcome = (matches, results) => {
     if (matches.length !== 2 || !matches.every(match => results.has(match.id))) return null;
     const [first, second] = matches;
