@@ -11,8 +11,9 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national competitions catalog", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 169);
+  assert.equal(clubs.length, 174);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
+  assert.equal(getClubsForCompetition("baiano-2027").length, 10);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
@@ -76,6 +77,21 @@ test("Série B compartilha clubes já cadastrados sem duplicar IDs", () => {
   assert.equal(getClubById("botafogo-sp")?.competitionIds.includes("brasileirao-serie-b-2027"), true);
   assert.equal(getClubById("internacional")?.state, "RS");
   assert.equal(getClubById("inter-de-limeira")?.state, "SP");
+});
+
+test("Baianão 2027 usa dez clubes distintos e escudos locais somente para arquivos confirmados", async () => {
+  const baiano = getClubsForCompetition("baiano-2027");
+  assert.equal(baiano.length, 10);
+  assert.equal(new Set(baiano.map(club => club.id)).size, 10);
+  assert.equal(baiano.filter(club => club.crest).length, 6);
+  for (const club of baiano.filter(item => item.crest)) {
+    const svg = await readFile(join(crestRoot, club.crest.split("/").pop()), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+  assert.equal(getClubById("feira-forte")?.name, "Feira Forte Club");
+  assert.equal(getClubById("jacuipense")?.competitionIds.includes("baiano-2027"), true);
+  assert.equal(getClubById("bahia")?.competitionIds.includes("baiano-2027"), true);
 });
 
 test("club lookup returns null for unknown ids and known clubs for valid ids", () => {
