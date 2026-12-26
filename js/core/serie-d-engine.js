@@ -240,6 +240,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
   const getProgress=()=>{
     const r=resultsById(),first=firstFixtures(),f2=phase2(),f3=phase3(),f4=phase4(),qf=quarterfinals(),parallel=parallelPhases(),final=finalPhase();
     const firstDone=first.every(match=>r.has(match.id)),secondDone=phaseComplete(f2,r),thirdDone=phaseComplete(f3,r),fourthDone=phaseComplete(f4,r),qfDone=phaseComplete(qf,r);
+    const qualifiedFor2028D=secondDone?[...new Set(f3.flatMap(match=>[match.home,match.away]))]:[];
     const playoffDone=phaseComplete(parallel.playoff,r),semiDone=phaseComplete(parallel.semifinal,r),finalDone=phaseComplete(final,r);
     const qfWinners=qfDone?["E01","E02","E03","E04"].map(id=>tieOutcome(id,qf,r).winner):[];
     const directPromoted=qfWinners;
