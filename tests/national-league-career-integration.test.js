@@ -13,6 +13,9 @@ test("Brasileirão Série A está disponível com os 20 participantes no catálo
   const clubs = getClubsForCompetition("brasileirao-serie-a-2027");
   assert.equal(clubs.length, 20);
   assert.equal(new Set(clubs.map(club => club.id)).size, 20);
+  for (const club of clubs) {
+    assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-a-2027", clubId: club.id }), true, `${club.name} deve estar disponível para seleção`);
+  }
 });
 
 test("Série A integra o motor de temporada e atualiza classificação com resultados", () => {
@@ -62,60 +65,22 @@ test("Série B aparece como opção de carreira e aceita seus clubes", () => {
 test("simulação global processa partidas da Série A sem simular a partida do treinador", () => {
   const engine = createSeasonEngine("brasileirao-serie-a-2027");
   const date = engine.getFixtures()[0].date;
-  const career = {
-    id: "career-brasileirao-global",
-    clubId: "fluminense",
-    competitionId: "brasileirao-serie-a-2027",
-    currentDate: date,
-    matchResults: []
-  };
-  const result = simulateGlobalFootball(career, {
-    fromDate: date,
-    toDate: date,
-    competitionIds: ["brasileirao-serie-a-2027"],
-    getPlayers: () => [],
-    getTeamStrength: () => 70
-  });
+  const career = { id: "career-brasileirao-global", clubId: "fluminense", competitionId: "brasileirao-serie-a-2027", currentDate: date, matchResults: [] };
+  const result = simulateGlobalFootball(career, { fromDate: date, toDate: date, competitionIds: ["brasileirao-serie-a-2027"], getPlayers: () => [], getTeamStrength: () => 70 });
   assert.equal(result.ok, true);
   assert.equal(result.summary.simulatedMatches, 9);
   assert.equal(result.career.globalFootballState.competitions["brasileirao-serie-a-2027"].results.length, 9);
   assert.equal(result.career.globalFootballState.seasons["2027"].competitions["brasileirao-serie-a-2027"].standings[0].rows.length, 20);
 });
 
-test("carreira permite escolher clube com elenco cadastrado e mantém os demais na IA", () => {
-  const options = getPlayableCompetitionsForCountry("brazil");
-  assert.ok(options.some(item => item.id === "brasileirao-serie-a-2027"));
-  assert.equal(isValidCareerSelection({
-    continentId: "south-america",
-    countryId: "brazil",
-    competitionId: "brasileirao-serie-a-2027",
-    clubId: "vasco"
-  }), true);
-  assert.equal(isValidCareerSelection({
-    continentId: "south-america",
-    countryId: "brazil",
-    competitionId: "brasileirao-serie-a-2027",
-    clubId: "atletico-mg"
-  }), false);
-});
-
 test("estatísticas e artilharia são agregadas a partir dos lances simulados", () => {
   const engine = createSeasonEngine("brasileirao-serie-a-2027");
   const match = engine.getFixtures()[0];
-  engine.recordMatchResult(match.id, {
-    homeGoals: 2,
-    awayGoals: 1,
-    homeYellowCards: 2,
-    awayYellowCards: 1,
-    simulation: {
-      events: [
-        { type: "goal", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
-        { type: "goal", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
-        { type: "goal", playerId: "player-b", playerName: "Atacante B", teamId: match.away, teamName: "Visitante" }
-      ],
-      stats: { homeShots: 10, awayShots: 8, homeShotsOnTarget: 5, awayShotsOnTarget: 3, homeCorners: 4, awayCorners: 2 }
-    }
-  });
+  engine.recordMatchResult(match.id, { homeGoals: 2, awayGoals: 1, homeYellowCards: 2, awayYellowCards: 1, simulation: { events: [
+    { type: "goal", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
+    { type: "goal", playerId: "player-a", playerName: "Atacante A", teamId: match.home, teamName: "Mandante" },
+    { type: "goal", playerId: "player-b", playerName: "Atacante B", teamId: match.away, teamName: "Visitante" }
+  ], stats: { homeShots: 10, awayShots: 8, homeShotsOnTarget: 5, awayShotsOnTarget: 3, homeCorners: 4, awayCorners: 2 } } });
   assert.equal(engine.getTopScorers(10)[0].playerId, "player-a");
   assert.equal(engine.getTopScorers(10)[0].goals, 2);
   assert.equal(engine.getStatistics().matchesPlayed, 1);
