@@ -81,5 +81,5 @@ export const alagoano2027Clubs = Object.freeze([
   { id: "coruripe", name: "Coruripe", state: "AL", city: "Coruripe" },
   { id: "murici", name: "Murici", state: "AL", city: "Murici" },
   { id: "penedense", name: "Penedense", state: "AL", city: "Penedo" },
-  { id: "sporting-al", name: "Sporting FC", state: "AL", city: "São Miguel dos Campos" }
+  { id: "sporting-al", name: "Sporting FC", state: "AL", city: "Teotônio Vilela" }
 ]);
