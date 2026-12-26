@@ -134,9 +134,23 @@ export const competitionRules = Object.freeze({
       serieD: { places: 2, excludeNationalSeries: ["A","B","C"], season: 2028 }
     },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-07", firstPhaseLastRound: "2027-02-17", knockoutWindows: [["2027-02-20","2027-02-21"],["2027-02-24","2027-02-25"],["2027-03-06","2027-03-07"]] }
+  },
+  "cearense-2027": {
+    source: "FCF — Regulamento Específico do Cearense Série A 2027, Tabela Detalhada publicada em 16/12/2026 e IMT 01CSA/27 de 07/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2, homeMatches: { topFiveFcfRanking: 5, remainingFive: 4 } },
+    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","headToHead","draw"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 1, higherSeedHome: true, penaltiesOnDraw: true },
+    thirdPlace: { legs: 1, higherCampaignHome: true, penaltiesOnDraw: true },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    relegation: { places: 2, destination: "cearense-serie-b-2028" },
+    nationalQualification: {
+      copaDoBrasil: { places: 3, ranking: ["champion","runnerUp","thirdPlace"], season: 2028, conditionalFourth: "Taça Fares Lopes 2027; se não realizada ou sem quórum CBF, 4º colocado do Cearense" },
+      serieD: { places: 3, ranking: "melhores classificados elegíveis", excludeNationalSeries: ["A","B","C","D"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-03", endDate: "2027-03-07", firstPhaseLastRound: "2027-02-14", knockoutDates: ["2027-02-21","2027-02-28","2027-03-07"] }
   }
 });
- 
+
 export function getCompetitionRules(competitionId) {
   return competitionRules[competitionId] ?? null;
 }
