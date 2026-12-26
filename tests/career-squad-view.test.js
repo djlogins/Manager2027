@@ -36,10 +36,10 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 });
 
 test("versão do pacote, interface e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.107.0");
+  assert.equal(pkg.version, "0.107.1");
   assert.ok(html.includes(pkg.version));
   assert.ok(app.includes(pkg.version));
-  assert.match(sw, /CACHE_NAME.*v192/);
+  assert.match(sw, /CACHE_NAME.*v193/);
   assert.match(sw, /squad-view\.js/);
   assert.match(sw, /brazilian-state-competitions\.js/);
 });
