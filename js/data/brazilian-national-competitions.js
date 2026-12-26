@@ -68,8 +68,8 @@ export const brazilianNationalCompetitions = Object.freeze([
     endDate: "2027-10-31",
     format: "single-round-robin-24; two-groups-of-four; final",
     firstPhase: { clubs: 24, rounds: 23, matches: 276, qualifiers: 8, relegated: 2 },
-    secondPhase: { groups: 2, clubsPerGroup: 4, legs: 2, matchesPerGroup: 6, promotionPerGroup: 2 },
-    final: { format: "two-legs", date: "2027-10-31" },
+    secondPhase: { groups: 2, clubsPerGroup: 4, legs: 2, matchesPerGroup: 12, matchesPerClub: 6, promotionPerGroup: 2 },
+    final: { format: "pending-rec-2027" },
     scheduleStatus: "24-participants-and-season-window-confirmed; detailed-fixture-pending",
     officialSource: "CBF — comunicado de expansão da Série C e calendário nacional 2027"
   }),
