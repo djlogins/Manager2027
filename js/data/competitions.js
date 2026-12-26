@@ -78,6 +78,21 @@ export const competitions = Object.freeze([
     officialSource: "FPF — REC e tabela oficial do Paulistão Série A1 2027"
   },
   {
+    id: "amazonense-2027", name: "Campeonato Amazonense Série A", shortName: "Barezão",
+    season: 2027, federation: "FAF", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-21",
+    format: {
+      firstPhase: "Oito clubes em turno único, sete rodadas e 28 partidas.",
+      directSemiFinalists: 2, playoffs: "3º x 6º e 4º x 5º, em ida e volta; melhor campanha avança em caso de empate no agregado.",
+      semiFinals: "Vencedor de 4º x 5º enfrenta o 1º; vencedor de 3º x 6º enfrenta o 2º, em ida e volta, sem vantagem.",
+      final: "Jogo único em campo neutro; empate decidido nos pênaltis.",
+      relegated: 1, maintained: "7º colocado permanece na Série A; 8º é rebaixado."
+    },
+    rulesStatus: "official-format-and-detailed-fixtures-published",
+    calendarPolicy: "Tabela detalhada da FAF: rodadas 1 a 7, playoffs, semifinais e final com datas-base oficiais; horários da 7ª rodada e mata-mata ainda pendentes em parte.",
+    officialSource: "FAF — Conselho Técnico e tabela detalhada do Barezão Sicredi 2027, novembro de 2026"
+  },
+  {
     id: "baiano-2027", name: "Campeonato Baiano Série A", shortName: "Baianão",
     season: 2027, federation: "FBF", tier: "Série A", participantCount: 10,
     startDate: "2027-01-09", endDate: "2027-03-07",
