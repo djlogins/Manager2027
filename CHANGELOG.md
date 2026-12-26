@@ -1,3 +1,15 @@
+## [0.117.0] — 2026-12-26
+
+### Adicionado
+- Campeonato Catarinense Série A 2027 integrado com os dez participantes oficiais e 45 jogos da primeira fase em turno único.
+- Semifinais em jogo único; disputa do terceiro lugar e final em ida e volta, conforme o REC homologado pela FCF.
+- Regras de classificação, desempate, rebaixamento e vagas nacionais de 2028 registradas.
+- Tabela detalhada da FCF preservada com datas, horários e estádios da primeira fase; fases finais usam janelas identificadas como geradas até divulgação da tabela oficial.
+- Clubes catarinenses existentes foram compartilhados sem duplicar IDs; apenas Concórdia e Hercílio Luz foram acrescentados ao catálogo. Escudos sem arquivo local confiável permanecem genéricos.
+
+### Processo
+- Versão 0.117.0 e cache offline v209; Etapa 33 desenvolvida na mesma branch e PR #28, sem merge na main.
+
 ## [0.116.0] — 2026-12-26
 
 ### Adicionado
