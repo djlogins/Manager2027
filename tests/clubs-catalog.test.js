@@ -11,13 +11,14 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national competitions catalog", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 192);
+  assert.equal(clubs.length, 201);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("baiano-2027").length, 10);
   assert.equal(getClubsForCompetition("amazonense-2027").length, 8);
   assert.equal(getClubsForCompetition("acreano-2027").length, 8);
   assert.equal(getClubsForCompetition("alagoano-2027").length, 8);
   assert.equal(getClubsForCompetition("brasiliense-2027").length, 10);
+  assert.equal(getClubsForCompetition("capixaba-2027").length, 10);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
