@@ -93,11 +93,19 @@ test("estatísticas e artilharia são agregadas a partir dos lances simulados", 
 
 test("Série C 2027 tem 24 participantes confirmados, sem duplicidade, no catálogo nacional e de clubes", () => {
   const competition = getBrazilianNationalCompetition("brasileirao-serie-c-2027");
-  assert.equal(competition.status, "planned");
+  assert.equal(competition.status, "available");
   assert.equal(competition.participantCount, 24);
   assert.equal(brasileiraoSerieC2027Clubs.length, 24);
   assert.equal(new Set(brasileiraoSerieC2027Clubs.map(club => club.id)).size, 24);
   const catalog = getClubsForCompetition("brasileirao-serie-c-2027");
   assert.equal(catalog.length, 24);
   assert.deepEqual(new Set(catalog.map(club => club.id)), new Set(brasileiraoSerieC2027Clubs.map(club => club.id)));
+});
+
+test("Série C está disponível para carreira com todos os 24 participantes selecionáveis", () => {
+  const options = getPlayableCompetitionsForCountry("brazil");
+  assert.ok(options.some(item => item.id === "brasileirao-serie-c-2027"));
+  for (const club of brasileiraoSerieC2027Clubs) {
+    assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-c-2027", clubId: club.id }), true, club.name + " deve estar disponível para seleção");
+  }
 });
