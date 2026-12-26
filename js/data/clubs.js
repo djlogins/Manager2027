@@ -226,6 +226,11 @@ export const clubs = Object.freeze([
   { id: "democrata-sl", name: "Democrata-SL", state: "MG", competitionIds: ["mineiro-2027"] },
   { id: "minas-do-sul", name: "Minas do Sul", state: "MG", competitionIds: ["mineiro-2027"] },
   { id: "villa-nova", name: "Villa Nova", state: "MG", competitionIds: ["mineiro-2027"] },
+  { id: "atletico-pb", name: "Atlético-PB", state: "PB", competitionIds: ["paraibano-2027"] },
+  { id: "atletico-santa-rita", name: "Atlético Santa Rita", state: "PB", competitionIds: ["paraibano-2027"] },
+  { id: "cruzeiro-pb", name: "Cruzeiro-PB", state: "PB", competitionIds: ["paraibano-2027"] },
+  { id: "esporte-de-patos", name: "Esporte de Patos", state: "PB", competitionIds: ["paraibano-2027"] },
+  { id: "nacional-de-patos", name: "Nacional de Patos", state: "PB", competitionIds: ["paraibano-2027"] },
 ]);
 
 export function getClubsForCompetition(competitionId) {
