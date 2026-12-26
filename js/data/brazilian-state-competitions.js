@@ -7,7 +7,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "baiano-2027", name: "Campeonato Baiano Série A 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "cearense-2027", name: "Cearense 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
@@ -82,4 +82,18 @@ export const alagoano2027Clubs = Object.freeze([
   { id: "murici", name: "Murici", state: "AL", city: "Murici" },
   { id: "penedense", name: "Penedense", state: "AL", city: "Penedo" },
   { id: "sporting-al", name: "Sporting FC", state: "AL", city: "Teotônio Vilela" }
+]);
+
+// Participantes confirmados do Candangão Série A 2027 conforme a FFDF.
+export const brasiliense2027Clubs = Object.freeze([
+  { id: "brasiliense", name: "Brasiliense", state: "DF", city: "Taguatinga" },
+  { id: "canaa-df", name: "Canaã", state: "DF", city: "Ceilândia" },
+  { id: "capital-df", name: "Capital-DF", state: "DF", city: "Brasília" },
+  { id: "ceilandia", name: "Ceilândia", state: "DF", city: "Ceilândia" },
+  { id: "gama", name: "Gama", state: "DF", city: "Gama" },
+  { id: "paranoa-df", name: "Paranoá", state: "DF", city: "Paranoá" },
+  { id: "real-brasilia", name: "Real Brasília", state: "DF", city: "Brasília" },
+  { id: "samambaia-df", name: "Samambaia", state: "DF", city: "Samambaia" },
+  { id: "sobradinho", name: "Sobradinho", state: "DF", city: "Sobradinho" },
+  { id: "taguatinga-df", name: "Taguatinga", state: "DF", city: "Taguatinga" }
 ]);
