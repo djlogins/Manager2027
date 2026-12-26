@@ -53,8 +53,8 @@ test("campeão geral é definido por pontos, saldo e pênaltis", () => {
   const engine = createSeasonEngine("copa-verde-2027", allResults);
   const [first, second] = engine.getFixtures();
   assert.equal(engine.recordMatchResult(first.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
-  assert.equal(engine.recordMatchResult(second.id, { homeGoals: 0, awayGoals: 1 }).reason, "tied-points-and-goal-difference-require-penalties");
-  assert.equal(engine.recordMatchResult(second.id, { homeGoals: 0, awayGoals: 1, homePenalties: 4, awayPenalties: 3 }).ok, true);
+  assert.equal(engine.recordMatchResult(second.id, { homeGoals: 1, awayGoals: 0 }).reason, "tied-points-and-goal-difference-require-penalties");
+  assert.equal(engine.recordMatchResult(second.id, { homeGoals: 1, awayGoals: 0, homePenalties: 3, awayPenalties: 4 }).ok, true);
   assert.equal(engine.getProgress().competitionComplete, true);
   assert.equal(engine.getProgress().finalRanking.length, 2);
   assert.equal(engine.getProgress().champion, first.home);
