@@ -1,4 +1,4 @@
-## [0.122.0] — 2026-12-26 — Etapa 37: Copa Norte 2027
+## [0.122.0] — 2026-12-26 — Etapa 38: Copa Norte 2027
 
 - Integração dos 12 participantes reportados para 2027: Rio Branco-AC, Santa Cruz-AC, Santos-AP, Amazonas, Nacional-AM, Águia de Marabá, Paysandu, Remo, Guaporé, Rondoniense, Baré e GAS.
 - Motor jogável com dois grupos de seis, cinco rodadas, 30 partidas na fase de grupos, duas quartas em jogo único e final regional em ida e volta (34 partidas no total).
