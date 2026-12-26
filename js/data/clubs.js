@@ -222,7 +222,7 @@ export const clubs = Object.freeze([
   { id: "hercilio-luz", name: "Hercílio Luz", state: "SC", competitionIds: ["catarinense-2027"] },
   { id: "icasa", name: "Icasa", state: "CE", competitionIds: ["cearense-2027"] },
   { id: "itapipoca", name: "Itapipoca", state: "CE", competitionIds: ["cearense-2027"] },
-  { id: "maranguape", name: "Maranguape", state: "CE", competitionIds: ["cearense-2027"] }
+  { id: "maranguape", name: "Maranguape", state: "CE", competitionIds: ["cearense-2027"] },
   { id: "democrata-sl", name: "Democrata-SL", state: "MG", competitionIds: ["mineiro-2027"] },
   { id: "minas-do-sul", name: "Minas do Sul", state: "MG", competitionIds: ["mineiro-2027"] },
   { id: "villa-nova", name: "Villa Nova", state: "MG", competitionIds: ["mineiro-2027"] },
