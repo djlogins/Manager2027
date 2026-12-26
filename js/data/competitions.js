@@ -201,8 +201,7 @@ export const competitions = Object.freeze([
     rulesStatus: "official-regulation-and-detailed-first-phase-fixtures-published",
     calendarPolicy: "Tabela detalhada oficial da FCF para os 45 jogos da primeira fase. Datas, horários e estádios das fases finais ainda não publicados; janelas geradas pelo Manager2027 respeitam o encerramento previsto para 07/03/2027.",
     officialSource: "FCF — Regulamento Específico homologado em 10/12/2026 e tabela detalhada publicada em 24/11/2026"
-  }
-
+  },
   {
     id: "cearense-2027", name: "Campeonato Cearense Série A", shortName: "Cearense Zenir",
     season: 2027, federation: "FCF", tier: "Série A", participantCount: 10,
