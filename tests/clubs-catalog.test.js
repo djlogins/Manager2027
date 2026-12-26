@@ -13,7 +13,8 @@ test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national comp
   assert.equal(clubs.length, 84);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
-  assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);\n  assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
+  assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
+  assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
