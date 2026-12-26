@@ -49,6 +49,22 @@ export const competitionRules = Object.freeze({
       copaNorte: { champion: true, season: 2028 }
     }
   },
+  "amazonense-2027": {
+    source: "FAF — Barezão Sicredi 2027; Conselho Técnico de 10/11/2026 e tabela detalhada publicada em 25/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, directSemiFinalists: 2, playoffPlaces: [3,6], preservedPlace: 7, relegated: 1 },
+    playoffs: { pairings: "3º x 6º; 4º x 5º", legs: 2, higherSeedAdvantageOnAggregateTie: true },
+    semiFinals: { pairings: "1º x vencedor de 4º x 5º; 2º x vencedor de 3º x 6º", legs: 2, higherSeedAdvantage: false, penaltiesOnAggregateTie: true },
+    final: { legs: 1, neutralVenue: "Arena da Amazônia", penaltiesOnDraw: true, dateWindow: ["2027-03-20","2027-03-21"] },
+    relegation: { places: 1, destination: "amazonense-serie-b-2028" },
+    calendar: {
+      startDate: "2027-01-09", endDate: "2027-03-21",
+      roundDates: ["2027-01-09/2027-01-10","2027-01-13/2027-01-14","2027-01-16/2027-01-18","2027-01-22/2027-01-24","2027-01-30/2027-01-31","2027-02-12/2027-02-15","2027-02-20"],
+      playoffDates: ["2027-02-27/2027-02-28","2027-03-06/2027-03-07"],
+      semiFinalDates: ["2027-03-10/2027-03-11","2027-03-13/2027-03-14"],
+      finalDates: ["2027-03-20","2027-03-21"]
+    },
+    var: { knockoutPhases: "FAF-funded", firstPhase: "club-request-and-cost" }
+  },
   "baiano-2027": {
     source: "FBF — Regulamento Baianão Série A 2027 e tabela atualizada em 20/12/2026",
     firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
