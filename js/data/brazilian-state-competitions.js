@@ -8,7 +8,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "baiano-2027", name: "Campeonato Baiano Série A 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "cearense-2027", name: "Cearense 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
@@ -96,4 +96,18 @@ export const brasiliense2027Clubs = Object.freeze([
   { id: "samambaia-df", name: "Samambaia", state: "DF", city: "Samambaia" },
   { id: "sobradinho", name: "Sobradinho", state: "DF", city: "Sobradinho" },
   { id: "taguatinga-df", name: "Taguatinga", state: "DF", city: "Taguatinga" }
+]);
+
+// Participantes confirmados do Capixabão Série A 2027 conforme a FES.
+export const capixaba2027Clubs = Object.freeze([
+  { id: "desportiva-ferroviaria", name: "Desportiva Ferroviária", state: "ES", city: "Cariacica" },
+  { id: "estrela-do-norte", name: "Estrela do Norte", state: "ES", city: "Cachoeiro de Itapemirim" },
+  { id: "forte-es", name: "Forte FC", state: "ES", city: "Vargem Alta" },
+  { id: "linhares-fc", name: "Linhares FC", state: "ES", city: "Linhares" },
+  { id: "porto-vitoria", name: "Porto Vitória", state: "ES", city: "Vitória" },
+  { id: "real-noroeste", name: "Real Noroeste", state: "ES", city: "Águia Branca" },
+  { id: "rio-branco-es", name: "Rio Branco-ES", state: "ES", city: "Vitória" },
+  { id: "serra-es", name: "Serra", state: "ES", city: "Serra" },
+  { id: "vilavelhense", name: "Vilavelhense", state: "ES", city: "Vila Velha" },
+  { id: "vitoria-es", name: "Vitória-ES", state: "ES", city: "Vitória" }
 ]);
