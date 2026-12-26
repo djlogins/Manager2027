@@ -63,14 +63,27 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
   const csr=cs.length?[twoLegWinner(cs[0],cs[1],map),twoLegWinner(cs[2],cs[3],map)]:[],csd=cs.length===4&&csr.every(Boolean),cw=csd?csr.map(x=>x.winner):[],cl=csd?csr.map(x=>x.loser):[];
   const co=csd?[...cw].sort((a,b)=>compareCampaign(a,b,[...firstQf,...cs],map)):[],cf=csd?pairLegs("goiano-2027-copa-goias-final","copa-goias-final",11,co[1],co[0],seasonYear,["2027-02-28","2027-03-07"]):[],cfr=cf.length===2?twoLegWinner(cf[0],cf[1],map):null;
   let rm=[],rd=false,relegated=[],rs="awaiting-first-phase",rp=null;
-  if(firstDone){const t=table[9],e=table[10],tw=table[11],gap=Math.abs(t.points-e.points);
-   if(gap>6){rd=true;relegated=[e.clubId,tw.clubId];rs="11th-relegated-directly-gap-over-six";}
-   else{const ida=fixture("goiano-2027-relegation-01","relegation",10,e.clubId,t.clubId,"2027-02-14",seasonYear,{dateSource:"manager-generated-window"});rm=[ida];const ir=map.get(ida.id);
+  if(firstDone){
+   const t=table[9],e=table[10],tw=table[11],gap=Math.abs(t.points-e.points),winsGap=Math.abs(t.wins-e.wins);
+   if(gap>6&&winsGap>2){rd=true;relegated=[e.clubId,tw.clubId];rs="11th-relegated-directly-over-points-and-wins";}
+   else{
+    const ida=fixture("goiano-2027-relegation-01","relegation",10,e.clubId,t.clubId,"2027-02-14",seasonYear,{dateSource:"manager-generated-window"});
+    rm=[ida];const ir=map.get(ida.id);
     if(!ir){rs="first-leg-pending";rp={tenth:t.clubId,eleventh:e.clubId,initialPointsGap:gap,initialWinsGap:winsGap};}
-    else{const ta=playoffRow(first,[ida],map,t.clubId),ea=playoffRow(first,[ida],map,e.clubId),after=Math.abs(ta.points-ea.points);
-     if(after>3){rd=true;const winner=comparePlayoffRows(ta,ea)<0?t.clubId:e.clubId,loser=winner===t.clubId?e.clubId:t.clubId;relegated=[loser,tw.clubId];rs="return-leg-cancelled-gap-over-three";}
-     else{const volta=fixture("goiano-2027-relegation-02","relegation",11,t.clubId,e.clubId,"2027-02-21",seasonYear,{dateSource:"manager-generated-window"});rm.push(volta);
-      if(map.has(volta.id)){const tf=playoffRow(first,[ida,volta],map,t.clubId),ef=playoffRow(first,[ida,volta],map,e.clubId),winner=comparePlayoffRows(tf,ef)<0?t.clubId:e.clubId,loser=winner===t.clubId?e.clubId:t.clubId;rd=true;relegated=[loser,tw.clubId];rs="completed";}else rs="return-leg-pending";
+    else{
+     const ta=playoffRow(first,[ida],map,t.clubId),ea=playoffRow(first,[ida],map,e.clubId);
+     const after=Math.abs(ta.points-ea.points),winsAfter=Math.abs(ta.wins-ea.wins);
+     if(after>3&&winsAfter>1){
+      rd=true;const winner=comparePlayoffRows(ta,ea)<0?t.clubId:e.clubId,loser=winner===t.clubId?e.clubId:t.clubId;
+      relegated=[loser,tw.clubId];rs="return-leg-cancelled-over-points-and-wins";
+     }else{
+      const volta=fixture("goiano-2027-relegation-02","relegation",11,t.clubId,e.clubId,"2027-02-21",seasonYear,{dateSource:"manager-generated-window"});
+      rm.push(volta);
+      if(map.has(volta.id)){
+       const tf=playoffRow(first,[ida,volta],map,t.clubId),ef=playoffRow(first,[ida,volta],map,e.clubId);
+       const winner=comparePlayoffRows(tf,ef)<0?t.clubId:e.clubId,loser=winner===t.clubId?e.clubId:t.clubId;
+       rd=true;relegated=[loser,tw.clubId];rs="completed";
+      }else rs="return-leg-pending";
       rp={tenth:t.clubId,eleventh:e.clubId,initialPointsGap:gap,initialWinsGap:winsGap,pointsGapAfterFirstLeg:after,winsGapAfterFirstLeg:winsAfter};
      }
     }
@@ -87,7 +100,7 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
    {id:"final",name:"Final — ida e volta",state:phaseState(final,map,Boolean(fr)),matches:withResults(final,map),note:"Decisão em dois jogos, com mando da volta para o clube de melhor campanha acumulada. Datas previstas pela FGF: 28/02 e 07/03/2027."},
    {id:"copa-goias-semifinal",name:"Copa Goiás — semifinais do Troféu Maguito Vilela",state:phaseState(cs,map,csd),matches:withResults(cs,map),note:"Os quatro eliminados nas quartas disputam a Copa Goiás em ida e volta para definir as posições do 5º ao 8º."},
    {id:"copa-goias-final",name:"Copa Goiás — final do Troféu Maguito Vilela",state:phaseState(cf,map,Boolean(cfr)),matches:withResults(cf,map),note:"Final em ida e volta; vencedor termina em 5º lugar. Datas geradas até publicação do calendário detalhado."},
-   {id:"relegation",name:"Playoff de permanência",state:rd?"completed":phaseState(rm,map,false),matches:withResults(rm,map),note:"12º é rebaixado diretamente. 10º x 11º jogam se a diferença inicial for de até seis pontos; a volta só ocorre se, após a ida, a diferença acumulada for de até três pontos."}
+   {id:"relegation",name:"Playoff de permanência",state:rd?"completed":phaseState(rm,map,false),matches:withResults(rm,map),note:"12º é rebaixado diretamente. 10º x 11º jogam se a diferença inicial for de até seis pontos ou duas vitórias; a volta só ocorre se, após a ida, a diferença acumulada for de até três pontos ou uma vitória."}
   ];
   return{phases,firstPhaseComplete:firstDone,qualified,relegated,champion:fr?.winner??null,runnerUp:fr?.loser??null,thirdPlace:t34[0]??null,fourthPlace:t34[1]??null,copaGoiasChampion:cfr?.winner??null,copaGoiasRunnerUp:cfr?.loser??null,competitionComplete:Boolean(fr&&cfr&&rd),finalRanking:ranking,interiorChampion,firstPhaseStandings:table,groupStandings:Object.fromEntries(Object.entries(GROUPS).map(([id,ids])=>[id,standings(first,map,ids)])),relegationStatus:rs,relegationPlayoff:rp,finalRankingTable:ranking?.map((clubId,index)=>({clubId,position:index+1}))??null};
  }
