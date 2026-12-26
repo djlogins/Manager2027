@@ -181,7 +181,7 @@ export const clubs = Object.freeze([
   { id: "rpe-parintins", name: "RPE Parintins", state: "AM", competitionIds: ["amazonense-2027"] },
   { id: "itacoatiara", name: "Itacoatiara", state: "AM", competitionIds: ["amazonense-2027"] },
   { id: "fast-clube", name: "Fast Clube", state: "AM", competitionIds: ["amazonense-2027"] },
-  { id: "galvez", name: "Galvez", state: "AC", competitionIds: ["acreano-2027", "brasileirao-serie-d-2027"] },
+  { id: "galvez", name: "Galvez", state: "AC", competitionIds: ["acreano-2027"] },
   { id: "independencia-ac", name: "Independência", state: "AC", competitionIds: ["acreano-2027"] },
   { id: "adesg", name: "Adesg", state: "AC", competitionIds: ["acreano-2027"] },
   { id: "atletico-acreano", name: "Atlético Acreano", state: "AC", competitionIds: ["acreano-2027"] },
