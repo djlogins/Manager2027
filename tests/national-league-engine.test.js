@@ -163,11 +163,12 @@ test("competições regionais brasileiras 2027 usam janela CBF e identificam pro
   assert.equal(new Set(brazilianNationalCompetitions.map(item => item.id)).size, brazilianNationalCompetitions.length);
 });
 
-test("Copa do Nordeste e Centro-Oeste estão jogáveis; demais copas regionais seguem planejadas", () => {
+test("Copa do Nordeste, Norte e Centro-Oeste estão jogáveis; Sul-Sudeste e decisão da Copa Verde seguem planejadas", () => {
   const catalog = getCompetitionsForCountry("brazil");
   assert.equal(catalog.find(item => item.id === "copa-do-nordeste-2027")?.status, "available");
   assert.equal(catalog.find(item => item.id === "copa-centro-oeste-2027")?.status, "available");
-  for (const id of ["copa-sul-sudeste-2027","copa-norte-2027","copa-verde-2027"]) assert.equal(catalog.find(item => item.id === id)?.status, "planned", id);
+  assert.equal(catalog.find(item => item.id === "copa-norte-2027")?.status, "available");
+  for (const id of ["copa-sul-sudeste-2027","copa-verde-2027"]) assert.equal(catalog.find(item => item.id === id)?.status, "planned", id);
 });
 
 
