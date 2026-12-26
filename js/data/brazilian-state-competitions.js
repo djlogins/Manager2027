@@ -10,7 +10,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
@@ -174,4 +174,18 @@ export const goiano2027Clubs = Object.freeze([
   { id: "crac", name: "CRAC", state: "GO", city: "Catalão", group: "C" },
   { id: "goianesia", name: "Goianésia", state: "GO", city: "Goianésia", group: "C" },
   { id: "jataiense", name: "Jataiense", state: "GO", city: "Jataí", group: "C" }
+]);
+
+
+// Participantes oficiais conforme REC e tabela-base da FMF de 19/11/2026.
+// Os documentos oficiais usam Araioses; a imprensa também publicou a denominação Olímpia.
+export const maranhense2027Clubs = Object.freeze([
+  { id: "iape", name: "IAPE", state: "MA", city: "São Luís" },
+  { id: "sampaio-correa-ma", name: "Sampaio Corrêa", state: "MA", city: "São Luís" },
+  { id: "imperatriz", name: "Imperatriz", state: "MA", city: "Imperatriz" },
+  { id: "lago-verde", name: "Lago Verde", state: "MA", city: "Lago Verde" },
+  { id: "maranhao", name: "Maranhão", state: "MA", city: "São Luís" },
+  { id: "luminense", name: "Luminense", state: "MA", city: "Paço do Lumiar" },
+  { id: "moto-club", name: "Moto Club", state: "MA", city: "São Luís" },
+  { id: "araioses", name: "Araioses", state: "MA", city: "Araioses", alternateName: "Olímpia" }
 ]);
