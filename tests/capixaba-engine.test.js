@@ -47,7 +47,7 @@ test("Capixabão classifica oito, rebaixa dois e executa quartas, semis e final 
   assert.equal(quarterProgress.phases.find(p=>p.id==="quarterfinal").state,"completed");
   const semis=engine.getAvailableMatches().filter(m=>m.phase==="semifinal");
   assert.equal(semis.length,4);
-  for(const match of semis)record(engine,match,{homeGoals:1,awayGoals:0});
+  for(const match of semis)record(engine,match,{homeGoals:1,awayGoals:0,...(match.round===13?{homePenalties:5,awayPenalties:4}:{})});
   const finals=engine.getAvailableMatches().filter(m=>m.phase==="final");
   assert.equal(finals.length,2);
   record(engine,finals[0],{homeGoals:0,awayGoals:0});
