@@ -1,3 +1,13 @@
+## [0.125.0] — 2026-12-26 — Etapa 41: Campeonato Goiano 2027
+
+- Cadastro dos 12 participantes oficiais, divididos nos grupos A, B e C conforme sorteio da FGF.
+- Motor jogável com oito rodadas cruzadas, 48 partidas e classificação geral única.
+- Quartas em jogo único; semifinais e final em ida e volta, considerando o acesso do Vila Nova à Série A de 2027.
+- Copa Goiás — Troféu Maguito Vilela integrada para definir do 5º ao 8º lugar.
+- REC oficial 2027 incorporado: Copa Goiás, desempates, playoff de permanência por pontos/vitórias e Campeão do Interior; 12º rebaixado diretamente.
+- Tabela detalhada da primeira fase preservada; janelas ainda não desmembradas e datas geradas das fases finais ficam identificadas como tal.
+- Versão 0.125.0 e cache offline v218; nenhum save de carreira alterado.
+
 ## [0.124.0] — 2026-12-26
 
 ### Adicionado

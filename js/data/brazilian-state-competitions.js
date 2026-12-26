@@ -9,7 +9,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "cearense-2027", name: "Cearense Zenir 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
@@ -157,4 +157,21 @@ export const gaucho2027Clubs = Object.freeze([
   { id: "ypiranga-rs", name: "Ypiranga", state: "RS", city: "Erechim", group: "B" },
   { id: "novo-hamburgo", name: "Novo Hamburgo", state: "RS", city: "Novo Hamburgo", group: "B" },
   { id: "sao-luiz", name: "São Luiz", state: "RS", city: "Ijuí", group: "B" }
+]);
+
+
+// Participantes do Goianão 2027 conforme grupos sorteados pela FGF em 12/11/2026.
+export const goiano2027Clubs = Object.freeze([
+  { id: "vila-nova", name: "Vila Nova", state: "GO", city: "Goiânia", group: "A" },
+  { id: "agro", name: "Agro EC", state: "GO", city: "Ouvidor", group: "A" },
+  { id: "anapolis", name: "Anápolis", state: "GO", city: "Anápolis", group: "A" },
+  { id: "rio-verde", name: "Rio Verde", state: "GO", city: "Rio Verde", group: "A" },
+  { id: "atletico-go", name: "Atlético Goianiense", state: "GO", city: "Goiânia", group: "B" },
+  { id: "aparecidense", name: "Aparecidense", state: "GO", city: "Aparecida de Goiânia", group: "B" },
+  { id: "anapolina", name: "Anapolina", state: "GO", city: "Anápolis", group: "B" },
+  { id: "goiatuba", name: "Goiatuba", state: "GO", city: "Goiatuba", group: "B" },
+  { id: "goias", name: "Goiás", state: "GO", city: "Goiânia", group: "C" },
+  { id: "crac", name: "CRAC", state: "GO", city: "Catalão", group: "C" },
+  { id: "goianesia", name: "Goianésia", state: "GO", city: "Goianésia", group: "C" },
+  { id: "jataiense", name: "Jataiense", state: "GO", city: "Jataí", group: "C" }
 ]);

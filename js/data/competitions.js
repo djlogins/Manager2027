@@ -222,6 +222,22 @@ export const competitions = Object.freeze([
   },
   { id: "copa-do-nordeste-2027", name: "Copa do Nordeste", shortName: "Nordestão", season: 2027, federation: "CBF", tier: "Regional", participantCount: 20, startDate: "2027-03-24", endDate: "2027-06-13", format: { firstPhase: "20 clubes em quatro grupos de cinco; cada grupo enfrenta o grupo cruzado (A x B e C x D), turno único: cinco jogos por clube e 50 partidas.", qualified: 8, quarterFinals: "Oito classificados; quatro confrontos em jogo único, com mando dos líderes de grupo; empate decidido nos pênaltis.", semiFinals: "Ida e volta; empate no agregado decidido nos pênaltis.", final: "Ida e volta; empate no agregado decidido nos pênaltis.", totalMatches: 60, qualification: "Campeão com vaga na terceira fase da Copa do Brasil 2028, conforme referência do regulamento de 2026." }, rulesStatus: "2027-participants-reported; 2027-regulation-and-draw-pending; 2026-format-reference", calendarPolicy: "Janela oficial CBF de 24/03 a 13/06/2027; grupos, confrontos e datas individuais gerados pelo Manager2027 até publicação do REC e do sorteio oficiais.", officialSource: "CBF — calendário nacional 2027; REC da Copa do Nordeste 2026 como referência; participantes reportados em 03/12/2026." },
   {
+    id: "goiano-2027", name: "Campeonato Goiano Série A", shortName: "Goianão Novo Mundo",
+    season: 2027, federation: "FGF", tier: "Série A", participantCount: 12,
+    startDate: "2027-01-03", endDate: "2027-03-07",
+    format: {
+      firstPhase: "Três grupos de quatro; cada clube enfrenta os oito adversários dos outros grupos em turno único: oito rodadas e 48 partidas.",
+      quarterFinals: "Oito melhores da classificação geral, 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º, em jogo único com mando do melhor classificado; empate nos pênaltis.",
+      semiFinals: "Quatro vencedores em dois confrontos de ida e volta, ordenados pela campanha acumulada.",
+      final: "Ida e volta; segundo jogo com mando do clube de melhor campanha acumulada.",
+      copaGoias: "Os quatro eliminados nas quartas disputam a Copa Goiás — Troféu Maguito Vilela, com semifinais e final em ida e volta para definir do 5º ao 8º; o campeão recebe R$ 100 mil.",
+      relegation: "12º colocado rebaixado diretamente. 10º x 11º disputam playoff de permanência se a diferença for de até seis pontos; a volta só ocorre se, após a ida, a diferença acumulada for de até três pontos."
+    },
+    rulesStatus: "official-2027-rec-and-first-phase-detailed-table-published; knockout-calendar-pending",
+    calendarPolicy: "Tabela detalhada da FGF preservada na primeira fase. A 7ª rodada mantém datas-base sem horários; fases eliminatórias usam janelas geradas, respeitando o REC 2027 e as finais previstas para 28/02 e 07/03.",
+    officialSource: "FGF — Conselho Técnico de 12/11/2026, tabela e REC publicados em 19/11/2026 e tabela detalhada de 18/12/2026."
+  },
+  {
     id: "gaucho-2027", name: "Campeonato Gaúcho Série A", shortName: "Gauchão Sicredi",
     season: 2027, federation: "FGF", tier: "Série A", participantCount: 12,
     startDate: "2027-01-09", endDate: "2027-03-07",
