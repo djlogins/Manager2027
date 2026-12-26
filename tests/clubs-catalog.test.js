@@ -11,10 +11,11 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national competitions catalog", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 178);
+  assert.equal(clubs.length, 183);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("baiano-2027").length, 10);
   assert.equal(getClubsForCompetition("amazonense-2027").length, 8);
+  assert.equal(getClubsForCompetition("acreano-2027").length, 8);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
@@ -93,6 +94,15 @@ test("Baianão 2027 usa dez clubes distintos e escudos locais somente para arqui
   assert.equal(getClubById("feira-forte")?.name, "Feira Forte Club");
   assert.equal(getClubById("jacuipense")?.competitionIds.includes("baiano-2027"), true);
   assert.equal(getClubById("bahia")?.competitionIds.includes("baiano-2027"), true);
+});
+
+test("Acreanão 2027 possui os oito clubes confirmados e compartilha clubes da Série D sem duplicar IDs", () => {
+  const acre = getClubsForCompetition("acreano-2027");
+  assert.deepEqual(acre.map(club => club.id).sort(), ["adesg","atletico-acreano","galvez","humaita","independencia-ac","placido-de-castro","rio-branco-ac","santa-cruz-ac"].sort());
+  assert.ok(acre.every(club => club.state === "AC"));
+  assert.equal(getClubById("humaita")?.competitionIds.includes("acreano-2027"), true);
+  assert.equal(getClubById("rio-branco-ac")?.competitionIds.includes("acreano-2027"), true);
+  assert.equal(getClubById("santa-cruz-ac")?.competitionIds.includes("acreano-2027"), true);
 });
 
 test("club lookup returns null for unknown ids and known clubs for valid ids", () => {
