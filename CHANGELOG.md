@@ -1,3 +1,14 @@
+## [0.110.2] — 2026-12-26
+
+### Corrigido
+- Removida a atribuição automática de vaga na Série D 2028 aos classificados da terceira fase: esse direito não está confirmado no REC 2027.
+- As vagas nacionais da Série D agora refletem apenas os seis acessos à Série C e a vaga do campeão na terceira fase da Copa do Brasil, ambos conforme referência provisória do REC 2026.
+- Nomes das fases e chaveamentos documentados conforme o REC 2026.
+
+### Validação e preservação
+- Versão 0.110.2 e cache offline v199 sincronizados.
+- O REC 2027 segue pendente e poderá exigir ajustes; nenhuma alteração na main ou nos saves existentes.
+
 ## [0.110.1] — 2026-12-26
 
 ### Liberado
@@ -20,7 +31,6 @@
 - 16 grupos de seis clubes, turno e returno, 480 jogos na primeira fase e classificação dos quatro primeiros de cada grupo.
 - Mata-mata em ida e volta: segunda, terceira, quarta e quinta fases; playoffs entre eliminados das quartas; semifinais e final.
 - Seis acessos à Série C 2028: quatro semifinalistas e dois vencedores dos playoffs.
-- Os 32 clubes que alcançam a terceira fase recebem a vaga de permanência na Série D 2028.
 - Calendário simulado dentro da janela oficial de 04/04 a 12/09/2027, respeitando a pausa de 19/06 a 10/07.
 
 ### Validação e ressalvas
