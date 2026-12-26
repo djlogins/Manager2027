@@ -94,6 +94,25 @@ test("calendário de carreira reúne partidas de todas as competições com moto
   assert.equal(calendar.careerId, career.id);
 });
 
+test("calendário da Copa Verde recebe resultados salvos da Copa Norte e Centro-Oeste", () => {
+  let received = [];
+  const career = {
+    id: "career-verde-calendar", clubId: "vasco", competitionId: "carioca-2027", currentDate: "2027-01-01",
+    globalFootballState: { competitions: {
+      "copa-norte-2027": { results: [{ matchId: "north-final", homeGoals: 1, awayGoals: 0 }] },
+      "copa-centro-oeste-2027": { results: [{ matchId: "center-final", homeGoals: 0, awayGoals: 1 }] }
+    } }
+  };
+  buildCareerGlobalCalendar(career, {
+    catalog: [{ id: "copa-verde-2027", name: "Copa Verde" }], futureSeasonYears: 0,
+    seasonEngineFactory: (id, results) => {
+      received = results;
+      return { getAvailableMatches: () => [] };
+    }
+  });
+  assert.deepEqual(received.map(item => item.matchId).sort(), ["center-final", "north-final"]);
+});
+
 test("catálogo FIFA só cria janelas quando início e fim foram efetivamente cadastrados", () => {
   const fifa = getFifaWindowRecords();
   assert.ok(fifa.events.some(item => item.competitionId === "fifa-world-cup" && item.date === "2030-06-13" && item.endDate === "2030-07-21"));
