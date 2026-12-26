@@ -253,6 +253,15 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela básica da FGF preserva os 36 confrontos, mandos, municípios e estádios. A FGF publicou janelas de datas por rodada, sem horários; o Manager2027 usa datas-base dentro dessas janelas. Fases finais geradas dentro do encerramento previsto para 07/03/2027.",
     officialSource: "FGF — Regulamento Específico do Gauchão 2027 (11/11/2026) e Tabela Básica (09/12/2026)"
   },
+  {
+    id: "maranhense-2027", name: "Campeonato Maranhense Série A", shortName: "Maranhense",
+    season: 2027, federation: "FMF", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-13",
+    format: { firstPhase: "Oito clubes em grupo único, turno único, sete rodadas e 28 partidas.", semiFinals: "Os quatro primeiros avançam: 1º x 4º e 2º x 3º, em ida e volta; os dois primeiros fazem a volta em casa.", final: "Ida e volta; empate em pontos e saldo de gols leva a decisão aos pênaltis.", relegation: "Somente o 8º colocado é rebaixado para a Série B de 2028." },
+    rulesStatus: "official-regulation-and-basic-fixtures-published-2026-11-19",
+    calendarPolicy: "Tabela-base oficial da FMF preservada nas sete rodadas, com datas, horários e estádios. Semifinais em 20/21 e 27/28 de fevereiro; final em 6/7 e 13 de março. Horários e estádios do mata-mata ainda não definidos.",
+    officialSource: "FMF — Regulamento Específico e Tabela Base do Campeonato Maranhense Série A 2027, publicados em 19/11/2026."
+  },
 ]);
 
 export function getCompetitionById(competitionId) {

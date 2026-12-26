@@ -1,3 +1,13 @@
+## [0.126.0] — 2026-12-26 — Etapa 42: Campeonato Maranhense 2027
+
+- Oito participantes oficiais, primeira fase em turno único com sete rodadas e 28 jogos.
+- Semifinais 1º x 4º e 2º x 3º em ida e volta; final em ida e volta, com critérios oficiais de pontos, saldo e pênaltis.
+- Rebaixamento direto do 8º colocado; vagas nacionais registradas conforme REC e condicionadas aos critérios da CBF.
+- Tabela-base oficial da FMF incorporada com datas, horários e estádios.
+- Araioses mantido conforme REC e tabela oficial; fontes jornalísticas também mencionam Olímpia, divergência documentada.
+- Escudos existentes reutilizados; clubes sem arquivo confiável permanecem com placeholders.
+- Versão 0.126.0 e cache offline v219; saves preservados.
+
 ## [0.125.0] — 2026-12-26 — Etapa 41: Campeonato Goiano 2027
 
 - Cadastro dos 12 participantes oficiais, divididos nos grupos A, B e C conforme sorteio da FGF.
