@@ -50,6 +50,17 @@ const row = club => ({ clubId: club.id, clubName: club.name, played: 0, wins: 0,
 const validScore = result => Boolean(result && Number.isInteger(result.homeGoals) && Number.isInteger(result.awayGoals));
 const resultMap = results => new Map(results.map(result => [result.matchId, result]));
 const compareRows = (a,b) => b.points-a.points || b.wins-a.wins || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || a.redCards-b.redCards || a.yellowCards-b.yellowCards || a.clubName.localeCompare(b.clubName,"pt-BR");
+function compareOverall(a,b,fixtures,results) {
+  const basic = b.points-a.points || b.wins-a.wins || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor;
+  if (basic) return basic;
+  const direct = fixtures.find(match => (match.home===a.clubId&&match.away===b.clubId)||(match.home===b.clubId&&match.away===a.clubId));
+  const directResult = direct ? results.get(direct.id) : null;
+  if (direct && validScore(directResult)) {
+    const headToHead = pointsFor(direct,directResult,b.clubId)-pointsFor(direct,directResult,a.clubId);
+    if (headToHead) return headToHead;
+  }
+  return a.redCards-b.redCards || a.yellowCards-b.yellowCards || a.clubName.localeCompare(b.clubName,"pt-BR");
+}
 const pointsFor = (match,result,clubId) => {
   const home = match.home === clubId;
   const gf = home ? result.homeGoals : result.awayGoals;
@@ -134,9 +145,7 @@ export function createMineiroSeasonEngine({seasonYear=2027,savedResults=[]}={}) 
     const results = mapNow();
     const tables = {A:calculateTable(GROUPS.A,first,results),B:calculateTable(GROUPS.B,first,results)};
     const firstDone = first.every(match=>validScore(results.get(match.id)));
-    const overall = firstDone
-      ? Array.from({length:6},(_,index)=>[tables.A[index],tables.B[index]]).flat().filter(Boolean)
-      : [...tables.A,...tables.B].sort(compareRows);
+    const overall = Array.from({length:6},(_,index)=>[tables.A[index],tables.B[index]].filter(Boolean).sort((a,b)=>compareOverall(a,b,first,results))).flat();
     const rank = new Map(overall.map((item,index)=>[item.clubId,index+1]));
     const quarters = firstDone ? [
       ...makeTie("mineiro-2027-qf-c","quarterfinal",7,tables.A[3].clubId,tables.A[0].clubId,seasonYear,["2027-01-31","2027-02-06"]),
