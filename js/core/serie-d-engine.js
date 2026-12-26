@@ -3,6 +3,7 @@ import { createMatchEngine } from "./match-engine.js";
 
 const COMPETITION_ID = "brasileirao-serie-d-2027";
 const clone = value => JSON.parse(JSON.stringify(value));
+const seasonDate = (date, seasonYear) => String(seasonYear) + date.slice(4);
 const FIRST_DATES = ["2027-04-04","2027-04-11","2027-04-18","2027-04-25","2027-05-02","2027-05-09","2027-05-16","2027-05-23","2027-05-30","2027-06-06"];
 const PHASE_DATES = {
   second: ["2027-06-13","2027-07-11"],
@@ -102,7 +103,7 @@ function roundRobinSix(groupId, ids, seasonYear) {
       id:COMPETITION_ID+"-"+seasonYear+"-"+groupId+"-r"+round+"-"+(matchIndex+1),
       competitionId:COMPETITION_ID,phase:"first",group:groupId,round,leg:leg+1,
       home:leg?game.away:game.home,away:leg?game.home:game.away,
-      date:FIRST_DATES[round-1],status:"scheduled",homeGoals:null,awayGoals:null,dateSource:"game-generated"
+      date:seasonDate(FIRST_DATES[round-1],seasonYear),status:"scheduled",homeGoals:null,awayGoals:null,dateSource:"game-generated"
     });
   }));
   return matches;
@@ -113,7 +114,7 @@ function tieFixtures(phase,tieId,secondLegHome,secondLegAway,dates,seasonYear) {
     competitionId:COMPETITION_ID,phase,tieId,leg,round:leg,allowPenalties:true,
     home:leg===1?secondLegAway:secondLegHome,
     away:leg===1?secondLegHome:secondLegAway,
-    date:dates[leg-1],status:"scheduled",homeGoals:null,awayGoals:null,dateSource:"game-generated"
+    date:seasonDate(dates[leg-1],seasonYear),status:"scheduled",homeGoals:null,awayGoals:null,dateSource:"game-generated"
   }));
 }
 export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
