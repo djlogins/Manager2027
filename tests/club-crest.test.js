@@ -70,3 +70,13 @@ test("Acreanão mantém fallback nos clubes sem arquivo local confirmado", () =>
     assert.match(html, /role="img"/);
   }
 });
+
+ 
+test("Cearense reutiliza escudos locais e mantém fallback nos três clubes sem arquivo confirmado", () => {
+  for (const id of ["ceara","fortaleza","ferroviario-ce","floresta","iguatu","maracana"]) {
+    const html = renderClubCrest(id, { className: "match-prep-club-crest" });
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.ok(html.includes('assets/crests/' + id + '.svg'));
+  }
+  for (const id of ["icasa","itapipoca","maranguape"]) assert.match(renderClubCrest(id), /role="img"/);
+});
