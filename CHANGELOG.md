@@ -1,3 +1,16 @@
+## [0.124.0] — 2026-12-26
+
+### Adicionado
+- Campeonato Gaúcho Sicredi 2027 ao catálogo jogável, com os 12 participantes oficiais e grupos A e B.
+- Primeira fase com os 36 confrontos da tabela básica da FGF, preservando mandos, municípios e estádios; datas usadas como referência dentro das janelas oficiais por rodada.
+- Quartas de final em jogo único; semifinais e final em ida e volta; Troféu Farroupilha para os quatro eliminados nas quartas; quadrangular de permanência entre os 5º e 6º colocados de cada grupo.
+- Progressão de campeão, vice, terceiro, quarto, campeão do interior, campeão do Troféu Farroupilha, vagas nacionais e dois rebaixados.
+- Clubes e escudos locais já existentes reutilizados; Passo Fundo e Monsoon ficam com fallback genérico enquanto não houver imagem local confiável.
+
+### Processo
+- Versão 0.124.0 e cache offline v217 sincronizados.
+- Nenhum save de carreira alterado.
+
 ## [0.123.0] — 2026-12-26 — Etapa 39: Copa Verde 2027
 
 - Motor da decisão geral em ida e volta entre os campeões da Copa Norte e da Copa Centro-Oeste, integrado à simulação autônoma, ao calendário global e à agenda pessoal.

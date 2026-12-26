@@ -21,7 +21,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "piauiense-2027", name: "Piauiense 2027", state: "PI", federation: "FFP", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "potiguar-2027", name: "Potiguar 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "gaucho-2027", name: "Gaúcho 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "gaucho-2027", name: "Campeonato Gaúcho Série A 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "catarinense-2027", name: "Campeonato Catarinense Série A 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
@@ -140,4 +140,21 @@ export const cearense2027Clubs = Object.freeze([
   { id: "itapipoca", name: "Itapipoca", state: "CE", city: "Itapipoca" },
   { id: "maracana", name: "Maracanã", state: "CE", city: "Maracanaú" },
   { id: "maranguape", name: "Maranguape", state: "CE", city: "Maranguape" }
+]);
+
+ 
+// Participantes oficiais do Gauchão Sicredi 2027, conforme o REC da FGF aprovado em 11/11/2026.
+export const gaucho2027Clubs = Object.freeze([
+  { id: "gremio", name: "Grêmio", state: "RS", city: "Porto Alegre", group: "A" },
+  { id: "caxias", name: "Caxias", state: "RS", city: "Caxias do Sul", group: "A" },
+  { id: "guarany-bage", name: "Guarany de Bagé", state: "RS", city: "Bagé", group: "A" },
+  { id: "passo-fundo", name: "Passo Fundo", state: "RS", city: "Passo Fundo", group: "A" },
+  { id: "monsoon", name: "Monsoon", state: "RS", city: "Porto Alegre", group: "A" },
+  { id: "sao-jose-rs", name: "São José-RS", state: "RS", city: "Porto Alegre", group: "A" },
+  { id: "internacional", name: "Internacional", state: "RS", city: "Porto Alegre", group: "B" },
+  { id: "juventude", name: "Juventude", state: "RS", city: "Caxias do Sul", group: "B" },
+  { id: "brasil-pelotas", name: "Brasil de Pelotas", state: "RS", city: "Pelotas", group: "B" },
+  { id: "ypiranga-rs", name: "Ypiranga", state: "RS", city: "Erechim", group: "B" },
+  { id: "novo-hamburgo", name: "Novo Hamburgo", state: "RS", city: "Novo Hamburgo", group: "B" },
+  { id: "sao-luiz", name: "São Luiz", state: "RS", city: "Ijuí", group: "B" }
 ]);
