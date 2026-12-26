@@ -5,7 +5,7 @@
 - Campeão com vaga projetada na terceira fase da Copa do Brasil 2028 e classificado para enfrentar o campeão da Copa Centro-Oeste na decisão da Copa Verde.
 - Janela regional CBF de 24/03 a 13/06/2027; grupos, confrontos e datas individuais gerados até publicação do REC e do sorteio oficiais.
 - Participantes reportados pela imprensa em 07/12/2026, ainda sujeitos à homologação da CBF; formato de referência: REC da Copa Verde 2026.
-- Escudos locais confiáveis reaproveitados; Rio Branco-AC, Rondoniense e Baré permanecem sem escudo local confirmado, sem criação de distintivos artificiais.
+- Escudos locais confiáveis reaproveitados; Rio Branco-AC, Santa Cruz-AC, Rondoniense e Baré permanecem sem escudo local confirmado, sem criação de distintivos artificiais.
 - Versão 0.122.0 e cache offline v215; PR #28 permanece aberta, sem merge na main.
 
 ## [0.121.0] — 2026-12-26 — Etapa 36: Copa do Nordeste 2027
