@@ -1,3 +1,18 @@
+## [0.110.1] — 2026-12-26
+
+### Liberado
+- Brasileirão Série D 2027 liberado para iniciar novas carreiras com qualquer um dos 96 participantes.
+- Motor completo validado: fase de grupos, mata-mata, playoffs, acessos, classificação final e pênaltis por placar agregado.
+- Datas de jogo geradas dentro da janela oficial de 04/04 a 12/09/2027 e com pausa de 19/06 a 10/07.
+- 76 dos 96 participantes têm escudos locais confirmados; os 20 restantes usam imagem genérica até localizar fonte confiável.
+
+### Ressalva de regulamento
+- O REC específico da Série D 2027 ainda não foi publicado; o Manager2027 usa o REC 2026 como referência e permite ajuste quando sair o documento de 2027.
+
+### Validação e preservação
+- Versão 0.110.1 e cache offline v198 sincronizados.
+- PR #27 continua aberta e em rascunho; nenhuma alteração na main ou nos saves existentes.
+
 ## [0.110.0] — 2026-12-26
 
 ### Adicionado
