@@ -194,6 +194,20 @@ export const competitionRules = Object.freeze({
     tiebreakers: ["wins", "goalDifference", "goalsFor", "headToHead", "redCards", "yellowCards", "draw"],
     calendar: { startDate: "2027-01-09", firstPhaseLastRound: ["2027-02-17", "2027-02-18"], finalWindow: [["2027-03-06", "2027-03-07"], ["2027-03-13", "2027-03-14"]] },
     calendarCoverage: "Tabela básica lista os 45 confrontos e mandos; apenas as duas primeiras rodadas têm datas/horários/estádios publicados no comunicado consultado. Datas posteriores geradas dentro das datas-base."
+  },
+  "paraibano-2027": {
+    source: "FPF-PB — fórmula e tabela básica aprovadas no Conselho Técnico de 23/11/2026; calendário detalhado pendente",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    final: { legs: 1, higherCampaignHome: true, draw: "penalties" },
+    relegation: { places: 2, destination: "paraibano-serie-b-2028" },
+    nationalQualification: {
+      copaDoBrasil: { places: 2, ranking: ["champion","runnerUp"], season: 2028 },
+      copaDoNordeste: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-16", endDate: "2027-03-28", firstPhaseRounds: 9, semiFinals: ["2027-03-17","2027-03-21"], final: "2027-03-28" },
+    calendarCoverage: "Tabela básica oficial lista os 45 confrontos e mandos, sem dias e horários individuais. Datas das rodadas e semifinais são janelas geradas; final em jogo único."
   }
 });
 

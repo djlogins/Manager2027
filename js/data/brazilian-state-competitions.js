@@ -15,7 +15,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "piauiense-2027", name: "Piauiense 2027", state: "PI", federation: "FFP", season: 2027, tier: "first-division", status: "planned" }),
@@ -221,3 +221,18 @@ export const mineiro2027Clubs = Object.freeze([
   { id: "minas-do-sul", name: "Minas do Sul", state: "MG", city: "Varginha", group: "B", formerName: "Itabirito" },
   { id: "democrata-sl", name: "Democrata-SL", state: "MG", city: "Sete Lagoas", group: "B" }
 ]);
+
+// Participantes do Campeonato Paraibano 2027 conforme a relação divulgada pela FPF-PB após o Conselho Técnico.
+export const paraibano2027Clubs = Object.freeze([
+  { id: "atletico-pb", name: "Atlético-PB", state: "PB", city: "Cajazeiras" },
+  { id: "atletico-santa-rita", name: "Atlético Santa Rita", state: "PB", city: "Itapororoca" },
+  { id: "botafogo-pb", name: "Botafogo-PB", state: "PB", city: "João Pessoa" },
+  { id: "campinense", name: "Campinense", state: "PB", city: "Campina Grande" },
+  { id: "cruzeiro-pb", name: "Cruzeiro-PB", state: "PB", city: "João Pessoa" },
+  { id: "esporte-de-patos", name: "Esporte de Patos", state: "PB", city: "Patos" },
+  { id: "nacional-de-patos", name: "Nacional de Patos", state: "PB", city: "Patos" },
+  { id: "serra-branca", name: "Serra Branca", state: "PB", city: "Serra Branca" },
+  { id: "sousa", name: "Sousa", state: "PB", city: "Sousa" },
+  { id: "treze", name: "Treze", state: "PB", city: "Campina Grande" }
+]);
+
