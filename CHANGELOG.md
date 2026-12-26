@@ -1,3 +1,18 @@
+## [0.110.0] — 2026-12-26
+
+### Adicionado
+- Motor da Série D integrado ao motor de temporadas da carreira.
+- 16 grupos de seis clubes, turno e returno, 480 jogos na primeira fase e classificação dos quatro primeiros de cada grupo.
+- Mata-mata em ida e volta: segunda, terceira, quarta e quinta fases; playoffs entre eliminados das quartas; semifinais e final.
+- Seis acessos à Série C 2028: quatro semifinalistas e dois vencedores dos playoffs.
+- Os 32 clubes que alcançam a terceira fase recebem a vaga de permanência na Série D 2028.
+- Calendário simulado dentro da janela oficial de 04/04 a 12/09/2027, respeitando a pausa de 19/06 a 10/07.
+
+### Validação e ressalvas
+- Regulamento detalhado de 2027 ainda pendente; estrutura usa o REC 2026 como referência e ficará sujeita a ajustes.
+- Versão 0.110.0 e cache offline v197 sincronizados.
+- PR #27 segue aberta e em rascunho; main e saves existentes preservados.
+
 ## [0.109.0] — 2026-12-26
 
 ### Adicionado
