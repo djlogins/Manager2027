@@ -86,7 +86,7 @@ export const clubs = Object.freeze([
   { id: "abc", name: "ABC", state: "RN", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/abc.svg" },
   { id: "gama", name: "Gama", state: "DF", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/gama.svg" },
   { id: "goiatuba", name: "Goiatuba", state: "GO", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/goiatuba.svg" },
-  { id: "nacional-am", name: "Nacional-AM", state: "AM", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/nacional-am.svg" }
+  { id: "nacional-am", name: "Nacional-AM", state: "AM", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/nacional-am.svg" },
   { id: "humaita", name: "Humaitá", state: "AC", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/humaita.svg" },
   { id: "rio-branco-ac", name: "Rio Branco-AC", state: "AC", competitionIds: ["brasileirao-serie-d-2027"] },
   { id: "santa-cruz-ac", name: "Santa Cruz-AC", state: "AC", competitionIds: ["brasileirao-serie-d-2027"] },
