@@ -1,5 +1,8 @@
 ## [0.118.0] — 2026-12-26
 
+### Correção
+- Corrigido o arquivo WebP do escudo do Independente-AP usando a imagem original enviada pelo usuário; cache offline atualizado para v211.
+
 ### Adicionado
 - Escudos do Amapazão 2027 vinculados aos oito participantes: Santos-AP, São José-AP, Oratório, Independente-AP, Trem, Ypiranga-AP, Portuguesa-AP e Rio Norte.
 - Cinco arquivos WebP enviados pelo usuário foram adicionados localmente (Santos-AP, São José-AP, Oratório, Independente-AP e Ypiranga-AP); os escudos locais de Trem, Portuguesa-AP e Rio Norte foram preservados.
