@@ -245,11 +245,15 @@ export function createBaianoSeasonEngine({ seasonYear = 2027, savedResults = [] 
       const series = status.series2027 ?? status.brazilianSeries ?? [];
       return !series.some(item => excluded.includes(item));
     }).slice(0,3);
+    const rncCandidate = baiano2027Clubs
+      .map(club => ({ clubId: club.id, rank: Number(statusByClub[club.id]?.rnc2027) }))
+      .filter(item => Number.isFinite(item.rank) && item.rank > 0)
+      .sort((a,b) => a.rank - b.rank)[0]?.clubId ?? null;
     const top = ranking.slice(0,4);
     return {
       status: hasStatus ? "provisional-with-national-status" : "provisional-awaiting-national-status",
       places: {
-        copaDoNordeste2028: { clubs: ranking.slice(0,2), required: 2, status: "determined", source: "FBF REC Baianão 2027, arts. 11 e 12: campeão e vice-campeão." },
+        copaDoNordeste2028: { clubs: ranking.slice(0,2), thirdByRNC: rncCandidate, thirdPlaceStatus: rncCandidate ? "determined-from-rnc-2027" : "awaiting-rnc-2027", required: 3, status: rncCandidate ? "partially-determined" : "awaiting-rnc-2027", source: "FBF REC Baianão 2027, arts. 11 a 13: campeão, vice e clube baiano mais bem colocado no Ranking Nacional de Clubes CBF 2027." },
         copaDoBrasil2028: { clubs: top.slice(0,3), required: 3, status: "determined", conditionalFourth: top[3] ?? null, source: "FBF REC Baianão 2027, arts. 11, 12, 14 e 15: campeão, vice e terceiro; quarto se a Copa Governador 2027 não for realizada." },
         brasileiraoSerieD2028: { clubs: serieD, required: 3, status: hasStatus ? "determined" : "provisional-awaiting-national-status", source: "FBF REC Baianão 2027, arts. 16 e 17: três melhores elegíveis, excluídos clubes de outras séries nacionais." }
       }
