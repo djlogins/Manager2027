@@ -8,8 +8,8 @@ function recordAll(engine, fixtures, score = { homeGoals: 1, awayGoals: 0 }) {
     assert.equal(result.ok, true, match.id + ": " + result.reason);
   }
 }
-function finishRegional(id, savedResults) {
-  const engine = createSeasonEngine(id, savedResults);
+function finishRegional(id, savedResults, seasonYear = 2027) {
+  const engine = createSeasonEngine(id, savedResults, { seasonYear });
   recordAll(engine, engine.getFixtures());
   const qf = engine.getAvailableMatches().filter(match => match.phase === "quarterfinal");
   for (const match of qf) {
@@ -61,9 +61,9 @@ test("campeão geral é definido por pontos, saldo e pênaltis", () => {
 });
 
 test("Copa Verde desloca datas e identificadores para temporadas futuras", () => {
-  const northResults = finishRegional("copa-norte-2027", []);
+  const northResults = finishRegional("copa-norte-2027", [], 2028);
   const allResults = [...northResults];
-  const centerResults = finishRegional("copa-centro-oeste-2027", allResults);
+  const centerResults = finishRegional("copa-centro-oeste-2027", allResults, 2028);
   allResults.push(...centerResults.filter(item => !allResults.some(existing => existing.matchId === item.matchId)));
   const engine = createSeasonEngine("copa-verde-2027", allResults, { seasonYear: 2028 });
   assert.equal(engine.getFixtures()[0].date, "2028-06-03");
