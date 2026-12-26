@@ -174,3 +174,36 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Brasileirão Série B 2027: 20/20.
 - Amapazão Série A 2027: 2/8 (os outros seis continuam pendentes).
 - Total de arquivos locais vinculados: 66.
+
+
+## Brasileirão Série C 2027 — escudos adicionados
+
+| Clube | Arquivo local |
+|---|---|
+| avai | `avai.svg` |
+| londrina | `londrina.svg` |
+| america-mg | `america-mg.svg` |
+| ponte-preta | `ponte-preta.svg` |
+| floresta | `floresta.svg` |
+| botafogo-pb | `botafogo-pb.svg` |
+| brusque | `brusque.svg` |
+| paysandu | `paysandu.svg` |
+| ypiranga-rs | `ypiranga-rs.svg` |
+| figueirense | `figueirense.svg` |
+| maranhao | `maranhao.svg` |
+| amazonas | `amazonas.svg` |
+| caxias | `caxias.svg` |
+| ituano | `ituano.svg` |
+| barra-sc | `barra-sc.svg` |
+| anapolis | `anapolis.svg` |
+| uberlandia | `uberlandia.svg` |
+| asa | `asa.svg` |
+| abc | `abc.svg` |
+| gama | `gama.svg` |
+| goiatuba | `goiatuba.svg` |
+| nacional-am | `nacional-am.svg` |
+
+- Os 22 arquivos SVG foram obtidos do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`, em `logos/brazil/`.
+- A licença MIT do repositório de origem está registrada em `SOURCE-LICENSE-MIT.txt`; marcas e escudos continuam pertencendo aos clubes.
+- Guarani e Volta Redonda reutilizam os escudos locais já existentes, sem duplicação.
+- Os 24 participantes da Série C têm agora arquivos locais vinculados ao catálogo.
