@@ -1,4 +1,4 @@
-## [0.123.0] — 2026-12-26 — Etapa 38: Copa Verde 2027
+## [0.123.0] — 2026-12-26 — Etapa 39: Copa Verde 2027
 
 - Motor da decisão geral em ida e volta entre os campeões da Copa Norte e da Copa Centro-Oeste, integrado à simulação autônoma, ao calendário global e à agenda pessoal.
 - Final liberada automaticamente somente após a conclusão dos dois campeonatos regionais.
