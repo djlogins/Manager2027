@@ -36,8 +36,8 @@ test("quartas do Mineiro são ida e volta e empate agregado exige pênaltis", ()
   assert.equal(engine.recordMatchResult(quarter.id,{homeGoals:1,awayGoals:0}).ok,true);
   const second=engine.getAvailableMatches().find(match=>match.id===quarter.id.replace(/-01$/,"-02"));
   assert.ok(second);
-  assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:1}).reason,"aggregate-tie-requires-penalties");
-  assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:1,homePenalties:5,awayPenalties:4}).ok,true);
+  assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0}).reason,"aggregate-tie-requires-penalties");
+  assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0,homePenalties:5,awayPenalties:4}).ok,true);
 });
 test("resultados da primeira fase são preservados ao reconstruir o motor do Mineiro", () => {
   const engine=createSeasonEngine("mineiro-2027");
