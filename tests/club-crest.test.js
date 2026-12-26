@@ -62,3 +62,11 @@ test("Barezão reutiliza os quatro escudos locais existentes e mantém fallback 
     assert.match(html, /role="img"/);
   }
 });
+
+
+test("Acreanão mantém fallback nos clubes sem arquivo local confirmado", () => {
+  for (const id of ["santa-cruz-ac","rio-branco-ac","galvez","humaita","independencia-ac","adesg","atletico-acreano","placido-de-castro"]) {
+    const html = renderClubCrest(id);
+    assert.match(html, /role="img"/);
+  }
+});
