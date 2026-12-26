@@ -5,7 +5,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "baiano-2027", name: "Baiano 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "baiano-2027", name: "Campeonato Baiano Série A 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "cearense-2027", name: "Cearense 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "planned" }),
@@ -28,4 +28,20 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "tocantinense-2027", name: "Tocantinense 2027", state: "TO", federation: "FTF", season: 2027, tier: "first-division", status: "planned" })
+]);
+
+
+// Participantes confirmados do Baianão 2027 conforme a tabela atualizada da FBF em 20/12/2026.
+// Feira Forte Club é a denominação atual do antigo Barcelona de Ilhéus após a união institucional.
+export const baiano2027Clubs = Object.freeze([
+  { id: "bahia", name: "Bahia", state: "BA", city: "Salvador" },
+  { id: "feira-forte", name: "Feira Forte Club", state: "BA", city: "Feira de Santana" },
+  { id: "fluminense-de-feira", name: "Fluminense de Feira", state: "BA", city: "Feira de Santana" },
+  { id: "galicia", name: "Galícia", state: "BA", city: "Salvador" },
+  { id: "jacuipense", name: "Jacuipense", state: "BA", city: "Riachão do Jacuípe" },
+  { id: "jequie", name: "Jequié", state: "BA", city: "Jequié" },
+  { id: "juazeirense", name: "Juazeirense", state: "BA", city: "Juazeiro" },
+  { id: "porto-ba", name: "Porto", state: "BA", city: "Porto Seguro" },
+  { id: "ssa", name: "SSA FC", state: "BA", city: "Salvador" },
+  { id: "vitoria", name: "Vitória", state: "BA", city: "Salvador" }
 ]);
