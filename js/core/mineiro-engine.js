@@ -154,8 +154,8 @@ export function createMineiroSeasonEngine({seasonYear=2027,savedResults=[]}={}) 
       ...makeTie("mineiro-2027-semi-h","semifinal",8,...orderedBySeed([qResults[2].winner,qResults[3].winner],overall).reverse(),seasonYear,["2027-02-14","2027-02-21"])
     ] : [];
     const consolationSemis = qDone ? [
-      ...makeTie("mineiro-2027-inconf-semifinal-i","inconfed-semifinal",8,qResults[0].loser,qResults[1].loser,seasonYear,["2027-02-14","2027-02-21"]),
-      ...makeTie("mineiro-2027-inconf-semifinal-j","inconfed-semifinal",8,qResults[2].loser,qResults[3].loser,seasonYear,["2027-02-14","2027-02-21"])
+      ...makeTie("mineiro-2027-inconf-semifinal-i","inconfed-semifinal",8,...orderedBySeed([qResults[0].loser,qResults[1].loser],overall).reverse(),seasonYear,["2027-02-14","2027-02-21"]),
+      ...makeTie("mineiro-2027-inconf-semifinal-j","inconfed-semifinal",8,...orderedBySeed([qResults[2].loser,qResults[3].loser],overall).reverse(),seasonYear,["2027-02-14","2027-02-21"])
     ] : [];
     const semiResults = mainSemis.length ? [resolveTie(mainSemis.slice(0,2),results),resolveTie(mainSemis.slice(2,4),results)] : [];
     const consolationResults = consolationSemis.length ? [resolveTie(consolationSemis.slice(0,2),results),resolveTie(consolationSemis.slice(2,4),results)] : [];
