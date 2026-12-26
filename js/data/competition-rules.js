@@ -1,6 +1,16 @@
 // Critérios oficiais resumidos dos regulamentos específicos 2027.
 // Datas-base oficiais são preservadas; datas sem tabela oficial permanecem identificadas como simulação.
 export const competitionRules = Object.freeze({
+  "brasileirao-serie-c-2027": {
+    source: "CBF — Série C 2027; formato de transição confirmado, REC detalhado pendente",
+    firstPhase: { type: "single-round-robin", clubs: 24, rounds: 23, matches: 276, qualifiers: 8, relegated: 2 },
+    secondPhase: { type: "two-groups", groups: 2, clubsPerGroup: 4, format: "double-round-robin", matchesPerGroup: 6, promotionPerGroup: 2 },
+    final: { type: "group-winners", format: "pending-rec-2027", scheduledEndDate: "2027-10-31" },
+    promotion: { places: 4, destination: "brasileirao-serie-b-2028" },
+    relegation: { places: 2, destination: "brasileirao-serie-d-2028" },
+    calendar: { startDate: "2027-04-04", endDate: "2027-10-31", pauseStart: "2027-06-19", pauseEnd: "2027-07-10" },
+    tiebreakers: ["wins", "goalDifference", "goalsFor", "headToHead", "redCards", "yellowCards"]
+  },
   "carioca-2027": {
     source: "FERJ — REC Estadual Série A 2027",
     firstPhase: { type: "cross-groups", rounds: 6, qualifiersPerGroup: 4, relegationPerGroup: 2 },
