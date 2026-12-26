@@ -92,7 +92,8 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
   const t34=sd?[...sl].sort((a,b)=>compareCampaign(a,b,[...firstQf,...semis],map)):[],c78=csd?[...cl].sort((a,b)=>compareCampaign(a,b,[...firstQf,...cs],map)):[];
   const bottom=firstDone?table.slice(8).map(r=>r.clubId):[];
   if(rd&&rp){const loser=relegated.find(id=>id!==bottom[3]),survivor=rp.tenth===loser?rp.eleventh:rp.tenth;bottom[1]=survivor;bottom[2]=loser;}
-  const ranking=fr&&cfr&&rd?[fr.winner,fr.loser,...t34,cfr.winner,cfr.loser,...c78,...bottom]:null;\n  const interiorChampion=ranking?.find(id=>CLUBS.get(id)?.city!=="Goiânia")??null;
+  const ranking=fr&&cfr&&rd?[fr.winner,fr.loser,...t34,cfr.winner,cfr.loser,...c78,...bottom]:null;
+  const interiorChampion=ranking?.find(id=>CLUBS.get(id)?.city!=="Goiânia")??null;
   const phases=[
    {id:"first",name:"1ª fase — grupos cruzados e classificação geral",state:phaseState(first,map,firstDone),matches:withResults(first,map),note:"Três grupos de quatro; cada clube enfrenta os oito adversários dos outros dois grupos. Os oito melhores da tabela geral avançam."},
    {id:"quarterfinal",name:"Quartas de final — jogo único",state:phaseState(qf,map,qfDone),matches:withResults(qf,map),note:"1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º. Mando do melhor classificado; empate decidido nos pênaltis."},
