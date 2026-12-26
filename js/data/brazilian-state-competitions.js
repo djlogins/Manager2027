@@ -6,7 +6,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "baiano-2027", name: "Campeonato Baiano Série A 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "cearense-2027", name: "Cearense 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "cearense-2027", name: "Cearense Zenir 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
@@ -125,4 +125,19 @@ export const catarinense2027Clubs = Object.freeze([
   { id: "concordia-sc", name: "Concórdia", state: "SC", city: "Concórdia" },
   { id: "marcilio-dias", name: "Marcílio Dias", state: "SC", city: "Itajaí" },
   { id: "hercilio-luz", name: "Hercílio Luz", state: "SC", city: "Tubarão" }
+]);
+
+
+// Participantes oficiais do Cearense Zenir Série A 2027, conforme a FCF.
+export const cearense2027Clubs = Object.freeze([
+  { id: "ceara", name: "Ceará", state: "CE", city: "Fortaleza" },
+  { id: "fortaleza", name: "Fortaleza", state: "CE", city: "Fortaleza" },
+  { id: "ferroviario-ce", name: "Ferroviário", state: "CE", city: "Fortaleza" },
+  { id: "floresta", name: "Floresta", state: "CE", city: "Fortaleza" },
+  { id: "horizonte", name: "Horizonte", state: "CE", city: "Horizonte" },
+  { id: "icasa", name: "Icasa", state: "CE", city: "Juazeiro do Norte" },
+  { id: "iguatu", name: "Iguatu", state: "CE", city: "Iguatu" },
+  { id: "itapipoca", name: "Itapipoca", state: "CE", city: "Itapipoca" },
+  { id: "maracana", name: "Maracanã", state: "CE", city: "Maracanaú" },
+  { id: "maranguape", name: "Maranguape", state: "CE", city: "Maranguape" }
 ]);

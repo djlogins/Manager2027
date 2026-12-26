@@ -1,3 +1,17 @@
+## [0.119.0] — 2026-12-26
+
+### Adicionado
+- Campeonato Cearense Zenir Série A 2027 com os dez participantes oficiais, 45 jogos da primeira fase e mata-mata completo.
+- Tabela detalhada da FCF incorporada, incluindo a antecipação oficial de Icasa x Maranguape para 03/01.
+- Semifinais em jogo único, disputa do terceiro lugar em jogo único e final em ida e volta; critérios de classificação, rebaixamento e vagas nacionais registrados.
+- Clubes cearenses já cadastrados foram reutilizados; Icasa, Itapipoca e Maranguape foram acrescentados sem duplicar IDs. Escudos sem arquivo local confiável permanecem genéricos.
+
+### Correção
+- Atualizada a expectativa de versão no teste de elenco da carreira, que ainda estava fixada em 0.117.0.
+
+### Processo
+- Versão 0.119.0 e cache offline v212; Etapa 34 desenvolvida na mesma branch e PR #28, sem merge na main.
+
 ## [0.118.0] — 2026-12-26
 
 ### Correção

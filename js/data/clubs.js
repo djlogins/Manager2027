@@ -44,7 +44,7 @@ export const clubs = Object.freeze([
   { id: "galicia", name: "Galícia", state: "BA", competitionIds: ["baiano-2027"] },
   { id: "porto-ba", name: "Porto", state: "BA", competitionIds: ["baiano-2027"], crest: "assets/crests/porto-ba.svg" },
   { id: "ssa", name: "SSA FC", state: "BA", competitionIds: ["baiano-2027"] },
-  { id: "fortaleza", name: "Fortaleza", state: "CE", competitionIds: ["brasileirao-serie-a-2027"], crest: "assets/crests/fortaleza.svg" },
+  { id: "fortaleza", name: "Fortaleza", state: "CE", competitionIds: ["brasileirao-serie-a-2027", "cearense-2027"], crest: "assets/crests/fortaleza.svg" },
 
   { id: "santos-ap", name: "Santos-AP", state: "AP", competitionIds: ["amapaense-2027", "brasileirao-serie-d-2027"], crest: "assets/crests/santos-ap.webp" },
   { id: "sao-jose-ap", name: "São José-AP", state: "AP", competitionIds: ["amapaense-2027", "brasileirao-serie-d-2027"], crest: "assets/crests/sao-jose-ap.webp" },
@@ -56,7 +56,7 @@ export const clubs = Object.freeze([
   { id: "rio-norte-ap", name: "Rio Norte", state: "AP", competitionIds: ["amapaense-2027"], crest: "assets/crests/rio-norte-ap.webp" },
   { id: "atletico-go", name: "Atlético Goianiense", state: "GO", competitionIds: ["brasileirao-serie-b-2027"], crest: "assets/crests/atletico-go.svg" },
   { id: "athletic", name: "Athletic Club", state: "MG", competitionIds: ["brasileirao-serie-b-2027"], crest: "assets/crests/athletic.svg" },
-  { id: "ceara", name: "Ceará", state: "CE", competitionIds: ["brasileirao-serie-b-2027"], crest: "assets/crests/ceara.svg" },
+  { id: "ceara", name: "Ceará", state: "CE", competitionIds: ["brasileirao-serie-b-2027", "cearense-2027"], crest: "assets/crests/ceara.svg" },
   { id: "chapecoense", name: "Chapecoense", state: "SC", competitionIds: ["brasileirao-serie-b-2027", "catarinense-2027"], crest: "assets/crests/chapecoense.svg" },
   { id: "crb", name: "CRB", state: "AL", competitionIds: ["brasileirao-serie-b-2027", "alagoano-2027"], crest: "assets/crests/crb.svg" },
   { id: "criciuma", name: "Criciúma", state: "SC", competitionIds: ["brasileirao-serie-b-2027", "catarinense-2027"], crest: "assets/crests/criciuma.svg" },
@@ -74,7 +74,7 @@ export const clubs = Object.freeze([
   { id: "londrina", name: "Londrina", state: "PR", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/londrina.svg" },
   { id: "america-mg", name: "América Mineiro", state: "MG", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/america-mg.svg" },
   { id: "ponte-preta", name: "Ponte Preta", state: "SP", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/ponte-preta.svg" },
-  { id: "floresta", name: "Floresta", state: "CE", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/floresta.svg" },
+  { id: "floresta", name: "Floresta", state: "CE", competitionIds: ["brasileirao-serie-c-2027", "cearense-2027"], crest: "assets/crests/floresta.svg" },
   { id: "botafogo-pb", name: "Botafogo-PB", state: "PB", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/botafogo-pb.svg" },
   { id: "brusque", name: "Brusque", state: "SC", competitionIds: ["brasileirao-serie-c-2027", "catarinense-2027"], crest: "assets/crests/brusque.svg" },
   { id: "paysandu", name: "Paysandu", state: "PA", competitionIds: ["brasileirao-serie-c-2027"], crest: "assets/crests/paysandu.svg" },
@@ -102,10 +102,10 @@ export const clubs = Object.freeze([
   { id: "jacuipense", name: "Jacuipense", state: "BA", competitionIds: ["brasileirao-serie-d-2027", "baiano-2027"], crest: "assets/crests/jacuipense.svg" },
   { id: "jequie", name: "Jequié", state: "BA", competitionIds: ["brasileirao-serie-d-2027", "baiano-2027"], crest: "assets/crests/jequie.svg" },
   { id: "juazeirense", name: "Juazeirense", state: "BA", competitionIds: ["brasileirao-serie-d-2027", "baiano-2027"], crest: "assets/crests/juazeirense.svg" },
-  { id: "ferroviario-ce", name: "Ferroviário", state: "CE", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/ferroviario-ce.svg" },
-  { id: "horizonte", name: "Horizonte", state: "CE", competitionIds: ["brasileirao-serie-d-2027"] },
-  { id: "iguatu", name: "Iguatu", state: "CE", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/iguatu.svg" },
-  { id: "maracana", name: "Maracanã", state: "CE", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/maracana.svg" },
+  { id: "ferroviario-ce", name: "Ferroviário", state: "CE", competitionIds: ["brasileirao-serie-d-2027", "cearense-2027"], crest: "assets/crests/ferroviario-ce.svg" },
+  { id: "horizonte", name: "Horizonte", state: "CE", competitionIds: ["brasileirao-serie-d-2027", "cearense-2027"] },
+  { id: "iguatu", name: "Iguatu", state: "CE", competitionIds: ["brasileirao-serie-d-2027", "cearense-2027"], crest: "assets/crests/iguatu.svg" },
+  { id: "maracana", name: "Maracanã", state: "CE", competitionIds: ["brasileirao-serie-d-2027", "cearense-2027"], crest: "assets/crests/maracana.svg" },
   { id: "brasiliense", name: "Brasiliense", state: "DF", competitionIds: ["brasileirao-serie-d-2027", "brasiliense-2027"], crest: "assets/crests/brasiliense.svg" },
   { id: "capital-df", name: "Capital-DF", state: "DF", competitionIds: ["brasileirao-serie-d-2027", "brasiliense-2027"], crest: "assets/crests/capital-df.svg" },
   { id: "ceilandia", name: "Ceilândia", state: "DF", competitionIds: ["brasileirao-serie-d-2027", "brasiliense-2027"], crest: "assets/crests/ceilandia.svg" },
@@ -205,7 +205,10 @@ export const clubs = Object.freeze([
   { id: "vilavelhense", name: "Vilavelhense", state: "ES", competitionIds: ["capixaba-2027"] },
   { id: "vitoria-es", name: "Vitória-ES", state: "ES", competitionIds: ["capixaba-2027"] },
   { id: "concordia-sc", name: "Concórdia", state: "SC", competitionIds: ["catarinense-2027"] },
-  { id: "hercilio-luz", name: "Hercílio Luz", state: "SC", competitionIds: ["catarinense-2027"] }
+  { id: "hercilio-luz", name: "Hercílio Luz", state: "SC", competitionIds: ["catarinense-2027"] },
+  { id: "icasa", name: "Icasa", state: "CE", competitionIds: ["cearense-2027"] },
+  { id: "itapipoca", name: "Itapipoca", state: "CE", competitionIds: ["cearense-2027"] },
+  { id: "maranguape", name: "Maranguape", state: "CE", competitionIds: ["cearense-2027"] }
 ]);
 
 export function getClubsForCompetition(competitionId) {
