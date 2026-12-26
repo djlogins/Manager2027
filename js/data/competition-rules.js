@@ -1,6 +1,7 @@
 // Critérios oficiais resumidos dos regulamentos específicos 2027.
 // Datas-base oficiais são preservadas; datas sem tabela oficial permanecem identificadas como simulação.
 export const competitionRules = Object.freeze({
+  "brasileirao-serie-d-2027": { source: "REC Série D 2026 como referência; REC 2027 pendente", firstPhase: { groups: 16, clubsPerGroup: 6, rounds: 10, matchesPerGroup: 30, qualifiersPerGroup: 4, totalMatches: 480 }, knockout: ["64 clubes", "32 clubes", "16 clubes", "8 clubes"], playoffs: { clubs: 4, ties: 2, promotionPlaces: 2 }, semifinals: { clubs: 4, promotionPlaces: 4 }, final: { type: "two-legs" }, promotionPlaces: 6, championCopaDoBrasil2028: "third-phase", calendar: { startDate: "2027-04-04", endDate: "2027-09-12", pauseStart: "2027-06-19", pauseEnd: "2027-07-10" } },
   "brasileirao-serie-c-2027": {
     source: "CBF — comunicado de manutenção do formato em 2027 + REC Série C 2026 como referência provisória; REC 2027 detalhado pendente",
     firstPhase: { type: "single-round-robin", clubs: 24, rounds: 23, matches: 276, qualifiers: 8, relegated: 2 },
