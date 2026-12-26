@@ -62,8 +62,7 @@ export function simulateGlobalFootball(career, {
     let storedResults = normalizeResults(savedCompetition.results);
     if (competitionId === "copa-verde-2027") {
       storedResults = mergeResults(
-        storedResults,
-        normalizeResults(previousState.competitions["copa-norte-2027"]?.results),
+        mergeResults(storedResults, normalizeResults(previousState.competitions["copa-norte-2027"]?.results)),
         normalizeResults(previousState.competitions["copa-centro-oeste-2027"]?.results)
       );
     }
