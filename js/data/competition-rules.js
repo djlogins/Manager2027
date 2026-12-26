@@ -170,6 +170,19 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-01-03", endDate: "2027-03-07", firstPhaseLastRound: "2027-02-14", knockoutDates: ["2027-02-21","2027-02-28","2027-03-07"] }
   }
   ,
+  "mineiro-2027": {
+    source: "FMF — REC Campeonato Mineiro SICOOB 2027 — Módulo I e tabela detalhada atualizada pelas Notas Oficiais 297/2026, 298/2026 e 299/2026",
+    firstPhase: { type: "cross-group-single-round-robin", groups: 2, clubsPerGroup: 6, rounds: 6, matches: 36, qualifiersPerGroup: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
+    quarterFinals: { pairings: "4º A x 1º A; 3º A x 2º A; 4º B x 1º B; 3º B x 2º B", legs: 2, higherSeedHomeSecondLeg: true, aggregateTie: "penalties" },
+    semiFinals: { pairings: "vencedor C x vencedor D; vencedor E x vencedor F", legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    inconfidencia: { clubs: 4, semiFinals: { legs: 2 }, final: { legs: 2 }, aggregateTie: "penalties" },
+    interiorChampion: { conditional: true, rules: "Clube do interior mais bem colocado; se nenhum chegar à final e dois forem eliminados na semifinal, disputam o título em ida e volta." },
+    relegation: { places: 2, destination: "mineiro-modulo-ii-2028", rule: "Último colocado de cada grupo" },
+    calendar: { startDate: "2027-01-03", firstPhaseEnd: "2027-01-23", quarterFinals: ["2027-01-31","2027-02-06"], semiFinals: ["2027-02-14","2027-02-21"], final: ["2027-02-28","2027-03-07"] },
+    calendarCoverage: "Tabela detalhada oficial cobre os 36 jogos da fase classificatória; datas das fases finais conforme REC, sem horários ou estádios publicados."
+  },
   "mato-grossense-2027": {
     source: "FMF — Conselho Técnico de 10/11/2026 e Tabela Básica publicada em 23/11/2026; regulamento específico detalhado ainda pendente",
     firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 6, directSemiFinalists: 2, quarterFinalists: 4, relegated: 2 },
