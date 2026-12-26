@@ -1,3 +1,12 @@
+## [0.129.0] — 2026-12-26 — Etapa 45: Campeonato Paraibano 2027
+
+- Dez participantes confirmados pela FPF-PB; clubes já cadastrados foram reutilizados e cinco novas identidades adicionadas sem escudos artificiais.
+- Primeira fase em turno único, nove rodadas e 45 jogos, preservando os confrontos e mandos da tabela básica oficial.
+- Semifinais em ida e volta (1º x 4º e 2º x 3º); final em jogo único na casa do clube de melhor campanha.
+- Dois últimos colocados rebaixados; campeão e vice com vagas previstas na Copa do Brasil e Copa do Nordeste de 2028.
+- A tabela básica consultada informa início previsto em 16/01, mas não publica dias/horários individuais; o Manager2027 identifica as datas da primeira fase e das semifinais como janelas geradas.
+- Versão 0.129.0 e cache offline v222; saves preservados.
+
 ## [0.128.0] — 2026-12-26 — Etapa 44: Campeonato Mineiro 2027
 
 - Doze participantes oficiais do Módulo I, com Atlético, Cruzeiro, América, Betim, North, Pouso Alegre, Tombense, Uberlândia e URT reutilizados no catálogo.
