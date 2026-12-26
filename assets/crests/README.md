@@ -207,3 +207,91 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - A licença MIT do repositório de origem está registrada em `SOURCE-LICENSE-MIT.txt`; marcas e escudos continuam pertencendo aos clubes.
 - Guarani e Volta Redonda reutilizam os escudos locais já existentes, sem duplicação.
 - Os 24 participantes da Série C têm agora arquivos locais vinculados ao catálogo.
+
+
+## Brasileirão Série D 2027 — escudos disponíveis
+
+| Clube | Arquivo local |
+|---|---|
+| Bangu | `bangu.svg` |
+| Boavista | `boavista.svg` |
+| Madureira | `madureira.svg` |
+| Nova Iguaçu | `nova-iguacu.svg` |
+| Portuguesa | `portuguesa-rj.svg` |
+| Capivariano | `capivariano.svg` |
+| Portuguesa | `portuguesa-sp.svg` |
+| Primavera | `primavera.svg` |
+| Trem | `trem-ap.svg` |
+| Humaitá | `humaita.svg` |
+| CSA | `csa.svg` |
+| Manauara | `manauara.svg` |
+| Manaus | `manaus.svg` |
+| Jacuipense | `jacuipense.svg` |
+| Jequié | `jequie.svg` |
+| Juazeirense | `juazeirense.svg` |
+| Ferroviário | `ferroviario-ce.svg` |
+| Iguatu | `iguatu.svg` |
+| Maracanã | `maracana.svg` |
+| Brasiliense | `brasiliense.svg` |
+| Capital-DF | `capital-df.svg` |
+| Ceilândia | `ceilandia.svg` |
+| Agro EC | `agro.svg` |
+| Anapolina | `anapolina.svg` |
+| Aparecidense | `aparecidense.svg` |
+| CRAC | `crac.svg` |
+| Jataiense | `jataiense.svg` |
+| IAPE | `iape.svg` |
+| Imperatriz | `imperatriz.svg` |
+| Moto Club | `moto-club.svg` |
+| Sampaio Corrêa | `sampaio-correa-ma.svg` |
+| Luverdense | `luverdense.svg` |
+| Mixto | `mixto.svg` |
+| Ivinhema | `ivinhema.svg` |
+| Operário-MS | `operario-ms.svg` |
+| Betim | `betim.svg` |
+| North | `north.svg` |
+| Pouso Alegre | `pouso-alegre.svg` |
+| Tombense | `tombense.svg` |
+| URT | `urt.svg` |
+| Águia de Marabá | `aguia-maraba.svg` |
+| Tuna Luso | `tuna-luso.svg` |
+| Campinense | `campinense.svg` |
+| Serra Branca | `serra-branca.svg` |
+| Sousa | `sousa.svg` |
+| Treze | `treze.svg` |
+| Azuriz | `azuriz.svg` |
+| Cianorte | `cianorte.svg` |
+| FC Cascavel | `fc-cascavel.svg` |
+| Foz do Iguaçu | `foz-do-iguacu.svg` |
+| São Joseense | `sao-joseense.svg` |
+| Maguary | `maguary.svg` |
+| Retrô | `retro.svg` |
+| Altos | `altos.svg` |
+| Fluminense-PI | `fluminense-pi.svg` |
+| Piauí | `piaui.svg` |
+| América-RN | `america-rn.svg` |
+| Brasil de Pelotas | `brasil-pelotas.svg` |
+| Guarany de Bagé | `guarany-bage.svg` |
+| Novo Hamburgo | `novo-hamburgo.svg` |
+| São José-RS | `sao-jose-rs.svg` |
+| São Luiz | `sao-luiz.svg` |
+| Guaporé | `guapore.svg` |
+| Porto Velho | `porto-velho.svg` |
+| GAS | `gas.svg` |
+| Joinville | `joinville.svg` |
+| Marcílio Dias | `marcilio-dias.svg` |
+| Santa Catarina | `santa-catarina.svg` |
+| São José-SP | `sao-jose-sp.svg` |
+| Velo Clube | `velo-clube.svg` |
+| XV de Piracicaba | `xv-piracicaba.svg` |
+| Confiança | `confianca.svg` |
+| Itabaiana | `itabaiana.svg` |
+| Sergipe | `sergipe.svg` |
+| Tocantinópolis | `tocantinopolis.svg` |
+| União-TO | `uniao-to.svg` |
+
+**Sem escudo local confirmado (20):** Santos-AP, São José-AP, Rio Branco-AC, Santa Cruz-AC, Murici, Horizonte, Sobradinho, Porto Vitória, Rio Branco VN, Bataguassu, Cametá, Castanhal, Decisão, Atlético-PI, Potiguar de Mossoró, Gramadense, Rondoniense, Baré, Camboriú, Desportiva Aracaju. Esses clubes permanecem cadastrados, mas usam o tratamento genérico do aplicativo até que uma imagem confiável seja localizada.
+
+- Os novos SVGs foram obtidos do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`, em `logos/brazil/`.
+- A licença MIT da origem está registrada em `SOURCE-LICENSE-MIT.txt`; os direitos das marcas e escudos pertencem aos respectivos clubes.
+- Não foram usados escudos aproximados ou reconstruções artificiais.
