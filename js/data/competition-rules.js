@@ -90,6 +90,15 @@ export const competitionRules = Object.freeze({
     relegation: { places: 2, destination: "acreano-serie-b-2028" },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-22", semiFinalDates: ["2027-03-06","2027-03-13"], thirdPlaceDate: "2027-03-19", finalDate: "2027-03-22", updatedFirstFixtures: true }
   }
+  ,"alagoano-2027": {
+    source: "FAF — regulamento específico e tabela detalhada do Alagoano Série A 2027, publicada em 18/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, qualifiers: 4, relegated: 1 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherSeedHomeSecondLeg: true, penaltiesOnAggregateTie: true },
+    final: { legs: 2, firstLegDate: "2027-02-27", secondLegDate: "2027-03-06", penaltiesOnAggregateTie: true },
+    relegation: { places: 1, destination: "alagoano-serie-b-2028" },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-06", semiFinalWindows: [["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"]], finalDates: ["2027-02-27","2027-03-06"] }
+  }
 });
 
 export function getCompetitionRules(competitionId) {
