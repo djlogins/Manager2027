@@ -115,7 +115,7 @@ export const clubs = Object.freeze([
   { id: "real-brasilia", name: "Real Brasília", state: "DF", competitionIds: ["brasiliense-2027"] },
   { id: "samambaia-df", name: "Samambaia", state: "DF", competitionIds: ["brasiliense-2027"] },
   { id: "taguatinga-df", name: "Taguatinga", state: "DF", competitionIds: ["brasiliense-2027"] },
-  { id: "porto-vitoria", name: "Porto Vitória", state: "ES", competitionIds: ["brasileirao-serie-d-2027"] },
+  { id: "porto-vitoria", name: "Porto Vitória", state: "ES", competitionIds: ["brasileirao-serie-d-2027", "capixaba-2027"] },
   { id: "rio-branco-vn", name: "Rio Branco VN", state: "ES", competitionIds: ["brasileirao-serie-d-2027"] },
   { id: "agro", name: "Agro EC", state: "GO", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/agro.svg" },
   { id: "anapolina", name: "Anapolina", state: "GO", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/anapolina.svg" },
@@ -195,6 +195,15 @@ export const clubs = Object.freeze([
   { id: "coruripe", name: "Coruripe", state: "AL", competitionIds: ["alagoano-2027"] },
   { id: "penedense", name: "Penedense", state: "AL", competitionIds: ["alagoano-2027"] },
   { id: "sporting-al", name: "Sporting FC", state: "AL", competitionIds: ["alagoano-2027"] },
+  { id: "desportiva-ferroviaria", name: "Desportiva Ferroviária", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "estrela-do-norte", name: "Estrela do Norte", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "forte-es", name: "Forte FC", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "linhares-fc", name: "Linhares FC", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "real-noroeste", name: "Real Noroeste", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "rio-branco-es", name: "Rio Branco-ES", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "serra-es", name: "Serra", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "vilavelhense", name: "Vilavelhense", state: "ES", competitionIds: ["capixaba-2027"] },
+  { id: "vitoria-es", name: "Vitória-ES", state: "ES", competitionIds: ["capixaba-2027"] },
 ]);
 
 export function getClubsForCompetition(competitionId) {

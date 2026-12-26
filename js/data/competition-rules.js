@@ -108,9 +108,20 @@ export const competitionRules = Object.freeze({
     relegation: { places: 2, destination: "candangao-serie-b-2028" },
     nationalPlaces: { champion: ["brasileirao-serie-d-2028","copa-do-brasil-2028","copa-centro-oeste-2028"], runnerUp: "conditional-on-available-spots" },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-20", roundWindows: [["2027-01-09","2027-01-10"],["2027-01-16","2027-01-17"],["2027-01-20"],["2027-01-23","2027-01-24"],["2027-01-30","2027-01-31"],["2027-02-04","2027-02-06"],["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"],["2027-02-27","2027-02-28"]], carnivalPause: ["2027-02-07","2027-02-11"] }
+  },
+  "capixaba-2027": {
+    source: "FES — Regulamento Específico do Campeonato Estadual Série A 2027 e tabela detalhada publicada em 07/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 8, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHeadPoints","redCards","yellowCards","draw"],
+    quarterFinals: { pairings: "8º x 1º; 7º x 2º; 6º x 3º; 5º x 4º", legs: 2, topFourHomeSecondLeg: true, topFourAggregateTieAdvantage: true, dates: [["2027-02-24"],["2027-02-27"]] },
+    semiFinals: { pairings: "confronto 4 x confronto 1; confronto 3 x confronto 2", legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties", dates: [["2027-03-06"],["2027-03-13"]] },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties", dates: [["2027-03-20"],["2027-03-27"]] },
+    relegation: { places: 2, destination: "capixaba-serie-b-2028" },
+    nationalPlaces: { champion: ["brasileirao-serie-d-2028","copa-do-brasil-2028","copa-regional-2028"], runnerUp: "copa-do-brasil-2028" },
+    calendar: { startDate: "2027-01-12", endDate: "2027-03-27", firstPhaseLastRoundSimultaneous: true }
   }
 });
-
+ 
 export function getCompetitionRules(competitionId) {
   return competitionRules[competitionId] ?? null;
 }
