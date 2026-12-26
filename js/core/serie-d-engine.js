@@ -298,7 +298,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     getFixtures,getAvailableMatches,recordMatchResult,getResults:()=>matchEngine.getResults(),getProgress,
     getGroups:()=>groups(),getStandings:groupId=>groupId?firstStandings(groupId):groups().flatMap(group=>firstStandings(group.id)),
     getTopScorers,getStatistics,
-    getRules:()=>({participants:96,groups:16,clubsPerGroup:6,firstPhaseRounds:10,firstPhaseMatches:480,qualifiers:64,knockoutPhases:5,playoffPlaces:2,semifinalPlaces:4,promotionPlaces:6,totalMatches:610}),
+    getRules:()=>({participants:96,groups:16,clubsPerGroup:6,firstPhaseRounds:10,firstPhaseMatches:480,qualifiers:64,knockoutPhases:7,playoffPlaces:2,semifinalPlaces:4,promotionPlaces:6,totalMatches:610}),
     getNationalPlaces:()=>({status:"provisional-rec-2026",competitionId:COMPETITION_ID,promotedToSerieC:getProgress().promoted,championForCopaDoBrasilThirdPhase:getProgress().champion}),
     getCoverage:()=>"96 clubes; 16 grupos de seis; 480 jogos na primeira fase; mata-mata em ida e volta; quatro acessos diretos pelas semifinais e duas vagas via playoffs."
   });
