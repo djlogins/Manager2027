@@ -128,6 +128,22 @@ export const competitions = Object.freeze([
     calendarPolicy: "Datas e horários conforme tabela publicada pela FAF; estádios ainda a definir.",
     officialSource: "FAF — Regulamento Específico e Tabela do Amapazão Série A 2027"
   },
+  {
+    id: "acreano-2027", name: "Campeonato Acreano Série A", shortName: "Acreanão",
+    season: 2027, federation: "FFAC", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-22",
+    format: {
+      firstPhase: "Oito clubes em turno único, sete rodadas e 28 partidas.",
+      qualified: 4,
+      semiFinals: "Ida e volta: 1º x 4º e 2º x 3º; os dois primeiros têm vantagem de dois resultados iguais.",
+      thirdPlace: "Jogo único entre os derrotados das semifinais; vencedor recebe a terceira vaga acreana na Copa do Brasil 2028.",
+      final: "Jogo único; empate decidido nos pênaltis.",
+      relegated: 2
+    },
+    rulesStatus: "official-format-and-updated-initial-fixtures-published; remaining-fixture-days-generated",
+    calendarPolicy: "Tabela FFAC atualizada em 21/12/2026; partidas divulgadas preservam datas, horários e estádios; jogos sem detalhe textual usam datas-base geradas pelo Manager2027.",
+    officialSource: "FFAC — Congresso técnico, tabela detalhada e alterações de 21/12/2026"
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
