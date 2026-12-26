@@ -75,7 +75,7 @@ export const footballContinents = Object.freeze([
       available("brasileirao-serie-d-2027", "Brasileirão Série D 2027"),
       planned("copa-do-brasil-2027", "Copa do Brasil 2027"),
       available("copa-do-nordeste-2027", "Copa do Nordeste 2027"),
-      planned("copa-norte-2027", "Copa Norte 2027"),
+      available("copa-norte-2027", "Copa Norte 2027"),
       available("copa-centro-oeste-2027", "Copa Centro-Oeste 2027"),
       planned("copa-verde-2027", "Copa Verde 2027 — decisão geral"),
       planned("copa-sul-sudeste-2027", "Copa Sul-Sudeste 2027")

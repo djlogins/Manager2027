@@ -19,6 +19,7 @@ import { createCatarinenseSeasonEngine } from "./catarinense-engine.js";
 import { createCearenseSeasonEngine } from "./cearense-engine.js";
 import { createCopaCentroOesteSeasonEngine } from "./copa-centro-oeste-engine.js";
 import { createCopaDoNordesteSeasonEngine } from "./copa-do-nordeste-engine.js";
+import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
 import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
@@ -52,6 +53,10 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
   if (competitionId === "copa-do-nordeste-2027") {
     const league = createCopaDoNordesteSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({ getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches, recordMatchResult: league.recordMatchResult, getResults: league.getResults, getProgress: league.getProgress, getGroups: league.getGroups, getStandings: league.getStandings, getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: league.getRules, getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage });
+  }
+  if (competitionId === "copa-norte-2027") {
+    const league = createCopaNorteSeasonEngine({ seasonYear, savedResults });
     return Object.freeze({ getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches, recordMatchResult: league.recordMatchResult, getResults: league.getResults, getProgress: league.getProgress, getGroups: league.getGroups, getStandings: league.getStandings, getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: league.getRules, getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage });
   }
   if (competitionId === "copa-centro-oeste-2027") {
