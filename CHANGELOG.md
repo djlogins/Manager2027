@@ -1,3 +1,14 @@
+## [0.114.0] — 2026-12-26
+
+### Adicionado
+- Campeonato Alagoano Série A 2027: oito clubes, primeira fase em turno único (28 jogos), semifinais e final em ida e volta.
+- Tabela detalhada da FAF de 18/12/2026 integrada com datas, horários e estádios publicados; locais ainda indefinidos permanecem sem preenchimento inventado.
+- Um rebaixamento, conforme o regulamento divulgado.
+- Motor de temporada, progressão de fases, critérios de desempate e testes automatizados do Alagoano.
+
+### Processo
+- Versão 0.114.0 e cache offline v205; PR #27 continua aberta, em rascunho e sem merge na main.
+
 ## [0.113.0] — 2026-12-26
 
 ### Campeonato Acreano Série A 2027 — Acreanão
