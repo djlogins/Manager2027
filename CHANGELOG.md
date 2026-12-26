@@ -1,3 +1,15 @@
+## [0.108.0] — 2026-12-26
+
+### Adicionado
+- Brasileirão Série C 2027 liberado para iniciar novas carreiras com qualquer um dos 24 clubes confirmados.
+- Motor de temporada com 276 jogos na primeira fase, oito classificados, dois quadrangulares de ida e volta, quatro acessos, dois rebaixamentos e final em dois jogos.
+- Clubes sem elenco real cadastrado recebem elenco provisório isolado no save da nova carreira, sem alterar o catálogo global ou outras carreiras.
+
+### Validação e preservação
+- Testes de seleção cobrem os 24 participantes; a competição segue em branch de desenvolvimento para teste visual e de carreira.
+- Versão 0.108.0 e cache offline v194 sincronizados.
+- PR #27 permanece aberta e em rascunho; nenhuma alteração na main ou nos saves existentes.
+
 ## [0.107.1] — 2026-12-26
 
 ### Melhorado
