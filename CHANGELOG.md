@@ -1,3 +1,17 @@
+## [0.102.0] — 2026-12-26
+
+### Adicionado
+- Brasileirão Série B 2027: incluídos os 16 escudos SVG locais que faltavam; os quatro clubes que já tinham escudos no catálogo reutilizam seus arquivos existentes.
+- Os 20 participantes da Série B agora têm distintivos locais vinculados aos IDs estáveis dos clubes.
+- Os 16 novos arquivos foram incorporados ao cache offline do aplicativo.
+
+### Fontes, testes e preservação
+- Escudos obtidos do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`, sob a licença MIT declarada pelo repositório.
+- Testes verificam a presença e validade dos 20 SVGs da Série B.
+- Versão 0.102.0 e cache do Service Worker v185 sincronizados.
+- Trabalho exclusivo na branch `etapa-31-escudos-brasileirao-serie-a`; PR #27 continua aberta e em rascunho.
+- Nenhuma alteração na `main` ou nos arquivos de saves/carreiras.
+
 ## [0.101.0] — 2026-12-25
 
 ### Melhorado

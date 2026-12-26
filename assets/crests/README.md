@@ -135,3 +135,42 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Os dois arquivos estão vinculados aos IDs específicos `portuguesa-ap` e `rio-norte-ap`, sem confusão com homônimos de outros estados.
 - Os arquivos foram adicionados ao app shell do service worker para disponibilidade offline.
 - Os outros seis escudos do Amapazão permanecem pendentes de obtenção e validação como arquivos locais.
+
+
+## Brasileirão Série B 2027 — escudos adicionados
+
+| Clube | Arquivo local |
+|---|---|
+| Atlético Goianiense | `atletico-go.svg` |
+| Athletic Club | `athletic.svg` |
+| Botafogo (RJ) | `botafogo-rj.svg` — reutilizado |
+| Botafogo-SP | `botafogo-sp.svg` — reutilizado |
+| Ceará | `ceara.svg` |
+| Chapecoense | `chapecoense.svg` |
+| CRB | `crb.svg` |
+| Criciúma | `criciuma.svg` |
+| Cuiabá | `cuiaba.svg` |
+| Ferroviária | `ferroviaria.svg` — reutilizado |
+| Goiás | `goias.svg` |
+| Internacional | `internacional.svg` |
+| Inter de Limeira | `inter-de-limeira.svg` |
+| Maringá | `maringa.svg` |
+| Náutico | `nautico.svg` |
+| Operário-PR | `operario-pr.svg` |
+| Remo | `remo.svg` |
+| Santa Cruz | `santa-cruz.svg` |
+| São Bernardo | `sao-bernardo.svg` — reutilizado |
+| Sport | `sport.svg` |
+
+- Os 16 novos arquivos SVG vieram do repositório JoseArroyave/football-logos, fixado no commit `5ab11fed47427b3003f4b276554491fe683387b1`: https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil
+- O repositório declara licença MIT; a licença está registrada em `SOURCE-LICENSE-MIT.txt`. Os escudos e marcas permanecem pertencendo aos respectivos clubes.
+- Os 20 escudos estão vinculados ao catálogo e incluídos no cache offline.
+
+## Estado dos escudos após esta atualização
+
+- Carioca 2027: 12/12.
+- Paulistão A1 2027: 16/16.
+- Brasileirão Série A 2027: 20/20.
+- Brasileirão Série B 2027: 20/20.
+- Amapazão Série A 2027: 2/8 (os outros seis continuam pendentes).
+- Total de arquivos locais vinculados: 66.

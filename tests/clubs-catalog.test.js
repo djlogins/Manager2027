@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 
-test("club catalog contains the 12 Carioca, 16 Paulista A1 and 10 additional national clubs", () => {
+test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national competitions catalog", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
   assert.equal(clubs.length, 62);
@@ -85,3 +85,15 @@ function clubIdsAreValid(club, competitionIds) {
     && club.competitionIds.length > 0
     && club.competitionIds.every(id => competitionIds.has(id));
 }
+
+test("todos os 20 participantes da Série B têm escudo SVG local válido", async () => {
+  const serieB = getClubsForCompetition("brasileirao-serie-b-2027");
+  assert.equal(serieB.length, 20);
+  assert.equal(serieB.filter(club => club.crest).length, 20);
+  for (const club of serieB) {
+    assert.equal(club.crest, "assets/crests/" + club.id + ".svg");
+    const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+});
