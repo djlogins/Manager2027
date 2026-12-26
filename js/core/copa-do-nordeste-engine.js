@@ -43,14 +43,20 @@ function standings(matches, results, clubIds) {
     const result = results.get(match.id);
     if (!result || !Number.isInteger(result.homeGoals) || !Number.isInteger(result.awayGoals)) continue;
     const home = rows.get(match.home), away = rows.get(match.away);
-    home.played++; away.played++;
-    home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals;
-    away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
-    home.yellowCards += Number(result.homeYellowCards ?? 0); away.yellowCards += Number(result.awayYellowCards ?? 0);
-    home.redCards += Number(result.homeRedCards ?? 0); away.redCards += Number(result.awayRedCards ?? 0);
-    if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
-    else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
-    else { home.draws++; away.draws++; home.points++; away.points++; }
+    if (home) {
+      home.played++; home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals;
+      home.yellowCards += Number(result.homeYellowCards ?? 0); home.redCards += Number(result.homeRedCards ?? 0);
+      if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; }
+      else if (result.homeGoals < result.awayGoals) home.losses++;
+      else { home.draws++; home.points++; }
+    }
+    if (away) {
+      away.played++; away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
+      away.yellowCards += Number(result.awayYellowCards ?? 0); away.redCards += Number(result.awayRedCards ?? 0);
+      if (result.awayGoals > result.homeGoals) { away.wins++; away.points += 3; }
+      else if (result.awayGoals < result.homeGoals) away.losses++;
+      else { away.draws++; away.points++; }
+    }
   }
   return [...rows.values()].map(item => ({ ...item, goalDifference: item.goalsFor - item.goalsAgainst }))
     .sort((a, b) => b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor || a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR"));
