@@ -1,7 +1,7 @@
 // Estrutura das competições baseada nos regulamentos oficiais publicados.
 // O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
-  { id: "brasileirao-serie-d-2027", name: "Campeonato Brasileiro Série D", season: 2027, country: "Brasil", federation: "CBF", status: "planned", participantCount: 96, promotionPlaces: 6, relegationPlaces: 0, startDate: "2027-04-04", endDate: "2027-09-12", phases: ["16 grupos de 6", "32 avos", "16 avos", "oitavas", "quartas", "playoffs de acesso", "semifinais", "final"], rulesStatus: "2026-format-reference; 2027-rec-pending" },
+  { id: "brasileirao-serie-d-2027", name: "Campeonato Brasileiro Série D", season: 2027, country: "Brasil", federation: "CBF", status: "available", participantCount: 96, promotionPlaces: 6, relegationPlaces: 0, startDate: "2027-04-04", endDate: "2027-09-12", phases: ["16 grupos de 6", "32 avos", "16 avos", "oitavas", "quartas", "playoffs de acesso", "semifinais", "final"], rulesStatus: "playable-2026-format-reference; 2027-rec-pending" },
   {
     id: "brasileirao-serie-c-2027", name: "Campeonato Brasileiro Série C", shortName: "Brasileirão Série C",
     season: 2027, federation: "CBF", tier: "Série C", participantCount: 24, startDate: "2027-04-04", endDate: "2027-10-31",
