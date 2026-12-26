@@ -1,3 +1,12 @@
+## [0.104.0] — 2026-12-26
+
+### Corrigido
+- A seleção do Brasileirão Série A agora exibe os 20 clubes, sem filtrar participantes pela existência de elenco real cadastrado.
+- Clubes sem elenco detalhado recebem 20 atletas provisórios identificados claramente como temporários, incluindo dois goleiros, para permitir montar relacionados e escalação.
+- Os atletas provisórios são gravados somente no save daquela carreira; o catálogo global e as carreiras existentes permanecem intactos.
+- Acrescentados testes para seleção dos 20 participantes e geração isolada do elenco provisório.
+- Versão, histórico, cache offline e testes sincronizados.
+
 ## [0.103.0] — 2026-12-26
 
 ### Corrigido
