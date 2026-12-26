@@ -230,7 +230,7 @@ export const competitions = Object.freeze([
       quarterFinals: "Oito melhores da classificação geral, 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º, em jogo único com mando do melhor classificado; empate nos pênaltis.",
       semiFinals: "Quatro vencedores em dois confrontos de ida e volta, ordenados pela campanha acumulada.",
       final: "Ida e volta; segundo jogo com mando do clube de melhor campanha acumulada.",
-      copaGoias: "Os quatro eliminados nas quartas disputam a Copa Goiás — Troféu Maguito Vilela, com semifinais e final em ida e volta para definir do 5º ao 8º.",
+      copaGoias: "Os quatro eliminados nas quartas disputam a Copa Goiás — Troféu Maguito Vilela, com semifinais e final em ida e volta para definir do 5º ao 8º; o campeão recebe R$ 100 mil.",
       relegation: "12º colocado rebaixado diretamente. 10º x 11º disputam playoff de permanência se a diferença for de até seis pontos; a volta só ocorre se, após a ida, a diferença acumulada for de até três pontos."
     },
     rulesStatus: "official-2027-rec-and-first-phase-detailed-table-published; knockout-calendar-pending",

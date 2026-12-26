@@ -31,7 +31,7 @@ Conforme REC da FGF publicado em 19/11/2026:
 - Os quatro eliminados nas quartas disputam a Copa Goiás, em duas semifinais e final, todas em ida e volta.
 - Ordenação dos quatro clubes por desempenho na primeira fase e nas quartas: 1º x 4º e 2º x 3º.
 - Os melhores classificados decidem as semifinais em casa. A volta da final pertence ao clube com melhor campanha acumulada, incluindo as semifinais.
-- Campeão recebe o Troféu Maguito Vilela e termina em 5º; vice termina em 6º; eliminados nas semifinais ficam em 7º e 8º por campanha.
+- Campeão recebe o Troféu Maguito Vilela, premiação de R$ 100 mil e termina em 5º; vice termina em 6º; eliminados nas semifinais ficam em 7º e 8º por campanha.
 
 ## Permanência e rebaixamento
 - 12º colocado é rebaixado diretamente.

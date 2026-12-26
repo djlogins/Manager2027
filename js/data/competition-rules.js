@@ -115,7 +115,7 @@ export const competitionRules = Object.freeze({
     quarterFinal: { type: "single-match", pairings: ["1º x 8º", "2º x 7º", "3º x 6º", "4º x 5º"], higherSeedHome: true, tie: "penalties" },
     semiFinal: { type: "two-legs", pairing: "melhor campanha x 4ª; 2ª x 3ª", tiebreakers: ["points", "aggregateGoalDifference", "penalties"] },
     final: { type: "two-legs", higherCampaignHomeSecondLeg: true, tiebreakers: ["points", "aggregateGoalDifference", "penalties"] },
-    copaGoias: { type: "two-legs-semifinals-and-final", participants: "four-quarterfinal-losers", purpose: "define-5th-through-8th-place" },
+    copaGoias: { type: "two-legs-semifinals-and-final", participants: "four-quarterfinal-losers", purpose: "define-5th-through-8th-place", trophyName: "Troféu Maguito Vilela", prizeMoney: 100000 },
     relegation: { direct: 1, playoff: "10º x 11º if points gap <= 6 or wins gap <= 2; return only if cumulative points gap <= 3 or wins gap <= 1", legs: 2 },
     tiebreakers: ["wins", "goalDifference", "goalsFor", "redCards", "yellowCards", "draw"], interiorChampion: "first interior club in final ranking"
   },
