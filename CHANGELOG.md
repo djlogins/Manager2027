@@ -1,3 +1,12 @@
+## [0.108.1] — 2026-12-26
+
+### Corrigido
+- Série C 2027 também marcada como disponível no catálogo geográfico usado pelo seletor de novas carreiras.
+
+### Validação e preservação
+- Versão 0.108.1 e cache offline v195 sincronizados.
+- Nenhuma alteração na main ou nos saves/carreiras existentes.
+
 ## [0.108.0] — 2026-12-26
 
 ### Adicionado
