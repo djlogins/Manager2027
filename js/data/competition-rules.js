@@ -48,6 +48,21 @@ export const competitionRules = Object.freeze({
       copaDoBrasil: { championRunnerUpAndThird: true, season: 2028 },
       copaNorte: { champion: true, season: 2028 }
     }
+  },
+  "baiano-2027": {
+    source: "FBF — Regulamento Baianão Série A 2027 e tabela atualizada em 20/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHeadPoints","headToHeadGoalDifference","redCards","yellowCards","draw"],
+    knockout: { semiFinal: "single", final: "single", penaltiesOnDraw: true },
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", homeAdvantage: "top-two-first-phase" },
+    final: { homeAdvantage: "best-campaign-across-first-phase-and-semifinal", dateWindow: ["2027-03-06","2027-03-07"] },
+    relegation: { places: 2, destination: "baiano-serie-b-2028" },
+    nationalQualification: {
+      copaDoNordeste: { championAndRunnerUp: true, thirdPlaceByRNC: 2027, season: 2028 },
+      copaDoBrasil: { championRunnerUpAndThird: true, fourthIfCopaGovernadorNotHeld: true, season: 2028 },
+      serieD: { places: 3, excludeNationalSeries: ["A","B","C","D"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-07", detailedRounds: [1,2,3,4,9], roundWindows: ["2027-01-23/2027-01-24","2027-01-30/2027-01-31","2027-02-06/2027-02-07","2027-02-13/2027-02-14"], semiFinalWindow: ["2027-02-27","2027-02-28"], finalWindow: ["2027-03-06","2027-03-07"] }
   }
 });
 
