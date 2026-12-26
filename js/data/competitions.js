@@ -172,6 +172,21 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela básica oficial da FFDF: rodadas 1 a 9 com datas-base; horários e estádios individuais não publicados na tabela básica ficam em aberto. Semifinais em 6/7 e 13/14 de março; final em 20 de março às 16h conforme o REC.",
     officialSource: "FFDF — Regulamento Específico e tabela básica do Candangão Série A 2027"
   },
+  {
+    id: "capixaba-2027", name: "Campeonato Capixaba Série A", shortName: "Capixabão",
+    season: 2027, federation: "FES", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-12", endDate: "2027-03-27",
+    format: {
+      firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
+      qualified: 8, relegated: 2,
+      quarterFinals: "Ida e volta: 8º x 1º, 7º x 2º, 6º x 3º e 5º x 4º; quatro melhores da primeira fase fazem a volta em casa e têm vantagem na igualdade do agregado.",
+      semiFinals: "Ida e volta: vencedor do confronto 4 x vencedor do confronto 1; vencedor do confronto 3 x vencedor do confronto 2. Melhor campanha decide em casa; empate no agregado vai aos pênaltis.",
+      final: "Ida e volta, com mando da volta para o clube de melhor campanha na primeira fase; empate no agregado decidido nos pênaltis."
+    },
+    rulesStatus: "official-regulation-and-detailed-fixtures-published-2026-12-07",
+    calendarPolicy: "Tabela detalhada da FES publicada em 07/12/2026: 45 jogos da primeira fase com datas, horários e estádios; mata-mata em 24/27 de fevereiro, 6/13 de março e 20/27 de março. Horários e estádios das fases finais ainda não publicados.",
+    officialSource: "FES — Regulamento Específico do Campeonato Estadual Série A 2027 e Tabela Detalhada publicada em 07/12/2026"
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
