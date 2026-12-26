@@ -181,7 +181,7 @@ export const brazilianNationalCompetitions = Object.freeze([
       countryId: "brazil",
       federation: "CBF",
       tier: "Regional Cup Final",
-      status: "planned",
+      status: "available",
       startDate: "2027-03-24",
       endDate: "2027-06-13",
       participantCount: 2,

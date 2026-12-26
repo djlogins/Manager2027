@@ -1,3 +1,40 @@
+## [0.123.0] — 2026-12-26 — Etapa 38: Copa Verde 2027
+
+- Motor da decisão geral em ida e volta entre os campeões da Copa Norte e da Copa Centro-Oeste, integrado à simulação autônoma, ao calendário global e à agenda pessoal.
+- Final liberada automaticamente somente após a conclusão dos dois campeonatos regionais.
+- Desempate por pontos ganhos nos dois jogos, saldo de gols e pênaltis na partida de volta.
+- Copa Verde disponibilizada no catálogo e na linha do tempo; a seleção de carreira continua vinculada aos campeões regionais, sem inventar clubes participantes.
+- Datas projetadas de 3 e 7 de junho de 2027, usando a edição 2026 como referência até publicação do REC e da tabela oficiais de 2027.
+- Testes específicos da progressão regional para a decisão geral; versão 0.123.0 e cache offline v216.
+
+## [0.122.0] — 2026-12-26 — Etapa 37: Copa Norte 2027
+
+- Integração dos 12 participantes reportados para 2027: Rio Branco-AC, Santa Cruz-AC, Santos-AP, Amazonas, Nacional-AM, Águia de Marabá, Paysandu, Remo, Guaporé, Rondoniense, Baré e GAS.
+- Motor jogável com dois grupos de seis, cinco rodadas, 30 partidas na fase de grupos, duas quartas em jogo único e final regional em ida e volta (34 partidas no total).
+- Campeão com vaga projetada na terceira fase da Copa do Brasil 2028 e classificado para enfrentar o campeão da Copa Centro-Oeste na decisão da Copa Verde.
+- Janela regional CBF de 24/03 a 13/06/2027; grupos, confrontos e datas individuais gerados até publicação do REC e do sorteio oficiais.
+- Participantes reportados pela imprensa em 07/12/2026, ainda sujeitos à homologação da CBF; formato de referência: REC da Copa Verde 2026.
+- Escudos locais confiáveis reaproveitados; Rio Branco-AC, Santa Cruz-AC, Rondoniense e Baré permanecem sem escudo local confirmado, sem criação de distintivos artificiais.
+- Versão 0.122.0 e cache offline v215; PR #28 permanece aberta, sem merge na main.
+
+## [0.121.0] — 2026-12-26 — Etapa 36: Copa do Nordeste 2027
+
+- Integração dos 20 participantes reportados para a edição de 2027.
+- Motor jogável com quatro grupos de cinco, cruzamentos A x B e C x D, 50 jogos na fase de grupos e mata-mata até 60 partidas.
+- Quartas em jogo único; semifinais e final em ida e volta, com pênaltis nos empates previstos.
+- Janela oficial CBF de 24/03 a 13/06/2027; grupos, confrontos e datas individuais gerados até publicação do REC e do sorteio oficiais.
+- Formato de referência: REC da Copa do Nordeste 2026 (CBF); participantes reportados em 03/12/2026, ainda sujeitos à homologação.
+- Escudos existentes reaproveitados; nenhum escudo artificial criado.
+
+## [0.120.0] — 2026-12-26 — Etapa 35: Copa Centro-Oeste 2027
+
+- Cadastro dos 12 participantes reportados para 2027 e integração à seleção de carreira.
+- Motor jogável com dois grupos de seis, cinco rodadas, quartas em jogo único e final regional em ida e volta.
+- Grupos, confrontos e datas individuais gerados até publicação do REC e do sorteio oficiais de 2027.
+- Formato de referência: REC da Copa Verde 2026 (CBF).
+- Campeão com vaga prevista na terceira fase da Copa do Brasil 2028, conforme referência do regulamento regional.
+- Cache offline v213.
+
 ## [0.119.0] — 2026-12-26
 
 ### Adicionado

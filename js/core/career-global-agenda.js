@@ -17,7 +17,11 @@ export function getCareerCompetitionResults(career, competitionId) {
   if (!career || typeof competitionId !== "string" || !competitionId) return [];
   const globalResults = career.globalFootballState?.competitions?.[competitionId]?.results ?? [];
   const selectedResults = career.competitionId === competitionId ? career.matchResults ?? [] : [];
-  return mergeMatchResults(globalResults, selectedResults);
+  const regionalResults = competitionId === "copa-verde-2027" ? [
+    career.globalFootballState?.competitions?.["copa-norte-2027"]?.results ?? [],
+    career.globalFootballState?.competitions?.["copa-centro-oeste-2027"]?.results ?? []
+  ] : [];
+  return mergeMatchResults(globalResults, selectedResults, ...regionalResults);
 }
 
 export function getCareerCompetitionFixtures(career, {
