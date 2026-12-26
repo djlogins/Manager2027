@@ -1,3 +1,16 @@
+## [0.107.0] — 2026-12-26
+
+### Melhorado
+- Final da Série C integrada em dois jogos de ida e volta, conforme a manutenção do formato anunciada pela CBF para 2027 e a estrutura do REC 2026 usada como referência provisória.
+- Decisão da final: pontos conquistados nos dois jogos; persistindo empate, saldo agregado; persistindo igualdade, pênaltis no jogo de volta.
+- Mando do jogo de volta definido pela melhor campanha somada nas fases anteriores; final prevista no calendário do jogo para 25 e 31 de outubro, dentro da janela oficial.
+- Critérios da primeira fase ajustados à ordem do REC 2026; confronto direto aplicado aos quadrangulares.
+
+### Validação e preservação
+- Versão 0.107.0 e cache offline v192 sincronizados.
+- O REC detalhado de 2027 ainda poderá exigir ajustes; a Série C permanece planejada até validação visual e regulamento final.
+- PR #27 segue aberta e em rascunho; nenhuma alteração na main ou nos saves.
+
 ## [0.106.0] — 2026-12-26
 
 ### Adicionado
