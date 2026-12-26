@@ -81,13 +81,13 @@ export const brazilianNationalCompetitions = Object.freeze([
     countryId: "brazil",
     federation: "CBF",
     tier: "D",
-    status: "planned",
+    status: "available",
     participantCount: 96,
     promotionPlaces: 6,
     relegationPlaces: 0,
     startDate: "2027-04-04",
     endDate: "2027-09-12",
-    scheduleStatus: "96-participants-confirmed; official-2027-season-window-published; detailed-2027-rec-and-fixtures-pending",
+    scheduleStatus: "96-participants-confirmed; playable-engine-integrated; detailed-2027-rec-pending; match-dates-generated-within-official-season-window",
     officialSource: "CBF calendário 2027; lista 96 clubes Central da Série D (22/12/2026) e ge (03/12/2026); REC 2026 como referência de formato"
   }),
   Object.freeze({
