@@ -206,7 +206,7 @@ export function createAmazonenseSeasonEngine({seasonYear=2027,savedResults=[]}={
     }
     const finalWinner=final.length?singleWinner(final[0],results):null;
     const semiLosers=semiWinners.filter(Boolean).map(item=>item.loser).sort((a,b)=>seed(a)-seed(b));
-    const playoffLosers=playoffLosers.sort((a,b)=>seed(a)-seed(b));
+    playoffLosers.sort((a,b)=>seed(a)-seed(b));
     const finalRanking=finalWinner?[
       finalWinner.winner,finalWinner.loser,...semiLosers,...playoffLosers,table[6].clubId,table[7].clubId
     ]:null;
