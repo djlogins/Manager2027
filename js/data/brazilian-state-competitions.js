@@ -11,7 +11,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
@@ -188,4 +188,18 @@ export const maranhense2027Clubs = Object.freeze([
   { id: "luminense", name: "Luminense", state: "MA", city: "Paço do Lumiar" },
   { id: "moto-club", name: "Moto Club", state: "MA", city: "São Luís" },
   { id: "araioses", name: "Araioses", state: "MA", city: "Araioses", alternateName: "Olímpia" }
+]);
+
+// Participantes oficiais do Campeonato Mato-grossense da 1ª Divisão 2027, conforme a FMF.
+export const matoGrossense2027Clubs = Object.freeze([
+  { id: "mixto", name: "Mixto", state: "MT", city: "Cuiabá" },
+  { id: "chapada-mt", name: "Chapada", state: "MT", city: "Chapada dos Guimarães" },
+  { id: "operario-vg", name: "Operário-VG", state: "MT", city: "Várzea Grande" },
+  { id: "luverdense", name: "Luverdense", state: "MT", city: "Lucas do Rio Verde" },
+  { id: "cuiaba", name: "Cuiabá", state: "MT", city: "Cuiabá" },
+  { id: "sport-sinop", name: "Sport Sinop", state: "MT", city: "Sinop" },
+  { id: "nova-mutum", name: "Nova Mutum", state: "MT", city: "Nova Mutum" },
+  { id: "uniao-mt", name: "União", state: "MT", city: "Rondonópolis" },
+  { id: "cacerense", name: "Cacerense", state: "MT", city: "Cáceres" },
+  { id: "sinop-mt", name: "Sinop", state: "MT", city: "Sinop" }
 ]);

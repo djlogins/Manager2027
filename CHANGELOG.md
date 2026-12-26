@@ -1,3 +1,13 @@
+## [0.127.0] — 2026-12-26 — Etapa 43: Campeonato Mato-grossense 2027
+
+- Dez participantes oficiais da FMF, com Cuiabá, Luverdense e Mixto compartilhados no catálogo sem duplicação.
+- Primeira fase em turno único: nove rodadas e 45 partidas, com todos os confrontos e mandos da tabela básica oficial.
+- Dois primeiros avançam diretamente às semifinais; 3º x 6º e 4º x 5º disputam quartas em jogo único; semifinais e final em ida e volta.
+- Nono e décimo colocados rebaixados; três vagas da Copa do Brasil 2028 registradas, com critérios de elegibilidade nacional sujeitos à CBF.
+- Datas, horários e estádios detalhados das rodadas 3 a 9 e do mata-mata permanecem como janelas geradas, sem inventar informações não publicadas.
+- Escudos locais confiáveis reutilizados para Cuiabá, Luverdense e Mixto; demais participantes usam fallback genérico até haver arquivos confirmados.
+- Versão 0.127.0 e cache offline v220; saves preservados.
+
 ## [0.126.0] — 2026-12-26 — Etapa 42: Campeonato Maranhense 2027
 
 - Oito participantes oficiais, primeira fase em turno único com sete rodadas e 28 jogos.
