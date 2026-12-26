@@ -217,7 +217,7 @@ export const competitions = Object.freeze([
     rulesStatus: "official-regulation-and-detailed-first-phase-fixtures-published",
     calendarPolicy: "Tabela detalhada publicada pela FCF em 16/12/2026, com a alteração oficial de Icasa x Maranguape para 03/01. Datas oficiais das semifinais, terceiro lugar e final preservadas; horários e estádios das fases finais não informados na tabela consultada.",
     officialSource: "FCF — Regulamento Específico do Cearense Série A 2027, Tabela Detalhada e IMT 01CSA/27"
-  }
+  },
   { id: "copa-do-nordeste-2027", name: "Copa do Nordeste", shortName: "Nordestão", season: 2027, federation: "CBF", tier: "Regional", participantCount: 20, startDate: "2027-03-24", endDate: "2027-06-13", format: { firstPhase: "20 clubes em quatro grupos de cinco; cada grupo enfrenta o grupo cruzado (A x B e C x D), turno único: cinco jogos por clube e 50 partidas.", qualified: 8, quarterFinals: "Oito classificados; quatro confrontos em jogo único, com mando dos líderes de grupo; empate decidido nos pênaltis.", semiFinals: "Ida e volta; empate no agregado decidido nos pênaltis.", final: "Ida e volta; empate no agregado decidido nos pênaltis.", totalMatches: 60, qualification: "Campeão com vaga na terceira fase da Copa do Brasil 2028, conforme referência do regulamento de 2026." }, rulesStatus: "2027-participants-reported; 2027-regulation-and-draw-pending; 2026-format-reference", calendarPolicy: "Janela oficial CBF de 24/03 a 13/06/2027; grupos, confrontos e datas individuais gerados pelo Manager2027 até publicação do REC e do sorteio oficiais.", officialSource: "CBF — calendário nacional 2027; REC da Copa do Nordeste 2026 como referência; participantes reportados em 03/12/2026." },
 ]);
 
