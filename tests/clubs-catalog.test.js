@@ -83,10 +83,20 @@ test("Amapazão 2027 tem os oito participantes confirmados e IDs distintos dos h
   }
   assert.equal(getClubById("santos-ap")?.name, "Santos-AP");
   assert.equal(getClubById("santos")?.state, "SP");
-  assert.ok(ap.every(club => club.crest || club.crestSource), "todos os oito clubes do Amapazão devem ter escudo local ou fonte oficial");
-  for (const id of ["santos-ap", "sao-jose-ap", "oratorio-ap", "independente-ap", "ypiranga-ap"]) {
-    assert.match(getClubById(id)?.crestSource ?? "", /^https:\/\/fafamapa\.com\.br\\//);
+  const suppliedAmapaCrests = {
+    "santos-ap": "santos-ap.webp",
+    "sao-jose-ap": "sao-jose-ap.webp",
+    "oratorio-ap": "oratorio-ap.webp",
+    "independente-ap": "independente-ap.webp",
+    "ypiranga-ap": "ypiranga-ap.webp"
+  };
+  for (const [id, file] of Object.entries(suppliedAmapaCrests)) {
+    assert.equal(getClubById(id)?.crest, "assets/crests/" + file);
+    const bytes = await readFile(join(crestRoot, file));
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
   }
+  assert.ok(ap.every(club => club.crest), "todos os oito clubes do Amapazão devem ter arquivo de escudo local");
   assert.equal(getClubById("trem-ap")?.crest, "assets/crests/trem-ap.svg");
 });
 
