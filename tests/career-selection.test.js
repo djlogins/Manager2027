@@ -4,7 +4,7 @@ import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js
 
 test("Brasil oferece somente competições cadastradas e jogáveis", () => {
   const options = getPlayableCompetitionsForCountry("brazil");
-  assert.deepEqual(options.map(item => item.id), ["amapaense-2027", "amazonense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "brasileirao-serie-c-2027", "brasileirao-serie-d-2027", "acreano-2027", "alagoano-2027", "baiano-2027", "catarinense-2027", "brasiliense-2027", "capixaba-2027", "carioca-2027", "cearense-2027", "copa-centro-oeste-2027", "copa-do-nordeste-2027", "copa-norte-2027", "paulista-a1-2027"]);
+  assert.deepEqual(options.map(item => item.id), ["amapaense-2027", "amazonense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "brasileirao-serie-c-2027", "brasileirao-serie-d-2027", "acreano-2027", "alagoano-2027", "baiano-2027", "catarinense-2027", "gaucho-2027", "brasiliense-2027", "capixaba-2027", "carioca-2027", "cearense-2027", "copa-centro-oeste-2027", "copa-do-nordeste-2027", "copa-norte-2027", "paulista-a1-2027"]);
 });
 
 test("países sem competição implementada não liberam opções de carreira", () => {
