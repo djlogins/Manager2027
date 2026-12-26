@@ -1,3 +1,16 @@
+## [0.113.0] — 2026-12-26
+
+### Campeonato Acreano Série A 2027 — Acreanão
+- Oito participantes confirmados e motor de temporada integrado: 28 partidas em turno único, quatro semifinalistas, semifinais em ida e volta, terceiro lugar e final em jogo único.
+- Os dois primeiros têm vantagem de dois resultados iguais nas semifinais; os dois últimos são rebaixados.
+- Confrontos e detalhes publicados na tabela atualizada pela FFAC em 21/12/2026 preservados. Datas dos demais jogos seguem identificadas como janelas geradas até confirmação textual da tabela completa.
+- Escudos ainda sem arquivo local confirmado mantêm fallback genérico; nenhum distintivo foi inventado.
+- Versão 0.113.0 e cache offline v204.
+
+### Validação e preservação
+- PR #27 permanece aberta e em rascunho; aguardando CI e teste visual do usuário.
+- Trabalho isolado na branch da Etapa 31; main e saves preservados.
+
 ## [0.112.0] — 2026-12-26
 
 ### Campeonato Amazonense Série A 2027 — Barezão
