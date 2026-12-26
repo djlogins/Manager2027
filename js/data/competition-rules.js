@@ -99,6 +99,16 @@ export const competitionRules = Object.freeze({
     relegation: { places: 1, destination: "alagoano-serie-b-2028" },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-06", semiFinalWindows: [["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"]], finalDates: ["2027-02-27","2027-03-06"] }
   }
+  ,"brasiliense-2027": {
+    source: "FFDF — Regulamento Específico do Candangão Série A 2027 e tabela básica publicada em 10/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","draw"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherSeedHomeSecondLeg: true, higherSeedAdvantageOnAggregateTie: true, dates: [["2027-03-06","2027-03-07"],["2027-03-13","2027-03-14"]] },
+    final: { legs: 1, date: "2027-03-20", time: "16:00", venue: "Arena BRB Mané Garrincha", penaltiesOnDraw: true },
+    relegation: { places: 2, destination: "candangao-serie-b-2028" },
+    nationalPlaces: { champion: ["brasileirao-serie-d-2028","copa-do-brasil-2028","copa-centro-oeste-2028"], runnerUp: "conditional-on-available-spots" },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-20", roundWindows: [["2027-01-09","2027-01-10"],["2027-01-16","2027-01-17"],["2027-01-20"],["2027-01-23","2027-01-24"],["2027-01-30","2027-01-31"],["2027-02-04","2027-02-06"],["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"],["2027-02-27","2027-02-28"]], carnivalPause: ["2027-02-07","2027-02-11"] }
+  }
 });
 
 export function getCompetitionRules(competitionId) {
