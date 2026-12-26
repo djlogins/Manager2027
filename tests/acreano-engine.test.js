@@ -29,6 +29,7 @@ test("Acreanão preserva confrontos e detalhes publicados na tabela atualizada e
  assert.equal(find("santa-cruz-ac","placido-de-castro")?.time,"18:15");
  assert.equal(find("santa-cruz-ac","rio-branco-ac")?.date,"2027-02-27");
  assert.ok(fixtures.filter(m=>m.dateSource==="official-updated-table").length>=7);
+ assert.ok(fixtures.every(m=>m.date<"2027-02-06"||m.date>"2027-02-10"),"não deve haver partidas durante a pausa de Carnaval");
 });
 
 test("quatro semifinalistas, vantagem dos dois primeiros e classificação final com terceiro lugar",()=>{
