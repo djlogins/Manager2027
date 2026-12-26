@@ -233,9 +233,9 @@ export const competitions = Object.freeze([
       copaGoias: "Os quatro eliminados nas quartas disputam a Copa Goiás — Troféu Maguito Vilela, com semifinais e final em ida e volta para definir do 5º ao 8º.",
       relegation: "12º colocado rebaixado diretamente. 10º x 11º disputam playoff de permanência se a diferença for de até seis pontos; a volta só ocorre se, após a ida, a diferença acumulada for de até três pontos."
     },
-    rulesStatus: "2027-format-and-first-phase-detailed-table-published; detailed-rec-and-knockout-calendar-pending",
-    calendarPolicy: "Tabela detalhada da FGF preservada na primeira fase. Datas e horários da 7ª rodada ainda não desmembrados e fases finais usam datas geradas até publicação da tabela oficial.",
-    officialSource: "FGF — Conselho Técnico de 12/11/2026, tabela oficial de 19/11/2026 e tabela detalhada de 18/12/2026; REC 2027 detalhado pendente."
+    rulesStatus: "official-2027-rec-and-first-phase-detailed-table-published; knockout-calendar-pending",
+    calendarPolicy: "Tabela detalhada da FGF preservada na primeira fase. A 7ª rodada mantém datas-base sem horários; fases eliminatórias usam janelas geradas, respeitando o REC 2027 e as finais previstas para 28/02 e 07/03.",
+    officialSource: "FGF — Conselho Técnico de 12/11/2026, tabela e REC publicados em 19/11/2026 e tabela detalhada de 18/12/2026."
   },
   {
     id: "gaucho-2027", name: "Campeonato Gaúcho Série A", shortName: "Gauchão Sicredi",
