@@ -4,9 +4,9 @@ export const competitions = Object.freeze([
   {
     id: "brasileirao-serie-c-2027", name: "Campeonato Brasileiro Série C", shortName: "Brasileirão Série C",
     season: 2027, federation: "CBF", tier: "Série C", participantCount: 24, startDate: "2027-04-04", endDate: "2027-10-31",
-    format: { firstPhase: "24 clubes em turno único; 23 rodadas e 276 partidas.", qualifiers: 8, secondPhase: "Dois quadrangulares com jogos de ida e volta; os dois primeiros de cada grupo garantem acesso à Série B.", promotionPlaces: 4, final: "Os líderes dos quadrangulares disputam o título; formato detalhado da decisão sujeito ao REC 2027.", relegated: 2 },
+    format: { firstPhase: "24 clubes em turno único; 23 rodadas e 276 partidas.", qualifiers: 8, secondPhase: "Dois quadrangulares com jogos de ida e volta; os dois primeiros de cada grupo garantem acesso à Série B.", promotionPlaces: 4, final: "Os líderes dos quadrangulares disputam o título em dois jogos de ida e volta; critérios projetados a partir do REC 2026 e sujeitos à confirmação do REC 2027.", relegated: 2 },
     gameCalendar: { roundIntervals: Array(22).fill(7), minRestDays: 3, reservedDates: ["2027-06-19", "2027-07-10"] },
-    rulesStatus: "24-participants-and-transition-format-confirmed; full-competition-engine-pending",
+    rulesStatus: "participants-and-transition-format-confirmed; final-two-legs-projected-from-2026-rec; detailed-2027-rec-pending",
     calendarPolicy: "Janela oficial da CBF (4 de abril a 31 de outubro); datas de rodadas e confrontos serão geradas pelo Manager2027 até a publicação da tabela detalhada.",
     officialSource: "CBF — calendário nacional 2027 e comunicado de expansão da Série C"
   },
