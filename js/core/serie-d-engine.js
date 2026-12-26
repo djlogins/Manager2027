@@ -119,10 +119,10 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
   const firstFixtures=()=>groups().flatMap(group=>roundRobinSix(group.id,group.clubIds,seasonYear));
   const firstComplete=()=>{const r=resultsById();return firstFixtures().every(match=>r.has(match.id));};
   const firstStandings=groupId=>{const group=groups().find(item=>item.id===groupId);return group?makeTable(group.clubIds,firstFixtures().filter(match=>match.group===groupId),resultsById()):[];};
-  const campaignMatches=()=>getAllFixtures().filter(match=>match.phase!=="final");
-  const campaignRanking=ids=>{
-    const fixtures=campaignMatches(),results=resultsById();
-    return makeTable(ids,fixtures.filter(match=>ids.includes(match.home)&&ids.includes(match.away)),results,false);
+  const campaignRanking=(ids,fixtures)=>{
+    const ranked=makeTable(ALL_IDS,fixtures,resultsById(),false);
+    const byId=new Map(ranked.map(row=>[row.clubId,row]));
+    return ids.map(id=>byId.get(id)).filter(Boolean).sort(compareRows);
   };
   const phase2=()=>{
     if(!firstComplete())return [];
@@ -156,7 +156,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     const links=[["B01","B06"],["B02","B05"],["B03","B08"],["B04","B07"],["B09","B14"],["B10","B13"],["B11","B16"],["B12","B15"],["B17","B22"],["B18","B21"],["B19","B24"],["B20","B23"],["B25","B30"],["B26","B29"],["B27","B32"],["B28","B31"]];
     return links.flatMap(([a,b],index)=>{
       const one=tieOutcome(a,f2,r).winner,two=tieOutcome(b,f2,r).winner;
-      const ranked=campaignRanking([one,two]),secondHome=ranked[0].clubId;
+      const ranked=campaignRanking([one,two],[...firstFixtures(),...f2]),secondHome=ranked[0].clubId;
       return tieFixtures("third","C"+String(index+1).padStart(2,"0"),secondHome,ranked[1].clubId,PHASE_DATES.third,seasonYear);
     });
   };
@@ -166,7 +166,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     const links=[["C01","C06"],["C02","C05"],["C03","C08"],["C04","C07"],["C09","C14"],["C10","C13"],["C11","C16"],["C12","C15"]];
     return links.flatMap(([a,b],index)=>{
       const one=tieOutcome(a,f3,r).winner,two=tieOutcome(b,f3,r).winner;
-      const ranked=campaignRanking([one,two]);
+      const ranked=campaignRanking([one,two],[...firstFixtures(),...f2,...f3]);
       return tieFixtures("fourth","D"+String(index+1).padStart(2,"0"),ranked[0].clubId,ranked[1].clubId,PHASE_DATES.fourth,seasonYear);
     });
   };
@@ -174,7 +174,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     const f4=phase4(),r=resultsById();
     if(!phaseComplete(f4,r))return [];
     const ids=[...new Set(f4.map(match=>match.tieId))].map(id=>tieOutcome(id,f4,r).winner);
-    const ranked=campaignRanking(ids),pairings=[[0,7],[3,4],[1,6],[2,5]];
+    const ranked=campaignRanking(ids,[...firstFixtures(),...f2,...f3,...f4]),pairings=[[0,7],[3,4],[1,6],[2,5]];
     return pairings.flatMap(([a,b],index)=>tieFixtures("quarterfinal","E0"+(index+1),ranked[a].clubId,ranked[b].clubId,PHASE_DATES.quarterfinal,seasonYear));
   };
   const parallelPhases=()=>{
@@ -182,7 +182,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     if(!phaseComplete(qf,r))return {playoff:[],semifinal:[]};
     const winners=[],losers=[];
     for(const id of ["E01","E02","E03","E04"]){const outcome=tieOutcome(id,qf,r);winners.push(outcome.winner);losers.push(outcome.loser);}
-    const rankedW=campaignRanking(winners),rankedL=campaignRanking(losers);
+    const rankedW=campaignRanking(winners,[...firstFixtures(),...phase2(),...phase3(),...phase4(),...qf]),rankedL=campaignRanking(losers,[...firstFixtures(),...phase2(),...phase3(),...phase4(),...qf]);
     const semifinal=[
       ...tieFixtures("semifinal","F01",rankedW[0].clubId,rankedW[3].clubId,PHASE_DATES.parallel,seasonYear),
       ...tieFixtures("semifinal","F02",rankedW[1].clubId,rankedW[2].clubId,PHASE_DATES.parallel,seasonYear)
@@ -197,7 +197,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     const {semifinal}=parallelPhases(),r=resultsById();
     if(!phaseComplete(semifinal,r))return [];
     const one=tieOutcome("F01",semifinal,r).winner,two=tieOutcome("F02",semifinal,r).winner;
-    const ranked=campaignRanking([one,two]);
+    const ranked=campaignRanking([one,two],[...firstFixtures(),...phase2(),...phase3(),...phase4(),...quarterfinals(),...parallelPhases().semifinal]);
     return tieFixtures("final","G01",ranked[0].clubId,ranked[1].clubId,PHASE_DATES.final,seasonYear);
   };
   const getAllFixtures=()=>{
@@ -222,8 +222,8 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     if(match.tieId&&match.leg===2){
       const first=sameTie.find(item=>item.leg===1),firstResult=first?results.get(first.id):null;
       if(!firstResult)return {ok:false,reason:"first-leg-required"};
-      const aggregateHome=firstResult.homeGoals+(input?.homeGoals??0);
-      const aggregateAway=firstResult.awayGoals+(input?.awayGoals??0);
+      const aggregateHome=firstResult.homeGoals+(input?.awayGoals??0);
+      const aggregateAway=firstResult.awayGoals+(input?.homeGoals??0);
       const penaltiesProvided=input?.homePenalties!==undefined&&input?.awayPenalties!==undefined;
       if(aggregateHome===aggregateAway&&!penaltiesProvided)return {ok:false,reason:"penalties-required"};
       if(aggregateHome!==aggregateAway&&penaltiesProvided)return {ok:false,reason:"penalties-not-required"};
@@ -249,13 +249,14 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     if(finalDone){
       const qfLosers=["E01","E02","E03","E04"].map(id=>tieOutcome(id,qf,r).loser);
       const semiLosers=["F01","F02"].map(id=>tieOutcome(id,parallel.semifinal,r).loser);
-      const rank=id=>campaignRanking([id])[0];
-      const ordered=ids=>ids.sort((a,b)=>compareRows(rank(a),rank(b)));
+      const allPlayed=getFixtures().filter(match=>match.phase!=="final");
+      const allRanked=makeTable(ALL_IDS,allPlayed,r,false),byId=new Map(allRanked.map(row=>[row.clubId,row]));
+      const ordered=ids=>ids.sort((a,b)=>compareRows(byId.get(a),byId.get(b)));
       const r16Losers=ordered([...new Set(f4.map(match=>match.tieId))].map(id=>tieOutcome(id,f4,r).loser));
       const thirdLosers=ordered([...new Set(f3.map(match=>match.tieId))].map(id=>tieOutcome(id,f3,r).loser));
       const secondLosers=ordered([...new Set(f2.map(match=>match.tieId))].map(id=>tieOutcome(id,f2,r).loser));
       const firstLosers=ordered(firstDone?groups().flatMap(group=>firstStandings(group.id).slice(4).map(row=>row.clubId)):[]);
-      finalRanking=[champion,runnerUp,...ordered(semiLosers),...ordered(playoffWinners),...ordered(playoffLosers),...ordered(qfLosers),...r16Losers,...thirdLosers,...secondLosers,...firstLosers];
+      finalRanking=[champion,runnerUp,...ordered(semiLosers),...ordered(playoffWinners),...ordered(playoffLosers),...r16Losers,...thirdLosers,...secondLosers,...firstLosers];
     }
     return {
       phases:[
