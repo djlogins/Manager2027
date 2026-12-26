@@ -227,7 +227,11 @@ export function buildCareerGlobalCalendar(career, {
     for (let seasonYear = firstSupportedYear; seasonYear <= lastYear; seasonYear++) {
       const saved = career.globalFootballState?.competitions?.[competition.id]?.results ?? [];
       const selected = career.competitionId === competition.id ? career.matchResults ?? [] : [];
-      const results = mergeResults(saved, selected);
+      const regionalResults = competition.id === "copa-verde-2027" ? [
+        career.globalFootballState?.competitions?.["copa-norte-2027"]?.results ?? [],
+        career.globalFootballState?.competitions?.["copa-centro-oeste-2027"]?.results ?? []
+      ] : [];
+      const results = mergeResults(saved, selected, ...regionalResults);
       let engine;
       try {
         engine = seasonEngineFactory(competition.id, results, { seasonYear });
