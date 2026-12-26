@@ -4,7 +4,7 @@ import { createSeasonEngine } from "../js/core/season-engine.js";
 import { simulateGlobalFootball } from "../js/core/global-football-simulation.js";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
-import { getBrazilianNationalCompetition, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs } from "../js/data/brazilian-national-competitions.js";
+import { getBrazilianNationalCompetition, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../js/data/brazilian-national-competitions.js";
 
 test("Brasileirão Série A está disponível com os 20 participantes no catálogo de clubes", () => {
   const competition = getBrazilianNationalCompetition("brasileirao-serie-a-2027");
@@ -108,4 +108,16 @@ test("Série C está disponível para carreira com todos os 24 participantes sel
   for (const club of brasileiraoSerieC2027Clubs) {
     assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "brasileirao-serie-c-2027", clubId: club.id }), true, club.name + " deve estar disponível para seleção");
   }
+});
+
+test("Série D 2027 tem 96 participantes registrados e permanece bloqueada até validação final", () => {
+  const competition = getBrazilianNationalCompetition("brasileirao-serie-d-2027");
+  assert.equal(competition.status, "planned");
+  assert.equal(competition.participantCount, 96);
+  assert.equal(brasileiraoSerieD2027Clubs.length, 96);
+  assert.equal(new Set(brasileiraoSerieD2027Clubs.map(club => club.id)).size, 96);
+  const catalog = getClubsForCompetition("brasileirao-serie-d-2027");
+  assert.equal(catalog.length, 96);
+  assert.deepEqual(new Set(catalog.map(club => club.id)), new Set(brasileiraoSerieD2027Clubs.map(club => club.id)));
+  assert.equal(getPlayableCompetitionsForCountry("brazil").some(item => item.id === "brasileirao-serie-d-2027"), false);
 });
