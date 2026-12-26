@@ -62,11 +62,16 @@ export const brazilianNationalCompetitions = Object.freeze([
     status: "planned",
     participantCount: 24,
     promotionPlaces: 4,
-    relegationPlaces: 4,
+    directPromotionPlaces: 0,
+    relegationPlaces: 2,
     startDate: "2027-04-04",
     endDate: "2027-10-31",
-    scheduleStatus: "official-season-window-and-24-clubs-published-pending-detailed-regulation",
-    officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027"
+    format: "single-round-robin-24; two-groups-of-four; final",
+    firstPhase: { clubs: 24, rounds: 23, matches: 276, qualifiers: 8, relegated: 2 },
+    secondPhase: { groups: 2, clubsPerGroup: 4, legs: 2, matchesPerGroup: 6, promotionPerGroup: 2 },
+    final: { format: "two-legs", date: "2027-10-31" },
+    scheduleStatus: "24-participants-and-season-window-confirmed; detailed-fixture-pending",
+    officialSource: "CBF — comunicado de expansão da Série C e calendário nacional 2027"
   }),
   Object.freeze({
     id: "brasileirao-serie-d-2027",
@@ -264,3 +269,30 @@ export const brasileiraoSerieB2027Clubs = Object.freeze([
 export function getBrazilianNationalCompetition(competitionId) {
   return brazilianNationalCompetitions.find(item => item.id === competitionId) ?? null;
 }
+
+
+// Relação dos 24 participantes confirmados da Série C 2027.
+export const brasileiraoSerieC2027Clubs = Object.freeze([
+  { id: "avai", name: "Avaí", state: "SC" },
+  { id: "londrina", name: "Londrina", state: "PR" },
+  { id: "america-mg", name: "América Mineiro", state: "MG" },
+  { id: "ponte-preta", name: "Ponte Preta", state: "SP" },
+  { id: "floresta", name: "Floresta", state: "CE" },
+  { id: "botafogo-pb", name: "Botafogo-PB", state: "PB" },
+  { id: "brusque", name: "Brusque", state: "SC" },
+  { id: "paysandu", name: "Paysandu", state: "PA" },
+  { id: "ypiranga-rs", name: "Ypiranga-RS", state: "RS" },
+  { id: "figueirense", name: "Figueirense", state: "SC" },
+  { id: "maranhao", name: "Maranhão", state: "MA" },
+  { id: "amazonas", name: "Amazonas", state: "AM" },
+  { id: "caxias", name: "Caxias", state: "RS" },
+  { id: "ituano", name: "Ituano", state: "SP" },
+  { id: "barra-sc", name: "Barra-SC", state: "SC" },
+  { id: "anapolis", name: "Anápolis", state: "GO" },
+  { id: "uberlandia", name: "Uberlândia", state: "MG" },
+  { id: "asa", name: "ASA", state: "AL" },
+  { id: "abc", name: "ABC", state: "RN" },
+  { id: "gama", name: "Gama", state: "DF" },
+  { id: "goiatuba", name: "Goiatuba", state: "GO" },
+  { id: "nacional-am", name: "Nacional-AM", state: "AM" }
+]);
