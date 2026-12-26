@@ -4,7 +4,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "acreano-2027", name: "Campeonato Acreano 2027", state: "AC", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "alagoano-2027", name: "Campeonato Alagoano 2027", state: "AL", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "amapaense-2027", name: "Amapazão 2027", state: "AP", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "amazonense-2027", name: "Barezão 2027", state: "AM", federation: "FAF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "baiano-2027", name: "Campeonato Baiano Série A 2027", state: "BA", federation: "FBF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "cearense-2027", name: "Cearense 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "planned" }),
@@ -44,4 +44,17 @@ export const baiano2027Clubs = Object.freeze([
   { id: "porto-ba", name: "Porto", state: "BA", city: "Porto Seguro" },
   { id: "ssa", name: "SSA FC", state: "BA", city: "Salvador" },
   { id: "vitoria", name: "Vitória", state: "BA", city: "Salvador" }
+]);
+
+ 
+// Participantes confirmados do Barezão Série A 2027 conforme a FAF.
+export const amazonense2027Clubs = Object.freeze([
+  { id: "nacional-am", name: "Nacional-AM", state: "AM", city: "Manaus" },
+  { id: "amazonas", name: "Amazonas", state: "AM", city: "Manaus" },
+  { id: "manaus", name: "Manaus", state: "AM", city: "Manaus" },
+  { id: "manauara", name: "Manauara", state: "AM", city: "Manaus" },
+  { id: "princesa-solimoes", name: "Princesa do Solimões", state: "AM", city: "Manacapuru" },
+  { id: "rpe-parintins", name: "RPE Parintins", state: "AM", city: "Rio Preto da Eva" },
+  { id: "itacoatiara", name: "Itacoatiara", state: "AM", city: "Itacoatiara" },
+  { id: "fast-clube", name: "Fast Clube", state: "AM", city: "Manaus" }
 ]);
