@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { clubs, getClubsForCompetition, getClubById } from "../js/data/clubs.js";
 import { competitions } from "../js/data/competitions.js";
+import { getPlayableCompetitionsForCountry } from "../js/core/career-selection.js";
 import { brasileiraoSerieD2027Clubs } from "../js/data/brazilian-national-competitions.js";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -23,6 +24,11 @@ test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national comp
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
   assert.equal(getClubsForCompetition("brasileirao-serie-d-2027").length, 96);
+});
+
+test("Capixabão 2027 aparece como competição jogável na seleção de carreira do Brasil", () => {
+  const available = getPlayableCompetitionsForCountry("brazil");
+  assert.ok(available.some(item => item.id === "capixaba-2027"));
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
