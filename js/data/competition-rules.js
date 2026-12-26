@@ -80,6 +80,16 @@ export const competitionRules = Object.freeze({
     },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-07", detailedRounds: [1,2,3,4,9], roundWindows: ["2027-01-23/2027-01-24","2027-01-30/2027-01-31","2027-02-06/2027-02-07","2027-02-13/2027-02-14"], semiFinalWindow: ["2027-02-27","2027-02-28"], finalWindow: ["2027-03-06","2027-03-07"] }
   }
+  ,"acreano-2027": {
+    source: "FFAC — formato aprovado no congresso técnico e tabela atualizada em 21/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherSeedAdvantageOnEqualPointsAndGoalDifference: true },
+    thirdPlace: { legs: 1, winnerCopaDoBrasil2028Place: 3 },
+    final: { legs: 1, penaltiesOnDraw: true },
+    relegation: { places: 2, destination: "acreano-serie-b-2028" },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-22", semiFinalDates: ["2027-03-06","2027-03-13"], thirdPlaceDate: "2027-03-19", finalDate: "2027-03-22", updatedFirstFixtures: true }
+  }
 });
 
 export function getCompetitionRules(competitionId) {
