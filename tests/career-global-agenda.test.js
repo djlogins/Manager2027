@@ -57,6 +57,18 @@ test("resultados da competição selecionada e das demais são lidos sem mistura
   assert.deepEqual(getCareerCompetitionResults(career, "paulista"), []);
 });
 
+test("agenda da Copa Verde combina resultados das duas competições regionais", () => {
+  const career = {
+    competitionId: "carioca-2027",
+    globalFootballState: { competitions: {
+      "copa-norte-2027": { results: [{ matchId: "north-final", homeGoals: 1, awayGoals: 0 }] },
+      "copa-centro-oeste-2027": { results: [{ matchId: "center-final", homeGoals: 0, awayGoals: 1 }] }
+    } }
+  };
+  const results = getCareerCompetitionResults(career, "copa-verde-2027");
+  assert.deepEqual(results.map(item => item.matchId).sort(), ["center-final", "north-final"]);
+});
+
 test("janelas globais cobrem janeiro e julho-agosto completos", () => {
   assert.equal(getTransferWindowForDate("2027-01-01").id, "january");
   assert.equal(getTransferWindowForDate("2027-01-31").id, "january");
