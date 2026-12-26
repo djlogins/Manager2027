@@ -169,6 +169,19 @@ export const competitionRules = Object.freeze({
     },
     calendar: { startDate: "2027-01-03", endDate: "2027-03-07", firstPhaseLastRound: "2027-02-14", knockoutDates: ["2027-02-21","2027-02-28","2027-03-07"] }
   }
+  ,
+  "mato-grossense-2027": {
+    source: "FMF — Conselho Técnico de 10/11/2026 e Tabela Básica publicada em 23/11/2026; regulamento específico detalhado ainda pendente",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 6, directSemiFinalists: 2, quarterFinalists: 4, relegated: 2 },
+    quarterFinals: { pairings: "3º x 6º; 4º x 5º", legs: 1, higherSeedHome: true, penaltiesOnDraw: true },
+    semiFinals: { pairings: "1º x vencedor de 4º x 5º; 2º x vencedor de 3º x 6º", legs: 2, higherSeedHomeSecondLeg: true, aggregateTie: "penalties" },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    relegation: { places: 2, destination: "mato-grossense-serie-b-2028" },
+    nationalQualification: { copaDoBrasil: { places: 3, ranking: ["champion", "runnerUp", "thirdPlace"], season: 2028 }, serieD: { places: 2, ranking: ["finalist1", "finalist2"], season: 2028, eligibility: "subject-to-CBF-division-and-vacancy-rules" } },
+    tiebreakers: ["wins", "goalDifference", "goalsFor", "headToHead", "redCards", "yellowCards", "draw"],
+    calendar: { startDate: "2027-01-09", firstPhaseLastRound: ["2027-02-17", "2027-02-18"], finalWindow: [["2027-03-06", "2027-03-07"], ["2027-03-13", "2027-03-14"]] },
+    calendarCoverage: "Tabela básica lista os 45 confrontos e mandos; apenas as duas primeiras rodadas têm datas/horários/estádios publicados no comunicado consultado. Datas posteriores geradas dentro das datas-base."
+  }
 });
 
 export function getCompetitionRules(competitionId) {

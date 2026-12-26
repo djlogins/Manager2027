@@ -262,6 +262,21 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela-base oficial da FMF preservada nas sete rodadas, com datas, horários e estádios. Semifinais em 20/21 e 27/28 de fevereiro; final em 6/7 e 13 de março. Horários e estádios do mata-mata ainda não definidos.",
     officialSource: "FMF — Regulamento Específico e Tabela Base do Campeonato Maranhense Série A 2027, publicados em 19/11/2026."
   },
+  {
+    id: "mato-grossense-2027", name: "Campeonato Mato-grossense Série A", shortName: "Mato-Grossense",
+    season: 2027, federation: "FMF", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-09", endDate: "2027-03-14",
+    format: {
+      firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
+      quarterFinals: "3º x 6º e 4º x 5º em jogo único, com mando dos clubes de melhor campanha; empate decidido nos pênaltis.",
+      semiFinals: "Os dois primeiros avançam diretamente. Semifinais em ida e volta contra os vencedores das quartas.",
+      final: "Ida e volta; empate em pontos e saldo de gols decidido nos pênaltis.",
+      relegation: "9º e 10º colocados rebaixados para a Segunda Divisão de 2028."
+    },
+    rulesStatus: "official-format-and-basic-fixtures-published-2026-11-23; detailed-dates-pending",
+    calendarPolicy: "Tabela básica oficial da FMF preserva os 45 confrontos e mandos. Datas, horários e estádios detalhados das rodadas 3 a 9 e do mata-mata ainda não publicados; o Manager2027 usa janelas geradas, sem inventar horários ou locais.",
+    officialSource: "FMF — Conselho Técnico de 10/11/2026 e Tabela Básica publicada em 23/11/2026."
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
