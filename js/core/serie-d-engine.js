@@ -249,7 +249,6 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     const finalists=semiDone?["F01","F02"].map(id=>tieOutcome(id,parallel.semifinal,r).winner):[];
     const champion=finalDone?tieOutcome("G01",final,r).winner:null;
     const runnerUp=finalDone?tieOutcome("G01",final,r).loser:null;
-    const qualifiedFor2028D=secondDone?[...new Set(f3.flatMap(match=>[match.home,match.away]))]:[];
     const state=(fixtures,done)=>!fixtures.length?"pending":done?"completed":fixtures.some(match=>r.has(match.id))?"in-progress":"scheduled";
     const matches=phase=>getFixtures().filter(match=>match.phase===phase);
     let finalRanking=null;
@@ -269,7 +268,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
       phases:[
         {id:"first",name:"1ª fase — 16 grupos de seis",state:state(first,firstDone),matches:matches("first"),groups:groups().map(group=>({...group,standings:firstStandings(group.id)})),qualified:firstDone?groups().flatMap(group=>firstStandings(group.id).slice(0,4).map(row=>row.clubId)):[]},
         {id:"second",name:"2ª fase — 64 clubes",state:state(f2,secondDone),matches:matches("second")},
-        {id:"third",name:"3ª fase — 32 clubes",state:state(f3,thirdDone),matches:matches("third"),qualifiedFor2028D},
+        {id:"third",name:"3ª fase — 32 clubes",state:state(f3,thirdDone),matches:matches("third")},
         {id:"fourth",name:"4ª fase — oitavas de final",state:state(f4,fourthDone),matches:matches("fourth")},
         {id:"quarterfinal",name:"5ª fase — quartas de final",state:state(qf,qfDone),matches:matches("quarterfinal"),directPromoted},
         {id:"playoff",name:"Playoffs de acesso",state:state(parallel.playoff,playoffDone),matches:matches("playoff"),promoted:playoffWinners},
@@ -277,7 +276,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
         {id:"final",name:"7ª fase — final",state:state(final,finalDone),matches:matches("final"),champion,runnerUp}
       ],
       firstPhaseComplete:firstDone,secondPhaseComplete:secondDone,thirdPhaseComplete:thirdDone,
-      qualifiedFor2028D,promoted,finalists,champion,runnerUp,finalRanking,
+      promoted,finalists,champion,runnerUp,finalRanking,
       competitionComplete:finalDone,matchesPlayed:r.size,totalMatches:610,
       note:"Formato projetado a partir do REC Série D 2026; confirmar o REC 2027 quando publicado."
     };
@@ -300,7 +299,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     getGroups:()=>groups(),getStandings:groupId=>groupId?firstStandings(groupId):groups().flatMap(group=>firstStandings(group.id)),
     getTopScorers,getStatistics,
     getRules:()=>({participants:96,groups:16,clubsPerGroup:6,firstPhaseRounds:10,firstPhaseMatches:480,qualifiers:64,knockoutPhases:5,playoffPlaces:2,semifinalPlaces:4,promotionPlaces:6,totalMatches:610}),
-    getNationalPlaces:()=>({status:"available-after-second-phase",competitionId:COMPETITION_ID,qualifiedFor2028D:getProgress().qualifiedFor2028D}),
+    getNationalPlaces:()=>({status:"provisional-rec-2026",competitionId:COMPETITION_ID,promotedToSerieC:getProgress().promoted,championForCopaDoBrasilThirdPhase:getProgress().champion}),
     getCoverage:()=>"96 clubes; 16 grupos de seis; 480 jogos na primeira fase; mata-mata em ida e volta; quatro acessos diretos pelas semifinais e duas vagas via playoffs."
   });
 }
