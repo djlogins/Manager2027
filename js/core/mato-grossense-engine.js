@@ -33,7 +33,7 @@ export function createMatoGrossenseSeasonEngine({seasonYear=2027,savedResults=[]
  const first=firstFixtures(seasonYear),engine=createMatchEngine(savedResults),getResults=()=>engine.getResults(),mapNow=()=>mapResults(getResults());
  function getProgress(){
   const map=mapNow(),standings=table(first,map),firstDone=first.every(m=>scored(m,map.get(m.id)));
-  const quarters=firstDone?[fixture("mato-grossense-2027-quarter-1","quarterfinal",10,standings[2].clubId,standings[5].clubId,"2027-02-21",seasonYear,{dateSource:"generated-knockout-window"}),fixture("mato-grossense-2027-quarter-2","quarterfinal",10,standings[3].clubId,standings[4].clubId,"2027-02-21",seasonYear,{dateSource:"generated-knockout-window"})]:[];
+  const quarters=firstDone?[fixture("mato-grossense-2027-quarter-1","quarterfinal",10,standings[2].clubId,standings[5].clubId,"2027-02-21",seasonYear,{dateSource:"generated-knockout-window",allowPenalties:true}),fixture("mato-grossense-2027-quarter-2","quarterfinal",10,standings[3].clubId,standings[4].clubId,"2027-02-21",seasonYear,{dateSource:"generated-knockout-window",allowPenalties:true})]:[];
   const qw=quarters.map(m=>oneWinner(m,map.get(m.id))),qDone=quarters.length===2&&qw.every(Boolean);
   const semis=qDone?[...legs("mato-grossense-2027-semi-1","semifinal",11,standings[0].clubId,qw[1].winner,seasonYear,["2027-02-24","2027-02-28"]),...legs("mato-grossense-2027-semi-2","semifinal",11,standings[1].clubId,qw[0].winner,seasonYear,["2027-02-25","2027-03-01"])]:[];
   const sw=semis.length?[twoWinner(semis[0],semis[1],map),twoWinner(semis[2],semis[3],map)]:[],sDone=semis.length===4&&sw.every(Boolean),finalists=sDone?sw.map(x=>x.winner):[],losers=sDone?sw.map(x=>x.loser):[];
