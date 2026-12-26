@@ -4,7 +4,7 @@ const COMPETITION_ID="goiano-2027",CLUBS=new Map(goiano2027Clubs.map(c=>[c.id,c]
 const GROUPS=Object.freeze({A:["vila-nova","agro","anapolis","rio-verde"],B:["atletico-go","aparecidense","anapolina","goiatuba"],C:["goias","crac","goianesia","jataiense"]});
 const ROUNDS=[
  [["anapolina","agro","2027-01-03","17:00","A definir"],["aparecidense","goianesia","2027-01-06","19:00","Aníbal Batista de Toledo"],["goiatuba","rio-verde","2027-01-06","20:00","Divino Garcia Rosa"],["jataiense","vila-nova","2027-01-06","19:00","Arapucão"],["atletico-go","crac","2027-01-06","21:15","Antônio Accioly"],["goias","anapolis","2027-01-07","20:00","Hailé Pinheiro"]],
- [["agro","aparecidense","2027-01-09","18:00","Luiz Benedito"],["goianesia","anapolina","2027-01-09","16:00","Valdeir José de Oliveira"],["rio-verde","atletico-go","2027-01-09","16:00","Mozart Veloso do Carmo"],["vila-nova","goias","2027-01-10","17:00","A definir"],["anapolis","jataiense","2027-01-10","17:00","A definir"],["crac","goiatuba","2027-01-10","16:00","Genervino da Fonseca"]],
+ [["agro","aparecidense","2027-01-09","18:00","Luiz Benedito"],["goianesia","anapolina","2027-01-09","16:00","Waldeir José de Oliveira"],["rio-verde","atletico-go","2027-01-09","16:00","Mozart Veloso do Carmo"],["vila-nova","goias","2027-01-10","17:00","A definir"],["anapolis","jataiense","2027-01-10","17:00","A definir"],["crac","goiatuba","2027-01-10","16:00","Genervino da Fonseca"]],
  [["aparecidense","vila-nova","2027-01-13","21:15","Aníbal Batista de Toledo"],["anapolina","jataiense","2027-01-13","20:00","A definir"],["goiatuba","goias","2027-01-13","19:00","Divino Garcia Rosa"],["atletico-go","agro","2027-01-14","20:00","Antônio Accioly"],["crac","rio-verde","2027-01-14","20:00","Genervino da Fonseca"],["goianesia","anapolis","2027-01-14","20:00","Valdeir José de Oliveira"]],
  [["vila-nova","anapolina","2027-01-16","16:00","A definir"],["jataiense","aparecidense","2027-01-16","16:00","Arapucão"],["agro","goiatuba","2027-01-17","18:00","Luiz Benedito"],["anapolis","crac","2027-01-17","17:00","Jonas Duarte"],["goias","atletico-go","2027-01-17","17:00","Hailé Pinheiro"],["rio-verde","goianesia","2027-01-17","16:00","Mozart Veloso do Carmo"]],
  [["aparecidense","rio-verde","2027-01-20","20:00","Aníbal Batista de Toledo"],["anapolina","goias","2027-01-20","20:00","A definir"],["goianesia","agro","2027-01-20","20:00","Valdeir José de Oliveira"],["atletico-go","jataiense","2027-01-21","19:00","Antônio Accioly"],["crac","vila-nova","2027-01-21","21:15","Genervino da Fonseca"],["goiatuba","anapolis","2027-01-21","20:00","Divino Garcia Rosa"]],
@@ -17,8 +17,21 @@ const hasScore=(map,m)=>{const r=map.get(m.id);return Boolean(r&&Number.isIntege
 const emptyRow=c=>({clubId:c.id,clubName:c.name,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,goalDifference:0,points:0,yellowCards:0,redCards:0});
 function fixture(id,phase,round,home,away,date,year,extra={}){return{id:id.replaceAll("2027",String(year)),competitionId:COMPETITION_ID,phase,round,home,away,homeName:CLUBS.get(home)?.name??home,awayName:CLUBS.get(away)?.name??away,date:String(year)+date.slice(4),status:"scheduled",homeGoals:null,awayGoals:null,dateSource:extra.dateSource??"official-detailed-table",...(extra.time?{time:extra.time}:{}),...(extra.venue?{venue:extra.venue}:{}),...(extra.leg?{leg:extra.leg}:{}),...(extra.allowPenalties?{allowPenalties:true}:{})};}
 function firstFixtures(year){return ROUNDS.flatMap((games,ri)=>games.map((g,mi)=>{const[home,away,date,time,venue]=g;return fixture("goiano-2027-first-"+String(ri*6+mi+1).padStart(2,"0"),"first",ri+1,home,away,date,year,{time,venue,dateSource:ri===6?"official-date-window":"official-detailed-table"});}));}
-function compareRows(a,b){return b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR");}
-function standings(matches,map,ids=goiano2027Clubs.map(c=>c.id)){const rows=new Map(ids.map(id=>[id,emptyRow(CLUBS.get(id))]));for(const m of matches){const r=map.get(m.id);if(!hasScore(map,m))continue;const h=rows.get(m.home),a=rows.get(m.away);if(!h||!a)continue;h.played++;a.played++;h.goalsFor+=r.homeGoals;h.goalsAgainst+=r.awayGoals;a.goalsFor+=r.awayGoals;a.goalsAgainst+=r.homeGoals;h.yellowCards+=Number(r.homeYellowCards??0);a.yellowCards+=Number(r.awayYellowCards??0);h.redCards+=Number(r.homeRedCards??0);a.redCards+=Number(r.awayRedCards??0);if(r.homeGoals>r.awayGoals){h.wins++;h.points+=3;a.losses++;}else if(r.homeGoals<r.awayGoals){a.wins++;a.points+=3;h.losses++;}else{h.draws++;a.draws++;h.points++;a.points++;}}return[...rows.values()].map(r=>({...r,goalDifference:r.goalsFor-r.goalsAgainst})).sort(compareRows);}
+function compareRows(a,b){return b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards||drawRank(a.clubId)-drawRank(b.clubId);}
+function drawRank(id){let hash=2166136261;for(const char of String(id)){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619);}return hash>>>0;}
+function standings(matches,map,ids=goiano2027Clubs.map(c=>c.id)){
+ const rows=new Map(ids.map(id=>[id,emptyRow(CLUBS.get(id))]));
+ for(const m of matches){
+  const r=map.get(m.id);if(!hasScore(map,m))continue;
+  const h=rows.get(m.home),a=rows.get(m.away);
+  if(h){h.played++;h.goalsFor+=r.homeGoals;h.goalsAgainst+=r.awayGoals;h.yellowCards+=Number(r.homeYellowCards??0);h.redCards+=Number(r.homeRedCards??0);}
+  if(a){a.played++;a.goalsFor+=r.awayGoals;a.goalsAgainst+=r.homeGoals;a.yellowCards+=Number(r.awayYellowCards??0);a.redCards+=Number(r.awayRedCards??0);}
+  if(r.homeGoals>r.awayGoals){if(h){h.wins++;h.points+=3;}if(a)a.losses++;}
+  else if(r.homeGoals<r.awayGoals){if(a){a.wins++;a.points+=3;}if(h)h.losses++;}
+  else{if(h){h.draws++;h.points++;}if(a){a.draws++;a.points++;}}
+ }
+ return [...rows.values()].map(row=>({...row,goalDifference:row.goalsFor-row.goalsAgainst})).sort(compareRows);
+}
 function pointsFor(m,r,id){const home=m.home===id,gf=home?r.homeGoals:r.awayGoals,ga=home?r.awayGoals:r.homeGoals;return gf>ga?3:gf<ga?0:1;}
 function campaignRow(id,matches,map){const row=emptyRow(CLUBS.get(id));for(const m of matches){if(m.home!==id&&m.away!==id)continue;const r=map.get(m.id);if(!hasScore(map,m))continue;const home=m.home===id,gf=home?r.homeGoals:r.awayGoals,ga=home?r.awayGoals:r.homeGoals;row.played++;row.goalsFor+=gf;row.goalsAgainst+=ga;row.yellowCards+=Number(home?r.homeYellowCards??0:r.awayYellowCards??0);row.redCards+=Number(home?r.homeRedCards??0:r.awayRedCards??0);if(gf>ga){row.wins++;row.points+=3;}else if(gf<ga)row.losses++;else{row.draws++;row.points++;}}row.goalDifference=row.goalsFor-row.goalsAgainst;return row;}
 function compareCampaign(a,b,matches,map){return compareRows(campaignRow(a,matches,map),campaignRow(b,matches,map));}
@@ -28,7 +41,7 @@ const phaseState=(matches,map,done)=>!matches.length?"pending":matches.every(m=>
 const withResults=(matches,map)=>matches.map(m=>({...m,...(map.has(m.id)?{...map.get(m.id),status:"played"}:{})}));
 function pairLegs(prefix,phase,round,awayFirst,homeReturn,year,dates){return[fixture(prefix+"-01",phase,round,awayFirst,homeReturn,dates[0],year,{leg:1}),fixture(prefix+"-02",phase,round,homeReturn,awayFirst,dates[1],year,{leg:2,allowPenalties:true})];}
 function playoffRow(first,matches,map,id){const base=campaignRow(id,first,map),extra=campaignRow(id,matches,map);return{...base,points:base.points+extra.points,wins:base.wins+extra.wins,goalsFor:base.goalsFor+extra.goalsFor,goalsAgainst:base.goalsAgainst+extra.goalsAgainst,goalDifference:base.goalDifference+extra.goalDifference,redCards:base.redCards+extra.redCards,yellowCards:base.yellowCards+extra.yellowCards};}
-function comparePlayoffRows(a,b){return b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR");}
+function comparePlayoffRows(a,b){return b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards||drawRank(a.clubId)-drawRank(b.clubId);}
 
 export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
  if(!Number.isInteger(seasonYear)||seasonYear<2027||seasonYear>2100)throw new RangeError("Temporada inválida.");
@@ -53,12 +66,12 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
   if(firstDone){const t=table[9],e=table[10],tw=table[11],gap=Math.abs(t.points-e.points);
    if(gap>6){rd=true;relegated=[e.clubId,tw.clubId];rs="11th-relegated-directly-gap-over-six";}
    else{const ida=fixture("goiano-2027-relegation-01","relegation",10,e.clubId,t.clubId,"2027-02-14",seasonYear,{dateSource:"manager-generated-window"});rm=[ida];const ir=map.get(ida.id);
-    if(!ir){rs="first-leg-pending";rp={tenth:t.clubId,eleventh:e.clubId,initialPointsGap:gap};}
+    if(!ir){rs="first-leg-pending";rp={tenth:t.clubId,eleventh:e.clubId,initialPointsGap:gap,initialWinsGap:winsGap};}
     else{const ta=playoffRow(first,[ida],map,t.clubId),ea=playoffRow(first,[ida],map,e.clubId),after=Math.abs(ta.points-ea.points);
      if(after>3){rd=true;const winner=comparePlayoffRows(ta,ea)<0?t.clubId:e.clubId,loser=winner===t.clubId?e.clubId:t.clubId;relegated=[loser,tw.clubId];rs="return-leg-cancelled-gap-over-three";}
      else{const volta=fixture("goiano-2027-relegation-02","relegation",11,t.clubId,e.clubId,"2027-02-21",seasonYear,{dateSource:"manager-generated-window"});rm.push(volta);
       if(map.has(volta.id)){const tf=playoffRow(first,[ida,volta],map,t.clubId),ef=playoffRow(first,[ida,volta],map,e.clubId),winner=comparePlayoffRows(tf,ef)<0?t.clubId:e.clubId,loser=winner===t.clubId?e.clubId:t.clubId;rd=true;relegated=[loser,tw.clubId];rs="completed";}else rs="return-leg-pending";
-      rp={tenth:t.clubId,eleventh:e.clubId,initialPointsGap:gap,pointsGapAfterFirstLeg:after};
+      rp={tenth:t.clubId,eleventh:e.clubId,initialPointsGap:gap,initialWinsGap:winsGap,pointsGapAfterFirstLeg:after,winsGapAfterFirstLeg:winsAfter};
      }
     }
    }
@@ -66,7 +79,7 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
   const t34=sd?[...sl].sort((a,b)=>compareCampaign(a,b,[...firstQf,...semis],map)):[],c78=csd?[...cl].sort((a,b)=>compareCampaign(a,b,[...firstQf,...cs],map)):[];
   const bottom=firstDone?table.slice(8).map(r=>r.clubId):[];
   if(rd&&rp){const loser=relegated.find(id=>id!==bottom[3]),survivor=rp.tenth===loser?rp.eleventh:rp.tenth;bottom[1]=survivor;bottom[2]=loser;}
-  const ranking=fr&&cfr&&rd?[fr.winner,fr.loser,...t34,cfr.winner,cfr.loser,...c78,...bottom]:null;
+  const ranking=fr&&cfr&&rd?[fr.winner,fr.loser,...t34,cfr.winner,cfr.loser,...c78,...bottom]:null;\n  const interiorChampion=ranking?.find(id=>CLUBS.get(id)?.city!=="Goiânia")??null;
   const phases=[
    {id:"first",name:"1ª fase — grupos cruzados e classificação geral",state:phaseState(first,map,firstDone),matches:withResults(first,map),note:"Três grupos de quatro; cada clube enfrenta os oito adversários dos outros dois grupos. Os oito melhores da tabela geral avançam."},
    {id:"quarterfinal",name:"Quartas de final — jogo único",state:phaseState(qf,map,qfDone),matches:withResults(qf,map),note:"1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º. Mando do melhor classificado; empate decidido nos pênaltis."},
@@ -76,7 +89,7 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
    {id:"copa-goias-final",name:"Copa Goiás — final do Troféu Maguito Vilela",state:phaseState(cf,map,Boolean(cfr)),matches:withResults(cf,map),note:"Final em ida e volta; vencedor termina em 5º lugar. Datas geradas até publicação do calendário detalhado."},
    {id:"relegation",name:"Playoff de permanência",state:rd?"completed":phaseState(rm,map,false),matches:withResults(rm,map),note:"12º é rebaixado diretamente. 10º x 11º jogam se a diferença inicial for de até seis pontos; a volta só ocorre se, após a ida, a diferença acumulada for de até três pontos."}
   ];
-  return{phases,firstPhaseComplete:firstDone,qualified,relegated,champion:fr?.winner??null,runnerUp:fr?.loser??null,thirdPlace:t34[0]??null,fourthPlace:t34[1]??null,copaGoiasChampion:cfr?.winner??null,copaGoiasRunnerUp:cfr?.loser??null,competitionComplete:Boolean(fr&&cfr&&rd),finalRanking:ranking,firstPhaseStandings:table,groupStandings:Object.fromEntries(Object.entries(GROUPS).map(([id,ids])=>[id,standings(first,map,ids)])),relegationStatus:rs,relegationPlayoff:rp,finalRankingTable:ranking?.map((clubId,index)=>({clubId,position:index+1}))??null};
+  return{phases,firstPhaseComplete:firstDone,qualified,relegated,champion:fr?.winner??null,runnerUp:fr?.loser??null,thirdPlace:t34[0]??null,fourthPlace:t34[1]??null,copaGoiasChampion:cfr?.winner??null,copaGoiasRunnerUp:cfr?.loser??null,competitionComplete:Boolean(fr&&cfr&&rd),finalRanking:ranking,interiorChampion,firstPhaseStandings:table,groupStandings:Object.fromEntries(Object.entries(GROUPS).map(([id,ids])=>[id,standings(first,map,ids)])),relegationStatus:rs,relegationPlayoff:rp,finalRankingTable:ranking?.map((clubId,index)=>({clubId,position:index+1}))??null};
  }
  const getAvailableMatches=()=>getProgress().phases.flatMap(p=>p.matches??[]);
  function recordMatchResult(matchId,input){
@@ -93,8 +106,8 @@ export function createGoianoSeasonEngine({seasonYear=2027,savedResults=[]}={}){
   getGroups:()=>Object.entries(GROUPS).map(([id,clubIds])=>({id,name:"Grupo "+id,clubIds})),
   getStandings:()=>getProgress().firstPhaseStandings,getTopScorers:()=>[],
   getStatistics:()=>({matches:66,firstPhaseMatches:48,quarterFinalMatches:4,semiFinalMatches:4,finalMatches:2,copaGoiasMatches:6,relegationMatches:2,matchesPlayed:getResults().length,matchesRemaining:Math.max(0,66-getResults().length),clubs:12}),
-  getRules:()=>({firstPhase:{type:"three-cross-groups-single-round-robin",groups:GROUPS,clubs:12,rounds:8,matches:48,matchesPerClub:8,qualifiers:8},quarterFinal:{type:"single-match",pairings:["1º x 8º","2º x 7º","3º x 6º","4º x 5º"],higherSeedHome:true,tie:"penalties"},semiFinal:{type:"two-legs",campaignPhases:["first","quarterfinal"],tiebreakers:["points","aggregateGoalDifference","penalties"]},final:{type:"two-legs",higherCampaignHomeSecondLeg:true,tiebreakers:["points","aggregateGoalDifference","penalties"]},copaGoias:{type:"two-legs-semifinals-and-final",participants:"four-quarterfinal-losers"},relegation:{direct:1,playoff:"10º x 11º if gap <= 6; return only if cumulative gap after first leg <= 3"},tiebreakers:["wins","goalDifference","goalsFor","redCards","yellowCards","draw"]}),
-  getNationalPlaces:()=>({status:"awaiting-official-2027-rec",places:{},note:"Vagas nacionais de 2028 aguardam publicação do REC e confirmação dos critérios da FGF/CBF."}),
-  getCoverage:()=>"FGF — grupos e fórmula definidos em 12/11/2026; tabela oficial publicada em 19/11/2026 e tabela detalhada da primeira fase em 18/12/2026. Vila Nova garantiu acesso à Série A de 2027 em 27/11/2026, portanto o Goianão usa quartas em jogo único. O REC específico de 2027 e a tabela das fases finais ainda não foram localizados; regras complementares dos playoffs seguem referência provisória do REC 2026."
+  getRules:()=>({firstPhase:{type:"three-cross-groups-single-round-robin",groups:GROUPS,clubs:12,rounds:8,matches:48,matchesPerClub:8,qualifiers:8},quarterFinal:{type:"single-match",pairings:["1º x 8º","2º x 7º","3º x 6º","4º x 5º"],higherSeedHome:true,tie:"penalties"},semiFinal:{type:"two-legs",campaignPhases:["first","quarterfinal"],tiebreakers:["points","aggregateGoalDifference","penalties"]},final:{type:"two-legs",higherCampaignHomeSecondLeg:true,tiebreakers:["points","aggregateGoalDifference","penalties"]},copaGoias:{type:"two-legs-semifinals-and-final",participants:"four-quarterfinal-losers"},relegation:{direct:1,playoff:"10º x 11º if points gap <= 6 OR wins gap <= 2; return only if cumulative points gap <= 3 OR wins gap <= 1"},interiorChampion:"first club from outside Goiânia in final ranking",tiebreakers:["wins","goalDifference","goalsFor","redCards","yellowCards","draw"]}),
+  getNationalPlaces:()=>({status:"awaiting-cbf-technical-criteria",places:{},note:"O REC 2027, art. 25, determina que as vagas goianas para Série D, Copa do Brasil e Copa Verde de 2028 sigam os critérios técnicos dos regulamentos da CBF."}),
+  getCoverage:()=>"FGF — grupos e fórmula definidos em 12/11/2026; tabela oficial publicada em 19/11/2026 e tabela detalhada da primeira fase em 18/12/2026. Vila Nova garantiu acesso à Série A de 2027 em 27/11/2026, portanto o Goianão usa quartas em jogo único. O REC específico de 2027 foi publicado em 19/11/2026 e rege os formatos, critérios de desempate, Copa Goiás, playoff de permanência e Campeão do Interior. As vagas nacionais de 2028 seguem os critérios técnicos da CBF."
  });
 }
