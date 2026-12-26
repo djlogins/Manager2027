@@ -62,9 +62,15 @@ export function createCearenseSeasonEngine({seasonYear=2027,savedResults=[]}={})
   if(current){const dependent=match.phase==="first"?["semifinal","third-place","final"]:match.phase==="semifinal"?["third-place","final"]:match.phase==="final"?["final"]:[];if(getAvailableMatches().some(m=>dependent.includes(m.phase)&&m.id!==matchId&&map.has(m.id)))return{ok:false,reason:"dependent-results-exist"};}
   const hasPens=input?.homePenalties!==undefined||input?.awayPenalties!==undefined;
   if(hasPens){
-   if(input.homeGoals!==input.awayGoals)return{ok:false,reason:"penalties-require-draw"};
-   if(match.phase==="final"){if(match.leg!==2)return{ok:false,reason:"penalties-only-in-final-return-leg"};const firstLeg=map.get("cearense-2027-final-01".replaceAll("2027",String(seasonYear)));if(!firstLeg||firstLeg.homeGoals+input.awayGoals!==firstLeg.awayGoals+input.homeGoals)return{ok:false,reason:"aggregate-not-tied"};}
-  }else if(match.phase==="final"&&match.leg===2){const firstLeg=map.get("cearense-2027-final-01".replaceAll("2027",String(seasonYear)));if(firstLeg&&firstLeg.homeGoals+input.awayGoals===firstLeg.awayGoals+input.homeGoals)return{ok:false,reason:"aggregate-tied-requires-penalties"};}
+   if(match.phase==="final"){
+    if(match.leg!==2)return{ok:false,reason:"penalties-only-in-final-return-leg"};
+    const firstLeg=map.get("cearense-2027-final-01".replaceAll("2027",String(seasonYear)));
+    if(!firstLeg||firstLeg.homeGoals+input.awayGoals!==firstLeg.awayGoals+input.homeGoals)return{ok:false,reason:"aggregate-not-tied"};
+   }else if(input.homeGoals!==input.awayGoals)return{ok:false,reason:"penalties-require-draw"};
+  }else if(match.phase==="final"&&match.leg===2){
+   const firstLeg=map.get("cearense-2027-final-01".replaceAll("2027",String(seasonYear)));
+   if(firstLeg&&firstLeg.homeGoals+input.awayGoals===firstLeg.awayGoals+input.homeGoals)return{ok:false,reason:"aggregate-tied-requires-penalties"};
+  }
   return engine.record(match,input);
  }
  return Object.freeze({
