@@ -22,17 +22,31 @@ function fixture(id,phase,round,home,away,date,year,extra={}) {
 function firstFixtures(year) {
  return ROUNDS.flatMap((games,ri)=>games.map(([home,away,date,time,venue],mi)=>fixture("cearense-2027-first-"+String(ri*5+mi+1).padStart(2,"0"),"first",ri+1,home,away,date,year,{time,venue})));
 }
+function headToHeadResult(aId,bId,matches,map){
+ const match=matches.find(m=>(m.home===aId&&m.away===bId)||(m.home===bId&&m.away===aId));
+ const result=match&&map.get(match.id);if(!result)return 0;
+ const aGoals=match.home===aId?result.homeGoals:result.awayGoals;
+ const bGoals=match.home===aId?result.awayGoals:result.homeGoals;
+ return aGoals>bGoals?-1:aGoals<bGoals?1:0;
+}
 function standings(matches,map) {
  const rows=new Map(cearense2027Clubs.map(club=>[club.id,emptyRow(club)]));
  for(const m of matches){const r=map.get(m.id);if(!r||!Number.isInteger(r.homeGoals)||!Number.isInteger(r.awayGoals))continue;const h=rows.get(m.home),a=rows.get(m.away);h.played++;a.played++;h.goalsFor+=r.homeGoals;h.goalsAgainst+=r.awayGoals;a.goalsFor+=r.awayGoals;a.goalsAgainst+=r.homeGoals;h.yellowCards+=Number(r.homeYellowCards??0);a.yellowCards+=Number(r.awayYellowCards??0);h.redCards+=Number(r.homeRedCards??0);a.redCards+=Number(r.awayRedCards??0);if(r.homeGoals>r.awayGoals){h.wins++;h.points+=3;a.losses++;}else if(r.homeGoals<r.awayGoals){a.wins++;a.points+=3;h.losses++;}else{h.draws++;a.draws++;h.points++;a.points++;}}
- return [...rows.values()].map(r=>({...r,goalDifference:r.goalsFor-r.goalsAgainst})).sort((a,b)=>b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR"));
+ const ranked=[...rows.values()].map(r=>({...r,goalDifference:r.goalsFor-r.goalsAgainst}));
+ return ranked.sort((a,b)=>{
+  const primary=b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.redCards-b.redCards||a.yellowCards-b.yellowCards;
+  if(primary)return primary;
+  const tied=ranked.filter(r=>r.points===a.points&&r.wins===a.wins&&r.goalDifference===a.goalDifference&&r.goalsFor===a.goalsFor&&r.redCards===a.redCards&&r.yellowCards===a.yellowCards);
+  if(tied.length===2){const direct=headToHeadResult(a.clubId,b.clubId,matches,map);if(direct)return direct;}
+  return a.clubName.localeCompare(b.clubName,"pt-BR");
+ });
 }
 function singleWinner(match,map){const r=map.get(match.id);if(!r)return null;if(r.homeGoals>r.awayGoals)return{winner:match.home,loser:match.away};if(r.awayGoals>r.homeGoals)return{winner:match.away,loser:match.home};if(Number.isInteger(r.homePenalties)&&Number.isInteger(r.awayPenalties)&&r.homePenalties!==r.awayPenalties)return r.homePenalties>r.awayPenalties?{winner:match.home,loser:match.away,decidedBy:"penalties"}:{winner:match.away,loser:match.home,decidedBy:"penalties"};return null;}
 function finalWinner(first,second,map){const a=map.get(first.id),b=map.get(second.id);if(!a||!b)return null;const hg=a.homeGoals+b.awayGoals,ag=a.awayGoals+b.homeGoals;if(hg>ag)return{winner:first.home,loser:first.away,decidedBy:"aggregate-goals"};if(ag>hg)return{winner:first.away,loser:first.home,decidedBy:"aggregate-goals"};if(Number.isInteger(b.homePenalties)&&Number.isInteger(b.awayPenalties)&&b.homePenalties!==b.awayPenalties)return b.homePenalties>b.awayPenalties?{winner:second.home,loser:second.away,decidedBy:"penalties"}:{winner:second.away,loser:second.home,decidedBy:"penalties"};return null;}
 const phaseState=(matches,map,done)=>!matches.length?"pending":matches.every(m=>hasScore(map,m))?(done?"completed":"awaiting-tiebreak"):matches.some(m=>hasScore(map,m))?"in-progress":"scheduled";
 const withResults=(matches,map)=>matches.map(m=>({...m,...(map.has(m.id)?{...map.get(m.id),status:"played"}:{})}));
 function campaign(id,first,semis,map){const row=emptyRow(CLUBS.get(id));for(const m of [...first,...semis].filter(m=>(m.home===id||m.away===id)&&hasScore(map,m))){const r=map.get(m.id),home=m.home===id,gf=home?r.homeGoals:r.awayGoals,ga=home?r.awayGoals:r.homeGoals;row.played++;row.goalsFor+=gf;row.goalsAgainst+=ga;row.yellowCards+=Number(home?r.homeYellowCards??0:r.awayYellowCards??0);row.redCards+=Number(home?r.homeRedCards??0:r.awayRedCards??0);if(gf>ga){row.wins++;row.points+=3;}else if(gf<ga)row.losses++;else{row.draws++;row.points++;}}row.goalDifference=row.goalsFor-row.goalsAgainst;return row;}
-function compareCampaign(a,b,first,semis,map){const x=campaign(a,first,semis,map),y=campaign(b,first,semis,map);return y.points-x.points||y.wins-x.wins||y.goalDifference-x.goalDifference||y.goalsFor-x.goalsFor||x.redCards-y.redCards||x.yellowCards-y.yellowCards||x.clubName.localeCompare(y.clubName,"pt-BR");}
+function compareCampaign(a,b,first,semis,map){const x=campaign(a,first,semis,map),y=campaign(b,first,semis,map);return y.points-x.points||y.wins-x.wins||y.goalDifference-x.goalDifference||y.goalsFor-x.goalsFor||x.redCards-y.redCards||x.yellowCards-y.yellowCards||headToHeadResult(a,b,first,map)||x.clubName.localeCompare(y.clubName,"pt-BR");}
 function orderedPair(a,b,first,semis,map){return compareCampaign(a,b,first,semis,map)<=0?[a,b]:[b,a];}
 export function createCearenseSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
  if(!Number.isInteger(seasonYear)||seasonYear<2027||seasonYear>2100)throw new RangeError("Temporada inválida.");
