@@ -114,7 +114,7 @@ export function createAlagoanoSeasonEngine({seasonYear=2027,savedResults=[]}={})
   getStandings:()=>getProgress().firstPhaseStandings,getTopScorers:()=>[],
   getStatistics:()=>({matches:34,firstPhaseMatches:28,semifinalMatches:4,finalMatches:2,matchesPlayed:getResults().length,matchesRemaining:Math.max(0,34-getResults().length),clubs:8}),
   getRules:()=>({firstPhase:{type:"single-round-robin",clubs:8,rounds:7,matches:28,qualifiers:4,relegated:1},semiFinal:{type:"two-legs",pairings:"1º x 4º; 2º x 3º",higherSeedHomeSecondLeg:true,penaltiesOnAggregateTie:true},final:{type:"two-legs",penaltiesOnAggregateTie:true}}),
-  getNationalPlaces:()=>({status:"format-published",places:{copaDoBrasil2028:{clubs:getProgress().finalRanking?.slice(0,2)??[]}}}),
+  getNationalPlaces:()=>({status:"pending-official-allocation",places:{}}),
   getCoverage:()=>"Tabela detalhada da FAF publicada em 18/12/2026. Rodadas 1 a 7 preservam datas, horários e estádios publicados; estádios ainda indefinidos não foram inventados. Semifinais e final usam as janelas oficiais divulgadas."
  });
 }
