@@ -13,6 +13,7 @@ function play(engine,matches,score){for(const match of matches)record(engine,mat
 test("Alagoano 2027 tem oito clubes, sete rodadas e 28 partidas de turno único",()=>{
  const engine=createSeasonEngine("alagoano-2027"),fixtures=engine.getFixtures();
  assert.equal(alagoano2027Clubs.length,8);assert.equal(getClubsForCompetition("alagoano-2027").length,8);
+ assert.equal(alagoano2027Clubs.find(c=>c.id==="sporting-al")?.city,"Teotônio Vilela");
  assert.equal(fixtures.length,28);assert.equal(new Set(fixtures.map(m=>m.id)).size,28);
  assert.equal(new Set(fixtures.map(m=>[m.home,m.away].sort().join("|"))).size,28);
  for(const club of alagoano2027Clubs)assert.equal(fixtures.filter(m=>m.home===club.id||m.away===club.id).length,7);
