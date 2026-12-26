@@ -13,7 +13,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
@@ -202,4 +202,22 @@ export const matoGrossense2027Clubs = Object.freeze([
   { id: "uniao-mt", name: "União", state: "MT", city: "Rondonópolis" },
   { id: "cacerense", name: "Cacerense", state: "MT", city: "Cáceres" },
   { id: "sinop-mt", name: "Sinop", state: "MT", city: "Sinop" }
+]);
+
+
+// Participantes oficiais do Campeonato Mineiro SICOOB 2027 — Módulo I.
+// Minas do Sul é a identidade atual da SAF anteriormente conhecida como Itabirito.
+export const mineiro2027Clubs = Object.freeze([
+  { id: "atletico-mg", name: "Atlético Mineiro", state: "MG", city: "Belo Horizonte", group: "A" },
+  { id: "pouso-alegre", name: "Pouso Alegre", state: "MG", city: "Pouso Alegre", group: "A" },
+  { id: "north", name: "North", state: "MG", city: "Montes Claros", group: "A" },
+  { id: "tombense", name: "Tombense", state: "MG", city: "Tombos", group: "A" },
+  { id: "betim", name: "Betim", state: "MG", city: "Betim", group: "A" },
+  { id: "villa-nova", name: "Villa Nova", state: "MG", city: "Nova Lima", group: "A" },
+  { id: "cruzeiro", name: "Cruzeiro", state: "MG", city: "Belo Horizonte", group: "B" },
+  { id: "america-mg", name: "América Mineiro", state: "MG", city: "Belo Horizonte", group: "B" },
+  { id: "urt", name: "URT", state: "MG", city: "Patos de Minas", group: "B" },
+  { id: "uberlandia", name: "Uberlândia", state: "MG", city: "Uberlândia", group: "B" },
+  { id: "minas-do-sul", name: "Minas do Sul", state: "MG", city: "Varginha", group: "B", formerName: "Itabirito" },
+  { id: "democrata-sl", name: "Democrata-SL", state: "MG", city: "Sete Lagoas", group: "B" }
 ]);

@@ -277,6 +277,22 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela básica oficial da FMF preserva os 45 confrontos e mandos. Datas, horários e estádios detalhados das rodadas 3 a 9 e do mata-mata ainda não publicados; o Manager2027 usa janelas geradas, sem inventar horários ou locais.",
     officialSource: "FMF — Conselho Técnico de 10/11/2026 e Tabela Básica publicada em 23/11/2026."
   },
+  {
+    id: "mineiro-2027", name: "Campeonato Mineiro SICOOB — Módulo I", shortName: "Mineiro",
+    season: 2027, federation: "FMF", tier: "Módulo I", participantCount: 12,
+    startDate: "2027-01-03", endDate: "2027-03-07",
+    format: {
+      firstPhase: "Dois grupos de seis; cada clube enfrenta os seis adversários do outro grupo em turno único, totalizando seis rodadas e 36 partidas.",
+      quarterFinals: "Os quatro primeiros de cada grupo avançam; dentro do grupo, 4º x 1º e 3º x 2º, em ida e volta.",
+      semiFinals: "Vencedores das quartas se enfrentam dentro de cada grupo, em ida e volta.",
+      final: "Decisão em ida e volta; empate em pontos e saldo de gols decidido nos pênaltis.",
+      inconfidencia: "Os quatro eliminados nas quartas disputam o Troféu Inconfidência, com semifinais e final em ida e volta.",
+      relegation: "Último colocado de cada grupo rebaixado ao Módulo II de 2028."
+    },
+    rulesStatus: "official-rec-and-updated-detailed-fixtures-published",
+    calendarPolicy: "Tabela oficial da FMF com datas, horários, mandos e estádios das seis rodadas. Mata-mata usa as datas-base do REC; horários e estádios ainda não publicados.",
+    officialSource: "FMF — REC Campeonato Mineiro SICOOB 2027 e tabela detalhada; Notas Oficiais 297/2026, 298/2026 e 299/2026."
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
