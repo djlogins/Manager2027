@@ -1,3 +1,12 @@
+## [0.107.1] — 2026-12-26
+
+### Melhorado
+- Otimizada a leitura dos resultados da Série C para evitar reconstruir a classificação de resultados a cada partida ao carregar o calendário e avançar fases.
+
+### Validação e preservação
+- Versão 0.107.1 e cache offline v193 sincronizados.
+- Nenhuma alteração na main ou nos saves/carreiras; PR #27 segue aberta e em rascunho.
+
 ## [0.107.0] — 2026-12-26
 
 ### Melhorado
