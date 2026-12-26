@@ -4,7 +4,7 @@ import { createMatchEngine } from "./match-engine.js";
 const COMPETITION_ID = "acreano-2027";
 const CLUBS = new Map(acreano2027Clubs.map(club => [club.id, club]));
 const clone = value => JSON.parse(JSON.stringify(value));
-const WINDOWS = ["2027-01-09","2027-01-23","2027-01-30","2027-02-06","2027-02-13","2027-02-20","2027-02-27"];
+const WINDOWS = ["2027-01-09","2027-01-16","2027-01-23","2027-01-30","2027-02-13","2027-02-20","2027-02-27"];
 const KNOWN = new Map([
   ["atletico-acreano|santa-cruz-ac",["santa-cruz-ac","atletico-acreano","2027-01-09","15:30","Tonicão"]],
   ["placido-de-castro|rio-branco-ac",["rio-branco-ac","placido-de-castro","2027-01-12","17:00","Arena da Floresta"]],
