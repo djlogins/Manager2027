@@ -139,7 +139,7 @@ test("as 27 primeiras divisões estaduais aparecem no Brasil; Maranhense e demai
   for (const stateCompetition of brazilianStateChampionships) {
     const entry = catalog.find(item => item.id === stateCompetition.id);
     assert.ok(entry, stateCompetition.id);
-    assert.equal(entry.status, ["carioca-2027", "paulista-a1-2027", "amapaense-2027", "baiano-2027", "amazonense-2027", "acreano-2027", "alagoano-2027", "brasiliense-2027", "capixaba-2027", "catarinense-2027", "cearense-2027", "copa-verde-2027", "gaucho-2027", "goiano-2027", "maranhense-2027", "mato-grossense-2027"].includes(entry.id) ? "available" : "planned");
+    assert.equal(entry.status, ["carioca-2027", "paulista-a1-2027", "amapaense-2027", "baiano-2027", "amazonense-2027", "acreano-2027", "alagoano-2027", "brasiliense-2027", "capixaba-2027", "catarinense-2027", "cearense-2027", "copa-verde-2027", "gaucho-2027", "goiano-2027", "maranhense-2027", "mato-grossense-2027", "mineiro-2027"].includes(entry.id) ? "available" : "planned");
   }
   assert.equal(catalog.find(item => item.id === "brasileirao-serie-c-2027")?.status, "available");
   assert.equal(catalog.find(item => item.id === "brasileirao-serie-d-2027")?.status, "available");
