@@ -20,7 +20,7 @@ function dateForRound(round, startDate, calendar, seasonYear) {
   date.setUTCDate(date.getUTCDate() + (round - 1) * 7);
   return date.toISOString().slice(0, 10);
 }
-function makeFixtures(teams, seasonYear, startDate, calendar = {}) {
+function makeFixtures(competitionId, teams, seasonYear, startDate, calendar = {}) {
   const rotation = teams.map(team => team.id);
   const half = rotation.length - 1;
   const firstLeg = [];
@@ -110,7 +110,7 @@ export function createNationalLeagueEngine({
   if (typeof competitionId !== "string" || !competitionId || !Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100 || !validTeams(teams) || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !Number.isInteger(relegationPlaces) || relegationPlaces < 0 || relegationPlaces >= teams.length) {
     throw new TypeError("Configuração inválida para a liga nacional.");
   }
-  const fixtures = makeFixtures(teams, seasonYear, startDate, calendar);
+  const fixtures = makeFixtures(competitionId, teams, seasonYear, startDate, calendar);
   const results = new Map();
   for (const result of savedResults) {
     if (!result || typeof result.matchId !== "string" || !validScore(result.homeGoals) || !validScore(result.awayGoals)) continue;
