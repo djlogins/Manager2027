@@ -139,7 +139,7 @@ test("as 27 primeiras divisões estaduais aparecem no Brasil; Carioca, Paulistã
   for (const stateCompetition of brazilianStateChampionships) {
     const entry = catalog.find(item => item.id === stateCompetition.id);
     assert.ok(entry, stateCompetition.id);
-    assert.equal(entry.status, ["carioca-2027", "paulista-a1-2027", "amapaense-2027"].includes(entry.id) ? "available" : "planned");
+    assert.equal(entry.status, ["carioca-2027", "paulista-a1-2027", "amapaense-2027", "brasileirao-serie-c-2027"].includes(entry.id) ? "available" : "planned");
   }
   for (const tier of ["c", "d"]) {
     assert.equal(catalog.find(item => item.id === `brasileirao-serie-${tier}-2027`)?.status, "planned");
