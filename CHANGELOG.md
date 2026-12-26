@@ -1,3 +1,11 @@
+## [0.103.0] — 2026-12-26
+
+### Corrigido
+- Removida a exigência indevida de elenco cadastrado para selecionar um clube do Brasileirão Série A.
+- Os 20 participantes da Série A agora passam pela validação de carreira; a ausência de elenco individual não bloqueia a escolha.
+- Teste de integração ampliado para validar a seleção dos 20 clubes.
+- Versão, histórico, cache offline e testes sincronizados.
+
 ## [0.102.0] — 2026-12-26
 
 ### Adicionado
