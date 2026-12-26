@@ -24,7 +24,7 @@ export function createMatchEngine(initialResults = []) {
     }
     const penaltyPhases = ["quartas", "semifinal", "final", "taca-rio", "taca-rio-final"];
     if (hasHomePenalties && !penaltyPhases.includes(match.phase) && match.allowPenalties !== true) return { ok: false, reason: "penalties-not-allowed" };
-    if (hasHomePenalties && (homeGoals !== awayGoals || Number(homePenalties) === Number(awayPenalties))) {
+    if (hasHomePenalties && ((match.allowPenalties !== true && homeGoals !== awayGoals) || Number(homePenalties) === Number(awayPenalties))) {
       return { ok: false, reason: "invalid-penalty-decision" };
     }
     const cardFields = ["homeYellowCards","awayYellowCards","homeRedCards","awayRedCards"];
