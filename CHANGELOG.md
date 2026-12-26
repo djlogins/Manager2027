@@ -1,3 +1,17 @@
+## [0.111.0] — 2026-12-26
+
+### Liberado para teste
+- Campeonato Baiano Série A 2027 integrado à seleção de carreira com os dez participantes da tabela atualizada da FBF em 20/12/2026.
+- Motor de competição com nove rodadas em turno único (45 partidas), quatro semifinalistas, semifinais e final em jogo único, pênaltis em caso de empate e dois rebaixados.
+- Datas detalhadas da FBF preservadas nas rodadas 1 a 4 e 9; rodadas 5 a 8 usam as janelas oficiais publicadas, sem inventar horários ou dias exatos.
+- Vagas estaduais de 2028 registradas: Copa do Nordeste, Copa do Brasil e Série D, com critérios de elegibilidade conforme o REC.
+- Seis dos dez clubes têm escudos locais reutilizados ou adicionados; quatro ficam com fallback genérico até confirmação de arquivos confiáveis. Nenhum escudo foi inventado.
+- Feira Forte Club registrado como a identidade atual do clube anteriormente conhecido como Barcelona de Ilhéus.
+
+### Validação e preservação
+- Versão 0.111.0 e cache offline v201.
+- Trabalho continua na branch da Etapa 31 / PR #27; main e saves preservados.
+
 ## [0.110.3] — 2026-12-26
 
 ### Corrigido
