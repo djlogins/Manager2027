@@ -93,9 +93,25 @@ function standings(matches,map) {
     else if(result.homeGoals<result.awayGoals){away.wins++;away.points+=3;home.losses++;}
     else{home.draws++;away.draws++;home.points++;away.points++;}
   }
-  return [...rows.values()].map(row=>({...row,goalDifference:row.goalsFor-row.goalsAgainst}))
-    .sort((a,b)=>b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||
-      a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR"));
+  const ranked=[...rows.values()].map(row=>({...row,goalDifference:row.goalsFor-row.goalsAgainst}));
+  const key=row=>[row.points,row.wins,row.goalDifference,row.goalsFor].join("|");
+  return ranked.sort((a,b)=>{
+    const basic=b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor;
+    if(basic)return basic;
+    const tied=ranked.filter(row=>key(row)===key(a));
+    if(tied.length===2&&tied.includes(b)){
+      let aHead=0,bHead=0;
+      for(const match of matches){
+        if(!((match.home===a.clubId&&match.away===b.clubId)||(match.home===b.clubId&&match.away===a.clubId)))continue;
+        const result=map.get(match.id);if(!result)continue;
+        const aGoals=match.home===a.clubId?result.homeGoals:result.awayGoals;
+        const bGoals=match.home===b.clubId?result.homeGoals:result.awayGoals;
+        if(aGoals>bGoals)aHead+=3;else if(aGoals<bGoals)bHead+=3;else{aHead++;bHead++;}
+      }
+      if(aHead!==bHead)return bHead-aHead;
+    }
+    return a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR");
+  });
 }
 const phaseState=(matches,map)=>!matches.length?"pending":matches.every(match=>scored(map,match))?"completed":matches.some(match=>scored(map,match))?"in-progress":"scheduled";
 const withResults=(matches,map)=>matches.map(match=>({...match,...(map.has(match.id)?{...map.get(match.id),status:"played"}:{})}));
@@ -127,7 +143,6 @@ export function createCapixabaSeasonEngine({seasonYear=2027,savedResults=[]}={})
       const pairings=[[eight,one,one],[seven,two,two],[six,three,three],[five,four,four]];
       pairings.forEach(([lower,higher,seed])=>{
         const [awaySeed,homeSeed]=orderedPair(lower,higher,rankByClub);
-        const id=`capixaba-2027-qf-${pairings.findIndex(pair=>pair[0]===lower)+1}`;
         const index=pairings.findIndex(pair=>pair[0]===lower);
         const tie=index+1;
         const firstHome=awaySeed,secondHome=homeSeed;
