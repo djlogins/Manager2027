@@ -161,7 +161,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     });
   };
   const phase4=()=>{
-    const f3=phase3(),r=resultsById();
+    const f2=phase2(),f3=phase3(),r=resultsById();
     if(!phaseComplete(f3,r))return [];
     const links=[["C01","C06"],["C02","C05"],["C03","C08"],["C04","C07"],["C09","C14"],["C10","C13"],["C11","C16"],["C12","C15"]];
     return links.flatMap(([a,b],index)=>{
@@ -171,7 +171,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     });
   };
   const quarterfinals=()=>{
-    const f4=phase4(),r=resultsById();
+    const f2=phase2(),f3=phase3(),f4=phase4(),r=resultsById();
     if(!phaseComplete(f4,r))return [];
     const ids=[...new Set(f4.map(match=>match.tieId))].map(id=>tieOutcome(id,f4,r).winner);
     const ranked=campaignRanking(ids,[...firstFixtures(),...f2,...f3,...f4]),pairings=[[0,7],[3,4],[1,6],[2,5]];
