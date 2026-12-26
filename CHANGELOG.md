@@ -1,3 +1,16 @@
+## [0.106.0] — 2026-12-26
+
+### Adicionado
+- Motor inicial da Série C 2027: 276 partidas em turno único, classificação dos oito melhores e rebaixamento dos dois últimos.
+- Segunda fase com dois quadrangulares de quatro clubes, em turno e returno; os dois primeiros de cada grupo conquistam o acesso à Série B.
+- Resultados das fases são recuperáveis pelo save da competição; alteração retroativa da primeira fase é bloqueada após início dos quadrangulares.
+- Final permanece aguardando o regulamento específico da CBF de 2027, sem inventar critério de decisão.
+
+### Validação e preservação
+- Motor ainda em validação; Série C permanece planejada e não selecionável para nova carreira.
+- Cache offline v191 e versão 0.106.0 sincronizados.
+- PR #27 continua aberta e em rascunho; nenhuma alteração na main ou nos saves.
+
 ## [0.105.2] — 2026-12-26
 
 ### Adicionado
