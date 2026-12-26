@@ -150,8 +150,8 @@ export function createMineiroSeasonEngine({seasonYear=2027,savedResults=[]}={}) 
     ] : [];
     const qDone = quarters.length===8 && qResults.every(Boolean);
     const mainSemis = qDone ? [
-      ...makeTie("mineiro-2027-semi-g","semifinal",8,qResults[1].winner,qResults[0].winner,seasonYear,["2027-02-14","2027-02-21"]),
-      ...makeTie("mineiro-2027-semi-h","semifinal",8,qResults[3].winner,qResults[2].winner,seasonYear,["2027-02-14","2027-02-21"])
+      ...makeTie("mineiro-2027-semi-g","semifinal",8,...orderedBySeed([qResults[0].winner,qResults[1].winner],overall).reverse(),seasonYear,["2027-02-14","2027-02-21"]),
+      ...makeTie("mineiro-2027-semi-h","semifinal",8,...orderedBySeed([qResults[2].winner,qResults[3].winner],overall).reverse(),seasonYear,["2027-02-14","2027-02-21"])
     ] : [];
     const consolationSemis = qDone ? [
       ...makeTie("mineiro-2027-inconf-semifinal-i","inconfed-semifinal",8,qResults[0].loser,qResults[1].loser,seasonYear,["2027-02-14","2027-02-21"]),
