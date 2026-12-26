@@ -12,7 +12,7 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national competitions catalog", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 201);
+  assert.equal(clubs.length, 203);
   assert.equal(getClubsForCompetition("amapaense-2027").length, 8);
   assert.equal(getClubsForCompetition("baiano-2027").length, 10);
   assert.equal(getClubsForCompetition("amazonense-2027").length, 8);
@@ -20,15 +20,17 @@ test("club catalog contains the 12 Carioca, 16 Paulista A1 and the national comp
   assert.equal(getClubsForCompetition("alagoano-2027").length, 8);
   assert.equal(getClubsForCompetition("brasiliense-2027").length, 10);
   assert.equal(getClubsForCompetition("capixaba-2027").length, 10);
+  assert.equal(getClubsForCompetition("catarinense-2027").length, 10);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
   assert.equal(getClubsForCompetition("brasileirao-serie-d-2027").length, 96);
 });
 
-test("Capixabão 2027 aparece como competição jogável na seleção de carreira do Brasil", () => {
+test("Capixabão e Catarinense 2027 aparecem como competições jogáveis na seleção de carreira do Brasil", () => {
   const available = getPlayableCompetitionsForCountry("brazil");
   assert.ok(available.some(item => item.id === "capixaba-2027"));
+  assert.ok(available.some(item => item.id === "catarinense-2027"));
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
