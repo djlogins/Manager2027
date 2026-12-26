@@ -172,11 +172,17 @@ test("Série D 2027 tem 96 participantes únicos e escudos locais apenas quando 
   assert.equal(brasileiraoSerieD2027Clubs.length, 96);
   assert.equal(serieD.length, 96);
   assert.equal(new Set(serieD.map(club => club.id)).size, 96);
-  assert.equal(serieD.filter(club => club.crest).length, 76);
+  assert.equal(serieD.filter(club => club.crest).length, 78);
   for (const club of serieD.filter(item => item.crest)) {
-    assert.equal(club.crest, "assets/crests/" + club.id + ".svg");
-    const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
-    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
-    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+    assert.equal(club.crest, "assets/crests/" + club.id + "." + club.crest.split(".").pop());
+    if (club.crest.endsWith(".webp")) {
+      const bytes = await readFile(join(crestRoot, club.id + ".webp"));
+      assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+      assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    } else {
+      const svg = await readFile(join(crestRoot, club.id + ".svg"), "utf8");
+      assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+      assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+    }
   }
 });
