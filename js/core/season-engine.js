@@ -29,6 +29,7 @@ import { createPernambucanoSeasonEngine } from "./pernambucano-engine.js";
 import { createPiauienseSeasonEngine } from "./piauiense-engine.js";
 import { createPotiguarSeasonEngine } from "./potiguar-engine.js";
 import { createRondonienseSeasonEngine } from "./rondoniense-engine.js";
+import { createRoraimenseSeasonEngine } from "./roraimense-engine.js";
 import { createCopaCentroOesteSeasonEngine } from "./copa-centro-oeste-engine.js";
 import { createCopaDoNordesteSeasonEngine } from "./copa-do-nordeste-engine.js";
 import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
@@ -85,6 +86,10 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "copa-centro-oeste-2027") {
     const league = createCopaCentroOesteSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({ getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches, recordMatchResult: league.recordMatchResult, getResults: league.getResults, getProgress: league.getProgress, getGroups: league.getGroups, getStandings: league.getStandings, getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: league.getRules, getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage });
+  }
+  if (competitionId === "roraimense-2027") {
+    const league = createRoraimenseSeasonEngine({ seasonYear, savedResults });
     return Object.freeze({ getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches, recordMatchResult: league.recordMatchResult, getResults: league.getResults, getProgress: league.getProgress, getGroups: league.getGroups, getStandings: league.getStandings, getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: league.getRules, getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage });
   }
   if (competitionId === "rondoniense-2027") {
