@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+import { rondoniense2027Clubs } from "../js/data/brazilian-state-competitions.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
+function record(e,m,s){const r=e.recordMatchResult(m.id,s);assert.equal(r.ok,true,"Falha em "+m.id+": "+r.reason);}
+test("Rondoniense 2027 cadastra oito clubes nos grupos oficiais",()=>{assert.equal(rondoniense2027Clubs.length,8);assert.equal(getClubsForCompetition("rondoniense-2027").length,8);assert.equal(rondoniense2027Clubs.filter(c=>c.group==="A").length,4);assert.equal(rondoniense2027Clubs.filter(c=>c.group==="B").length,4);});
+test("fase de grupos tem seis rodadas e 24 jogos, com seis partidas por clube",()=>{const e=createSeasonEngine("rondoniense-2027"),f=e.getFixtures();assert.equal(f.length,24);for(const c of rondoniense2027Clubs)assert.equal(f.filter(m=>m.home===c.id||m.away===c.id).length,6,c.name);});
+test("líderes avançam direto e segundos e terceiros disputam repescagem cruzada",()=>{const e=createSeasonEngine("rondoniense-2027");for(const m of e.getFixtures())record(e,m,{homeGoals:1,awayGoals:0});assert.equal(e.getProgress().firstPhaseComplete,true);assert.equal(e.getAvailableMatches().filter(m=>m.phase==="playoff").length,2);});
+test("repescagem e semifinais liberam terceiro lugar e final",()=>{const e=createSeasonEngine("rondoniense-2027");for(const m of e.getFixtures())record(e,m,{homeGoals:1,awayGoals:0});for(const m of e.getAvailableMatches().filter(m=>m.phase==="playoff"))record(e,m,{homeGoals:1,awayGoals:0});const semis=e.getAvailableMatches().filter(m=>m.phase==="semifinal");assert.equal(semis.length,4);for(let i=0;i<semis.length;i++)record(e,semis[i],i%2?{homeGoals:0,awayGoals:1,homePenalties:4,awayPenalties:5}:{homeGoals:1,awayGoals:0});assert.equal(e.getAvailableMatches().filter(m=>m.phase==="third-place").length,1);assert.equal(e.getAvailableMatches().filter(m=>m.phase==="final").length,1);});
+test("resultados salvos são preservados",()=>{const e=createSeasonEngine("rondoniense-2027"),m=e.getFixtures()[0];record(e,m,{homeGoals:2,awayGoals:1});assert.equal(createSeasonEngine("rondoniense-2027",e.getResults()).getResults().length,1);});

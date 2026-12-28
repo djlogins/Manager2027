@@ -22,7 +22,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "potiguar-2027", name: "Campeonato Potiguar Série A 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "gaucho-2027", name: "Campeonato Gaúcho Série A 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "catarinense-2027", name: "Campeonato Catarinense Série A 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
@@ -307,4 +307,17 @@ export const potiguar2027Clubs = Object.freeze([
   { id: "potiguar", name: "Potiguar de Mossoró", state: "RN", city: "Mossoró" },
   { id: "qfc", name: "QFC", state: "RN", city: "Parnamirim" },
   { id: "santa-cruz-rn", name: "Santa Cruz de Natal", state: "RN", city: "Natal" }
+]);
+
+
+// Participantes oficiais do Rondoniense Sicredi Série A 2027, conforme a FFER.
+export const rondoniense2027Clubs = Object.freeze([
+  { id: "gazin-porto-velho", name: "Gazin Porto Velho", state: "RO", city: "Porto Velho", group: "A" },
+  { id: "sport-genus", name: "Sport Genus", state: "RO", city: "Porto Velho", group: "A" },
+  { id: "rondoniense", name: "Rondoniense", state: "RO", city: "Porto Velho", group: "A" },
+  { id: "barcelona-ro", name: "Barcelona", state: "RO", city: "Porto Velho", group: "A" },
+  { id: "guapore", name: "Guaporé", state: "RO", city: "Rolim de Moura", group: "B" },
+  { id: "vilhena", name: "Vilhena", state: "RO", city: "Vilhena", group: "B" },
+  { id: "rolim-de-moura", name: "Rolim de Moura", state: "RO", city: "Rolim de Moura", group: "B" },
+  { id: "ji-parana", name: "Ji-Paraná", state: "RO", city: "Ji-Paraná", group: "B" }
 ]);

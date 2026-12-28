@@ -65,6 +65,15 @@ export const competitionRules = Object.freeze({
     },
     var: { knockoutPhases: "FAF-funded", firstPhase: "club-request-and-cost" }
   },
+  "rondoniense-2027": {
+    source: "FFER — Regulamento Específico do Rondoniense Sicredi 2027 e congresso técnico",
+    firstPhase: { type: "two-regional-groups-double-round-robin", groups: 2, clubsPerGroup: 4, rounds: 6, matches: 24, directSemiFinalists: 2 },
+    playoff: { type: "single-match-cross-group", pairings: ["2º Capital x 3º Interior", "2º Interior x 3º Capital"], homeAdvantage: "second-place", drawAdvantage: "second-place", matches: 2 },
+    semiFinal: { type: "two-legs", clubs: 4, matches: 4 },
+    thirdPlace: { type: "single-match", matches: 1, winnerCopaDoBrasil2028: true },
+    final: { dateWindow: ["2027-03-13","2027-03-14"], format: "pending-official-detail" },
+    calendar: { startDate: "2027-01-16", endDate: "2027-03-14", firstPhaseDatesGenerated: true }
+  },
   "baiano-2027": {
     source: "FBF — Regulamento Baianão Série A 2027 e tabela atualizada em 20/12/2026",
     firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
