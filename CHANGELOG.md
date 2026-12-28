@@ -1,3 +1,10 @@
+## [0.134.0] — Etapa 50: Campeonato Potiguar Série A 2027
+- Adicionados os oito participantes oficiais e os 28 jogos da primeira fase, com datas, horários e estádios publicados pela FNF.
+- Implementados mata-mata classificatório e semifinais em ida e volta, além da final em dois jogos na Arena das Dunas.
+- Aplicados os rebaixamentos do 7º e 8º colocados e a classificação final dos eliminados conforme índice técnico.
+- Datas de mata-mata e semifinais preservadas; horários e estádios não publicados permanecem em aberto. Datas individuais da final aguardam confirmação.
+- Versão 0.134.0 e cache offline v227; saves preservados.
+
 ## [0.133.0] — Etapa 49: Campeonato Piauiense Série A 2027
 - Adicionados os oito participantes oficiais e os 28 jogos da primeira fase em turno único.
 - Implementadas semifinais e final em ida e volta, classificação dos quatro primeiros e rebaixamento dos dois últimos.
