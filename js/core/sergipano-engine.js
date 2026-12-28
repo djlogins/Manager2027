@@ -63,7 +63,18 @@ function table(ids,matches,results){
  return ids.map(id=>{const c=CLUBS.get(id),r={clubId:id,clubName:c.name,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,goalDifference:0,points:0};
   for(const m of matches){const x=results.get(m.id);if(!valid(x)||![m.home,m.away].includes(id))continue;const own=m.home===id?x.homeGoals:x.awayGoals,opp=m.home===id?x.awayGoals:x.homeGoals;r.played++;r.goalsFor+=own;r.goalsAgainst+=opp;if(own>opp){r.wins++;r.points+=3;}else if(own<opp)r.losses++;else{r.draws++;r.points++;}}
   r.goalDifference=r.goalsFor-r.goalsAgainst;return r;
- }).sort((a,b)=>b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.clubName.localeCompare(b.clubName,"pt-BR"));
+ }).sort((a,b)=>{
+  const basic=b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor;
+  if(basic)return basic;
+  let ap=0,bp=0,ag=0,bg=0,meetings=0;
+  for(const m of matches){if(!valid(results.get(m.id))||![m.home,m.away].includes(a.clubId)||![m.home,m.away].includes(b.clubId))continue;
+   const r=results.get(m.id);meetings++;
+   const ga=m.home===a.clubId?r.homeGoals:r.awayGoals,gb=m.home===b.clubId?r.homeGoals:r.awayGoals;
+   ag+=ga;bg+=gb;if(ga>gb)ap+=3;else if(gb>ga)bp+=3;else{ap++;bp++;}
+  }
+  if(meetings&&(ap!==bp||ag!==bg))return bp-ap||bg-ag;
+  return a.clubName.localeCompare(b.clubName,"pt-BR");
+ });
 }
 const hydrated=(matches,results)=>matches.map(m=>({...m,...(valid(results.get(m.id))?{...results.get(m.id),status:"played"}:{})}));
 function singleWinner(m,results){const r=results.get(m.id);if(!valid(r))return null;if(r.homeGoals!==r.awayGoals)return r.homeGoals>r.awayGoals?m.home:m.away;if(Number.isInteger(r.homePenalties)&&Number.isInteger(r.awayPenalties)&&r.homePenalties!==r.awayPenalties)return r.homePenalties>r.awayPenalties?m.home:m.away;return null;}
