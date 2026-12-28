@@ -187,7 +187,7 @@ export const clubs = Object.freeze([
   { id: "sao-luiz", name: "São Luiz", state: "RS", competitionIds: ["brasileirao-serie-d-2027", "gaucho-2027"], crest: "assets/crests/sao-luiz.svg" },
   { id: "passo-fundo", name: "Passo Fundo", state: "RS", competitionIds: ["gaucho-2027"] },
   { id: "monsoon", name: "Monsoon", state: "RS", competitionIds: ["gaucho-2027"] },
-  { id: "guapore", name: "Guaporé", state: "RO", competitionIds: ["brasileirao-serie-d-2027", "copa-norte-2027"], crest: "assets/crests/guapore.svg" },
+  { id: "guapore", name: "Guaporé", state: "RO", competitionIds: ["brasileirao-serie-d-2027", "copa-norte-2027", "rondoniense-2027"], crest: "assets/crests/guapore.svg" },
   { id: "porto-velho", name: "Porto Velho", state: "RO", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/porto-velho.svg" },
   { id: "rondoniense", name: "Rondoniense", state: "RO", competitionIds: ["brasileirao-serie-d-2027", "copa-norte-2027", "rondoniense-2027"] },
   { id: "gazin-porto-velho", name: "Gazin Porto Velho", state: "RO", competitionIds: ["rondoniense-2027"] },
