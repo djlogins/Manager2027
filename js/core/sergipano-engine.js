@@ -103,7 +103,7 @@ export function createSergipanoSeasonEngine({seasonYear=2027,savedResults=[]}={}
   const finalists=semiDone?sw.slice().sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y)):[];
   const final=semiDone?[match(finalists[1],finalists[0],"2027-03-13","19:00",seasonYear,"final",14,"1","A definir","Sergipe",1),match(finalists[0],finalists[1],"2027-03-20","19:00",seasonYear,"final",15,"2","A definir","Sergipe",2)]:[];
   const champion=final.length?twoLegWinner(final,map):null,runnerUp=champion?finalists.find(id=>id!==champion):null;
-  const semiLosers=semiDone?pairs.map((p,i)=>p.find(id=>id!==sw[i])):[];
+  const semiLosers=semiDone?pairs.map((p,i)=>p.find(id=>id!==sw[i])).sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y)):[];
   const playoffLosers=playoffDone?playoffs.map((m,i)=>m.home===pw[i]?m.away:m.home).sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y)):[];
   const top=champion?[champion,runnerUp,...semiLosers]:[],ranking=champion?[...top,...playoffLosers,...general.map(r=>r.clubId).filter(id=>!top.includes(id)&&!playoffLosers.includes(id))]:null;
   const phase=(id,name,matches,done,note)=>({id,name,state:!matches.length?"pending":done?"completed":matches.some(m=>valid(map.get(m.id)))?"in-progress":"scheduled",matches:hydrated(matches,map),note});
