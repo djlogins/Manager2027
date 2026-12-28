@@ -32,6 +32,7 @@ test("Brasil apresenta competições ativas e planejadas sem confundi-las", () =
   assert.ok(competitions.some(item => item.id === "goiano-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "mineiro-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "paraibano-2027" && item.status === "available"));
+  assert.ok(competitions.some(item => item.id === "paranaense-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "brasileirao-serie-a-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "brasileirao-serie-b-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "copa-do-brasil-2027" && item.status === "planned"));
