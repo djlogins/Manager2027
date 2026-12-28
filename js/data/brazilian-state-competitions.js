@@ -23,7 +23,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "potiguar-2027", name: "Campeonato Potiguar Série A 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "gaucho-2027", name: "Campeonato Gaúcho Série A 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "catarinense-2027", name: "Campeonato Catarinense Série A 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "planned" }),
@@ -320,4 +320,16 @@ export const rondoniense2027Clubs = Object.freeze([
   { id: "vilhena", name: "Vilhena", state: "RO", city: "Vilhena", group: "B" },
   { id: "rolim-de-moura", name: "Rolim de Moura", state: "RO", city: "Rolim de Moura", group: "B" },
   { id: "ji-parana", name: "Ji-Paraná", state: "RO", city: "Ji-Paraná", group: "B" }
+]);
+
+
+// Participantes confirmados do Campeonato Roraimense 2027, apresentados pela FRF em dezembro de 2026.
+export const roraimense2027Clubs = Object.freeze([
+  { id: "real-rr", name: "Real", state: "RR", city: "São Luiz do Anauá" },
+  { id: "atletico-roraima", name: "Atlético Roraima", state: "RR", city: "Boa Vista" },
+  { id: "bare", name: "Baré", state: "RR", city: "Boa Vista" },
+  { id: "gas", name: "GAS", state: "RR", city: "Boa Vista" },
+  { id: "monte-roraima", name: "Monte Roraima", state: "RR", city: "Boa Vista" },
+  { id: "nautico-rr", name: "Náutico-RR", state: "RR", city: "Boa Vista" },
+  { id: "sao-raimundo-rr", name: "São Raimundo-RR", state: "RR", city: "Boa Vista" }
 ]);
