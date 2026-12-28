@@ -1,3 +1,9 @@
+## [0.136.0] — Etapa 52: Campeonato Roraimense Série A 2027
+- Inclusão dos sete participantes confirmados e da tabela detalhada de 21 jogos da primeira fase.
+- Implementadas semifinais em jogo único e final em 06/03/2027, com desempate por pênaltis.
+- Jogos previstos para o Estádio Canarinho; campeão e vice com vagas nacionais de 2028 conforme a FRF.
+- Versão 0.136.0 e cache offline v229; saves preservados.
+
 ## [0.135.0] — Etapa 51: Campeonato Rondoniense Série A 2027
 - Inclusão dos oito participantes oficiais e dos grupos regionalizados.
 - Integração de fase de grupos, repescagem cruzada, semifinais e disputa de terceiro lugar.
