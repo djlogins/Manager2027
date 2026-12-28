@@ -1,3 +1,11 @@
+## [0.137.0] — 2026-12-28
+
+### Adicionado
+- Campeonato Sergipano Série A1 2027 com os dez participantes e os grupos oficiais.
+- Primeira fase cruzada em ida e volta (50 partidas), eliminatória, semifinais e final em duas partidas.
+- Rebaixamento dos dois últimos da classificação geral e vagas nacionais para campeão e vice.
+- Motor próprio, regras, seleção geográfica, testes e cache offline sincronizados.
+
 ## [0.136.0] — Etapa 52: Campeonato Roraimense Série A 2027
 - Inclusão dos sete participantes confirmados e da tabela detalhada de 21 jogos da primeira fase.
 - Implementadas semifinais em jogo único e final em 06/03/2027, com desempate por pênaltis.
