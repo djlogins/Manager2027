@@ -236,3 +236,18 @@ export const paraibano2027Clubs = Object.freeze([
   { id: "treze", name: "Treze", state: "PB", city: "Campina Grande" }
 ]);
 
+// Participantes oficiais do Campeonato Paranaense 2027 — 1ª Divisão.
+export const paranaense2027Clubs = Object.freeze([
+  { id: "athletico-pr", name: "Athletico Paranaense", state: "PR", city: "Curitiba", group: "A" },
+  { id: "londrina", name: "Londrina", state: "PR", city: "Londrina", group: "A" },
+  { id: "sao-joseense", name: "São Joseense", state: "PR", city: "São José dos Pinhais", group: "A" },
+  { id: "cianorte", name: "Cianorte", state: "PR", city: "Cianorte", group: "A" },
+  { id: "maringa", name: "Maringá", state: "PR", city: "Maringá", group: "A" },
+  { id: "parana-clube", name: "Paraná Clube", state: "PR", city: "Curitiba", group: "A" },
+  { id: "coritiba", name: "Coritiba", state: "PR", city: "Curitiba", group: "B" },
+  { id: "operario-pr", name: "Operário-PR", state: "PR", city: "Ponta Grossa", group: "B" },
+  { id: "azuriz", name: "Azuriz", state: "PR", city: "Pato Branco", group: "B" },
+  { id: "foz-do-iguacu", name: "Foz do Iguaçu", state: "PR", city: "Foz do Iguaçu", group: "B" },
+  { id: "fc-cascavel", name: "FC Cascavel", state: "PR", city: "Cascavel", group: "B" },
+  { id: "paranavai", name: "Paranavaí", state: "PR", city: "Paranavaí", group: "B" }
+]);
