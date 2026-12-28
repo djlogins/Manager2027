@@ -1,3 +1,9 @@
+## [0.135.0] — Etapa 51: Campeonato Rondoniense Série A 2027
+- Inclusão dos oito participantes oficiais e dos grupos regionalizados.
+- Integração de fase de grupos, repescagem cruzada, semifinais e disputa de terceiro lugar.
+- Calendário gerado identificado como estimado quando não confirmado oficialmente.
+- Versão 0.135.0 e cache offline v228; saves preservados.
+
 ## [0.134.0] — Etapa 50: Campeonato Potiguar Série A 2027
 - Adicionados os oito participantes oficiais e os 28 jogos da primeira fase, com datas, horários e estádios publicados pela FNF.
 - Implementados mata-mata classificatório e semifinais em ida e volta, além da final em dois jogos na Arena das Dunas.

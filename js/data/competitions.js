@@ -363,6 +363,21 @@ export const competitions = Object.freeze([
     officialSource: "FNF — Regulamento Específico Campeonato Potiguar Arena das Dunas 13 Anos 2027; tabela detalhada publicada em 21/12/2026."
   },
   {
+    id: "rondoniense-2027", name: "Campeonato Rondoniense Série A", shortName: "Rondoniense",
+    season: 2027, federation: "FFER", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-16", endDate: "2027-03-14",
+    format: {
+      firstPhase: "Dois grupos regionalizados de quatro clubes, em ida e volta: seis rodadas e 24 partidas.",
+      playoff: "2º da Capital x 3º do Interior e 2º do Interior x 3º da Capital, em jogo único; os segundos colocados têm mando e vantagem do empate.",
+      semiFinals: "Os líderes dos grupos avançam diretamente; os quatro semifinalistas disputam ida e volta.",
+      thirdPlace: "Os eliminados nas semifinais disputam o terceiro lugar em jogo único, valendo vaga na Copa do Brasil de 2028.",
+      final: "Decisão prevista para 13 ou 14 de março; detalhes operacionais sujeitos à confirmação oficial."
+    },
+    rulesStatus: "official-format-and-groups-confirmed; generated-calendar-pending-official-detail",
+    calendarPolicy: "O formato e os grupos seguem o congresso técnico da FFER. Datas operacionais geradas pelo Manager2027 ficam identificadas como estimadas quando não confirmadas pela tabela oficial.",
+    officialSource: "FFER — Regulamento Específico e tabela do Rondoniense Sicredi 2027; ge, 30/10/2026 e 12/11/2026."
+  },
+  {
     id: "piauiense-2027", name: "Campeonato Piauiense Série A", shortName: "Piauiense",
     season: 2027, federation: "FFP", tier: "Série A", participantCount: 8,
     startDate: "2027-01-09", endDate: "2027-03-20",
