@@ -244,6 +244,21 @@ export const competitionRules = Object.freeze({
     nationalQualification: { copaDoBrasil: { places: 4, season: 2028 }, copaDoNordeste: { places: 2, season: 2028 }, serieD: { places: 2, excludeNationalSeries: ["A","B","C","D"], season: 2028 } },
     calendar: { startDate: "2027-01-02", endDate: "2027-03-13", firstPhaseEnd: "2027-02-14", secondPhase: ["2027-02-17","2027-02-21"], semiFinals: ["2027-02-27","2027-02-28"], final: ["2027-03-07","2027-03-13"] }
   }
+  ,"piauiense-2027": {
+    source: "FFP — formato e tabela do Campeonato Piauiense Série A 2027; detalhamento divulgado para as rodadas 1 a 6",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, matchesPerClub: 7, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    relegation: { places: 2, destination: "piauiense-serie-b-2028" },
+    nationalQualification: {
+      copaDoBrasil: { places: 2, ranking: ["champion","runnerUp"], season: 2028 },
+      copaDoNordeste: { places: 2, ranking: ["champion","runnerUp"], season: 2028 },
+      serieD: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-20", detailedRounds: 6 },
+    calendarCoverage: "Tabela detalhada publicada para as rodadas 1 a 6. Um confronto da 4ª rodada, a 7ª rodada e o mata-mata não possuem detalhamento individual confiável; datas geradas são estimativas, sem horário ou estádio presumidos."
+  }
 });
 
 export function getCompetitionRules(competitionId) {
