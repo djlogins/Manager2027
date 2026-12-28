@@ -98,6 +98,8 @@ test("quartas, semifinais, final e descenso exigem pênaltis quando pontos e sal
   assert.equal(progress.finalRanking.length, 12);
   assert.equal(new Set(progress.finalRanking).size, 12);
   assert.equal(progress.relegated.length, 2);
+  assert.ok(progress.interiorChampion);
+  assert.ok(["londrina","cianorte","maringa","operario-pr","azuriz","foz-do-iguacu","fc-cascavel","paranavai"].includes(progress.interiorChampion));
   assert.equal(engine.getStatistics().matches, 54);
   assert.equal(engine.getStatistics().matchesPlayed, 54);
   assert.equal(engine.getNationalPlaces().status, "subject-to-final-ranking-and-national-rules");
