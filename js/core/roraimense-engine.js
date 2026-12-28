@@ -64,7 +64,7 @@ export function createRoraimenseSeasonEngine({seasonYear=2027,savedResults=[]}={
   }
   const semiWinners=semis.map(match=>winner(match,results));
   const semiDone=semis.length===2&&semiWinners.every(Boolean);
-  const finalists=semiDone?[...semiWinners].sort((a,b)=>ids.indexOf(a)-ids.indexOf(b)): [];
+  const finalists=semiDone?[...semiWinners].sort((a,b)=>table.findIndex(row=>row.clubId===a)-table.findIndex(row=>row.clubId===b)): [];
   const final=semiDone?[makeMatch(finalists[0],finalists[1],"2027-03-06","19:00",seasonYear,"final",8,"1")]:[];
   if(final.length)final[0].allowPenalties=true;
   const champion=final.length?winner(final[0],results):null;
