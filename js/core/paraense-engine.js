@@ -52,7 +52,7 @@ const shiftYear = (date,year) => date.replace("2027",String(year));
 function fixture(id,phase,round,home,away,date,year,options={}) {
   return {id:id.replaceAll("2027",String(year)),competitionId:ID,phase,round,home,away,homeName:CLUBS.get(home)?.name??home,awayName:CLUBS.get(away)?.name??away,date:shiftYear(date,year),status:"scheduled",homeGoals:null,awayGoals:null,dateSource:options.dateSource??"official-detailed-table",...(options.time?{time:options.time}:{}),...(options.venue?{venue:options.venue}:{}),...(options.leg?{leg:options.leg}:{}),...(options.allowPenalties?{allowPenalties:true}:{}),...(options.specialTitle?{specialTitle:options.specialTitle}:{}),...(options.dateWindow?{dateWindow:options.dateWindow.map(day=>shiftYear(day,year))}:{})};
 }
-const FIRST = RAW.map((item,index)=>fixture("paraense-2027-first-"+String(index+1).padStart(2,"0"),"first",Math.floor(index/6)+1,item[2],item[3],item[0],2027,{time:item[1],venue:item[4],specialTitle:index===2?"Supercopa Grão-Pará 2027":undefined}));
+const FIRST = RAW.map((item,index)=>fixture("paraense-2027-first-"+String(index+1).padStart(2,"0"),"first",Math.floor(index/6)+1,item[2],item[3],item[0],2027,{time:item[1],venue:item[4],specialTitle:index===2?"Supercopa Grão-Pará 2027":undefined,allowPenalties:index===2}));
 function standings(fixtures,results) {
   const rows=new Map(paraense2027Clubs.map(club=>[club.id,emptyRow(club)]));
   for(const match of fixtures) {
@@ -112,7 +112,7 @@ export function createParaenseSeasonEngine({seasonYear=2027,savedResults=[]}={})
       titleResult=finalWinner(final[0],final[1],map);
     }
     const supercopaMatch=first.find(match=>match.specialTitle),supercopaScore=map.get(supercopaMatch.id),supercopaResult=valid(supercopaScore)?(supercopaScore.homeGoals>supercopaScore.awayGoals?{winner:supercopaMatch.home}:supercopaScore.awayGoals>supercopaScore.homeGoals?{winner:supercopaMatch.away}:Number.isInteger(supercopaScore.homePenalties)&&Number.isInteger(supercopaScore.awayPenalties)&&supercopaScore.homePenalties!==supercopaScore.awayPenalties?{winner:supercopaScore.homePenalties>supercopaScore.awayPenalties?supercopaMatch.home:supercopaMatch.away}:null):null;
-    const finalRanking=titleResult?[titleResult.winner,titleResult.loser,...semiResults.map(result=>result.loser),...table.filter(row=>!qualified.includes(row.clubId)).map(row=>row.clubId),...qualified.filter(id=>!semiResults.some(result=>result.winner===id&&result.loser===id))].filter((id,index,array)=>array.indexOf(id)===index):null;
+    const finalRanking=titleResult?[titleResult.winner,titleResult.loser,...semiResults.map(result=>result.loser),...quarterResults.map(result=>result.loser),...table.filter(row=>!qualified.includes(row.clubId)).map(row=>row.clubId)]:null;
     const phases=[
       {id:"first",name:"1ª fase — grupos cruzados",state:phaseState(first,map,firstDone),matches:withResults(first,map),note:"12 clubes em dois grupos; cada equipe enfrenta os seis clubes da chave oposta. Paysandu x Capitão Poço também vale a Supercopa Grão-Pará."},
       {id:"quarterfinal",name:"Quartas de final — jogo único",state:phaseState(quarter,map,quarterDone),matches:withResults(quarter,map),note:firstDone?"1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º; mando dos quatro melhores. Empate decidido nos pênaltis.":"Aguardando o encerramento da primeira fase."},
