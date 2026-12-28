@@ -210,10 +210,10 @@ export const clubs = Object.freeze([
   { id: "sao-jose-sp", name: "São José-SP", state: "SP", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/sao-jose-sp.svg" },
   { id: "velo-clube", name: "Velo Clube", state: "SP", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/velo-clube.svg" },
   { id: "xv-piracicaba", name: "XV de Piracicaba", state: "SP", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/xv-piracicaba.svg" },
-  { id: "confianca", name: "Confiança", state: "SE", competitionIds: ["brasileirao-serie-d-2027", "copa-do-nordeste-2027"], crest: "assets/crests/confianca.svg" },
+  { id: "confianca", name: "Confiança", state: "SE", competitionIds: ["brasileirao-serie-d-2027", "copa-do-nordeste-2027", "sergipano-2027"], crest: "assets/crests/confianca.svg" },
   { id: "desportiva-aracaju", name: "Desportiva Aracaju", state: "SE", competitionIds: ["brasileirao-serie-d-2027"] },
-  { id: "itabaiana", name: "Itabaiana", state: "SE", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/itabaiana.svg" },
-  { id: "sergipe", name: "Sergipe", state: "SE", competitionIds: ["brasileirao-serie-d-2027", "copa-do-nordeste-2027"], crest: "assets/crests/sergipe.svg" },
+  { id: "itabaiana", name: "Itabaiana", state: "SE", competitionIds: ["brasileirao-serie-d-2027", "sergipano-2027"], crest: "assets/crests/itabaiana.svg" },
+  { id: "sergipe", name: "Sergipe", state: "SE", competitionIds: ["brasileirao-serie-d-2027", "copa-do-nordeste-2027", "sergipano-2027"], crest: "assets/crests/sergipe.svg" },
   { id: "tocantinopolis", name: "Tocantinópolis", state: "TO", competitionIds: ["brasileirao-serie-d-2027", "copa-centro-oeste-2027"], crest: "assets/crests/tocantinopolis.svg" },
   { id: "uniao-to", name: "União-TO", state: "TO", competitionIds: ["brasileirao-serie-d-2027", "copa-centro-oeste-2027"], crest: "assets/crests/uniao-to.svg" },
   { id: "princesa-solimoes", name: "Princesa do Solimões", state: "AM", competitionIds: ["amazonense-2027"] },
@@ -262,7 +262,14 @@ export const clubs = Object.freeze([
   { id: "central-pe", name: "Central", state: "PE", competitionIds: ["pernambucano-2027"] },
   { id: "ibis", name: "Íbis", state: "PE", competitionIds: ["pernambucano-2027"] },
   { id: "petrolina", name: "Petrolina", state: "PE", competitionIds: ["pernambucano-2027"] },
-  { id: "vitoria-pe", name: "Vitória das Tabocas", state: "PE", competitionIds: ["pernambucano-2027"] }
+  { id: "vitoria-pe", name: "Vitória das Tabocas", state: "PE", competitionIds: ["pernambucano-2027"] },
+  { id: "america-propria", name: "América de Propriá", state: "SE", competitionIds: ["sergipano-2027"] },
+  { id: "atletico-gloriense", name: "Atlético Gloriense", state: "SE", competitionIds: ["sergipano-2027"] },
+  { id: "lagarto", name: "Lagarto", state: "SE", competitionIds: ["sergipano-2027"] },
+  { id: "maruinense", name: "Maruinense", state: "SE", competitionIds: ["sergipano-2027"] },
+  { id: "falcon", name: "Falcon", state: "SE", competitionIds: ["sergipano-2027"] },
+  { id: "frei-paulistano", name: "Frei Paulistano", state: "SE", competitionIds: ["sergipano-2027"] },
+  { id: "guarany-se", name: "Guarany", state: "SE", competitionIds: ["sergipano-2027"] }
 ]);
 
 export function getClubsForCompetition(competitionId) {
