@@ -65,6 +65,15 @@ export const competitionRules = Object.freeze({
     },
     var: { knockoutPhases: "FAF-funded", firstPhase: "club-request-and-cost" }
   },
+  "roraimense-2027": {
+    source: "FRF — apresentação, regulamento e tabela detalhada do Campeonato Roraimense 2027; tabela divulgada em dezembro de 2026",
+    firstPhase: { type: "single-round-robin", clubs: 7, rounds: 6, matches: 21, matchesPerClub: 6, qualifiers: 4 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
+    semiFinal: { type: "single-match", pairings: ["1º x 4º","2º x 3º"], matches: 2, date: "2027-02-27", higherCampaignHome: true, penaltiesOnDraw: true },
+    final: { type: "single-match", matches: 1, date: "2027-03-06", higherCampaignHome: true, penaltiesOnDraw: true },
+    nationalQualification: { copaDoBrasil: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }, copaNorte: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }, serieD: { places: 2, ranking: ["champion","runnerUp"], season: 2028 } },
+    calendar: { startDate: "2027-01-16", endDate: "2027-03-06", firstPhaseDatesPublished: true, semiFinals: "2027-02-27", final: "2027-03-06", venue: "Estádio Canarinho" }
+  },
   "rondoniense-2027": {
     source: "FFER — Regulamento Específico do Rondoniense Sicredi 2027 e congresso técnico",
     firstPhase: { type: "two-regional-groups-double-round-robin", groups: 2, clubsPerGroup: 4, rounds: 6, matches: 24, directSemiFinalists: 2 },

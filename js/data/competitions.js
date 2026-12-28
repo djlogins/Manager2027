@@ -363,6 +363,20 @@ export const competitions = Object.freeze([
     officialSource: "FNF — Regulamento Específico Campeonato Potiguar Arena das Dunas 13 Anos 2027; tabela detalhada publicada em 21/12/2026."
   },
   {
+    id: "roraimense-2027", name: "Campeonato Roraimense Série A", shortName: "Roraimense",
+    season: 2027, federation: "FRF", tier: "Série A", participantCount: 7,
+    startDate: "2027-01-16", endDate: "2027-03-06",
+    format: {
+      firstPhase: "Grupo único em turno único: sete clubes, seis jogos por equipe, seis rodadas e 21 partidas.",
+      semiFinals: "Os quatro primeiros avançam: 1º x 4º e 2º x 3º, em jogo único no dia 27 de fevereiro; os dois melhores têm mando.",
+      final: "Jogo único em 6 de março; o clube de melhor campanha na primeira fase terá o mando da decisão. Empate decidido nos pênaltis.",
+      nationalQualification: "Campeão e vice garantem vagas para a Copa do Brasil, Copa Norte e Série D de 2028."
+    },
+    rulesStatus: "official-participants-format-and-detailed-fixtures-published-2026-12-26",
+    calendarPolicy: "Tabela divulgada pela FRF em dezembro de 2026: 21 jogos da primeira fase, semifinais em 27/02 e final em 06/03. Todos os jogos previstos para o estádio Canarinho, em Boa Vista; horários publicados preservados.",
+    officialSource: "FRF — apresentação do Campeonato Roraimense 2027 e tabela detalhada divulgada em dezembro de 2026; FolhaBV, 04/12/2026."
+  },
+  {
     id: "rondoniense-2027", name: "Campeonato Rondoniense Série A", shortName: "Rondoniense",
     season: 2027, federation: "FFER", tier: "Série A", participantCount: 8,
     startDate: "2027-01-16", endDate: "2027-03-14",
