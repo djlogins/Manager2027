@@ -245,6 +245,8 @@ export function createParanaenseSeasonEngine({ seasonYear = 2027, savedResults =
       ...orderByCampaign(preserved, first, results),
       ...orderByCampaign(relegated, first, results)
     ] : null;
+    const interiorClubs = new Set(["londrina","cianorte","maringa","operario-pr","azuriz","foz-do-iguacu","fc-cascavel","paranavai"]);
+    const interiorChampion = competitionComplete ? ranking.find(clubId => interiorClubs.has(clubId)) ?? null : null;
     const phases = [
       { id: "first", name: "Primeira fase — grupos cruzados", state: phaseState(first, results, firstDone), matches: withResults(first, results), note: "Dois grupos de seis; cada clube enfrenta os seis adversários do grupo oposto, em turno único." },
       { id: "quarterfinal", name: "Quartas de final — ida e volta", state: phaseState(quarters, results, quartersDone), matches: withResults(quarters, results), note: "Dentro de cada grupo: 1º x 4º e 2º x 3º. O melhor colocado decide em casa." },
@@ -256,7 +258,7 @@ export function createParanaenseSeasonEngine({ seasonYear = 2027, savedResults =
       phases, firstPhaseComplete: firstDone, qualified, relegated,
       champion: finalResult?.winner ?? null, runnerUp: finalResult?.loser ?? null,
       finalRanking: ranking, finalRankingTable: ranking?.map((clubId, index) => ({ clubId, position: index + 1 })) ?? null,
-      competitionComplete, firstPhaseStandings: overall,
+      competitionComplete, interiorChampion, firstPhaseStandings: overall,
       groupStandings: { A: tableA, B: tableB },
       descentRanking: lowerFour,
       quarterFinalWinners: quarterResults.filter(Boolean).map(result => result.winner),
@@ -322,6 +324,7 @@ export function createParanaenseSeasonEngine({ seasonYear = 2027, savedResults =
       final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "points-goal-difference-penalties" },
       descent: { clubs: 4, pairings: ["1º do ranking x 4º do ranking", "2º do ranking x 3º do ranking"], legs: 2, winnersRemain: true, losersRelegated: 2 },
       relegation: { places: 2, destination: "paranaense-2-divisao-2028" },
+      interiorChampion: { rule: "clube não sediado em Curitiba e Região Metropolitana mais bem colocado na classificação geral" },
       tiebreakers: ["points", "wins", "goalDifference", "goalsFor", "headToHead", "redCards", "yellowCards"]
     }),
     getNationalPlaces: () => ({
