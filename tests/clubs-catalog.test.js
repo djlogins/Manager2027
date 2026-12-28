@@ -12,7 +12,7 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 244);
+  assert.equal(clubs.length, 250);
   assert.equal(getClubsForCompetition("pernambucano-2027").length, 10);
   assert.equal(getClubsForCompetition("maranhense-2027").length, 8);
   assert.equal(getClubsForCompetition("mato-grossense-2027").length, 10);
@@ -32,9 +32,11 @@ test("club catalog contains the Carioca, Paulista A1, Cearense and national comp
   assert.equal(getClubsForCompetition("paranaense-2027").length, 12);
   assert.equal(getClubsForCompetition("paraense-2027").length, 12);
   assert.equal(getClubsForCompetition("piauiense-2027").length, 8);
+  assert.equal(getClubsForCompetition("potiguar-2027").length, 8);
   assert.equal(getClubById("paysandu")?.competitionIds.includes("paraense-2027"), true);
   assert.equal(getClubById("remo")?.competitionIds.includes("paraense-2027"), true);
   assert.equal(getClubById("urumajo")?.competitionIds.includes("paraense-2027"), true);
+  for (const id of ["abc","alecrim","america-rn","laguna","palmeira","potiguar","qfc","santa-cruz-rn"]) assert.equal(getClubById(id)?.competitionIds.includes("potiguar-2027"), true, id);
   assert.equal(getClubsForCompetition("brasileirao-serie-a-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-b-2027").length, 20);
   assert.equal(getClubsForCompetition("brasileirao-serie-c-2027").length, 24);
