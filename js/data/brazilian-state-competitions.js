@@ -14,7 +14,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
@@ -250,4 +250,21 @@ export const paranaense2027Clubs = Object.freeze([
   { id: "foz-do-iguacu", name: "Foz do Iguaçu", state: "PR", city: "Foz do Iguaçu", group: "B" },
   { id: "fc-cascavel", name: "FC Cascavel", state: "PR", city: "Cascavel", group: "B" },
   { id: "paranavai", name: "Paranavaí", state: "PR", city: "Paranavaí", group: "B" }
+]);
+
+
+// Participantes oficiais do Campeonato Paraense Série A1 2027, conforme grupos e tabela divulgados pela FPF.
+export const paraense2027Clubs = Object.freeze([
+  { id: "paysandu", name: "Paysandu", state: "PA", city: "Belém", group: "A" },
+  { id: "tuna-luso", name: "Tuna Luso", state: "PA", city: "Belém", group: "A" },
+  { id: "castanhal", name: "Castanhal", state: "PA", city: "Castanhal", group: "A" },
+  { id: "aguia-maraba", name: "Águia de Marabá", state: "PA", city: "Marabá", group: "A" },
+  { id: "urumajo", name: "Urumajó", state: "PA", city: "Augusto Corrêa", group: "A" },
+  { id: "sao-raimundo-pa", name: "São Raimundo-PA", state: "PA", city: "Santarém", group: "A" },
+  { id: "remo", name: "Clube do Remo", state: "PA", city: "Belém", group: "B" },
+  { id: "capitao-poco", name: "Capitão Poço", state: "PA", city: "Capitão Poço", group: "B" },
+  { id: "izabelense", name: "Izabelense", state: "PA", city: "Santa Izabel do Pará", group: "B" },
+  { id: "cameta", name: "Cametá", state: "PA", city: "Cametá", group: "B" },
+  { id: "santa-rosa-pa", name: "Santa Rosa", state: "PA", city: "Icoaraci", group: "B" },
+  { id: "amazonia-independente", name: "Amazônia Independente", state: "PA", city: "Santarém", group: "B" }
 ]);
