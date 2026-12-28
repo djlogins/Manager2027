@@ -1,7 +1,7 @@
 ## [0.133.0] — Etapa 49: Campeonato Piauiense Série A 2027
 - Adicionados os oito participantes oficiais e os 28 jogos da primeira fase em turno único.
 - Implementadas semifinais e final em ida e volta, classificação dos quatro primeiros e rebaixamento dos dois últimos.
-- Preservados os detalhes publicados; confronto pendente da 4ª rodada, 7ª rodada e mata-mata ficam sem horário ou estádio presumidos.
+- Preservados os detalhes publicados; Atlético-PI x River-PI usa apenas uma janela estimada entre 30/01 e 03/02, sem horário ou estádio; a 7ª rodada e o mata-mata também ficam sem detalhes presumidos.
 - Campeão e vice registrados nas vagas nacionais previstas para 2028, sujeitos às regras e elegibilidade nacionais.
 - Versão 0.133.0 e cache offline v226; saves preservados.
 
