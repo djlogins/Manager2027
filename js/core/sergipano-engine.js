@@ -57,7 +57,7 @@ const RAW=[
 const valid=r=>r&&Number.isInteger(r.homeGoals)&&Number.isInteger(r.awayGoals);
 const shift=(d,y)=>d.replace("2027",String(y));
 function match(home,away,date,time,year,phase,round,suffix,venue="A definir",city="A definir",leg=null){
- return {id:ID+"-"+phase+"-"+suffix+"-"+year,competitionId:ID,phase,round,...(leg?{leg}:{}),home,away,homeName:CLUBS.get(home).name,awayName:CLUBS.get(away).name,date:shift(date,year),time,venue,venueCity:city,dateSource:phase==="first"&&round<=5?"official-base":"official-window",status:"scheduled",homeGoals:null,awayGoals:null,...(phase==="playoff"?{allowPenalties:true}:{})};
+ return {id:ID+"-"+phase+"-"+suffix+"-"+year,competitionId:ID,phase,round,...(leg?{leg}:{}),home,away,homeName:CLUBS.get(home).name,awayName:CLUBS.get(away).name,date:shift(date,year),time,venue,venueCity:city,dateSource:phase==="first"&&round<=5?"official-base":"official-window",status:"scheduled",homeGoals:null,awayGoals:null,...(["playoff","semifinal","final"].includes(phase)?{allowPenalties:true}:{})};
 }
 function table(ids,matches,results){
  return ids.map(id=>{const c=CLUBS.get(id),r={clubId:id,clubName:c.name,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,goalDifference:0,points:0};
