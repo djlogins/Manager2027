@@ -331,6 +331,21 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela desmembrada oficial da FPF homologada em 17/12/2026, com datas, horários e estádios dos 36 jogos da primeira fase. Datas das fases eliminatórias são janelas geradas pelo Manager2027 dentro da vigência oficial de 06/01 a 07/03/2027; horários e estádios do mata-mata não foram presumidos.",
     officialSource: "FPF — Regulamento Específico do Campeonato Paranaense 2027 (23/11/2026) e Tabela Desmembrada da 1ª à 6ª rodada (17/12/2026)."
   },
+  {
+    id: "pernambucano-2027", name: "Campeonato Pernambucano 2027 — Turno Frevo", shortName: "Pernambucano",
+    season: 2027, federation: "FPF-PE", tier: "fase decisiva estadual", participantCount: 10,
+    startDate: "2027-01-02", endDate: "2027-03-13",
+    format: {
+      firstPhase: "Grupo único com dez clubes, turno único, nove rodadas e 45 partidas. Os dois primeiros avançam diretamente à semifinal; do 3º ao 6º disputam a segunda fase.",
+      secondPhase: "3º x 6º e 4º x 5º em ida e volta; o melhor classificado decide em casa.",
+      semiFinals: "1º x vencedor do Grupo C; 2º x vencedor do Grupo B, em jogo único e com mando dos dois primeiros.",
+      final: "Ida e volta; o clube de melhor campanha decide em casa.",
+      relegation: "Os dois últimos disputam o Turno Forró da edição seguinte; os oito primeiros têm vaga assegurada no Turno Frevo seguinte."
+    },
+    rulesStatus: "official-rec-and-detailed-table-published-2026-12-11",
+    calendarPolicy: "Tabela detalhada oficial preservada para os 45 jogos da primeira fase. Datas das fases eliminatórias seguem o REC e a tabela publicada; horários e estádios não divulgados permanecem em aberto.",
+    officialSource: "FPF-PE — REC e tabela detalhada do Turno Frevo 2027, publicados em 11/12/2026."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
