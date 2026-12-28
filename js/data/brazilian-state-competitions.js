@@ -26,7 +26,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "catarinense-2027", name: "Campeonato Catarinense Série A 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "tocantinense-2027", name: "Tocantinense 2027", state: "TO", federation: "FTF", season: 2027, tier: "first-division", status: "planned" })
 ]);
 
@@ -332,4 +332,19 @@ export const roraimense2027Clubs = Object.freeze([
   { id: "monte-roraima", name: "Monte Roraima", state: "RR", city: "Boa Vista" },
   { id: "nautico-rr", name: "Náutico-RR", state: "RR", city: "Boa Vista" },
   { id: "sao-raimundo-rr", name: "São Raimundo-RR", state: "RR", city: "Boa Vista" }
+]);
+
+ 
+// Participantes oficiais do Campeonato Sergipano Série A1 2027, conforme a FSF.
+export const sergipano2027Clubs = Object.freeze([
+  { id: "america-propria", name: "América de Propriá", state: "SE", city: "Propriá", group: "A" },
+  { id: "atletico-gloriense", name: "Atlético Gloriense", state: "SE", city: "Nossa Senhora da Glória", group: "A" },
+  { id: "confianca", name: "Confiança", state: "SE", city: "Aracaju", group: "A" },
+  { id: "lagarto", name: "Lagarto", state: "SE", city: "Lagarto", group: "A" },
+  { id: "maruinense", name: "Maruinense", state: "SE", city: "Maruim", group: "A" },
+  { id: "falcon", name: "Falcon", state: "SE", city: "Aracaju", group: "B" },
+  { id: "frei-paulistano", name: "Frei Paulistano", state: "SE", city: "Frei Paulo", group: "B" },
+  { id: "guarany-se", name: "Guarany", state: "SE", city: "Porto da Folha", group: "B" },
+  { id: "itabaiana", name: "Itabaiana", state: "SE", city: "Itabaiana", group: "B" },
+  { id: "sergipe", name: "Sergipe", state: "SE", city: "Aracaju", group: "B" }
 ]);

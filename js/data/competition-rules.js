@@ -27,7 +27,7 @@ export const competitionRules = Object.freeze({
   "paulista-a1-2027": {
     source: "FPF — REC Paulistão Série A1 2027",
     firstPhase: { type: "single-table", matchesPerClub: 8, qualifiers: 8, relegated: 2 },
-    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","draw"],
+    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","lot"],
     discipline: { yellowCardsToSuspend: 3, yellowResetAfterRound: 8, redCardSuspensionMatches: 1 },
     knockout: { quarterFinal: "single", semiFinal: "single", final: "configurable-single-or-two-legs", penaltiesOnDraw: true },
     finalDefault: null,
@@ -64,6 +64,17 @@ export const competitionRules = Object.freeze({
       finalDates: ["2027-03-20","2027-03-21"]
     },
     var: { knockoutPhases: "FAF-funded", firstPhase: "club-request-and-cost" }
+  },
+  "sergipano-2027": {
+    source: "FSF — Regulamento Específico do Campeonato Sergipano Série A1 2027 e tabela revisada em 21/12/2026",
+    firstPhase: { type: "cross-group-double-round-robin", groups: 2, clubsPerGroup: 5, rounds: 10, matches: 50, matchesPerClub: 10, directQualifiers: 2, playoffQualifiers: 4 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
+    playoff: { type: "single-match-within-group", pairings: ["2º A x 3º A","2º B x 3º B"], matches: 2, penaltiesOnDraw: true },
+    semiFinal: { type: "two-legs", pairings: ["1º x 4º","2º x 3º"], matches: 4, higherCampaignReturnLegHome: true, tiebreakers: ["points","goalDifference","penalties"] },
+    final: { type: "two-legs", matches: 2, higherCampaignReturnLegHome: true, tiebreakers: ["points","goalDifference","penalties"] },
+    relegation: { places: 2, criteria: "9º e 10º na classificação geral da primeira fase", destination: "sergipano-serie-a2-2028" },
+    nationalQualification: { copaDoBrasil: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }, copaDoNordeste: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }, serieD: { places: 2, ranking: ["champion","runnerUp"], season: 2028 } },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-20", firstPhaseDates: ["2027-01-09/2027-01-10","2027-01-13/2027-01-14","2027-01-16/2027-01-17","2027-01-20/2027-01-21","2027-01-23/2027-01-24","2027-01-30/2027-01-31","2027-02-06/2027-02-07","2027-02-13/2027-02-14","2027-02-17/2027-02-18","2027-02-20/2027-02-21"], playoffDates: ["2027-02-27/2027-02-28"], semiFinalDates: ["2027-03-06/2027-03-07","2027-03-10/2027-03-11"], finalDates: ["2027-03-13","2027-03-20"] }
   },
   "roraimense-2027": {
     source: "FRF — apresentação, regulamento e tabela detalhada do Campeonato Roraimense 2027; tabela divulgada em dezembro de 2026",
