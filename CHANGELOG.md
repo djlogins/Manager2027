@@ -1,3 +1,11 @@
+## [0.132.0] — Etapa 48: Campeonato Pernambucano 2027
+- Adicionado o Turno Frevo com os dez participantes oficiais e os 45 jogos da primeira fase, preservando datas, horários, mandos e estádios da tabela detalhada.
+- Implementadas a segunda fase em ida e volta (3º x 6º e 4º x 5º), semifinais em jogo único e final em ida e volta, conforme o REC da FPF-PE.
+- Incluídos Central, Íbis, Petrolina e Vitória das Tabocas no catálogo; reutilizados os demais clubes e escudos já cadastrados.
+- Registradas as vagas indicativas para Copa do Brasil, Copa do Nordeste e Série D de 2028, condicionadas aos critérios nacionais.
+- Horários e estádios das fases eliminatórias não publicados permanecem sem preenchimento; saves preservados.
+- Versão 0.132.0 e cache offline v225.
+
 ## [0.131.0] — Etapa 47: Campeonato Paraense 2027
 - Adicionado o Parazão Série A1 2027 com os 12 participantes oficiais, grupos cruzados e 36 jogos da primeira fase.
 - Incluídos quartas e semifinais em jogo único, final em ida e volta e rebaixamento dos dois últimos.

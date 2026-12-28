@@ -17,7 +17,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF-PE", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "piauiense-2027", name: "Piauiense 2027", state: "PI", federation: "FFP", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "potiguar-2027", name: "Potiguar 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "planned" }),
@@ -267,4 +267,18 @@ export const paraense2027Clubs = Object.freeze([
   { id: "cameta", name: "Cametá", state: "PA", city: "Cametá", group: "B" },
   { id: "santa-rosa-pa", name: "Santa Rosa", state: "PA", city: "Icoaraci", group: "B" },
   { id: "amazonia-independente", name: "Amazônia Independente", state: "PA", city: "Santarém", group: "B" }
+]);
+
+// Participantes oficiais do Campeonato Pernambucano 2027 — Turno Frevo.
+export const pernambucano2027Clubs = Object.freeze([
+  { id: "central-pe", name: "Central", state: "PE", city: "Caruaru" },
+  { id: "decisao", name: "Decisão", state: "PE", city: "Goiana" },
+  { id: "ibis", name: "Íbis", state: "PE", city: "Recife" },
+  { id: "maguary", name: "Maguary", state: "PE", city: "Bonito" },
+  { id: "nautico", name: "Náutico", state: "PE", city: "Recife" },
+  { id: "petrolina", name: "Petrolina", state: "PE", city: "Petrolina" },
+  { id: "retro", name: "Retrô", state: "PE", city: "Camaragibe" },
+  { id: "santa-cruz", name: "Santa Cruz", state: "PE", city: "Recife" },
+  { id: "sport", name: "Sport", state: "PE", city: "Recife" },
+  { id: "vitoria-pe", name: "Vitória das Tabocas", state: "PE", city: "Vitória de Santo Antão" }
 ]);

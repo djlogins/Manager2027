@@ -67,11 +67,11 @@ export const clubs = Object.freeze([
   { id: "internacional", name: "Internacional", state: "RS", competitionIds: ["brasileirao-serie-b-2027", "gaucho-2027"], crest: "assets/crests/internacional.svg" },
   { id: "inter-de-limeira", name: "Inter de Limeira", state: "SP", competitionIds: ["brasileirao-serie-b-2027"], crest: "assets/crests/inter-de-limeira.svg" },
   { id: "maringa", name: "Maringá", state: "PR", competitionIds: ["brasileirao-serie-b-2027", "paranaense-2027"], crest: "assets/crests/maringa.svg" },
-  { id: "nautico", name: "Náutico", state: "PE", competitionIds: ["brasileirao-serie-b-2027", "copa-do-nordeste-2027"], crest: "assets/crests/nautico.svg" },
+  { id: "nautico", name: "Náutico", state: "PE", competitionIds: ["brasileirao-serie-b-2027", "copa-do-nordeste-2027", "pernambucano-2027"], crest: "assets/crests/nautico.svg" },
   { id: "operario-pr", name: "Operário-PR", state: "PR", competitionIds: ["brasileirao-serie-b-2027", "paranaense-2027"], crest: "assets/crests/operario-pr.svg" },
   { id: "remo", name: "Remo", state: "PA", competitionIds: ["brasileirao-serie-b-2027", "copa-norte-2027", "paraense-2027"], crest: "assets/crests/remo.svg" },
-  { id: "santa-cruz", name: "Santa Cruz", state: "PE", competitionIds: ["brasileirao-serie-b-2027"], crest: "assets/crests/santa-cruz.svg" },
-  { id: "sport", name: "Sport", state: "PE", competitionIds: ["brasileirao-serie-b-2027", "copa-do-nordeste-2027"], crest: "assets/crests/sport.svg" },
+  { id: "santa-cruz", name: "Santa Cruz", state: "PE", competitionIds: ["brasileirao-serie-b-2027", "pernambucano-2027"], crest: "assets/crests/santa-cruz.svg" },
+  { id: "sport", name: "Sport", state: "PE", competitionIds: ["brasileirao-serie-b-2027", "copa-do-nordeste-2027", "pernambucano-2027"], crest: "assets/crests/sport.svg" },
   { id: "avai", name: "Avaí", state: "SC", competitionIds: ["brasileirao-serie-c-2027", "catarinense-2027"], crest: "assets/crests/avai.svg" },
   { id: "londrina", name: "Londrina", state: "PR", competitionIds: ["brasileirao-serie-c-2027", "paranaense-2027"], crest: "assets/crests/londrina.svg" },
   { id: "america-mg", name: "América Mineiro", state: "MG", competitionIds: ["brasileirao-serie-c-2027", "mineiro-2027"], crest: "assets/crests/america-mg.svg" },
@@ -161,9 +161,9 @@ export const clubs = Object.freeze([
   { id: "fc-cascavel", name: "FC Cascavel", state: "PR", competitionIds: ["brasileirao-serie-d-2027", "paranaense-2027"], crest: "assets/crests/fc-cascavel.svg" },
   { id: "foz-do-iguacu", name: "Foz do Iguaçu", state: "PR", competitionIds: ["brasileirao-serie-d-2027", "paranaense-2027"], crest: "assets/crests/foz-do-iguacu.svg" },
   { id: "sao-joseense", name: "São Joseense", state: "PR", competitionIds: ["brasileirao-serie-d-2027", "paranaense-2027"], crest: "assets/crests/sao-joseense.svg" },
-  { id: "decisao", name: "Decisão", state: "PE", competitionIds: ["brasileirao-serie-d-2027"] },
-  { id: "maguary", name: "Maguary", state: "PE", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/maguary.svg" },
-  { id: "retro", name: "Retrô", state: "PE", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/retro.svg" },
+  { id: "decisao", name: "Decisão", state: "PE", competitionIds: ["brasileirao-serie-d-2027", "pernambucano-2027"] },
+  { id: "maguary", name: "Maguary", state: "PE", competitionIds: ["brasileirao-serie-d-2027", "pernambucano-2027"], crest: "assets/crests/maguary.svg" },
+  { id: "retro", name: "Retrô", state: "PE", competitionIds: ["brasileirao-serie-d-2027", "pernambucano-2027"], crest: "assets/crests/retro.svg" },
   { id: "altos", name: "Altos", state: "PI", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/altos.svg" },
   { id: "atletico-pi", name: "Atlético-PI", state: "PI", competitionIds: ["brasileirao-serie-d-2027", "copa-do-nordeste-2027"] },
   { id: "fluminense-pi", name: "Fluminense-PI", state: "PI", competitionIds: ["brasileirao-serie-d-2027"], crest: "assets/crests/fluminense-pi.svg" },
@@ -239,6 +239,10 @@ export const clubs = Object.freeze([
   { id: "izabelense", name: "Izabelense", state: "PA", competitionIds: ["paraense-2027"] },
   { id: "santa-rosa-pa", name: "Santa Rosa", state: "PA", competitionIds: ["paraense-2027"] },
   { id: "amazonia-independente", name: "Amazônia Independente", state: "PA", competitionIds: ["paraense-2027"] },
+  { id: "central-pe", name: "Central", state: "PE", competitionIds: ["pernambucano-2027"] },
+  { id: "ibis", name: "Íbis", state: "PE", competitionIds: ["pernambucano-2027"] },
+  { id: "petrolina", name: "Petrolina", state: "PE", competitionIds: ["pernambucano-2027"] },
+  { id: "vitoria-pe", name: "Vitória das Tabocas", state: "PE", competitionIds: ["pernambucano-2027"] }
 ]);
 
 export function getClubsForCompetition(competitionId) {
