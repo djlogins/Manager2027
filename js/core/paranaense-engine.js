@@ -59,10 +59,20 @@ const pointsFor = (match, result, clubId) => {
 };
 const goalDifferenceFor = (match, result, clubId) =>
   match.home === clubId ? result.homeGoals - result.awayGoals : result.awayGoals - result.homeGoals;
-const compareRows = (a, b) =>
-  b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference ||
-  b.goalsFor - a.goalsFor || a.redCards - b.redCards || a.yellowCards - b.yellowCards ||
-  a.clubName.localeCompare(b.clubName, "pt-BR");
+function compareRows(a, b, fixtures = [], results = new Map()) {
+  const basic = b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor;
+  if (basic) return basic;
+  let aPoints = 0, bPoints = 0;
+  for (const match of fixtures) {
+    if (!((match.home === a.clubId && match.away === b.clubId) || (match.home === b.clubId && match.away === a.clubId))) continue;
+    const result = results.get(match.id);
+    if (!validScore(result)) continue;
+    aPoints += pointsFor(match, result, a.clubId);
+    bPoints += pointsFor(match, result, b.clubId);
+  }
+  if (aPoints !== bPoints) return bPoints - aPoints;
+  return a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR");
+}
 
 function makeFixture(id, phase, round, home, away, date, seasonYear, options = {}) {
   const fixture = {
@@ -102,7 +112,7 @@ function standings(clubIds, fixtures, results) {
     else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
     else { home.draws++; away.draws++; home.points++; away.points++; }
   }
-  return [...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })).sort(compareRows);
+  return [...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })).sort((a, b) => compareRows(a, b, fixtures, results));
 }
 function campaignStandings(clubIds, fixtures, results) {
   return standings(clubIds, fixtures.filter(match => validScore(results.get(match.id))), results);
@@ -175,7 +185,7 @@ export function createParanaenseSeasonEngine({ seasonYear = 2027, savedResults =
     const qualifiedB = firstDone ? tableB.slice(0, 4).map(row => row.clubId) : [];
     const qualified = [...qualifiedA, ...qualifiedB];
     const lowerFour = firstDone
-      ? [...tableA.slice(4), ...tableB.slice(4)].sort(compareRows).map(row => row.clubId)
+      ? [...tableA.slice(4), ...tableB.slice(4)].sort((a, b) => compareRows(a, b, first, results)).map(row => row.clubId)
       : [];
     const campaignFixtures = [...first];
     let quarters = [], quarterResults = [], semis = [], semiResults = [], final = [], finalResult = null;
