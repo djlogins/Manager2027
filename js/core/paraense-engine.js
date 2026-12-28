@@ -132,7 +132,7 @@ export function createParaenseSeasonEngine({seasonYear=2027,savedResults=[]}={})
     return matchEngine.record(match,input);
   }
   return Object.freeze({
-    getFixtures:()=>first.map(match=>({...match})),getAvailableMatches,recordMatchResult,getResults,getProgress,
+    getFixtures:()=>withResults(first,resultMap(getResults())),getAvailableMatches,recordMatchResult,getResults,getProgress,
     getGroups:()=>[{id:"A",name:"Grupo A",clubIds:[...GROUPS.A]},{id:"B",name:"Grupo B",clubIds:[...GROUPS.B]}],
     getStandings:()=>getProgress().firstPhaseStandings,getTopScorers:()=>[],
     getStatistics:()=>({matches:44,firstPhaseMatches:36,quarterFinalMatches:4,semiFinalMatches:2,finalMatches:2,matchesPlayed:getResults().length,matchesRemaining:Math.max(0,44-getResults().length),clubs:12}),
