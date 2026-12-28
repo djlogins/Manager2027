@@ -83,11 +83,11 @@ export function createSergipanoSeasonEngine({seasonYear=2027,savedResults=[]}={}
  const core=createMatchEngine(savedResults),getResults=()=>core.getResults(),results=()=>new Map(getResults().map(r=>[r.matchId,r]));
  function progress(){
   const map=results(),ids=sergipano2027Clubs.map(c=>c.id),general=table(ids,first,map),a=table(groups.A,first,map),b=table(groups.B,first,map),firstDone=first.every(m=>valid(map.get(m.id))),relegated=firstDone?general.slice(-2).map(r=>r.clubId):[];
-  const playoffs=firstDone?[match(a[1].clubId,a[2].clubId,"2027-03-06","19:00",seasonYear,"playoff",11,"A"),match(b[1].clubId,b[2].clubId,"2027-03-06","19:00",seasonYear,"playoff",11,"B")]:[];
+  const playoffs=firstDone?[match(a[1].clubId,a[2].clubId,"2027-02-27","19:00",seasonYear,"playoff",11,"A"),match(b[1].clubId,b[2].clubId,"2027-02-27","19:00",seasonYear,"playoff",11,"B")]:[];
   const pw=playoffs.map(m=>singleWinner(m,map)),playoffDone=playoffs.length===2&&pw.every(Boolean);
   const pairs=[];
   if(playoffDone){const q=[a[0].clubId,b[0].clubId,...pw].sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y));pairs.push([q[0],q[3]],[q[1],q[2]]);}
-  const semis=[];pairs.forEach((p,i)=>{semis.push(match(p[1],p[0],"2027-03-10","19:00",seasonYear,"semifinal",12,(i+1)+"-1","A definir","Sergipe",1));semis.push(match(p[0],p[1],"2027-03-13","19:00",seasonYear,"semifinal",13,(i+1)+"-2","A definir","Sergipe",2));});
+  const semis=[];pairs.forEach((p,i)=>{semis.push(match(p[1],p[0],"2027-03-06","19:00",seasonYear,"semifinal",12,(i+1)+"-1","A definir","Sergipe",1));semis.push(match(p[0],p[1],"2027-03-10","19:00",seasonYear,"semifinal",13,(i+1)+"-2","A definir","Sergipe",2));});
   const sw=pairs.map((_,i)=>twoLegWinner(semis.slice(i*2,i*2+2),map)),semiDone=pairs.length===2&&sw.every(Boolean);
   const finalists=semiDone?sw.slice().sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y)):[];
   const final=semiDone?[match(finalists[1],finalists[0],"2027-03-13","19:00",seasonYear,"final",14,"1","A definir","Sergipe",1),match(finalists[0],finalists[1],"2027-03-20","19:00",seasonYear,"final",15,"2","A definir","Sergipe",2)]:[];
