@@ -256,7 +256,7 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-01-09", endDate: "2027-03-21", firstPhaseEnd: "2027-02-14", playoff: ["2027-02-17","2027-02-21"], semiFinals: ["2027-02-27","2027-03-07"], finalWindow: ["2027-03-13","2027-03-21"] },
     calendarCoverage: "Tabela detalhada oficial nas sete rodadas. Mata-mata e semifinais com datas publicadas, sem horários ou estádios individuais; finais na Arena das Dunas, datas individuais pendentes."
   },
-  ,"piauiense-2027": {
+  "piauiense-2027": {
     source: "FFP — formato e tabela do Campeonato Piauiense Série A 2027; detalhamento divulgado para as rodadas 1 a 6",
     firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, matchesPerClub: 7, qualifiers: 4, relegated: 2 },
     tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
