@@ -12,7 +12,7 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 240);
+  assert.equal(clubs.length, 244);
   assert.equal(getClubsForCompetition("pernambucano-2027").length, 10);
   assert.equal(getClubsForCompetition("maranhense-2027").length, 8);
   assert.equal(getClubsForCompetition("mato-grossense-2027").length, 10);
@@ -31,6 +31,7 @@ test("club catalog contains the Carioca, Paulista A1, Cearense and national comp
   assert.equal(getClubsForCompetition("paraibano-2027").length, 10);
   assert.equal(getClubsForCompetition("paranaense-2027").length, 12);
   assert.equal(getClubsForCompetition("paraense-2027").length, 12);
+  assert.equal(getClubsForCompetition("piauiense-2027").length, 8);
   assert.equal(getClubById("paysandu")?.competitionIds.includes("paraense-2027"), true);
   assert.equal(getClubById("remo")?.competitionIds.includes("paraense-2027"), true);
   assert.equal(getClubById("urumajo")?.competitionIds.includes("paraense-2027"), true);
@@ -44,6 +45,7 @@ test("club catalog contains the Carioca, Paulista A1, Cearense and national comp
   assert.equal(getClubById("atletico-pb")?.competitionIds.includes("paraibano-2027"), true);
   assert.equal(getClubById("parana-clube")?.competitionIds.includes("paranaense-2027"), true);
   assert.equal(getClubById("paranavai")?.competitionIds.includes("paranaense-2027"), true);
+  for (const id of ["altos","atletico-pi","flamengo-pi","fluminense-pi","oeirense","piaui","river-pi","teresina"]) assert.equal(getClubById(id)?.competitionIds.includes("piauiense-2027"), true, id);
   assert.equal(getClubsForCompetition("paranaense-2027").filter(club => club.crest).length, 10);
 });
 
@@ -56,6 +58,7 @@ test("Capixabão, Catarinense e Cearense 2027 aparecem como competições jogáv
   assert.ok(available.some(item => item.id === "paraibano-2027"));
   assert.ok(available.some(item => item.id === "paranaense-2027"));
   assert.ok(available.some(item => item.id === "paraense-2027"));
+  assert.ok(available.some(item => item.id === "piauiense-2027"));
 });
 
 test("all 28 Carioca and Paulista clubs have valid local SVG assets", async () => {
