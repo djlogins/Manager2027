@@ -12,7 +12,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
@@ -347,4 +347,19 @@ export const sergipano2027Clubs = Object.freeze([
   { id: "guarany-se", name: "Guarany", state: "SE", city: "Porto da Folha", group: "B" },
   { id: "itabaiana", name: "Itabaiana", state: "SE", city: "Itabaiana", group: "B" },
   { id: "sergipe", name: "Sergipe", state: "SE", city: "Aracaju", group: "B" }
+]);
+
+
+// Participantes e cidades oficiais do Campeonato Sul-Mato-Grossense Série A 2027.
+export const sulMatoGrossense2027Clubs = Object.freeze([
+  { id: "bataguassu", name: "Bataguassu", state: "MS", city: "Bataguassu" },
+  { id: "corumbaense", name: "Corumbaense", state: "MS", city: "Corumbá" },
+  { id: "comercial-ms", name: "Comercial-MS", state: "MS", city: "Campo Grande" },
+  { id: "cra-ms", name: "CRA", state: "MS", city: "Aquidauana" },
+  { id: "dourados-ms", name: "Dourados", state: "MS", city: "Dourados" },
+  { id: "ivinhema", name: "Ivinhema", state: "MS", city: "Ivinhema" },
+  { id: "misto-ms", name: "Misto-MS", state: "MS", city: "Três Lagoas" },
+  { id: "naviraiense", name: "Naviraiense", state: "MS", city: "Naviraí" },
+  { id: "operario-ms", name: "Operário-MS", state: "MS", city: "Campo Grande" },
+  { id: "pantanal-ms", name: "Pantanal", state: "MS", city: "Campo Grande" }
 ]);
