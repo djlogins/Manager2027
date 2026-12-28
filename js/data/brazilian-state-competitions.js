@@ -268,3 +268,17 @@ export const paraense2027Clubs = Object.freeze([
   { id: "santa-rosa-pa", name: "Santa Rosa", state: "PA", city: "Icoaraci", group: "B" },
   { id: "amazonia-independente", name: "Amazônia Independente", state: "PA", city: "Santarém", group: "B" }
 ]);
+
+// Participantes oficiais do Campeonato Pernambucano 2027 — Turno Frevo.
+export const pernambucano2027Clubs = Object.freeze([
+  { id: "central-pe", name: "Central", state: "PE", city: "Caruaru" },
+  { id: "decisao", name: "Decisão", state: "PE", city: "Goiana" },
+  { id: "ibis", name: "Íbis", state: "PE", city: "Recife" },
+  { id: "maguary", name: "Maguary", state: "PE", city: "Bonito" },
+  { id: "nautico", name: "Náutico", state: "PE", city: "Recife" },
+  { id: "petrolina", name: "Petrolina", state: "PE", city: "Petrolina" },
+  { id: "retro", name: "Retrô", state: "PE", city: "Camaragibe" },
+  { id: "santa-cruz", name: "Santa Cruz", state: "PE", city: "Recife" },
+  { id: "sport", name: "Sport", state: "PE", city: "Recife" },
+  { id: "vitoria-pe", name: "Vitória das Tabocas", state: "PE", city: "Vitória de Santo Antão" }
+]);
