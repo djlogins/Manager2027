@@ -299,7 +299,7 @@ export const competitionRules = Object.freeze({
     },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-20", detailedRounds: 6 },
     calendarCoverage: "Tabela detalhada publicada para as rodadas 1 a 6. Um confronto da 4ª rodada, a 7ª rodada e o mata-mata não possuem detalhamento individual confiável; datas geradas são estimativas, sem horário ou estádio presumidos."
-  }
+  },
   "sul-mato-grossense-2027": {
     source: "FFMS — tabela detalhada e formato do Campeonato Sul-Mato-Grossense Série A 2027, divulgados em 09 e 10/11/2026",
     firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, matchesPerClub: 9, directSemiFinalists: 2, playoffQualifiers: 4, relegated: 2 },
