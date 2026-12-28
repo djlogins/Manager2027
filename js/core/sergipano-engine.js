@@ -28,31 +28,31 @@ const RAW=[
 ["atletico-gloriense","frei-paulistano","2027-01-23","15:30","Editon Oliveira","Nossa Senhora da Glória"],
 ["confianca","itabaiana","2027-01-23","17:00","Arena Batistão","Aracaju"],
 ["america-propria","falcon","2027-01-23","15:30","Durval Feitosa","Propriá"],
-["sergipe","lagarto","2027-01-30","19:00","A definir","A definir"],
-["guarany-se","maruinense","2027-01-30","19:00","A definir","A definir"],
-["frei-paulistano","atletico-gloriense","2027-01-30","19:00","A definir","A definir"],
-["itabaiana","confianca","2027-01-30","19:00","A definir","A definir"],
-["falcon","america-propria","2027-01-30","19:00","A definir","A definir"],
-["america-propria","sergipe","2027-02-06","19:00","A definir","A definir"],
-["lagarto","guarany-se","2027-02-06","19:00","A definir","A definir"],
-["maruinense","frei-paulistano","2027-02-06","19:00","A definir","A definir"],
-["atletico-gloriense","itabaiana","2027-02-06","19:00","A definir","A definir"],
-["confianca","falcon","2027-02-06","19:00","A definir","A definir"],
-["sergipe","confianca","2027-02-13","19:00","A definir","A definir"],
-["guarany-se","america-propria","2027-02-13","19:00","A definir","A definir"],
-["frei-paulistano","lagarto","2027-02-13","19:00","A definir","A definir"],
-["itabaiana","maruinense","2027-02-13","19:00","A definir","A definir"],
-["falcon","atletico-gloriense","2027-02-13","19:00","A definir","A definir"],
-["sergipe","atletico-gloriense","2027-02-17","19:00","A definir","A definir"],
-["confianca","guarany-se","2027-02-17","19:00","A definir","A definir"],
-["america-propria","frei-paulistano","2027-02-17","19:00","A definir","A definir"],
-["lagarto","itabaiana","2027-02-17","19:00","A definir","A definir"],
-["maruinense","falcon","2027-02-17","19:00","A definir","A definir"],
-["maruinense","sergipe","2027-02-20","19:00","A definir","A definir"],
-["atletico-gloriense","guarany-se","2027-02-20","19:00","A definir","A definir"],
-["frei-paulistano","confianca","2027-02-20","19:00","A definir","A definir"],
-["itabaiana","america-propria","2027-02-20","19:00","A definir","A definir"],
-["falcon","lagarto","2027-02-20","19:00","A definir","A definir"]
+["sergipe","lagarto","2027-01-30","A definir","A definir","A definir"],
+["guarany-se","maruinense","2027-01-30","A definir","A definir","A definir"],
+["frei-paulistano","atletico-gloriense","2027-01-30","A definir","A definir","A definir"],
+["itabaiana","confianca","2027-01-30","A definir","A definir","A definir"],
+["falcon","america-propria","2027-01-30","A definir","A definir","A definir"],
+["america-propria","sergipe","2027-02-06","A definir","A definir","A definir"],
+["lagarto","guarany-se","2027-02-06","A definir","A definir","A definir"],
+["maruinense","frei-paulistano","2027-02-06","A definir","A definir","A definir"],
+["atletico-gloriense","itabaiana","2027-02-06","A definir","A definir","A definir"],
+["confianca","falcon","2027-02-06","A definir","A definir","A definir"],
+["sergipe","confianca","2027-02-13","A definir","A definir","A definir"],
+["guarany-se","america-propria","2027-02-13","A definir","A definir","A definir"],
+["frei-paulistano","lagarto","2027-02-13","A definir","A definir","A definir"],
+["itabaiana","maruinense","2027-02-13","A definir","A definir","A definir"],
+["falcon","atletico-gloriense","2027-02-13","A definir","A definir","A definir"],
+["sergipe","atletico-gloriense","2027-02-17","A definir","A definir","A definir"],
+["confianca","guarany-se","2027-02-17","A definir","A definir","A definir"],
+["america-propria","frei-paulistano","2027-02-17","A definir","A definir","A definir"],
+["lagarto","itabaiana","2027-02-17","A definir","A definir","A definir"],
+["maruinense","falcon","2027-02-17","A definir","A definir","A definir"],
+["maruinense","sergipe","2027-02-20","A definir","A definir","A definir"],
+["atletico-gloriense","guarany-se","2027-02-20","A definir","A definir","A definir"],
+["frei-paulistano","confianca","2027-02-20","A definir","A definir","A definir"],
+["itabaiana","america-propria","2027-02-20","A definir","A definir","A definir"],
+["falcon","lagarto","2027-02-20","A definir","A definir","A definir"]
 ];
 const valid=r=>r&&Number.isInteger(r.homeGoals)&&Number.isInteger(r.awayGoals);
 const shift=(d,y)=>d.replace("2027",String(y));
@@ -94,14 +94,14 @@ export function createSergipanoSeasonEngine({seasonYear=2027,savedResults=[]}={}
  const core=createMatchEngine(savedResults),getResults=()=>core.getResults(),results=()=>new Map(getResults().map(r=>[r.matchId,r]));
  function progress(){
   const map=results(),ids=sergipano2027Clubs.map(c=>c.id),general=table(ids,first,map),a=table(groups.A,first,map),b=table(groups.B,first,map),firstDone=first.every(m=>valid(map.get(m.id))),relegated=firstDone?general.slice(-2).map(r=>r.clubId):[];
-  const playoffs=firstDone?[match(a[1].clubId,a[2].clubId,"2027-02-27","19:00",seasonYear,"playoff",11,"A"),match(b[1].clubId,b[2].clubId,"2027-02-27","19:00",seasonYear,"playoff",11,"B")]:[];
+  const playoffs=firstDone?[match(a[1].clubId,a[2].clubId,"2027-02-27","A definir",seasonYear,"playoff",11,"A"),match(b[1].clubId,b[2].clubId,"2027-02-27","A definir",seasonYear,"playoff",11,"B")]:[];
   const pw=playoffs.map(m=>singleWinner(m,map)),playoffDone=playoffs.length===2&&pw.every(Boolean);
   const pairs=[];
   if(playoffDone){const q=[a[0].clubId,b[0].clubId,...pw].sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y));pairs.push([q[0],q[3]],[q[1],q[2]]);}
-  const semis=[];pairs.forEach((p,i)=>{semis.push(match(p[1],p[0],"2027-03-06","19:00",seasonYear,"semifinal",12,(i+1)+"-1","A definir","Sergipe",1));semis.push(match(p[0],p[1],"2027-03-10","19:00",seasonYear,"semifinal",13,(i+1)+"-2","A definir","Sergipe",2));});
+  const semis=[];pairs.forEach((p,i)=>{semis.push(match(p[1],p[0],"2027-03-06","A definir",seasonYear,"semifinal",12,(i+1)+"-1","A definir","Sergipe",1));semis.push(match(p[0],p[1],"2027-03-10","A definir",seasonYear,"semifinal",13,(i+1)+"-2","A definir","Sergipe",2));});
   const sw=pairs.map((_,i)=>twoLegWinner(semis.slice(i*2,i*2+2),map)),semiDone=pairs.length===2&&sw.every(Boolean);
   const finalists=semiDone?sw.slice().sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y)):[];
-  const final=semiDone?[match(finalists[1],finalists[0],"2027-03-13","19:00",seasonYear,"final",14,"1","A definir","Sergipe",1),match(finalists[0],finalists[1],"2027-03-20","19:00",seasonYear,"final",15,"2","A definir","Sergipe",2)]:[];
+  const final=semiDone?[match(finalists[1],finalists[0],"2027-03-13","A definir",seasonYear,"final",14,"1","A definir","Sergipe",1),match(finalists[0],finalists[1],"2027-03-20","A definir",seasonYear,"final",15,"2","A definir","Sergipe",2)]:[];
   const champion=final.length?twoLegWinner(final,map):null,runnerUp=champion?finalists.find(id=>id!==champion):null;
   const semiLosers=semiDone?pairs.map((p,i)=>p.find(id=>id!==sw[i])).sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y)):[];
   const playoffLosers=playoffDone?playoffs.map((m,i)=>m.home===pw[i]?m.away:m.home).sort((x,y)=>general.findIndex(r=>r.clubId===x)-general.findIndex(r=>r.clubId===y)):[];
