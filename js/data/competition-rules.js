@@ -300,6 +300,22 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-01-09", endDate: "2027-03-20", detailedRounds: 6 },
     calendarCoverage: "Tabela detalhada publicada para as rodadas 1 a 6. Um confronto da 4ª rodada, a 7ª rodada e o mata-mata não possuem detalhamento individual confiável; datas geradas são estimativas, sem horário ou estádio presumidos."
   }
+  "sul-mato-grossense-2027": {
+    source: "FFMS — tabela detalhada e formato do Campeonato Sul-Mato-Grossense Série A 2027, divulgados em 09 e 10/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, matchesPerClub: 9, directSemiFinalists: 2, playoffQualifiers: 4, relegated: 2 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
+    playoff: { type: "two-legs", pairings: ["3º x 6º","4º x 5º"], matches: 4, dates: ["2027-02-27","2027-03-03"], aggregateTie: "penalties", higherCampaignHomeSecondLeg: true },
+    semiFinal: { type: "two-legs", pairings: ["1º x 4º","2º x 3º"], matches: 4, dates: ["2027-03-06","2027-03-10"], aggregateTie: "penalties", higherCampaignHomeSecondLeg: true },
+    final: { type: "two-legs", matches: 2, dates: ["2027-03-13","2027-03-21"], aggregateTie: "penalties", higherCampaignHomeSecondLeg: true },
+    relegation: { places: 2, criteria: "9º e 10º colocados na primeira fase", destination: "sul-mato-grossense-serie-b-2028" },
+    nationalQualification: {
+      copaDoBrasil: { places: 2, ranking: ["champion","runnerUp"], season: 2028 },
+      serieD: { places: 2, ranking: ["champion","runnerUp"], season: 2028 },
+      copaCentroOeste: { places: 1, ranking: ["champion"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-16", endDate: "2027-03-21", firstPhaseDatesPublished: true, playoff: ["2027-02-27","2027-03-03"], semiFinals: ["2027-03-06","2027-03-10"], final: ["2027-03-13","2027-03-21"] },
+    calendarCoverage: "Tabela detalhada oficial preservada nos 45 jogos da primeira fase. Fases eliminatórias usam datas-base publicadas, sem horários ou estádios presumidos."
+  }
 });
 
 export function getCompetitionRules(competitionId) {
