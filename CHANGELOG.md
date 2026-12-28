@@ -1,4 +1,4 @@
-## 0.131.0 — Etapa 47: Campeonato Paraense 2027
+## [0.131.0] — Etapa 47: Campeonato Paraense 2027
 - Adicionado o Parazão Série A1 2027 com os 12 participantes oficiais, grupos cruzados e 36 jogos da primeira fase.
 - Incluídos quartas e semifinais em jogo único, final em ida e volta e rebaixamento dos dois últimos.
 - Paysandu x Capitão Poço também decide a Supercopa Grão-Pará, mantendo o resultado válido para a primeira rodada do estadual.
