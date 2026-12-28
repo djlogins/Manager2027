@@ -244,7 +244,19 @@ export const competitionRules = Object.freeze({
     nationalQualification: { copaDoBrasil: { places: 4, season: 2028 }, copaDoNordeste: { places: 2, season: 2028 }, serieD: { places: 2, excludeNationalSeries: ["A","B","C","D"], season: 2028 } },
     calendar: { startDate: "2027-01-02", endDate: "2027-03-13", firstPhaseEnd: "2027-02-14", secondPhase: ["2027-02-17","2027-02-21"], semiFinals: ["2027-02-27","2027-02-28"], final: ["2027-03-07","2027-03-13"] }
   }
-  ,"piauiense-2027": {
+  ,"potiguar-2027": {
+    source: "FNF — Regulamento Específico Campeonato Potiguar Arena das Dunas 13 Anos 2027 e tabela detalhada publicada em dezembro de 2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, matchesPerClub: 7, directSemiFinalists: 2, playoffPlaces: [3,4,5,6], relegated: 2 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
+    playoff: { pairings: "3º x 6º; 4º x 5º", legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    semiFinals: { legs: 2, firstPlaceFacesLowerTechnicalWinner: true, secondPlaceFacesHigherTechnicalWinner: true, aggregateTie: "penalties" },
+    final: { legs: 2, venue: "Arena das Dunas", aggregateTie: "penalties" },
+    relegation: { places: 2, destination: "potiguar-serie-b-2028" },
+    finalRanking: { thirdFourth: "semifinal-losers-by-first-phase-technical-index", fifthSixth: "playoff-losers-by-first-phase-technical-index" },
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-21", firstPhaseEnd: "2027-02-14", playoff: ["2027-02-17","2027-02-21"], semiFinals: ["2027-02-27","2027-03-07"], finalWindow: ["2027-03-13","2027-03-21"] },
+    calendarCoverage: "Tabela detalhada oficial nas sete rodadas. Mata-mata e semifinais com datas publicadas, sem horários ou estádios individuais; finais na Arena das Dunas, datas individuais pendentes."
+  },
+  "piauiense-2027": {
     source: "FFP — formato e tabela do Campeonato Piauiense Série A 2027; detalhamento divulgado para as rodadas 1 a 6",
     firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, matchesPerClub: 7, qualifiers: 4, relegated: 2 },
     tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],

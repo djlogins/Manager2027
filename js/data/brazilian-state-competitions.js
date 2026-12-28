@@ -20,7 +20,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF-PE", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "piauiense-2027", name: "Piauiense 2027", state: "PI", federation: "FFP", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "potiguar-2027", name: "Potiguar 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "potiguar-2027", name: "Campeonato Potiguar Série A 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "gaucho-2027", name: "Campeonato Gaúcho Série A 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "planned" }),
@@ -294,4 +294,17 @@ export const piauiense2027Clubs = Object.freeze([
   { id: "piaui", name: "Piauí", state: "PI", city: "Teresina" },
   { id: "river-pi", name: "River-PI", state: "PI", city: "Teresina" },
   { id: "teresina", name: "Teresina", state: "PI", city: "Teresina" }
+]);
+
+
+// Participantes oficiais do Campeonato Potiguar Série A 2027, conforme a FNF.
+export const potiguar2027Clubs = Object.freeze([
+  { id: "abc", name: "ABC", state: "RN", city: "Natal" },
+  { id: "alecrim", name: "Alecrim", state: "RN", city: "Natal" },
+  { id: "america-rn", name: "América-RN", state: "RN", city: "Parnamirim" },
+  { id: "laguna", name: "Laguna", state: "RN", city: "Tibau do Sul" },
+  { id: "palmeira", name: "Palmeira", state: "RN", city: "Senador Elói de Souza" },
+  { id: "potiguar", name: "Potiguar de Mossoró", state: "RN", city: "Mossoró" },
+  { id: "qfc", name: "QFC", state: "RN", city: "Parnamirim" },
+  { id: "santa-cruz-rn", name: "Santa Cruz de Natal", state: "RN", city: "Natal" }
 ]);
