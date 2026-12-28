@@ -27,7 +27,7 @@ export const competitionRules = Object.freeze({
   "paulista-a1-2027": {
     source: "FPF — REC Paulistão Série A1 2027",
     firstPhase: { type: "single-table", matchesPerClub: 8, qualifiers: 8, relegated: 2 },
-    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","draw"],
+    tiebreakers: ["wins","goalDifference","goalsFor","redCards","yellowCards","lot"],
     discipline: { yellowCardsToSuspend: 3, yellowResetAfterRound: 8, redCardSuspensionMatches: 1 },
     knockout: { quarterFinal: "single", semiFinal: "single", final: "configurable-single-or-two-legs", penaltiesOnDraw: true },
     finalDefault: null,
