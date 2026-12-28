@@ -68,6 +68,7 @@ export const competitionRules = Object.freeze({
   "sergipano-2027": {
     source: "FSF — Regulamento Específico do Campeonato Sergipano Série A1 2027 e tabela revisada em 21/12/2026",
     firstPhase: { type: "cross-group-double-round-robin", groups: 2, clubsPerGroup: 5, rounds: 10, matches: 50, matchesPerClub: 10, directQualifiers: 2, playoffQualifiers: 4 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
     playoff: { type: "single-match-within-group", pairings: ["2º A x 3º A","2º B x 3º B"], matches: 2, penaltiesOnDraw: true },
     semiFinal: { type: "two-legs", pairings: ["1º x 4º","2º x 3º"], matches: 4, higherCampaignReturnLegHome: true, tiebreakers: ["points","goalDifference","penalties"] },
     final: { type: "two-legs", matches: 2, higherCampaignReturnLegHome: true, tiebreakers: ["points","goalDifference","penalties"] },
