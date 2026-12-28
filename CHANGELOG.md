@@ -1,3 +1,9 @@
+## 0.131.0 — Etapa 47: Campeonato Paraense 2027
+- Adicionado o Parazão Série A1 2027 com os 12 participantes oficiais, grupos cruzados e 36 jogos da primeira fase.
+- Incluídos quartas e semifinais em jogo único, final em ida e volta e rebaixamento dos dois últimos.
+- Paysandu x Capitão Poço também decide a Supercopa Grão-Pará, mantendo o resultado válido para a primeira rodada do estadual.
+- Datas e estádios da primeira fase preservados conforme a tabela detalhada; fases finais usam janelas geradas pelo Manager2027.
+
 ## [0.130.0] — 2026-12-28 — Etapa 46: Campeonato Paranaense 2027
 
 - Doze participantes e dois grupos oficiais de seis, com os 36 confrontos, mandos, datas, horários e estádios publicados pela FPF na primeira fase.
