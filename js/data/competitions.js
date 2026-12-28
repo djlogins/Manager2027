@@ -294,6 +294,15 @@ export const competitions = Object.freeze([
     officialSource: "FMF — REC Campeonato Mineiro SICOOB 2027 e tabela detalhada; Notas Oficiais 297/2026, 298/2026 e 299/2026."
   },
   {
+    id: "paraense-2027", name: "Campeonato Paraense Série A1", shortName: "Parazão",
+    season: 2027, federation: "FPF", tier: "Série A1", participantCount: 12,
+    startDate: "2027-01-09", endDate: "2027-03-14",
+    format: { firstPhase: "Dois grupos de seis; cada clube enfrenta os seis adversários da chave oposta em turno único, seis rodadas e 36 partidas.", qualified: 8, relegated: 2, quarterFinals: "Jogo único: 1º x 8º, 2º x 7º, 3º x 6º e 4º x 5º; mando dos quatro melhores.", semiFinals: "Jogo único, com mando para a equipe de melhor campanha acumulada.", final: "Ida e volta; o clube de melhor campanha decide em casa. Empate no agregado decidido nos pênaltis.", supercopa: "Paysandu x Capitão Poço também vale a Supercopa Grão-Pará e pontos da primeira rodada." },
+    rulesStatus: "official-rec-and-detailed-first-phase-table-published",
+    calendarPolicy: "Tabela detalhada da FPF publicada em 22/11/2026: 36 partidas com datas e estádios. Horários individuais só são exibidos quando publicados; datas das fases finais são janelas geradas pelo Manager2027.",
+    officialSource: "FPF — REC e tabela detalhada do Campeonato Paraense Série A1 2027"
+  },
+  {
     id: "paraibano-2027", name: "Campeonato Paraibano", shortName: "Paraibano",
     season: 2027, federation: "FPF-PB", tier: "Série A", participantCount: 10,
     startDate: "2027-01-16", endDate: "2027-03-28",

@@ -195,6 +195,17 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-01-09", firstPhaseLastRound: ["2027-02-17", "2027-02-18"], finalWindow: [["2027-03-06", "2027-03-07"], ["2027-03-13", "2027-03-14"]] },
     calendarCoverage: "Tabela básica lista os 45 confrontos e mandos; apenas as duas primeiras rodadas têm datas/horários/estádios publicados no comunicado consultado. Datas posteriores geradas dentro das datas-base."
   },
+  "paraense-2027": {
+    source: "FPF — REC do Campeonato Paraense Série A1 2027 e tabela detalhada publicada em 22/11/2026",
+    firstPhase: { type: "cross-groups", groups: 2, clubsPerGroup: 6, rounds: 6, matches: 36, matchesPerClub: 6, qualifiers: 8, relegated: 2 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","redCards","yellowCards"],
+    quarterFinal: { type: "single", pairings: "1º x 8º; 2º x 7º; 3º x 6º; 4º x 5º", higherCampaignHome: true, draw: "penalties" },
+    semiFinal: { type: "single", higherCampaignHome: true, draw: "penalties" },
+    final: { type: "two-legs", higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    relegation: { places: 2, destination: "paraense-serie-a2-2028" },
+    supercopa: { match: "Paysandu x Capitão Poço", countsForFirstRound: true, draw: "penalties-for-title-only" },
+    calendar: { startDate: "2027-01-09", firstPhaseEnd: "2027-02-14", finalWindow: ["2027-03-06","2027-03-14"] }
+  },
   "paraibano-2027": {
     source: "FPF-PB — fórmula e tabela básica aprovadas no Conselho Técnico de 23/11/2026; calendário detalhado pendente",
     firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
