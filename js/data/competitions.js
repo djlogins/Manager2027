@@ -345,6 +345,20 @@ export const competitions = Object.freeze([
     rulesStatus: "official-rec-and-detailed-table-published-2026-12-11",
     calendarPolicy: "Tabela detalhada oficial preservada para os 45 jogos da primeira fase. Datas das fases eliminatórias seguem o REC e a tabela publicada; horários e estádios não divulgados permanecem em aberto.",
     officialSource: "FPF-PE — REC e tabela detalhada do Turno Frevo 2027, publicados em 11/12/2026."
+  },
+  {
+    id: "piauiense-2027", name: "Campeonato Piauiense Série A", shortName: "Piauiense",
+    season: 2027, federation: "FFP", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-20",
+    format: {
+      firstPhase: "Oito clubes em grupo único, turno único, sete rodadas e 28 partidas.",
+      semiFinals: "Os quatro primeiros avançam: 1º x 4º e 2º x 3º, em ida e volta.",
+      final: "Decisão em ida e volta.",
+      relegation: "Os dois últimos colocados são rebaixados para a Série B de 2028."
+    },
+    rulesStatus: "official-format-and-first-phase-fixtures-published; detailed-dates-pending-for-round-7-and-knockout",
+    calendarPolicy: "Tabela detalhada da FFP publicada para as seis primeiras rodadas. O confronto Atlético-PI x River-PI da 4ª rodada, a 7ª rodada e o mata-mata não possuem detalhamento individual confiável; datas geradas são estimativas do Manager2027.",
+    officialSource: "FFP — tabela e formato do Campeonato Piauiense Série A 2027; divulgação das rodadas 1 a 6 em 17/11/2026."
   }
 ]);
 

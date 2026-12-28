@@ -1,3 +1,10 @@
+## [0.133.0] — Etapa 49: Campeonato Piauiense Série A 2027
+- Adicionados os oito participantes oficiais e os 28 jogos da primeira fase em turno único.
+- Implementadas semifinais e final em ida e volta, classificação dos quatro primeiros e rebaixamento dos dois últimos.
+- Preservados os detalhes publicados; Atlético-PI x River-PI usa apenas uma janela estimada entre 30/01 e 03/02, sem horário ou estádio; a 7ª rodada e o mata-mata também ficam sem detalhes presumidos.
+- Campeão e vice registrados nas vagas nacionais previstas para 2028, sujeitos às regras e elegibilidade nacionais.
+- Versão 0.133.0 e cache offline v226; saves preservados.
+
 ## [0.132.0] — Etapa 48: Campeonato Pernambucano 2027
 - Adicionado o Turno Frevo com os dez participantes oficiais e os 45 jogos da primeira fase, preservando datas, horários, mandos e estádios da tabela detalhada.
 - Implementadas a segunda fase em ida e volta (3º x 6º e 4º x 5º), semifinais em jogo único e final em ida e volta, conforme o REC da FPF-PE.

@@ -282,3 +282,16 @@ export const pernambucano2027Clubs = Object.freeze([
   { id: "sport", name: "Sport", state: "PE", city: "Recife" },
   { id: "vitoria-pe", name: "Vitória das Tabocas", state: "PE", city: "Vitória de Santo Antão" }
 ]);
+
+
+// Participantes oficiais do Campeonato Piauiense Série A 2027, conforme a FFP.
+export const piauiense2027Clubs = Object.freeze([
+  { id: "altos", name: "Altos", state: "PI", city: "Altos" },
+  { id: "atletico-pi", name: "Atlético-PI", state: "PI", city: "Teresina" },
+  { id: "flamengo-pi", name: "Flamengo-PI", state: "PI", city: "Teresina" },
+  { id: "fluminense-pi", name: "Fluminense-PI", state: "PI", city: "Teresina" },
+  { id: "oeirense", name: "Oeirense", state: "PI", city: "Oeiras" },
+  { id: "piaui", name: "Piauí", state: "PI", city: "Teresina" },
+  { id: "river-pi", name: "River-PI", state: "PI", city: "Teresina" },
+  { id: "teresina", name: "Teresina", state: "PI", city: "Teresina" }
+]);
