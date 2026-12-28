@@ -347,6 +347,22 @@ export const competitions = Object.freeze([
     officialSource: "FPF-PE — REC e tabela detalhada do Turno Frevo 2027, publicados em 11/12/2026."
   },
   {
+    id: "potiguar-2027", name: "Campeonato Potiguar Série A", shortName: "Potiguar",
+    season: 2027, federation: "FNF", tier: "Série A", participantCount: 8,
+    startDate: "2027-01-09", endDate: "2027-03-21",
+    format: {
+      firstPhase: "Oito clubes em grupo único, turno único, sete rodadas e 28 partidas.",
+      playoff: "3º x 6º e 4º x 5º em ida e volta; os dois primeiros avançam diretamente às semifinais.",
+      semiFinals: "Ida e volta: 1º enfrenta o classificado de pior índice técnico; 2º enfrenta o de melhor índice técnico.",
+      final: "Ida e volta, com as duas partidas na Arena das Dunas.",
+      relegation: "7º e 8º colocados rebaixados para a Segunda Divisão de 2028.",
+      finalRanking: "Os eliminados nas semifinais ocupam 3º e 4º; os eliminados no mata-mata classificatório ocupam 5º e 6º, conforme índice técnico da primeira fase."
+    },
+    rulesStatus: "official-format-and-detailed-first-phase-fixtures-published; knockout-venues-and-final-dates-pending",
+    calendarPolicy: "Tabela detalhada da FNF publicada para as sete rodadas. Datas do mata-mata e semifinais publicadas sem horários e estádios individuais; final prevista na Arena das Dunas em duas partidas, datas e horários individuais ainda pendentes.",
+    officialSource: "FNF — Regulamento Específico Campeonato Potiguar Arena das Dunas 13 Anos 2027; tabela detalhada publicada em 21/12/2026."
+  },
+  {
     id: "piauiense-2027", name: "Campeonato Piauiense Série A", shortName: "Piauiense",
     season: 2027, federation: "FFP", tier: "Série A", participantCount: 8,
     startDate: "2027-01-09", endDate: "2027-03-20",
