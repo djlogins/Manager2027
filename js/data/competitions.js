@@ -307,6 +307,21 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela básica oficial preserva todos os confrontos e mandos. O início está previsto para 16/01/2027; datas individuais da primeira fase e do mata-mata são janelas geradas até a publicação da tabela detalhada.",
     officialSource: "FPF-PB — Conselho Técnico e tabela básica divulgada em 23/11/2026."
   },
+  {
+    id: "paranaense-2027", name: "Campeonato Paranaense da 1ª Divisão", shortName: "Paranaense",
+    season: 2027, federation: "FPF-PR", tier: "1ª Divisão", participantCount: 12,
+    startDate: "2027-01-03", endDate: "2027-03-07",
+    format: {
+      firstPhase: "Dois grupos de seis; cada clube enfrenta os seis adversários do grupo oposto em turno único: seis rodadas e 36 partidas.",
+      quarterFinals: "Os quatro primeiros de cada grupo avançam; 1º x 4º e 2º x 3º dentro de cada grupo, em ida e volta.",
+      semiFinals: "Vencedor do Grupo C x vencedor do Grupo D; vencedor do Grupo E x vencedor do Grupo F, em ida e volta.",
+      final: "Ida e volta; o clube de melhor campanha acumulada decide em casa.",
+      relegation: "Os quatro não classificados às quartas (5º e 6º de cada grupo) são ranqueados: 1º x 4º e 2º x 3º, em ida e volta. Vencedores permanecem; derrotados são rebaixados."
+    },
+    rulesStatus: "official-2027-regulation-and-detailed-first-phase-fixtures-published",
+    calendarPolicy: "Tabela desmembrada oficial da FPF homologada em 17/12/2026, com datas, horários e estádios dos 36 jogos da primeira fase. Datas das fases eliminatórias são janelas geradas pelo Manager2027 dentro da vigência oficial de 06/01 a 07/03/2027; horários e estádios do mata-mata não foram presumidos.",
+    officialSource: "FPF — Regulamento Específico do Campeonato Paranaense 2027 (23/11/2026) e Tabela Desmembrada da 1ª à 6ª rodada (17/12/2026)."
+  },
 ]);
 
 export function getCompetitionById(competitionId) {

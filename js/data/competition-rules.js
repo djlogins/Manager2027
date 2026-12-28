@@ -208,6 +208,19 @@ export const competitionRules = Object.freeze({
     },
     calendar: { startDate: "2027-01-16", endDate: "2027-03-28", firstPhaseRounds: 9, semiFinals: ["2027-03-17","2027-03-21"], final: "2027-03-28" },
     calendarCoverage: "Tabela básica oficial lista os 45 confrontos e mandos, sem dias e horários individuais. Datas das rodadas e semifinais são janelas geradas; final em jogo único."
+  },
+  "paranaense-2027": {
+    source: "FPF-PR — Regulamento Específico do Campeonato Paranaense 2027 (23/11/2026) e Tabela Desmembrada homologada em 17/12/2026",
+    firstPhase: { type: "cross-group-single-round-robin", groups: 2, clubsPerGroup: 6, rounds: 6, matches: 36, qualifiersPerGroup: 4 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
+    quarterFinals: { pairings: ["1º A x 4º A","2º A x 3º A","1º B x 4º B","2º B x 3º B"], legs: 2, higherSeedHomeSecondLeg: true, aggregateTie: "points-goal-difference-penalties" },
+    semiFinals: { pairings: ["vencedor C x vencedor D","vencedor E x vencedor F"], legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "points-goal-difference-penalties" },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "points-goal-difference-penalties" },
+    descent: { clubs: 4, pairings: ["1º do ranking x 4º do ranking","2º do ranking x 3º do ranking"], legs: 2, winnersRemain: true, losersRelegated: 2 },
+    relegation: { places: 2, destination: "paranaense-2-divisao-2028" },
+    nationalQualification: { copaDoBrasil: { ranking: "final-ranking", season: 2028 }, serieD: { ranking: "final-ranking-excluding-national-series-a-b-c", season: 2028 } },
+    calendar: { startDate: "2027-01-03", endDate: "2027-03-07", firstPhaseRounds: 6, quarterFinals: ["2027-01-27","2027-01-31"], descent: ["2027-01-27","2027-01-31"], semiFinals: ["2027-02-14","2027-02-21"], final: ["2027-02-28","2027-03-07"] },
+    calendarCoverage: "Tabela desmembrada oficial cobre os 36 jogos da primeira fase com datas, horários e estádios; as datas das fases finais e do descenso são janelas geradas pelo Manager2027 dentro da vigência oficial."
   }
 });
 

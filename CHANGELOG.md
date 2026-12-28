@@ -1,3 +1,12 @@
+## [0.130.0] — 2026-12-28 — Etapa 46: Campeonato Paranaense 2027
+
+- Doze participantes e dois grupos oficiais de seis, com os 36 confrontos, mandos, datas, horários e estádios publicados pela FPF na primeira fase.
+- Quartas de final, semifinais e final em ida e volta, com desempate por pontos, saldo de gols e pênaltis.
+- Descenso com os quatro clubes não classificados às quartas: ranking entre 5º e 6º de cada grupo, dois confrontos de ida e volta; vencedores permanecem e derrotados são rebaixados.
+- Reutilizados dez clubes já cadastrados; Paraná Clube e Paranavaí adicionados sem escudos artificiais, pois não há arquivos locais confiáveis no catálogo.
+- Datas do mata-mata geradas dentro da vigência oficial, sem inventar horários ou estádios.
+- Versão 0.130.0 e cache offline v223; saves preservados.
+
 ## [0.129.0] — 2026-12-26 — Etapa 45: Campeonato Paraibano 2027
 
 - Dez participantes confirmados pela FPF-PB; clubes já cadastrados foram reutilizados e cinco novas identidades adicionadas sem escudos artificiais.

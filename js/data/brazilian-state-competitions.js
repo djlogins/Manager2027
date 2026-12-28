@@ -16,7 +16,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "piauiense-2027", name: "Piauiense 2027", state: "PI", federation: "FFP", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "available" }),
@@ -236,3 +236,18 @@ export const paraibano2027Clubs = Object.freeze([
   { id: "treze", name: "Treze", state: "PB", city: "Campina Grande" }
 ]);
 
+// Participantes oficiais do Campeonato Paranaense 2027 — 1ª Divisão.
+export const paranaense2027Clubs = Object.freeze([
+  { id: "athletico-pr", name: "Athletico Paranaense", state: "PR", city: "Curitiba", group: "A" },
+  { id: "londrina", name: "Londrina", state: "PR", city: "Londrina", group: "A" },
+  { id: "sao-joseense", name: "São Joseense", state: "PR", city: "São José dos Pinhais", group: "A" },
+  { id: "cianorte", name: "Cianorte", state: "PR", city: "Cianorte", group: "A" },
+  { id: "maringa", name: "Maringá", state: "PR", city: "Maringá", group: "A" },
+  { id: "parana-clube", name: "Paraná Clube", state: "PR", city: "Curitiba", group: "A" },
+  { id: "coritiba", name: "Coritiba", state: "PR", city: "Curitiba", group: "B" },
+  { id: "operario-pr", name: "Operário-PR", state: "PR", city: "Ponta Grossa", group: "B" },
+  { id: "azuriz", name: "Azuriz", state: "PR", city: "Pato Branco", group: "B" },
+  { id: "foz-do-iguacu", name: "Foz do Iguaçu", state: "PR", city: "Foz do Iguaçu", group: "B" },
+  { id: "fc-cascavel", name: "FC Cascavel", state: "PR", city: "Cascavel", group: "B" },
+  { id: "paranavai", name: "Paranavaí", state: "PR", city: "Paranavaí", group: "B" }
+]);
