@@ -109,6 +109,26 @@ export const competitionRules = Object.freeze({
     nationalPlaces: { champion: ["brasileirao-serie-d-2028","copa-do-brasil-2028","copa-centro-oeste-2028"], runnerUp: "conditional-on-available-spots" },
     calendar: { startDate: "2027-01-09", endDate: "2027-03-20", roundWindows: [["2027-01-09","2027-01-10"],["2027-01-16","2027-01-17"],["2027-01-20"],["2027-01-23","2027-01-24"],["2027-01-30","2027-01-31"],["2027-02-04","2027-02-06"],["2027-02-13","2027-02-14"],["2027-02-20","2027-02-21"],["2027-02-27","2027-02-28"]], carnivalPause: ["2027-02-07","2027-02-11"] }
   },
+  "maranhense-2027": {
+    source: "FMF — Regulamento Específico e Tabela Base publicados em 19/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, qualifiers: 4, relegated: 1 },
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, topTwoHomeSecondLeg: true, tiebreakers: ["points","aggregateGoalDifference","penalties"], dates: [["2027-02-20","2027-02-21"],["2027-02-27","2027-02-28"]] },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, tiebreakers: ["points","aggregateGoalDifference","penalties"], dates: [["2027-03-06","2027-03-07"],["2027-03-13"]] },
+    relegation: { places: 1, destination: "maranhense-serie-b-2028" },
+    nationalPlaces: { copaDoBrasil: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }, serieD: { places: 3, ranking: ["champion","runnerUp","thirdPlace"], season: 2028, eligibility: "subject-to-CBF-division-and-vacancy-rules" } },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
+    calendar: { startDate: "2027-01-09", endDate: "2027-03-13" }
+  },
+  "goiano-2027": {
+    source: "FGF — REC oficial publicado em 19/11/2026 e tabela detalhada publicada em 18/12/2026",
+    firstPhase: { type: "three-cross-groups-single-round-robin", groups: 3, clubsPerGroup: 4, clubs: 12, matchesPerClub: 8, rounds: 8, matches: 48, qualifiers: 8, directRelegated: 1 },
+    quarterFinal: { type: "single-match", pairings: ["1º x 8º", "2º x 7º", "3º x 6º", "4º x 5º"], higherSeedHome: true, tie: "penalties" },
+    semiFinal: { type: "two-legs", pairing: "melhor campanha x 4ª; 2ª x 3ª", tiebreakers: ["points", "aggregateGoalDifference", "penalties"] },
+    final: { type: "two-legs", higherCampaignHomeSecondLeg: true, tiebreakers: ["points", "aggregateGoalDifference", "penalties"] },
+    copaGoias: { type: "two-legs-semifinals-and-final", participants: "four-quarterfinal-losers", purpose: "define-5th-through-8th-place", trophyName: "Troféu Maguito Vilela", prizeMoney: 100000 },
+    relegation: { direct: 1, playoff: "10º x 11º if points gap <= 6 or wins gap <= 2; return only if cumulative points gap <= 3 or wins gap <= 1", legs: 2 },
+    tiebreakers: ["wins", "goalDifference", "goalsFor", "redCards", "yellowCards", "draw"], interiorChampion: "first interior club in final ranking"
+  },
   "capixaba-2027": {
     source: "FES — Regulamento Específico do Campeonato Estadual Série A 2027 e tabela detalhada publicada em 07/12/2026",
     firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 8, relegated: 2 },
@@ -148,6 +168,46 @@ export const competitionRules = Object.freeze({
       serieD: { places: 3, ranking: "melhores classificados elegíveis", excludeNationalSeries: ["A","B","C","D"], season: 2028 }
     },
     calendar: { startDate: "2027-01-03", endDate: "2027-03-07", firstPhaseLastRound: "2027-02-14", knockoutDates: ["2027-02-21","2027-02-28","2027-03-07"] }
+  }
+  ,
+  "mineiro-2027": {
+    source: "FMF — REC Campeonato Mineiro SICOOB 2027 — Módulo I e tabela detalhada atualizada pelas Notas Oficiais 297/2026, 298/2026 e 299/2026",
+    firstPhase: { type: "cross-group-single-round-robin", groups: 2, clubsPerGroup: 6, rounds: 6, matches: 36, qualifiersPerGroup: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
+    quarterFinals: { pairings: "4º A x 1º A; 3º A x 2º A; 4º B x 1º B; 3º B x 2º B", legs: 2, higherSeedHomeSecondLeg: true, aggregateTie: "penalties" },
+    semiFinals: { pairings: "vencedor C x vencedor D; vencedor E x vencedor F", legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    inconfidencia: { clubs: 4, semiFinals: { legs: 2 }, final: { legs: 2 }, aggregateTie: "penalties" },
+    interiorChampion: { conditional: true, rules: "Clube do interior mais bem colocado; se nenhum chegar à final e dois forem eliminados na semifinal, disputam o título em ida e volta." },
+    relegation: { places: 2, destination: "mineiro-modulo-ii-2028", rule: "Último colocado de cada grupo" },
+    calendar: { startDate: "2027-01-03", firstPhaseEnd: "2027-01-23", quarterFinals: ["2027-01-31","2027-02-06"], semiFinals: ["2027-02-14","2027-02-21"], final: ["2027-02-28","2027-03-07"] },
+    calendarCoverage: "Tabela detalhada oficial cobre os 36 jogos da fase classificatória; datas das fases finais conforme REC, sem horários ou estádios publicados."
+  },
+  "mato-grossense-2027": {
+    source: "FMF — Conselho Técnico de 10/11/2026 e Tabela Básica publicada em 23/11/2026; regulamento específico detalhado ainda pendente",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 6, directSemiFinalists: 2, quarterFinalists: 4, relegated: 2 },
+    quarterFinals: { pairings: "3º x 6º; 4º x 5º", legs: 1, higherSeedHome: true, penaltiesOnDraw: true },
+    semiFinals: { pairings: "1º x vencedor de 4º x 5º; 2º x vencedor de 3º x 6º", legs: 2, higherSeedHomeSecondLeg: true, aggregateTie: "penalties" },
+    final: { legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    relegation: { places: 2, destination: "mato-grossense-serie-b-2028" },
+    nationalQualification: { copaDoBrasil: { places: 3, ranking: ["champion", "runnerUp", "thirdPlace"], season: 2028 }, serieD: { places: 2, ranking: ["finalist1", "finalist2"], season: 2028, eligibility: "subject-to-CBF-division-and-vacancy-rules" } },
+    tiebreakers: ["wins", "goalDifference", "goalsFor", "headToHead", "redCards", "yellowCards", "draw"],
+    calendar: { startDate: "2027-01-09", firstPhaseLastRound: ["2027-02-17", "2027-02-18"], finalWindow: [["2027-03-06", "2027-03-07"], ["2027-03-13", "2027-03-14"]] },
+    calendarCoverage: "Tabela básica lista os 45 confrontos e mandos; apenas as duas primeiras rodadas têm datas/horários/estádios publicados no comunicado consultado. Datas posteriores geradas dentro das datas-base."
+  },
+  "paraibano-2027": {
+    source: "FPF-PB — fórmula e tabela básica aprovadas no Conselho Técnico de 23/11/2026; calendário detalhado pendente",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
+    semiFinals: { pairings: "1º x 4º; 2º x 3º", legs: 2, higherCampaignHomeSecondLeg: true, aggregateTie: "penalties" },
+    final: { legs: 1, higherCampaignHome: true, draw: "penalties" },
+    relegation: { places: 2, destination: "paraibano-serie-b-2028" },
+    nationalQualification: {
+      copaDoBrasil: { places: 2, ranking: ["champion","runnerUp"], season: 2028 },
+      copaDoNordeste: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }
+    },
+    calendar: { startDate: "2027-01-16", endDate: "2027-03-28", firstPhaseRounds: 9, semiFinals: ["2027-03-17","2027-03-21"], final: "2027-03-28" },
+    calendarCoverage: "Tabela básica oficial lista os 45 confrontos e mandos, sem dias e horários individuais. Datas das rodadas e semifinais são janelas geradas; final em jogo único."
   }
 });
 

@@ -9,19 +9,19 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "cearense-2027", name: "Cearense Zenir 2027", state: "CE", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "brasiliense-2027", name: "Candangão 2027", state: "DF", federation: "FFDF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "capixaba-2027", name: "Capixabão 2027", state: "ES", federation: "FES", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "goiano-2027", name: "Goianão 2027", state: "GO", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
+  Object.freeze({ id: "maranhense-2027", name: "Maranhense 2027", state: "MA", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
+  Object.freeze({ id: "mato-grossense-2027", name: "Mato-Grossense 2027", state: "MT", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sul-mato-grossense-2027", name: "Sul-Mato-Grossense 2027", state: "MS", federation: "FFMS", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "mineiro-2027", name: "Mineiro 2027", state: "MG", federation: "FMF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paraense-2027", name: "Parazão 2027", state: "PA", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "paraibano-2027", name: "Paraibano 2027", state: "PB", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paranaense-2027", name: "Paranaense 2027", state: "PR", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "pernambucano-2027", name: "Pernambucano 2027", state: "PE", federation: "FPF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "piauiense-2027", name: "Piauiense 2027", state: "PI", federation: "FFP", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "carioca-2027", name: "Carioca 2027", state: "RJ", federation: "FERJ", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "potiguar-2027", name: "Potiguar 2027", state: "RN", federation: "FNF", season: 2027, tier: "first-division", status: "planned" }),
-  Object.freeze({ id: "gaucho-2027", name: "Gaúcho 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "planned" }),
+  Object.freeze({ id: "gaucho-2027", name: "Campeonato Gaúcho Série A 2027", state: "RS", federation: "FGF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "rondoniense-2027", name: "Rondoniense 2027", state: "RO", federation: "FFER", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "roraimense-2027", name: "Roraimense 2027", state: "RR", federation: "FRF", season: 2027, tier: "first-division", status: "planned" }),
   Object.freeze({ id: "catarinense-2027", name: "Campeonato Catarinense Série A 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
@@ -46,7 +46,7 @@ export const baiano2027Clubs = Object.freeze([
   { id: "vitoria", name: "Vitória", state: "BA", city: "Salvador" }
 ]);
 
- 
+
 // Participantes confirmados do Barezão Série A 2027 conforme a FAF.
 export const amazonense2027Clubs = Object.freeze([
   { id: "nacional-am", name: "Nacional-AM", state: "AM", city: "Manaus" },
@@ -112,7 +112,7 @@ export const capixaba2027Clubs = Object.freeze([
   { id: "vitoria-es", name: "Vitória-ES", state: "ES", city: "Vitória" }
 ]);
 
- 
+
 // Participantes oficiais do Catarinense Fort Atacadista Série A 2027, conforme o REC homologado pela FCF.
 export const catarinense2027Clubs = Object.freeze([
   { id: "barra-sc", name: "Barra FC", state: "SC", city: "Itajaí" },
@@ -140,4 +140,98 @@ export const cearense2027Clubs = Object.freeze([
   { id: "itapipoca", name: "Itapipoca", state: "CE", city: "Itapipoca" },
   { id: "maracana", name: "Maracanã", state: "CE", city: "Maracanaú" },
   { id: "maranguape", name: "Maranguape", state: "CE", city: "Maranguape" }
+]);
+
+
+// Participantes oficiais do Gauchão Sicredi 2027, conforme o REC da FGF aprovado em 11/11/2026.
+export const gaucho2027Clubs = Object.freeze([
+  { id: "gremio", name: "Grêmio", state: "RS", city: "Porto Alegre", group: "A" },
+  { id: "caxias", name: "Caxias", state: "RS", city: "Caxias do Sul", group: "A" },
+  { id: "guarany-bage", name: "Guarany de Bagé", state: "RS", city: "Bagé", group: "A" },
+  { id: "passo-fundo", name: "Passo Fundo", state: "RS", city: "Passo Fundo", group: "A" },
+  { id: "monsoon", name: "Monsoon", state: "RS", city: "Porto Alegre", group: "A" },
+  { id: "sao-jose-rs", name: "São José-RS", state: "RS", city: "Porto Alegre", group: "A" },
+  { id: "internacional", name: "Internacional", state: "RS", city: "Porto Alegre", group: "B" },
+  { id: "juventude", name: "Juventude", state: "RS", city: "Caxias do Sul", group: "B" },
+  { id: "brasil-pelotas", name: "Brasil de Pelotas", state: "RS", city: "Pelotas", group: "B" },
+  { id: "ypiranga-rs", name: "Ypiranga", state: "RS", city: "Erechim", group: "B" },
+  { id: "novo-hamburgo", name: "Novo Hamburgo", state: "RS", city: "Novo Hamburgo", group: "B" },
+  { id: "sao-luiz", name: "São Luiz", state: "RS", city: "Ijuí", group: "B" }
+]);
+
+
+// Participantes do Goianão 2027 conforme grupos sorteados pela FGF em 12/11/2026.
+export const goiano2027Clubs = Object.freeze([
+  { id: "vila-nova", name: "Vila Nova", state: "GO", city: "Goiânia", group: "A" },
+  { id: "agro", name: "Agro EC", state: "GO", city: "Ouvidor", group: "A" },
+  { id: "anapolis", name: "Anápolis", state: "GO", city: "Anápolis", group: "A" },
+  { id: "rio-verde", name: "Rio Verde", state: "GO", city: "Rio Verde", group: "A" },
+  { id: "atletico-go", name: "Atlético Goianiense", state: "GO", city: "Goiânia", group: "B" },
+  { id: "aparecidense", name: "Aparecidense", state: "GO", city: "Aparecida de Goiânia", group: "B" },
+  { id: "anapolina", name: "Anapolina", state: "GO", city: "Anápolis", group: "B" },
+  { id: "goiatuba", name: "Goiatuba", state: "GO", city: "Goiatuba", group: "B" },
+  { id: "goias", name: "Goiás", state: "GO", city: "Goiânia", group: "C" },
+  { id: "crac", name: "CRAC", state: "GO", city: "Catalão", group: "C" },
+  { id: "goianesia", name: "Goianésia", state: "GO", city: "Goianésia", group: "C" },
+  { id: "jataiense", name: "Jataiense", state: "GO", city: "Jataí", group: "C" }
+]);
+
+
+// Participantes oficiais conforme REC e tabela-base da FMF de 19/11/2026.
+// Os documentos oficiais usam Araioses; a imprensa também publicou a denominação Olímpia.
+export const maranhense2027Clubs = Object.freeze([
+  { id: "iape", name: "IAPE", state: "MA", city: "São Luís" },
+  { id: "sampaio-correa-ma", name: "Sampaio Corrêa", state: "MA", city: "São Luís" },
+  { id: "imperatriz", name: "Imperatriz", state: "MA", city: "Imperatriz" },
+  { id: "lago-verde", name: "Lago Verde", state: "MA", city: "Lago Verde" },
+  { id: "maranhao", name: "Maranhão", state: "MA", city: "São Luís" },
+  { id: "luminense", name: "Luminense", state: "MA", city: "Paço do Lumiar" },
+  { id: "moto-club", name: "Moto Club", state: "MA", city: "São Luís" },
+  { id: "araioses", name: "Araioses", state: "MA", city: "Araioses", alternateName: "Olímpia" }
+]);
+
+// Participantes oficiais do Campeonato Mato-grossense da 1ª Divisão 2027, conforme a FMF.
+export const matoGrossense2027Clubs = Object.freeze([
+  { id: "mixto", name: "Mixto", state: "MT", city: "Cuiabá" },
+  { id: "chapada-mt", name: "Chapada", state: "MT", city: "Chapada dos Guimarães" },
+  { id: "operario-vg", name: "Operário-VG", state: "MT", city: "Várzea Grande" },
+  { id: "luverdense", name: "Luverdense", state: "MT", city: "Lucas do Rio Verde" },
+  { id: "cuiaba", name: "Cuiabá", state: "MT", city: "Cuiabá" },
+  { id: "sport-sinop", name: "Sport Sinop", state: "MT", city: "Sinop" },
+  { id: "nova-mutum", name: "Nova Mutum", state: "MT", city: "Nova Mutum" },
+  { id: "uniao-mt", name: "União", state: "MT", city: "Rondonópolis" },
+  { id: "cacerense", name: "Cacerense", state: "MT", city: "Cáceres" },
+  { id: "sinop-mt", name: "Sinop", state: "MT", city: "Sinop" }
+]);
+
+
+// Participantes oficiais do Campeonato Mineiro SICOOB 2027 — Módulo I.
+// Minas do Sul é a identidade atual da SAF anteriormente conhecida como Itabirito.
+export const mineiro2027Clubs = Object.freeze([
+  { id: "atletico-mg", name: "Atlético Mineiro", state: "MG", city: "Belo Horizonte", group: "A" },
+  { id: "pouso-alegre", name: "Pouso Alegre", state: "MG", city: "Pouso Alegre", group: "A" },
+  { id: "north", name: "North", state: "MG", city: "Montes Claros", group: "A" },
+  { id: "tombense", name: "Tombense", state: "MG", city: "Tombos", group: "A" },
+  { id: "betim", name: "Betim", state: "MG", city: "Betim", group: "A" },
+  { id: "villa-nova", name: "Villa Nova", state: "MG", city: "Nova Lima", group: "A" },
+  { id: "cruzeiro", name: "Cruzeiro", state: "MG", city: "Belo Horizonte", group: "B" },
+  { id: "america-mg", name: "América Mineiro", state: "MG", city: "Belo Horizonte", group: "B" },
+  { id: "urt", name: "URT", state: "MG", city: "Patos de Minas", group: "B" },
+  { id: "uberlandia", name: "Uberlândia", state: "MG", city: "Uberlândia", group: "B" },
+  { id: "minas-do-sul", name: "Minas do Sul", state: "MG", city: "Varginha", group: "B", formerName: "Itabirito" },
+  { id: "democrata-sl", name: "Democrata-SL", state: "MG", city: "Sete Lagoas", group: "B" }
+]);
+
+// Participantes do Campeonato Paraibano 2027 conforme a relação divulgada pela FPF-PB após o Conselho Técnico.
+export const paraibano2027Clubs = Object.freeze([
+  { id: "atletico-pb", name: "Atlético-PB", state: "PB", city: "Cajazeiras" },
+  { id: "atletico-santa-rita", name: "Atlético Santa Rita", state: "PB", city: "Itapororoca" },
+  { id: "botafogo-pb", name: "Botafogo-PB", state: "PB", city: "João Pessoa" },
+  { id: "campinense", name: "Campinense", state: "PB", city: "Campina Grande" },
+  { id: "cruzeiro-pb", name: "Cruzeiro-PB", state: "PB", city: "João Pessoa" },
+  { id: "esporte-de-patos", name: "Esporte de Patos", state: "PB", city: "Patos" },
+  { id: "nacional-de-patos", name: "Nacional de Patos", state: "PB", city: "Patos" },
+  { id: "serra-branca", name: "Serra Branca", state: "PB", city: "Serra Branca" },
+  { id: "sousa", name: "Sousa", state: "PB", city: "Sousa" },
+  { id: "treze", name: "Treze", state: "PB", city: "Campina Grande" }
 ]);

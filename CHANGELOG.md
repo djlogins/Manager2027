@@ -1,4 +1,65 @@
-## [0.123.0] — 2026-12-26 — Etapa 38: Copa Verde 2027
+## [0.129.0] — 2026-12-26 — Etapa 45: Campeonato Paraibano 2027
+
+- Dez participantes confirmados pela FPF-PB; clubes já cadastrados foram reutilizados e cinco novas identidades adicionadas sem escudos artificiais.
+- Primeira fase em turno único, nove rodadas e 45 jogos, preservando os confrontos e mandos da tabela básica oficial.
+- Semifinais em ida e volta (1º x 4º e 2º x 3º); final em jogo único na casa do clube de melhor campanha.
+- Dois últimos colocados rebaixados; campeão e vice com vagas previstas na Copa do Brasil e Copa do Nordeste de 2028.
+- A tabela básica consultada informa início previsto em 16/01, mas não publica dias/horários individuais; o Manager2027 identifica as datas da primeira fase e das semifinais como janelas geradas.
+- Versão 0.129.0 e cache offline v222; saves preservados.
+
+## [0.128.0] — 2026-12-26 — Etapa 44: Campeonato Mineiro 2027
+
+- Doze participantes oficiais do Módulo I, com Atlético, Cruzeiro, América, Betim, North, Pouso Alegre, Tombense, Uberlândia e URT reutilizados no catálogo.
+- Minas do Sul cadastrado como identidade atual do antigo Itabirito; Democrata-SL e Villa Nova adicionados sem escudos artificiais.
+- Primeira fase em dois grupos de seis, confrontos cruzados em seis rodadas e 36 partidas, com datas, horários, mandos e estádios da tabela detalhada da FMF.
+- Quartas, semifinais e final em ida e volta; Troféu Inconfidência e disputa condicional do Campeão do Interior contemplados pelo motor.
+- Rebaixamento do último colocado de cada grupo; critérios de desempate e datas-base conforme REC oficial.
+- Versão 0.128.0 e cache offline v221; saves preservados.
+
+## [0.127.0] — 2026-12-26 — Etapa 43: Campeonato Mato-grossense 2027
+
+- Dez participantes oficiais da FMF, com Cuiabá, Luverdense e Mixto compartilhados no catálogo sem duplicação.
+- Primeira fase em turno único: nove rodadas e 45 partidas, com todos os confrontos e mandos da tabela básica oficial.
+- Dois primeiros avançam diretamente às semifinais; 3º x 6º e 4º x 5º disputam quartas em jogo único; semifinais e final em ida e volta.
+- Nono e décimo colocados rebaixados; três vagas da Copa do Brasil 2028 registradas, com critérios de elegibilidade nacional sujeitos à CBF.
+- Datas, horários e estádios detalhados das rodadas 3 a 9 e do mata-mata permanecem como janelas geradas, sem inventar informações não publicadas.
+- Escudos locais confiáveis reutilizados para Cuiabá, Luverdense e Mixto; demais participantes usam fallback genérico até haver arquivos confirmados.
+- Versão 0.127.0 e cache offline v220; saves preservados.
+
+## [0.126.0] — 2026-12-26 — Etapa 42: Campeonato Maranhense 2027
+
+- Oito participantes oficiais, primeira fase em turno único com sete rodadas e 28 jogos.
+- Semifinais 1º x 4º e 2º x 3º em ida e volta; final em ida e volta, com critérios oficiais de pontos, saldo e pênaltis.
+- Rebaixamento direto do 8º colocado; vagas nacionais registradas conforme REC e condicionadas aos critérios da CBF.
+- Tabela-base oficial da FMF incorporada com datas, horários e estádios.
+- Araioses mantido conforme REC e tabela oficial; fontes jornalísticas também mencionam Olímpia, divergência documentada.
+- Escudos existentes reutilizados; clubes sem arquivo confiável permanecem com placeholders.
+- Versão 0.126.0 e cache offline v219; saves preservados.
+
+## [0.125.0] — 2026-12-26 — Etapa 41: Campeonato Goiano 2027
+
+- Cadastro dos 12 participantes oficiais, divididos nos grupos A, B e C conforme sorteio da FGF.
+- Motor jogável com oito rodadas cruzadas, 48 partidas e classificação geral única.
+- Quartas em jogo único; semifinais e final em ida e volta, considerando o acesso do Vila Nova à Série A de 2027.
+- Copa Goiás — Troféu Maguito Vilela integrada para definir do 5º ao 8º lugar.
+- REC oficial 2027 incorporado: Copa Goiás, desempates, playoff de permanência por pontos/vitórias e Campeão do Interior; 12º rebaixado diretamente.
+- Tabela detalhada da primeira fase preservada; janelas ainda não desmembradas e datas geradas das fases finais ficam identificadas como tal.
+- Versão 0.125.0 e cache offline v218; nenhum save de carreira alterado.
+
+## [0.124.0] — 2026-12-26
+
+### Adicionado
+- Campeonato Gaúcho Sicredi 2027 ao catálogo jogável, com os 12 participantes oficiais e grupos A e B.
+- Primeira fase com os 36 confrontos da tabela básica da FGF, preservando mandos, municípios e estádios; datas usadas como referência dentro das janelas oficiais por rodada.
+- Quartas de final em jogo único; semifinais e final em ida e volta; Troféu Farroupilha para os quatro eliminados nas quartas; quadrangular de permanência entre os 5º e 6º colocados de cada grupo.
+- Progressão de campeão, vice, terceiro, quarto, campeão do interior, campeão do Troféu Farroupilha, vagas nacionais e dois rebaixados.
+- Clubes e escudos locais já existentes reutilizados; Passo Fundo e Monsoon ficam com fallback genérico enquanto não houver imagem local confiável.
+
+### Processo
+- Versão 0.124.0 e cache offline v217 sincronizados.
+- Nenhum save de carreira alterado.
+
+## [0.123.0] — 2026-12-26 — Etapa 39: Copa Verde 2027
 
 - Motor da decisão geral em ida e volta entre os campeões da Copa Norte e da Copa Centro-Oeste, integrado à simulação autônoma, ao calendário global e à agenda pessoal.
 - Final liberada automaticamente somente após a conclusão dos dois campeonatos regionais.
