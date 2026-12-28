@@ -363,6 +363,22 @@ export const competitions = Object.freeze([
     officialSource: "FNF — Regulamento Específico Campeonato Potiguar Arena das Dunas 13 Anos 2027; tabela detalhada publicada em 21/12/2026."
   },
   {
+    id: "sergipano-2027", name: "Campeonato Sergipano Série A1", shortName: "Sergipano",
+    season: 2027, federation: "FSF", tier: "Série A1", participantCount: 10,
+    startDate: "2027-01-09", endDate: "2027-03-20",
+    format: {
+      firstPhase: "Dois grupos de cinco; jogos cruzados de ida e volta, dez rodadas e 50 partidas.",
+      playoff: "2º x 3º do mesmo grupo, em jogo único; empate decidido nos pênaltis.",
+      semiFinals: "Quatro classificados ordenados pela classificação geral; 1º x 4º e 2º x 3º, em ida e volta.",
+      final: "Ida e volta; mando da segunda partida para o finalista de melhor campanha.",
+      relegation: "9º e 10º colocados da classificação geral da primeira fase rebaixados para a Série A2 de 2028.",
+      nationalQualification: "Campeão e vice garantem calendário nacional de 2028: Copa do Brasil, Copa do Nordeste e Série D."
+    },
+    rulesStatus: "official-regulation-and-first-phase-fixtures-published-2026-12-21",
+    calendarPolicy: "Tabela básica oficial da FSF revisada em 21/12/2026; datas-base e confrontos da primeira fase preservados, horários e estádios pendentes nas rodadas finais e fases eliminatórias.",
+    officialSource: "FSF — Regulamento Específico e Tabela do Campeonato Sergipano Série A1 2027, revisão de 21/12/2026."
+  },
+  {
     id: "roraimense-2027", name: "Campeonato Roraimense Série A", shortName: "Roraimense",
     season: 2027, federation: "FRF", tier: "Série A", participantCount: 7,
     startDate: "2027-01-16", endDate: "2027-03-06",
