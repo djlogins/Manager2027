@@ -208,7 +208,7 @@ export const competitionRules = Object.freeze({
     },
     calendar: { startDate: "2027-01-16", endDate: "2027-03-28", firstPhaseRounds: 9, semiFinals: ["2027-03-17","2027-03-21"], final: "2027-03-28" },
     calendarCoverage: "Tabela básica oficial lista os 45 confrontos e mandos, sem dias e horários individuais. Datas das rodadas e semifinais são janelas geradas; final em jogo único."
-  }
+  },
   "paranaense-2027": {
     source: "FPF-PR — Regulamento Específico do Campeonato Paranaense 2027 (23/11/2026) e Tabela Desmembrada homologada em 17/12/2026",
     firstPhase: { type: "cross-group-single-round-robin", groups: 2, clubsPerGroup: 6, rounds: 6, matches: 36, qualifiersPerGroup: 4 },
