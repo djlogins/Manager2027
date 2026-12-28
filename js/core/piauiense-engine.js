@@ -16,7 +16,7 @@ const yearDate=(d,y)=>d?d.replace("2027",String(y)):null;
 function fixture(id,phase,round,home,away,date,year,o={}) {
  return {id:id.replaceAll("2027",String(year)),competitionId:ID,phase,round,home,away,homeName:CLUBS.get(home)?.name??home,awayName:CLUBS.get(away)?.name??away,date:yearDate(date,year),status:"scheduled",homeGoals:null,awayGoals:null,dateSource:o.source??"official-detailed-table",...(o.time?{time:o.time}:{}),...(o.venue?{venue:o.venue}:{}),...(o.leg?{leg:o.leg}:{}),...(o.pens?{allowPenalties:true}:{}),...(o.window?{dateWindow:o.window.map(d=>yearDate(d,year))}:{})};
 }
-const FIRST=RAW.map((x,i)=>fixture("piauiense-2027-first-"+String(i+1).padStart(2,"0"),"first",Math.floor(i/4)+1,x[2],x[3],x[0]??"2027-02-20",2027,{time:x[1],venue:x[4],source:x[0]?"official-detailed-table":"pending-official",...(!x[0]?{window:["2027-02-20","2027-02-24"]}:{})}));
+const FIRST=RAW.map((x,i)=>fixture("piauiense-2027-first-"+String(i+1).padStart(2,"0"),"first",Math.floor(i/4)+1,x[2],x[3],x[0]??(i===15?"2027-02-03":"2027-02-20"),2027,{time:x[1],venue:x[4],source:x[0]?"official-detailed-table":i===15?"generated-window":"pending-official",...(!x[0]?{window:i===15?["2027-01-30","2027-02-03"]:["2027-02-20","2027-02-24"]}:{})}));
 const empty=c=>({clubId:c.id,clubName:c.name,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,goalDifference:0,points:0,yellowCards:0,redCards:0});
 function tableOf(fixtures,results) {
  const rows=new Map(piauiense2027Clubs.map(c=>[c.id,empty(c)]));
