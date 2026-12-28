@@ -233,6 +233,17 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-01-03", endDate: "2027-03-07", firstPhaseRounds: 6, quarterFinals: ["2027-01-27","2027-01-31"], descent: ["2027-01-27","2027-01-31"], semiFinals: ["2027-02-14","2027-02-21"], final: ["2027-02-28","2027-03-07"] },
     calendarCoverage: "Tabela desmembrada oficial cobre os 36 jogos da primeira fase com datas, horários e estádios; as datas das fases finais e do descenso são janelas geradas pelo Manager2027 dentro da vigência oficial."
   }
+  ,"pernambucano-2027": {
+    source: "FPF-PE — REC e tabela detalhada do Turno Frevo 2027, publicados em 11/12/2026",
+    firstPhase: { type: "single-round-robin", clubs: 10, rounds: 9, matches: 45, directSemiFinalists: 2, secondPhasePlaces: [3,6], eliminatedPlaces: [7,10] },
+    tiebreakers: ["wins","goalDifference","goalsFor","headToHead","redCards","yellowCards","draw"],
+    secondPhase: { pairings: "3º x 6º; 4º x 5º", legs: 2, higherSeedHomeSecondLeg: true, tiebreakers: ["points","aggregateGoalDifference","penalties"] },
+    semiFinals: { pairings: "1º x vencedor do Grupo C; 2º x vencedor do Grupo B", legs: 1, higherSeedHome: true, penaltiesOnDraw: true },
+    final: { legs: 2, higherSeedHomeSecondLeg: true, tiebreakers: ["points","aggregateGoalDifference","penalties"] },
+    nextEdition: { topEight: "turno-frevo-2028", bottomTwo: "turno-forro-2027-2028" },
+    nationalQualification: { copaDoBrasil: { places: 4, season: 2028 }, copaDoNordeste: { places: 2, season: 2028 }, serieD: { places: 2, excludeNationalSeries: ["A","B","C","D"], season: 2028 } },
+    calendar: { startDate: "2027-01-02", endDate: "2027-03-13", firstPhaseEnd: "2027-02-14", secondPhase: ["2027-02-17","2027-02-21"], semiFinals: ["2027-02-27","2027-02-28"], final: ["2027-03-07","2027-03-13"] }
+  }
 });
 
 export function getCompetitionRules(competitionId) {
