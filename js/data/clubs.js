@@ -239,6 +239,10 @@ export const clubs = Object.freeze([
   { id: "izabelense", name: "Izabelense", state: "PA", competitionIds: ["paraense-2027"] },
   { id: "santa-rosa-pa", name: "Santa Rosa", state: "PA", competitionIds: ["paraense-2027"] },
   { id: "amazonia-independente", name: "Amazônia Independente", state: "PA", competitionIds: ["paraense-2027"] },
+  { id: "central-pe", name: "Central", state: "PE", competitionIds: ["pernambucano-2027"] },
+  { id: "ibis", name: "Íbis", state: "PE", competitionIds: ["pernambucano-2027"] },
+  { id: "petrolina", name: "Petrolina", state: "PE", competitionIds: ["pernambucano-2027"] },
+  { id: "vitoria-pe", name: "Vitória das Tabocas", state: "PE", competitionIds: ["pernambucano-2027"] }
 ]);
 
 export function getClubsForCompetition(competitionId) {
