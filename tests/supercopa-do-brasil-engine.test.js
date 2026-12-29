@@ -12,7 +12,7 @@ test("Supercopa 2027 tem Flamengo x Palmeiras em jogo único e campo neutro", ()
   assert.equal(match.date, "2027-01-24");
   assert.equal(match.dateSource, "official-cbf-calendar");
   assert.equal(match.neutralVenue, true);
-  assert.equal(match.venue, "Arena BRB Mané Garrincha");
+  assert.equal(match.venue, "Arena Elo Mané Garrincha");
 });
 
 test("Supercopa exige pênaltis no empate e registra o campeão", () => {
