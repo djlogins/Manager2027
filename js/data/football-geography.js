@@ -63,8 +63,7 @@ export const footballContinents = Object.freeze([
     country("trinidad-and-tobago", "Trinidad e Tobago", [planned("trinidad-ttpfl", "TT Premier Football League")])
   ]) }),
   Object.freeze({ id: "south-america", name: "América do Sul", countries: Object.freeze([
-    country("argentina", "Argentina", [planned("argentina-primera", "Primera División")]),
-        country("argentina", "Argentina", [available("liga-profesional-argentina-2027", "Liga Profesional Argentina")]),
+    country("argentina", "Argentina", [available("liga-profesional-argentina-2027", "Liga Profesional Argentina")]),
     country("bolivia", "Bolívia", [planned("bolivia-division-profesional", "División Profesional")]),
     country("brazil", "Brasil", [
       ...brazilianStateChampionships.map(item => item.id === "brasiliense-2027" || item.id === "alagoano-2027" || item.id === "acreano-2027" || item.id === "amazonense-2027" || item.id === "baiano-2027" || item.id === "carioca-2027" || item.id === "paulista-a1-2027" || item.id === "amapaense-2027" || item.id === "capixaba-2027" || item.id === "catarinense-2027" || item.id === "cearense-2027" || item.id === "gaucho-2027" || item.id === "goiano-2027" || item.id === "maranhense-2027" || item.id === "mato-grossense-2027" || item.id === "mineiro-2027" || item.id === "paraibano-2027" || item.id === "paranaense-2027" || item.id === "paraense-2027" || item.id === "pernambucano-2027" || item.id === "piauiense-2027" || item.id === "potiguar-2027" || item.id === "rondoniense-2027" || item.id === "roraimense-2027" || item.id === "sergipano-2027" || item.id === "sul-mato-grossense-2027" || item.id === "tocantinense-2027"
