@@ -36,14 +36,14 @@ sobradinho|Sobradinho|DF
 atletico-pi|Atlético-PI|PI
 vitoria-es|Vitória-ES|ES
 serra-es|Serra|ES
-santa-cruz-ac|Santa Cruz-AC|AC
+rio-branco-ac|Rio Branco-AC|AC
+galvez|Galvez|AC
+sao-jose-ap|São José-AP|AP
 uniao-to|União-TO|TO
 gurupi|Gurupi|TO
 rondoniense|Rondoniense|RO
 ji-parana|Ji-Paraná|RO
-guapore|Guaporé|RO
 bare|Baré|RR
-gas|GAS|RR
 bataguassu|Bataguassu|MS
 naviraiense|Naviraiense|MS
 oratorio-ap|Oratório|AP
@@ -103,6 +103,7 @@ fluminense-pi|Fluminense-PI|PI
 piaui|Piauí|PI
 porto-vitoria|Porto Vitória|ES
 guapore|Guaporé|RO
+gas|GAS|RR
 sao-raimundo-rr|São Raimundo-RR|RR
 santos-ap|Santos-AP|AP
 operario-ms|Operário-MS|MS
