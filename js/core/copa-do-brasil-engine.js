@@ -29,7 +29,7 @@ const clubName = id => participantById.get(id)?.name ?? id;
 
 function fixture(phase, number, home, away, date, extra = {}) {
   return {
-    id: `${ID}-f${phase}-${String(number).padStart(2,"0")}${extra.leg ? `-l${extra.leg}` : ""}`,
+    id: `${ID.replace("2027", date.slice(0,4))}-f${phase}-${String(number).padStart(2,"0")}${extra.leg ? `-l${extra.leg}` : ""}`,
     competitionId: ID,
     phase: `phase-${phase}`,
     round: phase,
@@ -79,7 +79,7 @@ function phaseFixtures(phase, qualifiers, seasonYear) {
     const firstLegDate = dates.length === 4 ? dates[index < Math.ceil(pairs.length / 2) ? 0 : 1] : dates[0];
     const secondLegDate = dates.length === 4 ? dates[index < Math.ceil(pairs.length / 2) ? 2 : 3] : dates[1];
     fixtures.push(
-      fixture(phase, index + 1, first, second, firstLegDate, { leg: 1, tieId: `${ID}-f${phase}-tie-${index + 1}` }),
+      fixture(phase, index + 1, first, second, firstLegDate, { leg: 1, tieId: `${ID.replace("2027", String(seasonYear))}-f${phase}-tie-${index + 1}` }),
       fixture(phase, index + 1, second, first, secondLegDate, { leg: 2, tieId: `${ID}-f${phase}-tie-${index + 1}`, allowPenalties: true })
     );
   });
