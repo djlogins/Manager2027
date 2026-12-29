@@ -37,6 +37,7 @@ import { createCopaCentroOesteSeasonEngine } from "./copa-centro-oeste-engine.js
 import { createCopaDoNordesteSeasonEngine } from "./copa-do-nordeste-engine.js";
 import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
 import { createCopaVerdeSeasonEngine } from "./copa-verde-engine.js";
+import { createCopaDoBrasilSeasonEngine } from "./copa-do-brasil-engine.js";
 import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
@@ -68,6 +69,23 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027 } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "copa-do-brasil-2027") {
+    const cup = createCopaDoBrasilSeasonEngine({ seasonYear, savedResults });
+    return Object.freeze({
+      getFixtures: cup.getFixtures,
+      getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult,
+      getResults: cup.getResults,
+      getProgress: cup.getProgress,
+      getGroups: cup.getGroups,
+      getStandings: cup.getStandings,
+      getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics,
+      getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces,
+      getCoverage: cup.getCoverage
+    });
+  }
   if (competitionId === "copa-do-nordeste-2027") {
     const league = createCopaDoNordesteSeasonEngine({ seasonYear, savedResults });
     return Object.freeze({ getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches, recordMatchResult: league.recordMatchResult, getResults: league.getResults, getProgress: league.getProgress, getGroups: league.getGroups, getStandings: league.getStandings, getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: league.getRules, getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage });
