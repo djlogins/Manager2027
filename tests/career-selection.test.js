@@ -1,10 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
+import { copaDoBrasil2027Participants } from "../js/data/copa-do-brasil-2027.js";
 
 test("Brasil oferece somente competições cadastradas e jogáveis", () => {
   const options = getPlayableCompetitionsForCountry("brazil");
-  assert.deepEqual(options.map(item => item.id), ["amapaense-2027", "amazonense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "brasileirao-serie-c-2027", "brasileirao-serie-d-2027", "acreano-2027", "alagoano-2027", "baiano-2027", "catarinense-2027", "gaucho-2027", "potiguar-2027", "brasiliense-2027", "capixaba-2027", "carioca-2027", "cearense-2027", "copa-centro-oeste-2027", "copa-do-nordeste-2027", "copa-norte-2027", "goiano-2027", "maranhense-2027", "mato-grossense-2027", "mineiro-2027", "paraibano-2027", "paranaense-2027", "paraense-2027", "paulista-a1-2027", "pernambucano-2027", "piauiense-2027", "rondoniense-2027", "roraimense-2027", "sergipano-2027", "sul-mato-grossense-2027", "tocantinense-2027"]);
+  assert.deepEqual(options.map(item => item.id), ["amapaense-2027", "amazonense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "brasileirao-serie-c-2027", "brasileirao-serie-d-2027", "acreano-2027", "alagoano-2027", "baiano-2027", "catarinense-2027", "gaucho-2027", "potiguar-2027", "brasiliense-2027", "capixaba-2027", "carioca-2027", "cearense-2027", "copa-centro-oeste-2027", "copa-do-brasil-2027", "copa-do-nordeste-2027", "copa-norte-2027", "goiano-2027", "maranhense-2027", "mato-grossense-2027", "mineiro-2027", "paraibano-2027", "paranaense-2027", "paraense-2027", "paulista-a1-2027", "pernambucano-2027", "piauiense-2027", "rondoniense-2027", "roraimense-2027", "sergipano-2027", "sul-mato-grossense-2027", "tocantinense-2027"]);
+});
+
+test("Copa do Brasil aparece na carreira com seus 128 clubes participantes", () => {
+  const options = getPlayableCompetitionsForCountry("brazil");
+  assert.ok(options.some(item => item.id === "copa-do-brasil-2027"));
+  const clubs = getClubsForCompetition("copa-do-brasil-2027");
+  assert.equal(clubs.length, 128);
+  assert.deepEqual(
+    clubs.map(club => club.id).sort(),
+    copaDoBrasil2027Participants.map(club => club.id).sort()
+  );
+  assert.equal(isValidCareerSelection({
+    continentId: "south-america",
+    countryId: "brazil",
+    competitionId: "copa-do-brasil-2027",
+    clubId: "vasco"
+  }), true);
 });
 
 test("países sem competição implementada não liberam opções de carreira", () => {
