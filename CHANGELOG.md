@@ -1,4 +1,4 @@
-## [0.139.0] — Etapa 55: Campeonato Tocantinense 2027 — Taça Otoniel Andrade
+## [0.140.0] — Etapa 56: Copa do Brasil 2027\n\n### Adicionado\n- Cadastro dos 128 participantes oficiais, distribuídos nas fases de entrada publicadas pela CBF.\n- Integração dos 20 confrontos da primeira fase com mandos e datas da tabela detalhada oficial.\n- Motor das nove fases: jogos únicos nas quatro primeiras fases e na final; ida e volta da quinta fase às semifinais, com agregado e pênaltis.\n- Sorteios e calendário das fases seguintes gerados pelo Manager2027 até a importação das definições oficiais correspondentes.\n- Testes de participantes, confrontos, progressão, desempates, total de 157 partidas e temporadas futuras.\n\n### Processo\n- Versão 0.140.0; cache offline v234; saves preservados.\n\n## [0.139.0] — Etapa 55: Campeonato Tocantinense 2027 — Taça Otoniel Andrade
 
 ### Adicionado
 - Inclusão dos oito participantes confirmados e dos 28 jogos da primeira fase, em turno único e sete rodadas, com datas-base, horários e estádios.
