@@ -4,6 +4,7 @@
 import { competitions as competitionCatalog } from "../data/competitions.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
+import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -108,19 +109,9 @@ export function buildGlobalFixtureSchedule(career, {
         if (!participantsByYear.has(seasonYear)) {
           const baseParticipants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
           const seasonParticipants = { ...(baseParticipants ?? {}) };
-          if (seasonYear > 2027 && competition.id === "supercopa-do-brasil-2027") {
-            const previous = career.globalFootballState?.seasons?.[String(seasonYear - 1)]?.competitions ?? {};
-            const league = previous["brasileirao-serie-a-2027"];
-            const cup = previous["copa-do-brasil-2027"];
-            if (league?.competitionComplete === true && Array.isArray(league.finalRanking) &&
-                cup?.competitionComplete === true && Array.isArray(cup.finalRanking)) {
-              const leagueChampion = league.finalRanking[0];
-              const cupChampion = cup.finalRanking[0];
-              const qualified = leagueChampion === cupChampion ? league.finalRanking[1] : leagueChampion;
-              if (qualified && cupChampion && qualified !== cupChampion) {
-                seasonParticipants.supercopa = [qualified, cupChampion];
-              }
-            }
+          if (competition.id === "supercopa-do-brasil-2027") {
+            const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
+            if (qualified) seasonParticipants.supercopa = qualified;
           }
           participantsByYear.set(seasonYear, seasonParticipants);
         }
