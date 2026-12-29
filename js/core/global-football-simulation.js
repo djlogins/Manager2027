@@ -4,6 +4,7 @@ import { getClubById } from "../data/clubs.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
+import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -194,9 +195,11 @@ export function simulateGlobalFootball(career, {
   const participantsByYear = new Map();
   const getParticipantsForYear = year => {
     if (participantsByYear.has(year) && participantsByYear.get(year)) return participantsByYear.get(year);
-    const participants = getBrazilianSeasonParticipants(previousState, year);
-    if (participants) participantsByYear.set(year, participants);
-    return participants;
+    const base = getBrazilianSeasonParticipants(previousState, year);
+    const supercopa = getSupercopaParticipants(previousState, year);
+    const participants = { ...(base ?? {}), ...(supercopa ? { supercopa } : {}) };
+    if (Object.keys(participants).length) participantsByYear.set(year, participants);
+    return Object.keys(participants).length ? participants : null;
   };
   const scheduleOptions = {
     catalog: competitionCatalog.filter(item => competitionIds.includes(item.id)),
