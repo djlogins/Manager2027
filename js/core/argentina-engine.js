@@ -12,7 +12,9 @@ const PAIRS = [
 ];
 function shifted(value, year) { return String(year) + value.slice(4); }
 function roundRobin(teams) {
-  const rotation = teams.map(team => team.id);
+  const byId = new Map(teams.map(team => [team.id, team]));
+  const pairedOrder = [...PAIRS.map(pair => pair[0]), ...PAIRS.map(pair => pair[1]).reverse()];
+  const rotation = pairedOrder.map(id => byId.get(id).id);
   const rounds = [];
   for (let round = 1; round <= rotation.length - 1; round++) {
     const games = [];
@@ -46,11 +48,11 @@ export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], sav
       status: "scheduled", homeGoals: null, awayGoals: null
     }));
   }
-  rounds.slice(0, 14).forEach((games, index) => addRound(games, APERTURA_DATES[index], index + 1, "apertura", "Apertura"));
-  const pairGames = PAIRS.map(([home, away]) => ({ home, away }));
+  const pairGames = rounds[0];
+  rounds.slice(1, 15).forEach((games, index) => addRound(games, APERTURA_DATES[index], index + 1, "apertura", "Apertura"));
   addRound(pairGames, APERTURA_DATES[14], 15, "apertura", "Apertura");
+  rounds.slice(15, 29).forEach((games, index) => addRound(games, CLAUSURA_DATES[index], index + 16, "clausura", "Clausura"));
   addRound(pairGames.map(game => ({ home: game.away, away: game.home })), CLAUSURA_DATES[14], 30, "clausura", "Clausura");
-  rounds.slice(14).forEach((games, index) => addRound(games, CLAUSURA_DATES[index], index + 16, "clausura", "Clausura"));
   const matchEngine = createMatchEngine(savedResults);
   const resultMap = () => new Map(matchEngine.getResults().map(result => [result.matchId, result]));
   function getFixtures() {
