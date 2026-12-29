@@ -6,6 +6,21 @@ const OFFICIAL_2027 = Object.freeze([
   { id: "palmeiras", name: "Palmeiras" }
 ]);
 
+export function getSupercopaParticipants(globalFootballState, seasonYear) {
+  if (seasonYear === 2027) return OFFICIAL_2027.map(club => ({ ...club }));
+  if (!Number.isInteger(seasonYear) || seasonYear < 2028 || seasonYear > 2100) return null;
+  const previous = globalFootballState?.seasons?.[String(seasonYear - 1)]?.competitions ?? {};
+  const league = previous["brasileirao-serie-a-2027"];
+  const cup = previous["copa-do-brasil-2027"];
+  if (league?.competitionComplete !== true || !Array.isArray(league.finalRanking) ||
+      cup?.competitionComplete !== true || !Array.isArray(cup.finalRanking)) return null;
+  const leagueChampion = league.finalRanking[0];
+  const cupChampion = cup.finalRanking[0];
+  const qualifiedLeagueClub = leagueChampion === cupChampion ? league.finalRanking[1] : leagueChampion;
+  if (!qualifiedLeagueClub || !cupChampion || qualifiedLeagueClub === cupChampion) return null;
+  return [qualifiedLeagueClub, cupChampion];
+}
+
 function normalizeParticipants(value) {
   if (!Array.isArray(value) || value.length !== 2) return null;
   const clubs = value.map(item => typeof item === "string" ? { id: item, name: item } : item);
