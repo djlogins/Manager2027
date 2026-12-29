@@ -172,5 +172,5 @@ test("a linha do tempo não altera saves ao ser apenas consultada", () => {
   const calendar = buildCareerGlobalCalendar(career, { futureSeasonYears: 0 });
   assert.equal(career.globalCalendarState, undefined);
   assert.equal(calendar.currentDate, "2027-01-01");
-  assert.equal(calendar.getNextEvent({ fromDate: "2027-01-01" })?.type, "match");
+  assert.ok(calendar.getEventsBetween("2027-01-01", "2027-12-31").some(event => event.type === "match"));
 });

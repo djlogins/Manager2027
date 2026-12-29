@@ -2,6 +2,8 @@
 import { competitions as competitionCatalog } from "../data/competitions.js";
 import { getClubById } from "../data/clubs.js";
 import { createSeasonEngine } from "./season-engine.js";
+import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
+import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -28,8 +30,35 @@ function yearFromMatchId(matchId, fallback) {
   const match = String(matchId).match(/(?:^|\D)(20\d{2})(?:\D|$)/);
   return match ? Number(match[1]) : fallback;
 }
-function dateForMatch(competitionId, matchId, seasonYear) {
-  return createSeasonEngine(competitionId, [], { seasonYear }).getAvailableMatches().find(match => match.id === matchId) ?? null;
+function dateForMatch(competitionId, matchId, seasonYear, participants = null) {
+  try {
+    return createSeasonEngine(competitionId, [], { seasonYear, participants }).getAvailableMatches().find(match => match.id === matchId) ?? null;
+  } catch {
+    return null;
+  }
+}
+function recordSimulatedMatch(engine, match, simulated) {
+  let recorded = engine.recordMatchResult(match.id, simulated);
+  if (!recorded.ok && recorded.reason === "penalties-required") {
+    let hash = 0;
+    for (const character of String(match.id)) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+    const homePenalties = 4 + (hash % 3);
+    let awayPenalties = 4 + ((hash >>> 3) % 3);
+    if (awayPenalties === homePenalties) awayPenalties = awayPenalties === 6 ? 4 : awayPenalties + 1;
+    recorded = engine.recordMatchResult(match.id, { ...simulated, homePenalties, awayPenalties });
+  }
+  if (!recorded.ok && recorded.reason === "penalties-not-required") {
+    const { homePenalties: _homePenalties, awayPenalties: _awayPenalties, ...withoutPenalties } = simulated;
+    recorded = engine.recordMatchResult(match.id, withoutPenalties);
+  }
+  return recorded;
+}
+function resultsForSeason(results, seasonYear) {
+  return normalizeResults(results).filter(result => {
+    if (Number(result.seasonYear) === seasonYear || String(result.date ?? "").startsWith(String(seasonYear) + "-")) return true;
+    const matchId = String(result.matchId ?? "");
+    return matchId.includes("-" + seasonYear + "-") || matchId.endsWith("-" + seasonYear);
+  });
 }
 function mergeResults(existing, incoming) {
   const byId = new Map(existing.map(item => [item.matchId, item]));
@@ -51,10 +80,141 @@ export function simulateGlobalFootball(career, {
   previousState.version = 2;
   previousState.competitions ??= {};
   previousState.seasons ??= {};
-  const summary = { fromDate, toDate, simulatedMatches: 0, competitions: [], results: [] };
+  previousState.seasonParticipants ??= {};
+  const summary = { fromDate, toDate, simulatedMatches: 0, backfilledMatches: 0, competitions: [], results: [] };
   const firstYear = Number(fromDate.slice(0, 4)), lastYear = Number(toDate.slice(0, 4));
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index);
+
+  // Completa temporadas anteriores ao ano atual quando um save antigo ainda não
+  // contém as fases de acesso/rebaixamento necessárias para montar a nova temporada.
+  for (let historicalYear = 2027; historicalYear < firstYear; historicalYear++) {
+    const participants = getBrazilianSeasonParticipants(previousState, historicalYear);
+    if (participants) previousState.seasonParticipants[String(historicalYear)] ??= clone(participants);
+    for (const competition of competitionCatalog) {
+      const competitionId = competition.id;
+      const snapshot = previousState.seasons[String(historicalYear)]?.competitions?.[competitionId];
+      const national = ["brasileirao-serie-a-2027","brasileirao-serie-b-2027","brasileirao-serie-c-2027","brasileirao-serie-d-2027"].includes(competitionId);
+      const needsNationalRefresh = national && (
+        !Array.isArray(snapshot?.finalRanking) ||
+        (competitionId !== "brasileirao-serie-a-2027" && !Array.isArray(snapshot?.promoted)) ||
+        (competitionId === "brasileirao-serie-d-2027" && !Array.isArray(snapshot?.qualifiedForNextSeason))
+      );
+      if (snapshot?.competitionComplete === true && Array.isArray(snapshot.finalRanking) && !needsNationalRefresh) continue;
+
+      const allStoredHistoricalResults = normalizeResults(previousState.competitions[competitionId]?.results);
+      let historicalResults = resultsForSeason(allStoredHistoricalResults, historicalYear);
+      if (competitionId === career.competitionId) {
+        historicalResults = mergeResults(historicalResults, resultsForSeason(career.matchResults, historicalYear));
+      }
+      if (competitionId === "copa-verde-2027") {
+        historicalResults = mergeResults(
+          mergeResults(historicalResults, resultsForSeason(previousState.competitions["copa-norte-2027"]?.results, historicalYear)),
+          resultsForSeason(previousState.competitions["copa-centro-oeste-2027"]?.results, historicalYear)
+        );
+      }
+      let historicalEngine;
+      try {
+        historicalEngine = createSeasonEngine(competitionId, historicalResults, {
+          seasonYear: historicalYear,
+          participants: getBrazilianSeasonParticipants(previousState, historicalYear)
+        });
+      } catch {
+        continue;
+      }
+      let guard = 0;
+      while (guard++ < 30) {
+        const pending = historicalEngine.getAvailableMatches()
+          .filter(match => match.status !== "played" && validDate(previousState.fixtureSchedule?.[match.id] ?? match.date))
+          .map(match => ({ ...match, date: previousState.fixtureSchedule?.[match.id] ?? match.date }))
+          .sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)));
+        if (!pending.length) break;
+        let recordedAny = false;
+        for (const match of pending) {
+          const homeStrength = strengthValue(getTeamStrength(match.home));
+          const awayStrength = strengthValue(getTeamStrength(match.away));
+          const simulated = simulateMatch({
+            match,
+            homeName: getClubById(match.home)?.name ?? match.home,
+            awayName: getClubById(match.away)?.name ?? match.away,
+            homeStrength, awayStrength,
+            teamStrengths: { home: { clubId: match.home, strength: homeStrength }, away: { clubId: match.away, strength: awayStrength } },
+            homePlayers: getPlayers(match.home) ?? [], awayPlayers: getPlayers(match.away) ?? [],
+            seed: career.id + ":" + competitionId + ":" + match.id + ":history-" + historicalYear
+          });
+          if (!simulated.ok) continue;
+          const recorded = recordSimulatedMatch(historicalEngine, match, simulated);
+          if (!recorded.ok) continue;
+          recordedAny = true;
+          summary.backfilledMatches++;
+        }
+        if (!recordedAny) break;
+      }
+      const historicalFixturesById = new Map(historicalEngine.getAvailableMatches().map(match => [match.id, match]));
+      const historicalResultsById = new Map(historicalResults.map(result => [result.matchId, result]));
+      const allHistoricalResults = historicalEngine.getResults().map(result => {
+        const fixture = historicalFixturesById.get(result.matchId);
+        const priorResult = historicalResultsById.get(result.matchId);
+        return {
+          ...result,
+          competitionId,
+          seasonYear: historicalYear,
+          date: previousState.fixtureSchedule?.[result.matchId] ?? fixture?.date ?? result.date ?? priorResult?.date ?? null,
+          home: fixture?.home ?? result.home ?? priorResult?.home ?? null,
+          away: fixture?.away ?? result.away ?? priorResult?.away ?? null,
+          source: result.source ?? priorResult?.source ?? "global-history"
+        };
+      });
+      previousState.competitions[competitionId] = {
+        ...(previousState.competitions[competitionId] ?? {}),
+        results: mergeResults(allStoredHistoricalResults, allHistoricalResults)
+      };
+      const progress = historicalEngine.getProgress();
+      const promoted = Array.isArray(progress.promoted) ? progress.promoted :
+        competitionId === "brasileirao-serie-b-2027" && progress.competitionComplete
+          ? (progress.finalRanking ?? []).slice(0, 4) : null;
+      previousState.seasons[String(historicalYear)] ??= { seasonYear: historicalYear, competitions: {} };
+      previousState.seasons[String(historicalYear)].competitions[competitionId] = {
+        competitionId,
+        seasonYear: historicalYear,
+        matchesWithResults: allHistoricalResults.length,
+        standings: historicalEngine.getGroups().map(group => ({ groupId: group.id, name: group.name, rows: historicalEngine.getStandings(group.id) })),
+        champion: progress.champion ?? null,
+        relegated: progress.relegated ?? null,
+        promoted,
+        qualifiedForNextSeason: progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null,
+        finalRanking: progress.finalRanking ?? null,
+        competitionComplete: progress.competitionComplete === true,
+        updatedAt: historicalYear + "-12-31"
+      };
+    }
+    const nextParticipants = getBrazilianSeasonParticipants(previousState, historicalYear + 1);
+    if (nextParticipants) previousState.seasonParticipants[String(historicalYear + 1)] ??= clone(nextParticipants);
+  }
   const selectedCompetitionResults = [];
+  const participantsByYear = new Map();
+  const getParticipantsForYear = year => {
+    if (participantsByYear.has(year) && participantsByYear.get(year)) return participantsByYear.get(year);
+    const participants = getBrazilianSeasonParticipants(previousState, year);
+    if (participants) participantsByYear.set(year, participants);
+    return participants;
+  };
+  const scheduleOptions = {
+    catalog: competitionCatalog.filter(item => competitionIds.includes(item.id)),
+    futureSeasonYears: Math.max(0, lastYear - firstYear)
+  };
+  const refreshGlobalSchedule = () => {
+    const schedule = buildGlobalFixtureSchedule({ ...career, currentDate: validDate(career.currentDate) ? career.currentDate : fromDate, globalFootballState: previousState }, scheduleOptions);
+    scheduledMatchById = new Map(schedule.fixtures.map(match => [match.id, match]));
+    previousState.fixtureSchedule = {
+      ...(previousState.fixtureSchedule ?? {}),
+      ...schedule.scheduleByMatchId
+    };
+    previousState.fixtureScheduleConflicts = schedule.conflicts;
+  };
+  let scheduledMatchById = new Map();
+  const refreshedParticipantYears = new Set();
+  const refreshedPhaseMatchIds = new Set();
+  refreshGlobalSchedule();
   for (const competitionId of [...new Set(competitionIds)]) {
     const competition = competitionCatalog.find(item => item.id === competitionId);
     if (!competition) continue;
@@ -74,7 +234,8 @@ export function simulateGlobalFootball(career, {
     if (competitionId === career.competitionId) {
       for (const result of normalizeResults(career.matchResults)) {
         const year = yearFromMatchId(result.matchId, Number(career.currentDate?.slice(0, 4)) || firstYear);
-        const match = dateForMatch(competitionId, result.matchId, year);
+        const participants = getParticipantsForYear(year);
+        const match = scheduledMatchById.get(result.matchId) ?? dateForMatch(competitionId, result.matchId, year, participants);
         metadataById.set(result.matchId, {
           competitionId, seasonYear: year, date: match?.date ?? result.date ?? null,
           home: match?.home ?? result.home ?? null, away: match?.away ?? result.away ?? null,
@@ -85,14 +246,30 @@ export function simulateGlobalFootball(career, {
     }
     for (const seasonYear of years) {
       if (seasonYear < 2027 || seasonYear > 2100) continue;
-      const engine = createSeasonEngine(competitionId, storedResults, { seasonYear });
+      const participants = getParticipantsForYear(seasonYear);
+      if (participants && seasonYear >= 2028 && !refreshedParticipantYears.has(seasonYear)) {
+        refreshGlobalSchedule();
+        refreshedParticipantYears.add(seasonYear);
+      }
+      let engine;
+      try {
+        engine = createSeasonEngine(competitionId, storedResults, { seasonYear, participants });
+      } catch {
+        continue;
+      }
+      if (participants && !previousState.seasonParticipants[String(seasonYear)]) {
+        previousState.seasonParticipants[String(seasonYear)] = clone(participants);
+      }
       const yearStart = `${seasonYear}-01-01`, yearEnd = `${seasonYear}-12-31`;
       const rangeStart = fromDate > yearStart ? fromDate : yearStart;
       const rangeEnd = toDate < yearEnd ? toDate : yearEnd;
       if (rangeStart <= rangeEnd) {
         let cursor = rangeStart;
         while (cursor <= rangeEnd) {
-          const dueMatches = engine.getAvailableMatches().filter(match => match.date === cursor && match.status !== "played")
+          const dueMatches = engine.getAvailableMatches().map(match => {
+            const scheduled = scheduledMatchById.get(match.id);
+            return scheduled ? { ...match, date: scheduled.date, dateSource: scheduled.dateSource } : match;
+          }).filter(match => validDate(match.date) && match.date <= cursor && match.status !== "played")
             .sort((a, b) => String(a.id).localeCompare(String(b.id)));
           for (const match of dueMatches) {
             const dismissed = career.managerJourney?.dismissed === true || career.managerMorale?.dismissed === true;
@@ -108,11 +285,28 @@ export function simulateGlobalFootball(career, {
               seed: career.id + ":" + competitionId + ":" + match.id + ":global-v2"
             });
             if (!simulated.ok) return { ok: false, reason: "global-match-simulation-failed", matchId: match.id };
-            const recorded = engine.recordMatchResult(match.id, simulated);
+            const recorded = recordSimulatedMatch(engine, match, simulated);
             if (!recorded.ok) return { ok: false, reason: recorded.reason ?? "global-match-record-failed", matchId: match.id };
+            const resultWithMetadata = {
+              ...engine.getResults().find(result => result.matchId === match.id),
+              competitionId, seasonYear, date: match.date, home: match.home, away: match.away, source: "global-ai"
+            };
             metadataById.set(match.id, { competitionId, seasonYear, date: match.date, home: match.home, away: match.away, source: "global-ai" });
+            const liveCompetition = previousState.competitions[competitionId] ?? savedCompetition;
+            previousState.competitions[competitionId] = {
+              ...liveCompetition,
+              results: mergeResults(normalizeResults(liveCompetition.results), [resultWithMetadata])
+            };
             summary.simulatedMatches++;
             summary.results.push({ matchId: match.id, competitionId, seasonYear, date: match.date, home: match.home, away: match.away, homeGoals: simulated.homeGoals, awayGoals: simulated.awayGoals });
+            const newlyUnlocked = engine.getAvailableMatches().filter(item =>
+              item.status !== "played" && validDate(item.date) && !scheduledMatchById.has(item.id) &&
+              !refreshedPhaseMatchIds.has(item.id)
+            );
+            if (newlyUnlocked.length) {
+              newlyUnlocked.forEach(item => refreshedPhaseMatchIds.add(item.id));
+              refreshGlobalSchedule();
+            }
           }
           cursor = addDay(cursor);
         }
@@ -127,9 +321,14 @@ export function simulateGlobalFootball(career, {
       const progress = engine.getProgress();
       const standings = engine.getGroups().map(group => ({ groupId: group.id, name: group.name, rows: engine.getStandings(group.id) }));
       previousState.seasons[String(seasonYear)] ??= { seasonYear, competitions: {} };
+      const promoted = Array.isArray(progress.promoted) ? progress.promoted :
+        competitionId === "brasileirao-serie-b-2027" && progress.competitionComplete
+          ? (progress.finalRanking ?? []).slice(0, 4) : null;
+      const qualifiedForNextSeason = progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null;
       previousState.seasons[String(seasonYear)].competitions[competitionId] = {
         competitionId, seasonYear, matchesWithResults: seasonResults.length, standings,
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
+        promoted, qualifiedForNextSeason,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };

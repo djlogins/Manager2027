@@ -9,10 +9,11 @@ import { createClubWorldState, isValidClubWorldState } from "../../core/club-wor
 import { processClubAdministration } from "../../core/club-administration-ai.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { buildCareerGlobalCalendar } from "../../core/global-calendar.js";
-import { getCareerCompetitionFixtures, getCareerCompetitionResults, buildCalendarMonth, getTransferWindowForDate } from "../../core/career-global-agenda.js";
+import { getCareerCompetitionFixtures, getCareerCompetitionResults, buildCalendarMonth, getTransferWindowForDate, getCareerStartDate } from "../../core/career-global-agenda.js";
 import { validateManagerBirthDate, applyManagerRetirement } from "../../core/manager-lifecycle.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
+import { getBrazilianSeasonParticipants } from "../../core/national-season-transition.js";
 import { processGlobalPlayerDevelopment } from "../../core/global-player-development.js";
 import { processGlobalMarket, respondToGlobalMarketOffer } from "../../core/global-market-ai.js";
 import { simulateMatch } from "../../core/match-simulation.js";
@@ -96,7 +97,9 @@ function getCareerSeasonYear(career) {
     Number.isInteger(storedSeason) && storedSeason >= 2027 ? storedSeason : 2027;
 }
 function createCareerSeasonEngine(career) {
-  return createSeasonEngine(career.competitionId, career.matchResults ?? [], { seasonYear: getCareerSeasonYear(career) });
+  const seasonYear = getCareerSeasonYear(career);
+  const participants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
+  return createSeasonEngine(career.competitionId, career.matchResults ?? [], { seasonYear, participants });
 }
 function getCareerSchedule(career) {
   return getCareerCompetitionFixtures(career);
@@ -104,7 +107,8 @@ function getCareerSchedule(career) {
 function createCareerMatchSeasonEngine(career, match) {
   const competitionId = match?.competitionId ?? career?.competitionId;
   const seasonYear = Number(match?.seasonYear ?? String(match?.date ?? career?.currentDate ?? "").slice(0, 4)) || getCareerSeasonYear(career);
-  return createSeasonEngine(competitionId, getCareerCompetitionResults(career, competitionId), { seasonYear });
+  const participants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
+  return createSeasonEngine(competitionId, getCareerCompetitionResults(career, competitionId), { seasonYear, participants });
 }
 function saveCareerMatchResults(career, match, results) {
   const competitionId = match?.competitionId ?? career?.competitionId;
@@ -1140,7 +1144,7 @@ root.addEventListener("submit", event => {
         playerMarketState: createProvisionalPlayerMarketState(playerMarketEngine.exportState(), clubId),
         clubWorldState: createClubWorldState({ clubs: clubCatalog, managerClubId: clubId, hasRoster: id => id === clubId || playerMarketEngine.hasRoster(id), getFinanceProfile: getClubFinanceProfile }),
         clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState(),
-        currentDate: competition.startDate ?? `${competition.season ?? 2027}-01-01`,
+        currentDate: getCareerStartDate(competition, getClubById(clubId)),
         dayHistory: [],
         playerAvailability: {}
       };

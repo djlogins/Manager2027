@@ -26,6 +26,7 @@ test("simula os confrontos de outros clubes no dia e salva os resultados por car
   assert.equal(result.summary.simulatedMatches, 8);
   assert.equal(result.career.globalFootballState.version, 2);
   assert.equal(result.career.globalFootballState.competitions["paulista-a1-2027"].results.length, 8);
+  assert.ok(Object.keys(result.career.globalFootballState.fixtureSchedule ?? {}).length > 0);
   assert.ok(result.career.globalFootballState.competitions["paulista-a1-2027"].results.every(item => item.source === "global-ai"));
   assert.equal(result.career.matchResults.length, 0);
 });
@@ -121,7 +122,7 @@ test("simulação global conecta os campeões regionais e disputa a final da Cop
     } }
   };
   const result = simulateGlobalFootball(career, {
-    fromDate: "2027-06-03", toDate: "2027-06-07", competitionIds: ["copa-verde-2027"],
+    fromDate: "2027-06-03", toDate: "2027-06-13", competitionIds: ["copa-verde-2027"],
     getPlayers: neutralSquads, getTeamStrength: neutralStrength
   });
   assert.equal(result.ok, true);
@@ -176,7 +177,8 @@ test("atravessa a virada do ano, simula a temporada seguinte e arquiva a classif
     getPlayers: neutralSquads, getTeamStrength: neutralStrength
   });
   assert.equal(result.ok, true);
-  assert.equal(result.summary.simulatedMatches, 8);
+  assert.ok(result.summary.simulatedMatches >= 8);
+  assert.equal(result.summary.results.filter(item => item.seasonYear === 2028).length, 8);
   assert.equal(result.career.season, 2028);
   assert.equal(result.career.globalFootballState.version, 2);
   assert.equal(result.career.globalFootballState.seasons["2028"].competitions["paulista-a1-2027"].matchesWithResults, 8);

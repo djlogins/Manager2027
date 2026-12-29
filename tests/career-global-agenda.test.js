@@ -4,7 +4,8 @@ import {
   buildCalendarMonth,
   getCareerCompetitionFixtures,
   getCareerCompetitionResults,
-  getTransferWindowForDate
+  getTransferWindowForDate,
+  getCareerStartDate
 } from "../js/core/career-global-agenda.js";
 
 test("agenda pessoal reúne jogos do clube em várias competições e ordena por data", () => {
@@ -76,6 +77,13 @@ test("janelas globais cobrem janeiro e julho-agosto completos", () => {
   assert.equal(getTransferWindowForDate("2027-07-01").id, "mid-year");
   assert.equal(getTransferWindowForDate("2027-08-31").id, "mid-year");
   assert.equal(getTransferWindowForDate("2027-09-01"), null);
+});
+
+
+test("clubes brasileiros começam em 1º de janeiro e clubes estrangeiros mantêm seu calendário", () => {
+  assert.equal(getCareerStartDate({ season: 2027, countryId: "brazil", startDate: "2027-03-20" }, { id: "vasco", state: "RJ" }), "2027-01-01");
+  assert.equal(getCareerStartDate({ season: 2027, countryId: "brazil", startDate: "2027-03-20" }, { id: "palmeiras", state: "SP" }), "2027-01-01");
+  assert.equal(getCareerStartDate({ season: 2027, countryId: "england", startDate: "2027-08-10" }, { id: "foreign-club", country: "England" }), "2027-08-10");
 });
 
 test("grade mensal começa na segunda-feira e preserva vários compromissos no mesmo dia", () => {

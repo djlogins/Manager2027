@@ -46,8 +46,8 @@ function emptyRow(club) {
 function compareRows(a,b) {
   return b.points-a.points || b.wins-a.wins || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || a.redCards-b.redCards || a.yellowCards-b.yellowCards || a.clubName.localeCompare(b.clubName,"pt-BR");
 }
-function makeTable(clubIds, fixtures, results, headToHead = true) {
-  const rows = new Map(clubIds.map(id => [id,emptyRow(CLUBS.get(id))]));
+function makeTable(clubIds, fixtures, results, headToHead = true, clubsById = CLUBS) {
+  const rows = new Map(clubIds.map(id => [id,emptyRow(clubsById.get(id))]));
   for (const match of fixtures) {
     const result = results.get(match.id);
     if (!result) continue;
@@ -117,16 +117,31 @@ function tieFixtures(phase,tieId,secondLegHome,secondLegAway,dates,seasonYear) {
     date:seasonDate(dates[leg-1],seasonYear),status:"scheduled",homeGoals:null,awayGoals:null,dateSource:"game-generated"
   }));
 }
-export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
+export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[],clubs=brasileiraoSerieD2027Clubs}={}) {
   if(!Number.isInteger(seasonYear)||seasonYear<2027||seasonYear>2100)throw new RangeError("Temporada inválida.");
+  if(!Array.isArray(clubs)||clubs.length!==96||clubs.some(club=>!club?.id||!club?.name)||new Set(clubs.map(club=>club.id)).size!==96)throw new TypeError("A Série D exige exatamente 96 clubes válidos.");
+  const seasonClubs=clubs.map(club=>({...club}));
+  const clubsById=new Map(seasonClubs.map(club=>[club.id,club]));
+  const allIds=seasonClubs.map(club=>club.id);
+  const buildDynamicGroups=()=>{
+    const sorted=[...seasonClubs].sort((a,b)=>String(a.state??"").localeCompare(String(b.state??""))||a.id.localeCompare(b.id));
+    const buckets=Array.from({length:16},()=>[]);
+    for(let offset=0;offset<sorted.length;offset+=16){
+      const row=sorted.slice(offset,offset+16);
+      if((offset/16)%2===1)row.reverse();
+      row.forEach((club,index)=>buckets[index].push(club.id));
+    }
+    return buckets;
+  };
+  const seasonGroupIds=seasonYear===2027&&seasonClubs.every(club=>CLUBS.has(club.id))?GROUP_IDS:buildDynamicGroups();
   const matchEngine=createMatchEngine(savedResults);
   const resultsById=()=>new Map(matchEngine.getResults().map(result=>[result.matchId,result]));
-  const groups=()=>GROUP_IDS.map((clubIds,index)=>({id:GROUP_NAMES[index],name:"Grupo "+GROUP_NAMES[index],clubIds:[...clubIds]}));
+  const groups=()=>seasonGroupIds.map((clubIds,index)=>({id:GROUP_NAMES[index],name:"Grupo "+GROUP_NAMES[index],clubIds:[...clubIds]}));
   const firstFixtures=()=>groups().flatMap(group=>roundRobinSix(group.id,group.clubIds,seasonYear));
   const firstComplete=()=>{const r=resultsById();return firstFixtures().every(match=>r.has(match.id));};
-  const firstStandings=groupId=>{const group=groups().find(item=>item.id===groupId);return group?makeTable(group.clubIds,firstFixtures().filter(match=>match.group===groupId),resultsById()):[];};
+  const firstStandings=groupId=>{const group=groups().find(item=>item.id===groupId);return group?makeTable(group.clubIds,firstFixtures().filter(match=>match.group===groupId),resultsById(),true,clubsById):[];};
   const campaignRanking=(ids,fixtures)=>{
-    const ranked=makeTable(ALL_IDS,fixtures,resultsById(),false);
+    const ranked=makeTable(allIds,fixtures,resultsById(),false,clubsById);
     const byId=new Map(ranked.map(row=>[row.clubId,row]));
     return ids.map(id=>byId.get(id)).filter(Boolean).sort(compareRows);
   };
@@ -240,7 +255,8 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
   const getProgress=()=>{
     const r=resultsById(),first=firstFixtures(),f2=phase2(),f3=phase3(),f4=phase4(),qf=quarterfinals(),parallel=parallelPhases(),final=finalPhase();
     const firstDone=first.every(match=>r.has(match.id)),secondDone=phaseComplete(f2,r),thirdDone=phaseComplete(f3,r),fourthDone=phaseComplete(f4,r),qfDone=phaseComplete(qf,r);
-    const qualifiedFor2028D=secondDone?[...new Set(f3.flatMap(match=>[match.home,match.away]))]:[];
+    const qualifiedForNextSeason=secondDone?[...new Set(f3.flatMap(match=>[match.home,match.away]))]:[];
+    const qualifiedFor2028D=seasonYear===2027?qualifiedForNextSeason:[];
     const playoffDone=phaseComplete(parallel.playoff,r),semiDone=phaseComplete(parallel.semifinal,r),finalDone=phaseComplete(final,r);
     const qfWinners=qfDone?["E01","E02","E03","E04"].map(id=>tieOutcome(id,qf,r).winner):[];
     const directPromoted=qfWinners;
@@ -257,7 +273,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
       const qfLosers=["E01","E02","E03","E04"].map(id=>tieOutcome(id,qf,r).loser);
       const semiLosers=["F01","F02"].map(id=>tieOutcome(id,parallel.semifinal,r).loser);
       const allPlayed=getFixtures().filter(match=>match.phase!=="final");
-      const allRanked=makeTable(ALL_IDS,allPlayed,r,false),byId=new Map(allRanked.map(row=>[row.clubId,row]));
+      const allRanked=makeTable(allIds,allPlayed,r,false,clubsById),byId=new Map(allRanked.map(row=>[row.clubId,row]));
       const ordered=ids=>ids.sort((a,b)=>compareRows(byId.get(a),byId.get(b)));
       const r16Losers=ordered([...new Set(f4.map(match=>match.tieId))].map(id=>tieOutcome(id,f4,r).loser));
       const thirdLosers=ordered([...new Set(f3.map(match=>match.tieId))].map(id=>tieOutcome(id,f3,r).loser));
@@ -269,7 +285,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
       phases:[
         {id:"first",name:"1ª fase — 16 grupos de seis",state:state(first,firstDone),matches:matches("first"),groups:groups().map(group=>({...group,standings:firstStandings(group.id)})),qualified:firstDone?groups().flatMap(group=>firstStandings(group.id).slice(0,4).map(row=>row.clubId)):[]},
         {id:"second",name:"2ª fase — 64 clubes",state:state(f2,secondDone),matches:matches("second")},
-        {id:"third",name:"3ª fase — 32 clubes",state:state(f3,thirdDone),matches:matches("third"),qualifiedFor2028D},
+        {id:"third",name:"3ª fase — 32 clubes",state:state(f3,thirdDone),matches:matches("third"),qualifiedForNextSeason,qualifiedFor2028D},
         {id:"fourth",name:"4ª fase — oitavas de final",state:state(f4,fourthDone),matches:matches("fourth")},
         {id:"quarterfinal",name:"5ª fase — quartas de final",state:state(qf,qfDone),matches:matches("quarterfinal"),directPromoted},
         {id:"playoff",name:"Playoffs de acesso",state:state(parallel.playoff,playoffDone),matches:matches("playoff"),promoted:playoffWinners},
@@ -277,7 +293,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
         {id:"final",name:"7ª fase — final",state:state(final,finalDone),matches:matches("final"),champion,runnerUp}
       ],
       firstPhaseComplete:firstDone,secondPhaseComplete:secondDone,thirdPhaseComplete:thirdDone,
-      qualifiedFor2028D,promoted,finalists,champion,runnerUp,finalRanking,
+      qualifiedFor2028D,qualifiedForNextSeason,promoted,finalists,champion,runnerUp,finalRanking,
       competitionComplete:finalDone,matchesPlayed:r.size,totalMatches:610,
       note:"Formato projetado a partir do REC Série D 2026; confirmar o REC 2027 quando publicado."
     };
@@ -300,7 +316,7 @@ export function createSerieDSeasonEngine({seasonYear=2027,savedResults=[]}={}) {
     getGroups:()=>groups(),getStandings:groupId=>groupId?firstStandings(groupId):groups().flatMap(group=>firstStandings(group.id)),
     getTopScorers,getStatistics,
     getRules:()=>({participants:96,groups:16,clubsPerGroup:6,firstPhaseRounds:10,firstPhaseMatches:480,qualifiers:64,knockoutPhases:7,playoffPlaces:2,semifinalPlaces:4,promotionPlaces:6,totalMatches:610}),
-    getNationalPlaces:()=>({status:"cbf-2027-calendar-announced",competitionId:COMPETITION_ID,qualifiedFor2028D:getProgress().qualifiedFor2028D,promotedToSerieC:getProgress().promoted,championForCopaDoBrasilThirdPhase:getProgress().champion}),
+    getNationalPlaces:()=>{const progress=getProgress();return {status:"registered-season-rules",competitionId:COMPETITION_ID,qualifiedForNextSeason:progress.qualifiedForNextSeason,...(seasonYear===2027?{qualifiedFor2028D:progress.qualifiedFor2028D}:{}),promotedToSerieC:progress.promoted,championForCopaDoBrasilThirdPhase:progress.champion};},
     getCoverage:()=>"96 clubes; 16 grupos de seis; 480 jogos na primeira fase; mata-mata em ida e volta; quatro acessos diretos pelas semifinais e duas vagas via playoffs."
   });
 }

@@ -1,6 +1,7 @@
 // Utilitários da agenda pessoal em uma carreira com várias competições.
 import { competitions as competitionCatalog } from "../data/competitions.js";
 import { createSeasonEngine } from "./season-engine.js";
+import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 
 function mergeMatchResults(...collections) {
   const byId = new Map();
@@ -30,41 +31,15 @@ export function getCareerCompetitionFixtures(career, {
   futureSeasonYears = 1
 } = {}) {
   if (!career?.clubId || !/^\d{4}-\d{2}-\d{2}$/.test(career.currentDate ?? "")) return [];
-  const currentYear = Number(career.currentDate.slice(0, 4));
-  const lastYear = Math.min(2100, currentYear + Math.max(0, Number(futureSeasonYears) || 0));
-  const fixtures = new Map();
-  for (const competition of Array.isArray(catalog) ? catalog : []) {
-    if (!competition?.id) continue;
-    for (let seasonYear = currentYear; seasonYear <= lastYear; seasonYear++) {
-      let engine;
-      try {
-        engine = seasonEngineFactory(
-          competition.id,
-          getCareerCompetitionResults(career, competition.id),
-          { seasonYear }
-        );
-      } catch {
-        continue;
-      }
-      for (const match of engine?.getAvailableMatches?.() ?? []) {
-        if (!match || (match.home !== career.clubId && match.away !== career.clubId)) continue;
-        const enriched = {
-          ...match,
-          competitionId: competition.id,
-          competitionName: competition.name ?? competition.shortName ?? competition.id,
-          competitionShortName: competition.shortName ?? competition.name ?? competition.id,
-          seasonYear
-        };
-        const previous = fixtures.get(match.id);
-        fixtures.set(match.id, previous ? { ...previous, ...enriched } : enriched);
-      }
-    }
-  }
-  return [...fixtures.values()].sort((a, b) =>
-    String(a.date ?? "").localeCompare(String(b.date ?? "")) ||
-    String(a.competitionName).localeCompare(String(b.competitionName), "pt-BR") ||
-    String(a.id).localeCompare(String(b.id))
-  );
+  const schedule = buildGlobalFixtureSchedule(career, { catalog, seasonEngineFactory, futureSeasonYears });
+  const names = new Map((Array.isArray(catalog) ? catalog : []).map(item => [item.id, item]));
+  return schedule.fixtures
+    .filter(match => match.home === career.clubId || match.away === career.clubId)
+    .map(match => ({
+      ...match,
+      competitionName: names.get(match.competitionId)?.name ?? match.competitionName ?? match.competitionId,
+      competitionShortName: names.get(match.competitionId)?.shortName ?? names.get(match.competitionId)?.name ?? match.competitionId
+    }));
 }
 
 export function getTransferWindowForDate(value) {
@@ -78,6 +53,16 @@ export function getTransferWindowForDate(value) {
     return { id: "mid-year", label: "Janela do meio do ano", startDate: value.slice(0, 4) + "-07-01", endDate: value.slice(0, 4) + "-08-31" };
   }
   return null;
+}
+
+export function getCareerStartDate(competition, club = null) {
+  const season = Number(competition?.season) || Number(String(competition?.startDate ?? "").slice(0, 4)) || 2027;
+  const brazilianStates = new Set(["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"]);
+  const state = String(club?.state ?? "").toUpperCase();
+  const isBrazilianClub = club?.countryId === "brazil" || club?.country === "Brazil" ||
+    brazilianStates.has(state) || competition?.countryId === "brazil";
+  if (isBrazilianClub) return String(season) + "-01-01";
+  return competition?.startDate ?? String(season) + "-01-01";
 }
 
 export function buildCalendarMonth(year, month, events = [], { transferWindow = true } = {}) {

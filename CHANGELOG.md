@@ -1,3 +1,28 @@
+## [0.142.0] — Etapa 57: Continuidade global e divisões nacionais
+
+### Adicionado
+- Transição automática dos participantes das Séries A, B, C e D com base nos resultados concluídos da temporada anterior.
+- Série B com dois acessos diretos, dois acessos definidos em playoffs entre 3º–6º e quatro rebaixamentos.
+- Série C a partir de 2028 com 28 clubes, dois grupos de 14, quatro acessos e seis rebaixamentos.
+- Série D mantém 96 participantes e seis acessos; os grupos são reconstruídos para os clubes classificados em cada temporada.
+- Vagas estaduais da Série D usam os critérios cadastrados; vagas restantes são preenchidas por classificação interna, sem duplicar clubes das divisões nacionais.
+- Participantes calculados são gravados na carreira e não mudam retroativamente.
+
+### Processo
+- Versão 0.142.0; cache offline v236; regras futuras continuam sem alteração automática.
+
+## [0.141.0] — Etapa 57: Calendário global e início da carreira
+
+### Adicionado
+- Início das carreiras de clubes brasileiros em 1º de janeiro, com janela de transferências disponível desde o primeiro dia; clubes estrangeiros mantêm a data de início cadastrada.
+- Calendário global que concilia jogos de todas as competições, preserva datas oficiais e partidas já disputadas e evita conflitos de datas para cada clube.
+- Intervalo mínimo de três dias entre datas de partidas (dois dias completos de descanso), com preferência por quatro dias quando a agenda permitir naturalmente.
+- Preferência por meio de semana para Copa do Brasil e competições internacionais; finais geradas priorizam fins de semana.
+- Datas consolidadas compartilhadas entre agenda, calendário global e simulação mundial, com persistência por carreira.
+
+### Processo
+- Versão 0.141.0; cache offline v235; saves existentes preservados.
+
 ## [0.140.0] — Etapa 56: Copa do Brasil 2027\n\n### Adicionado\n- Cadastro dos 128 participantes oficiais, distribuídos nas fases de entrada publicadas pela CBF.\n- Integração dos 20 confrontos da primeira fase com mandos e datas da tabela detalhada oficial.\n- Motor das nove fases: jogos únicos nas quatro primeiras fases e na final; ida e volta da quinta fase às semifinais, com agregado e pênaltis.\n- Sorteios e calendário das fases seguintes gerados pelo Manager2027 até a importação das definições oficiais correspondentes.\n- Testes de participantes, confrontos, progressão, desempates, total de 157 partidas e temporadas futuras.\n\n### Processo\n- Versão 0.140.0; cache offline v234; saves preservados.\n\n## [0.139.0] — Etapa 55: Campeonato Tocantinense 2027 — Taça Otoniel Andrade
 
 ### Adicionado
