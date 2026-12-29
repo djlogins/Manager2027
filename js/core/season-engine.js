@@ -41,6 +41,7 @@ import { createCopaDoNordesteSeasonEngine } from "./copa-do-nordeste-engine.js";
 import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
 import { createCopaVerdeSeasonEngine } from "./copa-verde-engine.js";
 import { createCopaDoBrasilSeasonEngine } from "./copa-do-brasil-engine.js";
+import { createSupercopaSeasonEngine } from "./supercopa-do-brasil-engine.js";
 import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
@@ -86,6 +87,17 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   const nationalIds = ["brasileirao-serie-a-2027","brasileirao-serie-b-2027","brasileirao-serie-c-2027","brasileirao-serie-d-2027"];
   if (seasonYear >= 2028 && nationalIds.includes(competitionId) && !participants) throw new Error("Participantes da temporada nacional ainda não foram definidos pelos resultados do ano anterior.");
+  if (competitionId === "supercopa-do-brasil-2027") {
+    const cup = createSupercopaSeasonEngine({ seasonYear, savedResults, participants: participants?.supercopa });
+    return Object.freeze({
+      getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
+      getProgress: cup.getProgress, getGroups: cup.getGroups,
+      getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics, getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
+    });
+  }
   if (competitionId === "copa-do-brasil-2027") {
     const cup = createCopaDoBrasilSeasonEngine({ seasonYear, savedResults });
     return Object.freeze({
