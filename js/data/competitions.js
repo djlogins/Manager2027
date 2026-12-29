@@ -466,6 +466,23 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela detalhada oficial preservada nas nove rodadas, com datas, horários locais de Mato Grosso do Sul, mandos e estádios. Mata-mata segue as datas-base publicadas; horários e estádios não divulgados permanecem em aberto.",
     officialSource: "FFMS — Conselho Técnico e tabela detalhada do Campeonato Sul-Mato-Grossense Série A 2027, divulgada em 09 e 10/11/2026; ge, 10/11/2026."
   }
+  ,
+  {
+    id: "liga-profesional-argentina-2027",
+    name: "Liga Profesional Argentina", shortName: "Liga Argentina",
+    season: 2027, country: "Argentina", federation: "AFA", tier: "Primera División", participantCount: 30,
+    startDate: "2027-01-15", endDate: "2027-12-19",
+    format: {
+      firstPhase: "Temporada com dois torneios independentes: Apertura e Clausura. Em cada torneio, 30 clubes em tabela única, 15 rodadas; cada clube enfrenta os demais e repete seu clássico/emparelhamento com mando invertido.",
+      apertura: "Apertura: 15 rodadas; os 16 primeiros avançam às oitavas de final.",
+      clausura: "Clausura: 15 rodadas; os 16 primeiros avançam às oitavas de final.",
+      knockout: "Oitavas, quartas, semifinais e final em partida única, conforme regulamento de cada torneio.",
+      annualTable: "Tabela anual acumulada com os pontos das fases regulares do Apertura e Clausura; utilizada para classificação continental e demais critérios previstos pela AFA."
+    },
+    rulesStatus: "2027-structure-announced; participant-list-and-detailed-fixtures-subject-to-official-confirmation",
+    calendarPolicy: "O calendário-base é organizado pelo Manager2027 em duas fases de 15 rodadas. Datas, mandos, clássicos e participantes devem ser atualizados conforme fixture e lista definitiva publicados pela AFA; não tratar datas geradas como tabela oficial.",
+    officialSource: "AFA / Liga Profesional — estrutura da temporada 2027; fixture detalhado e lista definitiva de participantes sujeitos à confirmação."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
