@@ -175,9 +175,9 @@ export function createCopaDoBrasilSeasonEngine({ seasonYear = 2027, savedResults
   const getAvailableMatches = () => {\n    buildProgress();\n    return [...generated.values()].flat().map(match => ({
     ...match,
     ...(getResultMap().has(match.id) ? { ...getResultMap().get(match.id), status: "played" } : {})
-  }));
-
-  function recordMatchResult(matchId, input) {
+    }));
+  };
+function recordMatchResult(matchId, input) {
     const available = getAvailableMatches();
     const match = available.find(item => item.id === matchId);
     if (!match) return { ok: false, reason: "match-not-available" };
