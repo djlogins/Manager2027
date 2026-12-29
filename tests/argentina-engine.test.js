@@ -81,3 +81,32 @@ test("a Liga Argentina está integrada ao motor geral de temporadas", () => {
   assert.equal(engine.getGroups()[0].id, "geral");
   assert.equal(engine.getProgress().phases.length, 2);
 });
+
+
+test("Apertura libera oitavas após as 15 rodadas e avança com pênaltis", () => {
+  const engine = createArgentineSeasonEngine({ teams });
+  const regular = engine.getFixtures().filter(match => match.phase === "apertura");
+  for (const match of regular) {
+    assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  }
+  let available = engine.getAvailableMatches();
+  const roundOf16 = available.filter(match => match.phase === "oitavas" && match.phaseGroup === "apertura");
+  assert.equal(roundOf16.length, 8);
+  assert.equal(roundOf16.every(match => match.allowPenalties), true);
+  for (const match of roundOf16) {
+    assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 1, homePenalties: 5, awayPenalties: 4 }).ok, true);
+  }
+  available = engine.getAvailableMatches();
+  const quarterfinals = available.filter(match => match.phase === "quartas" && match.phaseGroup === "apertura");
+  assert.equal(quarterfinals.length, 4);
+  assert.equal(quarterfinals.every(match => match.homeAdvantage === true), true);
+  assert.equal(available.some(match => match.phase === "semifinal" && match.phaseGroup === "apertura"), false);
+});
+
+test("regras argentinas não incluem rebaixamento nem segunda divisão", () => {
+  const engine = createArgentineSeasonEngine({ teams });
+  const rules = engine.getRules();
+  assert.equal(rules.relegation, false);
+  assert.equal(rules.secondDivision, false);
+  assert.equal(engine.getProgress().totalMatches, 480);
+});
