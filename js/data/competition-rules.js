@@ -65,6 +65,16 @@ export const competitionRules = Object.freeze({
     },
     var: { knockoutPhases: "FAF-funded", firstPhase: "club-request-and-cost" }
   },
+  "tocantinense-2027": {
+    source: "FTF — Regulamento e tabela do Campeonato Tocantinense 2027, divulgados em 13/11/2026",
+    firstPhase: { type: "single-round-robin", clubs: 8, rounds: 7, matches: 28, matchesPerClub: 7, qualifiers: 4, relegated: 2 },
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","draw"],
+    semiFinal: { type: "two-legs", pairings: ["1º x 4º","2º x 3º"], matches: 4, higherCampaignReturnLegHome: true, tiebreakers: ["points","goalDifference","penalties"] },
+    final: { type: "two-legs", matches: 2, higherCampaignReturnLegHome: true, tiebreakers: ["points","goalDifference","penalties"] },
+    relegation: { places: 2, criteria: "7º e 8º colocados na primeira fase", destination: "tocantinense-segunda-divisao-2028" },
+    nationalQualification: { copaDoBrasil: { places: 3, ranking: ["champion","runnerUp","thirdPlace"], season: 2028 }, serieD: { places: 2, ranking: ["champion","runnerUp"], season: 2028 }, copaVerde: { status: "pending-cbf-confirmation", season: 2028 } },
+    calendar: { startDate: "2027-01-16", endDate: "2027-03-20", firstPhaseDates: ["2027-01-16","2027-01-23","2027-01-30","2027-02-06","2027-02-09","2027-02-13","2027-02-20"], semiFinalDates: ["2027-02-27","2027-03-06"], finalDates: ["2027-03-13","2027-03-20"], knockoutDatesEstimated: true }
+  },
   "sergipano-2027": {
     source: "FSF — Regulamento Específico do Campeonato Sergipano Série A1 2027 e tabela revisada em 21/12/2026",
     firstPhase: { type: "cross-group-double-round-robin", groups: 2, clubsPerGroup: 5, rounds: 10, matches: 50, matchesPerClub: 10, directQualifiers: 2, playoffQualifiers: 4 },

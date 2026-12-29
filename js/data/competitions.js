@@ -363,6 +363,21 @@ export const competitions = Object.freeze([
     officialSource: "FNF — Regulamento Específico Campeonato Potiguar Arena das Dunas 13 Anos 2027; tabela detalhada publicada em 21/12/2026."
   },
   {
+    id: "tocantinense-2027", name: "Campeonato Tocantinense — Taça Otoniel Andrade", shortName: "Tocantinense",
+    season: 2027, federation: "FTF", tier: "1ª Divisão", participantCount: 8,
+    startDate: "2027-01-16", endDate: "2027-03-20",
+    format: {
+      firstPhase: "Grupo único em turno único: oito clubes, sete rodadas e 28 partidas.",
+      semiFinals: "Os quatro primeiros avançam: 1º x 4º e 2º x 3º, em ida e volta.",
+      final: "Decisão em ida e volta; melhor campanha decide a segunda partida em casa.",
+      relegation: "Os dois últimos colocados da primeira fase são rebaixados para a Segunda Divisão.",
+      nationalQualification: "Campeão e vice garantem vagas na Copa do Brasil e Série D de 2028; terceiro colocado também garante vaga na Copa do Brasil. Vagas na Copa Verde dependem de confirmação da CBF."
+    },
+    rulesStatus: "official-regulation-and-first-phase-fixtures-published-2026-11-13",
+    calendarPolicy: "Tabela da primeira fase divulgada pela FTF: sete rodadas de 16/01 a 20/02, horários e estádios conforme agenda publicada. Datas do mata-mata são janelas estimadas pelo Manager2027 até detalhamento oficial.",
+    officialSource: "FTF — Regulamento e tabela do Campeonato Tocantinense 2027; ge, 13/11/2026 e atualizações de dezembro de 2026."
+  },
+  {
     id: "sergipano-2027", name: "Campeonato Sergipano Série A1", shortName: "Sergipano",
     season: 2027, federation: "FSF", tier: "Série A1", participantCount: 10,
     startDate: "2027-01-09", endDate: "2027-03-20",

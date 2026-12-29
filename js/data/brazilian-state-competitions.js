@@ -27,7 +27,7 @@ export const brazilianStateChampionships = Object.freeze([
   Object.freeze({ id: "catarinense-2027", name: "Campeonato Catarinense Série A 2027", state: "SC", federation: "FCF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "paulista-a1-2027", name: "Paulistão A1 2027", state: "SP", federation: "FPF", season: 2027, tier: "first-division", status: "available" }),
   Object.freeze({ id: "sergipano-2027", name: "Sergipano 2027", state: "SE", federation: "FSF", season: 2027, tier: "first-division", status: "available" }),
-  Object.freeze({ id: "tocantinense-2027", name: "Tocantinense 2027", state: "TO", federation: "FTF", season: 2027, tier: "first-division", status: "planned" })
+  Object.freeze({ id: "tocantinense-2027", name: "Tocantinense 2027 — Taça Otoniel Andrade", state: "TO", federation: "FTF", season: 2027, tier: "first-division", status: "available" })
 ]);
 
 
@@ -362,4 +362,17 @@ export const sulMatoGrossense2027Clubs = Object.freeze([
   { id: "naviraiense", name: "Naviraiense", state: "MS", city: "Naviraí" },
   { id: "operario-ms", name: "Operário-MS", state: "MS", city: "Campo Grande" },
   { id: "pantanal-ms", name: "Pantanal", state: "MS", city: "Campo Grande" }
+]);
+
+
+// Participantes oficiais do Campeonato Tocantinense 2027 — Taça Otoniel Andrade, conforme a FTF.
+export const tocantinense2027Clubs = Object.freeze([
+  { id: "araguaina-to", name: "Araguaína", state: "TO", city: "Araguaína" },
+  { id: "batalhao-to", name: "Batalhão", state: "TO", city: "Palmas" },
+  { id: "bela-vista-to", name: "Bela Vista", state: "TO", city: "Angico" },
+  { id: "capital-to", name: "Capital FC", state: "TO", city: "Palmas" },
+  { id: "guarai-to", name: "Guaraí", state: "TO", city: "Guaraí" },
+  { id: "gurupi", name: "Gurupi", state: "TO", city: "Gurupi" },
+  { id: "tocantinopolis", name: "Tocantinópolis", state: "TO", city: "Tocantinópolis" },
+  { id: "uniao-to", name: "União-TO", state: "TO", city: "Araguaína", alternateName: "União Atlético" }
 ]);
