@@ -1,6 +1,19 @@
 // Estrutura das competições baseada nos regulamentos oficiais publicados.
 // O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
+  {
+    id: "copa-do-brasil-2027", name: "Copa do Brasil", shortName: "Copa do Brasil",
+    season: 2027, country: "Brasil", federation: "CBF", tier: "Copa nacional",
+    status: "available", participantCount: 128, startDate: "2027-01-05", endDate: "2027-12-05",
+    format: {
+      firstPhase: "128 clubes distribuídos em nove fases; 40 começam na primeira fase, 60 na segunda, oito na terceira e 20 na quinta.",
+      singleMatches: "1ª, 2ª, 3ª, 4ª fases e final em jogo único.",
+      twoLegs: "5ª fase, oitavas, quartas e semifinal em ida e volta."
+    },
+    rulesStatus: "official-2027-participants-and-first-round-fixtures; later-round-draws-and-detailed-dates-generated-pending-import",
+    calendarPolicy: "Primeira fase com confrontos, mandos e datas da tabela detalhada da CBF. Demais confrontos e datas são gerados pelo Manager2027 até importação dos sorteios e tabela oficiais.",
+    officialSource: "CBF — REC, relação de participantes e tabela detalhada da Copa do Brasil 2027"
+  },
   { id: "brasileirao-serie-d-2027", name: "Campeonato Brasileiro Série D", season: 2027, country: "Brasil", federation: "CBF", status: "available", participantCount: 96, promotionPlaces: 6, relegationPlaces: 0, startDate: "2027-04-04", endDate: "2027-09-12", phases: ["1ª fase: 16 grupos de 6", "2ª fase: 64 clubes", "3ª fase: 32 clubes", "4ª fase: oitavas de final", "5ª fase: quartas de final", "playoffs de acesso", "6ª fase: semifinais", "7ª fase: final"], rulesStatus: "playable-2026-format-reference; 2027-rec-pending" },
   {
     id: "brasileirao-serie-c-2027", name: "Campeonato Brasileiro Série C", shortName: "Brasileirão Série C",
