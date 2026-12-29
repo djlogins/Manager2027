@@ -10,11 +10,22 @@ function shiftDateYear(value, seasonYear) {
   return String(seasonYear) + value.slice(4);
 }
 function dateForRound(round, startDate, calendar, seasonYear) {
+  if (Array.isArray(calendar.roundDates) && calendar.roundDates[round - 1]) {
+    return shiftDateYear(calendar.roundDates[round - 1], seasonYear);
+  }
   if (round === 19 && calendar.round19Date) return shiftDateYear(calendar.round19Date, seasonYear);
   if (round >= 20 && calendar.returnDate) {
     const resumed = new Date(shiftDateYear(calendar.returnDate, seasonYear) + "T12:00:00Z");
     resumed.setUTCDate(resumed.getUTCDate() + (round - 20) * 7);
     return resumed.toISOString().slice(0, 10);
+  }
+  if (Array.isArray(calendar.roundIntervals) && calendar.roundIntervals.length >= round - 1) {
+    const date = new Date(startDate + "T12:00:00Z");
+    for (let index = 0; index < round - 1; index++) {
+      const interval = Number(calendar.roundIntervals[index]);
+      date.setUTCDate(date.getUTCDate() + (Number.isInteger(interval) && interval > 0 ? interval : 7));
+    }
+    return date.toISOString().slice(0, 10);
   }
   const date = new Date(startDate + "T12:00:00Z");
   date.setUTCDate(date.getUTCDate() + (round - 1) * 7);

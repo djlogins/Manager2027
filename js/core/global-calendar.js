@@ -3,6 +3,7 @@
 import { competitions as competitionCatalog } from "../data/competitions.js";
 import { fifaCompetitionCatalog } from "../data/fifa-competitions.js";
 import { createSeasonEngine } from "./season-engine.js";
+import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 
 const EVENT_TYPES = new Set(["match", "competition-window", "international-break", "draw", "registration", "deadline", "ceremony"]);
 const EVENT_STATUSES = new Set(["scheduled", "in-progress", "completed", "cancelled"]);
@@ -217,76 +218,59 @@ export function buildCareerGlobalCalendar(career, {
   if (!career || typeof career.id !== "string" || !career.id || !isValidCalendarDate(career.currentDate)) {
     throw new TypeError("Não foi possível montar o calendário global desta carreira.");
   }
-  const currentYear = Number(career.currentDate.slice(0, 4));
-  const firstSupportedYear = Math.max(2027, currentYear);
-  const lastYear = Math.min(2100, firstSupportedYear + Math.max(0, Number(futureSeasonYears) || 0));
+  const schedule = buildGlobalFixtureSchedule(career, { catalog, seasonEngineFactory, futureSeasonYears });
+  const competitionsById = new Map((Array.isArray(catalog) ? catalog : []).map(item => [item.id, item]));
+  const bySeason = new Map();
+  for (const match of schedule.fixtures) {
+    const key = match.competitionId + ":" + match.seasonYear;
+    const group = bySeason.get(key) ?? [];
+    group.push(match);
+    bySeason.set(key, group);
+  }
   const seasons = [];
   const events = [];
-
-  for (const competition of Array.isArray(catalog) ? catalog : []) {
-    for (let seasonYear = firstSupportedYear; seasonYear <= lastYear; seasonYear++) {
-      const saved = career.globalFootballState?.competitions?.[competition.id]?.results ?? [];
-      const selected = career.competitionId === competition.id ? career.matchResults ?? [] : [];
-      const regionalResults = competition.id === "copa-verde-2027" ? [
-        career.globalFootballState?.competitions?.["copa-norte-2027"]?.results ?? [],
-        career.globalFootballState?.competitions?.["copa-centro-oeste-2027"]?.results ?? []
-      ] : [];
-      const results = mergeResults(saved, selected, ...regionalResults);
-      let engine;
-      try {
-        engine = seasonEngineFactory(competition.id, results, { seasonYear });
-      } catch {
-        continue;
-      }
-      const matches = engine?.getAvailableMatches?.() ?? [];
-      const datedMatches = matches.filter(match => match && isValidCalendarDate(match.date));
-      if (!datedMatches.length) continue;
-      const dates = datedMatches.map(match => match.date).sort();
-      const seasonId = competition.id + ":" + seasonYear;
-      seasons.push({
-        id: seasonId,
-        competitionId: competition.id,
-        competitionName: competition.name,
-        seasonLabel: String(seasonYear),
-        calendarType: "calendar-year",
-        startDate: dates[0],
-        endDate: dates[dates.length - 1],
-        status: "scheduled",
-        dateRangeSource: "fixture-range"
+  for (const [seasonId, matches] of bySeason) {
+    const competition = competitionsById.get(matches[0]?.competitionId);
+    const dates = matches.map(match => match.date).filter(isValidCalendarDate).sort();
+    if (!dates.length) continue;
+    seasons.push({
+      id: seasonId,
+      competitionId: matches[0].competitionId,
+      competitionName: competition?.name ?? matches[0].competitionName,
+      seasonLabel: String(matches[0].seasonYear),
+      calendarType: "calendar-year",
+      startDate: dates[0],
+      endDate: dates[dates.length - 1],
+      status: "scheduled",
+      dateRangeSource: "global-fixture-scheduler"
+    });
+    for (const match of matches) {
+      events.push({
+        id: match.id,
+        type: "match",
+        title: competition?.shortName ?? competition?.name ?? match.competitionName,
+        competitionId: match.competitionId,
+        competitionName: competition?.name ?? match.competitionName,
+        seasonId,
+        date: match.date,
+        home: match.home,
+        away: match.away,
+        homeName: match.homeName ?? null,
+        awayName: match.awayName ?? null,
+        round: match.round ?? null,
+        status: match.status === "played" ? "completed" : "scheduled",
+        scheduleConflict: match.scheduleConflict === true,
+        scope: "global",
+        source: match.dateSource ?? "game-generated",
+        dateStatus: match.dateSource === "official-cbf-detailed-table" || String(match.dateSource ?? "").includes("official")
+          ? "official" : "generated"
       });
-      for (const match of datedMatches) {
-        events.push({
-          id: match.id,
-          type: "match",
-          title: competition.shortName ?? competition.name,
-          competitionId: competition.id,
-          competitionName: competition.name,
-          seasonId,
-          date: match.date,
-          home: match.home,
-          away: match.away,
-          homeName: match.homeName ?? null,
-          awayName: match.awayName ?? null,
-          round: match.round ?? null,
-          status: match.status === "played" ? "completed" : "scheduled",
-          scope: "club",
-          source: match.dateSource ?? "game-generated",
-          dateStatus: match.dateSource === "official-base" ? "official" : "generated"
-        });
-      }
     }
   }
-
   const fifa = getFifaWindowRecords(fifaCatalog);
   seasons.push(...fifa.seasons);
   events.push(...fifa.events);
-
-  return createGlobalCalendar({
-    careerId: career.id,
-    currentDate: career.currentDate,
-    seasons,
-    events
-  });
+  return createGlobalCalendar({ careerId: career.id, currentDate: career.currentDate, seasons, events });
 }
 
 export { getFifaWindowRecords };

@@ -7,7 +7,9 @@ import { buildCompetitionProgress } from "./competition-progress.js";
 import { allocateNationalPlaces } from "./national-qualification.js";
 import { createMatchEngine } from "./match-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
+import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
+import { createSerieCSeasonEngine2028 } from "./serie-c-engine-2028.js";
 import { createSerieDSeasonEngine } from "./serie-d-engine.js";
 import { createBaianoSeasonEngine } from "./baiano-engine.js";
 import { createAmazonenseSeasonEngine } from "./amazonense-engine.js";
@@ -67,8 +69,10 @@ function shiftDateYear(value, seasonYear) {
   date.setUTCFullYear(seasonYear);
   return date.toISOString().slice(0, 10);
 }
-export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027 } = {}) {
+export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027, participants = null } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  const nationalIds = ["brasileirao-serie-a-2027","brasileirao-serie-b-2027","brasileirao-serie-c-2027","brasileirao-serie-d-2027"];
+  if (seasonYear >= 2028 && nationalIds.includes(competitionId) && !participants) throw new Error("Participantes da temporada nacional ainda não foram definidos pelos resultados do ano anterior.");
   if (competitionId === "copa-do-brasil-2027") {
     const cup = createCopaDoBrasilSeasonEngine({ seasonYear, savedResults });
     return Object.freeze({
@@ -345,8 +349,9 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "brasileirao-serie-d-2027") {
     const national = getBrazilianNationalCompetition(competitionId);
-    const league = createSerieDSeasonEngine({ seasonYear, savedResults });
-    const nameById = new Map(brasileiraoSerieD2027Clubs.map(club => [club.id, club.name]));
+    const teams = participants?.serieD ?? brasileiraoSerieD2027Clubs;
+    const league = createSerieDSeasonEngine({ seasonYear, savedResults, clubs: teams });
+    const nameById = new Map(teams.map(club => [club.id, club.name]));
     const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
     return Object.freeze({
       getFixtures, getAvailableMatches: getFixtures,
@@ -360,8 +365,11 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "brasileirao-serie-c-2027") {
     const national = getBrazilianNationalCompetition(competitionId);
-    const league = createSerieCSeasonEngine({ seasonYear, savedResults });
-    const nameById = new Map(brasileiraoSerieC2027Clubs.map(club => [club.id, club.name]));
+    const teams = participants?.serieC ?? brasileiraoSerieC2027Clubs;
+    const league = seasonYear >= 2028
+      ? createSerieCSeasonEngine2028({ seasonYear, savedResults, clubs: teams })
+      : createSerieCSeasonEngine({ seasonYear, savedResults });
+    const nameById = new Map(teams.map(club => [club.id, club.name]));
     const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
     const getProgress = () => league.getProgress();
     return Object.freeze({
@@ -379,23 +387,38 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "brasileirao-serie-b-2027") {
     const national = getBrazilianNationalCompetition(competitionId);
-    const teams = brasileiraoSerieB2027Clubs;
-    const league = createNationalLeagueEngine({ competitionId, seasonYear, teams, startDate: String(seasonYear) + "-03-20", calendar: {}, savedResults, relegationPlaces: national?.relegationPlaces ?? 4 });
+    const teams = participants?.serieB ?? brasileiraoSerieB2027Clubs;
+    const roundIntervals = seasonYear === 2027
+      ? Array.from({ length: 37 }, (_, index) => [5, 13, 21, 29].includes(index) ? 3 : 7)
+      : [];
+    const league = createSerieBSeasonEngine({
+      seasonYear, savedResults, teams,
+      startDate: String(seasonYear) + "-03-20",
+      roundIntervals
+    });
     const nameById = new Map(teams.map(club => [club.id, club.name]));
-    const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
-    const getGroups = () => [{ id: "geral", name: "Classificação geral", clubIds: teams.map(club => club.id) }];
-    const getProgress = () => {
-      const progress = league.getProgress();
-      return { ...progress, phases: [{ id: "league", name: "Pontos corridos — turno e returno", state: progress.competitionComplete ? "completed" : progress.matchesPlayed ? "in-progress" : "scheduled", matches: [], champion: progress.champion, note: progress.competitionComplete ? "Fase de pontos corridos concluída. Os dois primeiros garantem acesso direto; do 3º ao 6º disputam duas vagas nos playoffs. Quatro últimos rebaixados." : "38 rodadas geradas pelo Manager2027. Os dois primeiros sobem diretamente; 3º x 6º e 4º x 5º disputam as outras duas vagas em playoffs, cujas partidas ainda serão integradas." }] };
-    };
-    return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult: (matchId, input) => league.updateMatchResult(matchId, input), getResults: league.getResults, getProgress, getGroups, getStandings: () => league.getStandings(), getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: () => ({ tiebreakers: national?.tiebreakers ?? ["wins", "goalDifference", "goalsFor"], directPromotionPlaces: 2, accessPlayoffPlaces: [3, 4, 5, 6] }), getNationalPlaces: () => ({ status: "available-after-season", competitionId }), getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; janela oficial de março a novembro de 2027; playoffs de acesso pendentes de integração." });
+    const getFixtures = () => league.getFixtures().map(match => ({
+      ...match, competitionId,
+      homeName: nameById.get(match.home) ?? match.home,
+      awayName: nameById.get(match.away) ?? match.away
+    }));
+    return Object.freeze({
+      getFixtures, getAvailableMatches: getFixtures,
+      recordMatchResult: league.recordMatchResult,
+      getResults: league.getResults, getProgress: league.getProgress,
+      getGroups: league.getGroups, getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers, getStatistics: league.getStatistics,
+      getRules: league.getRules, getNationalPlaces: league.getNationalPlaces,
+      getCoverage: league.getCoverage
+    });
   }
   if (competitionId === "brasileirao-serie-a-2027") {
     const national = getBrazilianNationalCompetition(competitionId);
-    const league = createNationalLeagueEngine({ competitionId, seasonYear, teams: brasileiraoSerieA2027Clubs, startDate: String(seasonYear) + "-01-27", calendar: national?.calendar ?? {}, savedResults, relegationPlaces: national?.relegationPlaces ?? 4 });
-    const nameById = new Map(brasileiraoSerieA2027Clubs.map(club => [club.id, club.name]));
+    const teams = participants?.serieA ?? brasileiraoSerieA2027Clubs;
+    const league = createNationalLeagueEngine({ competitionId, seasonYear, teams, startDate: String(seasonYear) + "-01-27", calendar: seasonYear === 2027 ? national?.calendar ?? {} : {}, savedResults, relegationPlaces: national?.relegationPlaces ?? 4 });
+    const nameById = new Map(teams.map(club => [club.id, club.name]));
     const getFixtures = () => league.getFixtures().map(match => ({ ...match, competitionId, homeName: nameById.get(match.home) ?? match.home, awayName: nameById.get(match.away) ?? match.away }));
-    const getGroups = () => [{ id: "geral", name: "Classificação geral", clubIds: brasileiraoSerieA2027Clubs.map(club => club.id) }];
+    const getGroups = () => [{ id: "geral", name: "Classificação geral", clubIds: teams.map(club => club.id) }];
     const getProgress = () => {
       const progress = league.getProgress();
       return { ...progress, phases: [{ id: "league", name: "Pontos corridos — turno e returno", state: progress.competitionComplete ? "completed" : progress.matchesPlayed ? "in-progress" : "scheduled", matches: [], champion: progress.champion, note: progress.competitionComplete ? "Temporada concluída. Campeão e quatro rebaixados definidos." : "A tabela é atualizada conforme os resultados são registrados. Consulte o Calendário para ver as 38 rodadas." }] };
