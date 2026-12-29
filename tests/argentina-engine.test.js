@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createArgentineSeasonEngine } from "../js/core/argentina-engine.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+
+const competitionId = "liga-profesional-argentina-2027";
+const teams = getClubsForCompetition(competitionId);
+const pairs = [
+  ["boca-juniors","river-plate"],["independiente","racing-club"],["huracan","san-lorenzo"],
+  ["estudiantes","gimnasia-la-plata"],["rosario-central","newells-old-boys"],["banfield","lanus"],
+  ["belgrano","talleres"],["independiente-rivadavia","gimnasia-mendoza"],
+  ["argentinos-juniors","platense"],["velez-sarsfield","tigre"],["barracas-central","deportivo-riestra"],
+  ["defensa-y-justicia","sarmiento"],["atletico-tucuman","central-cordoba"],
+  ["instituto","union-santa-fe"],["godoy-cruz","deportivo-madryn"]
+];
+
+test("Liga Argentina gera 30 rodadas, 450 partidas e divide 15 datas por torneio", () => {
+  const engine = createArgentineSeasonEngine({ teams });
+  const fixtures = engine.getFixtures();
+  assert.equal(teams.length, 30);
+  assert.equal(fixtures.length, 450);
+  assert.equal(new Set(fixtures.map(match => match.id)).size, 450);
+  assert.equal(fixtures.filter(match => match.phase === "apertura").length, 225);
+  assert.equal(fixtures.filter(match => match.phase === "clausura").length, 225);
+  assert.equal(new Set(fixtures.map(match => match.round)).size, 30);
+  assert.equal(fixtures.find(match => match.round === 1).date, "2027-01-24");
+  assert.equal(fixtures.find(match => match.round === 15).date, "2027-05-09");
+  assert.equal(fixtures.find(match => match.round === 16).date, "2027-07-04");
+  assert.equal(fixtures.find(match => match.round === 30).date, "2027-11-07");
+});
+
+test("cada clube enfrenta os outros 29 uma vez e seu clássico duas vezes, com mandos invertidos", () => {
+  const fixtures = createArgentineSeasonEngine({ teams }).getFixtures();
+  for (const team of teams) {
+    const own = fixtures.filter(match => match.home === team.id || match.away === team.id);
+    assert.equal(own.length, 30, team.id);
+    for (const opponent of teams.filter(item => item.id !== team.id)) {
+      const meetings = own.filter(match => [match.home, match.away].includes(opponent.id));
+      const isPair = pairs.some(([a,b]) => [a,b].includes(team.id) && [a,b].includes(opponent.id));
+      assert.equal(meetings.length, isPair ? 2 : 1, `${team.id} x ${opponent.id}`);
+      if (isPair) {
+        assert.equal(meetings.filter(match => match.home === team.id).length, 1);
+        assert.equal(meetings.filter(match => match.away === team.id).length, 1);
+      }
+    }
+  }
+});
+
+test("a tabela anual e as tabelas do Apertura e Clausura recebem resultados", () => {
+  const engine = createArgentineSeasonEngine({ teams });
+  const fixtures = engine.getFixtures();
+  for (const match of fixtures.filter(item => item.round === 1)) {
+    assert.equal(engine.recordMatchResult(match.id, { homeGoals: 2, awayGoals: 0 }).ok, true);
+  }
+  assert.equal(engine.getStandings().reduce((sum, row) => sum + row.played, 0), 30);
+  assert.equal(engine.getStandings("apertura").reduce((sum, row) => sum + row.played, 0), 30);
+  assert.equal(engine.getProgress().matchesPlayed, 15);
+});
+
+test("a Liga Argentina está integrada ao motor geral de temporadas", () => {
+  const engine = createSeasonEngine(competitionId);
+  assert.equal(engine.getFixtures().length, 450);
+  assert.equal(engine.getGroups()[0].id, "geral");
+  assert.equal(engine.getProgress().phases.length, 2);
+});
