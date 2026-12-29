@@ -38,7 +38,7 @@ export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], sav
     return distance >= 1 && distance <= 7 ? [homeId, awayId] : [awayId, homeId];
   }
   for (let roundIndex = 0; roundIndex < 15; roundIndex++) {
-    const [pairHome, pairAway] = pairIds[roundIndex];
+    const { home: pairHome, away: pairAway } = pairIds[roundIndex];
     let matchIndex = 1;
     addMatch(pairHome, pairAway, APERTURA_DATES[roundIndex], roundIndex + 1, "apertura", matchIndex++);
     for (let i = 0; i < 15; i++) {
