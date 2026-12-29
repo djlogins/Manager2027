@@ -45,7 +45,7 @@ export function createSupercopaSeasonEngine({ seasonYear = 2027, savedResults = 
     awayName: names.get(clubs[1].id),
     date: `${seasonYear}-01-24`,
     dateSource: seasonYear === 2027 ? "official-cbf-calendar" : "manager-generated-calendar",
-    venue: seasonYear === 2027 ? "Arena BRB Mané Garrincha" : "Campo neutro",
+    venue: seasonYear === 2027 ? "Arena Elo Mané Garrincha" : "Campo neutro",
     neutralVenue: true,
     allowPenalties: true,
     status: "scheduled"
