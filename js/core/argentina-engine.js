@@ -115,7 +115,7 @@ export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], sav
     const seed = new Map(advancing.map((clubId, index) => [clubId, index]));
     for (let roundIndex = 0; roundIndex < phaseConfig.length; roundIndex++) {
       const config = phaseConfig[roundIndex];
-      const previous = all.filter(match => match.playoffRound === roundIndex);
+      const previous = all.filter(match => match.playoffRound === roundIndex - 1);
       if (roundIndex > 0) {
         const decisions = previous.map(match => winnerOf(match, results));
         if (decisions.length !== config.count * 2 || decisions.some(item => !item)) break;
