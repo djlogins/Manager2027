@@ -1,3 +1,14 @@
+## [0.139.0] — Etapa 55: Campeonato Tocantinense 2027 — Taça Otoniel Andrade
+
+### Adicionado
+- Inclusão dos oito participantes confirmados e dos 28 jogos da primeira fase, em turno único e sete rodadas, com datas-base, horários e estádios.
+- Implementadas semifinais e final em ida e volta, com desempate por pontos, saldo de gols e pênaltis.
+- Rebaixamento dos dois últimos; campeão e vice recebem vagas na Copa do Brasil e Série D de 2028; terceiro colocado recebe vaga na Copa do Brasil. Vaga na Copa Verde permanece pendente de confirmação da CBF.
+- Motor próprio, regras, seleção geográfica, testes e cache offline sincronizados.
+
+### Processo
+- Versão 0.139.0; cache offline v233; saves preservados.
+
 ## [0.138.0] — Etapa 54: Campeonato Sul-Mato-Grossense Série A 2027
 
 ### Adicionado
