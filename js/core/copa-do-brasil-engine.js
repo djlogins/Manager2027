@@ -172,7 +172,9 @@ export function createCopaDoBrasilSeasonEngine({ seasonYear = 2027, savedResults
     };
   }
 
-  const getAvailableMatches = () => {\n    buildProgress();\n    return [...generated.values()].flat().map(match => ({
+  const getAvailableMatches = () => {
+    buildProgress();
+    return [...generated.values()].flat().map(match => ({
     ...match,
     ...(getResultMap().has(match.id) ? { ...getResultMap().get(match.id), status: "played" } : {})
     }));
