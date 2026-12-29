@@ -26,8 +26,8 @@ test("Copa do Brasil aparece na carreira com seus 128 clubes participantes", () 
   }), true);
 });
 
-test("países sem competição implementada não liberam opções de carreira", () => {
-  assert.deepEqual(getPlayableCompetitionsForCountry("argentina"), []);
+test("Argentina libera a Liga Profesional e países sem competição implementada continuam bloqueados", () => {
+  assert.deepEqual(getPlayableCompetitionsForCountry("argentina").map(item => item.id), ["liga-profesional-argentina-2027"]);
   assert.deepEqual(getPlayableCompetitionsForCountry("germany"), []);
 });
 
