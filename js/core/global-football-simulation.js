@@ -199,11 +199,11 @@ export function simulateGlobalFootball(career, {
   const selectedCompetitionResults = [];
   const participantsByYear = new Map();
   const getParticipantsForYear = year => {
-    if (participantsByYear.has(year) && participantsByYear.get(year)) return participantsByYear.get(year);
+    if (participantsByYear.has(year)) return participantsByYear.get(year);
     const base = getBrazilianSeasonParticipants(previousState, year);
     const supercopa = getSupercopaParticipants(previousState, year);
     const participants = { ...(base ?? {}), ...(supercopa ? { supercopa } : {}) };
-    if (Object.keys(participants).length) participantsByYear.set(year, participants);
+    if (base) participantsByYear.set(year, participants);
     return Object.keys(participants).length ? participants : null;
   };
   const scheduleOptions = {
@@ -265,7 +265,8 @@ export function simulateGlobalFootball(career, {
       } catch {
         continue;
       }
-      if (participants && !previousState.seasonParticipants[String(seasonYear)]) {
+      if (participants && ["serieA", "serieB", "serieC", "serieD"].every(key => Array.isArray(participants[key])) &&
+          !previousState.seasonParticipants[String(seasonYear)]) {
         previousState.seasonParticipants[String(seasonYear)] = clone(participants);
       }
       const yearStart = `${seasonYear}-01-01`, yearEnd = `${seasonYear}-12-31`;
