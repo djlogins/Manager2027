@@ -421,6 +421,23 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela detalhada da FFP publicada para as seis primeiras rodadas. O confronto Atlético-PI x River-PI da 4ª rodada, a 7ª rodada e o mata-mata não possuem detalhamento individual confiável; datas geradas são estimativas do Manager2027.",
     officialSource: "FFP — tabela e formato do Campeonato Piauiense Série A 2027; divulgação das rodadas 1 a 6 em 17/11/2026."
   }
+  ,
+  {
+    id: "sul-mato-grossense-2027", name: "Campeonato Sul-Mato-Grossense Série A", shortName: "Sul-Mato-Grossense",
+    season: 2027, federation: "FFMS", tier: "Série A", participantCount: 10,
+    startDate: "2027-01-16", endDate: "2027-03-21",
+    format: {
+      firstPhase: "Grupo único em turno único, dez clubes, nove rodadas e 45 partidas. Os dois primeiros avançam diretamente às semifinais.",
+      playoff: "3º x 6º e 4º x 5º em ida e volta; empate no placar agregado decidido nos pênaltis.",
+      semiFinals: "Os dois primeiros da primeira fase enfrentam os classificados da fase anterior, em ida e volta.",
+      final: "Ida e volta, com a segunda partida na casa do clube de melhor campanha.",
+      relegation: "Os dois últimos colocados da primeira fase são rebaixados para a Série B de 2028.",
+      nationalQualification: "Os finalistas garantem vagas na Copa do Brasil e Série D de 2028; o campeão também garante vaga na Copa Centro-Oeste de 2028."
+    },
+    rulesStatus: "official-format-and-detailed-first-phase-table-published-2026-11-10; knockout-dates-published",
+    calendarPolicy: "Tabela detalhada oficial preservada nas nove rodadas, com datas, horários locais de Mato Grosso do Sul, mandos e estádios. Mata-mata segue as datas-base publicadas; horários e estádios não divulgados permanecem em aberto.",
+    officialSource: "FFMS — Conselho Técnico e tabela detalhada do Campeonato Sul-Mato-Grossense Série A 2027, divulgada em 09 e 10/11/2026; ge, 10/11/2026."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {

@@ -1,3 +1,14 @@
+## [0.138.0] — Etapa 54: Campeonato Sul-Mato-Grossense Série A 2027
+
+### Adicionado
+- Inclusão dos dez participantes oficiais e da tabela detalhada de 45 partidas da primeira fase, com datas, horários locais, mandos e estádios.
+- Implementadas fase eliminatória entre 3º e 6º, semifinais e final em ida e volta, com desempate por pênaltis.
+- Rebaixamento dos dois últimos; campeão e vice recebem vagas na Copa do Brasil e Série D de 2028, e o campeão também na Copa Centro-Oeste.
+- Motor próprio, regras, seleção geográfica, testes e cache offline sincronizados.
+
+### Processo
+- Versão 0.138.0; cache offline v232; saves preservados.
+
 ## [0.137.0] — 2026-12-28
 
 ### Adicionado
