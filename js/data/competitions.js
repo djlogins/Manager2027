@@ -466,6 +466,22 @@ export const competitions = Object.freeze([
     calendarPolicy: "Tabela detalhada oficial preservada nas nove rodadas, com datas, horários locais de Mato Grosso do Sul, mandos e estádios. Mata-mata segue as datas-base publicadas; horários e estádios não divulgados permanecem em aberto.",
     officialSource: "FFMS — Conselho Técnico e tabela detalhada do Campeonato Sul-Mato-Grossense Série A 2027, divulgada em 09 e 10/11/2026; ge, 10/11/2026."
   }
+  ,
+  {
+    id: "liga-profesional-argentina-2027",
+    name: "Liga Profesional Argentina", shortName: "Liga Argentina",
+    season: 2027, country: "Argentina", federation: "AFA", tier: "Primera División", participantCount: 30,
+    startDate: "2027-01-24", endDate: "2027-11-07",
+    format: {
+      firstPhase: "30 datas: Apertura e Clausura, cada um com 15 rodadas e 30 clubes em tabela única. Cada clube enfrenta os outros 29 uma vez e repete seu clássico/emparelhamento uma segunda vez, com mando invertido.",
+      apertura: "Apertura: 15 rodadas, de 24/01 a 09/05/2027.",
+      clausura: "Clausura: 15 rodadas, de 04/07 a 07/11/2027.",
+      annualTable: "Tabela anual acumulada com os pontos dos dois torneios; critérios de classificação continental dependem das regras oficiais aplicáveis."
+    },
+    rulesStatus: "official-2027-fixture-and-30-participants-published; generated-pairings-pending-full-fixture-import",
+    calendarPolicy: "Datas-base das 30 rodadas e os 15 clássicos/emparelhamentos seguem o fixture divulgado pela AFA em 22/12/2026. Os confrontos gerais gerados pelo Manager2027 ainda não substituem a tabela oficial completa.",
+    officialSource: "AFA — Sorteo de la Liga Profesional 2027, 22/12/2026."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {

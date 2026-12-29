@@ -138,3 +138,10 @@ test("calendário permite abrir detalhes sobrepostos de uma data e voltar ao mê
   assert.match(stylesheet, /career-day-detail-backdrop/);
   assert.match(stylesheet, /career-day-detail-dialog/);
 });
+
+
+test("carreiras da Argentina começam em 1º de janeiro para aproveitar a janela de transferências", () => {
+  const competition = { season: 2027, country: "Argentina", countryId: "argentina", startDate: "2027-01-24" };
+  const club = { id: "river-plate", country: "Argentina", countryId: "argentina" };
+  assert.equal(getCareerStartDate(competition, club), "2027-01-01");
+});

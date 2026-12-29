@@ -61,7 +61,8 @@ export function getCareerStartDate(competition, club = null) {
   const state = String(club?.state ?? "").toUpperCase();
   const isBrazilianClub = club?.countryId === "brazil" || club?.country === "Brazil" ||
     brazilianStates.has(state) || competition?.countryId === "brazil";
-  if (isBrazilianClub) return String(season) + "-01-01";
+  const isArgentineClub = club?.countryId === "argentina" || club?.country === "Argentina" || competition?.countryId === "argentina" || competition?.country === "Argentina";
+  if (isBrazilianClub || isArgentineClub) return String(season) + "-01-01";
   return competition?.startDate ?? String(season) + "-01-01";
 }
 
