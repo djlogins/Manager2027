@@ -112,6 +112,7 @@ export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], sav
     const phaseConfig = PLAYOFFS;
     const all = [];
     let advancing = ranking.slice(0,16).map(row => row.clubId);
+    const seed = new Map(advancing.map((clubId, index) => [clubId, index]));
     for (let roundIndex = 0; roundIndex < phaseConfig.length; roundIndex++) {
       const config = phaseConfig[roundIndex];
       const previous = all.filter(match => match.playoffRound === roundIndex);
@@ -125,7 +126,10 @@ export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], sav
       for (let i = 0; i < config.count; i++) {
         let home, away;
         if (roundIndex === 0) { home = advancing[i]; away = advancing[15-i]; }
-        else { home = advancing[i*2]; away = advancing[i*2+1]; }
+        else {
+          home = advancing[i*2]; away = advancing[i*2+1];
+          if (roundIndex === 1 && seed.get(away) < seed.get(home)) [home, away] = [away, home];
+        }
         const neutral = roundIndex >= 2;
         const match = {
           id: `liga-profesional-argentina-${seasonYear}-${phase}-${config.id}-${i+1}`,
@@ -194,7 +198,7 @@ export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], sav
     const competitionComplete = annualComplete && Boolean(aperturaChampion) && Boolean(clausuraChampion);
     return {
       competitionId: "liga-profesional-argentina-2027", seasonYear,
-      totalMatches: 450 + 30 + 30, matchesPlayed: results.size,
+      totalMatches: 480, matchesPlayed: results.size,
       regularMatches: 450, regularMatchesPlayed: regularPlayed,
       competitionComplete, champion: competitionComplete ? annualTable[0]?.clubId ?? null : null,
       finalRanking: competitionComplete ? annualTable.map(row => row.clubId) : null,
