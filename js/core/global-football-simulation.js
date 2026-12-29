@@ -115,9 +115,14 @@ export function simulateGlobalFootball(career, {
       }
       let historicalEngine;
       try {
+        const historicalParticipants = {
+          ...(getBrazilianSeasonParticipants(previousState, historicalYear) ?? {}),
+          ...(competitionId === "supercopa-do-brasil-2027" && getSupercopaParticipants(previousState, historicalYear)
+            ? { supercopa: getSupercopaParticipants(previousState, historicalYear) } : {})
+        };
         historicalEngine = createSeasonEngine(competitionId, historicalResults, {
           seasonYear: historicalYear,
-          participants: getBrazilianSeasonParticipants(previousState, historicalYear)
+          participants: historicalParticipants
         });
       } catch {
         continue;
