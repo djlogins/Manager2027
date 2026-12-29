@@ -1,3 +1,15 @@
+## [0.143.0] — Etapa 60: Mata-matas e vagas continentais da Argentina
+
+### Adicionado
+- Torneios Apertura e Clausura com mata-matas de 16 clubes, em jogos únicos e decisão por pênaltis.
+- Mando de campo conforme a campanha nas oitavas e quartas; semifinais e finais em campo neutro.
+- Tabela anual limitada aos resultados das 30 rodadas regulares.
+- Distribuição provisória das vagas da Libertadores e da Sul-Americana de 2028, com a vaga da Copa Argentina identificada como externa e pendente.
+- Argentina sem rebaixamento e sem segunda divisão.
+
+### Processo
+- Versão 0.143.0; cache offline v238; implementação mantida na PR de teste, sem alteração da main.
+
 ## [0.142.0] — Etapa 57: Continuidade global e divisões nacionais
 
 ### Adicionado
