@@ -551,9 +551,11 @@ export const careerModule = {
       calendarCursor.setUTCMonth(calendarCursor.getUTCMonth() + calendarMonthOffset);
       const calendarYear = calendarCursor.getUTCFullYear();
       const calendarMonth = calendarCursor.getUTCMonth() + 1;
-      const calendarFixtures = currentCareer ? getCareerSchedule(currentCareer).filter(match => String(match.date ?? "").startsWith(
-        String(calendarYear).padStart(4, "0") + "-" + String(calendarMonth).padStart(2, "0")
-      )) : [];
+      const calendarFixtures = view === "career-area-calendar" && currentCareer
+        ? getCareerSchedule(currentCareer).filter(match => String(match.date ?? "").startsWith(
+            String(calendarYear).padStart(4, "0") + "-" + String(calendarMonth).padStart(2, "0")
+          ))
+        : [];
       const monthlyGrid = buildCalendarMonth(calendarYear, calendarMonth, calendarFixtures);
       const monthLabel = calendarCursor.toLocaleDateString("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" });
       const monthlyCalendarHtml = monthlyGrid.weeks.map(week => '<div class="career-month-week">' + week.map(cell => {
