@@ -3,56 +3,65 @@ import { createMatchEngine } from "./match-engine.js";
 const APERTURA_DATES = ["2027-01-24","2027-01-31","2027-02-07","2027-02-14","2027-02-21","2027-02-28","2027-03-07","2027-03-14","2027-03-21","2027-04-04","2027-04-11","2027-04-18","2027-04-25","2027-05-02","2027-05-09"];
 const CLAUSURA_DATES = ["2027-07-04","2027-07-11","2027-07-18","2027-07-25","2027-08-01","2027-08-15","2027-08-22","2027-08-29","2027-09-05","2027-09-12","2027-09-19","2027-10-10","2027-10-17","2027-10-31","2027-11-07"];
 const PAIRS = [
-  ["boca-juniors","river-plate"],["independiente","racing-club"],["huracan","san-lorenzo"],
-  ["estudiantes","gimnasia-la-plata"],["rosario-central","newells-old-boys"],["banfield","lanus"],
-  ["belgrano","talleres"],["independiente-rivadavia","gimnasia-mendoza"],
-  ["argentinos-juniors","platense"],["velez-sarsfield","tigre"],["barracas-central","deportivo-riestra"],
-  ["defensa-y-justicia","sarmiento"],["atletico-tucuman","central-cordoba"],
-  ["instituto","union-santa-fe"],["godoy-cruz","deportivo-madryn"]
+  ["tigre","velez-sarsfield"],["atletico-tucuman","central-cordoba"],
+  ["gimnasia-mendoza","independiente-rivadavia"],["newells-old-boys","rosario-central"],
+  ["godoy-cruz","deportivo-madryn"],["lanus","banfield"],
+  ["gimnasia-la-plata","estudiantes"],["union-santa-fe","instituto"],
+  ["belgrano","talleres"],["boca-juniors","river-plate"],
+  ["san-lorenzo","huracan"],["racing-club","independiente"],
+  ["barracas-central","deportivo-riestra"],["argentinos-juniors","platense"],
+  ["defensa-y-justicia","sarmiento"]
 ];
 function shifted(value, year) { return String(year) + value.slice(4); }
-function roundRobin(teams) {
-  const byId = new Map(teams.map(team => [team.id, team]));
-  const pairedOrder = [...PAIRS.map(pair => pair[0]), ...PAIRS.map(pair => pair[1]).reverse()];
-  const rotation = pairedOrder.map(id => byId.get(id).id);
-  const rounds = [];
-  for (let round = 1; round <= rotation.length - 1; round++) {
-    const games = [];
-    for (let index = 0; index < rotation.length / 2; index++) {
-      let home = rotation[index], away = rotation[rotation.length - 1 - index];
-      if ((round + index) % 2 === 0) [home, away] = [away, home];
-      games.push({ home, away });
-    }
-    rounds.push(games);
-    rotation.splice(1, 0, rotation.pop());
-  }
-  return rounds;
-}
 export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || teams.length !== 30 ||
       new Set(teams.map(team => team.id)).size !== 30 || teams.some(team => !team?.id || !team?.name)) {
     throw new TypeError("A Liga Argentina exige 30 clubes válidos.");
   }
   const names = new Map(teams.map(team => [team.id, team.name]));
-  const rounds = roundRobin(teams);
   const fixtures = [];
-  function addRound(games, date, round, phase, label) {
-    games.forEach((game, index) => fixtures.push({
-      id: `liga-profesional-argentina-${seasonYear}-r${round}-${index + 1}`,
+  const pairIds = PAIRS.map(([home, away]) => ({ home, away }));
+  function addMatch(home, away, date, round, phase, matchIndex) {
+    fixtures.push({
+      id: `liga-profesional-argentina-${seasonYear}-r${round}-${matchIndex}`,
       competitionId: "liga-profesional-argentina-2027", seasonYear, round,
-      phase, phaseRound: round <= 15 ? round : round - 15,
-      roundName: `${label} — rodada ${round <= 15 ? round : round - 15}`,
-      home: game.home, away: game.away, homeName: names.get(game.home),
-      awayName: names.get(game.away), date: shifted(date, seasonYear),
+      phase, phaseRound: ((round - 1) % 15) + 1,
+      roundName: `${phase === "apertura" ? "Apertura" : "Clausura"} — rodada ${((round - 1) % 15) + 1}`,
+      home, away, homeName: names.get(home), awayName: names.get(away),
+      date: shifted(date, seasonYear),
       dateSource: "official-afA-2027-round-date; generated-pairings",
       status: "scheduled", homeGoals: null, awayGoals: null
-    }));
+    });
   }
-  const pairGames = rounds[0];
-  rounds.slice(1, 15).forEach((games, index) => addRound(games, APERTURA_DATES[index], index + 1, "apertura", "Apertura"));
-  addRound(pairGames, APERTURA_DATES[14], 15, "apertura", "Apertura");
-  rounds.slice(15, 29).forEach((games, index) => addRound(games, CLAUSURA_DATES[index], index + 16, "clausura", "Clausura"));
-  addRound(pairGames.map(game => ({ home: game.away, away: game.home })), CLAUSURA_DATES[14], 30, "clausura", "Clausura");
+  function orient(homeId, awayId, roundIndex) {
+    const distance = (awayId - homeId + 15) % 15;
+    return distance >= 1 && distance <= 7 ? [homeId, awayId] : [awayId, homeId];
+  }
+  for (let roundIndex = 0; roundIndex < 15; roundIndex++) {
+    const [pairHome, pairAway] = pairIds[roundIndex];
+    let matchIndex = 1;
+    addMatch(pairHome, pairAway, APERTURA_DATES[roundIndex], roundIndex + 1, "apertura", matchIndex++);
+    for (let i = 0; i < 15; i++) {
+      if (i === roundIndex) continue;
+      const j = (2 * roundIndex - i + 30) % 15;
+      if (i >= j) continue;
+      const [homeA, awayA] = orient(i, j, roundIndex);
+      const [homeB, awayB] = orient(i, j, roundIndex);
+      addMatch(pairIds[homeA].home, pairIds[awayA].home, APERTURA_DATES[roundIndex], roundIndex + 1, "apertura", matchIndex++);
+      addMatch(pairIds[homeB].away, pairIds[awayB].away, APERTURA_DATES[roundIndex], roundIndex + 1, "apertura", matchIndex++);
+    }
+    matchIndex = 1;
+    addMatch(pairAway, pairHome, CLAUSURA_DATES[roundIndex], roundIndex + 16, "clausura", matchIndex++);
+    for (let i = 0; i < 15; i++) {
+      if (i === roundIndex) continue;
+      const j = (2 * roundIndex - i + 30) % 15;
+      if (i >= j) continue;
+      const [homeA, awayA] = orient(i, j, roundIndex);
+      const [homeB, awayB] = orient(i, j, roundIndex);
+      addMatch(pairIds[homeA].home, pairIds[awayA].away, CLAUSURA_DATES[roundIndex], roundIndex + 16, "clausura", matchIndex++);
+      addMatch(pairIds[homeB].away, pairIds[awayB].home, CLAUSURA_DATES[roundIndex], roundIndex + 16, "clausura", matchIndex++);
+    }
+  }
   const matchEngine = createMatchEngine(savedResults);
   const resultMap = () => new Map(matchEngine.getResults().map(result => [result.matchId, result]));
   function getFixtures() {
