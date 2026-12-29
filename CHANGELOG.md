@@ -1,3 +1,10 @@
+## [0.144.0] — Etapa 61: Início da carreira argentina em janeiro
+
+- Carreiras iniciadas com clubes argentinos agora começam em 01/01/2027, em vez da primeira rodada da Liga em 24/01.
+- O jogador passa a ter acesso desde o primeiro dia à janela de transferências de janeiro, assim como nas carreiras brasileiras.
+- Teste automatizado específico para a data inicial argentina.
+- Versão 0.144.0; cache offline v239; alteração mantida na PR de teste, sem alteração da main.
+
 ## [0.143.0] — Etapa 60: Mata-matas e vagas continentais da Argentina
 
 ### Adicionado
