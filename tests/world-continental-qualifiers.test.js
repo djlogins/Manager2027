@@ -204,7 +204,7 @@ test("bloco CONMEBOL cobre as dez associações-membro com caminhos nacionais do
 
 test("rotas CONMEBOL usam somente a primeira divisão e preservam as competições brasileiras jogáveis", () => {
   const expected = {
-    argentina: ["argentina-primera"],
+    argentina: ["liga-profesional-argentina-2027"],
     bolivia: ["bolivia-division-profesional"],
     brazil: ["brasileirao-serie-a-2027"],
     chile: ["chile-primera"],
