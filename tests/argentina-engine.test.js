@@ -30,6 +30,23 @@ test("Liga Argentina gera 30 rodadas, 450 partidas e divide 15 datas por torneio
   assert.equal(fixtures.find(match => match.round === 30).date, "2027-11-07");
 });
 
+test("cada uma das 30 rodadas tem 15 partidas e um clássico; todos fecham o ano com 15 mandos em casa", () => {
+  const fixtures = createArgentineSeasonEngine({ teams }).getFixtures();
+  for (let round = 1; round <= 30; round++) {
+    const games = fixtures.filter(match => match.round === round);
+    assert.equal(games.length, 15, "rodada " + round);
+    const expectedPair = pairs.find(([a,b]) => games.some(match =>
+      (match.home === a && match.away === b) || (match.home === b && match.away === a)
+    ));
+    assert.ok(expectedPair, "clássico ausente na rodada " + round);
+  }
+  for (const team of teams) {
+    const own = fixtures.filter(match => match.home === team.id || match.away === team.id);
+    assert.equal(own.filter(match => match.home === team.id).length, 15, team.id + " mandos em casa");
+    assert.equal(own.filter(match => match.away === team.id).length, 15, team.id + " mandos fora");
+  }
+});
+
 test("cada clube enfrenta os outros 29 uma vez e seu clássico duas vezes, com mandos invertidos", () => {
   const fixtures = createArgentineSeasonEngine({ teams }).getFixtures();
   for (const team of teams) {
