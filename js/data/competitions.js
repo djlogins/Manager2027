@@ -471,17 +471,16 @@ export const competitions = Object.freeze([
     id: "liga-profesional-argentina-2027",
     name: "Liga Profesional Argentina", shortName: "Liga Argentina",
     season: 2027, country: "Argentina", federation: "AFA", tier: "Primera División", participantCount: 30,
-    startDate: "2027-01-15", endDate: "2027-12-19",
+    startDate: "2027-01-24", endDate: "2027-11-07",
     format: {
-      firstPhase: "Temporada com dois torneios independentes: Apertura e Clausura. Em cada torneio, 30 clubes em tabela única, 15 rodadas; cada clube enfrenta os demais e repete seu clássico/emparelhamento com mando invertido.",
-      apertura: "Apertura: 15 rodadas; os 16 primeiros avançam às oitavas de final.",
-      clausura: "Clausura: 15 rodadas; os 16 primeiros avançam às oitavas de final.",
-      knockout: "Oitavas, quartas, semifinais e final em partida única, conforme regulamento de cada torneio.",
-      annualTable: "Tabela anual acumulada com os pontos das fases regulares do Apertura e Clausura; utilizada para classificação continental e demais critérios previstos pela AFA."
+      firstPhase: "30 datas: Apertura e Clausura, cada um com 15 rodadas e 30 clubes em tabela única. Cada clube enfrenta os outros 29 uma vez e repete seu clássico/emparelhamento uma segunda vez, com mando invertido.",
+      apertura: "Apertura: 15 rodadas, de 24/01 a 09/05/2027.",
+      clausura: "Clausura: 15 rodadas, de 04/07 a 07/11/2027.",
+      annualTable: "Tabela anual acumulada com os pontos dos dois torneios; critérios de classificação continental dependem das regras oficiais aplicáveis."
     },
-    rulesStatus: "2027-structure-announced; participant-list-and-detailed-fixtures-subject-to-official-confirmation",
-    calendarPolicy: "O calendário-base é organizado pelo Manager2027 em duas fases de 15 rodadas. Datas, mandos, clássicos e participantes devem ser atualizados conforme fixture e lista definitiva publicados pela AFA; não tratar datas geradas como tabela oficial.",
-    officialSource: "AFA / Liga Profesional — estrutura da temporada 2027; fixture detalhado e lista definitiva de participantes sujeitos à confirmação."
+    rulesStatus: "official-2027-fixture-and-30-participants-published; generated-pairings-pending-full-fixture-import",
+    calendarPolicy: "Datas-base das 30 rodadas e os 15 clássicos/emparelhamentos seguem o fixture divulgado pela AFA em 22/12/2026. Os confrontos gerais gerados pelo Manager2027 ainda não substituem a tabela oficial completa.",
+    officialSource: "AFA — Sorteo de la Liga Profesional 2027, 22/12/2026."
   }
 ]);
 
