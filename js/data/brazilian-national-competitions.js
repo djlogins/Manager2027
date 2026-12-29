@@ -98,15 +98,20 @@ export const brazilianNationalCompetitions = Object.freeze([
     countryId: "brazil",
     federation: "CBF",
     tier: "Cup",
-    status: "planned",
+    status: "available",
     participantCount: 128,
+    startDate: "2027-01-05",
+    endDate: "2027-12-05",
     phases: 9,
+    matches: 157,
     format: {
       singleMatchPhases: [1, 2, 3, 4, 9],
       twoLegPhases: [5, 6, 7, 8],
-      final: "single-match"
+      final: "single-match",
+      entryByPhase: { 1: 40, 2: 60, 3: 8, 5: 20 }
     },
-    officialSource: "CBF — REC Copa do Brasil 2027"
+    scheduleStatus: "official-participants-and-first-round-fixtures; later-round-draws-and-detailed-calendar-generated-pending-import",
+    officialSource: "CBF — REC, relação de participantes e tabela detalhada da Copa do Brasil 2027"
   }),
   Object.freeze({
       id: "copa-do-nordeste-2027",
