@@ -6,6 +6,7 @@ import { scheduleFixtures } from "./calendar-engine.js";
 import { buildCompetitionProgress } from "./competition-progress.js";
 import { allocateNationalPlaces } from "./national-qualification.js";
 import { createMatchEngine } from "./match-engine.js";
+import { createArgentineSeasonEngine } from "./argentina-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
@@ -71,6 +72,18 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027, participants = null } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "liga-profesional-argentina-2027") {
+    const teams = getClubsForCompetition(competitionId);
+    const league = createArgentineSeasonEngine({ seasonYear, teams, savedResults });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getGroups: league.getGroups,
+      getStandings: league.getStandings, getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics, getRules: league.getRules,
+      getNationalPlaces: league.getNationalPlaces, getCoverage: league.getCoverage
+    });
+  }
   const nationalIds = ["brasileirao-serie-a-2027","brasileirao-serie-b-2027","brasileirao-serie-c-2027","brasileirao-serie-d-2027"];
   if (seasonYear >= 2028 && nationalIds.includes(competitionId) && !participants) throw new Error("Participantes da temporada nacional ainda não foram definidos pelos resultados do ano anterior.");
   if (competitionId === "copa-do-brasil-2027") {
