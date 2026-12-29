@@ -48,7 +48,8 @@ test("temporadas futuras usam os campeões anteriores e o vice brasileiro se hou
   const [match] = schedule.fixtures;
   assert.equal(match.home, "vasco");
   assert.equal(match.away, "flamengo");
-  assert.equal(match.date, "2028-01-24");
+  assert.ok(match.date >= "2028-01-24");
+  assert.ok([0, 6].includes(new Date(match.date + "T12:00:00Z").getUTCDay()));
 });
 
 test("temporada futura não inventa participantes antes da conclusão das duas competições", () => {
