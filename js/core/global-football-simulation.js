@@ -199,11 +199,12 @@ export function simulateGlobalFootball(career, {
   const selectedCompetitionResults = [];
   const participantsByYear = new Map();
   const getParticipantsForYear = year => {
-    if (participantsByYear.has(year)) return participantsByYear.get(year);
-    const base = getBrazilianSeasonParticipants(previousState, year);
+    const base = participantsByYear.has(year)
+      ? participantsByYear.get(year)
+      : getBrazilianSeasonParticipants(previousState, year);
+    if (base) participantsByYear.set(year, base);
     const supercopa = getSupercopaParticipants(previousState, year);
     const participants = { ...(base ?? {}), ...(supercopa ? { supercopa } : {}) };
-    if (base) participantsByYear.set(year, participants);
     return Object.keys(participants).length ? participants : null;
   };
   const scheduleOptions = {
@@ -221,6 +222,7 @@ export function simulateGlobalFootball(career, {
   };
   let scheduledMatchById = new Map();
   const refreshedParticipantYears = new Set();
+  const refreshedSupercopaYears = new Set();
   const refreshedPhaseMatchIds = new Set();
   refreshGlobalSchedule();
   for (const competitionId of [...new Set(competitionIds)]) {
@@ -255,9 +257,15 @@ export function simulateGlobalFootball(career, {
     for (const seasonYear of years) {
       if (seasonYear < 2027 || seasonYear > 2100) continue;
       const participants = getParticipantsForYear(seasonYear);
-      if (participants && seasonYear >= 2028 && !refreshedParticipantYears.has(seasonYear)) {
+      const hasNationalParticipants = participants &&
+        ["serieA", "serieB", "serieC", "serieD"].every(key => Array.isArray(participants[key]));
+      const hasSupercopaParticipants = Array.isArray(participants?.supercopa);
+      if (seasonYear >= 2028 &&
+          ((hasNationalParticipants && !refreshedParticipantYears.has(seasonYear)) ||
+           (hasSupercopaParticipants && !refreshedSupercopaYears.has(seasonYear)))) {
         refreshGlobalSchedule();
-        refreshedParticipantYears.add(seasonYear);
+        if (hasNationalParticipants) refreshedParticipantYears.add(seasonYear);
+        if (hasSupercopaParticipants) refreshedSupercopaYears.add(seasonYear);
       }
       let engine;
       try {
