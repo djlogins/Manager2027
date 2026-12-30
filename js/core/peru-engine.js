@@ -202,11 +202,6 @@ export function createPeruLeagueEngine({ seasonYear = 2027, teams = [], savedRes
       { id: "clausura", name: "Torneo Clausura", state: isComplete(second) ? "completed" : second.some(match => results().has(match.id)) ? "in-progress" : "scheduled", matches: second, standings: clausura, champion: isComplete(second) ? clausura[0]?.clubId : null }
     ];
     if (completed) phases.push({ id: "playoffs", name: "Play-Offs", state: playoffComplete ? "completed" : playoffMatches.length ? playoffMatches.some(match => results().has(match.id)) ? "in-progress" : "scheduled" : "not-required", matches: playoffMatches, mode: playoff.info?.mode });
-    const phases = [
-      { id: "apertura", name: "Torneo Apertura", state: isComplete(first) ? "completed" : first.some(match => results().has(match.id)) ? "in-progress" : "scheduled", matches: first, standings: apertura, champion: isComplete(first) ? apertura[0]?.clubId : null },
-      { id: "clausura", name: "Torneo Clausura", state: isComplete(second) ? "completed" : second.some(match => results().has(match.id)) ? "in-progress" : "scheduled", matches: second, standings: clausura, champion: isComplete(second) ? clausura[0]?.clubId : null }
-    ];
-    if (completed) phases.push({ id: "playoffs", name: "Play-Offs", state: playoffComplete ? "completed" : playoffMatches.length ? playoffMatches.some(match => results().has(match.id)) ? "in-progress" : "scheduled" : "not-required", matches: playoffMatches, mode: playoff.info?.mode });
     let finalRanking = null;
     if (playoff.info?.mode === "double-champion" && playoff.info.runnerUp && playoff.info.phase1Loser && playoff.info.finalLoser) {
       finalRanking = [playoff.info.champion, playoff.info.runnerUp, playoff.info.finalLoser, playoff.info.phase1Loser,
