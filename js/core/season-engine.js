@@ -15,6 +15,7 @@ import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
 import { createParaguayLeagueEngine, createParaguayCupEngine } from "./paraguay-engine.js";
 import { createCopaChileEngine, createCopaDeLaLigaChileEngine } from "./chile-cup-engine.js";
+import { createChile4PlayoffEngine } from "./chile-qualification.js";
 import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
 import { createSerieCSeasonEngine2028 } from "./serie-c-engine-2028.js";
@@ -80,6 +81,21 @@ function shiftDateYear(value, seasonYear) {
   return date.toISOString().slice(0, 10);
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027, participants = null } = {}) {
+  if (competitionId === "chile4-playoff-2027") {
+    const playoff = createChile4PlayoffEngine({
+      seasonYear,
+      participants: participants?.chile4Playoff ?? [],
+      savedResults
+    });
+    return Object.freeze({
+      getFixtures: playoff.getFixtures, getAvailableMatches: playoff.getAvailableMatches,
+      recordMatchResult: playoff.recordMatchResult, getResults: playoff.getResults,
+      getProgress: playoff.getProgress, getGroups: playoff.getGroups,
+      getStandings: playoff.getStandings, getTopScorers: playoff.getTopScorers,
+      getStatistics: playoff.getStatistics, getRules: playoff.getRules,
+      getNationalPlaces: playoff.getNationalPlaces, getCoverage: playoff.getCoverage
+    });
+  }
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
   if (competitionId === "venezuela-liga-futve-2027") { const e=createVenezuelaLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "uruguay-primera-2027") { const e=createUruguayLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
