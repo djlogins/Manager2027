@@ -526,7 +526,7 @@ export function calculateConmebolGroupStandings({ group, fixtures = [], results 
       } else if (fixture.away === targetId) {
         stats.goalsFor += awayGoals;
         stats.goalDifference += awayGoals - homeGoals;
-        stats.points += awayGoals > homeGoals ? 3 : homeGoals === homeGoals ? 1 : 0;
+        stats.points += awayGoals > homeGoals ? 3 : awayGoals === homeGoals ? 1 : 0;
       }
     }
     return stats;
