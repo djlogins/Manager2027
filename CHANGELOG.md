@@ -1,3 +1,8 @@
+## [0.158.22] — Etapa 73: critérios equatorianos de classificação
+- Adiciona a consolidação das oito vagas equatorianas para 2028: campeão e vice da LigaPro, líder da fase regular e campeão elegível da Copa Ecuador na Libertadores; 2º, 3º e 4º da fase regular e campeão da Copa Intermedia na Sul-Americana.
+- Repassa vagas de campeões duplicados ou inelegíveis pela tabela regular e exclui os clubes rebaixados.
+- Inclui testes de distribuição, duplicidade e inelegibilidade; versão e cache offline sincronizados.
+
 ## [0.158.21] — Etapa 73: data do confronto Chile 4
 - Ajusta a categoria do confronto interno para que o calendário o trate como partida nacional de fim de semana, sem deslocá-lo para a janela de meio de semana reservada a torneios continentais.
 - Mantém a data-base de 12/12/2027 e o ajuste automático apenas se houver conflito real de descanso.
