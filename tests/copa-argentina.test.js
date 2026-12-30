@@ -44,7 +44,7 @@ test("empates exigem pênaltis e o torneio avança até o campeão",()=>{
   assert.equal(progress.competitionComplete,true);
   assert.equal(progress.matchesPlayed,63);
   assert.equal(progress.champion,"san-lorenzo");
-  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.club,"san-lorenzo");
+  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.clubs[0],"san-lorenzo");
 });
 
 test("Copa Argentina está integrada ao motor geral de temporadas",()=>{
