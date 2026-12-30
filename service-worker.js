@@ -92,6 +92,19 @@ const APP_SHELL = [
   "./assets/crests/uruguay/oriental-la-paz.svg",
   "./assets/crests/uruguay/river-plate-uru.svg",
   "./assets/crests/uruguay/rampla-juniors.svg",
+  "./assets/crests/venezuela/academia-puerto-cabello.svg",
+  "./assets/crests/venezuela/carabobo.svg",
+  "./assets/crests/venezuela/caracas.svg",
+  "./assets/crests/venezuela/deportivo-la-guaira.svg",
+  "./assets/crests/venezuela/deportivo-tachira.svg",
+  "./assets/crests/venezuela/estudiantes-merida.svg",
+  "./assets/crests/venezuela/metropolitanos.svg",
+  "./assets/crests/venezuela/monagas.svg",
+  "./assets/crests/venezuela/portuguesa-ven.svg",
+  "./assets/crests/venezuela/rayo-zuliano.svg",
+  "./assets/crests/venezuela/trujillanos.svg",
+  "./assets/crests/venezuela/ucv-venezuela.svg",
+  "./assets/crests/venezuela/zamora.svg",
 ];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));self.skipWaiting();});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim();});

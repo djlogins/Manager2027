@@ -178,6 +178,21 @@ test("Acreanão 2027 possui os oito clubes confirmados e compartilha clubes da S
   assert.equal(getClubById("santa-cruz-ac")?.competitionIds.includes("acreano-2027"), true);
 });
 
+
+test("Liga FUTVE 2027 possui escudos vinculados para os 14 clubes e SVGs locais válidos", async () => {
+  const venezuela = getClubsForCompetition("venezuela-liga-futve-2027");
+  assert.equal(venezuela.length, 14);
+  assert.equal(venezuela.filter(club => club.crest).length, 13);
+  assert.equal(venezuela.filter(club => club.crestSource).length, 1);
+  for (const club of venezuela.filter(item => item.crest)) {
+    assert.match(club.crest, /^assets\/crests\/venezuela\/[a-z-]+\.svg$/);
+    const svg = await readFile(join(crestRoot, "venezuela", club.crest.split("/").pop()), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + club.id);
+    assert.doesNotMatch(svg, /<script|\\sonload\\s*=|javascript:/i, "conteúdo ativo inesperado: " + club.id);
+  }
+  assert.match(getClubById("barquisimeto-sc")?.crestSource ?? "", /^https:\/\/r2\.thesportsdb\.com\//);
+});
+
 test("club lookup returns null for unknown ids and known clubs for valid ids", () => {
   assert.equal(getClubById("not-a-club"), null);
   assert.equal(getClubById("vasco")?.name, "Vasco da Gama");

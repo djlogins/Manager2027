@@ -1,3 +1,10 @@
+## [0.158.2] — Etapa 72: escudos da Liga FUTVE
+
+- Adicionados 13 escudos vetoriais locais dos participantes venezuelanos, preservando transparência e proporções originais.
+- Vinculados os 14 clubes: Barquisimeto SC usa a imagem PNG transparente atual do TheSportsDB enquanto seu vetor local não está disponível.
+- Incluídos os 13 SVGs no cache offline e documentadas as origens e limitações do catálogo.
+- Atualizados testes, versão do aplicativo e cache offline para v270.
+
 ## [0.158.1] — Etapa 72: correções de validação
 
 - Atualiza o catálogo e os testes para os 14 clubes venezuelanos.
