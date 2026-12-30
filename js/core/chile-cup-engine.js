@@ -155,7 +155,7 @@ function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResul
       const done=matches.length===p.ties*(p.single?1:2)&&matches.every(m=>p.single?Boolean(winnerSingle(m,results)):results.has(m.id));
       phaseList.push({id:p.id,name:p.name,state:!matches.length?"pending":done?"completed":matches.some(m=>results.has(m.id))?"in-progress":"scheduled",matches:matches.map(m=>({...m,...(results.has(m.id)?{...results.get(m.id),status:"played"}:{})})),count:p.ties*(p.single?1:2)});
     });
-    const last=knockout.at(-1)??[],champion=last.length&&phases.at(-1).single?winnerSingle(last[0],results):null;
+    const last=knockout.at(-1)??[],champion=knockout.length===phases.length&&last.length?winnerSingle(last[0],results):null;
     const totalMatches=initial.length+phases.reduce((n,p)=>n+p.ties*(p.single?1:2),0);
     return {competitionId,seasonYear,totalMatches,matchesPlayed:results.size,competitionComplete:Boolean(champion),champion,phases:phaseList,finalRanking:champion?[champion]:null};
   }
