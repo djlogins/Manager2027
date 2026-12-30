@@ -69,3 +69,13 @@ test("o confronto Chile 4 entra no calendário global sem aparecer como carreira
   assert.equal(schedule.fixtures[0].date, "2027-12-12");
   assert.equal(getCompetitionById("chile4-playoff-2027").status, "internal");
 });
+
+
+test("Chile não usa campeão de copa rebaixado como candidato ao Chile 4", () => {
+  const setup = getChilePlayoffSetup({
+    leagueProgress: { ...leagueProgress, relegated: ["chile-12"] },
+    copaLigaProgress: cupProgress("chile-10", "chile-11"),
+    copaChileProgress: cupProgress("chile-12", "chile-13"), teams
+  });
+  assert.deepEqual(setup.participants, ["chile-3","chile-13"]);
+});
