@@ -523,7 +523,8 @@ export function simulateGlobalFootball(career, {
       nationalPlaces: season.conmebolNationalPlaces,
       libertadoresChampion,
       sudamericanaChampion,
-      eligibleByAssociation
+      eligibleByAssociation,
+      requireContinentalChampions: true
     });
     if (year === 2027) season.conmebolAllocation2028 = clone(season.conmebolAllocationNextSeason);
   }
