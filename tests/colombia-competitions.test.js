@@ -12,7 +12,7 @@ test("Liga BetPlay 2027 cadastra exatamente 20 clubes da primeira divisão",()=>
  assert.equal(teams.length,20);
  assert.equal(new Set(teams.map(t=>t.id)).size,20);
  assert.ok(teams.every(t=>t.countryId==="colombia"));
- assert.ok(teams.every(t=>typeof t.crest==="string"&&t.crest.startsWith("https://")),"todos os clubes precisam ter um escudo válido");
+ assert.ok(teams.every(t=>typeof t.crestSource==="string"&&t.crestSource.startsWith("https://")),"todos os clubes precisam ter um escudo válido");
  assert.equal(getCompetitionById(leagueId).participantCount,20);
 });
 
