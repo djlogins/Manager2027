@@ -459,3 +459,19 @@ Esses 22 endereços externos dependem de conexão com a internet e não ficam ga
 | Esporte de Patos | esporte-de-patos | Escudos FC — esporte_pb.png |
 | Nacional de Patos | nacional-de-patos | Escudos FC — nacionalpatos_pb.jpg |
 | Atlético Santa Rita | atletico-santa-rita | Escudos FC — santarita_pb.jpg |
+
+| Decisão | decisao | Escudos FC — decisao_pe.png |
+| Íbis | ibis | Escudos FC — ibis_pe.jpg |
+| Petrolina | petrolina | Escudos FC — petrolina.png |
+| Vitória das Tabocas | vitoria-pe | Escudos FC — vitoria_pe.jpg |
+| Maruinense | maruinense | Escudos FC — maruinense.png |
+| Falcon | falcon | Escudos FC — falcon_se.png |
+| Frei Paulistano | frei-paulistano | Escudos FC — frei_paulistano_se.jpg |
+| Guarany-SE | guarany-se | Escudos FC — guarany_se.jpg |
+| Desportiva Aracaju | desportiva-aracaju | Escudos FC — despo_aracaju_se.png |
+| Gramadense | gramadense | Escudos FC — gramadense_rs.png |
+| Democrata-SL | democrata-sl | Escudos FC — democrata_sl.png |
+| Minas do Sul | minas-do-sul | Escudos FC — itabirito_mg.png |
+| Paraná Clube | parana-clube | Escudos FC — parana.png |
+| Paranavaí | paranavai | Escudos FC — paranavai.png |
+| América de Propriá | america-propria | Escudos FC — america_se.png |
