@@ -339,6 +339,29 @@ export const competitionRules = Object.freeze({
     },
     calendar: { startDate: "2027-01-30", endDate: "2027-12-05", detailedFixturePending: true },
     calendarCoverage: "Datas das rodadas geradas pelo Manager2027 dentro da janela de temporada informada pela imprensa; tabela detalhada oficial ainda não publicada."
+  },
+  ,"copa-de-la-liga-chile-2027": {
+    source: "ANFP — bases 2026 como referência; imprensa chilena, formato 2027 reportado em 08/12/2026",
+    participants: { clubs: 16, division: "Primera División" },
+    groupStage: { type: "four-groups-double-round-robin", groups: 4, clubsPerGroup: 4, matchesPerClub: 6, qualifiersPerGroup: 2 },
+    quarterFinals: { type: "two-legs", ties: 4, aggregateTie: "penalties" },
+    semiFinals: { type: "two-legs", ties: 2, aggregateTie: "penalties" },
+    final: { type: "single-match", neutralVenue: true, tied: "penalties" },
+    nationalQualification: { copaLibertadores: { slot: "Chile 3", ranking: ["champion"], season: 2028 }, duplicateQualification: "Se o campeão já estiver classificado à Libertadores pela Liga, a vaga passa ao vice-campeão; demais duplicidades seguem as bases ANFP." },
+    calendar: { startDate: "2027-05-24", endDate: "2027-07-18", detailedFixturePending: true },
+    calendarCoverage: "Formato de 2027 reportado; grupos, cruzamentos e datas gerados pelo Manager2027 até publicação das bases e tabela detalhada."
+  },
+  ,"copa-chile-2027": {
+    source: "Federación de Fútbol de Chile/ANFP — Bases Copa Chile 2026 como referência provisória; bases 2027 pendentes",
+    participants: { clubs: 32, primeraDivision: 16, primeraB: 16 },
+    groupStage: { type: "regional-double-round-robin", groups: 8, clubsPerGroup: 4, matchesPerClub: 6, qualifiersPerGroup: 2 },
+    roundOf16: { type: "two-legs", ties: 8, aggregateTie: "penalties" },
+    quarterFinals: { type: "two-legs", ties: 4, aggregateTie: "penalties" },
+    semiFinals: { type: "two-legs", ties: 2, aggregateTie: "penalties" },
+    final: { type: "single-match", neutralVenue: true, tied: "penalties" },
+    nationalQualification: { copaLibertadores: { slot: "Chile 4", condition: "Campeão disputa partida única contra o 3º colocado da Liga de Primera; vencedor vai à Libertadores e perdedor à Sul-Americana.", season: 2028 }, duplicateQualification: "Se o campeão estiver impedido por classificação anterior, a vaga no playoff passa ao vice-campeão; demais sobreposições seguem as bases ANFP." },
+    calendar: { startDate: "2027-03-06", endDate: "2027-11-28", detailedFixturePending: true },
+    calendarCoverage: "Estrutura de 32 clubes e oito grupos baseada nas bases 2026; grupos e datas 2027 gerados pelo Manager2027, sujeitos à publicação das bases oficiais."
   }
 
 });
