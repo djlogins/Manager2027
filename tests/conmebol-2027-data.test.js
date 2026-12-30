@@ -48,5 +48,5 @@ test("Sul-Americana 2027: possui 16 confrontos preliminares de ida e volta", () 
 
 test("Catálogo: Libertadores e Sul-Americana 2027 têm os totais oficiais", () => {
   assert.equal(getCompetitionById("libertadores-2027")?.participantCount, 47);
-  assert.equal(getCompetitionById("sul-americana-2027")?.participantCount, 48);
+  assert.equal(getCompetitionById("sul-americana-2027")?.participantCount, 56);
 });
