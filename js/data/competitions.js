@@ -17,7 +17,7 @@ export const competitions = Object.freeze([
   {
     id: "sul-americana-2027", name: "CONMEBOL Sul-Americana", shortName: "Sul-Americana",
     season: 2027, country: "América do Sul", federation: "CONMEBOL", tier: "Competição continental",
-    status: "planned", participantCount: 56, startDate: "2027-02-23", endDate: "2027-11-20",
+    status: "planned", participantCount: 48, startDate: "2027-02-23", endDate: "2027-11-20",
     format: {
       preliminary: "44 clubes nacionais: 32 disputam 16 confrontos de ida e volta entre clubes da mesma associação; 12 clubes da Argentina e do Brasil entram diretamente nos grupos.",
       groupStage: "32 clubes em oito grupos de quatro: 16 vencedores da preliminar, 12 diretos e quatro perdedores da Fase 3 da Libertadores.",
