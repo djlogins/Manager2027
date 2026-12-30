@@ -1,3 +1,9 @@
+## [0.156.3] — Escudos da Liga 1 peruana
+
+- Vincula escudos de referência dos 18 clubes participantes usando imagens diretas identificadas para cada equipe.
+- Mantém os escudos como fontes individuais e sem molduras adicionadas pelo Manager2027.
+- Atualiza versão para 0.156.3 e cache offline para v264.
+
 ## [0.156.2] — Sincronização e integração da Liga 1 do Peru
 
 - Sincroniza a versão exibida no aplicativo, pacote e cache offline (v263).
