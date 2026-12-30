@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { getParaguayContinentalPlaces } from "../js/core/paraguay-engine.js";
 import {
   allocateConmebolSeason,
   buildSudamericana2027Entry,
@@ -147,4 +148,19 @@ test("CONMEBOL: marca vaga da Sul-Americana ausente quando há sobreposição co
   const result = allocateConmebolSeason({ nationalPlaces: overlapping });
   assert.ok(result.missing.some(item => item.associationId === "argentina" && item.competition === "sudamericana"));
   assert.equal(result.complete, false);
+});
+
+
+test("CONMEBOL: consolida vagas paraguaias da liga e da Copa Paraguay", () => {
+  const leagueRanking = ["py-a", "py-b", "py-c", "py-d", "py-e", "py-f", "py-g", "py-h", "py-i", "py-j", "py-k", "py-l"];
+  const teams = leagueRanking.map(id => ({ id, competitionIds: ["paraguay-primera-2027"] }));
+  const result = getParaguayContinentalPlaces({
+    leagueProgress: { competitionComplete: true, aperturaChampion: "py-a", clausuraChampion: "py-b", finalRanking: leagueRanking },
+    cupProgress: { competitionComplete: true, finalRanking: ["py-cup", "py-cup-2", "py-cup-3"] },
+    teams
+  });
+  assert.equal(result.status, "completed");
+  assert.equal(result.places.copaLibertadores2028.clubs.length, 4);
+  assert.equal(result.places.copaLibertadores2028.phase1[0], "py-cup");
+  assert.equal(result.places.copaSulAmericana2028.clubs.length, 4);
 });
