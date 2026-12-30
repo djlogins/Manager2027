@@ -33,7 +33,8 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [])
   for (const competition of catalog) {
     const associationId = competition.countryId
       ? String(competition.countryId).toLowerCase()
-      : COUNTRY_ASSOCIATION[competition.country];
+      : COUNTRY_ASSOCIATION[competition.country]
+        ?? (/^(brasileirao-serie-|copa-do-brasil-|supercopa-do-brasil-)/.test(competition.id ?? "") ? "brazil" : null);
     if (!associationId || !collected[associationId]) continue;
     const saved = seasonSnapshot?.competitions?.[competition.id]?.nationalPlaces;
     const places = saved?.places ?? {};
@@ -51,6 +52,30 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [])
   for (const value of Object.values(collected)) {
     value.libertadores = unique(value.libertadores);
     value.sudamericana = unique(value.sudamericana);
+  }
+
+  // No Brasil, as duas vagas da Copa do Brasil têm prioridade própria.
+  // A tabela completa da Série A funciona como fila de repasse quando há
+  // sobreposição entre os finalistas da Copa e os classificados pela liga.
+  const brazilCup = catalog.find(item => item.id === "copa-do-brasil-2027");
+  const brazilLeague = catalog.find(item => item.id === "brasileirao-serie-a-2027");
+  const cupPlaces = seasonSnapshot?.competitions?.[brazilCup?.id]?.nationalPlaces?.places?.copaLibertadores2028;
+  const leaguePlaces = seasonSnapshot?.competitions?.[brazilLeague?.id]?.nationalPlaces?.places ?? {};
+  const cupCandidates = normalize(cupPlaces?.clubs ?? []);
+  const leagueRanking = normalize(
+    leaguePlaces.brazilianLeagueRanking
+      ?? leaguePlaces.copaSulAmericana2028?.clubs
+      ?? leaguePlaces.copaLibertadores2028?.clubs
+      ?? []
+  );
+  if (cupCandidates.length || leagueRanking.length) {
+    collected.brazil.libertadores = unique([
+      cupCandidates[0],
+      ...leagueRanking.slice(0, 5),
+      cupCandidates[1],
+      ...leagueRanking.slice(5)
+    ]);
+    collected.brazil.sudamericana = unique(leagueRanking);
   }
   return collected;
 }
