@@ -86,7 +86,7 @@ export const footballContinents = Object.freeze([
     country("paraguay", "Paraguai", [available("paraguay-primera-2027", "Copa de Primera 2027"), available("copa-paraguay-2027", "Copa Paraguay 2027")]),
     country("peru", "Peru", [available("peru-liga-1-2027", "Liga 1 2027")]),
     country("uruguay", "Uruguai", [available("uruguay-primera-2027", "Primera División 2027"), available("copa-auf-uruguay-2027", "Copa AUF Uruguay 2027")]),
-    country("venezuela", "Venezuela", [planned("venezuela-liga-futve", "Liga FUTVE")])
+    country("venezuela", "Venezuela", [available("venezuela-liga-futve-2027", "Liga FUTVE 2027")])
   ]) }),
   Object.freeze({ id: "asia", name: "Ásia", countries: Object.freeze([
     country("saudi-arabia", "Arábia Saudita", [planned("saudi-pro-league", "Saudi Pro League")]),
