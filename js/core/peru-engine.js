@@ -37,7 +37,11 @@ function rank(rows) {
     a.redCards - b.redCards || a.yellowCards - b.yellowCards ||
     a.clubName.localeCompare(b.clubName, "pt-BR"));
 }
-function tieLoser(firstLeg, secondLeg, winner) {\n  if (!winner) return null;\n  return firstLeg.home === winner ? firstLeg.away : firstLeg.home;\n}\nfunction aggregateWinner(firstLeg, secondLeg, resultMap) {
+function tieLoser(firstLeg, secondLeg, winner) {
+  if (!winner) return null;
+  return firstLeg.home === winner ? firstLeg.away : firstLeg.home;
+}
+function aggregateWinner(firstLeg, secondLeg, resultMap) {
   const a = resultMap.get(firstLeg.id), b = resultMap.get(secondLeg.id);
   if (!a || !b) return null;
   const homeId = firstLeg.home, awayId = firstLeg.away;
@@ -122,7 +126,9 @@ export function createPeruLeagueEngine({ seasonYear = 2027, teams = [], savedRes
         const winner = aggregateWinner(finalTie.firstLeg, finalTie.secondLeg, recorded);
         info.champion = aWinner;
         info.runnerUp = winner ?? null;
-        info.phase1Winner = phase1Winner;\n        info.phase1Loser = tieLoser(phase1.firstLeg, phase1.secondLeg, phase1Winner);\n        info.finalLoser = tieLoser(finalTie.firstLeg, finalTie.secondLeg, winner);
+        info.phase1Winner = phase1Winner;
+        info.phase1Loser = tieLoser(phase1.firstLeg, phase1.secondLeg, phase1Winner);
+        info.finalLoser = tieLoser(finalTie.firstLeg, finalTie.secondLeg, winner);
       }
       return { matches, info };
     }
@@ -138,7 +144,8 @@ export function createPeruLeagueEngine({ seasonYear = 2027, teams = [], savedRes
         const finalistOne = qualifiers.indexOf(winner1) < qualifiers.indexOf(winner2) ? winner1 : winner2;
         const finalistTwo = finalistOne === winner1 ? winner2 : winner1;
         const finalTie = addFinal(finalistOne, finalistTwo);
-        info.champion = aggregateWinner(finalTie.firstLeg, finalTie.secondLeg, recorded);\n        info.finalLoser = tieLoser(finalTie.firstLeg, finalTie.secondLeg, info.champion);
+        info.champion = aggregateWinner(finalTie.firstLeg, finalTie.secondLeg, recorded);
+        info.finalLoser = tieLoser(finalTie.firstLeg, finalTie.secondLeg, info.champion);
       }
     } else {
       // Regras 7.3.1.6–7.3.1.9: semifinal simplificada ou final direta.
