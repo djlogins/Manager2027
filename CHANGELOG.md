@@ -1,3 +1,9 @@
+## [0.158.18] — Etapa 73: definição do Chile 4
+- Implementa o confronto único entre o 3º colocado da Liga de Primera e o campeão elegível da Copa Chile; o vencedor fica com Chile 4 da Libertadores e o perdedor com Chile 4 da Sul-Americana.
+- Aplica as substituições por duplicidade previstas nas bases ANFP 2026: vice da Copa Chile e, se necessário, melhor colocado elegível da liga. Quando os dois finalistas da Copa de la Liga já ocupam Chile 1 e 2, Chile 3 e 4 são repassados aos 3º e 4º da liga.
+- O confronto interno entra no calendário global, tem resultados consolidados e não aparece como competição selecionável de carreira.
+- Inclui testes de repasse, confronto, pênaltis e calendário; versão e cache offline sincronizados.
+
 ## [0.158.17] — Etapa 73: prioridade das vagas venezuelanas
 - Ajusta a ordem oficial da Libertadores venezuelana: campeão absoluto, líder anual (ou vice quando o campeão também lidera), vice da final e repasse pela tabela.
 - Mantém os vice-campeões do Apertura e Clausura como primeiras opções da Sul-Americana, com repasse se já classificados à Libertadores ou rebaixados.
