@@ -34,6 +34,21 @@ test("CONMEBOL: campeões continentais entram sem duplicar vaga nacional", () =>
   assert.equal(result.competitions.sudamericana.some(row => row.clubId === "brazil-sul-2"), false);
 });
 
+test("Libertadores 2027/2028: soma os dois campeões continentais às 45 vagas nacionais", () => {
+  const result = allocateConmebolSeason({
+    nationalPlaces,
+    libertadoresChampion: "holder-libertadores",
+    sudamericanaChampion: "holder-sudamericana"
+  });
+  assert.equal(result.competitions.libertadores.length, 47);
+  assert.equal(new Set(result.competitions.libertadores.map(row => row.clubId)).size, 47);
+});
+
+test("Sul-Americana 2027: total inicial de 44 clubes antes das transferências da Libertadores", () => {
+  const result = buildSudamericana2027Entry({ nationalPlaces });
+  assert.equal(result.preliminary.length + result.directGroups.length, 44);
+});
+
 test("CONMEBOL: aponta vagas nacionais ausentes sem inventar classificados", () => {
   const result = allocateConmebolSeason({ nationalPlaces: { brazil: { libertadores: ["a"], sudamericana: ["b"] } } });
   assert.ok(result.missing.length > 0);
