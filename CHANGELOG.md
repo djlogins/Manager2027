@@ -1,3 +1,11 @@
+## [0.158.29] — Etapa 73: base CONMEBOL 2027
+- Cadastra os 47 participantes iniciais da Libertadores e os 44 participantes iniciais da Sul-Americana, com os confrontos preliminares oficiais.
+- Registra ranking CONMEBOL 2027 e associação nacional dos clubes para os sorteios.
+- Implementa potes, sorteio de grupos, calendário de seis rodadas e critérios oficiais de desempate.
+- Implementa definição por saldo agregado e pênaltis, além dos cruzamentos do playoff da Sul-Americana.
+- Mantém as duas competições em preparação e bloqueia o motor genérico até a integração completa das fases e das transferências entre torneios.
+- Atualiza versão e cache offline.
+
 ## [0.158.28] — Etapa 73: repasses brasileiros CONMEBOL
 - Aplica as cinco vagas nacionais de grupos e duas preliminares da Libertadores conforme o REC da Série A 2027.
 - Repassa vagas quando campeão ou vice da Copa do Brasil também aparece na classificação do Brasileirão ou já possui vaga continental.
