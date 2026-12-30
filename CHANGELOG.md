@@ -1,3 +1,9 @@
+## [0.153.1] — Correção dos escudos colombianos
+
+- Adiciona os escudos externos dos 36 clubes da Liga e da Copa BetPlay.
+- Usa o campo `crestSource` já suportado pelo renderizador de escudos.
+- Atualiza a versão para 0.153.1 e o cache offline para v252, preservando os saves.
+
 ## [0.153.0] — Etapa 67: futebol colombiano 2027
 
 - Adiciona a Liga BetPlay com 20 clubes, Apertura e Finalización, 20 datas, rodada de clássicos, quadrangulares e final em ida e volta.
