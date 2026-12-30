@@ -1,3 +1,10 @@
+## [0.150.0] — Início da carreira boliviana em janeiro
+
+- Carreiras iniciadas com clubes bolivianos agora começam em 01/01/2027, antes da Copa División Profesional e da liga.
+- A janela de transferências de janeiro fica disponível desde o primeiro dia, sem alterar as datas das competições bolivianas.
+- Inclui teste específico para o início da carreira boliviana; cache offline atualizado para v246.
+- Saves existentes preservados.
+
 ## [0.149.0] — Etapa 65: futebol boliviano 2027
 
 - Adiciona os 16 clubes da División Profesional da Bolívia, com escudos e vínculos às competições nacionais.
