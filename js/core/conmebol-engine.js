@@ -81,29 +81,78 @@ function resolveTies(fixtures,results) {
     if(!byTie.has(key)) byTie.set(key,[]);
     byTie.get(key).push(fixture);
   }
-  return [...byTie.values()].map(tie=>tie.sort((a,b)=>(a.leg??1)-(b.leg??1)))
-    .map(tie=>tieWinner(tie[0],tie[1]??null,results));
+  return [...byTie.entries()].map(([tieId,tie])=>{
+    const ordered=tie.sort((a,b)=>(a.leg??1)-(b.leg??1));
+    const result=tieWinner(ordered[0],ordered[1]??null,results);
+    return result?{...result,tieId}:null;
+  });
 }
 function standingsFor(groups,fixtures,results) {
   return Object.fromEntries(Object.entries(groups).map(([id,group])=>[id,{
     ...group, standings:calculateConmebolGroupStandings({group,fixtures:fixtures.filter(m=>m.groupId===id),results,seed:id})
+      .map(row=>({...row,groupId:id}))
   }]));
 }
-function groupKnockoutPairs(groups) {
-  const leaders=rankConmebolGroupPlacements({groups,position:1});
-  const runners=rankConmebolGroupPlacements({groups,position:2});
-  const pairs=[];
-  for(let i=0;i<8;i++) pairs.push([runners[7-i].clubId,leaders[i].clubId]);
-  return pairs;
+function stableHash(value) {
+  let hash=2166136261;
+  for(const character of String(value)){hash^=character.charCodeAt(0);hash=Math.imul(hash,16777619);}
+  return hash>>>0;
 }
-function makeKnockoutRound({competitionId,phase,qualifiers,dates,names,year,round,legs}) {
+function performanceMap(...rankedLists) {
+  return new Map(rankedLists.flat().map(row=>[row.clubId,row.performanceRank]));
+}
+function orientPair(pair,rankByClub,legs) {
+  const rank=id=>rankByClub.get(id)??Number.MAX_SAFE_INTEGER;
+  return legs===1
+    ? [...pair].sort((a,b)=>rank(a)-rank(b))
+    : [...pair].sort((a,b)=>rank(b)-rank(a));
+}
+function drawLibertadoresRoundOf16(groups,seed) {
+  const leaders=rankConmebolGroupPlacements({groups,position:1,seed:seed+"-winners",rankOffset:0});
+  const runners=rankConmebolGroupPlacements({groups,position:2,seed:seed+"-runners",rankOffset:8});
+  const orderedRunners=[...runners].sort((a,b)=>stableHash(seed+a.clubId)-stableHash(seed+b.clubId));
+  const orderedLeaders=[...leaders].sort((a,b)=>stableHash(seed+"-leader-"+a.clubId)-stableHash(seed+"-leader-"+b.clubId));
+  const pairs=[];
+  const search=(index,remaining)=>{
+    if(index===orderedRunners.length)return true;
+    const runner=orderedRunners[index];
+    const candidates=remaining.filter(leader=>leader.groupId!==runner.groupId)
+      .sort((a,b)=>stableHash(seed+runner.clubId+a.clubId)-stableHash(seed+runner.clubId+b.clubId));
+    for(const leader of candidates){
+      pairs[index]=[runner.clubId,leader.clubId];
+      if(search(index+1,remaining.filter(item=>item.clubId!==leader.clubId)))return true;
+    }
+    return false;
+  };
+  if(!search(0,orderedLeaders))throw new Error("Não foi possível sortear as oitavas da Libertadores sem repetir grupos.");
+  return {pairs,rankByClub:performanceMap(leaders,runners)};
+}
+function drawSudamericanaRoundOf16(groups,playoffWinners,rankByClub,seed) {
+  const leaders=rankConmebolGroupPlacements({groups,position:1,seed:seed+"-winners",rankOffset:0});
+  const orderedWinners=[...playoffWinners].sort((a,b)=>
+    stableHash(seed+"-playoff-"+a.winner)-stableHash(seed+"-playoff-"+b.winner));
+  const orderedLeaders=[...leaders].sort((a,b)=>
+    stableHash(seed+"-leader-"+a.clubId)-stableHash(seed+"-leader-"+b.clubId));
+  const pairs=orderedWinners.map((item,index)=>[item.winner,orderedLeaders[index].clubId]);
+  return {pairs,rankByClub:new Map([...rankByClub,...leaders.map(row=>[row.clubId,row.performanceRank])])};
+}
+function bracketQuarterfinals(winners,rankByClub) {
+  return [[winners[0],winners[7]],[winners[1],winners[6]],[winners[2],winners[5]],[winners[3],winners[4]]]
+    .map(pair=>orientPair(pair,rankByClub,2));
+}
+function bracketSemifinals(winners,rankByClub) {
+  return [[winners[0],winners[3]],[winners[1],winners[2]]]
+    .map(pair=>orientPair(pair,rankByClub,2));
+}
+function makeKnockoutRound({competitionId,phase,qualifiers,dates,names,year,round,legs,rankByClub}) {
   const fixtures=[];
-  qualifiers.forEach(([home,away],index)=>{
+  qualifiers.forEach((pair,index)=>{
+    const ordered=orientPair(pair,rankByClub,legs);
     const id=`${competitionId}-${year}-${phase}-${index+1}`;
-    if(legs===1) fixtures.push(match(id,phase,home,away,shiftYear(dates[0],year),names,{
-      competitionId,round,allowPenalties:true,allowExtraTime:phase==="final"
+    if(legs===1) fixtures.push(match(id,phase,ordered[0],ordered[1],shiftYear(dates[0],year),names,{
+      competitionId,round,allowPenalties:true,allowExtraTime:true,neutralVenue:true
     }));
-    else fixtures.push(...makeTwoLegTie(id,competitionId,phase,home,away,dates,names,year,{round}));
+    else fixtures.push(...makeTwoLegTie(id,competitionId,phase,ordered[0],ordered[1],dates,names,year,{round}));
   });
   return fixtures;
 }
