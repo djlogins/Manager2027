@@ -1,3 +1,8 @@
+## [0.158.21] — Etapa 73: data do confronto Chile 4
+- Ajusta a categoria do confronto interno para que o calendário o trate como partida nacional de fim de semana, sem deslocá-lo para a janela de meio de semana reservada a torneios continentais.
+- Mantém a data-base de 12/12/2027 e o ajuste automático apenas se houver conflito real de descanso.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.20] — Etapa 73: validação do calendário Chile 4
 - Ajusta o teste de integração para usar os 16 clubes reais cadastrados na Primera División chilena, reproduzindo os mesmos participantes usados pelo calendário.
 - Mantém a exclusão dos clubes rebaixados das vagas continentais.
