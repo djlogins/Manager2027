@@ -8,6 +8,7 @@ import { allocateNationalPlaces } from "./national-qualification.js";
 import { createMatchEngine } from "./match-engine.js";
 import { createArgentineSeasonEngine } from "./argentina-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
+import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
@@ -78,6 +79,17 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "copa-argentina-2027") {
     const teams = getClubsForCompetition(competitionId);
     const cup = createCopaArgentinaSeasonEngine({ seasonYear, teams, savedResults });
+    return Object.freeze({
+      getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
+      getProgress: cup.getProgress, getGroups: cup.getGroups,
+      getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics, getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
+    });
+  }
+  if (competitionId === "copa-division-profesional-bolivia-2027") {
+    const cup = createBoliviaCupEngine({ seasonYear, teams: getClubsForCompetition(competitionId), savedResults });
     return Object.freeze({
       getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
       recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
