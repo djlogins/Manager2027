@@ -38,7 +38,7 @@ function winner(match, results) {
   return null;
 }
 export function createCopaArgentinaSeasonEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
-  if (!Number.isInteger(seasonYear) || seasonYear < 2027 || teams.length !== 64 ||
+  if (seasonYear !== 2027 || teams.length !== 64 ||
       new Set(teams.map(team => team.id)).size !== 64 || teams.some(team => !team?.id || !team?.name)) {
     throw new TypeError("A Copa Argentina exige 64 clubes válidos e sem duplicidade.");
   }
