@@ -68,19 +68,20 @@ test("Copa Paraguay avança por fases com chaveamento correto e termina em 78 pa
 
 test("vagas paraguaias consideram bicampeão, campeão da Copa e repasse ao vice ou terceiro elegível",()=>{
  const teams=getClubsForCompetition("copa-paraguay-2027");
- const leagueProgress={competitionComplete:true,aperturaChampion:"champ-a",clausuraChampion:"champ-b",finalRanking:["champ-a","champ-b","league-1","league-2","league-3","league-4","league-5","league-6","league-7","league-8","league-9","league-10"]};
- const cupProgress={competitionComplete:true,finalRanking:["cup-winner","league-2","league-3","league-4"]};
+ const top=getClubsForCompetition("paraguay-primera-2027").map(team=>team.id);
+ const leagueProgress={competitionComplete:true,aperturaChampion:top[0],clausuraChampion:top[1],finalRanking:top};
+ const cupProgress={competitionComplete:true,finalRanking:["rubi-nu",top[3],top[4],top[5]]};
  const places=getParaguayContinentalPlaces({leagueProgress,cupProgress,teams});
  assert.equal(places.status,"completed");
- assert.deepEqual(places.places.copaLibertadores2028.groupStage,["champ-a","champ-b"]);
- assert.deepEqual(places.places.copaLibertadores2028.phase2,["league-1"]);
- assert.deepEqual(places.places.copaLibertadores2028.phase1,["cup-winner"]);
- assert.deepEqual(places.places.copaSulAmericana2028.clubs,["league-2","league-3","league-4","league-5"]);
- assert.equal(places.copaParaguaySlot.clubId,"cup-winner");
- const repassed=getParaguayContinentalPlaces({leagueProgress,cupProgress:{...cupProgress,finalRanking:["champ-a","league-2","league-3","league-4"]},teams});
- assert.deepEqual(repassed.places.copaLibertadores2028.phase1,["league-2"]);
- assert.deepEqual(repassed.places.copaSulAmericana2028.clubs,["league-3","league-4","league-5","league-6"]);
- const double=getParaguayContinentalPlaces({leagueProgress:{...leagueProgress,clausuraChampion:"champ-a",finalRanking:["champ-a","league-1","league-2","league-3","league-4","league-5","league-6","league-7","league-8","league-9","league-10","league-11"]},cupProgress,teams});
- assert.deepEqual(double.places.copaLibertadores2028.groupStage,["champ-a","league-1"]);
- assert.deepEqual(double.places.copaLibertadores2028.phase2,["league-2"]);
+ assert.deepEqual(places.places.copaLibertadores2028.groupStage,[top[0],top[1]]);
+ assert.deepEqual(places.places.copaLibertadores2028.phase2,[top[2]]);
+ assert.deepEqual(places.places.copaLibertadores2028.phase1,["rubi-nu"]);
+ assert.deepEqual(places.places.copaSulAmericana2028.clubs,[top[3],top[4],top[5],top[6]]);
+ assert.equal(places.copaParaguaySlot.clubId,"rubi-nu");
+ const repassed=getParaguayContinentalPlaces({leagueProgress,cupProgress:{...cupProgress,finalRanking:[top[0],top[3],top[4],top[5]]},teams});
+ assert.deepEqual(repassed.places.copaLibertadores2028.phase1,[top[3]]);
+ assert.deepEqual(repassed.places.copaSulAmericana2028.clubs,[top[4],top[5],top[6],top[7]]);
+ const double=getParaguayContinentalPlaces({leagueProgress:{...leagueProgress,clausuraChampion:top[0],finalRanking:top},cupProgress,teams});
+ assert.deepEqual(double.places.copaLibertadores2028.groupStage,[top[0],top[1]]);
+ assert.deepEqual(double.places.copaLibertadores2028.phase2,[top[2]]);
 });
