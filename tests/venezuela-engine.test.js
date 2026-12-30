@@ -79,3 +79,16 @@ test("Venezuela não entrega vaga continental ao último colocado rebaixado", ()
   assert.equal(result.places.copaSulAmericana2028.clubs.includes("ven-14"), false);
   assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ven-5", "ven-6", "ven-7", "ven-8"]);
 });
+
+
+test("Venezuela separa o líder anual do campeão e respeita o vice da final", () => {
+  const teams = Array.from({ length: 14 }, (_, index) => ({ id: "ven-" + (index + 1) }));
+  const order = ["ven-2","ven-3","ven-4","ven-5","ven-1","ven-6","ven-7","ven-8","ven-9","ven-10","ven-11","ven-12","ven-13","ven-14"];
+  const result = getVenezuelaContinentalPlaces({
+    competitionComplete: true, champion: "ven-1", runnerUp: "ven-6",
+    annualStandings: order.map(clubId => ({ clubId })),
+    phases: [{ id: "apertura", runnerUp: "ven-3" }, { id: "clausura", runnerUp: "ven-4" }]
+  }, teams);
+  assert.deepEqual(result.places.copaLibertadores2028.clubs, ["ven-1","ven-2","ven-6","ven-3"]);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ven-4","ven-5","ven-7","ven-8"]);
+});
