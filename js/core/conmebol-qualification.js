@@ -562,3 +562,27 @@ export function calculateConmebolGroupStandings({ group, fixtures = [], results 
     : items);
   return tiedGroups.flat().map((row, index) => ({ ...row, rank: index + 1 }));
 }
+
+
+export function resolveConmebolTwoLegTie({ firstLeg, secondLeg } = {}) {
+  if (!firstLeg?.home || !firstLeg?.away || !secondLeg?.home || !secondLeg?.away ||
+      !firstLeg.result || !secondLeg.result) {
+    throw new TypeError("A definição exige os resultados das duas partidas.");
+  }
+  const goals = new Map([[firstLeg.home,0],[firstLeg.away,0]]);
+  goals.set(firstLeg.home, goals.get(firstLeg.home) + readMatchGoals(firstLeg.result, "home"));
+  goals.set(firstLeg.away, goals.get(firstLeg.away) + readMatchGoals(firstLeg.result, "away"));
+  goals.set(secondLeg.home, (goals.get(secondLeg.home) ?? 0) + readMatchGoals(secondLeg.result, "home"));
+  goals.set(secondLeg.away, (goals.get(secondLeg.away) ?? 0) + readMatchGoals(secondLeg.result, "away"));
+  const [home, away] = [...goals.entries()].sort((a,b) => b[1]-a[1]);
+  if (home[1] !== away[1]) return { winner: home[0], loser: away[0], aggregate: Object.fromEntries(goals), decidedBy: "aggregate" };
+  const homePens = secondLeg.result.homePenalties ?? secondLeg.result.homePenaltiesScore ?? null;
+  const awayPens = secondLeg.result.awayPenalties ?? secondLeg.result.awayPenaltiesScore ?? null;
+  if (homePens === null || awayPens === null) {
+    return { winner: null, loser: null, aggregate: Object.fromEntries(goals), decidedBy: null, requiresPenalties: true };
+  }
+  if (Number(homePens) === Number(awayPens)) throw new Error("A disputa de pênaltis precisa ter um vencedor.");
+  const winner = Number(homePens) > Number(awayPens) ? secondLeg.home : secondLeg.away;
+  const loser = winner === secondLeg.home ? secondLeg.away : secondLeg.home;
+  return { winner, loser, aggregate: Object.fromEntries(goals), decidedBy: "penalties", requiresPenalties: false };
+}
