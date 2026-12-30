@@ -471,7 +471,7 @@ export function simulateGlobalFootball(career, {
       });
       if (uruguayPlaces.status === "completed") uruguayLeague.nationalPlaces = uruguayPlaces;
     }
-    const nextBrazilianParticipants = getBrazilianSeasonParticipants(previousState, seasonYear + 1);
+    const nextBrazilianParticipants = getBrazilianSeasonParticipants(previousState, year + 1);
     const eligibleBrazilianClubs = nextBrazilianParticipants?.serieA?.map(club => club.id ?? club.clubId).filter(Boolean) ?? null;
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog, {
       eligibleByAssociation: eligibleBrazilianClubs ? { brazil: eligibleBrazilianClubs } : {}
