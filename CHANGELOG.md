@@ -1,6 +1,6 @@
 ## [0.146.0] — Etapa 63: escudos brasileiros adicionais
 
-- Vincula 17 escudos locais a clubes brasileiros que estavam sem imagem no catálogo.
+- Vincula 24 escudos locais a clubes brasileiros que estavam sem imagem no catálogo.
 - Adiciona os arquivos SVG ao cache offline v242 e registra a origem dos arquivos.
 - Inclui testes para validar os escudos e seus vínculos.
 - A busca inicial identificou outros clubes sem escudo; a cobertura será ampliada em novas rodadas desta etapa.
