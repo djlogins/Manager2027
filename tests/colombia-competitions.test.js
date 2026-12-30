@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
+import { getCompetitionById } from "../js/data/competitions.js";
+
+const leagueId="liga-betplay-colombia-2027";
+const cupId="copa-betplay-colombia-2027";
+
+test("Liga BetPlay 2027 cadastra exatamente 20 clubes da primeira divisão",()=>{
+ const teams=getClubsForCompetition(leagueId);
+ assert.equal(teams.length,20);
+ assert.equal(new Set(teams.map(t=>t.id)).size,20);
+ assert.ok(teams.every(t=>t.countryId==="colombia"));
+ assert.equal(getCompetitionById(leagueId).participantCount,20);
+});
+
+test("Liga BetPlay gera Apertura e Finalización com 20 datas e 400 jogos regulares",()=>{
+ const engine=createSeasonEngine(leagueId),fixtures=engine.getFixtures();
+ assert.equal(fixtures.length,400);
+ assert.equal(fixtures.filter(m=>m.phase==="apertura").length,200);
+ assert.equal(fixtures.filter(m=>m.phase==="finalizacion").length,200);
+ for(const phase of ["apertura","finalizacion"]){
+  for(let round=1;round<=20;round++)assert.equal(fixtures.filter(m=>m.phase===phase&&m.round===round).length,10);
+  for(const team of getClubsForCompetition(leagueId)){
+   assert.equal(fixtures.filter(m=>m.phase===phase&&(m.home===team.id||m.away===team.id)).length,20,team.id);
+  }
+ }
+});
+
+test("a data de clássicos da Liga BetPlay ocorre na rodada 10",()=>{
+ const fixtures=createSeasonEngine(leagueId).getFixtures().filter(m=>m.phase==="apertura"&&m.round===10);
+ assert.equal(fixtures.length,10);
+ assert.ok(fixtures.some(m=>[m.home,m.away].includes("america-cali")&&[m.home,m.away].includes("deportivo-cali")));
+ assert.ok(fixtures.some(m=>[m.home,m.away].includes("atletico-nacional")&&[m.home,m.away].includes("independiente-medellin")));
+});
+
+test("Liga BetPlay libera dois quadrangulares de quatro clubes após a fase regular",()=>{
+ const engine=createSeasonEngine(leagueId),fixtures=engine.getFixtures();
+ for(const match of fixtures)assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ const available=engine.getAvailableMatches();
+ assert.equal(available.filter(m=>m.phase==="cuadrangular-1").length,12);
+ assert.equal(available.filter(m=>m.phase==="cuadrangular-2").length,12);
+});
+
+test("Copa BetPlay reúne 36 afiliados sem cadastrar uma segunda divisão jogável",()=>{
+ const teams=getClubsForCompetition(cupId),engine=createSeasonEngine(cupId);
+ assert.equal(teams.length,36);
+ assert.equal(new Set(teams.map(t=>t.id)).size,36);
+ assert.equal(getCompetitionById(cupId).participantCount,36);
+ assert.equal(engine.getFixtures().filter(m=>m.phase==="fase-1a").length,40);
+ assert.equal(engine.getFixtures().filter(m=>m.phase==="fase-1b").length,16);
+ assert.equal(getClubsForCompetition("torneo-betplay-colombia-2027").length,0);
+});
