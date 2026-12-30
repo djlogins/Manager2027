@@ -212,13 +212,20 @@ export function allocateConmebolSeason({
   nationalPlaces = {},
   libertadoresChampion = null,
   sudamericanaChampion = null,
-  eligibleByAssociation = {}
+  eligibleByAssociation = {},
+  requireContinentalChampions = false
 } = {}) {
   const libertadores = [];
   const sudamericana = [];
   const missing = [];
   const origins = {};
   const continentalWinners = unique([libertadoresChampion, sudamericanaChampion]);
+  if (requireContinentalChampions && !libertadoresChampion) {
+    missing.push({ competition:"libertadores", source:"continental-champion", required:1, available:0 });
+  }
+  if (requireContinentalChampions && !sudamericanaChampion) {
+    missing.push({ competition:"sudamericana", source:"continental-champion", required:1, available:0 });
+  }
 
   const associationForChampion = clubId => {
     if (!clubId) return null;
