@@ -23,6 +23,7 @@ on:
       - etapa-26-primeiras-divisoes-mundiais
       - etapa-51-campeonato-rondoniense-2027
       - etapa-59-campeonato-argentino-2027
+      - etapa-70-futebol-peruano-2027
   pull_request:
   workflow_dispatch:
 permissions:

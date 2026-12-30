@@ -562,7 +562,25 @@ export const clubs = Object.freeze([
   {"id":"general-caballero-canindeyu","name":"General Caballero (K)","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"10-de-julio","name":"10 de Julio","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"atletico-naciones-unidas","name":"Atlético Naciones Unidas","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
-  {"id":"general-caballero-alto-paraguay","name":"General Caballero (FO)","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]}
+  {"id":"general-caballero-alto-paraguay","name":"General Caballero (FO)","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
+  { id: "adt-peru", name: "ADT", country: "Peru", countryId: "peru", crestSource: "https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F21314.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "alianza-atletico", name: "Alianza Atlético", country: "Peru", countryId: "peru", crestSource: "https://images.seeklogo.com/logo-png/44/1/club-alianza-atletico-logo-png_seeklogo-442395.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "alianza-lima", name: "Alianza Lima", country: "Peru", countryId: "peru", crestSource: "https://www.ceroacero.es/img/logos/equipas/2349_imgbank_1688371573.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "atletico-grau", name: "Atlético Grau", country: "Peru", countryId: "peru", crestSource: "https://a.espncdn.com/i/teamlogos/soccer/500-dark/20293.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "carlos-mannucci", name: "Carlos A. Mannucci", country: "Peru", countryId: "peru", crestSource: "https://2.bp.blogspot.com/-aClz8rOfn_8/WWUYXCSaziI/AAAAAAABMrA/cuaEf6EmJFcw8gmh2jrKEnWsWlecBRfKgCLcBGAs/s1600/Carlos%2BA%2BMannucci.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "cd-moquegua", name: "CD Moquegua", country: "Peru", countryId: "peru", crestSource: "https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F131654.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "cienciano", name: "Cienciano", country: "Peru", countryId: "peru", crestSource: "https://assets.footylogos.com/previews/cienciano-del-cusco/cienciano-del-cusco-logo-footylogos-1200.webp", competitionIds: ["peru-liga-1-2027"] },
+  { id: "comerciantes-unidos", name: "Comerciantes Unidos", country: "Peru", countryId: "peru", crestSource: "https://assets.footylogos.com/previews/comerciantes-unidos/comerciantes-unidos-logo-footylogos-1200.webp", competitionIds: ["peru-liga-1-2027"] },
+  { id: "cusco-fc", name: "Cusco FC", country: "Peru", countryId: "peru", crestSource: "https://www.ogol.com.br/img/logos/equipas/69825_imgbank_1688373908.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "deportivo-garcilaso", name: "Deportivo Garcilaso", country: "Peru", countryId: "peru", crestSource: "https://www.ceroacero.es/img/logos/equipas/81566_imgbank_1688373459.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "fbc-melgar", name: "FBC Melgar", country: "Peru", countryId: "peru", crestSource: "https://assets.football-logos.cc/logos/peru/700x700/melgar.f1cc8fc8.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "juan-pablo-ii", name: "Juan Pablo II College", country: "Peru", countryId: "peru", crestSource: "https://cdn.prod.website-files.com/68f550992570ca0322737dc2/69f761613780ce58aa9c6616_juan-pablo-ii-footylogos.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "los-chankas", name: "Los Chankas", country: "Peru", countryId: "peru", crestSource: "https://www.ogol.com.br/img/logos/equipas/265077_imgbank_1741948444.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "sport-huancayo", name: "Sport Huancayo", country: "Peru", countryId: "peru", crestSource: "https://a.espncdn.com/combiner/i?img=%2Fi%2Fteamlogos%2Fsoccer%2F500%2F10318.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "sporting-cristal", name: "Sporting Cristal", country: "Peru", countryId: "peru", crestSource: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Escudo_de_Sporting_Cristal_%28version_2018%29.svg/1280px-Escudo_de_Sporting_Cristal_%28version_2018%29.svg.png?_=20220822044136", competitionIds: ["peru-liga-1-2027"] },
+  { id: "universitario-peru", name: "Universitario", country: "Peru", countryId: "peru", crestSource: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Logo_oficial_de_Universitario.png/500px-Logo_oficial_de_Universitario.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "san-martin-peru", name: "Universidad San Martín", country: "Peru", countryId: "peru", crestSource: "https://seeklogo.com/images/C/club-deportivo-universidad-san-martin-de-porres-logo-473D569AC2-seeklogo.com.png", competitionIds: ["peru-liga-1-2027"] },
+  { id: "deportivo-binacional", name: "Deportivo Binacional", country: "Peru", countryId: "peru", crestSource: "https://www.clipartmax.com/png/middle/475-4750084_240-%C3%97-240-pixels-deportivo-binacional-escudo.png", competitionIds: ["peru-liga-1-2027"] },
 ]);
 
 export function getClubsForCompetition(competitionId) {

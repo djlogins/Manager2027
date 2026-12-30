@@ -1,3 +1,32 @@
+## [0.156.3] — Escudos da Liga 1 peruana
+
+- Vincula escudos de referência dos 18 clubes participantes usando imagens diretas identificadas para cada equipe.
+- Mantém os escudos como fontes individuais e sem molduras adicionadas pelo Manager2027.
+- Atualiza versão para 0.156.3 e cache offline para v264.
+
+## [0.156.2] — Sincronização e integração da Liga 1 do Peru
+
+- Sincroniza a versão exibida no aplicativo, pacote e cache offline (v263).
+- Corrige o progresso da Liga 1 para expor as fases Apertura, Clausura e Play-Offs ao calendário e à carreira.
+- Ajusta a cobertura CONMEBOL para reconhecer o identificador interno da Liga 1 peruana.
+- Atualiza testes de catálogo para os 18 clubes peruanos incorporados.
+- Mantém o formato de 2026 como adaptação de jogo, sem apresentá-lo como regulamento oficial de 2027.
+
+## [0.156.1] — Correção dos Play-Offs da Liga 1 do Peru
+
+- Implementa progressão jogável dos Play-Offs em ida e volta, incluindo cenários de campeões distintos, bicampeão e classificação direta.
+- Aplica os critérios de desempate do regulamento FPF 2026: pontos, saldo de gols e pênaltis.
+- Corrige a distribuição de quatro vagas para Libertadores e quatro para Sul-Americana conforme a classificação final.
+- Amplia os testes automatizados para a conclusão da temporada e os Play-Offs.
+- Atualiza versão para 0.156.1 e cache offline para v262.
+
+## [0.156.0] — Etapa 70: Liga 1 do Peru 2027
+
+- Cadastra 18 clubes, incluindo o Deportivo Binacional; Sport Boys permanece fora por pendência de elegibilidade.
+- Implementa Apertura e Clausura em turno único, com 17 rodadas cada e tabela acumulada, usando o regulamento de 2026 como referência adaptada.
+- Registra que o formato completo de 2027 ainda não foi publicado; datas detalhadas são geradas pelo Manager2027.
+- Atualiza versão para 0.156.0 e cache offline para v261.
+
 ## [0.155.6] — Classificação continental paraguaia
 
 - Calcula os dois campeões em fase de grupos; em caso de bicampeão, melhor não campeão também vai aos grupos.
