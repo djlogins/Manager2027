@@ -57,7 +57,8 @@ test("Copa Paraguay avança por fases com chaveamento correto e termina em 77 pa
  assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="semifinais").length,2);
  playPhase("semifinais");
  assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="final").length,1);
- playPhase("final");
- assert.equal(engine.getProgress().totalMatches,77);
+ assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="terceiro-lugar").length,1);
+ playPhase("final");playPhase("terceiro-lugar");
+ assert.equal(engine.getProgress().totalMatches,78);
  assert.equal(engine.getProgress().competitionComplete,true);
 });
