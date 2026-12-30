@@ -131,7 +131,7 @@ test("as regras estaduais cadastradas completam as 64 vagas da Série D sem depe
     rulesProvider: getCompetitionRules
   });
   assert.ok(participants);
-  assert.equal(stateCompetitions.length, 26);
+  assert.equal(stateCompetitions.length, 27);
   assert.equal(participants.transition.stateQualified.length, 64);
   assert.equal(participants.serieD.length, 96);
 });
