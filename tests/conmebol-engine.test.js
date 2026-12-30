@@ -57,7 +57,7 @@ test("Libertadores desbloqueia Fase 2, Fase 3 e grupos conforme resultados",()=>
 
 test("Sul-Americana aguarda a transferência da Libertadores antes de formar grupos",()=>{
   const engine=createSeasonEngine("sul-americana-2027",[],{
-    participants:{libertadoresPhase3Losers:["palmeiras","flamengo","cruzeiro","gremio"]}
+    participants:{libertadoresPhase3Losers:["bolivar","colo-colo","junior","independiente-del-valle"]}
   });
   for(const match of engine.getAvailableMatches().filter(item=>item.leg===1))
     assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
