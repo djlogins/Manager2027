@@ -299,3 +299,14 @@ test("CONMEBOL: usa vagas consolidadas da liga e ordena a exceção da copa boli
   assert.deepEqual(collected.argentina.libertadores,["arg-lib-1","arg-lib-2","arg-lib-3","arg-lib-4","arg-lib-5","arg-lib-6"]);
   assert.deepEqual(collected.bolivia.libertadores,["bol-lib-1","bol-lib-2","bol-cup-champion","bol-cup-runner-up"]);
 });
+
+
+test("Alocação CONMEBOL 2028 não fica completa sem os dois campeões continentais",()=>{
+  const allocation=allocateConmebolSeason({
+    nationalPlaces:{},
+    requireContinentalChampions:true
+  });
+  assert.equal(allocation.complete,false);
+  assert.ok(allocation.missing.some(item=>item.competition==="libertadores"&&item.source==="continental-champion"));
+  assert.ok(allocation.missing.some(item=>item.competition==="sudamericana"&&item.source==="continental-champion"));
+});
