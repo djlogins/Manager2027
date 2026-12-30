@@ -11,17 +11,18 @@ export function getChilePlayoffSetup({ leagueProgress, copaLigaProgress, copaChi
     return { status: "awaiting-national-competitions", participants: [] };
   }
   const ranking = (leagueProgress.finalRanking ?? []).filter(Boolean);
-  const eligible = new Set(teams.map(team => team.id));
+  const relegated = new Set(leagueProgress.relegated ?? []);
+  const eligible = new Set(teams.map(team => team.id).filter(id => !relegated.has(id)));
   if (ranking.length < 8) return { status: "insufficient-league-ranking", participants: [] };
   const firstTwo = ranking.slice(0, 2);
   const ligaRunnerUp = runnerUp(copaLigaProgress);
   const ligaFinalists = [copaLigaProgress.champion, ligaRunnerUp].filter(Boolean);
   const ligaChampion = copaLigaProgress.champion;
-  const chile3 = !firstTwo.includes(ligaChampion)
+  const chile3 = !firstTwo.includes(ligaChampion) && eligible.has(ligaChampion)
     ? ligaChampion
-    : ligaRunnerUp && !firstTwo.includes(ligaRunnerUp)
+    : ligaRunnerUp && !firstTwo.includes(ligaRunnerUp) && eligible.has(ligaRunnerUp)
       ? ligaRunnerUp
-      : ranking[2];
+      : ranking.find(id => !firstTwo.includes(id) && eligible.has(id));
   const baseLibertadores = [...new Set([...firstTwo, chile3])];
   if (baseLibertadores.length !== 3) return { status: "insufficient-liga-cup-data", participants: [] };
 
