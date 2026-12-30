@@ -4,7 +4,8 @@ import { getClubsForCompetition } from "../js/data/clubs.js";
 import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027, LIBERTADORES_2027, SULAMERICANA_2027 } from "../js/data/conmebol-2027.js";
 import {
   buildLibertadoresGroupPots, buildSudamericanaGroupPots,
-  calculateConmebolGroupStandings, drawConmebolGroups, generateConmebolGroupFixtures
+  calculateConmebolGroupStandings, drawConmebolGroups, generateConmebolGroupFixtures,
+  resolveConmebolTwoLegTie
 } from "../js/core/conmebol-qualification.js";
 
 const allClubs = [
@@ -130,4 +131,31 @@ test("Desempate CONMEBOL: cartões vermelhos e amarelos são aplicados após sal
   assert.equal(table[3].clubId, "A");
   assert.equal(table[3].redCards, 1);
   assert.equal(table.find(row => row.clubId === "B").yellowCards, 1);
+});
+
+
+test("Confronto CONMEBOL: saldo agregado define sem regra de gol fora", () => {
+  const result = resolveConmebolTwoLegTie({
+    firstLeg: { home:"A", away:"B", result:{homeGoals:1,awayGoals:0} },
+    secondLeg: { home:"B", away:"A", result:{homeGoals:2,awayGoals:1} }
+  });
+  assert.equal(result.winner, "B");
+  assert.equal(result.decidedBy, "aggregate");
+  assert.equal(result.aggregate.A, 2);
+  assert.equal(result.aggregate.B, 2);
+});
+
+test("Confronto CONMEBOL: empate agregado exige pênaltis na volta", () => {
+  const tied = resolveConmebolTwoLegTie({
+    firstLeg: { home:"A", away:"B", result:{homeGoals:1,awayGoals:0} },
+    secondLeg: { home:"B", away:"A", result:{homeGoals:1,awayGoals:0} }
+  });
+  assert.equal(tied.requiresPenalties, true);
+  assert.equal(tied.winner, null);
+  const decided = resolveConmebolTwoLegTie({
+    firstLeg: { home:"A", away:"B", result:{homeGoals:1,awayGoals:0} },
+    secondLeg: { home:"B", away:"A", result:{homeGoals:1,awayGoals:0,homePenalties:4,awayPenalties:3} }
+  });
+  assert.equal(decided.winner, "B");
+  assert.equal(decided.decidedBy, "penalties");
 });
