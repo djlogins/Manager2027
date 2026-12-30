@@ -1,3 +1,7 @@
+## [0.158.7] — Etapa 73: preservação histórica das vagas paraguaias
+- Snapshots de temporadas anteriores passam a preservar os dados completos da Primera División e da Copa Paraguay, permitindo consolidar as vagas continentais após a simulação histórica.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.6] — Etapa 73: integração das vagas do Paraguai
 - O fluxo global preserva os dados finais da Primera División e da Copa Paraguay para calcular em conjunto as vagas continentais.
 - A vaga da Copa Paraguay é distribuída com a regra de elegibilidade da primeira divisão e os repasses previstos no motor paraguaio; a saída consolidada passa a alimentar a transição CONMEBOL.
