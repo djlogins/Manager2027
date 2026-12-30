@@ -147,8 +147,8 @@ export function createEcuadorCopaDeLaLigaEngine({ seasonYear = 2027, teams = [],
     const all = [...fixtures, ...knockout.flat()];
     const finalMatches = knockout.at(-1) ?? [];
     const finalMatch = finalMatches[0];
-    const champion = finalMatch ? winner(finalMatch, results) : null;
-    const runnerUp = champion ? (champion === finalMatch.home ? finalMatch.away : finalMatch.home) : null;
+    const champion = finalMatches.length === 2 ? tieWinner(finalMatches[0], finalMatches[1], results) : null;
+    const runnerUp = champion && finalMatch ? (champion === finalMatch.home ? finalMatch.away : finalMatch.home) : null;
     const phases = [
       { id: "fase-de-grupos", name: "Fase de grupos", state: fixtures.every(match => results.has(match.id)) ? "completed" : results.size ? "in-progress" : "scheduled", matches: fixtures.map(match => ({ ...match, ...(results.has(match.id) ? { ...results.get(match.id), status: "played" } : {}) })) },
       ...phaseConfigs.map((config, index) => {
