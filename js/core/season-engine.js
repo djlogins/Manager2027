@@ -132,7 +132,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     const league = createNationalLeagueEngine({
       competitionId, seasonYear, teams,
       startDate: seasonYear + "-01-30",
-      calendar: seasonYear === 2027 ? { roundIntervals } : {},
+      calendar: { roundIntervals },
       savedResults, relegationPlaces: 2
     });
     const getFixtures = () => league.getFixtures().map(match => ({
