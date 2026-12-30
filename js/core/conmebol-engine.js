@@ -184,7 +184,8 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
         libertadoresChampion:participants.libertadoresChampion??"palmeiras",
         sudamericanaChampion:participants.sudamericanaChampion??"boca-juniors"
       });
-      groups=drawConmebolGroups({pots,teamsById:Object.fromEntries(teams.map(team=>[team.id,team])),seed:LIB+"-"+yearSafe(seasonYear),allowSameCountryWithPhase3:true});
+      groups=drawConmebolGroups({pots,teamsById:Object.fromEntries(teams.map(team=>[team.id,team])),seed:LIB+"-"+yearSafe(seasonYear),allowSameCountryWithPhase3:true,
+        fixedGroupA:participants.libertadoresChampion??"palmeiras"});
     } else {
       const winners=firstWinners.map(item=>item.winner);
       const libLosers=unique(participants.libertadoresPhase3Losers??[]);
