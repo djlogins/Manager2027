@@ -1,3 +1,8 @@
+## [0.158.27] — Etapa 73: validação do repasse continental
+- Corrige o teste de repasse para verificar o identificador do clube dentro do registro de vaga.
+- Mantém a regra de reposição da vaga nacional quando o campeão continental já estava classificado.
+- Atualiza versão e cache offline.
+
 ## [0.158.26] — Etapa 73: repasse correto das vagas continentais
 - Corrige a alocação da Libertadores e da Sul-Americana quando os campeões continentais também se classificam por seus campeonatos nacionais.
 - Repassa a vaga nacional ao próximo clube elegível, sem duplicar participantes nem reduzir o total de vagas.
