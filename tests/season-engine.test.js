@@ -209,3 +209,14 @@ test("Bolívia 2027: Copa División Profesional tem grupos e mata-mata progressi
   assert.deepEqual(engine.getNationalPlaces().places.copaLibertadores2028.clubs, [progress.champion, progress.runnerUp]);
   assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.required, 2);
 });
+
+test("Libertadores e Sul-Americana não caem no motor genérico enquanto estão em preparação", () => {
+  assert.throws(
+    () => createSeasonEngine("libertadores-2027"),
+    /motor de fases ainda não integrado/
+  );
+  assert.throws(
+    () => createSeasonEngine("sul-americana-2027"),
+    /motor de fases ainda não integrado/
+  );
+});
