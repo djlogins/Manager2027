@@ -51,6 +51,24 @@ test("Sul-Americana 2027: total inicial de 44 clubes antes das transferências d
   assert.equal(result.preliminary.length + result.directGroups.length, 44);
 });
 
+test("CONMEBOL: repassa vagas nacionais quando campeões continentais já estavam classificados", () => {
+  const extended = JSON.parse(JSON.stringify(nationalPlaces));
+  extended.argentina.libertadores.push("argentina-lib-7");
+  extended.brazil.sudamericana.push("brazil-sul-7");
+  const result = allocateConmebolSeason({
+    nationalPlaces: extended,
+    libertadoresChampion: "argentina-lib-3",
+    sudamericanaChampion: "brazil-sul-2"
+  });
+  assert.equal(result.competitions.libertadores.length, 47);
+  assert.equal(new Set(result.competitions.libertadores.map(row => row.clubId)).size, 47);
+  assert.ok(result.competitions.libertadores.some(row => row.clubId === "argentina-lib-7"));
+  assert.equal(result.competitions.sudamericana.length, 44);
+  assert.ok(result.competitions.sudamericana.includes("brazil-sul-7"));
+  assert.equal(result.competitions.sudamericana.includes("brazil-sul-2"), false);
+  assert.equal(result.missing.length, 0);
+});
+
 test("CONMEBOL: aponta vagas nacionais ausentes sem inventar classificados", () => {
   const result = allocateConmebolSeason({ nationalPlaces: { brazil: { libertadores: ["a"], sudamericana: ["b"] } } });
   assert.ok(result.missing.length > 0);
