@@ -240,7 +240,7 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       const libLosers=unique(participants.libertadoresPhase3Losers??[]);
       if(libLosers.length!==4) return finish("Aguardando os quatro perdedores da Fase 3 da Libertadores para completar os grupos.");
       const pots=buildSudamericanaGroupPots({directAndPreliminaryWinners:[...data.directGroups,...winners],libertadoresPhase3Losers:libLosers});
-      groups=drawConmebolGroups({pots,teamsById:Object.fromEntries(teams.map(team=>[team.id,team])),seed:SUD+"-"+yearSafe(seasonYear),allowSameCountryWithPhase3:true});
+      groups=drawConmebolGroups({pots,teamsById:Object.fromEntries(teams.map(team=>[team.id,team])),seed:SUD+"-"+yearSafe(seasonYear)});
       libThirds=unique(participants.libertadoresThirds??[]);
     }
     const dates=GROUP_DATES.map(date=>shiftYear(date,seasonYear));
