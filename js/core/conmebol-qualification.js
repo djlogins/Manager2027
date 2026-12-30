@@ -549,7 +549,7 @@ export function calculateConmebolGroupStandings({ group, fixtures = [], results 
     return values.map(value => keyed.get(value));
   });
 
-  tiedGroups = refine(tiedGroups, row => headToHead(new Set(tiedGroups.flat().map(item => item.clubId)), row.clubId).points);
+  tiedGroups = refine(tiedGroups, (row, ids) => headToHead(ids, row.clubId).points);
   // A cada novo empate, os critérios seguintes consideram somente os clubes ainda empatados.
   tiedGroups = refine(tiedGroups, (row, ids) => headToHead(ids, row.clubId).goalDifference);
   tiedGroups = refine(tiedGroups, (row, ids) => headToHead(ids, row.clubId).goalsFor);
