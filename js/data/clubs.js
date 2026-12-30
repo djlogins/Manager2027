@@ -367,6 +367,24 @@ export const clubs = Object.freeze([
   { id: "san-antonio-bulo-bulo", name: "San Antonio Bulo Bulo", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/sant_ant_bulo_bulo_bol.png" },
   { id: "real-oruro", name: "Real Oruro", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/realoruro_bol.png" },
   { id: "universitario-de-vinto", name: "FC Universitario de Vinto", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/universitario_vinto_bol.jpg" }
+
+  // Liga de Primera Chile 2027 — escudos referenciados no catálogo EscudosFC.
+  { id: "audax-italiano", name: "Audax Italiano", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/audax.png" },
+  { id: "cobreloa", name: "Cobreloa", country: "Chile", countryId: "chile", city: "Calama", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/cobreloa.png" },
+  { id: "cobresal", name: "Cobresal", country: "Chile", countryId: "chile", city: "El Salvador", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/cobresal.gif" },
+  { id: "colo-colo", name: "Colo-Colo", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/colocolo.png" },
+  { id: "coquimbo-unido", name: "Coquimbo Unido", country: "Chile", countryId: "chile", city: "Coquimbo", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/coquimbo.png" },
+  { id: "deportes-concepcion", name: "Deportes Concepción", country: "Chile", countryId: "chile", city: "Concepción", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/depconcepcion.png" },
+  { id: "deportes-limache", name: "Deportes Limache", country: "Chile", countryId: "chile", city: "Limache", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/limache_chi.jpg" },
+  { id: "everton", name: "Everton de Viña del Mar", country: "Chile", countryId: "chile", city: "Viña del Mar", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/everton_ch.png" },
+  { id: "huachipato", name: "Huachipato", country: "Chile", countryId: "chile", city: "Talcahuano", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/huachipato.png" },
+  { id: "deportes-la-serena", name: "Deportes La Serena", country: "Chile", countryId: "chile", city: "La Serena", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/laserena.jpg" },
+  { id: "nublense", name: "Ñublense", country: "Chile", countryId: "chile", city: "Chillán", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/nublense_chi.png" },
+  { id: "ohiggins", name: "O’Higgins", country: "Chile", countryId: "chile", city: "Rancagua", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/ohiggins.jpg" },
+  { id: "palestino", name: "Palestino", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/palestino.gif" },
+  { id: "san-luis", name: "San Luis de Quillota", country: "Chile", countryId: "chile", city: "Quillota", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/sanluis_chi.png" },
+  { id: "universidad-catolica", name: "Universidad Católica", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/unicatolica.png" },
+  { id: "universidad-de-chile", name: "Universidad de Chile", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/unichile.png" }
 ]);
 
 export function getClubsForCompetition(competitionId) {
