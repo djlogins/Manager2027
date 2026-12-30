@@ -114,6 +114,29 @@ test("CONMEBOL: agrega vagas nacionais registradas nos snapshots por associaçã
 });
 
 
+test("CONMEBOL: identifica competições brasileiras sem campo country e prioriza finalistas da Copa", () => {
+  const catalog = [
+    { id: "brasileirao-serie-a-2027" },
+    { id: "copa-do-brasil-2027" }
+  ];
+  const collected = collectConmebolNationalPlaces({
+    competitions: {
+      "brasileirao-serie-a-2027": { nationalPlaces: { places: {
+        copaLibertadores2028: { clubs: ["br-1", "br-2", "br-3", "br-4", "br-5"] },
+        copaSulAmericana2028: { clubs: ["br-1", "br-2", "br-3", "br-4", "br-5", "br-6", "br-7", "br-8"] },
+        brazilianLeagueRanking: ["br-1", "br-2", "br-3", "br-4", "br-5", "br-6", "br-7", "br-8"]
+      } } },
+      "copa-do-brasil-2027": { nationalPlaces: { places: {
+        copaLibertadores2028: { clubs: ["br-cup-winner", "br-cup-runner-up"] }
+      } } }
+    }
+  }, catalog);
+  assert.deepEqual(collected.brazil.libertadores, [
+    "br-cup-winner", "br-1", "br-2", "br-3", "br-4", "br-5", "br-cup-runner-up", "br-6", "br-7", "br-8"
+  ]);
+  assert.deepEqual(collected.brazil.sudamericana, ["br-1", "br-2", "br-3", "br-4", "br-5", "br-6", "br-7", "br-8"]);
+});
+
 test("CONMEBOL: marca vaga da Sul-Americana ausente quando há sobreposição com a Libertadores", () => {
   const overlapping = Object.fromEntries(Object.entries(nationalPlaces).map(([association, places]) => [association, {
     ...places,
