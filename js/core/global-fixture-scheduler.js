@@ -116,6 +116,11 @@ export function buildGlobalFixtureSchedule(career, {
             if (qualified) seasonParticipants.supercopa = qualified;
           }
           const comps = career.globalFootballState?.seasons?.[String(seasonYear)]?.competitions ?? {};
+          const libertadoresProgress = comps["libertadores-2027"]?.progressSnapshot;
+          if (competition.id === "sul-americana-2027") {
+            seasonParticipants.libertadoresPhase3Losers = libertadoresProgress?.libertadoresPhase3Losers ?? [];
+            seasonParticipants.libertadoresThirds = libertadoresProgress?.libertadoresThirds ?? [];
+          }
           const chileSetup = getChilePlayoffSetup({
             leagueProgress: comps["chile-primera-2027"]?.progressSnapshot,
             copaLigaProgress: comps["copa-de-la-liga-chile-2027"]?.progressSnapshot,
