@@ -83,8 +83,23 @@ test("Uruguai consolida Copa AUF e tabela anual sem duplicar vagas", () => {
   const teams = Array.from({ length: 16 }, (_, index) => ({ id: "uru-" + (index + 1) }));
   const ranking = teams.map(team => ({ clubId: team.id }));
   const result = getUruguayContinentalPlaces({
-    leagueProgress: { competitionComplete: true, annualStandings: ranking },
+    leagueProgress: { competitionComplete: true, champion: "uru-1", annualStandings: ranking, phases: [{ id: "final-campeonato", matches: [{ home: "uru-1", away: "uru-2" }] }] },
     cupProgress: { competitionComplete: true, champion: "uru-2" },
+    teams
+  });
+  assert.equal(result.status, "completed");
+  assert.deepEqual(result.places.copaLibertadores2028.clubs, ["uru-1", "uru-2", "uru-3", "uru-4"]);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["uru-5", "uru-6", "uru-7", "uru-8"]);
+});
+
+
+test("Uruguai repassa a vaga da Copa AUF se o campeão não estiver na primeira divisão", () => {
+  const teams = Array.from({ length: 16 }, (_, index) => ({ id: "uru-" + (index + 1) }));
+  const ranking = teams.map(team => ({ clubId: team.id }));
+  const result = getUruguayContinentalPlaces({
+    leagueProgress: { competitionComplete: true, champion: "uru-1", annualStandings: ranking,
+      phases: [{ id: "final-campeonato", matches: [{ home: "uru-1", away: "uru-2" }] }] },
+    cupProgress: { competitionComplete: true, champion: "campeao-segunda-divisao" },
     teams
   });
   assert.equal(result.status, "completed");
