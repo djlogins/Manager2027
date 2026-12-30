@@ -1,4 +1,4 @@
-import { CONMEBOL_RANKING_2027 } from "../data/conmebol-2027.js";
+import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027 } from "../data/conmebol-2027.js";
 
 // Etapa 73 — distribuição e transição das vagas CONMEBOL.
 // Os motores nacionais fornecem listas ordenadas; este módulo aplica os limites
@@ -398,7 +398,7 @@ export function drawConmebolGroups({
   const groups = Object.fromEntries(CONMEBOL_GROUP_IDS.map(id => [id, { id, teams: [] }]));
   const associationFor = clubId => {
     const team = teamsById[clubId] ?? {};
-    return team.countryId ?? team.country ?? team.associationId ?? null;
+    return team.countryId ?? team.country ?? team.associationId ?? CONMEBOL_ASSOCIATION_BY_CLUB[clubId] ?? null;
   };
   const canPlace = (group, entry) => {
     const association = associationFor(entry.clubId);
