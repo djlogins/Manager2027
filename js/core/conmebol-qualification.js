@@ -26,7 +26,7 @@ const COUNTRY_ASSOCIATION = Object.freeze({
   "Peru": "peru", "Uruguai": "uruguay", "Uruguay": "uruguay", "Venezuela": "venezuela"
 });
 
-export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = []) {
+export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [], { eligibleByAssociation = {} } = {}) {
   const collected = Object.fromEntries(Object.keys(CONMEBOL_ASSOCIATIONS).map(id => [id, {
     libertadores: [], sudamericana: [], sources: []
   }]));
@@ -74,8 +74,11 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [])
       leagueRanking,
       cupChampion: cupProgress.champion ?? cupCandidates[0] ?? null,
       cupRunnerUp: cupProgress.runnerUp ?? cupCandidates[1] ?? null,
-      continentalChampions: seasonSnapshot?.continentalChampions ?? []
+      continentalChampions: seasonSnapshot?.continentalChampions ?? [],
+      eligibleSerieA2028: eligibleByAssociation.brazil ?? null
     });
+    collected.brazil.libertadoresEntries = brazil.libertadores.map(row => ({ ...row }));
+    collected.brazil.sudamericanaEntries = brazil.sudamericana.map(row => ({ ...row }));
     collected.brazil.libertadores = unique(brazil.libertadores.map(row => row.clubId));
     collected.brazil.sudamericana = unique(brazil.sudamericana.map(row => row.clubId));
   }
