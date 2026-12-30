@@ -4,8 +4,8 @@ import { getClubsForCompetition } from "../js/data/clubs.js";
 import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027, LIBERTADORES_2027, SULAMERICANA_2027 } from "../js/data/conmebol-2027.js";
 import {
   buildLibertadoresGroupPots, buildSudamericanaGroupPots,
-  calculateConmebolGroupStandings, drawConmebolGroups, generateConmebolGroupFixtures,
-  resolveConmebolTwoLegTie
+  buildSudamericanaPlayoffFixtures, calculateConmebolGroupStandings,
+  drawConmebolGroups, generateConmebolGroupFixtures, resolveConmebolTwoLegTie
 } from "../js/core/conmebol-qualification.js";
 
 const allClubs = [
@@ -158,4 +158,23 @@ test("Confronto CONMEBOL: empate agregado exige pênaltis na volta", () => {
   });
   assert.equal(decided.winner, "B");
   assert.equal(decided.decidedBy, "penalties");
+});
+
+
+test("Playoff da Sul-Americana: cruza 9º vs 24º e deixa o terceiro da Libertadores em casa na ida", () => {
+  const runners = Array.from({length:8},(_,i)=>"sula-"+(i+9));
+  const thirds = Array.from({length:8},(_,i)=>"lib-"+(i+17));
+  const ties = buildSudamericanaPlayoffFixtures({
+    sudamericanaRunnerUps: runners,
+    libertadoresThirds: thirds,
+    firstLegDate:"2027-07-13",
+    secondLegDate:"2027-07-20"
+  });
+  assert.equal(ties.length,8);
+  assert.equal(ties[0].firstLeg.home,"lib-24");
+  assert.equal(ties[0].firstLeg.away,"sula-9");
+  assert.equal(ties[7].firstLeg.home,"lib-17");
+  assert.equal(ties[7].firstLeg.away,"sula-16");
+  assert.equal(ties[0].secondLeg.home,"sula-9");
+  assert.equal(ties[0].secondLeg.away,"lib-24");
 });
