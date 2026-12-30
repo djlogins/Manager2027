@@ -4,7 +4,7 @@ import { getClubsForCompetition } from "../js/data/clubs.js";
 import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027, LIBERTADORES_2027, SULAMERICANA_2027 } from "../js/data/conmebol-2027.js";
 import {
   buildLibertadoresGroupPots, buildSudamericanaGroupPots,
-  drawConmebolGroups, generateConmebolGroupFixtures
+  calculateConmebolGroupStandings, drawConmebolGroups, generateConmebolGroupFixtures
 } from "../js/core/conmebol-qualification.js";
 
 const allClubs = [
@@ -85,4 +85,49 @@ test("Sul-Americana: potes incluem quatro perdedores da Fase 3 e o sorteio evita
   }
   const fixtures = generateConmebolGroupFixtures({ competitionId: "sul-americana-2027", groups });
   assert.equal(fixtures.length, 96);
+});
+
+
+test("Desempate CONMEBOL: aplica mini-tabela entre clubes empatados antes do saldo geral", () => {
+  const group = { teams: ["A","B","C","D"] };
+  const fixtures = [
+    { id:"ab1",home:"A",away:"B" }, { id:"ab2",home:"B",away:"A" },
+    { id:"bc1",home:"B",away:"C" }, { id:"bc2",home:"C",away:"B" },
+    { id:"ca1",home:"C",away:"A" }, { id:"ca2",home:"A",away:"C" },
+    { id:"ad1",home:"D",away:"A" }, { id:"ad2",home:"A",away:"D" },
+    { id:"bd1",home:"D",away:"B" }, { id:"bd2",home:"B",away:"D" },
+    { id:"cd1",home:"D",away:"C" }, { id:"cd2",home:"C",away:"D" }
+  ];
+  const results = {
+    ab1:{homeGoals:1,awayGoals:0}, ab2:{homeGoals:0,awayGoals:1},
+    bc1:{homeGoals:2,awayGoals:0}, bc2:{homeGoals:0,awayGoals:2},
+    ca1:{homeGoals:3,awayGoals:0}, ca2:{homeGoals:0,awayGoals:3},
+    ad1:{homeGoals:1,awayGoals:0}, ad2:{homeGoals:0,awayGoals:1},
+    bd1:{homeGoals:1,awayGoals:0}, bd2:{homeGoals:0,awayGoals:1},
+    cd1:{homeGoals:1,awayGoals:0}, cd2:{homeGoals:0,awayGoals:1}
+  };
+  const table = calculateConmebolGroupStandings({ group, fixtures, results });
+  assert.deepEqual(table.map(row => row.clubId), ["D","C","B","A"]);
+  assert.deepEqual(table.slice(1).map(row => row.points), [6,6,6]);
+});
+
+test("Desempate CONMEBOL: cartões vermelhos e amarelos são aplicados após saldo e gols", () => {
+  const group = { teams: ["A","B","C","D"] };
+  const fixtures = [];
+  const results = {};
+  let index = 0;
+  for (let i=0;i<4;i++) for (let j=i+1;j<4;j++) {
+    const home=group.teams[i], away=group.teams[j];
+    for (let leg=0;leg<2;leg++) {
+      const id="draw-"+(++index);
+      fixtures.push({id,home:leg===0?home:away,away:leg===0?away:home});
+      results[id]={homeGoals:0,awayGoals:0};
+    }
+  }
+  results[fixtures[0].id].homeRedCards=1;
+  results[fixtures[1].id].homeYellowCards=1;
+  const table = calculateConmebolGroupStandings({ group, fixtures, results, seed:"cartoes" });
+  assert.equal(table[3].clubId, "A");
+  assert.equal(table[3].redCards, 1);
+  assert.equal(table.find(row => row.clubId === "B").yellowCards, 1);
 });
