@@ -414,12 +414,17 @@ function stableHash(value) {
 
 export function drawConmebolGroups({
   pots = [], teamsById = {}, seed = "manager2027",
-  allowSameCountryWithPhase3 = false
+  allowSameCountryWithPhase3 = false, fixedGroupA = null
 } = {}) {
   if (pots.length !== 4 || pots.some(pot => !Array.isArray(pot) || pot.length !== 8)) {
     throw new RangeError("O sorteio exige quatro potes com oito clubes cada.");
   }
   const groups = Object.fromEntries(CONMEBOL_GROUP_IDS.map(id => [id, { id, teams: [] }]));
+  if (fixedGroupA) {
+    const champion = pots[0].find(entry => (typeof entry === "string" ? entry : entry.clubId) === fixedGroupA);
+    if (!champion) throw new Error("O campeão da Libertadores precisa estar no Pote 1 para ocupar o Grupo A.");
+    groups.A.teams.push({ ...(typeof champion === "string" ? { clubId: champion } : champion), position: 1 });
+  }
   const associationFor = clubId => {
     const team = teamsById[clubId] ?? {};
     return team.countryId || team.country || team.associationId || CONMEBOL_ASSOCIATION_BY_CLUB[clubId] || null;
@@ -434,7 +439,9 @@ export function drawConmebolGroups({
   };
   for (let potIndex = 0; potIndex < 4; potIndex += 1) {
     const pot = pots[potIndex].map(entry => typeof entry === "string" ? { clubId: entry, source: "direct" } : { ...entry });
-    const ordered = pot.sort((a,b) => stableHash(seed + a.clubId) - stableHash(seed + b.clubId));
+    const ordered = pot
+      .filter(entry => !(potIndex === 0 && fixedGroupA && entry.clubId === fixedGroupA))
+      .sort((a,b) => stableHash(seed + a.clubId) - stableHash(seed + b.clubId));
     const groupOrder = [...CONMEBOL_GROUP_IDS].sort((a,b) => stableHash(seed + potIndex + a) - stableHash(seed + potIndex + b));
     const search = (index, usedGroups) => {
       if (index === ordered.length) return true;
@@ -451,7 +458,8 @@ export function drawConmebolGroups({
       }
       return false;
     };
-    if (!search(0, new Set())) {
+    const occupied = potIndex === 0 && fixedGroupA ? new Set(["A"]) : new Set();
+    if (!search(0, occupied)) {
       const missing = ordered.filter(entry => !associationFor(entry.clubId)).map(entry => entry.clubId);
       throw new Error(`Não foi possível concluir o sorteio no pote ${potIndex + 1}; associações ausentes: ${missing.join(", ") || "nenhuma"}.`);
     }
