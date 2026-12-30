@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { CONMEBOL_RANKING_2027 } from "../js/data/conmebol-2027.js";
 
-function playAllCurrentlyAvailable(engine,{skipFinal=false}={}) {
+function playAllCurrentlyAvailable(engine,{skipFinal=false,stopAfterGroup=false}={}) {
   let guard=0, recorded=0;
   while(guard++<20) {
     const pending=engine.getAvailableMatches().filter(match=>match.status!=="played");
@@ -11,6 +11,7 @@ function playAllCurrentlyAvailable(engine,{skipFinal=false}={}) {
     let changed=false;
     for(const match of pending) {
       if(skipFinal&&match.phase==="final") continue;
+      if(stopAfterGroup&&["playoff","oitavas","quartas","semifinal","final"].includes(match.phase)) continue;
       const input={homeGoals:1,awayGoals:0};
       if(match.leg===2) { input.homePenalties=5; input.awayPenalties=4; }
       const result=engine.recordMatchResult(match.id,input);
@@ -144,4 +145,44 @@ test("Fase 3 da Libertadores cruza C1-C8, C2-C7, C3-C6 e C4-C5 com mando pelo ra
     [winners[2],winners[5]],[winners[3],winners[4]]
   ].map(([a,b])=>(CONMEBOL_RANKING_2027[a]??999999)>(CONMEBOL_RANKING_2027[b]??999999)?[a,b]:[b,a]);
   assert.deepEqual(actual,expected);
+});
+
+
+test("Oitavas da Libertadores não repetem grupos e respeitam o mando por desempenho",()=>{
+  const engine=createSeasonEngine("libertadores-2027");
+  playAllCurrentlyAvailable(engine,{stopAfterGroup:true});
+  const progress=engine.getProgress();
+  const fixtures=engine.getAvailableMatches().filter(match=>match.phase==="oitavas");
+  assert.equal(fixtures.length,16);
+  const groupByClub=new Map(Object.values(progress.groups).flatMap(group=>group.teams.map(team=>[team.clubId,group.id])));
+  const rank=new Map(progress.performanceRanking.map(row=>[row.clubId,row.performanceRank]));
+  for(let i=0;i<8;i++){
+    const first=fixtures.find(match=>match.tieId===fixtures.filter(item=>item.leg===1)[i].tieId&&match.leg===1);
+    const second=fixtures.find(match=>match.tieId===first.tieId&&match.leg===2);
+    assert.notEqual(groupByClub.get(first.home),groupByClub.get(first.away));
+    assert.ok(rank.get(first.home)>rank.get(first.away));
+    assert.ok(rank.get(second.home)<rank.get(second.away));
+  }
+});
+
+test("Playoff da Sul-Americana cruza 9º-16º contra 24º-17º e dá mando inicial à Libertadores",()=>{
+  const libertadores=createSeasonEngine("libertadores-2027");
+  playAllCurrentlyAvailable(libertadores,{stopAfterGroup:true});
+  const lib=libertadores.getProgress();
+  const engine=createSeasonEngine("sul-americana-2027",[],{
+    participants:{libertadoresPhase3Losers:lib.libertadoresPhase3Losers,libertadoresThirds:lib.libertadoresThirds}
+  });
+  playAllCurrentlyAvailable(engine,{stopAfterGroup:true});
+  const progress=engine.getProgress();
+  const fixtures=engine.getAvailableMatches().filter(match=>match.phase==="playoff");
+  assert.equal(fixtures.length,16);
+  const rank=new Map(progress.performanceRanking.map(row=>[row.clubId,row.performanceRank]));
+  for(let i=0;i<8;i++){
+    const first=fixtures.filter(match=>match.leg===1)[i];
+    const second=fixtures.find(match=>match.tieId===first.tieId&&match.leg===2);
+    assert.ok(rank.get(first.home)>=17);
+    assert.ok(rank.get(first.away)>=9&&rank.get(first.away)<=16);
+    assert.ok(rank.get(first.home)>rank.get(first.away));
+    assert.equal(second.home,first.away);
+  }
 });
