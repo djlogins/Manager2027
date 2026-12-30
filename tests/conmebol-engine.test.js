@@ -73,3 +73,32 @@ test("Motores CONMEBOL não aceitam empate sem pênaltis em jogo eliminatório",
   assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0}).ok,false);
   assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0,homePenalties:5,awayPenalties:4}).ok,true);
 });
+
+
+test("Libertadores completa as fases e entrega quatro perdedores da Fase 3 e oito terceiros",()=>{
+  const engine=createSeasonEngine("libertadores-2027");
+  const recorded=playAllCurrentlyAvailable(engine);
+  const progress=engine.getProgress();
+  assert.equal(progress.competitionComplete,true);
+  assert.ok(progress.champion);
+  assert.equal(progress.libertadoresPhase3Losers.length,4);
+  assert.equal(progress.libertadoresThirds.length,8);
+  assert.equal(recorded,155);
+});
+
+test("Sul-Americana completa o caminho com os transferidos e os terceiros da Libertadores",()=>{
+  const libertadores=createSeasonEngine("libertadores-2027");
+  playAllCurrentlyAvailable(libertadores);
+  const continental=libertadores.getProgress();
+  const engine=createSeasonEngine("sul-americana-2027",[],{
+    participants:{
+      libertadoresPhase3Losers:continental.libertadoresPhase3Losers,
+      libertadoresThirds:continental.libertadoresThirds
+    }
+  });
+  const recorded=playAllCurrentlyAvailable(engine);
+  const progress=engine.getProgress();
+  assert.equal(progress.competitionComplete,true);
+  assert.ok(progress.champion);
+  assert.equal(recorded,173);
+});
