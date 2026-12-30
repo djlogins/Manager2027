@@ -91,6 +91,10 @@ export function simulateGlobalFootball(career, {
       !Array.isArray(competitionIds) || typeof getPlayers !== "function" || typeof getTeamStrength !== "function") {
     return { ok: false, reason: "invalid-global-simulation-context" };
   }
+  if (competitionIds.some(id => ["chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027"].includes(id)) &&
+      !competitionIds.includes("chile4-playoff-2027")) {
+    competitionIds = [...competitionIds, "chile4-playoff-2027"];
+  }
   const previousState = career.globalFootballState?.version >= 1 && career.globalFootballState.competitions
     ? clone(career.globalFootballState)
     : { version: 2, createdAt: fromDate, updatedAt: fromDate, lastProcessedDate: null, competitions: {}, seasons: {}, lastSummary: null };
