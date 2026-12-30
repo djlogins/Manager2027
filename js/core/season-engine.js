@@ -51,6 +51,7 @@ import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
 import { createCopaVerdeSeasonEngine } from "./copa-verde-engine.js";
 import { createCopaDoBrasilSeasonEngine } from "./copa-do-brasil-engine.js";
 import { createSupercopaSeasonEngine } from "./supercopa-do-brasil-engine.js";
+import { createConmebolSeasonEngine } from "./conmebol-engine.js";
 import { createCopaArgentinaSeasonEngine } from "./copa-argentina-engine.js";
 import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
@@ -99,7 +100,18 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
   if (competitionId === "libertadores-2027" || competitionId === "sul-americana-2027") {
-    throw new Error("Competição CONMEBOL em preparação: motor de fases ainda não integrado.");
+    const conmebol = createConmebolSeasonEngine({
+      competitionId, seasonYear, teams: getClubsForCompetition(competitionId),
+      savedResults, participants
+    });
+    return Object.freeze({
+      getFixtures: conmebol.getFixtures, getAvailableMatches: conmebol.getAvailableMatches,
+      recordMatchResult: conmebol.recordMatchResult, getResults: conmebol.getResults,
+      getProgress: conmebol.getProgress, getGroups: conmebol.getGroups,
+      getStandings: conmebol.getStandings, getTopScorers: conmebol.getTopScorers,
+      getStatistics: conmebol.getStatistics, getRules: conmebol.getRules,
+      getNationalPlaces: conmebol.getNationalPlaces, getCoverage: conmebol.getCoverage
+    });
   }
   if (competitionId === "venezuela-liga-futve-2027") { const e=createVenezuelaLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "uruguay-primera-2027") { const e=createUruguayLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
