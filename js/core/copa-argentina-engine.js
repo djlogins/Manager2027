@@ -123,7 +123,7 @@ export function createCopaArgentinaSeasonEngine({ seasonYear = 2027, teams = [],
       participants:{primeraDivision:30,primeraNacional:15,primeraB:5,primeraC:4,federalA:10},
       rounds:ROUNDS.map(({id,name,count})=>({id,name,matches:count})),singleMatch:true,neutralVenue:true,penaltiesOnDraw:true}),
     getNationalPlaces:()=>{const progress=getProgress();return {status:progress.champion?"completed":"awaiting-completion",
-      places:{copaLibertadores2028:{club:progress.champion,status:progress.champion?"qualified":"pending",source:"Campeão da Copa Argentina 2027."}}};},
+      places:{copaLibertadores2028:{clubs:progress.champion?[progress.champion]:[],required:1,status:progress.champion?"champion-direct-qualification":"pending",source:"Campeão da Copa Argentina 2027."}}};},
     getCoverage:()=>"Copa Argentina 2027: 64 clubes, 32 avos, 16 avos, oitavas, quartas, semifinais e final; 63 jogos em campo neutro, com pênaltis em caso de empate. Confrontos de 32 avos importados do sorteio; datas das fases posteriores geradas até publicação oficial."
   });
 }
