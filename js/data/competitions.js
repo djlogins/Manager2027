@@ -567,8 +567,7 @@ export const competitions = Object.freeze([
     rulesStatus: "2027-participants-confirmed; 2026-official-format-used-as-provisional-reference-pending-2027-bases",
     calendarPolicy: "Participantes da Liga de Primera e Liga de Ascenso 2027 confirmados. Estrutura de 32 clubes e oito grupos segue as bases oficiais de 2026 como referência provisória; grupos e datas gerados pelo Manager2027 até publicação das bases 2027.",
     officialSource: "Federación de Fútbol de Chile/ANFP — Bases Copa Chile 2026; Cooperativa, lista da Primera B 2027 em 28/12/2026; T13, participantes da Primera 2027 em 13/12/2026."
-  }
-
+  },
   {
     id:"liga-betplay-colombia-2027",name:"Liga BetPlay",shortName:"Liga BetPlay",season:2027,country:"Colômbia",federation:"DIMAYOR",tier:"Primeira Divisão",status:"available",participantCount:20,startDate:"2027-01-23",endDate:"2027-12-12",
     format:{firstPhase:"Apertura e Finalización; cada torneio tem 20 datas: 19 rodadas de todos contra todos e uma data de clássicos.",quadrangulars:"Os oito melhores avançam a dois quadrangulares semifinais de quatro clubes, com jogos de ida e volta.",final:"Os líderes dos quadrangulares disputam a final em ida e volta.",relegation:"Rebaixamento por média de pontos (promedio), conforme regulamento DIMAYOR."},
