@@ -5,6 +5,35 @@ const CUP = "copa-auf-uruguay-2027";
 const iso = (year, month, day) => new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
 const validTeams = (teams, count) => Array.isArray(teams) && teams.length === count && new Set(teams.map(team => team.id)).size === count;
 
+/** Consolida as três vagas da tabela anual e a vaga do campeão da Copa AUF. */
+export function getUruguayContinentalPlaces({ leagueProgress, cupProgress, teams = [] } = {}) {
+  if (!leagueProgress?.competitionComplete || !cupProgress?.competitionComplete) {
+    return { status: "awaiting-completion", places: {} };
+  }
+  const ranking = (leagueProgress.annualStandings ?? leagueProgress.finalRanking ?? [])
+    .map(row => typeof row === "string" ? row : row?.clubId).filter(Boolean);
+  const eligible = new Set(teams.map(team => team.id));
+  const cupChampion = cupProgress.champion;
+  if (ranking.length < 8 || !cupChampion || !eligible.has(cupChampion)) {
+    return { status: "insufficient-qualification-data", places: {} };
+  }
+  const libertadores = [];
+  const add = id => { if (id && eligible.has(id) && !libertadores.includes(id)) libertadores.push(id); };
+  ranking.slice(0, 3).forEach(add);
+  add(cupChampion);
+  for (const id of ranking) { if (libertadores.length >= 4) break; add(id); }
+  const sudamericana = ranking.filter(id => !libertadores.includes(id)).slice(0, 4);
+  return {
+    status: libertadores.length === 4 && sudamericana.length === 4 ? "completed" : "insufficient-qualification-data",
+    places: {
+      copaLibertadores2028: { clubs: libertadores, required: 4, status: libertadores.length === 4 ? "allocated" : "incomplete",
+        source: "1º ao 3º da tabela anual da Primera División e campeão da Copa AUF Uruguay; repasse pela tabela anual em caso de duplicidade." },
+      copaSulAmericana2028: { clubs: sudamericana, required: 4, status: sudamericana.length === 4 ? "allocated" : "incomplete",
+        source: "Quatro melhores posições elegíveis da tabela anual que não estejam classificadas à Libertadores." }
+    }
+  };
+}
+
 function roundRobin(ids, teams, year, phase, startMonth, startDay, roundsPerMatchday = 7) {
   const rotation = [...ids], fixtures = [];
   for (let round = 1; round < ids.length; round++) {
