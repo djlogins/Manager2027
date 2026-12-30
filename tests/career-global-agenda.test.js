@@ -146,6 +146,13 @@ test("carreiras da Argentina começam em 1º de janeiro para aproveitar a janela
   assert.equal(getCareerStartDate(competition, club), "2027-01-01");
 });
 
+test("carreiras do Chile começam em 1º de janeiro para aproveitar a janela de transferências", () => {
+  const competition = { season: 2027, country: "Chile", countryId: "chile", startDate: "2027-01-30" };
+  const club = { id: "colo-colo", country: "Chile", countryId: "chile" };
+  assert.equal(getCareerStartDate(competition, club), "2027-01-01");
+  assert.equal(getCareerStartDate({ ...competition, country: undefined }, { ...club, country: undefined }), "2027-01-01");
+});
+
 test("carreiras da Bolívia começam em 1º de janeiro antes da Copa e da liga", () => {
   const competition = { season: 2027, country: "Bolívia", federation: "FBF", startDate: "2027-06-12" };
   const club = { id: "bolivar", country: "Bolívia" };

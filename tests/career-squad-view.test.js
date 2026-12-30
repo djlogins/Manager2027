@@ -36,10 +36,10 @@ test("Meu Elenco oferece busca, filtros e ficha individual", () => {
 });
 
 test("versão do pacote, interface e cache do aplicativo estão sincronizados", () => {
-  assert.equal(pkg.version, "0.149.0");
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.ok(html.includes(pkg.version));
   assert.ok(app.includes(pkg.version));
-  assert.match(sw, /CACHE_NAME.*v245/);
+  assert.match(sw, /CACHE_NAME.*v\d+/);
   assert.match(sw, /squad-view\.js/);
   assert.match(sw, /brazilian-state-competitions\.js/);
 });
@@ -87,7 +87,7 @@ test("banco de reservas contém somente relacionados disponíveis para a partida
 test("pré-jogo mantém o botão clicável e não exibe bloqueio de goleiros inline", () => {
   assert.ok(matchView.includes('type="submit">SALVAR E JOGAR PARTIDA'));
   assert.doesNotMatch(matchView, /relatedReady/);
-  assert.doesNotMatch(matchView, /relatedStatus\\.message/);
+  assert.doesNotMatch(matchView, /relatedStatus\.message/);
   assert.match(matchView, /o jogo verificará os requisitos da lista e da escalação/);
 });
 

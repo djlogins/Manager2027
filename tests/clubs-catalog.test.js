@@ -12,10 +12,14 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 362);
+  assert.equal(clubs.length, 394);
   assert.equal(getClubsForCompetition("division-profesional-bolivia-2027").length, 16);
+  assert.equal(getClubsForCompetition("chile-primera-2027").length, 16);
   assert.equal(getClubsForCompetition("copa-division-profesional-bolivia-2027").length, 16);
   assert.equal(getClubsForCompetition("copa-argentina-2027").length, 64);
+  assert.equal(getClubsForCompetition("copa-chile-2027").length, 32);
+  assert.equal(getClubsForCompetition("copa-de-la-liga-chile-2027").length, 16);
+  assert.ok(getClubsForCompetition("copa-chile-2027").filter(club => club.countryId === "chile" && club.competitionIds.includes("copa-chile-2027") && !club.competitionIds.includes("chile-primera-2027")).every(club => /^https:\/\//.test(club.crestSource ?? "")));
   assert.equal(getClubsForCompetition("liga-profesional-argentina-2027").length, 30);
   assert.equal(getClubsForCompetition("tocantinense-2027").length, 8);
   assert.equal(getClubsForCompetition("sul-mato-grossense-2027").length, 10);

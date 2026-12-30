@@ -1,3 +1,34 @@
+## [0.152.1] — Escudos da Primera B chilena
+
+- Vincula os escudos externos dos 16 clubes da Liga de Ascenso 2027 que participam da Copa Chile.
+- Ajusta as datas da Copa de la Liga ao calendário reportado para 2027 e aplica critérios de desempate das tabelas.
+- Corrige a progressão para não declarar campeão antes da final.
+- Atualiza a versão para 0.152.1 e o cache offline para v250; saves existentes preservados.
+
+## [0.152.0] — Copas chilenas 2027
+
+- Adiciona a Copa Chile com 32 clubes (16 da Primera División e 16 da Primera B), oito grupos regionais e mata-mata.
+- Adiciona a Copa de la Liga com os 16 clubes da Primera División, quatro grupos e classificação dos dois primeiros para as quartas.
+- Integra os motores das duas copas, seus calendários, resultados, tabelas e campeões.
+- Registra a vaga Chile 3 da Libertadores para o campeão da Copa de la Liga e o playoff Chile 4 da Copa Chile.
+- Regulamento detalhado de 2027 ainda pendente: Copa Chile usa provisoriamente as bases oficiais de 2026; Copa de la Liga segue o formato 2027 reportado em dezembro de 2026.
+- Cadastra os 16 participantes da Liga de Ascenso 2027 para completar a Copa Chile.
+- Atualiza a versão para 0.152.0 e o cache offline para v249; saves existentes preservados.
+
+## [0.151.1] — Correção do escudo do Palestino
+
+- Corrige a imagem do escudo do Palestino usando o arquivo direto verificado no Wikimedia Commons.
+- Atualiza versão para 0.151.1 e cache offline para v248, garantindo atualização do arquivo de clubes na prévia.
+
+## [0.151.0] — Etapa 66: Liga de Primera Chile 2027
+
+- Adiciona os 16 clubes confirmados da primeira divisão chilena de 2027, com escudos vinculados ao catálogo EscudosFC.
+- Implementa pontos corridos em turno e returno: 16 clubes, 30 rodadas e 240 partidas.
+- Registra dois rebaixados e a distribuição-base de vagas continentais de 2028, deixando o confronto Chile 4 dependente do campeão da Copa Chile.
+- Libera o Chile na seleção de carreira; carreiras chilenas começam em 01/01/2027 para aproveitar a janela de transferências.
+- A tabela detalhada ainda não foi publicada: datas das rodadas são geradas pelo Manager2027 dentro da janela de 30/01 a 05/12/2027.
+- Atualiza a versão para 0.151.0 e o cache offline para v247; saves existentes preservados.
+
 ## [0.150.0] — Início da carreira boliviana em janeiro
 
 - Carreiras iniciadas com clubes bolivianos agora começam em 01/01/2027, antes da Copa División Profesional e da liga.
