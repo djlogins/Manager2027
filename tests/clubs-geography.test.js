@@ -20,12 +20,15 @@ test("os países estão organizados por continente e em ordem alfabética", () =
     assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "pt-BR")));
   }
   assert.equal(getCountryById("brazil")?.name, "Brasil");
+  assert.equal(getCountryById("chile")?.name, "Chile");
   assert.equal(getCountryById("not-a-country"), null);
 });
 
 test("Brasil apresenta competições ativas e planejadas sem confundi-las", () => {
   const competitions = getCompetitionsForCountry("brazil");
   assert.ok(competitions.some(item => item.id === "carioca-2027" && item.status === "available"));
+  const chile = getCompetitionsForCountry("chile");
+  assert.ok(chile.some(item => item.id === "chile-primera-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "paulista-a1-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "amapaense-2027" && item.status === "available"));
   assert.ok(competitions.some(item => item.id === "catarinense-2027" && item.status === "available"));
