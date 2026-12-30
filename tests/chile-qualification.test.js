@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { getChilePlayoffSetup, getChileContinentalPlaces, createChile4PlayoffEngine } from "../js/core/chile-qualification.js";
 import { buildGlobalFixtureSchedule } from "../js/core/global-fixture-scheduler.js";
 import { getCompetitionById } from "../js/data/competitions.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
 
 const teams = Array.from({ length: 16 }, (_, index) => ({ id: "chile-" + (index + 1) }));
 const ranking = teams.map(team => team.id);
@@ -55,10 +56,15 @@ test("Chile usa o vice da Copa Chile quando o campeão já tem vaga na Libertado
 
 
 test("o confronto Chile 4 entra no calendário global sem aparecer como carreira selecionável", () => {
+  const realTeams = getClubsForCompetition("chile-primera-2027");
+  const realRanking = realTeams.map(team => team.id);
+  const realLeagueProgress = { competitionComplete: true, finalRanking: realRanking, relegated: realRanking.slice(-2) };
+  const realCupProgress = (champion, runnerUp) => ({ competitionComplete: true, champion,
+    phases: [{ id: "final", matches: [{ home: champion, away: runnerUp }] }] });
   const state = { version: 2, seasons: { "2027": { competitions: {
-    "chile-primera-2027": { progressSnapshot: leagueProgress },
-    "copa-de-la-liga-chile-2027": { progressSnapshot: cupProgress("chile-10", "chile-11") },
-    "copa-chile-2027": { progressSnapshot: cupProgress("chile-12", "chile-13") }
+    "chile-primera-2027": { progressSnapshot: realLeagueProgress },
+    "copa-de-la-liga-chile-2027": { progressSnapshot: realCupProgress(realRanking[9], realRanking[10]) },
+    "copa-chile-2027": { progressSnapshot: realCupProgress(realRanking[11], realRanking[12]) }
   } } } };
   const schedule = buildGlobalFixtureSchedule({
     currentDate: "2027-12-01", competitionId: "chile-primera-2027", clubId: "chile-1",
