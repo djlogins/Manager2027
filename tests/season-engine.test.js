@@ -188,7 +188,7 @@ test("Bolívia 2027: Liga tem 16 clubes, 30 rodadas e vagas continentais", () =>
 
 test("Bolívia 2027: Copa División Profesional tem grupos e mata-mata progressivo", () => {
   const engine = createSeasonEngine("copa-division-profesional-bolivia-2027");
-  assert.equal(engine.getFixtures().length, 112);
+  assert.equal(engine.getFixtures().length, 128);
   assert.equal(engine.getGroups().length, 2);
   assert.equal(engine.getStandings("A").length, 8);
   for (const match of engine.getFixtures()) record(engine, match);
