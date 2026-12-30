@@ -415,3 +415,28 @@ Esses 22 endereços externos dependem de conexão com a internet e não ficam ga
 | Atlético Roraima | atletico-roraima | Escudos FC — roraima_rr.jpg |
 | Real-RR | real-rr | Escudos FC — real_rr.png |
 | Náutico-RR | nautico-rr | Escudos FC — nautico_rr.png |
+
+| Batalhão | batalhao-to | Escudos FC — alhao_to.png |
+| Bela Vista | bela-vista-to | Escudos FC — belavista_to.png |
+| Capital-TO | capital-to | Escudos FC — capital_to.png |
+| Guaraí | guarai-to | Escudos FC — guarai_to.jpg |
+| Gurupi | gurupi | Escudos FC — gurupi.png |
+| Paranoá | paranoa-df | Escudos FC — paranoa_df.png |
+| Samambaia | samambaia-df | Escudos FC — samambaia_df.png |
+| Sobradinho | sobradinho | Escudos FC — sobradinho_df.png |
+| Taguatinga | taguatinga-df | Escudos FC — taguatinga_df.png |
+| Plácido de Castro | placido-de-castro | Escudos FC — placido_de_castro_ac.png |
+| Santa Cruz-AC | santa-cruz-ac | Escudos FC — santa_cruz-ac.jpg |
+| Desportiva Ferroviária | desportiva-ferroviaria | Escudos FC — desportiva_new.jpg |
+| Forte Rio Bananal | forte-es | Escudos FC — forte_es.jpg |
+| Linhares | linhares-fc | Escudos FC — linhares.png |
+| Porto Vitória | porto-vitoria | Escudos FC — porto_vitoria_es.png |
+| Serra | serra-es | Escudos FC — serra.png |
+| Vilavelhense | vilavelhense | Escudos FC — vilavelhense.png |
+| Castanhal | castanhal | Escudos FC — castanhal_pa.png |
+| São Raimundo-PA | sao-raimundo-pa | Escudos FC — sraimundo_pa.jpg |
+| Urumajó | urumajo | Escudos FC — urumajo_pa.png |
+| Amazônia Independente | amazonia-independente | Escudos FC — amazonia2_pa.png |
+| Cametá | cameta | Escudos FC — cameta_pa.png |
+| Capitão Poço | capitao-poco | Escudos FC — capitao_pa.png |
+| Santa Rosa-PA | santa-rosa-pa | Escudos FC — santarosa_pa.png |
