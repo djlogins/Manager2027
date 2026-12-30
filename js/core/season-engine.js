@@ -588,7 +588,18 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
       const progress = league.getProgress();
       return { ...progress, phases: [{ id: "league", name: "Pontos corridos — turno e returno", state: progress.competitionComplete ? "completed" : progress.matchesPlayed ? "in-progress" : "scheduled", matches: [], champion: progress.champion, note: progress.competitionComplete ? "Temporada concluída. Campeão e quatro rebaixados definidos." : "A tabela é atualizada conforme os resultados são registrados. Consulte o Calendário para ver as 38 rodadas." }] };
     };
-    return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult: (matchId, input) => league.updateMatchResult(matchId, input), getResults: league.getResults, getProgress, getGroups, getStandings: () => league.getStandings(), getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: () => ({ tiebreakers: national?.tiebreakers ?? ["wins", "goalDifference", "goalsFor", "headToHead"] }), getNationalPlaces: () => ({ status: "available-after-season", competitionId }), getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
+    return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult: (matchId, input) => league.updateMatchResult(matchId, input), getResults: league.getResults, getProgress, getGroups, getStandings: () => league.getStandings(), getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: () => ({ tiebreakers: national?.tiebreakers ?? ["wins", "goalDifference", "goalsFor", "headToHead"] }), getNationalPlaces: () => {
+      const progress = league.getProgress();
+      const ranking = progress.competitionComplete ? (progress.finalRanking ?? []) : [];
+      return {
+        status: progress.competitionComplete ? "provisional-awaiting-copa-do-brasil" : "awaiting-season-completion",
+        places: {
+          copaLibertadores2028: { clubs: ranking.slice(0, 5), required: 5, status: progress.competitionComplete ? "provisional" : "pending", source: "REC CBF Brasileirão Série A 2027, art. 6º: quatro primeiros na fase de grupos e quinto na fase preliminar." },
+          copaSulAmericana2028: { clubs: ranking, required: 6, status: progress.competitionComplete ? "candidate-ranking" : "pending", source: "REC CBF Brasileirão Série A 2027, art. 7º: seis melhores colocados não classificados à Libertadores." },
+          brazilianLeagueRanking: ranking
+        }
+      };
+    }, getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
   }
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);
