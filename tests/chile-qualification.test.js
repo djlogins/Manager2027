@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getChilePlayoffSetup, getChileContinentalPlaces, createChile4PlayoffEngine } from "../js/core/chile-qualification.js";
+import { buildGlobalFixtureSchedule } from "../js/core/global-fixture-scheduler.js";
+import { getCompetitionById } from "../js/data/competitions.js";
 
 const teams = Array.from({ length: 16 }, (_, index) => ({ id: "chile-" + (index + 1) }));
 const ranking = teams.map(team => team.id);
@@ -49,4 +51,21 @@ test("Chile usa o vice da Copa Chile quando o campeão já tem vaga na Libertado
     copaChileProgress: cupProgress("chile-1", "chile-14"), teams
   });
   assert.deepEqual(setup.participants, ["chile-3","chile-14"]);
+});
+
+
+test("o confronto Chile 4 entra no calendário global sem aparecer como carreira selecionável", () => {
+  const state = { version: 2, seasons: { "2027": { competitions: {
+    "chile-primera-2027": { progressSnapshot: leagueProgress },
+    "copa-de-la-liga-chile-2027": { progressSnapshot: cupProgress("chile-10", "chile-11") },
+    "copa-chile-2027": { progressSnapshot: cupProgress("chile-12", "chile-13") }
+  } } } };
+  const schedule = buildGlobalFixtureSchedule({
+    currentDate: "2027-12-01", competitionId: "chile-primera-2027", clubId: "chile-1",
+    globalFootballState: state
+  }, { catalog: [getCompetitionById("chile4-playoff-2027")], futureSeasonYears: 0 });
+  assert.equal(schedule.fixtures.length, 1);
+  assert.equal(schedule.fixtures[0].id, "chile4-playoff-2027-final");
+  assert.equal(schedule.fixtures[0].date, "2027-12-12");
+  assert.equal(getCompetitionById("chile4-playoff-2027").status, "internal");
 });
