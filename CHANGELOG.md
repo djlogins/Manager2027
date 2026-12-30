@@ -1,3 +1,10 @@
+## [0.145.1] — Ajuste da agenda da Supercopa
+
+- Mantém a Supercopa em 24/01/2027 e permite que datas-base estaduais sejam remanejadas pelo calendário global quando houver conflito.
+- Evita jogos do Palmeiras pelo Paulistão e do Flamengo pelo Carioca em datas incompatíveis com a final da Supercopa.
+- Inclui teste integrado de descanso e conflitos; cache offline v241.
+- Versão 0.145.1.
+
 ## [0.145.0] — Etapa 62: Supercopa do Brasil
 
 - Inclusão da Supercopa do Brasil 2027: Flamengo x Palmeiras, em 24/01, na Arena BRB Mané Garrincha.
