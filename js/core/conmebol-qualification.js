@@ -594,3 +594,35 @@ export function resolveConmebolTwoLegTie({ firstLeg, secondLeg } = {}) {
   const loser = winner === secondLeg.home ? secondLeg.away : secondLeg.home;
   return { winner, loser, aggregate: Object.fromEntries(goals), decidedBy: "penalties", requiresPenalties: false };
 }
+
+
+export function buildSudamericanaPlayoffFixtures({
+  sudamericanaRunnerUps = [], libertadoresThirds = [],
+  firstLegDate, secondLegDate
+} = {}) {
+  if (sudamericanaRunnerUps.length !== 8 || libertadoresThirds.length !== 8) {
+    throw new RangeError("O playoff da Sul-Americana exige oito segundos colocados e oito terceiros da Libertadores.");
+  }
+  if (!firstLegDate || !secondLegDate) throw new TypeError("As datas dos dois jogos do playoff são obrigatórias.");
+  const clubId = value => typeof value === "string" ? value : value.clubId;
+  const runners = sudamericanaRunnerUps.map(clubId);
+  const thirds = libertadoresThirds.map(clubId);
+  if (new Set([...runners, ...thirds]).size !== 16) throw new Error("Os 16 clubes do playoff precisam ser únicos.");
+  return runners.map((runnerUp, index) => {
+    const libertadoresThird = thirds[7-index];
+    const tie = String.fromCharCode(65 + index);
+    return {
+      tieId: `SUD-PLAYOFF-${tie}`,
+      firstLeg: {
+        id: `sul-americana-2027-playoff-${tie}-1`,
+        competitionId: "sul-americana-2027", phase: "playoff",
+        home: libertadoresThird, away: runnerUp, date: firstLegDate, status: "scheduled"
+      },
+      secondLeg: {
+        id: `sul-americana-2027-playoff-${tie}-2`,
+        competitionId: "sul-americana-2027", phase: "playoff",
+        home: runnerUp, away: libertadoresThird, date: secondLegDate, status: "scheduled"
+      }
+    };
+  });
+}
