@@ -7,6 +7,7 @@ import { getBrazilianSeasonParticipants } from "./national-season-transition.js"
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { collectConmebolNationalPlaces } from "./conmebol-qualification.js";
 import { getParaguayContinentalPlaces } from "./paraguay-engine.js";
+import { getColombiaContinentalPlaces } from "./colombia-engine.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -192,7 +193,7 @@ export function simulateGlobalFootball(career, {
         qualifiedForNextSeason: progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null,
         finalRanking: progress.finalRanking ?? null,
         nationalPlaces: typeof historicalEngine.getNationalPlaces === "function" ? historicalEngine.getNationalPlaces() : null,
-        ...(competitionId === "paraguay-primera-2027" || competitionId === "copa-paraguay-2027" ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         competitionComplete: progress.competitionComplete === true,
         updatedAt: historicalYear + "-12-31"
       };
@@ -383,6 +384,16 @@ export function simulateGlobalFootball(career, {
         teams: getClubsForCompetition("paraguay-primera-2027")
       });
       if (paraguayPlaces.status === "completed") paraguayLeague.nationalPlaces = paraguayPlaces;
+    }
+    const colombiaLeague = season.competitions["liga-betplay-colombia-2027"];
+    const colombiaCup = season.competitions["copa-betplay-colombia-2027"];
+    if (colombiaLeague?.progressSnapshot && colombiaCup?.progressSnapshot) {
+      const colombiaPlaces = getColombiaContinentalPlaces({
+        leagueProgress: colombiaLeague.progressSnapshot,
+        cupProgress: colombiaCup.progressSnapshot,
+        teams: getClubsForCompetition("liga-betplay-colombia-2027")
+      });
+      if (colombiaPlaces.status === "completed") colombiaLeague.nationalPlaces = colombiaPlaces;
     }
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog);
   }
