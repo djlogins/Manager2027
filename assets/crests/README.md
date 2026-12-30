@@ -389,3 +389,11 @@ Estes oito clubes passaram a exibir escudos a partir de fontes externas identifi
 | Flamengo-PI | flamengo-pi | Wikimedia Commons — EC Flamengo-PI (BRA) 2023.png |
 | Potiguar de Mossoró | potiguar | Wikimedia Commons — Potiguar de Mossoro logo.png |
 | Corumbaense | corumbaense | Wikimedia Commons — Escudo do Corumbaense Futebol Clube 2022.jpg |
+
+| Barcelona-RO | barcelona-ro | Escudos FC — barcelona_ro.png |
+| Sport Genus | sport-genus | Escudos FC — genus_ro.jpg |
+| Rondoniense | rondoniense | Escudos FC — rondoniense_ro.png |
+| Ji-Paraná | ji-parana | Escudos FC — ji_parana_ro.png |
+| Rolim de Moura | rolim-de-moura | Escudos FC — rolimdemoura.png |
+| Vilhena | vilhena | Escudos FC — vilhena_ro.png |
+| Gazin Porto Velho | gazin-porto-velho | Escudos FC — porto_velho_ro.png |
