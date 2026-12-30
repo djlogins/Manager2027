@@ -112,7 +112,7 @@ test("participantes calculados ficam estáveis quando gravados no estado da carr
 test("as regras estaduais cadastradas completam as 64 vagas da Série D sem depender de lista externa", () => {
   const fixture = makeFixtureState();
   const stateCompetitions = competitionCatalog.filter(competition =>
-    competition.country === "Brasil" &&
+    competition.country !== "Bolivia" &&
     competition.federation && competition.federation !== "CBF" &&
     competition.federation !== "AFA" &&
     String(competition.id).endsWith("-2027") &&
