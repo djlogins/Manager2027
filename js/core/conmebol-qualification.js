@@ -15,6 +15,46 @@ export const CONMEBOL_ASSOCIATIONS = Object.freeze({
   venezuela: Object.freeze({ name: "Venezuela", libertadores: 4, sudamericana: 4 })
 });
 
+
+// Converte os snapshots dos motores nacionais para o formato central CONMEBOL.
+// A função preserva a ordem informada por cada regulamento e nunca preenche
+// vagas ausentes com clubes escolhidos artificialmente.
+const COUNTRY_ASSOCIATION = Object.freeze({
+  "Argentina": "argentina", "Bolívia": "bolivia", "Bolivia": "bolivia",
+  "Brasil": "brazil", "Chile": "chile", "Colômbia": "colombia", "Colombia": "colombia",
+  "Equador": "ecuador", "Ecuador": "ecuador", "Paraguai": "paraguay", "Paraguay": "paraguay",
+  "Peru": "peru", "Uruguai": "uruguay", "Uruguay": "uruguay", "Venezuela": "venezuela"
+});
+
+export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = []) {
+  const collected = Object.fromEntries(Object.keys(CONMEBOL_ASSOCIATIONS).map(id => [id, {
+    libertadores: [], sudamericana: [], sources: []
+  }]));
+  for (const competition of catalog) {
+    const associationId = competition.countryId
+      ? String(competition.countryId).toLowerCase()
+      : COUNTRY_ASSOCIATION[competition.country];
+    if (!associationId || !collected[associationId]) continue;
+    const saved = seasonSnapshot?.competitions?.[competition.id]?.nationalPlaces;
+    const places = saved?.places ?? {};
+    const lib = places.copaLibertadores2028?.clubs ?? places.libertadores?.clubs ?? [];
+    const sul = places.copaSulAmericana2028?.clubs ?? places.copaSulAmericana?.clubs ?? places.sudamericana?.clubs ?? [];
+    if (Array.isArray(lib) && lib.length) {
+      collected[associationId].libertadores.push(...normalize(lib));
+      collected[associationId].sources.push({ competitionId: competition.id, competition: "libertadores" });
+    }
+    if (Array.isArray(sul) && sul.length) {
+      collected[associationId].sudamericana.push(...normalize(sul));
+      collected[associationId].sources.push({ competitionId: competition.id, competition: "sudamericana" });
+    }
+  }
+  for (const value of Object.values(collected)) {
+    value.libertadores = unique(value.libertadores);
+    value.sudamericana = unique(value.sudamericana);
+  }
+  return collected;
+}
+
 const unique = values => [...new Set(values.filter(Boolean))];
 const normalize = value => Array.isArray(value) ? value.map(item =>
   typeof item === "string" ? item : item?.clubId ?? item?.id
