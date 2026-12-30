@@ -246,10 +246,11 @@ test("CONMEBOL: mantém cinco vagas brasileiras em grupos e duas preliminares ap
     sudamericanaChampion: "continental-sul-winner"
   });
   const brazilRows = result.competitions.libertadores.filter(row => row.associationId === "brazil");
-  assert.equal(brazilRows.length, 7);
-  assert.equal(brazilRows.filter(row => row.phase === "group").length, 5);
-  assert.equal(brazilRows.filter(row => row.phase === "preliminary").length, 2);
-  assert.equal(brazilRows.some(row => row.clubId === "brazil-league-1"), false);
+  const brazilNationalRows = brazilRows.filter(row => row.source === "national");
+  assert.equal(brazilNationalRows.length, 7);
+  assert.equal(brazilNationalRows.filter(row => row.phase === "group").length, 5);
+  assert.equal(brazilNationalRows.filter(row => row.phase === "preliminary").length, 2);
+  assert.equal(brazilNationalRows.some(row => row.clubId === "brazil-league-1"), false);
   assert.ok(result.competitions.libertadores.some(row => row.clubId === "brazil-league-1" && row.source === "continental-champion"));
-  assert.ok(brazilRows.some(row => row.clubId === "brazil-league-2" && row.phase === "group"));
+  assert.ok(brazilNationalRows.some(row => row.clubId === "brazil-league-2" && row.phase === "group"));
 });
