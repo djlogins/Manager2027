@@ -231,3 +231,12 @@ test("24 clubes brasileiros adicionais têm escudos locais válidos e disponíve
     assert.match(svg, /<svg/i, "SVG inválido: " + id);
   }
 });
+
+
+test("oito clubes adicionais usam fontes externas de escudos identificadas", () => {
+  const sources = ["feira-forte","ssa","goianesia","rio-branco-ac","rio-branco-vn","murici","horizonte","estrela-do-norte"];
+  for (const id of sources) {
+    const club = getClubById(id);
+    assert.match(club?.crestSource ?? "", /^https:\/\//, "Fonte externa ausente: " + id);
+  }
+});
