@@ -1,9 +1,9 @@
 ## [0.146.0] — Etapa 63: escudos brasileiros adicionais
 
-- Vincula 23 escudos locais e 100 fontes externas a clubes brasileiros que estavam sem imagem no catálogo.
+- Vincula 23 escudos locais e 107 fontes externas a clubes brasileiros que estavam sem imagem no catálogo.
 - Adiciona os arquivos SVG ao cache offline v242 e registra a origem dos arquivos.
 - Inclui testes para validar os escudos e seus vínculos.
-- A auditoria inicial encontrou 130 clubes sem campo de escudo. Esta rodada cobre 123 clubes (23 locais e 100 externos); a busca continua para ampliar a cobertura.
+- A auditoria inicial encontrou 130 clubes sem campo de escudo. Esta rodada cobre 130 clubes (23 locais e 107 externos); a busca continua para ampliar a cobertura.
 
 ## [0.145.1] — Ajuste da agenda da Supercopa
 
