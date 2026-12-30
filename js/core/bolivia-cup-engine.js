@@ -26,12 +26,14 @@ function row(teamId, teams) {
 export function createBoliviaCupEngine({seasonYear=2027,teams=[],savedResults=[]}={}) {
   if (teams.length!==16 || new Set(teams.map(t=>t.id)).size!==16 || Object.values(GROUPS).flat().some(id=>!teams.some(t=>t.id===id))) throw new TypeError("A Copa División Profesional exige os 16 clubes bolivianos.");
   const names=new Map(teams.map(t=>[t.id,t.name]));
-  const initial=Object.entries(GROUPS).flatMap(([g,ids])=>makeGroupFixtures(g,ids,seasonYear).map(m=>({...m,homeName:names.get(m.home),awayName:names.get(m.away)})));
+  const groupFixtures=Object.entries(GROUPS).flatMap(([g,ids])=>makeGroupFixtures(g,ids,seasonYear).map(m=>({...m,homeName:names.get(m.home),awayName:names.get(m.away)})));
+  const crossFixtures=GROUPS.A.map((home,index)=>({id:`${ID}-${seasonYear}-intergroup-${index+1}`,competitionId:ID,seasonYear,round:15,phase:"groups",group:"cross",home,away:GROUPS.B[index],homeName:names.get(home),awayName:names.get(GROUPS.B[index]),date:new Date(Date.UTC(seasonYear,3,1+index*3)).toISOString().slice(0,10),status:"scheduled",homeGoals:null,awayGoals:null})).flatMap((m,index)=>[m,{...m,id:m.id+"-return",round:16,home:m.away,away:m.home,homeName:m.awayName,awayName:m.homeName,date:new Date(Date.UTC(seasonYear,4,1+index*3)).toISOString().slice(0,10)}]);
+  const initial=[...groupFixtures,...crossFixtures];
   const matchEngine=createMatchEngine(savedResults);
   const resultMap=()=>new Map(matchEngine.getResults().map(r=>[r.matchId,r]));
   function groupTable(groupId) {
     const ids=GROUPS[groupId], rows=new Map(ids.map(id=>[id,row(id,teams)])), results=resultMap();
-    for(const match of initial.filter(m=>m.group===groupId)) {
+    for(const match of initial.filter(m=>m.group===groupId || (m.group==="cross" && (GROUPS[groupId].includes(m.home) || GROUPS[groupId].includes(m.away))))) {
       const result=results.get(match.id); if(!result)continue;
       const h=rows.get(match.home),a=rows.get(match.away); h.played++;a.played++;
       h.goalsFor+=result.homeGoals;h.goalsAgainst+=result.awayGoals;a.goalsFor+=result.awayGoals;a.goalsAgainst+=result.homeGoals;
@@ -80,19 +82,19 @@ export function createBoliviaCupEngine({seasonYear=2027,teams=[],savedResults=[]
   }
   function getProgress() {
     const matches=allMatches(),results=resultMap(),phases=[
-      {id:"groups",name:"Fase de grupos",matches:initial.map(m=>matches.find(x=>x.id===m.id)),count:112},
+      {id:"groups",name:"Fase de grupos",matches:initial.map(m=>matches.find(x=>x.id===m.id)),count:128},
       ...knockout(results).map(round=>({id:round[0].phase,name:round[0].roundName,matches:round.map(m=>matches.find(x=>x.id===m.id)),count:round.length}))
     ];
     const final=phases.find(p=>p.id==="final"),champion=final&&winner(final.matches[0],results);
-    return {competitionId:ID,seasonYear,totalMatches:127,matchesPlayed:results.size,competitionComplete:Boolean(champion),champion,phases,finalRanking:champion?[champion]:null};
+    return {competitionId:ID,seasonYear,totalMatches:143,matchesPlayed:results.size,competitionComplete:Boolean(champion),champion,phases,finalRanking:champion?[champion]:null};
   }
   return Object.freeze({
     getFixtures:()=>initial.map(m=>({...m})),getAvailableMatches:allMatches,recordMatchResult,
     getResults:()=>matchEngine.getResults(),getProgress,
     getGroups:()=>Object.entries(GROUPS).map(([id,clubIds])=>({id,name:`Grupo ${id}`,clubIds})),
     getStandings:groupId=>groupId?groupTable(groupId):[...groupTable("A"),...groupTable("B")],
-    getTopScorers:()=>[],getStatistics:()=>({totalMatches:127,matchesPlayed:matchEngine.getResults().length}),
-    getRules:()=>({format:"Dois grupos de oito, ida e volta; quatro primeiros de cada grupo avançam às quartas, depois semifinais e final em jogo único.",groups:GROUPS,knockout:"jogo único; empate decidido por pênaltis"}),
+    getTopScorers:()=>[],getStatistics:()=>({totalMatches:143,matchesPlayed:matchEngine.getResults().length}),
+    getRules:()=>({format:"Dois grupos de oito, ida e volta, mais confrontos intergrupos; quatro primeiros de cada grupo avançam às quartas, depois semifinais e final em jogo único.",groups:GROUPS,knockout:"jogo único; empate decidido por pênaltis"}),
     getNationalPlaces:()=>{const champion=getProgress().champion;return {status:champion?"completed":"awaiting-completion",places:{copaLibertadores2028:{clubs:champion?[champion]:[],required:1,status:champion?"qualified":"pending",source:"Campeão da Copa División Profesional 2027."}}};},
     getCoverage:()=>"Fase de grupos e mata-mata gerados pelo Manager2027; datas provisórias até confirmação da FBF."
   });
