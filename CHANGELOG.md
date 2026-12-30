@@ -1,3 +1,11 @@
+## [0.155.0] — Etapa 69: futebol paraguaio 2027
+
+- Adiciona Copa de Primera com Apertura e Clausura, 12 clubes e classificação acumulada.
+- Cadastra os 74 participantes da edição oficial de 2026 como base da Copa Paraguay 2027; divisões inferiores não são ligas jogáveis.
+- Inclui a vaga continental da Copa Paraguay para a fase 1 da Libertadores 2028.
+- Registra que datas detalhadas e chaveamento integral ainda exigem conferência e testes adicionais.
+- Atualiza versão e cache offline para v254.
+
 ## [0.154.2] — Etapa 68: Futebol equatoriano 2027
 
 - Adiciona a LigaPro Serie A com 16 clubes, duas etapas, playoffs e quadrangular de permanência.
