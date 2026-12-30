@@ -77,5 +77,5 @@ test("Venezuela não entrega vaga continental ao último colocado rebaixado", ()
   }, teams);
   assert.equal(result.status, "completed");
   assert.equal(result.places.copaSulAmericana2028.clubs.includes("ven-14"), false);
-  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ven-3", "ven-4", "ven-5", "ven-6"]);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ven-5", "ven-6", "ven-7", "ven-8"]);
 });
