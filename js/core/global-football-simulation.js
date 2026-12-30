@@ -144,12 +144,17 @@ export function simulateGlobalFootball(career, {
       }
       let historicalEngine;
       try {
+        const historicalLibertadores = previousState.seasons[String(historicalYear)]?.competitions?.["libertadores-2027"]?.progressSnapshot;
         const historicalParticipants = {
           ...(getBrazilianSeasonParticipants(previousState, historicalYear) ?? {}),
           ...(competitionId === "supercopa-do-brasil-2027" && getSupercopaParticipants(previousState, historicalYear)
             ? { supercopa: getSupercopaParticipants(previousState, historicalYear) } : {}),
           ...(getChilePlayoffParticipantsForYear(previousState, historicalYear)
-            ? { chile4Playoff: getChilePlayoffParticipantsForYear(previousState, historicalYear) } : {})
+            ? { chile4Playoff: getChilePlayoffParticipantsForYear(previousState, historicalYear) } : {}),
+          ...(competitionId === "sul-americana-2027" ? {
+            libertadoresPhase3Losers: historicalLibertadores?.libertadoresPhase3Losers ?? [],
+            libertadoresThirds: historicalLibertadores?.libertadoresThirds ?? []
+          } : {})
         };
         historicalEngine = createSeasonEngine(competitionId, historicalResults, {
           seasonYear: historicalYear,
