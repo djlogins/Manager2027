@@ -303,7 +303,7 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
   return Object.freeze({
     getFixtures:firstPhaseFixtures,getAvailableMatches,recordMatchResult,getResults,getProgress:progress,
     getGroups:()=>{const state=build();return state.groups?Object.values(state.groups).map(group=>({id:group.id,name:"Grupo "+group.id,clubIds:group.teams.map(item=>item.clubId)})):[];},
-    getStandings:()=>{const state=build();return Object.values(state.groups??{}).flatMap(group=>group.standings??[]);},
+    getStandings:(groupId=null)=>{const state=build();const group=groupId?state.groups?.[groupId]:null;return group?(group.standings??[]):Object.values(state.groups??{}).flatMap(item=>item.standings??[]);},
     getTopScorers:()=>[],getStatistics:()=>{const state=build();return {matchesPlayed:state.matchesPlayed,matchesTotal:state.matchesTotal,competitionComplete:state.competitionComplete};},
     getRules:()=>({format:isLib?"Fases preliminares, oito grupos de quatro, oitavas, quartas, semifinais e final.":"Primeira fase nacional, oito grupos de quatro, playoff, oitavas, quartas, semifinais e final.",tiebreakers:"Placar agregado e pênaltis; sem gol qualificado.",participants:isLib?47:48}),
     getNationalPlaces:()=>{const state=build();return state.competitionComplete?{status:"completed",places:{copaLibertadores2028:{clubs:[state.champion],required:1,status:"qualified",source:"Campeão continental 2027."}}}:{status:"awaiting-completion",places:{}};},
