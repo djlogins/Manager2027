@@ -626,3 +626,21 @@ export function buildSudamericanaPlayoffFixtures({
     };
   });
 }
+
+
+export function rankConmebolGroupPlacements({ groups = {}, position, seed = "conmebol-performance" } = {}) {
+  if (![1,2,3].includes(position)) throw new RangeError("A posição deve ser primeiro, segundo ou terceiro lugar do grupo.");
+  const rows = Object.values(groups).map(group => {
+    const standings = group.standings ?? group.table ?? [];
+    return standings.find(row => row.rank === position) ?? standings[position - 1] ?? null;
+  }).filter(Boolean);
+  if (rows.length !== 8) throw new RangeError("A classificação comparativa exige oito grupos completos.");
+  return [...rows].sort((a,b) =>
+    (b.points ?? 0)-(a.points ?? 0) ||
+    (b.goalDifference ?? 0)-(a.goalDifference ?? 0) ||
+    (b.goalsFor ?? 0)-(a.goalsFor ?? 0) ||
+    (a.redCards ?? 0)-(b.redCards ?? 0) ||
+    (a.yellowCards ?? 0)-(b.yellowCards ?? 0) ||
+    stableHash(seed + a.clubId)-stableHash(seed + b.clubId)
+  ).map((row,index) => ({ ...row, performanceRank: index + 1 }));
+}
