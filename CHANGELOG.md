@@ -1,3 +1,10 @@
+## [0.158.5] — Etapa 73: integração das vagas brasileiras da CONMEBOL
+- Brasileirão Série A passa a registrar as cinco posições nacionais da Libertadores e a classificação completa como fila de repasse para a Sul-Americana.
+- Copa do Brasil passa a registrar campeão e vice como classificados à Libertadores, conforme os regulamentos oficiais da CBF para 2027.
+- Consolidação reconhece as competições nacionais brasileiras mesmo sem campo de país no catálogo e prioriza os finalistas da Copa do Brasil, com repasses pela tabela da Série A.
+- Adicionado teste para a identificação e ordenação das vagas brasileiras.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.4] — Etapa 73: validação de vagas CONMEBOL sem duplicidades
 - Identifica vagas insuficientes quando clubes já alocados à Libertadores também aparecem na lista da Sul-Americana.
 - Mantém a distribuição incompleta explícita, sem preencher vagas artificialmente.
