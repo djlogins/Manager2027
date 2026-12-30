@@ -35,7 +35,7 @@ function mergeResults(...collections) {
 }
 function isExactOfficialDate(match) {
   const source = String(match.dateSource ?? "").toLowerCase();
-  return source.includes("official") && !source.includes("window") && !source.includes("base-window");
+  return source.includes("official") && !source.includes("base") && !source.includes("window");
 }
 function isFinal(match, competition) {
   if (match.final === true) return true;
