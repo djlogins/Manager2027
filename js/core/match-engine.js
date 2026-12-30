@@ -12,9 +12,18 @@ export function createMatchEngine(initialResults = []) {
     if (!match?.id || !match.home || !match.away || match.home === match.away) {
       return { ok: false, reason: "invalid-match" };
     }
-    const { homeGoals, awayGoals, homePenalties, awayPenalties } = input ?? {};
+    const { homeGoals, awayGoals, homePenalties, awayPenalties,
+      extraTimeHomeGoals, extraTimeAwayGoals } = input ?? {};
     if (!isNonNegativeInteger(homeGoals) || !isNonNegativeInteger(awayGoals)) {
       return { ok: false, reason: "invalid-score" };
+    }
+    const hasExtraTimeHome = extraTimeHomeGoals !== undefined && extraTimeHomeGoals !== null && extraTimeHomeGoals !== "";
+    const hasExtraTimeAway = extraTimeAwayGoals !== undefined && extraTimeAwayGoals !== null && extraTimeAwayGoals !== "";
+    if (hasExtraTimeHome !== hasExtraTimeAway) return { ok: false, reason: "incomplete-extra-time" };
+    const hasExtraTime = hasExtraTimeHome && hasExtraTimeAway;
+    if (hasExtraTime && (match.allowExtraTime !== true || homeGoals !== awayGoals ||
+        !isNonNegativeInteger(Number(extraTimeHomeGoals)) || !isNonNegativeInteger(Number(extraTimeAwayGoals)))) {
+      return { ok: false, reason: "invalid-extra-time" };
     }
     const hasHomePenalties = homePenalties !== undefined && homePenalties !== null && homePenalties !== "";
     const hasAwayPenalties = awayPenalties !== undefined && awayPenalties !== null && awayPenalties !== "";
@@ -25,6 +34,14 @@ export function createMatchEngine(initialResults = []) {
     const penaltyPhases = ["quartas", "semifinal", "final", "taca-rio", "taca-rio-final"];
     if (hasHomePenalties && !penaltyPhases.includes(match.phase) && match.allowPenalties !== true) return { ok: false, reason: "penalties-not-allowed" };
     if (hasHomePenalties && ((match.allowPenalties !== true && homeGoals !== awayGoals) || Number(homePenalties) === Number(awayPenalties))) {
+      return { ok: false, reason: "invalid-penalty-decision" };
+    }
+    if (match.allowExtraTime === true && hasHomePenalties &&
+        (!hasExtraTime || Number(extraTimeHomeGoals) !== Number(extraTimeAwayGoals))) {
+      return { ok: false, reason: "invalid-penalty-decision" };
+    }
+    if (match.allowExtraTime === true && hasExtraTime &&
+        Number(extraTimeHomeGoals) !== Number(extraTimeAwayGoals) && hasHomePenalties) {
       return { ok: false, reason: "invalid-penalty-decision" };
     }
     const cardFields = ["homeYellowCards","awayYellowCards","homeRedCards","awayRedCards"];
@@ -40,6 +57,7 @@ export function createMatchEngine(initialResults = []) {
     const result = {
       matchId: match.id, homeGoals, awayGoals, ...cards,
       ...(input?.simulation ? { simulation: input.simulation } : {}),
+      ...(hasExtraTime ? { extraTimeHomeGoals: Number(extraTimeHomeGoals), extraTimeAwayGoals: Number(extraTimeAwayGoals) } : {}),
       ...(hasHomePenalties ? { homePenalties: Number(homePenalties), awayPenalties: Number(awayPenalties) } : {}),
       recordedAt: new Date().toISOString()
     };
