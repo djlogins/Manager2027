@@ -1,3 +1,13 @@
+## [0.152.0] — Copas chilenas 2027
+
+- Adiciona a Copa Chile com 32 clubes (16 da Primera División e 16 da Primera B), oito grupos regionais e mata-mata.
+- Adiciona a Copa de la Liga com os 16 clubes da Primera División, quatro grupos e classificação dos dois primeiros para as quartas.
+- Integra os motores das duas copas, seus calendários, resultados, tabelas e campeões.
+- Registra a vaga Chile 3 da Libertadores para o campeão da Copa de la Liga e o playoff Chile 4 da Copa Chile.
+- Regulamento detalhado de 2027 ainda pendente: Copa Chile usa provisoriamente as bases oficiais de 2026; Copa de la Liga segue o formato 2027 reportado em dezembro de 2026.
+- Cadastra os 16 participantes da Liga de Ascenso 2027 para completar a Copa Chile.
+- Atualiza a versão para 0.152.0 e o cache offline para v249; saves existentes preservados.
+
 ## [0.151.1] — Correção do escudo do Palestino
 
 - Corrige a imagem do escudo do Palestino usando o arquivo direto verificado no Wikimedia Commons.
