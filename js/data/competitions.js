@@ -524,6 +524,20 @@ export const competitions = Object.freeze([
     calendarPolicy: "Calendário gerado pelo Manager2027 de junho a dezembro, com 30 rodadas. Datas individuais são simuladas até publicação da tabela oficial.",
     officialSource: "FBF e imprensa boliviana — composição e estrutura da División Profesional 2027, dezembro de 2026."
   }
+  ,{
+    id: "chile-primera-2027", name: "Liga de Primera Chile", shortName: "Liga Chilena",
+    season: 2027, country: "Chile", countryId: "chile", federation: "ANFP", tier: "Primera División",
+    status: "available", participantCount: 16, startDate: "2027-01-30", endDate: "2027-12-05",
+    format: {
+      firstPhase: "Pontos corridos em turno e returno; 16 clubes, 30 rodadas e 240 partidas.",
+      champion: "Campeão definido pela maior pontuação após as 30 rodadas; empate no primeiro lugar leva a partida única de desempate, com pênaltis se necessário.",
+      relegation: "Os dois últimos colocados são rebaixados à Liga de Ascenso 2028.",
+      continentalPlaces: "1º e 2º: Libertadores 2028; 3º disputa vaga Chile 4 com o campeão da Copa Chile; 4º ao 6º: Sul-Americana 2028, com redistribuição conforme o resultado do confronto Chile 4."
+    },
+    rulesStatus: "16-participants-confirmed; 30-round-double-round-robin-format-confirmed; detailed-fixture-and-full-2027-rules-pending",
+    calendarPolicy: "A temporada deve começar no fim de janeiro e terminar no início de dezembro. Como a tabela detalhada 2027 ainda não foi publicada, o Manager2027 distribui as 30 rodadas entre 30/01 e 05/12; confrontos e datas são gerados e identificados como provisórios.",
+    officialSource: "ANFP — acordo de formato da Primera División; T13 e Cooperativa, lista de participantes e calendário projetado para 2027, dezembro de 2026; EscudosFC, catálogo Chile 2027."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
