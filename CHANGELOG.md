@@ -1,3 +1,11 @@
+## [0.155.6] — Classificação continental paraguaia
+
+- Calcula os dois campeões em fase de grupos; em caso de bicampeão, melhor não campeão também vai aos grupos.
+- Reserva fase 2 ao melhor não campeão restante e integra a vaga Paraguay 4 da Copa Paraguay.
+- Se campeão da Copa já estiver classificado, repassa a vaga ao vice ou terceiro elegível da Primera División; se nenhum puder usar, a tabela acumulada preenche.
+- Calcula quatro vagas da Sul-Americana depois da alocação final da Libertadores.
+- Atualiza versão para 0.155.6 e cache offline para v260.
+
 ## [0.155.5] — Correção de progressão da Copa Paraguay
 
 - Corrige a atualização dos classificados entre as fases para permitir completar o chaveamento sem erro de execução.
