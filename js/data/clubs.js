@@ -552,7 +552,7 @@ export const clubs = Object.freeze([
   {"id":"3-de-mayo-guaira","name":"3 de Mayo","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"deportivo-yhu","name":"Deportivo Yhú","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"14-de-mayo-caazapa","name":"14 de Mayo","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
-  {"id":"atletico-campo-florido","name":"Atlético Campo Florido","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
+  {"id":"atletico-campo-florido","name":"Atlético Campo Florido","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"],"crestSource":"https://files.tips.gg/static/image/teams/atletico-campo-florido-football.png"},
   {"id":"15-de-agosto-misiones","name":"15 de Agosto","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"atletico-guarani-paraguari","name":"Atlético Guaraní","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"deportivo-santa-monica","name":"Deportivo Santa Mónica","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
