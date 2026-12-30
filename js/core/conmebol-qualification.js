@@ -54,30 +54,93 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [])
     value.sudamericana = unique(value.sudamericana);
   }
 
-  // No Brasil, as duas vagas da Copa do Brasil têm prioridade própria.
-  // A tabela completa da Série A funciona como fila de repasse quando há
-  // sobreposição entre os finalistas da Copa e os classificados pela liga.
+  // Brasil: aplica a ordem e os repasses específicos do REC da Série A 2027.
   const brazilCup = catalog.find(item => item.id === "copa-do-brasil-2027");
   const brazilLeague = catalog.find(item => item.id === "brasileirao-serie-a-2027");
-  const cupPlaces = seasonSnapshot?.competitions?.[brazilCup?.id]?.nationalPlaces?.places?.copaLibertadores2028;
+  const cupSnapshot = seasonSnapshot?.competitions?.[brazilCup?.id];
   const leaguePlaces = seasonSnapshot?.competitions?.[brazilLeague?.id]?.nationalPlaces?.places ?? {};
+  const cupPlaces = cupSnapshot?.nationalPlaces?.places?.copaLibertadores2028;
+  const cupProgress = cupSnapshot?.progressSnapshot ?? {};
   const cupCandidates = normalize(cupPlaces?.clubs ?? []);
   const leagueRanking = normalize(
     leaguePlaces.brazilianLeagueRanking
+      ?? seasonSnapshot?.competitions?.[brazilLeague?.id]?.finalRanking
       ?? leaguePlaces.copaSulAmericana2028?.clubs
       ?? leaguePlaces.copaLibertadores2028?.clubs
       ?? []
   );
   if (cupCandidates.length || leagueRanking.length) {
-    collected.brazil.libertadores = unique([
-      cupCandidates[0],
-      ...leagueRanking.slice(0, 5),
-      cupCandidates[1],
-      ...leagueRanking.slice(5)
-    ]);
-    collected.brazil.sudamericana = unique(leagueRanking);
+    const brazil = buildBrazilianContinentalPlaces2028({
+      leagueRanking,
+      cupChampion: cupProgress.champion ?? cupCandidates[0] ?? null,
+      cupRunnerUp: cupProgress.runnerUp ?? cupCandidates[1] ?? null,
+      continentalChampions: seasonSnapshot?.continentalChampions ?? []
+    });
+    collected.brazil.libertadores = unique(brazil.libertadores.map(row => row.clubId));
+    collected.brazil.sudamericana = unique(brazil.sudamericana.map(row => row.clubId));
   }
   return collected;
+}
+
+/**
+ * Distribui as sete vagas brasileiras à Libertadores 2028 conforme o art. 6º
+ * do REC da Série A 2027. Mantém a fase de entrada e repassa duplicidades
+ * pela classificação do Brasileirão, sem promover clubes inelegíveis.
+ */
+export function buildBrazilianContinentalPlaces2028({
+  leagueRanking = [], cupChampion = null, cupRunnerUp = null,
+  continentalChampions = [], eligibleSerieA2028 = null
+} = {}) {
+  const ranking = unique(normalize(leagueRanking));
+  const eligible = eligibleSerieA2028 ? new Set(eligibleSerieA2028) : new Set(ranking);
+  const isEligible = id => Boolean(id && eligible.has(id));
+  const holders = new Set(unique(continentalChampions));
+  const group = [];
+  const preliminary = [];
+  const add = (list, id) => {
+    if (isEligible(id) && !holders.has(id) && !group.includes(id) && !preliminary.includes(id) && !list.includes(id)) list.push(id);
+  };
+
+  // As quatro primeiras posições da Série A entram na fase de grupos.
+  ranking.slice(0, 4).forEach(id => add(group, id));
+
+  // O campeão da Copa tem vaga de grupos. Se também for campeão continental,
+  // o art. 6º, §5º redireciona a vaga direta ao vice da Copa.
+  const cupWinnerIsContinental = holders.has(cupChampion);
+  if (cupWinnerIsContinental) add(group, cupRunnerUp);
+  else add(group, cupChampion);
+
+  // Completa as cinco vagas nacionais de grupos com a classificação da Série A
+  // quando houver duplicidade, inelegibilidade ou vaga ocupada por campeão continental.
+  for (const id of ranking) {
+    if (group.length >= 5) break;
+    add(group, id);
+  }
+
+  // A quinta posição da Série A e o vice da Copa dão as duas vagas preliminares.
+  // Quando o vice já ocupa uma vaga de grupos, a vaga retorna à Série A.
+  if (!cupWinnerIsContinental) add(preliminary, cupRunnerUp);
+  for (const id of ranking.slice(4)) {
+    if (preliminary.length >= 2) break;
+    add(preliminary, id);
+  }
+  // Em cenários com finalistas inelegíveis ou campeões continentais, a fila
+  // permanece na tabela do Brasileirão e não inventa substitutos.
+  const libertadores = [
+    ...group.map((clubId, index) => ({ clubId, associationId: "brazil", slot: index + 1, phase: "group", source: "national" })),
+    ...preliminary.map((clubId, index) => ({ clubId, associationId: "brazil", slot: index + 6, phase: "preliminary", source: "national" }))
+  ];
+  const sudamericana = ranking.filter(id => isEligible(id) && !holders.has(id) &&
+    !group.includes(id) && !preliminary.includes(id)).slice(0, 6);
+  return {
+    libertadores,
+    sudamericana: sudamericana.map((clubId, index) => ({ clubId, associationId: "brazil", slot: index + 1, source: "national" })),
+    complete: libertadores.length === 7 && sudamericana.length === 6,
+    missing: [
+      ...(libertadores.length < 7 ? [{ competition: "libertadores", required: 7, available: libertadores.length }] : []),
+      ...(sudamericana.length < 6 ? [{ competition: "sudamericana", required: 6, available: sudamericana.length }] : [])
+    ]
+  };
 }
 
 const unique = values => [...new Set(values.filter(Boolean))];
