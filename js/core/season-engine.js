@@ -101,7 +101,9 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
   if (competitionId === "libertadores-2027" || competitionId === "sul-americana-2027") {
     const conmebol = createConmebolSeasonEngine({
-      competitionId, seasonYear, teams: getClubsForCompetition(competitionId),
+      competitionId, seasonYear, teams: competitionId === "sul-americana-2027"
+        ? [...getClubsForCompetition(competitionId), ...getClubsForCompetition("libertadores-2027")]
+        : getClubsForCompetition(competitionId),
       savedResults, participants
     });
     return Object.freeze({
