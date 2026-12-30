@@ -55,15 +55,15 @@ export function createBoliviaCupEngine({seasonYear=2027,teams=[],savedResults=[]
     const rounds=[];
     if(groupsComplete) {
       const qfPairs=[[a[0].clubId,b[3].clubId],[b[0].clubId,a[3].clubId],[a[1].clubId,b[2].clubId],[b[1].clubId,a[2].clubId]];
-      const qf=qfPairs.map(([home,away],i)=>({id:`${ID}-${seasonYear}-qf-${i+1}`,competitionId:ID,seasonYear,round:15,phase:"quartas",roundName:"Quartas de final",home,away,homeName:names.get(home),awayName:names.get(away),date:`${seasonYear}-05-12`,neutralVenue:true,homeAdvantage:false,allowPenalties:true,status:"scheduled"}));
+      const qf=qfPairs.map(([home,away],i)=>({id:`${ID}-${seasonYear}-qf-${i+1}`,competitionId:ID,seasonYear,round:15,phase:"quartas",roundName:"Quartas de final",home,away,homeName:names.get(home),awayName:names.get(away),date:`${seasonYear}-05-26`,neutralVenue:true,homeAdvantage:false,allowPenalties:true,status:"scheduled"}));
       rounds.push(qf);
       if(qf.every(m=>winner(m,results))) {
         const adv=qf.map(m=>winner(m,results));
-        const sf=[[adv[0],adv[1]],[adv[2],adv[3]]].map(([home,away],i)=>({id:`${ID}-${seasonYear}-sf-${i+1}`,competitionId:ID,seasonYear,round:16,phase:"semifinal",roundName:"Semifinais",home,away,homeName:names.get(home),awayName:names.get(away),date:`${seasonYear}-05-19`,neutralVenue:true,homeAdvantage:false,allowPenalties:true,status:"scheduled"}));
+        const sf=[[adv[0],adv[1]],[adv[2],adv[3]]].map(([home,away],i)=>({id:`${ID}-${seasonYear}-sf-${i+1}`,competitionId:ID,seasonYear,round:16,phase:"semifinal",roundName:"Semifinais",home,away,homeName:names.get(home),awayName:names.get(away),date:`${seasonYear}-06-02`,neutralVenue:true,homeAdvantage:false,allowPenalties:true,status:"scheduled"}));
         rounds.push(sf);
         if(sf.every(m=>winner(m,results))) {
           const [home,away]=sf.map(m=>winner(m,results));
-          rounds.push([{id:`${ID}-${seasonYear}-final-1`,competitionId:ID,seasonYear,round:17,phase:"final",roundName:"Final",home,away,homeName:names.get(home),awayName:names.get(away),date:`${seasonYear}-05-30`,neutralVenue:true,homeAdvantage:false,allowPenalties:true,status:"scheduled"}]);
+          rounds.push([{id:`${ID}-${seasonYear}-final-1`,competitionId:ID,seasonYear,round:17,phase:"final",roundName:"Final",home,away,homeName:names.get(home),awayName:names.get(away),date:`${seasonYear}-06-09`,neutralVenue:true,homeAdvantage:false,allowPenalties:true,status:"scheduled"}]);
         }
       }
     }
