@@ -143,7 +143,7 @@ test("CONMEBOL: identifica competições brasileiras sem campo country e prioriz
       "brasileirao-serie-a-2027": { nationalPlaces: { places: {
         copaLibertadores2028: { clubs: ["br-1", "br-2", "br-3", "br-4", "br-5"] },
         copaSulAmericana2028: { clubs: ["br-1", "br-2", "br-3", "br-4", "br-5", "br-6", "br-7", "br-8"] },
-        brazilianLeagueRanking: ["br-1", "br-2", "br-3", "br-4", "br-5", "br-6", "br-7", "br-8"]
+        brazilianLeagueRanking: ["br-1", "br-2", "br-3", "br-4", "br-5", "br-cup-winner", "br-cup-runner-up", "br-8", "br-9", "br-10", "br-11", "br-12", "br-13"]
       } } },
       "copa-do-brasil-2027": { nationalPlaces: { places: {
         copaLibertadores2028: { clubs: ["br-cup-winner", "br-cup-runner-up"] }
@@ -151,9 +151,11 @@ test("CONMEBOL: identifica competições brasileiras sem campo country e prioriz
     }
   }, catalog);
   assert.deepEqual(collected.brazil.libertadores, [
-    "br-cup-winner", "br-1", "br-2", "br-3", "br-4", "br-5", "br-cup-runner-up", "br-6", "br-7", "br-8"
+    "br-1", "br-2", "br-3", "br-4", "br-cup-winner", "br-cup-runner-up", "br-5"
   ]);
-  assert.deepEqual(collected.brazil.sudamericana, ["br-1", "br-2", "br-3", "br-4", "br-5", "br-6", "br-7", "br-8"]);
+  assert.deepEqual(collected.brazil.sudamericana, ["br-8", "br-9", "br-10", "br-11", "br-12", "br-13"]);
+  assert.deepEqual(collected.brazil.libertadoresEntries.map(row => row.phase),
+    ["group", "group", "group", "group", "group", "preliminary", "preliminary"]);
 });
 
 test("CONMEBOL: marca vaga da Sul-Americana ausente quando há sobreposição com a Libertadores", () => {
