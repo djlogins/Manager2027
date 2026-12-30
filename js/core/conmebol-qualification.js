@@ -88,6 +88,10 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [],
   const cupPlaces = cupSnapshot?.nationalPlaces?.places?.copaLibertadores2028;
   const cupProgress = cupSnapshot?.progressSnapshot ?? {};
   const cupCandidates = normalize(cupPlaces?.clubs ?? []);
+  // Mantém a classificação parcial da liga enquanto a Copa do Brasil não
+  // terminar; as sete vagas só são fechadas quando campeão e vice existirem.
+  collected.brazil.libertadores = normalize(leaguePlaces.copaLibertadores2028?.clubs ?? []);
+  collected.brazil.sudamericana = normalize(leaguePlaces.copaSulAmericana2028?.clubs ?? []);
   const leagueRanking = normalize(
     leaguePlaces.brazilianLeagueRanking
       ?? seasonSnapshot?.competitions?.[brazilLeague?.id]?.finalRanking
