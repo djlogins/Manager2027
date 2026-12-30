@@ -81,6 +81,10 @@ export function allocateConmebolSeason({
   };
   addChampion(libertadores, libertadoresChampion, "libertadores");
   addChampion(libertadores, sudamericanaChampion, "sudamericana");
+  const continentalWinners = new Set([libertadoresChampion, sudamericanaChampion].filter(Boolean));
+  for (let index = sudamericana.length - 1; index >= 0; index--) {
+    if (continentalWinners.has(sudamericana[index].clubId)) sudamericana.splice(index, 1);
+  }
 
   return {
     seasonYear,
