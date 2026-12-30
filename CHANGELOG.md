@@ -1,3 +1,10 @@
+## [0.148.0] — Correções da Copa Argentina e escudos
+
+- Corrige a duplicação de partidas da Copa Argentina na agenda: a edição 2027 não é mais recriada como se fosse uma nova edição em 2028.
+- Adiciona escudos aos 34 clubes que entraram no catálogo exclusivamente para a Copa Argentina: 26 arquivos SVG locais e oito fontes externas identificadas.
+- Inclui os 26 novos arquivos SVG no cache offline.
+- Atualiza o cache para v244; saves existentes preservados.
+
 ## [0.147.0] — Etapa 64: Copa Argentina 2027
 
 - Adiciona os 34 clubes que completam os 64 participantes oficiais da Copa Argentina.
