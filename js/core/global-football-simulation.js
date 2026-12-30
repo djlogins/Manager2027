@@ -251,7 +251,20 @@ export function simulateGlobalFootball(career, {
     if (base) participantsByYear.set(year, base);
     const supercopa = getSupercopaParticipants(previousState, year);
     const chile4Playoff = getChilePlayoffParticipantsForYear(previousState, year);
-    const participants = { ...(base ?? {}), ...(supercopa ? { supercopa } : {}), ...(chile4Playoff ? { chile4Playoff } : {}) };
+    const previousSeason = previousState.seasons[String(year - 1)];
+    const conmebolAllocation = previousSeason?.conmebolAllocationNextSeason
+      ?? previousSeason?.conmebolAllocation2028;
+    const conmebol = conmebolAllocation?.competitions ? {
+      libertadores: conmebolAllocation.competitions.libertadores ?? [],
+      sudamericana: conmebolAllocation.competitions.sudamericana ?? [],
+      complete: conmebolAllocation.complete,
+      missing: conmebolAllocation.missing ?? []
+    } : null;
+    const participants = {
+      ...(base ?? {}), ...(supercopa ? { supercopa } : {}),
+      ...(chile4Playoff ? { chile4Playoff } : {}),
+      ...(conmebol ? { conmebol } : {})
+    };
     return Object.keys(participants).length ? participants : null;
   };
   const scheduleOptions = {
@@ -502,10 +515,11 @@ export function simulateGlobalFootball(career, {
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog, {
       eligibleByAssociation
     });
+    if (year === 2027) season.conmebolAllocation2028 = clone(season.conmebolAllocationNextSeason);
     const libertadoresChampion = season.competitions["libertadores-2027"]?.progressSnapshot?.champion ?? null;
     const sudamericanaChampion = season.competitions["sul-americana-2027"]?.progressSnapshot?.champion ?? null;
     season.continentalChampions = [libertadoresChampion, sudamericanaChampion].filter(Boolean);
-    season.conmebolAllocation2028 = allocateConmebolSeason({
+    season.conmebolAllocationNextSeason = allocateConmebolSeason({
       seasonYear: year + 1,
       nationalPlaces: season.conmebolNationalPlaces,
       libertadoresChampion,
