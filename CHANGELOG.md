@@ -1,3 +1,8 @@
+## [0.158.8] — Etapa 73: vagas bolivianas da Libertadores
+- A Copa División Profesional 2027 passa a registrar campeão e vice como Bolivia 3 e Bolivia 4 da Libertadores 2028.
+- O resultado segue o formato aprovado para 2027, preservando as duas vagas da liga para Bolivia 1 e Bolivia 2 e as quatro posições da liga para a Sul-Americana.
+- Incluído teste automatizado para as duas vagas da Copa; versão, testes e cache offline sincronizados.
+
 ## [0.158.7] — Etapa 73: preservação histórica das vagas paraguaias
 - Snapshots de temporadas anteriores passam a preservar os dados completos da Primera División e da Copa Paraguay, permitindo consolidar as vagas continentais após a simulação histórica.
 - Versão, testes e cache offline sincronizados.
