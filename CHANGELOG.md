@@ -1,3 +1,19 @@
+## [0.150.0] — Início da carreira boliviana em janeiro
+
+- Carreiras iniciadas com clubes bolivianos agora começam em 01/01/2027, antes da Copa División Profesional e da liga.
+- A janela de transferências de janeiro fica disponível desde o primeiro dia, sem alterar as datas das competições bolivianas.
+- Inclui teste específico para o início da carreira boliviana; cache offline atualizado para v246.
+- Saves existentes preservados.
+
+## [0.149.0] — Etapa 65: futebol boliviano 2027
+
+- Adiciona os 16 clubes da División Profesional da Bolívia, com escudos e vínculos às competições nacionais.
+- Inclui a Copa División Profesional: dois grupos de oito, jogos de ida e volta, confrontos intergrupos, quartas, semifinais e final.
+- Inclui a División Profesional em pontos corridos: 16 clubes, 30 rodadas e 240 partidas.
+- Registra as vagas continentais de 2028: campeão e vice da liga na Libertadores; 3º ao 6º na Sul-Americana; campeão da Copa na Libertadores.
+- Datas e detalhes regulamentares ainda não confirmados integralmente pela FBF estão identificados como calendário gerado/provisório.
+- Atualiza o cache offline para v245; saves existentes preservados.
+
 ## [0.148.0] — Correções da Copa Argentina e escudos
 
 - Corrige a duplicação de partidas da Copa Argentina na agenda: a edição 2027 não é mais recriada como se fosse uma nova edição em 2028.

@@ -8,6 +8,7 @@ import { allocateNationalPlaces } from "./national-qualification.js";
 import { createMatchEngine } from "./match-engine.js";
 import { createArgentineSeasonEngine } from "./argentina-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
+import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
 import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
 import { createSerieCSeasonEngine2028 } from "./serie-c-engine-2028.js";
@@ -84,6 +85,44 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
       getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
       getStatistics: cup.getStatistics, getRules: cup.getRules,
       getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
+    });
+  }
+  if (competitionId === "copa-division-profesional-bolivia-2027") {
+    const cup = createBoliviaCupEngine({ seasonYear, teams: getClubsForCompetition(competitionId), savedResults });
+    return Object.freeze({
+      getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
+      getProgress: cup.getProgress, getGroups: cup.getGroups,
+      getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics, getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
+    });
+  }
+  if (competitionId === "division-profesional-bolivia-2027") {
+    const teams = getClubsForCompetition(competitionId);
+    const league = createNationalLeagueEngine({
+      competitionId, seasonYear, teams,
+      startDate: `${seasonYear}-06-12`,
+      calendar: { roundIntervals: Array(29).fill(6) },
+      savedResults, relegationPlaces: 0
+    });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers, getStatistics: league.getStatistics,
+      getGroups: () => [{ id: "geral", name: "Classificação geral", clubIds: teams.map(team => team.id) }],
+      getRules: () => getCompetitionById(competitionId)?.format ?? {},
+      getNationalPlaces: () => {
+        const progress = league.getProgress();
+        const ranking = progress.finalRanking ?? [];
+        return { status: progress.competitionComplete ? "completed" : "awaiting-completion",
+          places: {
+            copaLibertadores2028: { clubs: progress.competitionComplete ? ranking.slice(0, 2) : [], required: 2, status: progress.competitionComplete ? "qualified" : "pending", source: "1º e 2º colocados da División Profesional 2027." },
+            copaSulAmericana2028: { clubs: progress.competitionComplete ? ranking.slice(2, 6) : [], required: 4, status: progress.competitionComplete ? "qualified" : "pending", source: "3º ao 6º colocados da División Profesional 2027." }
+          } };
+      },
+      getCoverage: () => "30 rodadas em turno e returno; datas geradas pelo Manager2027 até a publicação da tabela detalhada da FBF."
     });
   }
   if (competitionId === "liga-profesional-argentina-2027") {

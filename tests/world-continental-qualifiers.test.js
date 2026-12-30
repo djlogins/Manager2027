@@ -205,7 +205,7 @@ test("bloco CONMEBOL cobre as dez associações-membro com caminhos nacionais do
 test("rotas CONMEBOL usam somente a primeira divisão e preservam as competições brasileiras jogáveis", () => {
   const expected = {
     argentina: ["liga-profesional-argentina-2027"],
-    bolivia: ["bolivia-division-profesional"],
+    bolivia: ["division-profesional-bolivia-2027"],
     brazil: ["brasileirao-serie-a-2027"],
     chile: ["chile-primera"],
     colombia: ["colombia-primera-a"],
@@ -220,7 +220,7 @@ test("rotas CONMEBOL usam somente a primeira divisão e preservam as competiçõ
     assert.equal(pathways.length, 1);
     const competitions = getCompetitionsForCountry(countryId);
     for (const id of ids) assert.ok(competitions.some(item => item.id === id), countryId + " deve conter " + id);
-    if (countryId === "argentina") assert.deepEqual(getPlayableCompetitionsForCountry(countryId).map(item => item.id), ids);
+    if (countryId === "argentina" || countryId === "bolivia") assert.deepEqual(getPlayableCompetitionsForCountry(countryId).map(item => item.id), ids);
     else if (countryId !== "brazil") assert.deepEqual(getPlayableCompetitionsForCountry(countryId), []);
   }
   assert.deepEqual(getPlayableCompetitionsForCountry("brazil").map(item => item.id), ["amapaense-2027", "amazonense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "brasileirao-serie-c-2027", "brasileirao-serie-d-2027", "acreano-2027", "alagoano-2027", "baiano-2027", "catarinense-2027", "gaucho-2027", "potiguar-2027", "brasiliense-2027", "capixaba-2027", "carioca-2027", "cearense-2027", "copa-centro-oeste-2027", "copa-do-brasil-2027", "copa-do-nordeste-2027", "copa-norte-2027", "goiano-2027", "maranhense-2027", "mato-grossense-2027", "mineiro-2027", "paraibano-2027", "paranaense-2027", "paraense-2027", "paulista-a1-2027", "pernambucano-2027", "piauiense-2027", "rondoniense-2027", "roraimense-2027", "sergipano-2027", "sul-mato-grossense-2027", "tocantinense-2027"]);

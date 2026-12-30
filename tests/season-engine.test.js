@@ -168,3 +168,41 @@ test("Amapazão: define quatro semifinalistas, respeita vantagem dos dois primei
   assert.deepEqual(places.places.copaDoBrasil2028.clubs,completed.finalRanking.slice(0,3));
   assert.deepEqual(places.places.copaNorte2028.clubs,[completed.finalRanking[0]]);
 });
+
+
+test("Bolívia 2027: Liga tem 16 clubes, 30 rodadas e vagas continentais", () => {
+  const engine = createSeasonEngine("division-profesional-bolivia-2027");
+  const fixtures = engine.getFixtures();
+  assert.equal(fixtures.length, 240);
+  assert.equal(new Set(fixtures.map(match => match.round)).size, 30);
+  assert.equal(engine.getStandings().length, 16);
+  assert.equal(engine.getProgress().competitionComplete, false);
+  for (const match of fixtures) record(engine, match);
+  const progress = engine.getProgress();
+  assert.equal(progress.competitionComplete, true);
+  assert.equal(progress.finalRanking.length, 16);
+  const places = engine.getNationalPlaces().places;
+  assert.equal(places.copaLibertadores2028.clubs.length, 2);
+  assert.equal(places.copaSulAmericana2028.clubs.length, 4);
+});
+
+test("Bolívia 2027: Copa División Profesional tem grupos e mata-mata progressivo", () => {
+  const engine = createSeasonEngine("copa-division-profesional-bolivia-2027");
+  assert.equal(engine.getFixtures().length, 128);
+  assert.equal(engine.getGroups().length, 2);
+  assert.equal(engine.getStandings("A").length, 8);
+  for (const match of engine.getFixtures()) record(engine, match);
+  let pending = engine.getAvailableMatches().filter(match => match.phase === "quartas");
+  assert.equal(pending.length, 4);
+  for (const match of pending) record(engine, match);
+  pending = engine.getAvailableMatches().filter(match => match.phase === "semifinal");
+  assert.equal(pending.length, 2);
+  for (const match of pending) record(engine, match);
+  const final = engine.getAvailableMatches().find(match => match.phase === "final");
+  assert.ok(final);
+  record(engine, final);
+  const progress = engine.getProgress();
+  assert.equal(progress.competitionComplete, true);
+  assert.ok(progress.champion);
+  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.clubs[0], progress.champion);
+});

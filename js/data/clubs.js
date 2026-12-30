@@ -351,6 +351,22 @@ export const clubs = Object.freeze([
   { id: "olimpo", name: "Olimpo", country: "Argentina", competitionIds: ["copa-argentina-2027"], crestSource: "https://upload.wikimedia.org/wikipedia/commons/e/ea/EscudoOlimpo.svg" },
   { id: "atenas-rio-cuarto", name: "Atenas de Río Cuarto", country: "Argentina", competitionIds: ["copa-argentina-2027"], crest: "assets/crests/argentina/atenas-rio-cuarto.svg" },
   { id: "kimberley", name: "Kimberley", country: "Argentina", competitionIds: ["copa-argentina-2027"], crest: "assets/crests/argentina/kimberley.svg" },
+  { id: "bolivar", name: "Bolívar", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/bolivar.png" },
+  { id: "blooming", name: "Blooming", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/blooming.png" },
+  { id: "real-potosi", name: "Real Potosí", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/realpotosi_bol.png" },
+  { id: "abb", name: "ABB", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/abb_bol.jpg" },
+  { id: "guabira", name: "Guabirá", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/guabira_bol.png" },
+  { id: "aurora", name: "Aurora", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/aurora_bol.png" },
+  { id: "independiente-petrolero", name: "Independiente Petrolero", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/indeppetrobol.png" },
+  { id: "real-tomayapo", name: "Real Tomayapo", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/real_toma_bol.png" },
+  { id: "the-strongest", name: "The Strongest", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/strongest.png" },
+  { id: "oriente-petrolero", name: "Oriente Petrolero", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/oriente.png" },
+  { id: "nacional-potosi", name: "Nacional Potosí", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/nacional_potosi_bol.png" },
+  { id: "always-ready", name: "Always Ready", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/always_ready_bol.png" },
+  { id: "san-juan-fc", name: "San Juan FC", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/sanjuan_sc_bol.png" },
+  { id: "san-antonio-bulo-bulo", name: "San Antonio Bulo Bulo", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/sant_ant_bulo_bulo_bol.png" },
+  { id: "real-oruro", name: "Real Oruro", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/realoruro_bol.png" },
+  { id: "universitario-de-vinto", name: "FC Universitario de Vinto", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/universitario_vinto_bol.jpg" }
 ]);
 
 export function getClubsForCompetition(competitionId) {
