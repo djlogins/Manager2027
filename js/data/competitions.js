@@ -2,6 +2,32 @@
 // O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
   {
+    id: "libertadores-2027", name: "CONMEBOL Libertadores", shortName: "Libertadores",
+    season: 2027, country: "América do Sul", federation: "CONMEBOL", tier: "Competição continental",
+    status: "available", participantCount: 47, startDate: "2027-02-02", endDate: "2027-11-27",
+    format: {
+      preliminary: "47 clubes: Fase 1 com seis equipes em três confrontos; Fase 2 com 16 confrontos; Fase 3 com oito confrontos. Os quatro vencedores da Fase 3 entram nos grupos e os quatro perdedores passam à fase de grupos da Sul-Americana.",
+      groupStage: "32 clubes em oito grupos de quatro, seis rodadas; os dois primeiros avançam às oitavas e o terceiro vai aos playoffs da Sul-Americana.",
+      knockout: "Oitavas, quartas e semifinais em ida e volta; final em partida única."
+    },
+    rulesStatus: "official-2027-participants-preliminary-draw-and-calendar-confirmed; group-draw-simulated-from-official-pots",
+    calendarPolicy: "Fases preliminares seguem os confrontos e datas publicados pela CONMEBOL. Fase de grupos e mata-mata usam as datas-base oficiais e sorteio simulado conforme o Manual 2027.",
+    officialSource: "CONMEBOL — Manual de Clubes Libertadores 2027 e sorteios oficiais das Fases 1 e 2"
+  },
+  {
+    id: "sul-americana-2027", name: "CONMEBOL Sul-Americana", shortName: "Sul-Americana",
+    season: 2027, country: "América do Sul", federation: "CONMEBOL", tier: "Competição continental",
+    status: "available", participantCount: 56, startDate: "2027-02-23", endDate: "2027-11-20",
+    format: {
+      preliminary: "44 clubes nacionais: 32 disputam 16 confrontos de ida e volta entre clubes da mesma associação; 12 clubes da Argentina e do Brasil entram diretamente nos grupos.",
+      groupStage: "32 clubes em oito grupos de quatro: 16 vencedores da preliminar, 12 diretos e quatro perdedores da Fase 3 da Libertadores.",
+      knockout: "Os oito líderes avançam às oitavas. Os oito segundos disputam playoffs contra os oito terceiros da Libertadores; vencedores enfrentam os líderes. Oitavas, quartas e semifinais em ida e volta; final única."
+    },
+    rulesStatus: "official-2027-participants-preliminary-draw-and-calendar-confirmed; group-draw-simulated-from-official-rules",
+    calendarPolicy: "Primeira fase segue os 16 confrontos nacionais e as datas-base publicadas. Grupos e mata-mata seguem as janelas oficiais, com sorteio simulado conforme o regulamento.",
+    officialSource: "CONMEBOL — Manual de Clubes Sudamericana 2027 e sorteio oficial da primeira fase"
+  },
+  {
     id: "supercopa-do-brasil-2027", name: "Supercopa do Brasil", shortName: "Supercopa",
     season: 2027, country: "Brasil", federation: "CBF", tier: "Supercopa nacional",
     status: "available", participantCount: 2, startDate: "2027-01-24", endDate: "2027-01-24",
