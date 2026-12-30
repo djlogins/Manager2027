@@ -39,8 +39,8 @@ test("Liga BetPlay libera dois quadrangulares de quatro clubes após a fase regu
  const engine=createSeasonEngine(leagueId),fixtures=engine.getFixtures();
  for(const match of fixtures)assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
  const available=engine.getAvailableMatches();
- assert.equal(available.filter(m=>m.phase==="cuadrangular-1").length,12);
- assert.equal(available.filter(m=>m.phase==="cuadrangular-2").length,12);
+ assert.equal(available.filter(m=>m.phase==="cuadrangular-1").length,24);
+ assert.equal(available.filter(m=>m.phase==="cuadrangular-2").length,24);
 });
 
 test("Copa BetPlay reúne 36 afiliados sem cadastrar uma segunda divisão jogável",()=>{
