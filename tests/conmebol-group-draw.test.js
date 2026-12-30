@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getClubsForCompetition } from "../js/data/clubs.js";
-import { CONMEBOL_RANKING_2027, LIBERTADORES_2027, SULAMERICANA_2027 } from "../js/data/conmebol-2027.js";
+import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027, LIBERTADORES_2027, SULAMERICANA_2027 } from "../js/data/conmebol-2027.js";
 import {
   buildLibertadoresGroupPots, buildSudamericanaGroupPots,
   drawConmebolGroups, generateConmebolGroupFixtures
@@ -11,7 +11,10 @@ const allClubs = [
   ...getClubsForCompetition("libertadores-2027"),
   ...getClubsForCompetition("sul-americana-2027")
 ];
-const teamsById = Object.fromEntries(allClubs.map(club => [club.id, club]));
+const teamsById = Object.fromEntries(allClubs.map(club => [club.id, {
+  ...club,
+  countryId: club.countryId ?? CONMEBOL_ASSOCIATION_BY_CLUB[club.id]
+}]));
 
 test("Ranking CONMEBOL 2027 cobre todos os participantes iniciais", () => {
   const ids = new Set(allClubs.map(club => club.id));
