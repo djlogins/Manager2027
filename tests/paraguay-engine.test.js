@@ -8,7 +8,7 @@ import { createSeasonEngine } from "../js/core/season-engine.js";
 
 test("Copa de Primera tem 12 clubes e 264 jogos divididos igualmente entre Apertura e Clausura",()=>{
  const teams=getClubsForCompetition("paraguay-primera-2027"),engine=createParaguayLeagueEngine({teams}),fx=engine.getFixtures();
- assert.equal(teams.length,12);assert.equal(fx.length,264);assert.equal(fx.filter(x=>x.phase==="apertura").length,132);assert.equal(fx.filter(x=>x.phase==="clausura").length,132);
+ assert.equal(teams.length,12);assert.ok(teams.some(x=>x.id==="deportivo-santani"));assert.ok(teams.some(x=>x.id==="general-caballero-jlm"));assert.ok(!teams.some(x=>x.id==="rubi-nu"||x.id==="san-lorenzo-paraguay"));assert.equal(fx.length,264);assert.equal(fx.filter(x=>x.phase==="apertura").length,132);assert.equal(fx.filter(x=>x.phase==="clausura").length,132);
  assert.equal(engine.getGroups().length,2);assert.equal(engine.getProgress().totalMatches,264);
 });
 test("Copa de Primera tem calendário dentro das janelas oficiais e nenhum confronto duplicado no mesmo torneio",()=>{
@@ -37,3 +37,27 @@ test("catálogo, regras e motor geral reconhecem as competições paraguaias",()
 });
 
 
+
+test("Copa Paraguay avança por fases com chaveamento correto e termina em 77 partidas",()=>{
+ const engine=createParaguayCupEngine({teams:getClubsForCompetition("copa-paraguay-2027")});
+ const playPhase=phase=>engine.getAvailableMatches().filter(m=>m.phase===phase).forEach(m=>{
+  const result=engine.recordMatchResult(m.id,{homeGoals:1,awayGoals:0,homePenalties:5,awayPenalties:4});
+  assert.equal(result.ok,true);
+ });
+ assert.equal(engine.getFixtures().length,26);
+ playPhase("fase-1");playPhase("fase-1-triangular");
+ assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="fase-2").length,20);
+ playPhase("fase-2");
+ assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="fase-3").length,16);
+ playPhase("fase-3");
+ assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="oitavas").length,8);
+ playPhase("oitavas");
+ assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="quartas").length,4);
+ playPhase("quartas");
+ assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="semifinais").length,2);
+ playPhase("semifinais");
+ assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="final").length,1);
+ playPhase("final");
+ assert.equal(engine.getProgress().totalMatches,77);
+ assert.equal(engine.getProgress().competitionComplete,true);
+});
