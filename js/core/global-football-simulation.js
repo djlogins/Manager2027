@@ -5,6 +5,7 @@ import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
+import { collectConmebolNationalPlaces } from "./conmebol-qualification.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -364,6 +365,14 @@ export function simulateGlobalFootball(career, {
   }
   previousState.updatedAt = toDate;
   previousState.lastProcessedDate = !previousState.lastProcessedDate || toDate > previousState.lastProcessedDate ? toDate : previousState.lastProcessedDate;
+  // Consolida as vagas nacionais depois que todos os motores do ano foram
+  // processados; isso permite reunir classificações de liga e copa sem
+  // presumir que um único campeonato fornece todas as vagas da associação.
+  for (const year of years) {
+    const season = previousState.seasons[String(year)];
+    if (!season?.competitions) continue;
+    season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog);
+  }
   previousState.lastSummary = { fromDate, toDate, simulatedMatches: summary.simulatedMatches, competitions: summary.competitions, results: summary.results.slice(-40) };
   return {
     ok: true,
