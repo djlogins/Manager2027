@@ -1,3 +1,10 @@
+## [0.157.2] — Correção das fases da Copa AUF Uruguay
+
+- Esclarece que a edição de referência começa com 44 clubes: 24 profissionais em grupos, oito da Divisional C em quatro eliminatórias, dois da Divisional D e dez da OFI.
+- Registra que os quatro vencedores da Divisional C completam os 40 participantes da fase principal, conforme o formato de 2026.
+- Atualiza regras exibidas, cobertura e testes para distinguir fase inicial de fase principal.
+- Atualiza versão para 0.157.2 e cache offline para v267.
+
 ## [0.157.1] — Escudos oficiais do Uruguai
 
 - Adiciona 25 escudos vetoriais de clubes uruguaios em arquivos locais, preservando transparência, proporções e cores.
