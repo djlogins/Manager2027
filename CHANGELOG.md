@@ -1,3 +1,17 @@
+## [0.153.1] — Correção dos escudos colombianos
+
+- Adiciona os escudos externos dos 36 clubes da Liga e da Copa BetPlay.
+- Usa o campo `crestSource` já suportado pelo renderizador de escudos.
+- Atualiza a versão para 0.153.1 e o cache offline para v252, preservando os saves.
+
+## [0.153.0] — Etapa 67: futebol colombiano 2027
+
+- Adiciona a Liga BetPlay com 20 clubes, Apertura e Finalización, 20 datas, rodada de clássicos, quadrangulares e final em ida e volta.
+- Adiciona a Copa BetPlay com os 36 clubes afiliados; os 16 clubes do Torneo BetPlay participam somente da copa, sem segunda divisão jogável.
+- Registra a vaga Colombia 1 da Sul-Americana para o campeão elegível e a redistribuição pela reclasificación quando necessário.
+- O formato da Copa BetPlay é provisório, baseado no regulamento DIMAYOR 2026 e nas alterações anunciadas em 2026; regulamento 2027 pendente.
+- Atualiza a versão para 0.153.0 e o cache offline para v251; saves existentes preservados.
+
 ## [0.152.1] — Escudos da Primera B chilena
 
 - Vincula os escudos externos dos 16 clubes da Liga de Ascenso 2027 que participam da Copa Chile.

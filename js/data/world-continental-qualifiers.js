@@ -423,7 +423,7 @@ const conmebolFirstDivisions = [
   ["bolivia", "División Profesional"],
   ["brazil", "Brasileirão Série A 2027"],
   ["chile", "Primera División"],
-  ["colombia", "Primera A"],
+  ["colombia", "Liga BetPlay 2027"],
   ["ecuador", "LigaPro Serie A"],
   ["paraguay", "Primera División"],
   ["peru", "Liga 1"],
