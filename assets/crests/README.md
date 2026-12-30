@@ -381,3 +381,11 @@ Estes oito clubes passaram a exibir escudos a partir de fontes externas identifi
 | Murici | Wikimedia Commons — Murici SC.png |
 | Horizonte | Wikimedia Commons — Horizonte Futebol Clube.png |
 | Estrela do Norte | Wikimedia Commons — Escudo Estrela do Norte FC 2021.png |
+
+| Baré | bare | Wikimedia Commons — BaréEC logo.png |
+| Santa Cruz de Natal | santa-cruz-rn | Wikimedia Commons — Santa Cruz de Natal 2023 logo.svg |
+| Izabelense | izabelense | Wikimedia Commons — Escudo Izabelense.gif |
+| Atlético-PI | atletico-pi | Wikimedia Commons — Escudo Clube Atlético Piauiense.png |
+| Flamengo-PI | flamengo-pi | Wikimedia Commons — EC Flamengo-PI (BRA) 2023.png |
+| Potiguar de Mossoró | potiguar | Wikimedia Commons — Potiguar de Mossoro logo.png |
+| Corumbaense | corumbaense | Wikimedia Commons — Escudo do Corumbaense Futebol Clube 2022.jpg |
