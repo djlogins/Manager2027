@@ -427,7 +427,10 @@ export function drawConmebolGroups({
       }
       return false;
     };
-    if (!search(0, new Set())) throw new Error("Não foi possível concluir o sorteio respeitando a regra de clubes da mesma associação.");
+    if (!search(0, new Set())) {
+      const missing = ordered.filter(entry => !associationFor(entry.clubId)).map(entry => entry.clubId);
+      throw new Error(`Não foi possível concluir o sorteio no pote ${potIndex + 1}; associações ausentes: ${missing.join(", ") || "nenhuma"}.`);
+    }
   }
   return Object.fromEntries(CONMEBOL_GROUP_IDS.map(id => [
     id, { id, teams: groups[id].teams.sort((a,b) => a.position-b.position) }
