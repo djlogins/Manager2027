@@ -1,4 +1,9 @@
-## [0.155.0] — Etapa 69: futebol paraguaio 2027
+## [0.155.1] — Correções da Etapa 69: futebol paraguaio 2027
+
+- Corrige a chave da Copa Paraguay para gerar somente a rodada ativa em cada fase, totalizando 77 partidas.
+- Ajusta os 12 clubes da liga à composição da primeira divisão de 2027 e preserva os 74 participantes da Copa com base em 2026.
+- Corrige referências de catálogo e testes após a inclusão dos 74 clubes paraguaios.
+- Atualiza versão para 0.155.1 e cache offline para v255.
 
 - Adiciona Copa de Primera com Apertura e Clausura, 12 clubes e classificação acumulada.
 - Cadastra os 74 participantes da edição oficial de 2026 como base da Copa Paraguay 2027; divisões inferiores não são ligas jogáveis.
