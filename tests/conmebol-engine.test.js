@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { CONMEBOL_RANKING_2027 } from "../js/data/conmebol-2027.js";
 
 function playAllCurrentlyAvailable(engine,{skipFinal=false}={}) {
   let guard=0, recorded=0;
@@ -120,4 +121,27 @@ test("Finais CONMEBOL exigem prorrogação antes dos pênaltis",()=>{
     homePenalties:5,awayPenalties:4
   }).ok,true);
   assert.equal(engine.getProgress().competitionComplete,true);
+});
+
+
+test("Fase 3 da Libertadores cruza C1-C8, C2-C7, C3-C6 e C4-C5 com mando pelo ranking",()=>{
+  const engine=createSeasonEngine("libertadores-2027");
+  const playPhase=(phase,firstLegScore={homeGoals:1,awayGoals:0},secondLegScore={homeGoals:0,awayGoals:0})=>{
+    const fixtures=engine.getAvailableMatches().filter(match=>match.phase===phase);
+    for(const match of fixtures.filter(item=>item.leg===1))
+      assert.equal(engine.recordMatchResult(match.id,firstLegScore).ok,true);
+    for(const match of fixtures.filter(item=>item.leg===2))
+      assert.equal(engine.recordMatchResult(match.id,secondLegScore).ok,true);
+  };
+  playPhase("fase-1");
+  const phase2FirstLegs=engine.getAvailableMatches().filter(match=>match.phase==="fase-2"&&match.leg===1);
+  const winners=phase2FirstLegs.map(match=>match.home);
+  playPhase("fase-2");
+  const actual=engine.getAvailableMatches().filter(match=>match.phase==="fase-3"&&match.leg===1)
+    .map(match=>[match.home,match.away]);
+  const expected=[
+    [winners[0],winners[7]],[winners[1],winners[6]],
+    [winners[2],winners[5]],[winners[3],winners[4]]
+  ].map(([a,b])=>(CONMEBOL_RANKING_2027[a]??999999)>(CONMEBOL_RANKING_2027[b]??999999)?[a,b]:[b,a]);
+  assert.deepEqual(actual,expected);
 });
