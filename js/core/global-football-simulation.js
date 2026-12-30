@@ -472,12 +472,10 @@ export function simulateGlobalFootball(career, {
       if (uruguayPlaces.status === "completed") uruguayLeague.nationalPlaces = uruguayPlaces;
     }
     const brazilianA = season.competitions["brasileirao-serie-a-2027"];
-    const brazilianB = season.competitions["brasileirao-serie-b-2027"];
     const serieARanking = Array.isArray(brazilianA?.finalRanking) ? brazilianA.finalRanking : [];
     const relegatedFromA = brazilianA?.relegated ?? serieARanking.slice(-4);
-    const promotedFromB = brazilianB?.promoted ?? brazilianB?.finalRanking?.slice(0, 4) ?? [];
-    const eligibleBrazilianClubs = serieARanking.length === 20 && promotedFromB.length === 4
-      ? [...serieARanking.filter(id => !relegatedFromA.includes(id)), ...promotedFromB]
+    const eligibleBrazilianClubs = serieARanking.length === 20 && relegatedFromA.length === 4
+      ? serieARanking.filter(id => !relegatedFromA.includes(id))
       : null;
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog, {
       eligibleByAssociation: eligibleBrazilianClubs ? { brazil: eligibleBrazilianClubs } : {}
