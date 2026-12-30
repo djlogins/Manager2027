@@ -112,3 +112,16 @@ test("CONMEBOL: agrega vagas nacionais registradas nos snapshots por associaçã
   assert.deepEqual(collected.uruguay.libertadores, ["uru-lib-1"]);
   assert.deepEqual(collected.uruguay.sudamericana, ["uru-sul-1"]);
 });
+
+
+test("CONMEBOL: marca vaga da Sul-Americana ausente quando há sobreposição com a Libertadores", () => {
+  const overlapping = Object.fromEntries(Object.entries(nationalPlaces).map(([association, places]) => [association, {
+    ...places,
+    sudamericana: association === "argentina"
+      ? [...places.libertadores.slice(0, 6)]
+      : places.sudamericana
+  }]));
+  const result = allocateConmebolSeason({ nationalPlaces: overlapping });
+  assert.ok(result.missing.some(item => item.associationId === "argentina" && item.competition === "sudamericana"));
+  assert.equal(result.complete, false);
+});
