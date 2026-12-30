@@ -14,6 +14,7 @@ import { validateManagerBirthDate, applyManagerRetirement } from "../../core/man
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
 import { getBrazilianSeasonParticipants } from "../../core/national-season-transition.js";
+import { getSupercopaParticipants } from "../../core/supercopa-do-brasil-engine.js";
 import { processGlobalPlayerDevelopment } from "../../core/global-player-development.js";
 import { processGlobalMarket, respondToGlobalMarketOffer } from "../../core/global-market-ai.js";
 import { simulateMatch } from "../../core/match-simulation.js";
@@ -96,9 +97,15 @@ function getCareerSeasonYear(career) {
   return Number.isInteger(fromDate) && fromDate >= 2027 ? fromDate :
     Number.isInteger(storedSeason) && storedSeason >= 2027 ? storedSeason : 2027;
 }
+function getCareerSeasonParticipants(career, seasonYear, competitionId) {
+  const participants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
+  if (competitionId !== "supercopa-do-brasil-2027") return participants;
+  const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
+  return { ...(participants ?? {}), ...(qualified ? { supercopa: qualified } : {}) };
+}
 function createCareerSeasonEngine(career) {
   const seasonYear = getCareerSeasonYear(career);
-  const participants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
+  const participants = getCareerSeasonParticipants(career, seasonYear, career.competitionId);
   return createSeasonEngine(career.competitionId, career.matchResults ?? [], { seasonYear, participants });
 }
 function getCareerSchedule(career) {
@@ -107,7 +114,7 @@ function getCareerSchedule(career) {
 function createCareerMatchSeasonEngine(career, match) {
   const competitionId = match?.competitionId ?? career?.competitionId;
   const seasonYear = Number(match?.seasonYear ?? String(match?.date ?? career?.currentDate ?? "").slice(0, 4)) || getCareerSeasonYear(career);
-  const participants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
+  const participants = getCareerSeasonParticipants(career, seasonYear, competitionId);
   return createSeasonEngine(competitionId, getCareerCompetitionResults(career, competitionId), { seasonYear, participants });
 }
 function saveCareerMatchResults(career, match, results) {

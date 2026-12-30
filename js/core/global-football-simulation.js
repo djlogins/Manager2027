@@ -4,6 +4,7 @@ import { getClubById } from "../data/clubs.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
+import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -114,9 +115,14 @@ export function simulateGlobalFootball(career, {
       }
       let historicalEngine;
       try {
+        const historicalParticipants = {
+          ...(getBrazilianSeasonParticipants(previousState, historicalYear) ?? {}),
+          ...(competitionId === "supercopa-do-brasil-2027" && getSupercopaParticipants(previousState, historicalYear)
+            ? { supercopa: getSupercopaParticipants(previousState, historicalYear) } : {})
+        };
         historicalEngine = createSeasonEngine(competitionId, historicalResults, {
           seasonYear: historicalYear,
-          participants: getBrazilianSeasonParticipants(previousState, historicalYear)
+          participants: historicalParticipants
         });
       } catch {
         continue;
@@ -193,10 +199,13 @@ export function simulateGlobalFootball(career, {
   const selectedCompetitionResults = [];
   const participantsByYear = new Map();
   const getParticipantsForYear = year => {
-    if (participantsByYear.has(year) && participantsByYear.get(year)) return participantsByYear.get(year);
-    const participants = getBrazilianSeasonParticipants(previousState, year);
-    if (participants) participantsByYear.set(year, participants);
-    return participants;
+    const base = participantsByYear.has(year)
+      ? participantsByYear.get(year)
+      : getBrazilianSeasonParticipants(previousState, year);
+    if (base) participantsByYear.set(year, base);
+    const supercopa = getSupercopaParticipants(previousState, year);
+    const participants = { ...(base ?? {}), ...(supercopa ? { supercopa } : {}) };
+    return Object.keys(participants).length ? participants : null;
   };
   const scheduleOptions = {
     catalog: competitionCatalog.filter(item => competitionIds.includes(item.id)),
@@ -213,6 +222,7 @@ export function simulateGlobalFootball(career, {
   };
   let scheduledMatchById = new Map();
   const refreshedParticipantYears = new Set();
+  const refreshedSupercopaYears = new Set();
   const refreshedPhaseMatchIds = new Set();
   refreshGlobalSchedule();
   for (const competitionId of [...new Set(competitionIds)]) {
@@ -247,9 +257,15 @@ export function simulateGlobalFootball(career, {
     for (const seasonYear of years) {
       if (seasonYear < 2027 || seasonYear > 2100) continue;
       const participants = getParticipantsForYear(seasonYear);
-      if (participants && seasonYear >= 2028 && !refreshedParticipantYears.has(seasonYear)) {
+      const hasNationalParticipants = participants &&
+        ["serieA", "serieB", "serieC", "serieD"].every(key => Array.isArray(participants[key]));
+      const hasSupercopaParticipants = Array.isArray(participants?.supercopa);
+      if (seasonYear >= 2028 &&
+          ((hasNationalParticipants && !refreshedParticipantYears.has(seasonYear)) ||
+           (hasSupercopaParticipants && !refreshedSupercopaYears.has(seasonYear)))) {
         refreshGlobalSchedule();
-        refreshedParticipantYears.add(seasonYear);
+        if (hasNationalParticipants) refreshedParticipantYears.add(seasonYear);
+        if (hasSupercopaParticipants) refreshedSupercopaYears.add(seasonYear);
       }
       let engine;
       try {
@@ -257,7 +273,8 @@ export function simulateGlobalFootball(career, {
       } catch {
         continue;
       }
-      if (participants && !previousState.seasonParticipants[String(seasonYear)]) {
+      if (participants && ["serieA", "serieB", "serieC", "serieD"].every(key => Array.isArray(participants[key])) &&
+          !previousState.seasonParticipants[String(seasonYear)]) {
         previousState.seasonParticipants[String(seasonYear)] = clone(participants);
       }
       const yearStart = `${seasonYear}-01-01`, yearEnd = `${seasonYear}-12-31`;

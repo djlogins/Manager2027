@@ -1,3 +1,18 @@
+## [0.145.1] — Ajuste da agenda da Supercopa
+
+- Mantém a Supercopa em 24/01/2027 e permite que datas-base estaduais sejam remanejadas pelo calendário global quando houver conflito.
+- Evita jogos do Palmeiras pelo Paulistão e do Flamengo pelo Carioca em datas incompatíveis com a final da Supercopa.
+- Inclui teste integrado de descanso e conflitos; cache offline v241.
+- Versão 0.145.1.
+
+## [0.145.0] — Etapa 62: Supercopa do Brasil
+
+- Inclusão da Supercopa do Brasil 2027: Flamengo x Palmeiras, em 24/01, na Arena BRB Mané Garrincha.
+- Final em jogo único e campo neutro; empate decidido nos pênaltis.
+- Nas temporadas seguintes, participantes calculados pelos campeões do Brasileirão e da Copa do Brasil do ano anterior; se o mesmo clube vencer ambos, entra o vice-campeão brasileiro.
+- Motor integrado ao calendário global, com testes automatizados e cache offline v240.
+- Versão 0.145.0; saves existentes preservados.
+
 ## [0.144.0] — Etapa 61: Início da carreira argentina em janeiro
 
 - Carreiras iniciadas com clubes argentinos agora começam em 01/01/2027, em vez da primeira rodada da Liga em 24/01.

@@ -2,6 +2,15 @@
 // O Paulistão usa datas-base oficiais da FPF; o Carioca mantém datas simuladas até conferência integral da tabela.
 export const competitions = Object.freeze([
   {
+    id: "supercopa-do-brasil-2027", name: "Supercopa do Brasil", shortName: "Supercopa",
+    season: 2027, country: "Brasil", federation: "CBF", tier: "Supercopa nacional",
+    status: "available", participantCount: 2, startDate: "2027-01-24", endDate: "2027-01-24",
+    format: { final: "Partida única entre os campeões do Brasileirão Série A e da Copa do Brasil da temporada anterior; se o mesmo clube vencer ambos, entra o vice-campeão brasileiro. Campo neutro e pênaltis em caso de empate." },
+    rulesStatus: "official-2027-participants-date-and-venue; future-participants-derived-from-career-results",
+    calendarPolicy: "Edição 2027 com Flamengo x Palmeiras em 24/01, na Arena Elo Mané Garrincha. Edições futuras dependem dos campeões registrados na carreira.",
+    officialSource: "CBF — Supercopa Rei 2027 e calendário do futebol brasileiro"
+  },
+  {
     id: "copa-do-brasil-2027", name: "Copa do Brasil", shortName: "Copa do Brasil",
     season: 2027, country: "Brasil", federation: "CBF", tier: "Copa nacional",
     status: "available", participantCount: 128, startDate: "2027-01-05", endDate: "2027-12-05",
@@ -182,7 +191,7 @@ export const competitions = Object.freeze([
       firstPhase: "Dez clubes em grupo único, turno único, nove rodadas e 45 partidas.",
       qualified: 4, relegated: 2,
       semiFinals: "Ida e volta: 1º x 4º e 2º x 3º; os dois primeiros fazem a volta em casa e avançam em caso de empate no agregado.",
-      final: "Jogo único em 20 de março de 2027, na Arena BRB Mané Garrincha; empate decidido nos pênaltis."
+      final: "Jogo único em 20 de março de 2027, na Arena Elo Mané Garrincha; empate decidido nos pênaltis."
     },
     rulesStatus: "official-regulation-and-basic-fixture-table-published-2026-11-10",
     calendarPolicy: "Tabela básica oficial da FFDF: rodadas 1 a 9 com datas-base; horários e estádios individuais não publicados na tabela básica ficam em aberto. Semifinais em 6/7 e 13/14 de março; final em 20 de março às 16h conforme o REC.",
