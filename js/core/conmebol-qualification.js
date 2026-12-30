@@ -1,3 +1,5 @@
+import { CONMEBOL_RANKING_2027 } from "../data/conmebol-2027.js";
+
 // Etapa 73 — distribuição e transição das vagas CONMEBOL.
 // Os motores nacionais fornecem listas ordenadas; este módulo aplica os limites
 // da edição 2027 e conserva a origem de cada vaga para a temporada seguinte.
@@ -318,4 +320,146 @@ export function buildSudamericanaPlayoffEntrants(libertadoresGroupStandings = []
     if (clubId) clubs.push(clubId);
   }
   return unique(clubs);
+}
+
+
+const CONMEBOL_GROUP_IDS = Object.freeze(["A","B","C","D","E","F","G","H"]);
+const rankingPosition = clubId => CONMEBOL_RANKING_2027[clubId] ?? Number.MAX_SAFE_INTEGER;
+const rankClubs = clubs => [...clubs].sort((a,b) => rankingPosition(a)-rankingPosition(b) || String(a).localeCompare(String(b)));
+
+export function buildLibertadoresGroupPots({
+  directTeams = [], phase3Winners = [], libertadoresChampion, sudamericanaChampion
+} = {}) {
+  const direct = unique(directTeams);
+  const qualifiers = unique(phase3Winners);
+  if (direct.length !== 28 || qualifiers.length !== 4) {
+    throw new RangeError("A fase de grupos da Libertadores exige 28 clubes diretos e quatro vencedores da Fase 3.");
+  }
+  if (!direct.includes(libertadoresChampion) || !direct.includes(sudamericanaChampion)) {
+    throw new Error("Os campeões de 2026 precisam estar entre os 28 classificados diretos.");
+  }
+  const ranked = rankClubs(direct.filter(id => id !== libertadoresChampion));
+  const pot1 = [libertadoresChampion, ...ranked.slice(0, 7)];
+  const remaining = ranked.slice(7);
+  const sudamericanaInPot1 = pot1.includes(sudamericanaChampion);
+  const pot2 = sudamericanaInPot1
+    ? remaining.slice(0, 8)
+    : [sudamericanaChampion, ...remaining.filter(id => id !== sudamericanaChampion).slice(0, 7)];
+  const used = new Set([...pot1, ...pot2]);
+  const next = remaining.filter(id => !used.has(id));
+  const pot3 = next.slice(0, 8);
+  const pot4Direct = next.slice(8);
+  if (pot1.length !== 8 || pot2.length !== 8 || pot3.length !== 8 || pot4Direct.length !== 4) {
+    throw new Error("Não foi possível formar os quatro potes oficiais da Libertadores.");
+  }
+  return [
+    pot1.map(clubId => ({ clubId, source: "direct" })),
+    pot2.map(clubId => ({ clubId, source: "direct" })),
+    pot3.map(clubId => ({ clubId, source: "direct" })),
+    [...pot4Direct.map(clubId => ({ clubId, source: "direct" })),
+      ...qualifiers.map(clubId => ({ clubId, source: "libertadores-phase3" }))]
+  ];
+}
+
+export function buildSudamericanaGroupPots({
+  directAndPreliminaryWinners = [], libertadoresPhase3Losers = []
+} = {}) {
+  const qualified = unique(directAndPreliminaryWinners);
+  const losers = unique(libertadoresPhase3Losers);
+  if (qualified.length !== 28 || losers.length !== 4) {
+    throw new RangeError("A fase de grupos da Sul-Americana exige 28 classificados nacionais e quatro perdedores da Fase 3 da Libertadores.");
+  }
+  const ranked = rankClubs(qualified);
+  return [
+    ranked.slice(0, 8).map(clubId => ({ clubId, source: "national" })),
+    ranked.slice(8, 16).map(clubId => ({ clubId, source: "national" })),
+    ranked.slice(16, 24).map(clubId => ({ clubId, source: "national" })),
+    [...ranked.slice(24, 28).map(clubId => ({ clubId, source: "national" })),
+      ...losers.map(clubId => ({ clubId, source: "libertadores-phase3" }))]
+  ];
+}
+
+function stableHash(value) {
+  let hash = 2166136261;
+  for (const character of String(value)) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+export function drawConmebolGroups({
+  pots = [], teamsById = {}, seed = "manager2027",
+  allowSameCountryWithPhase3 = false
+} = {}) {
+  if (pots.length !== 4 || pots.some(pot => !Array.isArray(pot) || pot.length !== 8)) {
+    throw new RangeError("O sorteio exige quatro potes com oito clubes cada.");
+  }
+  const groups = Object.fromEntries(CONMEBOL_GROUP_IDS.map(id => [id, { id, teams: [] }]));
+  const associationFor = clubId => {
+    const team = teamsById[clubId] ?? {};
+    return team.countryId ?? team.country ?? team.associationId ?? null;
+  };
+  const canPlace = (group, entry) => {
+    const association = associationFor(entry.clubId);
+    if (!association) return false;
+    const same = group.teams.filter(item => associationFor(item.clubId) === association);
+    if (!same.length) return true;
+    if (!allowSameCountryWithPhase3 || same.length !== 1) return false;
+    return entry.source === "libertadores-phase3" || same[0].source === "libertadores-phase3";
+  };
+  for (let potIndex = 0; potIndex < 4; potIndex += 1) {
+    const pot = pots[potIndex].map(entry => typeof entry === "string" ? { clubId: entry, source: "direct" } : { ...entry });
+    const ordered = pot.sort((a,b) => stableHash(seed + a.clubId) - stableHash(seed + b.clubId));
+    const groupOrder = [...CONMEBOL_GROUP_IDS].sort((a,b) => stableHash(seed + potIndex + a) - stableHash(seed + potIndex + b));
+    const search = (index, usedGroups) => {
+      if (index === ordered.length) return true;
+      const entry = ordered[index];
+      for (const groupId of groupOrder) {
+        if (usedGroups.has(groupId)) continue;
+        const group = groups[groupId];
+        if (!canPlace(group, entry)) continue;
+        group.teams.push({ ...entry, position: potIndex + 1 });
+        usedGroups.add(groupId);
+        if (search(index + 1, usedGroups)) return true;
+        usedGroups.delete(groupId);
+        group.teams.pop();
+      }
+      return false;
+    };
+    if (!search(0, new Set())) throw new Error("Não foi possível concluir o sorteio respeitando a regra de clubes da mesma associação.");
+  }
+  return Object.fromEntries(CONMEBOL_GROUP_IDS.map(id => [
+    id, { id, teams: groups[id].teams.sort((a,b) => a.position-b.position) }
+  ]));
+}
+
+const CONMEBOL_GROUP_DATES_2027 = Object.freeze([
+  "2027-04-07", "2027-04-13", "2027-04-27",
+  "2027-05-04", "2027-05-18", "2027-05-25"
+]);
+const CONMEBOL_GROUP_ROUNDS = Object.freeze([
+  [[4,2],[3,1]], [[2,3],[1,4]], [[2,1],[4,3]],
+  [[3,2],[4,1]], [[1,2],[3,4]], [[1,3],[2,4]]
+]);
+
+export function generateConmebolGroupFixtures({ competitionId, groups, dates = CONMEBOL_GROUP_DATES_2027 } = {}) {
+  if (!competitionId || !groups || dates.length !== 6) throw new TypeError("Dados da fase de grupos inválidos.");
+  const fixtures = [];
+  for (const groupId of CONMEBOL_GROUP_IDS) {
+    const group = groups[groupId];
+    if (!group || group.teams?.length !== 4) throw new RangeError("Cada grupo precisa ter quatro clubes.");
+    const byPosition = Object.fromEntries(group.teams.map(team => [team.position, team.clubId]));
+    for (let round = 0; round < 6; round += 1) {
+      CONMEBOL_GROUP_ROUNDS[round].forEach(([homePosition, awayPosition], index) => {
+        fixtures.push({
+          id: `${competitionId}-group-${groupId}-r${round + 1}-m${index + 1}`,
+          competitionId, phase: "group", groupId, round: round + 1,
+          home: byPosition[homePosition], away: byPosition[awayPosition],
+          date: dates[round], status: "scheduled"
+        });
+      });
+    }
+  }
+  return fixtures;
 }
