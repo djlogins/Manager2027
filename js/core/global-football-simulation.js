@@ -318,7 +318,7 @@ export function simulateGlobalFootball(career, {
             .sort((a, b) => String(a.id).localeCompare(String(b.id)));
           for (const match of dueMatches) {
             const dismissed = career.managerJourney?.dismissed === true || career.managerMorale?.dismissed === true;
-            if (!dismissed && (match.home === career.clubId || match.away === career.clubId)) continue;
+            if (!dismissed && competitionId !== "chile4-playoff-2027" && (match.home === career.clubId || match.away === career.clubId)) continue;
             const homeStrength = strengthValue(getTeamStrength(match.home));
             const awayStrength = strengthValue(getTeamStrength(match.away));
             const simulated = simulateMatch({
