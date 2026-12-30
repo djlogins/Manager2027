@@ -366,7 +366,7 @@ export const clubs = Object.freeze([
   { id: "san-juan-fc", name: "San Juan FC", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/sanjuan_sc_bol.png" },
   { id: "san-antonio-bulo-bulo", name: "San Antonio Bulo Bulo", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/sant_ant_bulo_bulo_bol.png" },
   { id: "real-oruro", name: "Real Oruro", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/realoruro_bol.png" },
-  { id: "universitario-de-vinto", name: "FC Universitario de Vinto", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/universitario_vinto_bol.jpg" }
+  { id: "universitario-de-vinto", name: "FC Universitario de Vinto", country: "Bolívia", competitionIds: ["copa-division-profesional-bolivia-2027", "division-profesional-bolivia-2027"], crestSource: "https://escudosfc.com.br/images/universitario_vinto_bol.jpg" },
 
   // Liga de Primera Chile 2027 — escudos referenciados no catálogo EscudosFC.
   { id: "audax-italiano", name: "Audax Italiano", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027"], crestSource: "https://escudosfc.com.br/images/audax.png" },
