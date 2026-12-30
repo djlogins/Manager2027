@@ -326,6 +326,21 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-01-16", endDate: "2027-03-21", firstPhaseDatesPublished: true, playoff: ["2027-02-27","2027-03-03"], semiFinals: ["2027-03-06","2027-03-10"], final: ["2027-03-13","2027-03-21"] },
     calendarCoverage: "Tabela detalhada oficial preservada nos 45 jogos da primeira fase. Fases eliminatórias usam datas-base publicadas, sem horários ou estádios presumidos."
   }
+  ,"chile-primera-2027": {
+    source: "ANFP — formato de Primera División de 30 datas e dois rebaixados; regras de 2027 detalhadas ainda pendentes",
+    firstPhase: { type: "double-round-robin", clubs: 16, rounds: 30, matches: 240, matchesPerClub: 30 },
+    champion: { criterion: "most-points-after-30-rounds", tiedFirstPlace: "single-match; penalties-if-drawn" },
+    tiebreakers: ["points","goalDifference","wins","goalsFor","awayGoals","redCards","yellowCards","lot"],
+    relegation: { places: 2, destination: "chile-primera-b-2028" },
+    nationalQualification: {
+      copaLibertadores: { directGroupStage: 2, ranking: [1,2], season: 2028 },
+      chile4Playoff: { leaguePosition: 3, opponent: "Copa Chile 2027 champion", season: 2028 },
+      copaSulAmericana: { ranking: [4,5,6], season: 2028, note: "O perdedor do confronto Chile 4 também recebe vaga, com redistribuição se houver sobreposição." }
+    },
+    calendar: { startDate: "2027-01-30", endDate: "2027-12-05", detailedFixturePending: true },
+    calendarCoverage: "Datas das rodadas geradas pelo Manager2027 dentro da janela de temporada informada pela imprensa; tabela detalhada oficial ainda não publicada."
+  }
+
 });
 
 export function getCompetitionRules(competitionId) {
