@@ -1,3 +1,11 @@
+## [0.158.0] — Etapa 72: Liga FUTVE 2027
+
+- Libera a Primeira Divisão venezuelana com os 14 clubes de 2027; Barquisimeto SC substitui Anzoátegui após o acesso e descenso.
+- Implementa Apertura e Clausura em turno único, 13 rodadas cada, com quartas, semifinais e final em ida e volta.
+- Acrescenta a Final Absoluta em ida e volta quando os campeões dos torneios curtos forem diferentes.
+- Registra as oito vagas continentais de 2028 com referência às normas de 2026 e repasses pela tabela acumulada.
+- Carreiras venezuelanas começam em 01/01/2027; cache offline atualizado para v268.
+
 ## [0.157.2] — Correção das fases da Copa AUF Uruguay
 
 - Esclarece que a edição de referência começa com 44 clubes: 24 profissionais em grupos, oito da Divisional C em quatro eliminatórias, dois da Divisional D e dez da OFI.
