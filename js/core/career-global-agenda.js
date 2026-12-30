@@ -62,7 +62,8 @@ export function getCareerStartDate(competition, club = null) {
   const isBrazilianClub = club?.countryId === "brazil" || club?.country === "Brazil" ||
     brazilianStates.has(state) || competition?.countryId === "brazil";
   const isArgentineClub = club?.countryId === "argentina" || club?.country === "Argentina" || competition?.countryId === "argentina" || competition?.country === "Argentina";
-  if (isBrazilianClub || isArgentineClub) return String(season) + "-01-01";
+  const isBolivianClub = club?.countryId === "bolivia" || club?.country === "Bolívia" || competition?.countryId === "bolivia" || competition?.country === "Bolívia";
+  if (isBrazilianClub || isArgentineClub || isBolivianClub) return String(season) + "-01-01";
   return competition?.startDate ?? String(season) + "-01-01";
 }
 
