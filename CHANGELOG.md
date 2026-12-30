@@ -1,3 +1,25 @@
+## [0.158.2] — Etapa 72: escudos da Liga FUTVE
+
+- Adicionados 13 escudos vetoriais locais dos participantes venezuelanos, preservando transparência e proporções originais.
+- Vinculados os 14 clubes: Barquisimeto SC usa a imagem PNG transparente atual do TheSportsDB enquanto seu vetor local não está disponível.
+- Incluídos os 13 SVGs no cache offline e documentadas as origens e limitações do catálogo.
+- Atualizados testes, versão do aplicativo e cache offline para v270.
+
+## [0.158.1] — Etapa 72: correções de validação
+
+- Atualiza o catálogo e os testes para os 14 clubes venezuelanos.
+- Exclui a Liga FUTVE da contagem de estaduais brasileiros usados na Série D.
+- Atualiza a validação CONMEBOL para reconhecer a Liga FUTVE como competição jogável.
+- Versão de correção: 0.158.1; cache offline v269.
+
+## [0.158.0] — Etapa 72: Liga FUTVE 2027
+
+- Libera a Primeira Divisão venezuelana com os 14 clubes de 2027; Barquisimeto SC substitui Anzoátegui após o acesso e descenso.
+- Implementa Apertura e Clausura em turno único, 13 rodadas cada, com quartas, semifinais e final em ida e volta.
+- Acrescenta a Final Absoluta em ida e volta quando os campeões dos torneios curtos forem diferentes.
+- Registra as oito vagas continentais de 2028 com referência às normas de 2026 e repasses pela tabela acumulada.
+- Carreiras venezuelanas começam em 01/01/2027; cache offline atualizado para v268.
+
 ## [0.157.2] — Correção das fases da Copa AUF Uruguay
 
 - Esclarece que a edição de referência começa com 44 clubes: 24 profissionais em grupos, oito da Divisional C em quatro eliminatórias, dois da Divisional D e dez da OFI.

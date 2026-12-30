@@ -492,3 +492,25 @@ Os 34 participantes acrescentados ao catálogo para a Copa Argentina receberam v
 - Fontes consultadas para os escudos externos: Wikimedia Commons, Interior Futbolero e TheSportsDB. Os arquivos externos exigem conexão com a internet.
 - A referência de cada clube foi conferida para evitar confusão entre homônimos, especialmente Gimnasia, San Martín, Defensores e clubes de nome semelhante.
 
+
+
+## Liga FUTVE 2027 — Venezuela
+
+| Clube | Arquivo local | Origem |
+|---|---|---|
+| Academia Puerto Cabello | `venezuela/academia-puerto-cabello.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Carabobo | `venezuela/carabobo.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Caracas FC | `venezuela/caracas.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Deportivo La Guaira | `venezuela/deportivo-la-guaira.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Deportivo Táchira | `venezuela/deportivo-tachira.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Estudiantes de Mérida | `venezuela/estudiantes-merida.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Metropolitanos FC | `venezuela/metropolitanos.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Monagas SC | `venezuela/monagas.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Portuguesa FC | `venezuela/portuguesa-ven.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Rayo Zuliano | `venezuela/rayo-zuliano.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Trujillanos FC | `venezuela/trujillanos.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Universidad Central (UCV) | `venezuela/ucv-venezuela.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Zamora FC | `venezuela/zamora.svg` | JoseArroyave/football-logos — coleção Venezuela (licença MIT) |
+| Barquisimeto SC | Fonte externa PNG transparente | TheSportsDB — imagem do escudo atual; depende de internet |
+
+Os 13 SVGs locais preservam o vetor original e ficam disponíveis offline. O Barquisimeto SC, promovido para 2027, ainda não possui vetor local confirmado nesta coleção; seu escudo atual está vinculado à imagem transparente hospedada pelo TheSportsDB. Fonte: https://r2.thesportsdb.com/images/media/team/badge/jmjdsu1751738243.png. Créditos e licença dos SVGs locais: https://github.com/JoseArroyave/football-logos (MIT). Os escudos e marcas pertencem aos respectivos clubes.
