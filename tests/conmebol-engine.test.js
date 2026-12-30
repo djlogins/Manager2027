@@ -2,13 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 
-function playAllCurrentlyAvailable(engine) {
+function playAllCurrentlyAvailable(engine,{skipFinal=false}={}) {
   let guard=0, recorded=0;
   while(guard++<20) {
     const pending=engine.getAvailableMatches().filter(match=>match.status!=="played");
     if(!pending.length) break;
     let changed=false;
     for(const match of pending) {
+      if(skipFinal&&match.phase==="final") continue;
       const input={homeGoals:1,awayGoals:0};
       if(match.leg===2) { input.homePenalties=5; input.awayPenalties=4; }
       const result=engine.recordMatchResult(match.id,input);
@@ -101,4 +102,22 @@ test("Sul-Americana completa o caminho com os transferidos e os terceiros da Lib
   assert.equal(progress.competitionComplete,true);
   assert.ok(progress.champion);
   assert.equal(recorded,173);
+});
+
+
+test("Finais CONMEBOL exigem prorrogação antes dos pênaltis",()=>{
+  const engine=createSeasonEngine("libertadores-2027");
+  playAllCurrentlyAvailable(engine,{skipFinal:true});
+  const final=engine.getAvailableMatches().find(match=>match.phase==="final");
+  assert.ok(final);
+  assert.equal(final.allowExtraTime,true);
+  assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:1}).reason,"extra-time-required");
+  assert.equal(engine.recordMatchResult(final.id,{
+    homeGoals:1,awayGoals:1,extraTimeHomeGoals:0,extraTimeAwayGoals:0
+  }).reason,"extra-time-tie-requires-penalties");
+  assert.equal(engine.recordMatchResult(final.id,{
+    homeGoals:1,awayGoals:1,extraTimeHomeGoals:0,extraTimeAwayGoals:0,
+    homePenalties:5,awayPenalties:4
+  }).ok,true);
+  assert.equal(engine.getProgress().competitionComplete,true);
 });
