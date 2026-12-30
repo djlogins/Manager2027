@@ -2,8 +2,9 @@
 
 - Cadastra os 16 clubes da Primera División 2027 e a base de 44 participantes da Copa AUF Uruguay, adaptada às movimentações conhecidas.
 - Disponibiliza a Primera División e a Copa AUF na seleção de carreira do Uruguai.
-- Inicia o motor da Liga AUF com Copa de la Liga em grupos, Apertura e Clausura; partidas individuais usam calendário gerado dentro das janelas anunciadas.
-- A progressão integral da Copa AUF e a distribuição continental automática ainda serão implementadas e testadas nesta etapa, antes do preview.
+- Implementa o motor da Primera División com grupos da Copa de la Liga, final curta, Apertura, Clausura e Tabla Anual; a final curta não soma pontos à classificação anual.
+- Implementa a Copa AUF com 44 clubes, grupos profissionais, classificatória da Divisional C e mata-mata até a final; empate eliminatório exige decisão por pênaltis.
+- Vincula o campeão da Copa AUF à vaga Uruguay 4 da Libertadores 2028; a temporada uruguaia permanece isolada na branch até a validação completa dos testes.
 - Atualiza versão para 0.157.0 e cache offline para v265.
 
 ## [0.156.3] — Escudos da Liga 1 peruana
