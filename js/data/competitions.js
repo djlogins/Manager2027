@@ -570,7 +570,7 @@ export const competitions = Object.freeze([
   },
   {
     id: "chile4-playoff-2027", name: "Definição Chile 4", shortName: "Chile 4",
-    season: 2027, country: "Chile", countryId: "chile", federation: "ANFP", tier: "Confronto classificatório continental",
+    season: 2027, country: "Chile", countryId: "chile", federation: "ANFP", tier: "Confronto nacional classificatório",
     status: "internal", participantCount: 2, startDate: "2027-12-12", endDate: "2027-12-12",
     format: { participants: "Terceiro colocado da Liga de Primera contra o campeão elegível da Copa Chile; substituições de acordo com as bases ANFP 2026.", final: "Partida única; empate decidido nos pênaltis.", continentalPlaces: "Vencedor: Chile 4 Libertadores 2028. Perdedor: Chile 4 Sul-Americana 2028." },
     rulesStatus: "ANFP-2026-bases-reference; internal-qualification-match",
