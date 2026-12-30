@@ -1,3 +1,11 @@
+## [0.156.2] — Sincronização e integração da Liga 1 do Peru
+
+- Sincroniza a versão exibida no aplicativo, pacote e cache offline (v263).
+- Corrige o progresso da Liga 1 para expor as fases Apertura, Clausura e Play-Offs ao calendário e à carreira.
+- Ajusta a cobertura CONMEBOL para reconhecer o identificador interno da Liga 1 peruana.
+- Atualiza testes de catálogo para os 18 clubes peruanos incorporados.
+- Mantém o formato de 2026 como adaptação de jogo, sem apresentá-lo como regulamento oficial de 2027.
+
 ## [0.156.1] — Correção dos Play-Offs da Liga 1 do Peru
 
 - Implementa progressão jogável dos Play-Offs em ida e volta, incluindo cenários de campeões distintos, bicampeão e classificação direta.
