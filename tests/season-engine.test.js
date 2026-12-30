@@ -204,5 +204,8 @@ test("Bolívia 2027: Copa División Profesional tem grupos e mata-mata progressi
   const progress = engine.getProgress();
   assert.equal(progress.competitionComplete, true);
   assert.ok(progress.champion);
-  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.clubs[0], progress.champion);
+  assert.ok(progress.runnerUp);
+  assert.equal(progress.finalRanking.length, 2);
+  assert.deepEqual(engine.getNationalPlaces().places.copaLibertadores2028.clubs, [progress.champion, progress.runnerUp]);
+  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.required, 2);
 });
