@@ -201,7 +201,7 @@ test("Brasil: distribui as sete vagas da Libertadores conforme o REC 2027", asyn
   assert.deepEqual(result.libertadores.map(row => row.phase),
     ["group","group","group","group","group","preliminary","preliminary"]);
   assert.deepEqual(result.sudamericana.map(row => row.clubId),
-    ["br-6","br-7","br-8","br-9","br-10","br-11"]);
+    ["br-8","br-9","br-10","br-11","br-12","br-13"]);
   assert.equal(result.complete, true);
 });
 
@@ -249,6 +249,7 @@ test("CONMEBOL: mantém cinco vagas brasileiras em grupos e duas preliminares ap
   assert.equal(brazilRows.length, 7);
   assert.equal(brazilRows.filter(row => row.phase === "group").length, 5);
   assert.equal(brazilRows.filter(row => row.phase === "preliminary").length, 2);
-  assert.equal(brazilRows.some(row => row.clubId === "brazil-lib-1"), false);
+  assert.equal(brazilRows.some(row => row.clubId === "brazil-league-1"), false);
+  assert.ok(result.competitions.libertadores.some(row => row.clubId === "brazil-league-1" && row.source === "continental-champion"));
   assert.ok(brazilRows.some(row => row.clubId === "brazil-league-2" && row.phase === "group"));
 });
