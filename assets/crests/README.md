@@ -393,3 +393,25 @@ Os 23 arquivos SVG locais foram vinculados aos cadastros dos clubes e incluídos
 | Fluminense de Feira | fluminense-de-feira | Wikimedia Commons — Fluminense de Feira.svg |
 
 Esses 22 endereços externos dependem de conexão com a internet e não ficam garantidos no cache offline. As fontes foram conferidas para corresponder ao clube indicado.
+
+| Lago Verde | lago-verde | Escudos FC — boavontade_ma.png |
+| Luminense | luminense | Escudos FC — luminense_ma.png |
+| Cacerense | cacerense | Escudos FC — cacerense.jpg |
+| Chapada | chapada-mt | Escudos FC — pocone_mt.png |
+| Nova Mutum | nova-mutum | Escudos FC — nova_mutum_mt.png |
+| Sinop | sinop-mt | Escudos FC — sinop.png |
+| Sport Sinop | sport-sinop | Escudos FC — sport_sinop_mt.png |
+| União Rondonópolis | uniao-mt | Escudos FC — rondonopolis.jpg |
+| Bataguassu | bataguassu | Escudos FC — batag_ms.png |
+| Comercial-MS | comercial-ms | Escudos FC — comercial_ms.png |
+| Dourados | dourados-ms | Escudos FC — douradosac_ms.png |
+| Naviraiense | naviraiense | Escudos FC — navairaiense_ms.png |
+| Pantanal | pantanal-ms | Escudos FC — portuguesa_ms.png |
+| Oeirense | oeirense | Escudos FC — oeirense_pi.png |
+| River-PI | river-pi | Escudos FC — river_pi.png |
+| Alecrim | alecrim | Escudos FC — alecrim_rn.png |
+| Palmeira | palmeira | Escudos FC — palmeira_rn.png |
+| QFC | qfc | Escudos FC — quinho_rn.png |
+| Atlético Roraima | atletico-roraima | Escudos FC — roraima_rr.jpg |
+| Real-RR | real-rr | Escudos FC — real_rr.png |
+| Náutico-RR | nautico-rr | Escudos FC — nautico_rr.png |
