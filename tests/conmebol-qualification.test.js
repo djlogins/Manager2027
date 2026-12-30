@@ -4,7 +4,8 @@ import {
   allocateConmebolSeason,
   buildSudamericana2027Entry,
   buildSudamericanaGroupEntrants,
-  buildSudamericanaPlayoffEntrants
+  buildSudamericanaPlayoffEntrants,
+  collectConmebolNationalPlaces
 } from "../js/core/conmebol-qualification.js";
 
 const nationalPlaces = Object.fromEntries([
@@ -77,4 +78,30 @@ test("Sul-Americana: terceiros dos oito grupos da Libertadores vão ao playoff",
     rows: [{ clubId: "first-" + i }, { clubId: "second-" + i }, { clubId: "third-" + i }, { clubId: "fourth-" + i }]
   }));
   assert.equal(buildSudamericanaPlayoffEntrants(groups).length, 8);
+});
+
+test("CONMEBOL: agrega vagas nacionais registradas nos snapshots por associação", () => {
+  const catalog = [
+    { id: "liga-argentina", country: "Argentina" },
+    { id: "copa-argentina", country: "Argentina" },
+    { id: "liga-peru", country: "Peru" }
+  ];
+  const collected = collectConmebolNationalPlaces({
+    competitions: {
+      "liga-argentina": { nationalPlaces: { places: {
+        copaLibertadores2028: { clubs: ["arg-lib-1", "arg-lib-2"] },
+        copaSulAmericana2028: { clubs: ["arg-sul-1"] }
+      } } },
+      "copa-argentina": { nationalPlaces: { places: {
+        copaLibertadores2028: { clubs: ["arg-cup-winner"] }
+      } } },
+      "liga-peru": { nationalPlaces: { places: {
+        copaLibertadores2028: { clubs: ["per-lib-1"] },
+        copaSulAmericana2028: { clubs: ["per-sul-1"] }
+      } } }
+    }
+  }, catalog);
+  assert.deepEqual(collected.argentina.libertadores, ["arg-lib-1", "arg-lib-2", "arg-cup-winner"]);
+  assert.deepEqual(collected.argentina.sudamericana, ["arg-sul-1"]);
+  assert.deepEqual(collected.peru.libertadores, ["per-lib-1"]);
 });
