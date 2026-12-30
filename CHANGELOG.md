@@ -1,3 +1,10 @@
+## [0.152.1] — Escudos da Primera B chilena
+
+- Vincula os escudos externos dos 16 clubes da Liga de Ascenso 2027 que participam da Copa Chile.
+- Ajusta as datas da Copa de la Liga ao calendário reportado para 2027 e aplica critérios de desempate das tabelas.
+- Corrige a progressão para não declarar campeão antes da final.
+- Atualiza a versão para 0.152.1 e o cache offline para v250; saves existentes preservados.
+
 ## [0.152.0] — Copas chilenas 2027
 
 - Adiciona a Copa Chile com 32 clubes (16 da Primera División e 16 da Primera B), oito grupos regionais e mata-mata.
