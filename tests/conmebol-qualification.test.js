@@ -28,9 +28,10 @@ test("CONMEBOL: campeões continentais entram sem duplicar vaga nacional", () =>
     libertadoresChampion: "argentina-lib-3",
     sudamericanaChampion: "brazil-sul-2"
   });
-  assert.equal(result.competitions.libertadores.length, 45);
+  assert.equal(result.competitions.libertadores.length, 46);
   assert.equal(result.competitions.libertadores.filter(row => row.clubId === "argentina-lib-3").length, 1);
   assert.equal(result.competitions.libertadores.filter(row => row.clubId === "brazil-sul-2").length, 1);
+  assert.equal(result.competitions.sudamericana.some(row => row.clubId === "brazil-sul-2"), false);
 });
 
 test("CONMEBOL: aponta vagas nacionais ausentes sem inventar classificados", () => {
