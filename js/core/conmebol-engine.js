@@ -1,5 +1,5 @@
 import { createMatchEngine } from "./match-engine.js";
-import { LIBERTADORES_2027, SULAMERICANA_2027 } from "../data/conmebol-2027.js";
+import { CONMEBOL_RANKING_2027, LIBERTADORES_2027, SULAMERICANA_2027 } from "../data/conmebol-2027.js";
 import {
   buildLibertadoresGroupPots, buildSudamericanaGroupPots, drawConmebolGroups,
   generateConmebolGroupFixtures, calculateConmebolGroupStandings,
@@ -161,7 +161,10 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       addPhase("fase-2","Fase 2",fixtures2,complete2,"Oito confrontos em ida e volta; os vencedores avançam à Fase 3.");
       if(!complete2) return finish();
       const phase3Teams=winners2.map(item=>item.winner);
-      const sorted=[...phase3Teams].sort((a,b)=>(data.groupDirect.indexOf(a)+1000)-(data.groupDirect.indexOf(b)+1000));
+      const sorted=[...phase3Teams].sort((a,b)=>
+        (CONMEBOL_RANKING_2027[a] ?? Number.MAX_SAFE_INTEGER) -
+        (CONMEBOL_RANKING_2027[b] ?? Number.MAX_SAFE_INTEGER) || String(a).localeCompare(String(b))
+      );
       const pairs=Array.from({length:4},(_,i)=>[sorted[i],sorted[7-i]]);
       const fixtures3=pairs.flatMap((pair,index)=>makeTwoLegTie(`${LIB}-2027-F3-${index+1}`,LIB,"fase-3",pair[0],pair[1],["2027-03-09","2027-03-16"],names,2027,{round:3,dateSource:"conmebol-official-calendar-window"}));
       generated.set("fase-3",fixtures3);
