@@ -1,3 +1,7 @@
+## [0.158.11] — Etapa 73: snapshots históricos argentinos
+- Snapshots de temporadas anteriores preservam os dados da Liga Profesional e da Copa Argentina para consolidar as vagas sem perder a fila de repasse.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.10] — Etapa 73: integração das vagas argentinas
 - A classificação argentina combina os campeões semestrais, a tabela anual e a Copa Argentina.
 - Repasses pela tabela anual evitam duplicidades na Libertadores e na Sul-Americana.
