@@ -5,6 +5,32 @@ const CUP = "copa-auf-uruguay-2027";
 const iso = (year, month, day) => new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
 const validTeams = (teams, count) => Array.isArray(teams) && teams.length === count && new Set(teams.map(team => team.id)).size === count;
 
+function roundRobin(ids, teams, year, phase, startMonth, startDay, roundsPerMatchday = 7) {
+  const rotation = [...ids], fixtures = [];
+  for (let round = 1; round < ids.length; round++) {
+    for (let i = 0; i < ids.length / 2; i++) {
+      let home = rotation[i], away = rotation[ids.length - 1 - i];
+      if ((round + i) % 2 === 0) [home, away] = [away, home];
+      const date = new Date(iso(year, startMonth, startDay) + "T12:00:00Z");
+      date.setUTCDate(date.getUTCDate() + (round - 1) * roundsPerMatchday);
+      fixtures.push({ id: `${LEAGUE}-${year}-${phase}-r${round}-${i + 1}`, competitionId: LEAGUE, seasonYear: year, phase, round, home, away, homeName: teams.find(t => t.id === home).name, awayName: teams.find(t => t.id === away).name, date: date.toISOString().slice(0, 10), dateSource: "Calendário AUF 2027; confrontos gerados pelo Manager2027", status: "scheduled" });
+    }
+    rotation.splice(1, 0, rotation.pop());
+  }
+  return fixtures;
+}
+function table(ids, teams, matches, results) {
+  const rows = new Map(ids.map(id => [id, { clubId: id, clubName: teams.find(t => t.id === id).name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 }]));
+  for (const match of matches) {
+    const result = results.get(match.id); if (!result) continue;
+    const home = rows.get(match.home), away = rows.get(match.away);
+    home.played++; away.played++; home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals; away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
+    if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
+    else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
+    else { home.draws++; away.draws++; home.points++; away.points++; }
+  }
+  return [...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })).sort((a,b) => b.points-a.points || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || a.clubName.localeCompare(b.clubName,"pt-BR"));
+}
 /** Consolida as três vagas da tabela anual e a vaga do campeão da Copa AUF. */
 export function getUruguayContinentalPlaces({ leagueProgress, cupProgress, teams = [] } = {}) {
   if (!leagueProgress?.competitionComplete || !cupProgress?.competitionComplete || !cupProgress.champion) {
