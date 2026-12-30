@@ -32,23 +32,37 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [],
   const collected = Object.fromEntries(Object.keys(CONMEBOL_ASSOCIATIONS).map(id => [id, {
     libertadores: [], sudamericana: [], sources: []
   }]));
-  for (const competition of catalog) {
-    const associationId = competition.countryId
-      ? String(competition.countryId).toLowerCase()
-      : COUNTRY_ASSOCIATION[competition.country]
-        ?? (/^(brasileirao-serie-|copa-do-brasil-|supercopa-do-brasil-)/.test(competition.id ?? "") ? "brazil" : null);
-    if (!associationId || !collected[associationId]) continue;
-    const saved = seasonSnapshot?.competitions?.[competition.id]?.nationalPlaces;
-    const places = saved?.places ?? {};
-    const lib = places.copaLibertadores2028?.clubs ?? places.libertadores?.clubs ?? [];
-    const sul = places.copaSulAmericana2028?.clubs ?? places.copaSulAmericana?.clubs ?? places.sudamericana?.clubs ?? [];
-    if (Array.isArray(lib) && lib.length) {
-      collected[associationId].libertadores.push(...normalize(lib));
-      collected[associationId].sources.push({ competitionId: competition.id, competition: "libertadores" });
-    }
-    if (Array.isArray(sul) && sul.length) {
-      collected[associationId].sudamericana.push(...normalize(sul));
-      collected[associationId].sources.push({ competitionId: competition.id, competition: "sudamericana" });
+  // Usa os snapshots consolidados de cada associação, sem misturar vagas de
+  // uma copa isolada com a classificação final da liga. Bolívia é a exceção:
+  // a copa fornece as vagas nacionais 3 e 4 da Libertadores, após a liga.
+  const primaryCompetitions = {
+    argentina: ["liga-profesional-argentina-2027"],
+    bolivia: ["division-profesional-bolivia-2027","copa-division-profesional-bolivia-2027"],
+    brazil: [],
+    chile: ["chile-primera-2027"],
+    colombia: ["liga-betplay-colombia-2027"],
+    ecuador: ["liga-pro-ecuador-2027"],
+    paraguay: ["paraguay-primera-2027"],
+    peru: ["peru-liga-1-2027"],
+    uruguay: ["uruguay-primera-2027"],
+    venezuela: ["venezuela-liga-futve-2027"]
+  };
+  for (const [associationId, competitionIds] of Object.entries(primaryCompetitions)) {
+    for (const competitionId of competitionIds) {
+      const competition = catalog.find(item => item.id === competitionId);
+      const saved = seasonSnapshot?.competitions?.[competitionId]?.nationalPlaces;
+      if (!competition || !saved) continue;
+      const places = saved.places ?? {};
+      const lib = places.copaLibertadores2028?.clubs ?? places.libertadores?.clubs ?? [];
+      const sul = places.copaSulAmericana2028?.clubs ?? places.copaSulAmericana?.clubs ?? places.sudamericana?.clubs ?? [];
+      if (Array.isArray(lib) && lib.length) {
+        collected[associationId].libertadores.push(...normalize(lib));
+        collected[associationId].sources.push({ competitionId, competition: "libertadores" });
+      }
+      if (Array.isArray(sul) && sul.length) {
+        collected[associationId].sudamericana.push(...normalize(sul));
+        collected[associationId].sources.push({ competitionId, competition: "sudamericana" });
+      }
     }
   }
   for (const value of Object.values(collected)) {
