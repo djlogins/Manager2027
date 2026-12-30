@@ -1,3 +1,10 @@
+## [0.156.0] — Etapa 70: Liga 1 do Peru 2027
+
+- Cadastra 18 clubes, incluindo o Deportivo Binacional; Sport Boys permanece fora por pendência de elegibilidade.
+- Implementa Apertura e Clausura em turno único, com 17 rodadas cada e tabela acumulada, usando o regulamento de 2026 como referência adaptada.
+- Registra que o formato completo de 2027 ainda não foi publicado; datas detalhadas são geradas pelo Manager2027.
+- Atualiza versão para 0.156.0 e cache offline para v261.
+
 ## [0.155.6] — Classificação continental paraguaia
 
 - Calcula os dois campeões em fase de grupos; em caso de bicampeão, melhor não campeão também vai aos grupos.
