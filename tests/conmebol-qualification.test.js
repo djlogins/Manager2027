@@ -64,8 +64,8 @@ test("CONMEBOL: repassa vagas nacionais quando campeões continentais já estava
   assert.equal(new Set(result.competitions.libertadores.map(row => row.clubId)).size, 47);
   assert.ok(result.competitions.libertadores.some(row => row.clubId === "argentina-lib-7"));
   assert.equal(result.competitions.sudamericana.length, 44);
-  assert.ok(result.competitions.sudamericana.includes("brazil-sul-7"));
-  assert.equal(result.competitions.sudamericana.includes("brazil-sul-2"), false);
+  assert.ok(result.competitions.sudamericana.some(row => row.clubId === "brazil-sul-7"));
+  assert.equal(result.competitions.sudamericana.some(row => row.clubId === "brazil-sul-2"), false);
   assert.equal(result.missing.length, 0);
 });
 
