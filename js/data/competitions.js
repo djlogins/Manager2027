@@ -569,6 +569,14 @@ export const competitions = Object.freeze([
     officialSource: "Federación de Fútbol de Chile/ANFP — Bases Copa Chile 2026; Cooperativa, lista da Primera B 2027 em 28/12/2026; T13, participantes da Primera 2027 em 13/12/2026."
   },
   {
+    id: "chile4-playoff-2027", name: "Definição Chile 4", shortName: "Chile 4",
+    season: 2027, country: "Chile", countryId: "chile", federation: "ANFP", tier: "Confronto classificatório continental",
+    status: "internal", participantCount: 2, startDate: "2027-12-12", endDate: "2027-12-12",
+    format: { participants: "Terceiro colocado da Liga de Primera contra o campeão elegível da Copa Chile; substituições de acordo com as bases ANFP 2026.", final: "Partida única; empate decidido nos pênaltis.", continentalPlaces: "Vencedor: Chile 4 Libertadores 2028. Perdedor: Chile 4 Sul-Americana 2028." },
+    rulesStatus: "ANFP-2026-bases-reference; internal-qualification-match",
+    officialSource: "ANFP — Bases Primera División 2026, arts. 85 e 86; Bases Copa Chile 2026."
+  },
+  {
     id:"liga-betplay-colombia-2027",name:"Liga BetPlay",shortName:"Liga BetPlay",season:2027,country:"Colômbia",federation:"DIMAYOR",tier:"Primeira Divisão",status:"available",participantCount:20,startDate:"2027-01-23",endDate:"2027-12-12",
     format:{firstPhase:"Apertura e Finalización; cada torneio tem 20 datas: 19 rodadas de todos contra todos e uma data de clássicos.",quadrangulars:"Os oito melhores avançam a dois quadrangulares semifinais de quatro clubes, com jogos de ida e volta.",final:"Os líderes dos quadrangulares disputam a final em ida e volta.",relegation:"Rebaixamento por média de pontos (promedio), conforme regulamento DIMAYOR."},
     rulesStatus:"2027-format-reported; apertura-fixture-published; finalizacion-calendar-generated; detailed-2027-rec-pending",
