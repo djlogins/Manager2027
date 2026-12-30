@@ -137,11 +137,11 @@ test("Desempate CONMEBOL: cartões vermelhos e amarelos são aplicados após sal
 test("Confronto CONMEBOL: saldo agregado define sem regra de gol fora", () => {
   const result = resolveConmebolTwoLegTie({
     firstLeg: { home:"A", away:"B", result:{homeGoals:1,awayGoals:0} },
-    secondLeg: { home:"B", away:"A", result:{homeGoals:2,awayGoals:1} }
+    secondLeg: { home:"B", away:"A", result:{homeGoals:2,awayGoals:0} }
   });
   assert.equal(result.winner, "B");
   assert.equal(result.decidedBy, "aggregate");
-  assert.equal(result.aggregate.A, 2);
+  assert.equal(result.aggregate.A, 1);
   assert.equal(result.aggregate.B, 2);
 });
 
