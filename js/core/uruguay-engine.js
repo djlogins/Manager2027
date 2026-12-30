@@ -7,59 +7,40 @@ const validTeams = (teams, count) => Array.isArray(teams) && teams.length === co
 
 /** Consolida as três vagas da tabela anual e a vaga do campeão da Copa AUF. */
 export function getUruguayContinentalPlaces({ leagueProgress, cupProgress, teams = [] } = {}) {
-  if (!leagueProgress?.competitionComplete || !cupProgress?.competitionComplete) {
+  if (!leagueProgress?.competitionComplete || !cupProgress?.competitionComplete || !cupProgress.champion) {
     return { status: "awaiting-completion", places: {} };
   }
   const ranking = (leagueProgress.annualStandings ?? leagueProgress.finalRanking ?? [])
     .map(row => typeof row === "string" ? row : row?.clubId).filter(Boolean);
   const eligible = new Set(teams.map(team => team.id));
-  const cupChampion = cupProgress.champion;
-  if (ranking.length < 8 || !cupChampion || !eligible.has(cupChampion)) {
-    return { status: "insufficient-qualification-data", places: {} };
-  }
+  if (ranking.length < 8) return { status: "insufficient-qualification-data", places: {} };
+
+  const finalMatch = leagueProgress.phases?.find(phase => phase.id === "final-campeonato")?.matches?.[0];
+  const champion = leagueProgress.champion;
+  const runnerUp = finalMatch
+    ? (finalMatch.home === champion ? finalMatch.away : finalMatch.home)
+    : ranking.find(id => id !== champion) ?? null;
   const libertadores = [];
   const add = id => { if (id && eligible.has(id) && !libertadores.includes(id)) libertadores.push(id); };
-  ranking.slice(0, 3).forEach(add);
-  add(cupChampion);
+  add(champion);
+  add(runnerUp);
+  add(ranking.find(id => id !== champion && id !== runnerUp));
+  // A Copa AUF winner only uses Uruguay 4 if it belongs to the first division
+  // in the continental season; otherwise the slot is repassed through the annual table.
+  add(cupProgress.champion);
   for (const id of ranking) { if (libertadores.length >= 4) break; add(id); }
   const sudamericana = ranking.filter(id => !libertadores.includes(id)).slice(0, 4);
   return {
     status: libertadores.length === 4 && sudamericana.length === 4 ? "completed" : "insufficient-qualification-data",
     places: {
       copaLibertadores2028: { clubs: libertadores, required: 4, status: libertadores.length === 4 ? "allocated" : "incomplete",
-        source: "1º ao 3º da tabela anual da Primera División e campeão da Copa AUF Uruguay; repasse pela tabela anual em caso de duplicidade." },
+        source: "Campeão e vice da Liga AUF, melhor posição seguinte da tabela anual e campeão elegível da Copa AUF Uruguay; vagas duplicadas ou inelegíveis são repassadas pela tabela anual." },
       copaSulAmericana2028: { clubs: sudamericana, required: 4, status: sudamericana.length === 4 ? "allocated" : "incomplete",
         source: "Quatro melhores posições elegíveis da tabela anual que não estejam classificadas à Libertadores." }
     }
   };
 }
 
-function roundRobin(ids, teams, year, phase, startMonth, startDay, roundsPerMatchday = 7) {
-  const rotation = [...ids], fixtures = [];
-  for (let round = 1; round < ids.length; round++) {
-    for (let i = 0; i < ids.length / 2; i++) {
-      let home = rotation[i], away = rotation[ids.length - 1 - i];
-      if ((round + i) % 2 === 0) [home, away] = [away, home];
-      const date = new Date(iso(year, startMonth, startDay) + "T12:00:00Z");
-      date.setUTCDate(date.getUTCDate() + (round - 1) * roundsPerMatchday);
-      fixtures.push({ id: `${LEAGUE}-${year}-${phase}-r${round}-${i + 1}`, competitionId: LEAGUE, seasonYear: year, phase, round, home, away, homeName: teams.find(t => t.id === home).name, awayName: teams.find(t => t.id === away).name, date: date.toISOString().slice(0, 10), dateSource: "Calendário AUF 2027; confrontos gerados pelo Manager2027", status: "scheduled" });
-    }
-    rotation.splice(1, 0, rotation.pop());
-  }
-  return fixtures;
-}
-function table(ids, teams, matches, results) {
-  const rows = new Map(ids.map(id => [id, { clubId: id, clubName: teams.find(t => t.id === id).name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 }]));
-  for (const match of matches) {
-    const result = results.get(match.id); if (!result) continue;
-    const home = rows.get(match.home), away = rows.get(match.away);
-    home.played++; away.played++; home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals; away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
-    if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
-    else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
-    else { home.draws++; away.draws++; home.points++; away.points++; }
-  }
-  return [...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })).sort((a,b) => b.points-a.points || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || a.clubName.localeCompare(b.clubName,"pt-BR"));
-}
 export function createUruguayLeagueEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
   if (!validTeams(teams, 16)) throw new TypeError("A Primera División uruguaia exige 16 clubes.");
   const ids = teams.map(team => team.id), matchEngine = createMatchEngine(savedResults);
