@@ -118,43 +118,48 @@ export function allocateConmebolSeason({
   const sudamericana = [];
   const missing = [];
   const origins = {};
+  const continentalWinners = unique([libertadoresChampion, sudamericanaChampion]);
+
+  const associationForChampion = clubId => {
+    if (!clubId) return null;
+    return Object.entries(eligibleByAssociation).find(([, ids]) => ids?.includes(clubId))?.[0]
+      ?? Object.entries(nationalPlaces).find(([, places]) =>
+        unique([...normalize(places?.libertadores), ...normalize(places?.sudamericana)]).includes(clubId)
+      )?.[0]
+      ?? null;
+  };
 
   for (const [associationId, rules] of Object.entries(CONMEBOL_ASSOCIATIONS)) {
     const places = nationalPlaces[associationId] ?? {};
     const eligible = eligibleByAssociation[associationId] ?? null;
     const libRanking = rankedEligible(places.libertadores, eligible);
     const sulRanking = rankedEligible(places.sudamericana, eligible);
-    if (libRanking.length < rules.libertadores) missing.push({ associationId, competition: "libertadores", required: rules.libertadores, available: libRanking.length });
-    if (sulRanking.length < rules.sudamericana) missing.push({ associationId, competition: "sudamericana", required: rules.sudamericana, available: sulRanking.length });
-    const lib = fillSlots(libRanking, rules.libertadores);
-    const sul = fillSlots(sulRanking, rules.sudamericana, lib);
-    if (lib.length < rules.libertadores && !missing.some(item => item.associationId === associationId && item.competition === "libertadores")) {
+
+    // Os campeões continentais ocupam vagas próprias. Se também estiverem
+    // classificados pela associação, a vaga nacional é repassada ao próximo
+    // clube elegível da lista — sem contar o mesmo clube duas vezes.
+    const lib = fillSlots(libRanking, rules.libertadores, continentalWinners);
+    const sul = fillSlots(sulRanking, rules.sudamericana, [...lib, ...continentalWinners]);
+
+    if (lib.length < rules.libertadores) {
       missing.push({ associationId, competition: "libertadores", required: rules.libertadores, available: lib.length });
     }
-    if (sul.length < rules.sudamericana && !missing.some(item => item.associationId === associationId && item.competition === "sudamericana")) {
+    if (sul.length < rules.sudamericana) {
       missing.push({ associationId, competition: "sudamericana", required: rules.sudamericana, available: sul.length });
     }
+
     libertadores.push(...lib.map((clubId, index) => ({ clubId, associationId, slot: index + 1, source: "national" })));
     sudamericana.push(...sul.map((clubId, index) => ({ clubId, associationId, slot: index + 1, source: "national" })));
     origins[associationId] = { libertadores: lib, sudamericana: sul };
   }
 
-  const addChampion = (list, clubId, competition) => {
-    if (!clubId) return;
-    if (list.some(row => row.clubId === clubId)) {
-      const row = list.find(item => item.clubId === clubId);
-      row.source = "continental-champion-already-qualified";
-      row.slot = 1;
-      return;
-    }
-    const associationId = Object.entries(eligibleByAssociation).find(([, ids]) => ids?.includes(clubId))?.[0] ?? null;
-    list.push({ clubId, associationId, slot: 0, source: "continental-champion" });
-  };
-  addChampion(libertadores, libertadoresChampion, "libertadores");
-  addChampion(libertadores, sudamericanaChampion, "sudamericana");
-  const continentalWinners = new Set([libertadoresChampion, sudamericanaChampion].filter(Boolean));
-  for (let index = sudamericana.length - 1; index >= 0; index--) {
-    if (continentalWinners.has(sudamericana[index].clubId)) sudamericana.splice(index, 1);
+  for (const clubId of continentalWinners) {
+    libertadores.push({
+      clubId,
+      associationId: associationForChampion(clubId),
+      slot: 0,
+      source: "continental-champion"
+    });
   }
 
   return {
