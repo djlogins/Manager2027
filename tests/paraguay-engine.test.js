@@ -41,7 +41,7 @@ test("catálogo, regras e motor geral reconhecem as competições paraguaias",()
 test("Copa Paraguay avança por fases com chaveamento correto e termina em 78 partidas",()=>{
  const engine=createParaguayCupEngine({teams:getClubsForCompetition("copa-paraguay-2027")});
  const playPhase=phase=>engine.getAvailableMatches().filter(m=>m.phase===phase).forEach(m=>{
-  const result=engine.recordMatchResult(m.id,{homeGoals:1,awayGoals:0,homePenalties:5,awayPenalties:4});
+  const result=engine.recordMatchResult(m.id,{homeGoals:1,awayGoals:0});
   assert.equal(result.ok,true);
  });
  assert.equal(engine.getFixtures().length,26);
