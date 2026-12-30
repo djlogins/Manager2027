@@ -84,7 +84,8 @@ test("CONMEBOL: agrega vagas nacionais registradas nos snapshots por associaçã
   const catalog = [
     { id: "liga-argentina", country: "Argentina" },
     { id: "copa-argentina", country: "Argentina" },
-    { id: "liga-peru", country: "Peru" }
+    { id: "liga-peru", country: "Peru" },
+    { id: "liga-uruguai", country: "Uruguai", countryId: "uruguay" }
   ];
   const collected = collectConmebolNationalPlaces({
     competitions: {
@@ -98,10 +99,16 @@ test("CONMEBOL: agrega vagas nacionais registradas nos snapshots por associaçã
       "liga-peru": { nationalPlaces: { places: {
         copaLibertadores2028: { clubs: ["per-lib-1"] },
         copaSulAmericana2028: { clubs: ["per-sul-1"] }
+      } } },
+      "liga-uruguai": { nationalPlaces: { places: {
+        copaLibertadores2028: { clubs: ["uru-lib-1"] },
+        copaSulAmericana2028: { clubs: ["uru-sul-1"] }
       } } }
     }
   }, catalog);
   assert.deepEqual(collected.argentina.libertadores, ["arg-lib-1", "arg-lib-2", "arg-cup-winner"]);
   assert.deepEqual(collected.argentina.sudamericana, ["arg-sul-1"]);
   assert.deepEqual(collected.peru.libertadores, ["per-lib-1"]);
+  assert.deepEqual(collected.uruguay.libertadores, ["uru-lib-1"]);
+  assert.deepEqual(collected.uruguay.sudamericana, ["uru-sul-1"]);
 });
