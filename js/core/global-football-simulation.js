@@ -5,7 +5,7 @@ import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
-import { collectConmebolNationalPlaces } from "./conmebol-qualification.js";
+import { allocateConmebolSeason, collectConmebolNationalPlaces } from "./conmebol-qualification.js";
 import { getParaguayContinentalPlaces } from "./paraguay-engine.js";
 import { getColombiaContinentalPlaces } from "./colombia-engine.js";
 import { getArgentinaContinentalPlaces } from "./argentina-engine.js";
@@ -498,8 +498,19 @@ export function simulateGlobalFootball(career, {
     const eligibleBrazilianClubs = serieARanking.length === 20 && relegatedFromA.length === 4
       ? serieARanking.filter(id => !relegatedFromA.includes(id))
       : null;
+    const eligibleByAssociation = eligibleBrazilianClubs ? { brazil: eligibleBrazilianClubs } : {};
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog, {
-      eligibleByAssociation: eligibleBrazilianClubs ? { brazil: eligibleBrazilianClubs } : {}
+      eligibleByAssociation
+    });
+    const libertadoresChampion = season.competitions["libertadores-2027"]?.progressSnapshot?.champion ?? null;
+    const sudamericanaChampion = season.competitions["sul-americana-2027"]?.progressSnapshot?.champion ?? null;
+    season.continentalChampions = [libertadoresChampion, sudamericanaChampion].filter(Boolean);
+    season.conmebolAllocation2028 = allocateConmebolSeason({
+      seasonYear: year + 1,
+      nationalPlaces: season.conmebolNationalPlaces,
+      libertadoresChampion,
+      sudamericanaChampion,
+      eligibleByAssociation
     });
   }
   previousState.lastSummary = { fromDate, toDate, simulatedMatches: summary.simulatedMatches, competitions: summary.competitions, results: summary.results.slice(-40) };
