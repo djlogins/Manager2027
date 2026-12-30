@@ -29,11 +29,14 @@ export function getVenezuelaContinentalPlaces(progress, teams = []) {
   if (libertadores.length !== 4) return { status: "insufficient-qualification-data", places: {} };
 
   const sudamericana = [];
+  const addSudamericana = id => {
+    if (id && eligible.has(id) && id !== relegated && !libertadores.includes(id) && !sudamericana.includes(id)) sudamericana.push(id);
+  };
   const phaseRunnersUp = progress.phases.map(phase => phase.runnerUp).filter(Boolean);
-  for (const id of phaseRunnersUp) add(sudamericana, id);
+  for (const id of phaseRunnersUp) addSudamericana(id);
   for (const id of eligibleRanking) {
     if (sudamericana.length >= 4) break;
-    if (!libertadores.includes(id)) add(sudamericana, id);
+    addSudamericana(id);
   }
   return {
     status: sudamericana.length === 4 ? "completed" : "insufficient-qualification-data",
