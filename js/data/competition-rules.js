@@ -340,7 +340,7 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-01-30", endDate: "2027-12-05", detailedFixturePending: true },
     calendarCoverage: "Datas das rodadas geradas pelo Manager2027 dentro da janela de temporada informada pela imprensa; tabela detalhada oficial ainda não publicada."
   },
-  ,"copa-de-la-liga-chile-2027": {
+  "copa-de-la-liga-chile-2027": {
     source: "ANFP — bases 2026 como referência; imprensa chilena, formato 2027 reportado em 08/12/2026",
     participants: { clubs: 16, division: "Primera División" },
     groupStage: { type: "four-groups-double-round-robin", groups: 4, clubsPerGroup: 4, matchesPerClub: 6, qualifiersPerGroup: 2 },
@@ -351,7 +351,7 @@ export const competitionRules = Object.freeze({
     calendar: { startDate: "2027-05-24", endDate: "2027-07-18", detailedFixturePending: true },
     calendarCoverage: "Formato de 2027 reportado; grupos, cruzamentos e datas gerados pelo Manager2027 até publicação das bases e tabela detalhada."
   },
-  ,"copa-chile-2027": {
+  "copa-chile-2027": {
     source: "Federación de Fútbol de Chile/ANFP — Bases Copa Chile 2026 como referência provisória; bases 2027 pendentes",
     participants: { clubs: 32, primeraDivision: 16, primeraB: 16 },
     groupStage: { type: "regional-double-round-robin", groups: 8, clubsPerGroup: 4, matchesPerClub: 6, qualifiersPerGroup: 2 },
