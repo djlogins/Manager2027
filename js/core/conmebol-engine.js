@@ -111,6 +111,7 @@ function makeKnockoutRound({competitionId,phase,qualifiers,dates,names,year,roun
 export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=[],savedResults=[],participants={}}={}) {
   if(![LIB,SUD].includes(competitionId)) throw new RangeError("Competição CONMEBOL inválida.");
   if(seasonYear!==2027) throw new RangeError("O motor CONMEBOL desta etapa cobre a edição 2027.");
+  participants ??= {};
   const isLib=competitionId===LIB, type=isLib?"libertadores":"sudamericana";
   const data=isLib?LIBERTADORES_2027:SULAMERICANA_2027;
   const names=new Map(teams.map(team=>[team.id,team.name]));
