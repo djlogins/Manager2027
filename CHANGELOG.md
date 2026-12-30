@@ -1,3 +1,8 @@
+## [0.158.17] — Etapa 73: prioridade das vagas venezuelanas
+- Ajusta a ordem oficial da Libertadores venezuelana: campeão absoluto, líder anual (ou vice quando o campeão também lidera), vice da final e repasse pela tabela.
+- Mantém os vice-campeões do Apertura e Clausura como primeiras opções da Sul-Americana, com repasse se já classificados à Libertadores ou rebaixados.
+- Teste adicional cobre o cenário em que o líder anual não é o campeão absoluto; versão, testes e cache sincronizados.
+
 ## [0.158.16] — Etapa 73: recuperação das rotinas uruguaias
 - Restaura as funções auxiliares de calendário e classificação da liga uruguaia, preservando a nova consolidação continental.
 - Mantém a regra de vagas da Libertadores e da Sul-Americana com repasse por duplicidade ou inelegibilidade.
