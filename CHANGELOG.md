@@ -1,3 +1,11 @@
+## [0.158.3] — Etapa 73: base de integração CONMEBOL
+
+- Snapshots históricos e atuais passam a preservar as saídas de vagas nacionais dos motores de competição.
+- Criada consolidação por associação das vagas nacionais registradas por ligas e copas, mantendo a origem e sem preencher vagas ausentes artificialmente.
+- Ampliados os testes de distribuição continental, fases de entrada da Sul-Americana e consolidação dos snapshots.
+- Versão do aplicativo e cache offline sincronizados para v271.
+- A integração dos participantes e os motores das competições continentais seguem em desenvolvimento; esta versão ainda não representa a etapa concluída.
+
 ## [0.158.2] — Etapa 72: escudos da Liga FUTVE
 
 - Adicionados 13 escudos vetoriais locais dos participantes venezuelanos, preservando transparência e proporções originais.
