@@ -122,7 +122,7 @@ export function createPeruLeagueEngine({ seasonYear = 2027, teams = [], savedRes
       const phase1 = addTie("fase-1", "playoff-fase-1", [fourth, third], "semifinal");
       const phase1Winner = aggregateWinner(phase1.firstLeg, phase1.secondLeg, recorded);
       if (phase1Winner) {
-        const finalTie = addFinal(phase1Winner, secondPlace, "playoff-fase-2");
+        const finalTie = addTie("final", "playoff-fase-2", [phase1Winner, secondPlace], "final");
         const winner = aggregateWinner(finalTie.firstLeg, finalTie.secondLeg, recorded);
         info.champion = aWinner;
         info.runnerUp = winner ?? null;
@@ -171,10 +171,13 @@ export function createPeruLeagueEngine({ seasonYear = 2027, teams = [], savedRes
         if (winner) {
           const finalTie = addFinal(direct[0], winner);
           info.champion = aggregateWinner(finalTie.firstLeg, finalTie.secondLeg, recorded);
+          info.finalLoser = tieLoser(finalTie.firstLeg, finalTie.secondLeg, info.champion);
+          info.semifinalLoser = tieLoser(semifinal.firstLeg, semifinal.secondLeg, winner);
         }
       } else if (direct?.[0] && direct?.[1]) {
         const finalTie = addFinal(direct[0], direct[1]);
         info.champion = aggregateWinner(finalTie.firstLeg, finalTie.secondLeg, recorded);
+        info.finalLoser = tieLoser(finalTie.firstLeg, finalTie.secondLeg, info.champion);
       }
       info.directFinalists = direct ?? [];
     }
