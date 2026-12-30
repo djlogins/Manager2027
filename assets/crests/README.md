@@ -483,3 +483,12 @@ Esses 22 endereços externos dependem de conexão com a internet e não ficam ga
 | Teresina | teresina | Wikimedia Commons — Escudo do Teresina.png |
 | RPE Parintins | rpe-parintins | Wikimedia Commons — RPE Parintins FC.svg |
 | Itapipoca | itapipoca | Escudos FC — itapipoca_ce.gif |
+
+## Copa Argentina 2027 — 34 clubes adicionais
+
+Os 34 participantes acrescentados ao catálogo para a Copa Argentina receberam vínculo de escudo:
+- 26 arquivos SVG locais em `assets/crests/argentina/`, provenientes do repositório JoseArroyave/football-logos (licença MIT).
+- Oito imagens externas: Ferrocarril Midland, Ciudad de Bolívar, San Martín de Formosa, Gimnasia y Esgrima de Chivilcoy, Sol de América de Formosa, Defensores de Belgrano de Villa Ramallo, Cipolletti e Olimpo.
+- Fontes consultadas para os escudos externos: Wikimedia Commons, Interior Futbolero e TheSportsDB. Os arquivos externos exigem conexão com a internet.
+- A referência de cada clube foi conferida para evitar confusão entre homônimos, especialmente Gimnasia, San Martín, Defensores e clubes de nome semelhante.
+
