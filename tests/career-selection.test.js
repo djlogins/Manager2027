@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { copaDoBrasil2027Participants } from "../js/data/copa-do-brasil-2027.js";
+import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 
 test("Brasil oferece somente competições cadastradas e jogáveis", () => {
   const options = getPlayableCompetitionsForCountry("brazil");
@@ -28,6 +29,9 @@ test("Copa do Brasil aparece na carreira com seus 128 clubes participantes", () 
 
 test("Argentina libera a Liga Profesional e países sem competição implementada continuam bloqueados", () => {
   assert.deepEqual(getPlayableCompetitionsForCountry("argentina").map(item => item.id), ["liga-profesional-argentina-2027"]);
+  const argentinaCompetitions = getCompetitionsForCountry("argentina");
+  assert.ok(argentinaCompetitions.some(item => item.id === "copa-argentina-2027" && item.status === "available"));
+  assert.equal(argentinaCompetitions.find(item => item.id === "copa-argentina-2027").careerSelectable, false);
   assert.deepEqual(getPlayableCompetitionsForCountry("germany"), []);
 });
 

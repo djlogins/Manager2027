@@ -491,6 +491,19 @@ export const competitions = Object.freeze([
     calendarPolicy: "Datas-base das 30 rodadas e os 15 clássicos/emparelhamentos seguem o fixture divulgado pela AFA em 22/12/2026. Os confrontos gerais gerados pelo Manager2027 ainda não substituem a tabela oficial completa.",
     officialSource: "AFA — Sorteo de la Liga Profesional 2027, 22/12/2026."
   }
+  ,
+  {
+    id: "copa-argentina-2027", name: "Copa Argentina", shortName: "Copa Argentina",
+    season: 2027, country: "Argentina", federation: "AFA", tier: "Copa nacional",
+    status: "available", participantCount: 64, startDate: "2027-01-20", endDate: "2027-12-05",
+    format: {
+      participants: "30 clubes da Primera División 2026, 15 da Primera Nacional, cinco da Primera B Metropolitana, quatro da Primera C e dez do Federal A.",
+      knockout: "32 avos, 16 avos, oitavas, quartas, semifinais e final; jogo único, campo neutro e pênaltis em caso de empate."
+    },
+    rulesStatus: "official-2027-participants-and-round-of-64-draw-confirmed; dates-and-venues-pending-official-schedule",
+    calendarPolicy: "Confrontos de 32 avos conforme sorteio de 22/12/2026. Início previsto para 20/01/2027; datas das partidas e fases seguintes geradas pelo Manager2027 até divulgação oficial.",
+    officialSource: "AFA — Boletín Especial 6812; sorteio oficial dos 32 avos em 22/12/2026."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
