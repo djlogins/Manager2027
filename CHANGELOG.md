@@ -1,3 +1,9 @@
+## [0.158.13] — Etapa 73: vagas continentais do Uruguai
+- A Liga Uruguaia e a Copa AUF Uruguay passam a ser consolidadas em conjunto: três vagas da tabela anual e a vaga do campeão da copa.
+- Quando o campeão da copa já está entre os três primeiros, a vaga é repassada pela tabela anual; a Sul-Americana recebe os quatro melhores elegíveis restantes.
+- Snapshots atuais e históricos preservam os dados de progresso dos dois torneios; teste de duplicidade e repasse incluído.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.12] — Etapa 73: reconstrução de snapshots continentais históricos
 - A simulação histórica agora reconstrói snapshots completos de Argentina, Colômbia e Paraguai quando saves antigos ainda não guardam os dados de progresso necessários à consolidação das vagas.
 - Evita que uma classificação final previamente arquivada impeça a recuperação dos campeões e das tabelas usadas nos repasses continentais.
