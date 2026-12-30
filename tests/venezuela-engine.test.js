@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { getCompetitionById } from "../js/data/competitions.js";
 import { getPlayableCompetitionsForCountry } from "../js/core/career-selection.js";
-import { createVenezuelaLeagueEngine } from "../js/core/venezuela-engine.js";
+import { createVenezuelaLeagueEngine, getVenezuelaContinentalPlaces } from "../js/core/venezuela-engine.js";
 
 const id = "venezuela-liga-futve-2027";
 
@@ -51,4 +51,31 @@ test("o motor não exige pênaltis em empate na ida e exige na volta", () => {
   const secondLeg = engine.getAvailableMatches().find(m => m.phase === "cuartos" && m.roundName.endsWith("(volta)") && m.id.includes(firstLeg.id.split("-ida")[0]));
   assert.ok(secondLeg);
   assert.equal(engine.recordMatchResult(secondLeg.id,{homeGoals:0,awayGoals:0}).reason,"draw-requires-penalties");
+});
+
+
+test("Venezuela repassa vagas dos vice-campeões curtos já classificados à Libertadores", () => {
+  const teams = Array.from({ length: 14 }, (_, index) => ({ id: "ven-" + (index + 1) }));
+  const ranking = teams.map(team => ({ clubId: team.id }));
+  const result = getVenezuelaContinentalPlaces({
+    competitionComplete: true, champion: "ven-1", runnerUp: "ven-2",
+    annualStandings: ranking,
+    phases: [{ id: "apertura", runnerUp: "ven-3" }, { id: "clausura", runnerUp: "ven-4" }]
+  }, teams);
+  assert.equal(result.status, "completed");
+  assert.deepEqual(result.places.copaLibertadores2028.clubs, ["ven-1", "ven-2", "ven-3", "ven-4"]);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ven-5", "ven-6", "ven-7", "ven-8"]);
+});
+
+test("Venezuela não entrega vaga continental ao último colocado rebaixado", () => {
+  const teams = Array.from({ length: 14 }, (_, index) => ({ id: "ven-" + (index + 1) }));
+  const ranking = teams.map(team => ({ clubId: team.id }));
+  const result = getVenezuelaContinentalPlaces({
+    competitionComplete: true, champion: "ven-1", runnerUp: "ven-2",
+    annualStandings: ranking,
+    phases: [{ id: "apertura", runnerUp: "ven-14" }, { id: "clausura", runnerUp: "ven-3" }]
+  }, teams);
+  assert.equal(result.status, "completed");
+  assert.equal(result.places.copaSulAmericana2028.clubs.includes("ven-14"), false);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ven-3", "ven-4", "ven-5", "ven-6"]);
 });
