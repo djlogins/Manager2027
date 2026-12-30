@@ -160,13 +160,19 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       const complete2=winners2.length===8&&winners2.every(Boolean);
       addPhase("fase-2","Fase 2",fixtures2,complete2,"Oito confrontos em ida e volta; os vencedores avançam à Fase 3.");
       if(!complete2) return finish();
-      const phase3Teams=winners2.map(item=>item.winner);
-      const sorted=[...phase3Teams].sort((a,b)=>
-        (CONMEBOL_RANKING_2027[a] ?? Number.MAX_SAFE_INTEGER) -
-        (CONMEBOL_RANKING_2027[b] ?? Number.MAX_SAFE_INTEGER) || String(a).localeCompare(String(b))
+      // A ordem C1 a C8 segue a ordem dos oito cruzamentos da Fase 2.
+      // A Fase 3 cruza C1-C8, C2-C7, C3-C6 e C4-C5, como no Manual 2027.
+      const phase2Winners=winners2.map(item=>item.winner);
+      const bracketPairs=[
+        [phase2Winners[0],phase2Winners[7]],
+        [phase2Winners[1],phase2Winners[6]],
+        [phase2Winners[2],phase2Winners[5]],
+        [phase2Winners[3],phase2Winners[4]]
+      ].map(([a,b]) =>
+        (CONMEBOL_RANKING_2027[a] ?? Number.MAX_SAFE_INTEGER) >
+        (CONMEBOL_RANKING_2027[b] ?? Number.MAX_SAFE_INTEGER) ? [a,b] : [b,a]
       );
-      const pairs=Array.from({length:4},(_,i)=>[sorted[i],sorted[7-i]]);
-      const fixtures3=pairs.flatMap((pair,index)=>makeTwoLegTie(`${LIB}-2027-F3-${index+1}`,LIB,"fase-3",pair[0],pair[1],["2027-03-09","2027-03-16"],names,2027,{round:3,dateSource:"conmebol-official-calendar-window"}));
+      const fixtures3=bracketPairs.flatMap((pair,index)=>makeTwoLegTie(`${LIB}-2027-F3-${index+1}`,LIB,"fase-3",pair[0],pair[1],["2027-03-09","2027-03-16"],names,2027,{round:3,dateSource:"conmebol-official-calendar-window"}));
       generated.set("fase-3",fixtures3);
       const winners3=resolveTies(fixtures3,results);
       const complete3=winners3.length===4&&winners3.every(Boolean);
