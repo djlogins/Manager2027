@@ -108,8 +108,8 @@ function orientPair(pair,rankByClub,legs) {
     : [...pair].sort((a,b)=>rank(b)-rank(a));
 }
 function drawLibertadoresRoundOf16(groups,seed) {
-  const leaders=rankConmebolGroupPlacements({groups,position:1,seed:seed+"-winners",rankOffset:0});
-  const runners=rankConmebolGroupPlacements({groups,position:2,seed:seed+"-runners",rankOffset:8});
+  const leaders=rankConmebolGroupPlacements({groups,position:1,seed,rankOffset:0});
+  const runners=rankConmebolGroupPlacements({groups,position:2,seed,rankOffset:8});
   const orderedRunners=[...runners].sort((a,b)=>stableHash(seed+a.clubId)-stableHash(seed+b.clubId));
   const orderedLeaders=[...leaders].sort((a,b)=>stableHash(seed+"-leader-"+a.clubId)-stableHash(seed+"-leader-"+b.clubId));
   const pairs=[];
@@ -128,7 +128,7 @@ function drawLibertadoresRoundOf16(groups,seed) {
   return {pairs,rankByClub:performanceMap(leaders,runners)};
 }
 function drawSudamericanaRoundOf16(groups,playoffWinners,rankByClub,seed) {
-  const leaders=rankConmebolGroupPlacements({groups,position:1,seed:seed+"-winners",rankOffset:0});
+  const leaders=rankConmebolGroupPlacements({groups,position:1,seed,rankOffset:0});
   const orderedWinners=[...playoffWinners].sort((a,b)=>
     stableHash(seed+"-playoff-"+a.winner)-stableHash(seed+"-playoff-"+b.winner));
   const orderedLeaders=[...leaders].sort((a,b)=>
@@ -252,9 +252,9 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
     if(!groupComplete) return finish();
 
     if(isLib) {
-      const leaders=rankConmebolGroupPlacements({groups:groupTables,position:1,rankOffset:0});
-      const runners=rankConmebolGroupPlacements({groups:groupTables,position:2,rankOffset:8});
-      const thirds=rankConmebolGroupPlacements({groups:groupTables,position:3,rankOffset:16});
+      const leaders=rankConmebolGroupPlacements({groups:groupTables,position:1,seed:LIB+"-2027",rankOffset:0});
+      const runners=rankConmebolGroupPlacements({groups:groupTables,position:2,seed:SUD+"-2027",rankOffset:8});
+      const thirds=rankConmebolGroupPlacements({groups:groupTables,position:3,seed:LIB+"-2027",rankOffset:16});
       libThirds=thirds.map(item=>item.clubId);
       const draw=drawLibertadoresRoundOf16(groupTables,LIB+"-2027");
       performanceRankByClub=draw.rankByClub;
