@@ -220,3 +220,14 @@ test("Série D 2027 tem 96 participantes únicos e escudos locais apenas quando 
     }
   }
 });
+
+
+test("17 clubes brasileiros adicionais têm escudos locais válidos e disponíveis offline", async () => {
+  const ids = ["real-brasilia","passo-fundo","monsoon","monte-roraima","sao-raimundo-rr","galvez","adesg","atletico-acreano","real-noroeste","rio-branco-es","vitoria-es","icasa","villa-nova","atletico-gloriense","lagarto","uniao-sao-joao","cse"];
+  for (const id of ids) {
+    const club = getClubById(id);
+    assert.equal(club?.crest, "assets/crests/" + id + ".svg", "Escudo não vinculado: " + id);
+    const svg = await readFile(join(crestRoot, id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + id);
+  }
+});
