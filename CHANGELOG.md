@@ -1,3 +1,8 @@
+## [0.151.1] — Correção do escudo do Palestino
+
+- Corrige a imagem do escudo do Palestino usando o arquivo direto verificado no Wikimedia Commons.
+- Atualiza versão para 0.151.1 e cache offline para v248, garantindo atualização do arquivo de clubes na prévia.
+
 ## [0.151.0] — Etapa 66: Liga de Primera Chile 2027
 
 - Adiciona os 16 clubes confirmados da primeira divisão chilena de 2027, com escudos vinculados ao catálogo EscudosFC.
