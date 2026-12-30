@@ -212,7 +212,7 @@ test("rotas CONMEBOL usam somente a primeira divisão e preservam as competiçõ
     ecuador: ["liga-pro-ecuador-2027"],
     paraguay: ["paraguay-primera-2027"],
     peru: ["peru-liga-1-2027"],
-    uruguay: ["uruguay-primera"],
+    uruguay: ["uruguay-primera-2027"],
     venezuela: ["venezuela-liga-futve"]
   };
   for (const [countryId, ids] of Object.entries(expected)) {
