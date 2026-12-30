@@ -625,7 +625,21 @@ export const clubs = Object.freeze([
   { id: "nacional-florida", name: "Nacional de Florida", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] },
   { id: "libertad-san-carlos", name: "Libertad de San Carlos", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] },
   { id: "atletico-san-carlos", name: "Club Atlético San Carlos", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] }
-]);
+  { id: "academia-puerto-cabello", name: "Academia Puerto Cabello", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "barquisimeto-sc", name: "Barquisimeto SC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "carabobo", name: "Carabobo", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "caracas", name: "Caracas FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "deportivo-la-guaira", name: "Deportivo La Guaira", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "deportivo-tachira", name: "Deportivo Táchira", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "estudiantes-merida", name: "Estudiantes de Mérida", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "metropolitanos", name: "Metropolitanos FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "monagas", name: "Monagas SC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "portuguesa-ven", name: "Portuguesa FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "rayo-zuliano", name: "Rayo Zuliano", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "trujillanos", name: "Trujillanos FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "ucv-venezuela", name: "Universidad Central (UCV)", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
+  { id: "zamora", name: "Zamora FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] }
+]); 
 
 export function getClubsForCompetition(competitionId) {
   return clubs.filter(club => club.competitionIds.includes(competitionId));
