@@ -247,3 +247,13 @@ test("107 clubes adicionais usam fontes externas de escudos identificadas", () =
     assert.match(club?.crestSource ?? "", /^https:\/\//, "Fonte externa ausente: " + id);
   }
 });
+
+test("clubes paraguaios da primeira divisão e escudos adicionais usam fontes externas",()=>{
+ const paraguayLeague=getClubsForCompetition("paraguay-primera-2027");
+ assert.equal(paraguayLeague.length,12);
+ assert.ok(paraguayLeague.every(club=>/^https:\\/\\//.test(club.crestSource??"")), "todos os 12 clubes da liga precisam de escudo");
+ for(const id of ["rubi-nu","san-lorenzo-paraguay","atletico-tembetary","presidente-hayes"]){
+  const club=getClubById(id);
+  assert.ok(club && /^https:\\/\\//.test(club.crestSource??""), id+" precisa de escudo");
+ }
+});
