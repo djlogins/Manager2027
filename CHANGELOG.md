@@ -1,3 +1,47 @@
+## [0.155.6] — Classificação continental paraguaia
+
+- Calcula os dois campeões em fase de grupos; em caso de bicampeão, melhor não campeão também vai aos grupos.
+- Reserva fase 2 ao melhor não campeão restante e integra a vaga Paraguay 4 da Copa Paraguay.
+- Se campeão da Copa já estiver classificado, repassa a vaga ao vice ou terceiro elegível da Primera División; se nenhum puder usar, a tabela acumulada preenche.
+- Calcula quatro vagas da Sul-Americana depois da alocação final da Libertadores.
+- Atualiza versão para 0.155.6 e cache offline para v260.
+
+## [0.155.5] — Correção de progressão da Copa Paraguay
+
+- Corrige a atualização dos classificados entre as fases para permitir completar o chaveamento sem erro de execução.
+- Atualiza versão para 0.155.5 e cache offline para v259.
+
+## [0.155.4] — Ampliação dos escudos paraguaios
+
+- Acrescenta escudos de fontes diretas para 50 dos 74 participantes da Copa Paraguay; os 24 restantes permanecem sem escudo porque não foi possível confirmar um arquivo confiável, evitando imagens inventadas ou de clubes homônimos.
+- Atualiza versão para 0.155.4 e cache offline para v258.
+
+## [0.155.3] — Ajuste do regulamento APF e calendário da Copa Paraguay
+
+- Alinha a Fase 1 ao regulamento oficial APF 2026: UFI em 7 chaves diretas e um triangular; Primera B + Primera C em 13 chaves diretas e um triangular.
+- Mantém 24 classificados para a Fase 2 e as 78 partidas oficiais, incluindo o terceiro lugar.
+- Organiza as datas geradas em janelas sucessivas para evitar sobreposição entre fases.
+
+## [0.155.2] — Ajustes finais da Etapa 69: futebol paraguaio 2027
+
+- Corrige a primeira fase da Copa Paraguay com classificatórias separadas para UFI, Primera B e Primera C, conforme a estrutura APF de referência.
+- Completa as fases até a final e a disputa do terceiro lugar, totalizando 78 partidas.
+- Aplica os critérios de desempate do Regulamento Geral APF 2026 e sorteio simulado quando necessário.
+- Atualiza os 12 clubes da primeira divisão de 2027, preservando a base de 74 participantes da Copa de 2026.
+- Adiciona escudos com fontes verificáveis aos 12 clubes da liga e a clubes adicionais da Copa.
+- Atualiza versão para 0.155.2 e cache offline para v256.
+
+- Corrige a chave da Copa Paraguay para gerar somente a rodada ativa em cada fase, totalizando 78 partidas, incluindo a disputa do terceiro lugar.
+- Ajusta os 12 clubes da liga à composição da primeira divisão de 2027 e preserva os 74 participantes da Copa com base em 2026.
+- Corrige referências de catálogo e testes após a inclusão dos 74 clubes paraguaios.
+- Atualiza versão para 0.155.1 e cache offline para v255.
+
+- Adiciona Copa de Primera com Apertura e Clausura, 12 clubes e classificação acumulada.
+- Cadastra os 74 participantes da edição oficial de 2026 como base da Copa Paraguay 2027; divisões inferiores não são ligas jogáveis.
+- Inclui a vaga continental da Copa Paraguay para a fase 1 da Libertadores 2028.
+- Registra que datas detalhadas e chaveamento integral ainda exigem conferência e testes adicionais.
+- Atualiza versão e cache offline para v254.
+
 ## [0.154.2] — Etapa 68: Futebol equatoriano 2027
 
 - Adiciona a LigaPro Serie A com 16 clubes, duas etapas, playoffs e quadrangular de permanência.

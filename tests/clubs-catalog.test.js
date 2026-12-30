@@ -12,7 +12,7 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 480);
+  assert.equal(clubs.length, 554);
   assert.equal(getClubsForCompetition("division-profesional-bolivia-2027").length, 16);
   assert.equal(getClubsForCompetition("chile-primera-2027").length, 16);
   assert.equal(getClubsForCompetition("copa-division-profesional-bolivia-2027").length, 16);
@@ -246,4 +246,17 @@ test("107 clubes adicionais usam fontes externas de escudos identificadas", () =
     const club = getClubById(id);
     assert.match(club?.crestSource ?? "", /^https:\/\//, "Fonte externa ausente: " + id);
   }
+});
+
+test("clubes paraguaios da primeira divisão e escudos adicionais usam fontes externas",()=>{
+ const paraguayLeague=getClubsForCompetition("paraguay-primera-2027");
+ assert.equal(paraguayLeague.length,12);
+ assert.ok(paraguayLeague.every(club=>(club.crestSource??"").startsWith("https://")), "todos os 12 clubes da liga precisam de escudo");
+ const copaClubs=getClubsForCompetition("copa-paraguay-2027");
+ assert.equal(copaClubs.length,74);
+ assert.equal(copaClubs.filter(club=>(club.crestSource??"").startsWith("https://")).length,50);
+ for(const id of ["rubi-nu","san-lorenzo-paraguay","atletico-tembetary","presidente-hayes","sol-de-america","deportivo-capiata","encarnacion-fc","fernando-de-la-mora","sportivo-carapegua","3-de-noviembre","1-de-marzo-fdm","tacuary","resistencia-paraguay","independiente-cg","sportivo-iteno","12-de-junio","12-de-octubre-itaugua","12-de-octubre-sd","24-de-setiembre","29-de-setiembre","atletico-colegiales","fulgencio-yegros","river-plate-paraguay","guairena","paraguari-ac","martin-ledesma","sport-colombia","general-caballero-cg","general-caballero-zc","general-diaz","pilcomayo-fc","sport-colonial","capitan-figari","atlantida-sc","valois-rivarola","oriental-fc","atletico-juventud","atletico-campo-florido"]){
+  const club=getClubById(id);
+  assert.ok(club && (club.crestSource??"").startsWith("https://"), id+" precisa de escudo");
+ }
 });
