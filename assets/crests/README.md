@@ -365,3 +365,19 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 | Central-PE | central-pe.svg | JoseArroyave/football-logos — Central_Sport_Club.svg |
 | Laguna | laguna.svg | JoseArroyave/football-logos — Clube_Laguna_SAF.svg |
 | Gazin Porto Velho | gazin-porto-velho.svg | JoseArroyave/football-logos — Porto_Velho_Esporte_Clube.svg |
+
+
+## Escudos externos verificados — complemento da Etapa 63
+
+Estes oito clubes passaram a exibir escudos a partir de fontes externas identificadas. Como são endereços de terceiros, dependem de conexão com a internet e não ficam garantidos no cache offline:
+
+| Clube | Fonte |
+|---|---|
+| Feira Forte Club | Wikimedia Commons — Feira Forte Club.svg |
+| SSA FC | Wikimedia Commons — SSAFC.png |
+| Goianésia | Wikimedia Commons — Escudo Goianésia EC.png |
+| Rio Branco-AC | Site oficial do Rio Branco-AC — Logo_Rio_Branco.svg |
+| Rio Branco VN | Wikimedia Commons — Rio Branco-VN.png |
+| Murici | Wikimedia Commons — Murici SC.png |
+| Horizonte | Wikimedia Commons — Horizonte Futebol Clube.png |
+| Estrela do Norte | Wikimedia Commons — Escudo Estrela do Norte FC 2021.png |
