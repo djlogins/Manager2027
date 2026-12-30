@@ -125,6 +125,48 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
       getCoverage: () => "30 rodadas em turno e returno; datas geradas pelo Manager2027 até a publicação da tabela detalhada da FBF."
     });
   }
+  if (competitionId === "chile-primera-2027") {
+    const teams = getClubsForCompetition(competitionId);
+    const competition = getCompetitionById(competitionId);
+    const roundIntervals = Array.from({ length: 29 }, (_, index) => index < 19 ? 11 : 10);
+    const league = createNationalLeagueEngine({
+      competitionId, seasonYear, teams,
+      startDate: seasonYear + "-01-30",
+      calendar: seasonYear === 2027 ? { roundIntervals } : {},
+      savedResults, relegationPlaces: 2
+    });
+    const getFixtures = () => league.getFixtures().map(match => ({
+      ...match, competitionId,
+      homeName: teams.find(team => team.id === match.home)?.name ?? match.home,
+      awayName: teams.find(team => team.id === match.away)?.name ?? match.away
+    }));
+    const getProgress = () => {
+      const progress = league.getProgress();
+      return { ...progress, phases: [{ id: "league", name: "Liga de Primera — pontos corridos", state: progress.competitionComplete ? "completed" : progress.matchesPlayed ? "in-progress" : "scheduled", matches: [], champion: progress.champion, note: progress.competitionComplete ? "30 rodadas concluídas; campeão e dois rebaixados definidos." : "16 clubes em turno e returno. Consulte o Calendário para acompanhar as 30 rodadas." }] };
+    };
+    return Object.freeze({
+      getFixtures, getAvailableMatches: getFixtures,
+      recordMatchResult: league.recordMatchResult,
+      getResults: league.getResults, getProgress,
+      getGroups: () => [{ id: "geral", name: "Classificação geral", clubIds: teams.map(team => team.id) }],
+      getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers, getStatistics: league.getStatistics,
+      getRules: () => competition?.format ?? {},
+      getNationalPlaces: () => {
+        const progress = league.getProgress();
+        const ranking = progress.finalRanking ?? [];
+        return {
+          status: progress.competitionComplete ? "completed-with-copa-chile-playoff-pending" : "awaiting-completion",
+          places: {
+            copaLibertadores2028: { clubs: progress.competitionComplete ? ranking.slice(0, 2) : [], required: 2, status: progress.competitionComplete ? "qualified" : "pending", source: "1º e 2º colocados da Liga de Primera 2027." },
+            chile4Playoff2028: { clubs: progress.competitionComplete ? ranking.slice(2, 3) : [], required: 1, status: progress.competitionComplete ? "awaiting-copa-chile-champion" : "pending", source: "3º colocado disputa o Chile 4 com o campeão da Copa Chile 2027." },
+            copaSulAmericana2028: { clubs: progress.competitionComplete ? ranking.slice(3, 6) : [], required: 3, status: progress.competitionComplete ? "qualified-pending-chile4-redistribution" : "pending", source: "4º ao 6º colocados; o perdedor do confronto Chile 4 também recebe vaga." }
+          }
+        };
+      },
+      getCoverage: () => "30 rodadas e 240 partidas. Participantes e formato confirmados; datas distribuídas pelo Manager2027 entre 30/01 e 05/12/2027, até a publicação da tabela detalhada da ANFP."
+    });
+  }
   if (competitionId === "liga-profesional-argentina-2027") {
     const teams = getClubsForCompetition(competitionId);
     const league = createArgentineSeasonEngine({ seasonYear, teams, savedResults });
