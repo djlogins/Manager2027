@@ -1,3 +1,11 @@
+## [0.154.2] — Etapa 68: Futebol equatoriano 2027
+
+- Adiciona a LigaPro Serie A com 16 clubes, duas etapas, playoffs e quadrangular de permanência.
+- Inclui a Copa Ecuador com participantes de várias divisões e a Copa Intermedia com os 16 clubes da Serie A.
+- Cadastra 50 clubes equatorianos e amplia a cobertura de escudos externos; um escudo permanece pendente de fonte estável.
+- Atualiza a versão para 0.154.2 e o cache offline para v253; saves existentes preservados.
+- Ajusta testes de catálogo e referências continentais para os novos dados.
+
 ## [0.153.1] — Correção dos escudos colombianos
 
 - Adiciona os escudos externos dos 36 clubes da Liga e da Copa BetPlay.
