@@ -42,6 +42,7 @@ import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
 import { createCopaVerdeSeasonEngine } from "./copa-verde-engine.js";
 import { createCopaDoBrasilSeasonEngine } from "./copa-do-brasil-engine.js";
 import { createSupercopaSeasonEngine } from "./supercopa-do-brasil-engine.js";
+import { createCopaArgentinaSeasonEngine } from "./copa-argentina-engine.js";
 import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
 function emptyRow(club) {
@@ -73,6 +74,18 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027, participants = null } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "copa-argentina-2027") {
+    const teams = getClubsForCompetition(competitionId);
+    const cup = createCopaArgentinaSeasonEngine({ seasonYear, teams, savedResults });
+    return Object.freeze({
+      getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
+      getProgress: cup.getProgress, getGroups: cup.getGroups,
+      getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics, getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
+    });
+  }
   if (competitionId === "liga-profesional-argentina-2027") {
     const teams = getClubsForCompetition(competitionId);
     const league = createArgentineSeasonEngine({ seasonYear, teams, savedResults });
