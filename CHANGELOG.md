@@ -1,3 +1,8 @@
+## [0.158.12] — Etapa 73: reconstrução de snapshots continentais históricos
+- A simulação histórica agora reconstrói snapshots completos de Argentina, Colômbia e Paraguai quando saves antigos ainda não guardam os dados de progresso necessários à consolidação das vagas.
+- Evita que uma classificação final previamente arquivada impeça a recuperação dos campeões e das tabelas usadas nos repasses continentais.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.11] — Etapa 73: snapshots históricos argentinos
 - Snapshots de temporadas anteriores preservam os dados da Liga Profesional e da Copa Argentina para consolidar as vagas sem perder a fila de repasse.
 - Versão, testes e cache offline sincronizados.
