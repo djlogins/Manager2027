@@ -624,7 +624,7 @@ export const clubs = Object.freeze([
   { id: "racing-durazno", name: "Racing de Durazno", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] },
   { id: "nacional-florida", name: "Nacional de Florida", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] },
   { id: "libertad-san-carlos", name: "Libertad de San Carlos", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] },
-  { id: "atletico-san-carlos", name: "Club Atlético San Carlos", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] }
+  { id: "atletico-san-carlos", name: "Club Atlético San Carlos", country: "Uruguai", countryId: "uruguay", competitionIds: ["copa-auf-uruguay-2027"] },
   { id: "academia-puerto-cabello", name: "Academia Puerto Cabello", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
   { id: "barquisimeto-sc", name: "Barquisimeto SC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
   { id: "carabobo", name: "Carabobo", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"] },
