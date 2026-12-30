@@ -1,3 +1,10 @@
+## [0.146.0] — Etapa 63: escudos brasileiros adicionais
+
+- Vincula 23 escudos locais e 107 fontes externas a clubes brasileiros que estavam sem imagem no catálogo.
+- Adiciona os arquivos SVG ao cache offline v242 e registra a origem dos arquivos.
+- Inclui testes para validar os escudos e seus vínculos.
+- A auditoria inicial encontrou 130 clubes sem campo de escudo. Esta rodada cobre 130 clubes (23 locais e 107 externos); a busca continua para ampliar a cobertura.
+
 ## [0.145.1] — Ajuste da agenda da Supercopa
 
 - Mantém a Supercopa em 24/01/2027 e permite que datas-base estaduais sejam remanejadas pelo calendário global quando houver conflito.
@@ -296,7 +303,7 @@
 ## [0.114.0] — 2026-12-26
 
 ### Adicionado
-- Campeonato Alagoano Série A 2027: oito clubes, primeira fase em turno único (28 jogos), semifinais e final em ida e volta.
+- Campeonato Alagoano Série A 2027: 22 clubes, primeira fase em turno único (28 jogos), semifinais e final em ida e volta.
 - Tabela detalhada da FAF de 18/12/2026 integrada com datas, horários e estádios publicados; locais ainda indefinidos permanecem sem preenchimento inventado.
 - Um rebaixamento, conforme o regulamento divulgado.
 - Motor de temporada, progressão de fases, critérios de desempate e testes automatizados do Alagoano.

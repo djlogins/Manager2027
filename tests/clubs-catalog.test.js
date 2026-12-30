@@ -220,3 +220,23 @@ test("Série D 2027 tem 96 participantes únicos e escudos locais apenas quando 
     }
   }
 });
+
+
+test("23 clubes brasileiros adicionais têm escudos locais válidos e disponíveis offline", async () => {
+  const ids = ["real-brasilia","passo-fundo","monsoon","monte-roraima","sao-raimundo-rr","galvez","adesg","atletico-acreano","real-noroeste","rio-branco-es","vitoria-es","icasa","villa-nova","atletico-gloriense","lagarto","uniao-sao-joao","cse","independencia-ac","operario-vg","araguaina-to","central-pe","laguna","gazin-porto-velho"];
+  for (const id of ids) {
+    const club = getClubById(id);
+    assert.equal(club?.crest, "assets/crests/" + id + ".svg", "Escudo não vinculado: " + id);
+    const svg = await readFile(join(crestRoot, id + ".svg"), "utf8");
+    assert.match(svg, /<svg/i, "SVG inválido: " + id);
+  }
+});
+
+
+test("107 clubes adicionais usam fontes externas de escudos identificadas", () => {
+  const sources = ["feira-forte","ssa","goianesia","rio-branco-ac","rio-branco-vn","murici","horizonte","estrela-do-norte","bare","santa-cruz-rn","izabelense","atletico-pi","flamengo-pi","potiguar","corumbaense","barcelona-ro","sport-genus","rondoniense","ji-parana","rolim-de-moura","vilhena","fluminense-de-feira","lago-verde","luminense","cacerense","chapada-mt","nova-mutum","sinop-mt","sport-sinop","uniao-mt","bataguassu","comercial-ms","dourados-ms","naviraiense","pantanal-ms","oeirense","river-pi","alecrim","palmeira","qfc","atletico-roraima","real-rr","nautico-rr","batalhao-to","bela-vista-to","capital-to","guarai-to","gurupi","paranoa-df","samambaia-df","sobradinho","taguatinga-df","placido-de-castro","santa-cruz-ac","desportiva-ferroviaria","forte-es","linhares-fc","porto-vitoria","serra-es","vilavelhense","castanhal","sao-raimundo-pa","urumajo","amazonia-independente","cameta","capitao-poco","santa-rosa-pa","rio-verde","galicia","fast-clube","itacoatiara","princesa-solimoes","coruripe","cruzeiro-al","penedense","sporting-al","camboriu","concordia-sc","hercilio-luz","maranguape","atletico-pb","cruzeiro-pb","esporte-de-patos","nacional-de-patos","atletico-santa-rita","decisao","ibis","petrolina","vitoria-pe","maruinense","falcon","frei-paulistano","guarany-se","desportiva-aracaju","gramadense","democrata-sl","minas-do-sul","parana-clube","paranavai","america-propria","canaa-df","araioses","cra-ms","misto-ms","teresina","rpe-parintins","itapipoca"];;;;;
+  for (const id of sources) {
+    const club = getClubById(id);
+    assert.match(club?.crestSource ?? "", /^https:\/\//, "Fonte externa ausente: " + id);
+  }
+});

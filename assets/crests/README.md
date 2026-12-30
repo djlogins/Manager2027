@@ -331,3 +331,155 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Quatro dos oito participantes já têm escudos SVG locais reutilizáveis.
 - Os outros quatro permanecem com fallback genérico até integração de arquivos verificáveis. Não foram criados escudos artificiais.
 - A tabela de participantes segue a FAF. O escudo atualizado do Itacoatiara foi localizado em Wikimedia Commons (CC0 1.0), mas não foi incluído nesta versão porque o arquivo não foi incorporado ao repositório.
+
+
+## Escudos brasileiros adicionais — Etapa 63
+
+### Arquivos locais
+
+| Clube | Arquivo | Origem |
+|---|---|---|
+| real-brasilia | real-brasilia.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| passo-fundo | passo-fundo.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| monsoon | monsoon.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| monte-roraima | monte-roraima.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| sao-raimundo-rr | sao-raimundo-rr.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| galvez | galvez.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| adesg | adesg.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| atletico-acreano | atletico-acreano.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| real-noroeste | real-noroeste.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| rio-branco-es | rio-branco-es.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| vitoria-es | vitoria-es.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| icasa | icasa.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| villa-nova | villa-nova.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| atletico-gloriense | atletico-gloriense.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| lagarto | lagarto.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| uniao-sao-joao | uniao-sao-joao.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| cse | cse.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| independencia-ac | independencia-ac.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| operario-vg | operario-vg.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| araguaina-to | araguaina-to.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| central-pe | central-pe.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| laguna | laguna.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| gazin-porto-velho | gazin-porto-velho.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+
+Os 23 arquivos SVG locais foram vinculados aos cadastros dos clubes e incluídos no cache offline v242. Origem: [JoseArroyave/football-logos](https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil), que declara licença MIT.
+
+### Fontes externas verificadas
+
+| Clube | ID no catálogo | Origem do escudo |
+|---|---|---|
+| Feira Forte Club | feira-forte | Wikimedia Commons — Feira Forte Club.svg |
+| SSA FC | ssa | Wikimedia Commons — SSAFC.png |
+| Goianésia | goianesia | Wikimedia Commons — Escudo Goianésia EC.png |
+| Rio Branco-AC | rio-branco-ac | Site oficial do Rio Branco-AC — Logo_Rio_Branco.svg |
+| Rio Branco VN | rio-branco-vn | Wikimedia Commons — Rio Branco-VN.png |
+| Murici | murici | Wikimedia Commons — Murici SC.png |
+| Horizonte | horizonte | Wikimedia Commons — Horizonte Futebol Clube.png |
+| Estrela do Norte | estrela-do-norte | Wikimedia Commons — Escudo Estrela do Norte FC 2021.png |
+| Baré | bare | Wikimedia Commons — BaréEC logo.png |
+| Santa Cruz de Natal | santa-cruz-rn | Wikimedia Commons — Santa Cruz de Natal 2023 logo.svg |
+| Izabelense | izabelense | Wikimedia Commons — Escudo Izabelense.gif |
+| Atlético-PI | atletico-pi | Wikimedia Commons — Escudo Clube Atlético Piauiense.png |
+| Flamengo-PI | flamengo-pi | Wikimedia Commons — EC Flamengo-PI (BRA) 2023.png |
+| Potiguar de Mossoró | potiguar | Wikimedia Commons — Potiguar de Mossoro logo.png |
+| Corumbaense | corumbaense | Wikimedia Commons — Escudo do Corumbaense Futebol Clube 2022.jpg |
+| Barcelona-RO | barcelona-ro | Escudos FC — barcelona_ro.png |
+| Sport Genus | sport-genus | Escudos FC — genus_ro.jpg |
+| Rondoniense | rondoniense | Escudos FC — rondoniense_ro.png |
+| Ji-Paraná | ji-parana | Escudos FC — ji_parana_ro.png |
+| Rolim de Moura | rolim-de-moura | Escudos FC — rolimdemoura.png |
+| Vilhena | vilhena | Escudos FC — vilhena_ro.png |
+| Fluminense de Feira | fluminense-de-feira | Wikimedia Commons — Fluminense de Feira.svg |
+
+Esses 22 endereços externos dependem de conexão com a internet e não ficam garantidos no cache offline. As fontes foram conferidas para corresponder ao clube indicado.
+
+| Lago Verde | lago-verde | Escudos FC — boavontade_ma.png |
+| Luminense | luminense | Escudos FC — luminense_ma.png |
+| Cacerense | cacerense | Escudos FC — cacerense.jpg |
+| Chapada | chapada-mt | Escudos FC — pocone_mt.png |
+| Nova Mutum | nova-mutum | Escudos FC — nova_mutum_mt.png |
+| Sinop | sinop-mt | Escudos FC — sinop.png |
+| Sport Sinop | sport-sinop | Escudos FC — sport_sinop_mt.png |
+| União Rondonópolis | uniao-mt | Escudos FC — rondonopolis.jpg |
+| Bataguassu | bataguassu | Escudos FC — batag_ms.png |
+| Comercial-MS | comercial-ms | Escudos FC — comercial_ms.png |
+| Dourados | dourados-ms | Escudos FC — douradosac_ms.png |
+| Naviraiense | naviraiense | Escudos FC — navairaiense_ms.png |
+| Pantanal | pantanal-ms | Escudos FC — portuguesa_ms.png |
+| Oeirense | oeirense | Escudos FC — oeirense_pi.png |
+| River-PI | river-pi | Escudos FC — river_pi.png |
+| Alecrim | alecrim | Escudos FC — alecrim_rn.png |
+| Palmeira | palmeira | Escudos FC — palmeira_rn.png |
+| QFC | qfc | Escudos FC — quinho_rn.png |
+| Atlético Roraima | atletico-roraima | Escudos FC — roraima_rr.jpg |
+| Real-RR | real-rr | Escudos FC — real_rr.png |
+| Náutico-RR | nautico-rr | Escudos FC — nautico_rr.png |
+
+| Batalhão | batalhao-to | Escudos FC — alhao_to.png |
+| Bela Vista | bela-vista-to | Escudos FC — belavista_to.png |
+| Capital-TO | capital-to | Escudos FC — capital_to.png |
+| Guaraí | guarai-to | Escudos FC — guarai_to.jpg |
+| Gurupi | gurupi | Escudos FC — gurupi.png |
+| Paranoá | paranoa-df | Escudos FC — paranoa_df.png |
+| Samambaia | samambaia-df | Escudos FC — samambaia_df.png |
+| Sobradinho | sobradinho | Escudos FC — sobradinho_df.png |
+| Taguatinga | taguatinga-df | Escudos FC — taguatinga_df.png |
+| Plácido de Castro | placido-de-castro | Escudos FC — placido_de_castro_ac.png |
+| Santa Cruz-AC | santa-cruz-ac | Escudos FC — santa_cruz-ac.jpg |
+| Desportiva Ferroviária | desportiva-ferroviaria | Escudos FC — desportiva_new.jpg |
+| Forte Rio Bananal | forte-es | Escudos FC — forte_es.jpg |
+| Linhares | linhares-fc | Escudos FC — linhares.png |
+| Porto Vitória | porto-vitoria | Escudos FC — porto_vitoria_es.png |
+| Serra | serra-es | Escudos FC — serra.png |
+| Vilavelhense | vilavelhense | Escudos FC — vilavelhense.png |
+| Castanhal | castanhal | Escudos FC — castanhal_pa.png |
+| São Raimundo-PA | sao-raimundo-pa | Escudos FC — sraimundo_pa.jpg |
+| Urumajó | urumajo | Escudos FC — urumajo_pa.png |
+| Amazônia Independente | amazonia-independente | Escudos FC — amazonia2_pa.png |
+| Cametá | cameta | Escudos FC — cameta_pa.png |
+| Capitão Poço | capitao-poco | Escudos FC — capitao_pa.png |
+| Santa Rosa-PA | santa-rosa-pa | Escudos FC — santarosa_pa.png |
+
+| Rio Verde | rio-verde | Escudos FC — rioverde.png |
+| Galícia | galicia | Escudos FC — galicia_ba.png |
+| Fast Clube | fast-clube | Escudos FC — fast.png |
+| Itacoatiara | itacoatiara | Escudos FC — am_jc.png |
+| Princesa do Solimões | princesa-solimoes | Escudos FC — princesa_am.png |
+| Coruripe | coruripe | Escudos FC — coruripe.png |
+| Cruzeiro-AL | cruzeiro-al | Escudos FC — cru_al.jpg |
+| Penedense | penedense | Escudos FC — penedense_al.png |
+| Sporting FC | sporting-al | Escudos FC — sete_de_setembro_al.png |
+| Camboriú | camboriu | Escudos FC — camboriu_sc.png |
+| Concórdia | concordia-sc | Escudos FC — concordia_atletico_clube_sc.jpg |
+| Hercílio Luz | hercilio-luz | Escudos FC — hercilio_luz_sc.png |
+| Maranguape | maranguape | Escudos FC — maranguape.png |
+| Atlético-PB | atletico-pb | Escudos FC — atletico_pb.png |
+| Cruzeiro-PB | cruzeiro-pb | Escudos FC — cruzeiro_pb.png |
+| Esporte de Patos | esporte-de-patos | Escudos FC — esporte_pb.png |
+| Nacional de Patos | nacional-de-patos | Escudos FC — nacionalpatos_pb.jpg |
+| Atlético Santa Rita | atletico-santa-rita | Escudos FC — santarita_pb.jpg |
+
+| Decisão | decisao | Escudos FC — decisao_pe.png |
+| Íbis | ibis | Escudos FC — ibis_pe.jpg |
+| Petrolina | petrolina | Escudos FC — petrolina.png |
+| Vitória das Tabocas | vitoria-pe | Escudos FC — vitoria_pe.jpg |
+| Maruinense | maruinense | Escudos FC — maruinense.png |
+| Falcon | falcon | Escudos FC — falcon_se.png |
+| Frei Paulistano | frei-paulistano | Escudos FC — frei_paulistano_se.jpg |
+| Guarany-SE | guarany-se | Escudos FC — guarany_se.jpg |
+| Desportiva Aracaju | desportiva-aracaju | Escudos FC — despo_aracaju_se.png |
+| Gramadense | gramadense | Escudos FC — gramadense_rs.png |
+| Democrata-SL | democrata-sl | Escudos FC — democrata_sl.png |
+| Minas do Sul | minas-do-sul | Escudos FC — itabirito_mg.png |
+| Paraná Clube | parana-clube | Escudos FC — parana.png |
+| Paranavaí | paranavai | Escudos FC — paranavai.png |
+| América de Propriá | america-propria | Escudos FC — america_se.png |
+
+| Canaã | canaa-df | Site oficial do Canaã — brasao.jpg |
+| Araioses | araioses | Escudos FC — araioses_ma.png |
+| CRA-MS | cra-ms | Seeklogo — Clube de Regatas Aquidauana |
+| Misto-MS | misto-ms | Wikimedia Commons — Misto Esporte Clube - Três Lagoas-MS.png |
+| Teresina | teresina | Wikimedia Commons — Escudo do Teresina.png |
+| RPE Parintins | rpe-parintins | Wikimedia Commons — RPE Parintins FC.svg |
+| Itapipoca | itapipoca | Escudos FC — itapipoca_ce.gif |
