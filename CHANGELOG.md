@@ -1,3 +1,9 @@
+## [0.158.26] — Etapa 73: repasse correto das vagas continentais
+- Corrige a alocação da Libertadores e da Sul-Americana quando os campeões continentais também se classificam por seus campeonatos nacionais.
+- Repassa a vaga nacional ao próximo clube elegível, sem duplicar participantes nem reduzir o total de vagas.
+- Inclui teste cobrindo a reposição de vagas e mantém explícitas as vagas nacionais ainda ausentes.
+- Atualiza versão e cache offline.
+
 ## [0.158.25] — Etapa 73: motor da Copa de la Liga equatoriana
 - Implementa quatro grupos de quatro clubes, com classificação dos dois primeiros de cada grupo.
 - Acrescenta quartas, semifinais e final em ida e volta, com decisão por pênaltis quando o agregado termina empatado.
