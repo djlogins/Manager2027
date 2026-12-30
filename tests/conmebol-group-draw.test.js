@@ -5,7 +5,8 @@ import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027, LIBERTADORES_2027,
 import {
   buildLibertadoresGroupPots, buildSudamericanaGroupPots,
   buildSudamericanaPlayoffFixtures, calculateConmebolGroupStandings,
-  drawConmebolGroups, generateConmebolGroupFixtures, resolveConmebolTwoLegTie
+  drawConmebolGroups, generateConmebolGroupFixtures,
+  rankConmebolGroupPlacements, resolveConmebolTwoLegTie
 } from "../js/core/conmebol-qualification.js";
 
 const allClubs = [
@@ -177,4 +178,23 @@ test("Playoff da Sul-Americana: cruza 9º vs 24º e deixa o terceiro da Libertad
   assert.equal(ties[7].firstLeg.away,"sula-16");
   assert.equal(ties[0].secondLeg.home,"sula-9");
   assert.equal(ties[0].secondLeg.away,"lib-24");
+});
+
+
+test("CONMEBOL: ordena primeiros, segundos e terceiros por desempenho entre grupos", () => {
+  const groups = Object.fromEntries(Array.from({length:8},(_,i)=>["ABCDEFGH"[i],{
+    standings:[
+      {clubId:"w"+i,rank:1,points:18-i,goalDifference:10,goalsFor:15,redCards:0,yellowCards:1},
+      {clubId:"r"+i,rank:2,points:12-i,goalDifference:5,goalsFor:10,redCards:0,yellowCards:2},
+      {clubId:"t"+i,rank:3,points:8-i,goalDifference:1,goalsFor:6,redCards:1,yellowCards:3},
+      {clubId:"x"+i,rank:4,points:0,goalDifference:-16,goalsFor:1,redCards:2,yellowCards:8}
+    ]
+  }]));
+  const winners = rankConmebolGroupPlacements({groups,position:1});
+  const runners = rankConmebolGroupPlacements({groups,position:2});
+  const thirds = rankConmebolGroupPlacements({groups,position:3});
+  assert.equal(winners[0].clubId,"w0");
+  assert.equal(runners[0].clubId,"r0");
+  assert.equal(thirds[0].clubId,"t0");
+  assert.equal(thirds[7].performanceRank,8);
 });
