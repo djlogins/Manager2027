@@ -34,6 +34,34 @@ function winnerOf(match, results) {
   }
   return null;
 }
+/**
+ * Consolida as vagas argentinas da Liga Profesional e da Copa Argentina.
+ * Usa a tabela anual como fila de repasse para evitar vagas duplicadas.
+ */
+export function getArgentinaContinentalPlaces({ leagueProgress, cupProgress, teams = [] } = {}) {
+  if (!leagueProgress?.competitionComplete || !cupProgress?.competitionComplete) return { status: "awaiting-completion", places: {} };
+  const ranking = (leagueProgress.annualStandings ?? leagueProgress.finalRanking ?? []).map(row => typeof row === "string" ? row : row?.clubId).filter(Boolean);
+  const eligible = new Set(teams.map(team => team.id));
+  const phaseChampions = (leagueProgress.phases ?? []).map(phase => phase.champion).filter(id => eligible.has(id));
+  if (ranking.length < 12 || !phaseChampions.length) return { status: "insufficient-qualification-data", places: {} };
+  const cupChampion = cupProgress.champion && eligible.has(cupProgress.champion) ? cupProgress.champion : null;
+  const libertadores = [];
+  const add = id => { if (id && eligible.has(id) && !libertadores.includes(id)) libertadores.push(id); };
+  add(ranking[0]);
+  phaseChampions.forEach(add);
+  ranking.slice(1, 3).forEach(add);
+  add(cupChampion);
+  for (const id of ranking) { if (libertadores.length >= 6) break; add(id); }
+  const sudamericana = ranking.filter(id => !libertadores.includes(id)).slice(0, 6);
+  return {
+    status: libertadores.length === 6 && sudamericana.length === 6 ? "completed" : "insufficient-qualification-data",
+    places: {
+      copaLibertadores2028: { clubs: libertadores, required: 6, status: libertadores.length === 6 ? "allocated" : "incomplete", source: "Campeão anual, campeões do Apertura e Clausura, melhores posições seguintes da tabela anual e campeão elegível da Copa Argentina; repasses pela tabela anual." },
+      copaSulAmericana2028: { clubs: sudamericana, required: 6, status: sudamericana.length === 6 ? "allocated" : "incomplete", source: "Seis melhores posições elegíveis da tabela anual que não estejam classificadas à Libertadores." }
+    }
+  };
+}
+
 export function createArgentineSeasonEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || teams.length !== 30 ||
       new Set(teams.map(team => team.id)).size !== 30 || teams.some(team => !team?.id || !team?.name)) {
