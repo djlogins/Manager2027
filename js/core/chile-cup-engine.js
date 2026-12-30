@@ -166,7 +166,14 @@ function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResul
     getStandings:groupId=>groupId?groupTable(groupId):Object.keys(groups).flatMap(groupTable),
     getTopScorers:()=>[],getStatistics:()=>({totalMatches:getProgress().totalMatches,matchesPlayed:matchEngine.getResults().length}),
     getRules:()=>({groups,groupStage:"quatro equipes por grupo, turno e returno; seis partidas por clube; dois primeiros avançam. Desempates: pontos, saldo de gols, vitórias, gols marcados, gols como visitante, menos cartões vermelhos, menos amarelos e ranking de grupo.",knockout:kind==="liga"?"Quartas e semifinais em ida e volta; final em jogo único.":"Oitavas, quartas e semifinais em ida e volta; final em jogo único.",participants:expected,totalMatches:getProgress().totalMatches}),
-    getNationalPlaces:()=>{const p=getProgress();return {status:p.champion?"completed":"awaiting-completion",places:kind==="liga"?{copaLibertadores2028:{clubs:p.champion?[p.champion]:[],required:1,status:p.champion?"qualified":"pending",source:"Campeão da Copa de la Liga Chile 2027 — vaga Chile 3 da Libertadores 2028."}}:{chile4Playoff2028:{clubs:p.champion?[p.champion]:[],required:1,status:p.champion?"awaiting-league-third-place-and-playoff":"pending",source:"Campeão da Copa Chile 2027 disputa o Chile 4 contra o 3º colocado da Liga de Primera; perdedor recebe vaga na Sul-Americana."}}};},
+    getNationalPlaces:()=>{
+      const p=getProgress(),results=resultMap(),finalMatch=p.phases.find(phase=>phase.id==="final")?.matches[0];
+      const champion=finalMatch?winnerSingle(finalMatch,results):null;
+      const runnerUp=champion?(champion===finalMatch.home?finalMatch.away:finalMatch.home):null;
+      return {status:champion?"completed":"awaiting-completion",places:kind==="liga"
+        ?{copaLibertadores2028:{clubs:champion?[champion]:[],runnerUp:runnerUp?[runnerUp]:[],required:1,status:champion?"qualified":"pending",source:"Campeão da Copa de la Liga Chile 2027 — vaga Chile 3 da Libertadores 2028; vice-campeão disponível para redistribuição em caso de duplicidade."}}
+        :{chile4Playoff2028:{clubs:champion?[champion]:[],runnerUp:runnerUp?[runnerUp]:[],required:1,status:champion?"awaiting-league-third-place-and-playoff":"pending",source:"Campeão da Copa Chile 2027 disputa o Chile 4 contra o 3º colocado da Liga de Primera; se já classificado à Libertadores, o vice pode assumir a vaga no playoff. Perdedor recebe vaga na Sul-Americana."}}};
+    },
     getCoverage:()=>kind==="liga"?"Copa de la Liga Chile 2027: 16 clubes da Primera División, quatro grupos, seis jogos por clube; dois primeiros avançam às quartas, depois semifinais e final. Formato 2027 reportado em dezembro de 2026; datas e grupos gerados pelo Manager2027.":"Copa Chile 2027: 32 clubes da Primera División e Primera B, oito grupos regionais; dois primeiros avançam às oitavas, quartas e semifinais em ida e volta e final única. Formato baseado nas bases oficiais de 2026 até publicação das bases 2027."
   });
 }
