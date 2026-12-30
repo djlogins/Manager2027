@@ -61,6 +61,7 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/data/fifa-competitions.js",
     "./js/core/global-calendar.js",
     "./js/core/supercopa-do-brasil-engine.js",
+    "./js/core/conmebol-qualification.js",
     "./js/core/career-global-agenda.js",
     "./js/core/sergipano-engine.js",
     "./js/core/sul-mato-grossense-engine.js",
