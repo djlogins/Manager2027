@@ -342,10 +342,11 @@ export function simulateGlobalFootball(career, {
         competitionId === "brasileirao-serie-b-2027" && progress.competitionComplete
           ? (progress.finalRanking ?? []).slice(0, 4) : null;
       const qualifiedForNextSeason = progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null;
+      const nationalPlaces = typeof engine.getNationalPlaces === "function" ? engine.getNationalPlaces() : null;
       previousState.seasons[String(seasonYear)].competitions[competitionId] = {
         competitionId, seasonYear, matchesWithResults: seasonResults.length, standings,
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
-        promoted, qualifiedForNextSeason,
+        promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
