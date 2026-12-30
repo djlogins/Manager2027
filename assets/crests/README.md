@@ -440,3 +440,22 @@ Esses 22 endereços externos dependem de conexão com a internet e não ficam ga
 | Cametá | cameta | Escudos FC — cameta_pa.png |
 | Capitão Poço | capitao-poco | Escudos FC — capitao_pa.png |
 | Santa Rosa-PA | santa-rosa-pa | Escudos FC — santarosa_pa.png |
+
+| Rio Verde | rio-verde | Escudos FC — rioverde.png |
+| Galícia | galicia | Escudos FC — galicia_ba.png |
+| Fast Clube | fast-clube | Escudos FC — fast.png |
+| Itacoatiara | itacoatiara | Escudos FC — am_jc.png |
+| Princesa do Solimões | princesa-solimoes | Escudos FC — princesa_am.png |
+| Coruripe | coruripe | Escudos FC — coruripe.png |
+| Cruzeiro-AL | cruzeiro-al | Escudos FC — cru_al.jpg |
+| Penedense | penedense | Escudos FC — penedense_al.png |
+| Sporting FC | sporting-al | Escudos FC — sete_de_setembro_al.png |
+| Camboriú | camboriu | Escudos FC — camboriu_sc.png |
+| Concórdia | concordia-sc | Escudos FC — concordia_atletico_clube_sc.jpg |
+| Hercílio Luz | hercilio-luz | Escudos FC — hercilio_luz_sc.png |
+| Maranguape | maranguape | Escudos FC — maranguape.png |
+| Atlético-PB | atletico-pb | Escudos FC — atletico_pb.png |
+| Cruzeiro-PB | cruzeiro-pb | Escudos FC — cruzeiro_pb.png |
+| Esporte de Patos | esporte-de-patos | Escudos FC — esporte_pb.png |
+| Nacional de Patos | nacional-de-patos | Escudos FC — nacionalpatos_pb.jpg |
+| Atlético Santa Rita | atletico-santa-rita | Escudos FC — santarita_pb.jpg |
