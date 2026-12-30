@@ -35,6 +35,13 @@ test("Copa AUF inicia com 24 profissionais em grupos e quatro eliminatórias da 
   assert.equal(round32.length, 16);
   assert.equal(engine.getRules().participants, 44);
   assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.required, 1);
+  for (const phase of ["dezesseis-avos", "oitavas", "quartas", "semifinal", "final"]) {
+    for (const match of engine.getFixtures().filter(item => item.phase === phase)) {
+      assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+    }
+  }
+  assert.equal(engine.getProgress().competitionComplete, true);
+  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.clubs.length, 1);
 });
 
 test("Copa AUF exige vencedor e pênaltis quando há empate no mata-mata", () => {
@@ -45,4 +52,21 @@ test("Copa AUF exige vencedor e pênaltis quando há empate no mata-mata", () =>
   assert.equal(invalid.reason, "winner-required-penalties");
   const valid = engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 1, homePenalties: 5, awayPenalties: 4 });
   assert.equal(valid.ok, true);
+});
+
+test("Liga uruguaia conclui a tabela anual e entrega as vagas domésticas definidas", () => {
+  const engine = createSeasonEngine("uruguay-primera-2027");
+  for (const match of engine.getFixtures().filter(item => ["copa-de-la-liga", "apertura", "clausura"].includes(item.phase))) {
+    assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  }
+  const cupFinal = engine.getFixtures().find(item => item.phase === "final-copa-de-la-liga");
+  assert.ok(cupFinal);
+  assert.equal(engine.recordMatchResult(cupFinal.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  const semifinal = engine.getFixtures().find(item => item.phase === "semifinal-campeonato");
+  if (semifinal) assert.equal(engine.recordMatchResult(semifinal.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  const championshipFinal = engine.getFixtures().find(item => item.phase === "final-campeonato");
+  if (championshipFinal) assert.equal(engine.recordMatchResult(championshipFinal.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  const places = engine.getNationalPlaces().places.copaLibertadores2028;
+  assert.equal(places.status, "determined");
+  assert.equal(places.clubs.length, 3);
 });
