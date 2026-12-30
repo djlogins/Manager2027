@@ -9,6 +9,42 @@ const PLAYOFF_DATES = {
 };
 const ABSOLUTE_DATES = ["2027-11-26","2027-12-03"];
 const validScore = n => Number.isInteger(n) && n >= 0;
+
+/** Aplica as prioridades da norma FUTVE 2026, usada como referência para 2027. */
+export function getVenezuelaContinentalPlaces(progress, teams = []) {
+  if (!progress?.competitionComplete || !Array.isArray(progress.annualStandings) ||
+      !progress.champion || !Array.isArray(progress.phases)) {
+    return { status: "awaiting-season-completion", places: {} };
+  }
+  const ranking = progress.annualStandings.map(row => typeof row === "string" ? row : row?.clubId).filter(Boolean);
+  const eligible = new Set(teams.map(team => team.id));
+  // O último da tabela acumulada perde a categoria e não pode usar vaga continental.
+  const relegated = ranking.at(-1);
+  const eligibleRanking = ranking.filter(id => eligible.has(id) && id !== relegated);
+  const add = (list, id) => { if (id && eligible.has(id) && id !== relegated && !list.includes(id)) list.push(id); };
+  const libertadores = [];
+  add(libertadores, progress.champion);
+  add(libertadores, progress.runnerUp);
+  for (const id of eligibleRanking) { if (libertadores.length >= 4) break; add(libertadores, id); }
+  if (libertadores.length !== 4) return { status: "insufficient-qualification-data", places: {} };
+
+  const sudamericana = [];
+  const phaseRunnersUp = progress.phases.map(phase => phase.runnerUp).filter(Boolean);
+  for (const id of phaseRunnersUp) add(sudamericana, id);
+  for (const id of eligibleRanking) {
+    if (sudamericana.length >= 4) break;
+    if (!libertadores.includes(id)) add(sudamericana, id);
+  }
+  return {
+    status: sudamericana.length === 4 ? "completed" : "insufficient-qualification-data",
+    places: {
+      copaLibertadores2028: { clubs: libertadores, required: 4, status: "allocated",
+        source: "Campeão absoluto, vice-campeão e melhores posições seguintes da tabela acumulada; o último colocado, rebaixado, não pode usar a vaga." },
+      copaSulAmericana2028: { clubs: sudamericana, required: 4, status: sudamericana.length === 4 ? "allocated" : "incomplete",
+        source: "Vice-campeões do Apertura e Clausura; vagas de quem já está na Libertadores são repassadas pela tabela acumulada, excluído o rebaixado." }
+    }
+  };
+}
 const hasScore = r => Boolean(r && validScore(r.homeGoals) && validScore(r.awayGoals));
 const dateAt = (start, weeks) => { const d = new Date(start + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + weeks * 7); return d.toISOString().slice(0,10); };
 function tableFor(matches, results, teams) {
@@ -54,6 +90,11 @@ export function createVenezuelaLeagueEngine({seasonYear=2027,teams=[],savedResul
     return pairs.flatMap((p,i)=>makeTie(phase,stage,i,p[0],p[1],p[0],stage==="cuartos"?30:stage==="semifinal"?34:38,res));
   }
   function phaseChampion(phase,res) {const f=stageMatches(phase,"final",res);return f.length===2?seriesWinner(f[0].home,f[0].away,f[0],f[1],res):null;}
+  function phaseRunnerUp(phase,res) {
+    const f=stageMatches(phase,"final",res);
+    const winner= f.length===2 ? seriesWinner(f[0].home,f[0].away,f[0],f[1],res) : null;
+    return winner ? (winner===f[0].home?f[0].away:f[0].home) : null;
+  }
   function allPlayoffs(res) {return ["apertura","clausura"].flatMap(p=>["cuartos","semifinal","final"].flatMap(s=>stageMatches(p,s,res)));}
   function absolute(res) {
     const a=phaseChampion("apertura",res),c=phaseChampion("clausura",res);if(!a||!c||a===c)return [];
@@ -63,8 +104,8 @@ export function createVenezuelaLeagueEngine({seasonYear=2027,teams=[],savedResul
   function allMatches(res=results()){return [...regular,...allPlayoffs(res),...absolute(res)];}
   function getAvailableMatches(){const res=results();return allMatches(res).map(m=>({...m,...(res.has(m.id)?{...res.get(m.id),status:"played"}:{})}));}
   function getStandings(phase=null){const res=results();return tableFor(regular.filter(m=>!phase||m.phase===phase),res,teams);}
-  function getProgress(){const res=results(),played=regular.filter(m=>hasScore(res.get(m.id))).length,a=phaseChampion("apertura",res),c=phaseChampion("clausura",res),annual=getStandings(),final=absolute(res);let champion=null;if(a&&c&&a===c)champion=a;else if(final.length===2)champion=seriesWinner(final[0].home,final[0].away,final[0],final[1],res);return {competitionId:ID,seasonYear,totalMatches:regular.length+allPlayoffs(res).length+final.length,matchesPlayed:res.size,regularMatches:regular.length,regularMatchesPlayed:played,competitionComplete:Boolean(champion),champion,finalRanking:champion?annual.map(r=>r.clubId):null,annualStandings:annual,phases:["apertura","clausura"].map(p=>({id:p,name:p==="apertura"?"Torneo Apertura":"Torneo Clausura",state:phaseChampion(p,res)?"completed":regular.filter(m=>m.phase===p).every(m=>hasScore(res.get(m.id)))?"in-progress":"scheduled",champion:phaseChampion(p,res)}))};}
-  function getNationalPlaces(){const p=getProgress();if(!p.competitionComplete)return {status:"awaiting-season-completion",places:{}};const annual=p.annualStandings.map(r=>r.clubId),champion=p.champion,shortChampions=p.phases.map(x=>x.champion).filter(Boolean);const libertadores=[champion,annual[0],...shortChampions,annual[1],annual[2]];const lib=[...new Set(libertadores.filter(Boolean))].slice(0,4);for(const id of annual)if(lib.length<4&&!lib.includes(id))lib.push(id);const sud=[];for(const id of annual){if(!lib.includes(id)&&!sud.includes(id))sud.push(id);if(sud.length===4)break;}return {status:"completed",places:{copaLibertadores2028:{clubs:lib,required:4,status:"qualified",source:"Regulamento FUTVE 2026 mantido para 2028: campeão absoluto, líderes e finalistas conforme ordem de prioridade, com repasse pela tabela acumulada."},copaSulAmericana2028:{clubs:sud,required:4,status:"qualified",source:"Quatro melhores elegíveis da tabela acumulada após os classificados à Libertadores; vagas dos vice-campeões de torneios curtos são repassadas conforme o regulamento."}}};}
+  function getProgress(){const res=results(),played=regular.filter(m=>hasScore(res.get(m.id))).length,a=phaseChampion("apertura",res),c=phaseChampion("clausura",res),annual=getStandings(),final=absolute(res);let champion=null,runnerUp=null;if(a&&c&&a===c){champion=a;runnerUp=annual.find(row=>row.clubId!==champion)?.clubId??null;}else if(final.length===2){champion=seriesWinner(final[0].home,final[0].away,final[0],final[1],res);runnerUp=champion?(champion===final[0].home?final[0].away:final[0].home):null;}return {competitionId:ID,seasonYear,totalMatches:regular.length+allPlayoffs(res).length+final.length,matchesPlayed:res.size,regularMatches:regular.length,regularMatchesPlayed:played,competitionComplete:Boolean(champion),champion,runnerUp,finalRanking:champion?annual.map(r=>r.clubId):null,annualStandings:annual,phases:["apertura","clausura"].map(p=>({id:p,name:p==="apertura"?"Torneo Apertura":"Torneo Clausura",state:phaseChampion(p,res)?"completed":regular.filter(m=>m.phase===p).every(m=>hasScore(res.get(m.id)))?"in-progress":"scheduled",champion:phaseChampion(p,res),runnerUp:phaseRunnerUp(p,res)}))};}
+  function getNationalPlaces(){return getVenezuelaContinentalPlaces(getProgress(),teams);}
   function recordMatchResult(matchId,input){const m=getAvailableMatches().find(x=>x.id===matchId);if(!m)return {ok:false,reason:"match-not-available"};if(m.allowPenalties){const hasP=input?.homePenalties!==undefined||input?.awayPenalties!==undefined;if(input?.homeGoals===input?.awayGoals&&!hasP)return {ok:false,reason:"draw-requires-penalties"};if(input?.homeGoals!==input?.awayGoals&&hasP)return {ok:false,reason:"penalties-require-draw"};}return matchEngine.record(m,input);}
   return Object.freeze({getFixtures:()=>regular.map(m=>({...m})),getAvailableMatches,recordMatchResult,getResults:()=>matchEngine.getResults(),getProgress,getStandings,getGroups:()=>[{id:"geral",name:"Tabela acumulada",clubIds:ids}],getTopScorers:()=>[],getStatistics:()=>({totalMatches:getProgress().totalMatches,matchesPlayed:matchEngine.getResults().length}),getRules:()=>({apertura:"14 clubes, turno único, 13 rodadas; os oito primeiros avançam.",clausura:"14 clubes, turno único, 13 rodadas; os oito primeiros avançam.",playoffs:"Quartas, semifinais e final em ida e volta; melhor classificado decide em casa.",absoluteFinal:"Campeões diferentes disputam Final Absoluta em ida e volta; o melhor na tabela acumulada decide em casa.",annualTable:"Soma exclusivamente os pontos das 13 rodadas do Apertura e do Clausura.",relegation:"Último colocado da tabela acumulada, conforme referência do regulamento 2026.",continentalPlaces:"Quatro vagas na Libertadores e quatro na Sul-Americana 2028, com repasses pela tabela acumulada."}),getNationalPlaces,getCoverage:()=>"14 clubes, 182 jogos de fase regular e mata-matas dos dois torneios. Datas dos mata-matas geradas pelo Manager2027 dentro da janela 2027."});
 }
