@@ -331,3 +331,29 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 - Quatro dos oito participantes já têm escudos SVG locais reutilizáveis.
 - Os outros quatro permanecem com fallback genérico até integração de arquivos verificáveis. Não foram criados escudos artificiais.
 - A tabela de participantes segue a FAF. O escudo atualizado do Itacoatiara foi localizado em Wikimedia Commons (CC0 1.0), mas não foi incluído nesta versão porque o arquivo não foi incorporado ao repositório.
+
+
+## Escudos brasileiros adicionais — Etapa 63
+
+| Clube | Arquivo local | Origem |
+|---|---|---|
+| real-brasilia | real-brasilia.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| passo-fundo | passo-fundo.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| monsoon | monsoon.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| monte-roraima | monte-roraima.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| sao-raimundo-rr | sao-raimundo-rr.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| galvez | galvez.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| adesg | adesg.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| atletico-acreano | atletico-acreano.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| real-noroeste | real-noroeste.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| rio-branco-es | rio-branco-es.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| vitoria-es | vitoria-es.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| icasa | icasa.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| villa-nova | villa-nova.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| atletico-gloriense | atletico-gloriense.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| lagarto | lagarto.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| uniao-sao-joao | uniao-sao-joao.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| cse | cse.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+
+- Os arquivos desta etapa foram copiados da coleção brasileira do repositório [JoseArroyave/football-logos](https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil), que declara licença MIT.
+- Os 17 escudos foram vinculados aos respectivos cadastros e incluídos no cache offline v242.
