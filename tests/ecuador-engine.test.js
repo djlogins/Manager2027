@@ -27,7 +27,7 @@ test("Equador repassa vaga da Copa Ecuador se o campeão não estiver na primeir
   });
   assert.equal(result.status, "completed");
   assert.deepEqual(result.places.copaLibertadores2028.clubs, ["ecu-10","ecu-1","ecu-11","ecu-2"]);
-  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ecu-3","ecu-4","ecu-13","ecu-5"]);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ecu-3","ecu-4","ecu-5","ecu-13"]);
 });
 
 test("Equador repassa a vaga da Copa Intermedia quando o campeão já está na Libertadores", () => {
@@ -39,4 +39,16 @@ test("Equador repassa a vaga da Copa Intermedia quando o campeão já está na L
   });
   assert.equal(result.status, "completed");
   assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ecu-2","ecu-3","ecu-4","ecu-5"]);
+});
+
+
+test("Equador prioriza o vice da Copa de la Liga quando o campeão já tem vaga na Libertadores", () => {
+  const result = getEcuadorContinentalPlaces({
+    leagueProgress: completeLeague,
+    copaEcuadorProgress: { competitionComplete: true, champion: "ecu-12" },
+    copaIntermediaProgress: { competitionComplete: true, champion: "ecu-1", runnerUp: "ecu-14" },
+    teams
+  });
+  assert.equal(result.status, "completed");
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["ecu-2","ecu-3","ecu-4","ecu-14"]);
 });
