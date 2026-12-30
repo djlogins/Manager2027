@@ -50,3 +50,90 @@ export function createUruguayLeagueEngine({ seasonYear = 2027, teams = [], saved
   const progress=()=>{const r=results(),played=fixtures.filter(m=>r.has(m.id)).length,complete=played===fixtures.length;return{competitionId:LEAGUE,seasonYear,totalMatches:fixtures.length,matchesPlayed:played,competitionComplete:complete,annualStandings:standings(),phases:["copa-de-la-liga","apertura","clausura"].map(phase=>({id:phase,name:phase==="copa-de-la-liga"?"Copa de la Liga AUF":phase==="apertura"?"Apertura":"Clausura",matches:fixtures.filter(m=>m.phase===phase),state:fixtures.filter(m=>m.phase===phase).every(m=>r.has(m.id))?"completed":fixtures.some(m=>m.phase===phase&&r.has(m.id))?"in-progress":"scheduled"}))};};
   return Object.freeze({getFixtures:()=>fixtures,getAvailableMatches:()=>fixtures.map(m=>({...m,...(results().has(m.id)?{...results().get(m.id),status:"played"}:{})})),recordMatchResult:(id,value)=>{const match=fixtures.find(m=>m.id===id);if(!match)return{ok:false,reason:"match-not-available"};if(!Number.isInteger(value?.homeGoals)||value.homeGoals<0||!Number.isInteger(value?.awayGoals)||value.awayGoals<0)return{ok:false,reason:"invalid-score"};return matchEngine.record(match,value);},getResults:()=>matchEngine.getResults(),getProgress:progress,getGroups:groupsProgress,getStandings:standings,getTopScorers:()=>[],getStatistics:()=>({totalMatches:fixtures.length,matchesPlayed:matchEngine.getResults().length}),getRules:()=>({participants:16,copaDeLaLiga:"Dois grupos de oito, turno único; campeões de grupo disputam final única. Pontos da fase de grupos integram a Tabla Anual.",apertura:"15 rodadas, turno único.",clausura:"15 rodadas, turno único.",annualTable:"Soma dos 7 jogos da Copa de la Liga, 15 do Apertura e 15 do Clausura.",relegation:"Não simulado sem base histórica trienal completa."}),getNationalPlaces:()=>{const current=progress();const ranking=current.annualStandings??[];return{status:current.competitionComplete?"determined-by-final-ranking":"awaiting-season-completion",places:{copaLibertadores2028:{clubs:current.competitionComplete?ranking.slice(0,3).map(row=>row.clubId):[],required:3,status:current.competitionComplete?"determined":"pending",source:"Tabela Anual da Primera División 2027; posições 1º a 3º."}}}},getCoverage:()=>"Janelas AUF 2027; confrontos individuais gerados pelo Manager2027."});
 }
+
+
+const CUP_GROUPS = {
+  1: ["penarol","montevideo-city-torque","danubio","atenas-san-carlos"],
+  2: ["plaza-colonia","cerro-largo","defensor-sporting","rentistas"],
+  3: ["deportivo-maldonado","wanderers-uru","cerro-uru","cerrito"],
+  4: ["racing-uru","central-espanol","juventud-las-piedras","oriental-la-paz"],
+  5: ["nacional-uru","albion-uru","progreso-uru","river-plate-uru"],
+  6: ["fenix-uru","liverpool-uru","boston-river","colon-uru"]
+};
+const CUP_C = ["rampla-juniors","deportivo-colonia","deutscher","lito","bella-vista-uru","terremoto","durazno-fc","deportivo-italiano-uru"];
+const CUP_D = ["rincon-fc","real-montevideo"];
+const CUP_OFI = ["ferro-carril-salto","gladiador-salto","sportivo-barracas-dolores","porongos-flores","rio-negro-san-jose","wanderers-durazno","racing-durazno","nacional-florida","libertad-san-carlos","atletico-san-carlos"];
+
+export function createUruguayCupEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
+  if (!validTeams(teams, 44)) throw new TypeError("A Copa AUF Uruguay exige 44 participantes únicos.");
+  const byId = new Map(teams.map(team => [team.id, team]));
+  const professional = Object.values(CUP_GROUPS).flat();
+  const allIds = [...professional, ...CUP_C, ...CUP_D, ...CUP_OFI];
+  if (new Set(allIds).size !== 44 || allIds.some(id => !byId.has(id))) throw new TypeError("A lista da Copa AUF contém participantes ausentes ou duplicados.");
+  const matchEngine = createMatchEngine(savedResults);
+  const fixtures = [];
+  const add = (phase, round, home, away, index, date) => {
+    const id = `${CUP}-${seasonYear}-${phase}-${round}-${index}`;
+    if (!fixtures.some(item => item.id === id)) fixtures.push({ id, competitionId: CUP, seasonYear, phase, round, home, away, homeName: byId.get(home).name, awayName: byId.get(away).name, date, dateSource: "Janela prevista da AUF; confrontos gerados pelo Manager2027", status: "scheduled", requiresWinner: true });
+    return id;
+  };
+  const groupMatches = [];
+  for (const [group, ids] of Object.entries(CUP_GROUPS)) {
+    const rotation = [...ids];
+    for (let round = 1; round <= 3; round++) {
+      for (let i = 0; i < 2; i++) {
+        const home = rotation[i], away = rotation[3-i];
+        groupMatches.push(add("fase-de-grupos-profissional", round, home, away, `${group}-${i+1}`, iso(seasonYear, 6, 17 + (round-1)*7)));
+      }
+      rotation.splice(1, 0, rotation.pop());
+    }
+  }
+  const cMatches = [];
+  for (let i=0;i<4;i++) cMatches.push(add("classificatoria-divisional-c",1,CUP_C[i*2],CUP_C[i*2+1],i+1,iso(seasonYear,6,24)));
+  const resultMap = () => new Map(matchEngine.getResults().map(item => [item.matchId,item]));
+  const resultFor = id => resultMap().get(id);
+  const winner = id => { const m=fixtures.find(item=>item.id===id), r=resultFor(id); if(!m||!r)return null; if(r.homeGoals!==r.awayGoals)return r.homeGoals>r.awayGoals?m.home:m.away; if(Number.isInteger(r.homePenalties)&&Number.isInteger(r.awayPenalties)&&r.homePenalties!==r.awayPenalties)return r.homePenalties>r.awayPenalties?m.home:m.away; return null; };
+  const ranking = ids => {
+    const rows = new Map(ids.map(id=>[id,{clubId:id,clubName:byId.get(id).name,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,points:0}]));
+    for(const id of groupMatches){const m=fixtures.find(x=>x.id===id),r=resultFor(id);if(!r||!rows.has(m.home)||!rows.has(m.away))continue;const h=rows.get(m.home),a=rows.get(m.away);h.played++;a.played++;h.goalsFor+=r.homeGoals;h.goalsAgainst+=r.awayGoals;a.goalsFor+=r.awayGoals;a.goalsAgainst+=r.homeGoals;if(r.homeGoals>r.awayGoals){h.wins++;h.points+=3;a.losses++;}else if(r.homeGoals<r.awayGoals){a.wins++;a.points+=3;h.losses++;}else{h.draws++;a.draws++;h.points++;a.points++;}}
+    return [...rows.values()].map(x=>({...x,goalDifference:x.goalsFor-x.goalsAgainst})).sort((a,b)=>b.points-a.points||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.clubName.localeCompare(b.clubName,"pt-BR"));
+  };
+  const dynamicKnockout = () => {
+    const groupDone = groupMatches.every(id=>resultFor(id));
+    const cDone = cMatches.every(id=>winner(id));
+    if(!groupDone||!cDone)return;
+    const professionalRanks=Object.values(CUP_GROUPS).map(ids=>ranking(ids));
+    const qualified=[...professionalRanks.flatMap(rows=>rows.slice(0,2).map(row=>row.clubId)),...professionalRanks.map(rows=>rows[2]).sort((a,b)=>b.points-a.points||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor).slice(0,4).map(row=>row.clubId)];
+    const cWinners=cMatches.map(winner);
+    const amateur=[...cWinners,...CUP_D,...CUP_OFI];
+    const round32=[];
+    for(let i=0;i<16;i++)round32.push(add("dezesseis-avos",1,qualified[i],amateur[i],i+1,iso(seasonYear,7,17+i%4*2)));
+    const advance = ids => ids.map(winner);
+    if(round32.every(id=>winner(id))){
+      const winners=advance(round32);
+      const r16=[];for(let i=0;i<8;i++)r16.push(add("oitavas",2,winners[i*2],winners[i*2+1],i+1,iso(seasonYear,8,18+i%2*7)));
+      if(r16.every(id=>winner(id))){
+        const w=advance(r16),q=[];for(let i=0;i<4;i++)q.push(add("quartas",3,w[i*2],w[i*2+1],i+1,iso(seasonYear,9,15+i%2*7)));
+        if(q.every(id=>winner(id))){
+          const qw=advance(q),sf=[];for(let i=0;i<2;i++)sf.push(add("semifinal",4,qw[i*2],qw[i*2+1],i+1,iso(seasonYear,10,10)));
+          if(sf.every(id=>winner(id))){const sw=advance(sf);add("final",5,sw[0],sw[1],1,iso(seasonYear,10,24));}
+        }
+      }
+    }
+  };
+  const getFixtures = () => { dynamicKnockout(); return [...fixtures]; };
+  const getProgress = () => {
+    const all=getFixtures(), results=resultMap(), played=all.filter(m=>results.has(m.id)).length, final=all.find(m=>m.phase==="final"), champion=final?winner(final.id):null;
+    return {competitionId:CUP,seasonYear,totalMatches:all.length,matchesPlayed:played,competitionComplete:Boolean(champion),champion,phases:[...new Set(all.map(m=>m.phase))].map(phase=>({id:phase,name:phase.replaceAll("-"," "),matches:all.filter(m=>m.phase===phase),state:all.filter(m=>m.phase===phase).every(m=>results.has(m.id))?"completed":all.some(m=>m.phase===phase&&results.has(m.id))?"in-progress":"scheduled"}))};
+  };
+  return Object.freeze({
+    getFixtures,
+    getAvailableMatches:()=>getFixtures().map(m=>({...m,...(resultFor(m.id)?{...resultFor(m.id),status:"played"}:{})})),
+    recordMatchResult:(id,value)=>{const match=getFixtures().find(m=>m.id===id);if(!match)return{ok:false,reason:"match-not-available"};if(!Number.isInteger(value?.homeGoals)||value.homeGoals<0||!Number.isInteger(value?.awayGoals)||value.awayGoals<0)return{ok:false,reason:"invalid-score"};if(match.requiresWinner&&value.homeGoals===value.awayGoals&&(!Number.isInteger(value.homePenalties)||!Number.isInteger(value.awayPenalties)||value.homePenalties===value.awayPenalties))return{ok:false,reason:"winner-required-penalties"};return matchEngine.record(match,value);},
+    getResults:()=>matchEngine.getResults(),getProgress,getGroups:()=>Object.entries(CUP_GROUPS).map(([id,clubIds])=>({id:`grupo-${id}`,name:`Grupo ${id}`,clubIds,standings:ranking(clubIds)})),
+    getStandings:group=>ranking(CUP_GROUPS[group]??professional),getTopScorers:()=>[],getStatistics:()=>({totalMatches:getFixtures().length,matchesPlayed:matchEngine.getResults().length}),
+    getRules:()=>({participants:44,professionalPhase:"24 clubes profissionais em seis grupos de quatro; classificam-se 16 (dois primeiros e quatro melhores terceiros).",divisionalC:"Oito clubes da Divisional C disputam quatro vagas.",amateurPhase:"Quatro classificados da Divisional C, dois da Divisional D e dez da OFI completam 16 clubes amadores.",knockout:"16 profissionais enfrentam 16 amadores nos dezesseis-avos; oitavas, quartas, semifinais e final em jogo único.",continentalPlace:"Campeão: Uruguay 4 na Libertadores 2028."}),
+    getNationalPlaces:()=>{const champion=getProgress().champion;return{status:champion?"determined":"awaiting-cup-champion",places:{copaLibertadores2028:{clubs:champion?[champion]:[],required:1,status:champion?"determined":"pending",source:"Campeão da Copa AUF Uruguay 2027 — Uruguay 4 da Libertadores 2028."}}};},
+    getCoverage:()=>"44 clubes; estrutura de referência da Copa AUF 2026 adaptada à primeira divisão uruguaia 2027."
+  });
+}
