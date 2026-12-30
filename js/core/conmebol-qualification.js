@@ -69,7 +69,7 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [],
       ?? leaguePlaces.copaLibertadores2028?.clubs
       ?? []
   );
-  if (cupCandidates.length || leagueRanking.length) {
+  if (cupCandidates.length >= 2 && leagueRanking.length) {
     const brazil = buildBrazilianContinentalPlaces2028({
       leagueRanking,
       cupChampion: cupProgress.champion ?? cupCandidates[0] ?? null,
