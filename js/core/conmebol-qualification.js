@@ -398,7 +398,7 @@ export function drawConmebolGroups({
   const groups = Object.fromEntries(CONMEBOL_GROUP_IDS.map(id => [id, { id, teams: [] }]));
   const associationFor = clubId => {
     const team = teamsById[clubId] ?? {};
-    return team.countryId ?? team.country ?? team.associationId ?? CONMEBOL_ASSOCIATION_BY_CLUB[clubId] ?? null;
+    return team.countryId || team.country || team.associationId || CONMEBOL_ASSOCIATION_BY_CLUB[clubId] || null;
   };
   const canPlace = (group, entry) => {
     const association = associationFor(entry.clubId);
