@@ -13,7 +13,7 @@ const allClubs = [
 ];
 const teamsById = Object.fromEntries(allClubs.map(club => [club.id, {
   ...club,
-  countryId: club.countryId ?? CONMEBOL_ASSOCIATION_BY_CLUB[club.id]
+  countryId: club.countryId || CONMEBOL_ASSOCIATION_BY_CLUB[club.id]
 }]));
 
 test("Ranking CONMEBOL 2027 cobre todos os participantes iniciais", () => {
@@ -48,7 +48,7 @@ test("Libertadores: sorteio respeita a restrição de país com exceção para u
     assert.equal(group.teams.length, 4);
     const countries = new Map();
     for (const entry of group.teams) {
-      const country = teamsById[entry.clubId].countryId ?? teamsById[entry.clubId].country;
+      const country = teamsById[entry.clubId].countryId || teamsById[entry.clubId].country;
       countries.set(country, [...(countries.get(country) ?? []), entry]);
     }
     for (const entries of countries.values()) {
