@@ -1,3 +1,8 @@
+## [0.158.16] — Etapa 73: recuperação das rotinas uruguaias
+- Restaura as funções auxiliares de calendário e classificação da liga uruguaia, preservando a nova consolidação continental.
+- Mantém a regra de vagas da Libertadores e da Sul-Americana com repasse por duplicidade ou inelegibilidade.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.15] — Etapa 73: vagas continentais da Venezuela
 - A distribuição venezuelana passa a seguir a prioridade do regulamento 2026: campeão absoluto, vice e melhores posições da tabela acumulada para a Libertadores.
 - As vagas da Sul-Americana consideram os vice-campeões do Apertura e Clausura; duplicidades e vaga de clube rebaixado são repassadas pela tabela acumulada.
