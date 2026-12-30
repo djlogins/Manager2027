@@ -8,6 +8,7 @@ import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { collectConmebolNationalPlaces } from "./conmebol-qualification.js";
 import { getParaguayContinentalPlaces } from "./paraguay-engine.js";
 import { getColombiaContinentalPlaces } from "./colombia-engine.js";
+import { getArgentinaContinentalPlaces } from "./argentina-engine.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -193,7 +194,7 @@ export function simulateGlobalFootball(career, {
         qualifiedForNextSeason: progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null,
         finalRanking: progress.finalRanking ?? null,
         nationalPlaces: typeof historicalEngine.getNationalPlaces === "function" ? historicalEngine.getNationalPlaces() : null,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         competitionComplete: progress.competitionComplete === true,
         updatedAt: historicalYear + "-12-31"
       };
@@ -394,6 +395,16 @@ export function simulateGlobalFootball(career, {
         teams: getClubsForCompetition("liga-betplay-colombia-2027")
       });
       if (colombiaPlaces.status === "completed") colombiaLeague.nationalPlaces = colombiaPlaces;
+    }
+    const argentinaLeague = season.competitions["liga-profesional-argentina-2027"];
+    const argentinaCup = season.competitions["copa-argentina-2027"];
+    if (argentinaLeague?.progressSnapshot && argentinaCup?.progressSnapshot) {
+      const argentinaPlaces = getArgentinaContinentalPlaces({
+        leagueProgress: argentinaLeague.progressSnapshot,
+        cupProgress: argentinaCup.progressSnapshot,
+        teams: getClubsForCompetition("liga-profesional-argentina-2027")
+      });
+      if (argentinaPlaces.status === "completed") argentinaLeague.nationalPlaces = argentinaPlaces;
     }
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog);
   }
