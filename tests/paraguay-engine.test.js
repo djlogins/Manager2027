@@ -45,6 +45,8 @@ test("Copa Paraguay avança por fases com chaveamento correto e termina em 78 pa
   assert.equal(result.ok,true);
  });
  assert.equal(engine.getFixtures().length,26);
+ assert.equal(engine.getFixtures().filter(m=>m.phase==="fase-1-triangular"&&m.id.includes("tri-ufi")).length,3);
+ assert.equal(engine.getFixtures().filter(m=>m.phase==="fase-1-triangular"&&m.id.includes("tri-bc")).length,3);
  playPhase("fase-1");playPhase("fase-1-triangular");
  assert.equal(engine.getAvailableMatches().filter(m=>m.phase==="fase-2").length,20);
  playPhase("fase-2");
