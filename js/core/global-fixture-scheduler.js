@@ -128,6 +128,14 @@ export function buildGlobalFixtureSchedule(career, {
             teams: getClubsForCompetition("chile-primera-2027")
           });
           if (chileSetup.status === "playoff-required") seasonParticipants.chile4Playoff = chileSetup.participants;
+          const previousSeason = career.globalFootballState?.seasons?.[String(seasonYear - 1)];
+          const conmebolAllocation = previousSeason?.conmebolAllocationNextSeason ?? previousSeason?.conmebolAllocation2028;
+          if (conmebolAllocation?.competitions) seasonParticipants.conmebol = {
+            libertadores: conmebolAllocation.competitions.libertadores ?? [],
+            sudamericana: conmebolAllocation.competitions.sudamericana ?? [],
+            complete: conmebolAllocation.complete,
+            missing: conmebolAllocation.missing ?? []
+          };
           participantsByYear.set(seasonYear, seasonParticipants);
         }
         const participants = participantsByYear.get(seasonYear);
