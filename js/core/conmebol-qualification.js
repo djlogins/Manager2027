@@ -48,10 +48,20 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [],
     venezuela: ["venezuela-liga-futve-2027"]
   };
   for (const [associationId, competitionIds] of Object.entries(primaryCompetitions)) {
-    for (const competitionId of competitionIds) {
-      const competition = catalog.find(item => item.id === competitionId);
+    const canonicalPresent = competitionIds.some(id => catalog.some(item => item.id === id));
+    const selected = canonicalPresent
+      ? competitionIds.map(id => catalog.find(item => item.id === id)).filter(Boolean)
+      : catalog.filter(item => {
+          const detected = item.countryId
+            ? String(item.countryId).toLowerCase()
+            : COUNTRY_ASSOCIATION[item.country]
+              ?? (/^(brasileirao-serie-|copa-do-brasil-|supercopa-do-brasil-)/.test(item.id ?? "") ? "brazil" : null);
+          return detected === associationId && associationId !== "brazil";
+        });
+    for (const competition of selected) {
+      const competitionId = competition.id;
       const saved = seasonSnapshot?.competitions?.[competitionId]?.nationalPlaces;
-      if (!competition || !saved) continue;
+      if (!saved) continue;
       const places = saved.places ?? {};
       const lib = places.copaLibertadores2028?.clubs ?? places.libertadores?.clubs ?? [];
       const sul = places.copaSulAmericana2028?.clubs ?? places.copaSulAmericana?.clubs ?? places.sudamericana?.clubs ?? [];
