@@ -1,11 +1,12 @@
 // Simulação autônoma de temporadas consecutivas em todas as competições cadastradas.
 import { competitions as competitionCatalog } from "../data/competitions.js";
-import { getClubById } from "../data/clubs.js";
+import { getClubById, getClubsForCompetition } from "../data/clubs.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { collectConmebolNationalPlaces } from "./conmebol-qualification.js";
+import { getParaguayContinentalPlaces } from "./paraguay-engine.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -350,6 +351,7 @@ export function simulateGlobalFootball(career, {
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
         promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
+        ...(competitionId === "paraguay-primera-2027" || competitionId === "copa-paraguay-2027" ? { progressSnapshot: clone(progress) } : {}),
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
       if (competitionId === career.competitionId && seasonYear === lastYear) {
@@ -371,6 +373,16 @@ export function simulateGlobalFootball(career, {
   for (const year of years) {
     const season = previousState.seasons[String(year)];
     if (!season?.competitions) continue;
+    const paraguayLeague = season.competitions["paraguay-primera-2027"];
+    const paraguayCup = season.competitions["copa-paraguay-2027"];
+    if (paraguayLeague?.progressSnapshot && paraguayCup?.progressSnapshot) {
+      const paraguayPlaces = getParaguayContinentalPlaces({
+        leagueProgress: paraguayLeague.progressSnapshot,
+        cupProgress: paraguayCup.progressSnapshot,
+        teams: getClubsForCompetition("paraguay-primera-2027")
+      });
+      if (paraguayPlaces.status === "completed") paraguayLeague.nationalPlaces = paraguayPlaces;
+    }
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog);
   }
   previousState.lastSummary = { fromDate, toDate, simulatedMatches: summary.simulatedMatches, competitions: summary.competitions, results: summary.results.slice(-40) };
