@@ -34,14 +34,22 @@ export function getEcuadorContinentalPlaces({
 
   // Sul-Americana: 2º, 3º e 4º da tabela regular e campeão da Copa de la Liga.
   // Se o campeão da Copa de la Liga já estiver na Libertadores, o vice recebe prioridade.
+  const excludedFromSudamericana = new Set(libertadores);
+  const leagueSudamericana = [];
+  const addLeaguePlace = id => {
+    if (leagueSudamericana.length < 3 && eligible(id) && !excludedFromSudamericana.has(id) && !leagueSudamericana.includes(id)) {
+      leagueSudamericana.push(id);
+    }
+  };
+  [ranking[1], ranking[2], ranking[3]].forEach(addLeaguePlace);
+  ranking.forEach(addLeaguePlace);
+
   const copaLigaRunnerUp = copaIntermediaProgress.runnerUp ??
     copaIntermediaProgress.finalRanking?.[1] ??
     copaIntermediaProgress.podium?.[1] ?? null;
-  const sudamericana = allocate([
-    ranking[1], ranking[2], ranking[3],
-    copaIntermediaProgress.champion,
-    copaLigaRunnerUp
-  ], 4, new Set(libertadores));
+  const copaLigaWinner = [copaIntermediaProgress.champion, copaLigaRunnerUp, ...ranking]
+    .find(id => eligible(id) && !excludedFromSudamericana.has(id) && !leagueSudamericana.includes(id));
+  const sudamericana = [...leagueSudamericana, ...(copaLigaWinner ? [copaLigaWinner] : [])];
 
   const completed = libertadores.length === 4 && sudamericana.length === 4;
   return {
