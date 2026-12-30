@@ -48,3 +48,25 @@ test("classificação e rebaixamento funcionam na temporada chilena", () => {
   assert.equal(places.places.chile4Playoff2028.status, "awaiting-copa-chile-champion");
   assert.equal(places.places.copaSulAmericana2028.clubs.length, 3);
 });
+
+import { createCopaChileEngine, createCopaDeLaLigaChileEngine } from "../js/core/chile-cup-engine.js";
+
+test("Copa Chile 2027 reúne 32 clubes de Primera y Ascenso em oito grupos", () => {
+  const cupTeams = getClubsForCompetition("copa-chile-2027");
+  assert.equal(cupTeams.length, 32);
+  assert.equal(new Set(cupTeams.map(team => team.id)).size, 32);
+  const engine = createCopaChileEngine({ teams: cupTeams });
+  assert.equal(engine.getFixtures().length, 96);
+  assert.equal(engine.getGroups().length, 8);
+  assert.equal(engine.getProgress().totalMatches, 125);
+});
+
+test("Copa de la Liga 2027 tem 16 clubes, quatro grupos e classificação de dois por grupo", () => {
+  const cupTeams = getClubsForCompetition("copa-de-la-liga-chile-2027");
+  assert.equal(cupTeams.length, 16);
+  const engine = createCopaDeLaLigaChileEngine({ teams: cupTeams });
+  assert.equal(engine.getFixtures().length, 48);
+  assert.equal(engine.getGroups().length, 4);
+  assert.equal(engine.getProgress().totalMatches, 61);
+  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.status, "pending");
+});
