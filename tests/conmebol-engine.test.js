@@ -54,7 +54,7 @@ test("Libertadores desbloqueia Fase 2, Fase 3 e grupos conforme resultados",()=>
 
 test("Sul-Americana aguarda a transferência da Libertadores antes de formar grupos",()=>{
   const engine=createSeasonEngine("sul-americana-2027",[],{
-    participants:{libertadoresPhase3Losers:["a","b","c","d"]}
+    participants:{libertadoresPhase3Losers:["palmeiras","flamengo","cruzeiro","gremio"]}
   });
   for(const match of engine.getAvailableMatches().filter(item=>item.leg===1))
     assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
@@ -70,6 +70,6 @@ test("Motores CONMEBOL não aceitam empate sem pênaltis em jogo eliminatório",
   const first=engine.getAvailableMatches().find(match=>match.leg===1);
   const second=engine.getAvailableMatches().find(match=>match.tieId===first.tieId&&match.leg===2);
   assert.equal(engine.recordMatchResult(first.id,{homeGoals:1,awayGoals:0}).ok,true);
-  assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:1}).ok,false);
-  assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:1,homePenalties:5,awayPenalties:4}).ok,true);
+  assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0}).ok,false);
+  assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0,homePenalties:5,awayPenalties:4}).ok,true);
 });
