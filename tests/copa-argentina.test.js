@@ -13,6 +13,7 @@ test("Copa Argentina 2027 cadastra os 64 participantes sem duplicidade",()=>{
   assert.equal(new Set(teams.map(team=>team.id)).size,64);
   assert.equal(teams.filter(team=>team.country==="Argentina").length,64);
   assert.equal(getCompetitionById(id).participantCount,64);
+  assert.ok(teams.every(team => team.crest || team.crestSource), "Todo participante precisa ter escudo local ou fonte externa.");
 });
 
 test("importa os 32 confrontos sorteados e gera 63 jogos eliminatórios",()=>{
