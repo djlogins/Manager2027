@@ -1,3 +1,8 @@
+## [0.158.24] — Etapa 73: repasse sequencial no Equador
+- Corrige a Sul-Americana equatoriana: primeiro são preenchidas as três vagas da tabela acumulada, repassando duplicidades às posições seguintes; depois é aplicada a vaga da Copa de la Liga, com prioridade ao vice se o campeão já estiver na Libertadores.
+- Mantém as quatro vagas da Libertadores na ordem dos títulos e posições oficiais de 2027.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.23] — Etapa 73: classificação equatoriana revisada
 - Corrige a distribuição continental para refletir o formato aprovado da LigaPro 2027: campeão e vice dos playoffs, líder da fase regular e campeão da Copa Ecuador na Libertadores; 2º, 3º e 4º da tabela e campeão da Copa de la Liga na Sul-Americana.
 - Em caso de duplicidade na Copa de la Liga, prioriza o vice antes do repasse pela tabela acumulada.
