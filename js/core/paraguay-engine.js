@@ -23,16 +23,15 @@ export function createParaguayLeagueEngine({seasonYear=2027,teams=[],savedResult
 export function createParaguayCupEngine({seasonYear=2027,teams=[],savedResults=[]}={}){
  if(teams.length!==74||new Set(teams.map(t=>t.id)).size!==74||ALL.some(id=>!teams.some(t=>t.id===id)))throw new TypeError("Copa Paraguay exige 74 clubes da base 2026.");
  const me=createMatchEngine(savedResults),rs=()=>new Map(me.getResults().map(x=>[x.matchId,x]));
- const triUFI=U.slice(0,3),triB=B.slice(0,3);
+ const triUFI=U.slice(0,3),BC=[...B,...D],triBC=BC.slice(0,3);
  const clubName=id=>teams.find(t=>t.id===id)?.name??id;
  const makeMatches=(ids,phase,tag,round,month,day)=>pairs(ids).slice(0,ids.length/2).map(([home,away],i)=>({id:`${C}-${seasonYear}-${tag}-${i+1}`,competitionId:C,seasonYear,round,phase,home,away,homeName:clubName(home),awayName:clubName(away),date:iso(seasonYear,month,day+i),allowPenalties:true,status:"scheduled"}));
- const triPairs=(ids,tag)=>[[ids[0],ids[1]],[ids[1],ids[2]],[ids[2],ids[0]]].map(([home,away],i)=>({id:`${C}-${seasonYear}-${tag}-${i+1}`,competitionId:C,seasonYear,round:1,phase:"fase-1-triangular",home,away,homeName:clubName(home),awayName:clubName(away),date:iso(seasonYear,4,12+i),allowPenalties:false,status:"scheduled"}));
+ const triPairs=(ids,tag)=>[[ids[0],ids[1]],[ids[1],ids[2]],[ids[2],ids[0]]].map(([home,away],i)=>({id:`${C}-${seasonYear}-${tag}-${i+1}`,competitionId:C,seasonYear,round:1,phase:"fase-1-triangular",home,away,homeName:clubName(home),awayName:clubName(away),date:iso(seasonYear,4,12+i*3),allowPenalties:false,status:"scheduled"}));
  const initial=[
-  ...makeMatches(B.slice(3),"fase-1","b",1,4,12),
   ...makeMatches(U.slice(3),"fase-1","ufi",1,4,12),
-  ...makeMatches(D,"fase-1","c",1,4,12),
-  ...triPairs(triB,"tri-b"),
-  ...triPairs(triUFI,"tri-ufi")
+  ...makeMatches(BC.slice(3),"fase-1","bc",1,4,12),
+  ...triPairs(triUFI,"tri-ufi"),
+  ...triPairs(triBC,"tri-bc")
  ];
  function winner(m,r){let x=r.get(m.id);if(!x)return null;if(x.homeGoals!==x.awayGoals)return x.homeGoals>x.awayGoals?m.home:m.away;if(Number.isInteger(x.homePenalties)&&Number.isInteger(x.awayPenalties)&&x.homePenalties!==x.awayPenalties)return x.homePenalties>x.awayPenalties?m.home:m.away;return null;}
  function triangleTop(ids,r){const matches=initial.filter(m=>ids.includes(m.home)&&ids.includes(m.away));if(!matches.every(m=>r.has(m.id)))return[];return rank(ids,teams,matches,r).slice(0,2).map(x=>x.clubId);}
@@ -40,14 +39,14 @@ export function createParaguayCupEngine({seasonYear=2027,teams=[],savedResults=[
   const r=rs(),out=[...initial];
   if(!initial.every(m=>r.has(m.id)))return out;
   const directWinners=initial.filter(m=>m.phase==="fase-1").map(m=>winner(m,r));
-  const advancing=[...directWinners,...triangleTop(triB,r),...triangleTop(triUFI,r)];
+  const advancing=[...directWinners,...triangleTop(triUFI,r),...triangleTop(triBC,r)];
   if(advancing.length!==24||advancing.some(x=>!x))return out;
   const stages=[
    {name:"fase-2",entrants:I,month:6,day:2},
    {name:"fase-3",entrants:H,month:7,day:1},
    {name:"oitavas",entrants:[],month:8,day:1},
    {name:"quartas",entrants:[],month:9,day:1},
-   {name:"semifinais",entrants:[],month:10,day:1}
+   {name:"semifinais",entrants:[],month:9,day:15}
   ];
   for(let n=0;n<stages.length;n++){
    const cfg=stages[n];if(cfg.entrants.length)advancing.push(...cfg.entrants);
@@ -81,8 +80,8 @@ export function createParaguayCupEngine({seasonYear=2027,teams=[],savedResults=[
   getAvailableMatches:all,
   recordMatchResult:(id,v)=>{const m=all().find(x=>x.id===id);if(!m)return{ok:false,reason:"match-not-available"};if(!ok(v?.homeGoals)||!ok(v?.awayGoals))return{ok:false,reason:"invalid-score"};if(m.allowPenalties&&v.homeGoals===v.awayGoals&&(!Number.isInteger(v.homePenalties)||!Number.isInteger(v.awayPenalties)||v.homePenalties===v.awayPenalties))return{ok:false,reason:"draw-requires-penalties"};if(!m.allowPenalties&&v.homeGoals===v.awayGoals)return{ok:false,reason:"draw-not-allowed-in-triangular"};return me.record(m,v);},
   getResults:()=>me.getResults(),getProgress:progress,getGroups:()=>[{id:"copa",name:"Copa Paraguay",clubIds:ALL}],getStandings:()=>[],getTopScorers:()=>[],getStatistics:()=>({totalMatches:78,matchesPlayed:me.getResults().length}),
-  getRules:()=>({participants:74,baseSeason:2026,phases:"Fase 1: 17 UFI, 17 Primera B e 12 Primera C; duas zonas triangulares (uma UFI e uma B) e 14 confrontos diretos; 24 avançam. Fase 2: entram 16 da Intermedia (40 clubes, 20 classificados). Fase 3: entram 12 da División de Honor (32 clubes, 16 classificados). Oitavas, quartas, semifinais, final e disputa do terceiro lugar.",tiebreaker:"Confrontos eliminatórios em jogo único, empate decidido nos pênaltis; triangulares por pontos e critérios gerais APF.",continentalPlace:"Campeão recebe Paraguay 4 na fase 1 da Libertadores 2028."}),
+  getRules:()=>({participants:74,baseSeason:2026,phases:"Fase 1: 17 UFI em 7 chaves diretas e 1 triangular; 17 Primera B + 12 Primera C em 13 chaves diretas e 1 triangular; 24 avançam. Fase 2: entram 16 da Intermedia (40 clubes, 20 classificados). Fase 3: entram 12 da División de Honor (32 clubes, 16 classificados). Oitavas, quartas, semifinais, final e disputa do terceiro lugar.",tiebreaker:"Confrontos eliminatórios em jogo único, empate decidido nos pênaltis; triangulares por pontos e critérios gerais APF.",continentalPlace:"Campeão recebe Paraguay 4 na fase 1 da Libertadores 2028."}),
   getNationalPlaces:()=>{const p=progress();return{status:p.champion?"completed":"awaiting-completion",places:{copaLibertadores2028:{clubs:p.champion?[p.champion]:[],required:1,status:p.champion?"qualified":"pending",source:"Campeão da Copa Paraguay 2027 — vaga Paraguay 4 na fase 1 da Libertadores 2028."}}};},
-  getCoverage:()=>"74 participantes da edição APF 2026 usados como base para 2027. Fase 1 separada por UFI, Primera B e Primera C; entram Intermedia na Fase 2 e División de Honor na Fase 3. Chaveamento gerado pelo jogo, não apresentado como sorteio oficial."
+  getCoverage:()=>"74 participantes da edição APF 2026 usados como base para 2027. Fase 1: classificatórias separadas para UFI e para Primera B + Primera C; entram Intermedia na Fase 2 e División de Honor na Fase 3. Chaveamento gerado pelo jogo, não apresentado como sorteio oficial."
  });
 }
