@@ -252,7 +252,7 @@ test("clubes paraguaios da primeira divisão e escudos adicionais usam fontes ex
  const paraguayLeague=getClubsForCompetition("paraguay-primera-2027");
  assert.equal(paraguayLeague.length,12);
  assert.ok(paraguayLeague.every(club=>(club.crestSource??"").startsWith("https://")), "todos os 12 clubes da liga precisam de escudo");
- for(const id of ["rubi-nu","san-lorenzo-paraguay","atletico-tembetary","presidente-hayes"]){
+ for(const id of ["rubi-nu","san-lorenzo-paraguay","atletico-tembetary","presidente-hayes","sol-de-america","deportivo-capiata","encarnacion-fc","fernando-de-la-mora","sportivo-carapegua","3-de-noviembre","1-de-marzo-fdm","tacuary","resistencia-paraguay","independiente-cg","sportivo-iteno"]){
   const club=getClubById(id);
   assert.ok(club && (club.crestSource??"").startsWith("https://"), id+" precisa de escudo");
  }
