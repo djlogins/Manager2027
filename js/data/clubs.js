@@ -386,22 +386,22 @@ export const clubs = Object.freeze([
   { id: "universidad-catolica", name: "Universidad Católica", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027", "copa-chile-2027", "copa-de-la-liga-chile-2027"], crestSource: "https://escudosfc.com.br/images/unicatolica.png" },
   { id: "universidad-de-chile", name: "Universidad de Chile", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["chile-primera-2027", "copa-chile-2027", "copa-de-la-liga-chile-2027"], crestSource: "https://escudosfc.com.br/images/unichile.png" },
   // Liga de Ascenso 2027 — participantes da Copa Chile; escudos genéricos até catalogação individual.
-  { id: "san-marcos-arica", name: "San Marcos de Arica", country: "Chile", countryId: "chile", city: "Arica", competitionIds: ["copa-chile-2027"] },
-  { id: "deportes-iquique", name: "Deportes Iquique", country: "Chile", countryId: "chile", city: "Iquique", competitionIds: ["copa-chile-2027"] },
-  { id: "deportes-antofagasta", name: "Deportes Antofagasta", country: "Chile", countryId: "chile", city: "Antofagasta", competitionIds: ["copa-chile-2027"] },
-  { id: "deportes-copiapo", name: "Deportes Copiapó", country: "Chile", countryId: "chile", city: "Copiapó", competitionIds: ["copa-chile-2027"] },
-  { id: "union-la-calera", name: "Unión La Calera", country: "Chile", countryId: "chile", city: "La Calera", competitionIds: ["copa-chile-2027"] },
-  { id: "santiago-wanderers", name: "Santiago Wanderers", country: "Chile", countryId: "chile", city: "Valparaíso", competitionIds: ["copa-chile-2027"] },
-  { id: "union-san-felipe", name: "Unión San Felipe", country: "Chile", countryId: "chile", city: "San Felipe", competitionIds: ["copa-chile-2027"] },
-  { id: "trasandino", name: "Trasandino", country: "Chile", countryId: "chile", city: "Los Andes", competitionIds: ["copa-chile-2027"] },
-  { id: "deportes-recoleta", name: "Deportes Recoleta", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["copa-chile-2027"] },
-  { id: "union-espanola", name: "Unión Española", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["copa-chile-2027"] },
-  { id: "magallanes", name: "Magallanes", country: "Chile", countryId: "chile", city: "San Bernardo", competitionIds: ["copa-chile-2027"] },
-  { id: "deportes-santa-cruz", name: "Deportes Santa Cruz", country: "Chile", countryId: "chile", city: "Santa Cruz", competitionIds: ["copa-chile-2027"] },
-  { id: "curico-unido", name: "Curicó Unido", country: "Chile", countryId: "chile", city: "Curicó", competitionIds: ["copa-chile-2027"] },
-  { id: "universidad-de-concepcion", name: "Universidad de Concepción", country: "Chile", countryId: "chile", city: "Concepción", competitionIds: ["copa-chile-2027"] },
-  { id: "deportes-temuco", name: "Deportes Temuco", country: "Chile", countryId: "chile", city: "Temuco", competitionIds: ["copa-chile-2027"] },
-  { id: "deportes-puerto-montt", name: "Deportes Puerto Montt", country: "Chile", countryId: "chile", city: "Puerto Montt", competitionIds: ["copa-chile-2027"] }
+  { id: "san-marcos-arica", name: "San Marcos de Arica", country: "Chile", countryId: "chile", city: "Arica", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/dep_arica_chi.png" },
+  { id: "deportes-iquique", name: "Deportes Iquique", country: "Chile", countryId: "chile", city: "Iquique", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/iquique_new.png" },
+  { id: "deportes-antofagasta", name: "Deportes Antofagasta", country: "Chile", countryId: "chile", city: "Antofagasta", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/antofagasta.png" },
+  { id: "deportes-copiapo", name: "Deportes Copiapó", country: "Chile", countryId: "chile", city: "Copiapó", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/depcopiapo_chi.png" },
+  { id: "union-la-calera", name: "Unión La Calera", country: "Chile", countryId: "chile", city: "La Calera", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/union_la_calera_chi.png" },
+  { id: "santiago-wanderers", name: "Santiago Wanderers", country: "Chile", countryId: "chile", city: "Valparaíso", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/wanderers.png" },
+  { id: "union-san-felipe", name: "Unión San Felipe", country: "Chile", countryId: "chile", city: "San Felipe", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/sanfelipe_ch.png" },
+  { id: "trasandino", name: "Trasandino", country: "Chile", countryId: "chile", city: "Los Andes", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/trasandino.png" },
+  { id: "deportes-recoleta", name: "Deportes Recoleta", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/dep_recoleta_chi.png" },
+  { id: "union-espanola", name: "Unión Española", country: "Chile", countryId: "chile", city: "Santiago", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/unionesp.gif" },
+  { id: "magallanes", name: "Magallanes", country: "Chile", countryId: "chile", city: "San Bernardo", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/magallanes_chi.png" },
+  { id: "deportes-santa-cruz", name: "Deportes Santa Cruz", country: "Chile", countryId: "chile", city: "Santa Cruz", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/dptes_santa_cruz_chi.jpg" },
+  { id: "curico-unido", name: "Curicó Unido", country: "Chile", countryId: "chile", city: "Curicó", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/curico_unido_chi.png" },
+  { id: "universidad-de-concepcion", name: "Universidad de Concepción", country: "Chile", countryId: "chile", city: "Concepción", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/un_concepcion_chi.png" },
+  { id: "deportes-temuco", name: "Deportes Temuco", country: "Chile", countryId: "chile", city: "Temuco", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/temuco.gif" },
+  { id: "deportes-puerto-montt", name: "Deportes Puerto Montt", country: "Chile", countryId: "chile", city: "Puerto Montt", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/puertomontt.png" }
 ]);
 
 export function getClubsForCompetition(competitionId) {
