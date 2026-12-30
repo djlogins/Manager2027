@@ -480,7 +480,7 @@ export const clubs = Object.freeze([
   { id:"independiente-azogues", name:"Independiente Azogues", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"], crestSource:"https://quesellameindependiente.com/img/escudos/ec_independiente-azogues.png" },
   { id:"insutec", name:"Insutec", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"], crestSource:"https://www.footballlogosandkits.com/images_esc3/CONM/ECUADOR/escudos/ESC_F.C.%20INSUTEC.png" },
   { id:"juventud-italiana", name:"Juventud Italiana", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"], crestSource:"https://www.footballlogosandkits.com/images_esc3/CONM/ECUADOR/escudos/ESC_JUVENTUD%20ITALIANA.png" },
-  { id:"la-union-ecuador", name:"La Unión", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"], crestSource:"https://www.escudosdefutbolyequipaciones.com/images_esc3/CONM/ECUADOR/plantillas/ESCUDO-C.D.P.%20LA%20UNI%EF%BF%BDN-PT.png" },
+  { id:"la-union-ecuador", name:"La Unión", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"], crestSource:"https://commons.wikimedia.org/wiki/Special:FilePath/Club_La_Union.png" },
   { id:"loja-city", name:"Loja City", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"] },
   { id:"nazareno", name:"Nazareno", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"] },
   { id:"primero-de-mayo", name:"Primero de Mayo", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"], crestSource:"https://www.footballlogosandkits.com/images_esc3/CONM/ECUADOR/escudos/ESC_C.D.%20PRIMERO%20DE%20MAYO.png" },
