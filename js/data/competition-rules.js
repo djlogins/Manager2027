@@ -364,6 +364,22 @@ export const competitionRules = Object.freeze({
     calendarCoverage: "Estrutura de 32 clubes e oito grupos baseada nas bases 2026; grupos e datas 2027 gerados pelo Manager2027, sujeitos à publicação das bases oficiais."
   }
 
+  ,"liga-betplay-colombia-2027":{
+    source:"DIMAYOR — formato Liga BetPlay I-2027 publicado em dezembro de 2026; regulamento detalhado 2027 pendente",
+    firstPhase:{type:"single-round-robin-plus-classics",clubs:20,rounds:20,opponents:19,classicsRound:10,matchesPerClub:20,matchesPerTournament:200,homeMatches:10,awayMatches:10},
+    quadrangulars:{type:"two-double-round-robin-groups",qualified:8,groups:2,clubsPerGroup:4,matchesPerClub:6,qualifiers:1},
+    final:{type:"two-legs",participants:2,tiebreakers:["aggregateGoalDifference","penalties"]},
+    relegation:{type:"promedio",calculation:"média de pontos por partidas disputadas no período definido pela DIMAYOR",rulesStatus:"2027-rec-pending"},
+    tiebreakers:["points","wins","goalDifference","goalsFor","headToHead","fairPlay"],
+    calendar:{aperturaStart:"2027-01-23",finalizacionStart:"2027-07-10",finalizacionDatesGenerated:true}
+  },
+  ,"copa-betplay-colombia-2027":{
+    source:"DIMAYOR — Regulamento Copa BetPlay 2026 (arts. 5–18) como referência provisória; regulamento 2027 pendente",
+    participants:{total:36,ligaBetPlay:20,torneoBetPlay:16,secondDivisionPlayable:false},
+    qualification:{competition:"copa-sul-americana-2028",slot:"Colombia 1",winnerMustBeInLigaBetPlayNextSeason:true,redistribution:"melhor elegível na reclasificación; vice não herda automaticamente"},
+    rulesStatus:"2027-regulation-pending; 2026-reference-only"
+  }
+
 });
 
 export function getCompetitionRules(competitionId) {
