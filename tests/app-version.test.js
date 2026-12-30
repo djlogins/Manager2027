@@ -11,7 +11,7 @@ const [app, index, pkg, serviceWorker, changelog] = await Promise.all([
   readFile(new URL("../service-worker.js", import.meta.url), "utf8"),
   readFile(new URL("../CHANGELOG.md", import.meta.url), "utf8")
 ]);
-const packageVersion = JSON.parse(pkg).version;
+const packageVersion = JSON.parse(pkg).version; // Conferência de versão e histórico da Etapa 73.
 const jsRoot = fileURLToPath(new URL("../js/", import.meta.url));
 async function collectRuntimeJavaScript(directory = jsRoot) {
   const entries = await readdir(directory, { withFileTypes: true });
