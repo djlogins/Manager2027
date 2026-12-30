@@ -1,3 +1,8 @@
+## [0.155.4] — Ampliação dos escudos paraguaios
+
+- Acrescenta escudos de fontes diretas para 50 dos 74 participantes da Copa Paraguay; os 24 restantes permanecem sem escudo porque não foi possível confirmar um arquivo confiável, evitando imagens inventadas ou de clubes homônimos.
+- Atualiza versão para 0.155.4 e cache offline para v258.
+
 ## [0.155.3] — Ajuste do regulamento APF e calendário da Copa Paraguay
 
 - Alinha a Fase 1 ao regulamento oficial APF 2026: UFI em 7 chaves diretas e um triangular; Primera B + Primera C em 13 chaves diretas e um triangular.
