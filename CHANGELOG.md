@@ -1,3 +1,9 @@
+## [0.158.9] — Etapa 73: integração das vagas colombianas
+- A Liga BetPlay I e II e a Copa BetPlay passam a ser consolidadas em conjunto para calcular quatro vagas à Libertadores e quatro à Sul-Americana.
+- A distribuição usa os campeões semestrais, a reclasificación e o campeão elegível da Copa BetPlay, com repasse quando o vencedor da copa não pertence à primeira divisão cadastrada.
+- Snapshots atuais e históricos preservam os dados necessários; testes de classificação colombiana adicionados.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.8] — Etapa 73: vagas bolivianas da Libertadores
 - A Copa División Profesional 2027 passa a registrar campeão e vice como Bolivia 3 e Bolivia 4 da Libertadores 2028.
 - O resultado segue o formato aprovado para 2027, preservando as duas vagas da liga para Bolivia 1 e Bolivia 2 e as quatro posições da liga para a Sul-Americana.
