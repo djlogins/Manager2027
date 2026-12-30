@@ -475,3 +475,11 @@ Esses 22 endereços externos dependem de conexão com a internet e não ficam ga
 | Paraná Clube | parana-clube | Escudos FC — parana.png |
 | Paranavaí | paranavai | Escudos FC — paranavai.png |
 | América de Propriá | america-propria | Escudos FC — america_se.png |
+
+| Canaã | canaa-df | Site oficial do Canaã — brasao.jpg |
+| Araioses | araioses | Escudos FC — araioses_ma.png |
+| CRA-MS | cra-ms | Seeklogo — Clube de Regatas Aquidauana |
+| Misto-MS | misto-ms | Wikimedia Commons — Misto Esporte Clube - Três Lagoas-MS.png |
+| Teresina | teresina | Wikimedia Commons — Escudo do Teresina.png |
+| RPE Parintins | rpe-parintins | Wikimedia Commons — RPE Parintins FC.svg |
+| Itapipoca | itapipoca | Escudos FC — itapipoca_ce.gif |
