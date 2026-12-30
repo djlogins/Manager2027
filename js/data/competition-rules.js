@@ -379,6 +379,9 @@ export const competitionRules = Object.freeze({
     qualification:{competition:"copa-sul-americana-2028",slot:"Colombia 1",winnerMustBeInLigaBetPlayNextSeason:true,redistribution:"melhor elegível na reclasificación; vice não herda automaticamente"},
     rulesStatus:"2027-regulation-pending; 2026-reference-only"
   }
+,
+  "paraguay-primera-2027": { source:"APF — Calendário oficial Copa de Primera 2027; regulamento 2026 como referência para classificação.", participants:{clubs:12}, apertura:{type:"double-round-robin",rounds:22,matches:132,startDate:"2027-01-29",endDate:"2027-06-27"}, clausura:{type:"double-round-robin",rounds:22,matches:132,startDate:"2027-07-16",endDate:"2027-12-05"}, annualTable:{type:"aggregate-apertura-clausura"}, relegation:{places:2,method:"promedio-trienal",status:"not-calculated-without-prior-season-data"}, nationalQualification:{libertadores:"Campeões Apertura e Clausura; vagas preliminares pela tabela acumulada, ajustadas à Copa Paraguay.",sudamericana:"Quatro melhores elegíveis seguintes na tabela acumulada."},calendarCoverage:"Datas oficiais de abertura e encerramento; confrontos e datas de rodada gerados pelo Manager2027."},
+  "copa-paraguay-2027": { source:"APF — Copa Paraguay 2026: 74 clubes e sistema de entrada escalonada.", participants:{total:74,sourceSeason:2026,ufi:17,primeraC:12,primeraB:17,intermedia:16,divisionHonor:12}, phases:[{phase:1,clubs:46,format:"40 em mata-mata e dois triangulares de três; 24 avançam."},{phase:2,entrants:16,division:"Intermedia",clubs:40,qualifiers:20},{phase:3,entrants:12,division:"División de Honor",clubs:32,qualifiers:16},{phase:4,name:"Oitavas"},{phase:5,name:"Quartas"},{phase:6,name:"Semifinais"},{phase:7,name:"Final"}],tiebreaker:"Partida única; pênaltis em caso de empate.",nationalQualification:{copaLibertadores:{slot:"Paraguay 4",phase:1,season:2028,ranking:["champion"],duplicate:"Redistribuição conforme APF."}}}
 
 });
 
