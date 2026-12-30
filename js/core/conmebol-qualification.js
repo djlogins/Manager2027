@@ -569,6 +569,10 @@ export function resolveConmebolTwoLegTie({ firstLeg, secondLeg } = {}) {
       !firstLeg.result || !secondLeg.result) {
     throw new TypeError("A definição exige os resultados das duas partidas.");
   }
+  if (firstLeg.home === firstLeg.away ||
+      ![firstLeg.home, firstLeg.away].every(id => id === secondLeg.home || id === secondLeg.away)) {
+    throw new Error("As duas partidas precisam envolver os mesmos dois clubes.");
+  }
   const goals = new Map([[firstLeg.home,0],[firstLeg.away,0]]);
   goals.set(firstLeg.home, goals.get(firstLeg.home) + readMatchGoals(firstLeg.result, "home"));
   goals.set(firstLeg.away, goals.get(firstLeg.away) + readMatchGoals(firstLeg.result, "away"));
