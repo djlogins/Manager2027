@@ -24,7 +24,13 @@ export function getVenezuelaContinentalPlaces(progress, teams = []) {
   const add = (list, id) => { if (id && eligible.has(id) && id !== relegated && !list.includes(id)) list.push(id); };
   const libertadores = [];
   add(libertadores, progress.champion);
-  add(libertadores, progress.runnerUp);
+  const annualLeader = eligibleRanking[0] ?? null;
+  if (annualLeader === progress.champion) {
+    add(libertadores, progress.runnerUp);
+  } else {
+    add(libertadores, annualLeader);
+    add(libertadores, progress.runnerUp);
+  }
   for (const id of eligibleRanking) { if (libertadores.length >= 4) break; add(libertadores, id); }
   if (libertadores.length !== 4) return { status: "insufficient-qualification-data", places: {} };
 
