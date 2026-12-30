@@ -1,3 +1,8 @@
+## [0.158.19] — Etapa 73: elegibilidade dos clubes chilenos
+- O cálculo do Chile 3 e do confronto Chile 4 agora exclui clubes rebaixados ao fim da temporada, usando os repasses previstos nas bases ANFP.
+- Acrescenta teste em que o campeão da Copa Chile é rebaixado e o vice assume a vaga de definição.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.18] — Etapa 73: definição do Chile 4
 - Implementa o confronto único entre o 3º colocado da Liga de Primera e o campeão elegível da Copa Chile; o vencedor fica com Chile 4 da Libertadores e o perdedor com Chile 4 da Sul-Americana.
 - Aplica as substituições por duplicidade previstas nas bases ANFP 2026: vice da Copa Chile e, se necessário, melhor colocado elegível da liga. Quando os dois finalistas da Copa de la Liga já ocupam Chile 1 e 2, Chile 3 e 4 são repassados aos 3º e 4º da liga.
