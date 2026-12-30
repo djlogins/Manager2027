@@ -335,53 +335,48 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 
 ## Escudos brasileiros adicionais — Etapa 63
 
-| Clube | Arquivo local | Origem |
+### Arquivos locais
+
+| Clube | Arquivo | Origem |
 |---|---|---|
-| real-brasilia | real-brasilia.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| passo-fundo | passo-fundo.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| monsoon | monsoon.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| monte-roraima | monte-roraima.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| sao-raimundo-rr | sao-raimundo-rr.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| galvez | galvez.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| adesg | adesg.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| atletico-acreano | atletico-acreano.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| real-noroeste | real-noroeste.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| rio-branco-es | rio-branco-es.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| vitoria-es | vitoria-es.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| icasa | icasa.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| villa-nova | villa-nova.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| atletico-gloriense | atletico-gloriense.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| lagarto | lagarto.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| uniao-sao-joao | uniao-sao-joao.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
-| cse | cse.svg | JoseArroyave/football-logos — logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| real-brasilia | real-brasilia.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| passo-fundo | passo-fundo.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| monsoon | monsoon.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| monte-roraima | monte-roraima.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| sao-raimundo-rr | sao-raimundo-rr.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| galvez | galvez.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| adesg | adesg.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| atletico-acreano | atletico-acreano.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| real-noroeste | real-noroeste.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| rio-branco-es | rio-branco-es.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| vitoria-es | vitoria-es.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| icasa | icasa.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| villa-nova | villa-nova.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| atletico-gloriense | atletico-gloriense.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| lagarto | lagarto.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| uniao-sao-joao | uniao-sao-joao.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| cse | cse.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| independencia-ac | independencia-ac.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| operario-vg | operario-vg.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| araguaina-to | araguaina-to.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| central-pe | central-pe.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| laguna | laguna.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
+| gazin-porto-velho | gazin-porto-velho.svg | JoseArroyave/football-logos — coleção logos/brazil (commit 5ab11fed47427b3003f4b276554491fe683387b1) |
 
-- Os arquivos desta etapa foram copiados da coleção brasileira do repositório [JoseArroyave/football-logos](https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil), que declara licença MIT.
-- Os 17 escudos foram vinculados aos respectivos cadastros e incluídos no cache offline v242.
+Os 23 arquivos SVG locais foram vinculados aos cadastros dos clubes e incluídos no cache offline v242. Origem: [JoseArroyave/football-logos](https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil), que declara licença MIT.
 
-| Fluminense de Feira | fluminense-de-feira.svg | JoseArroyave/football-logos — Fluminense_Esporte_Clube.svg |
-| Independência-AC | independencia-ac.svg | JoseArroyave/football-logos — Independência_Futebol_Clube.svg |
-| Operário-VG | operario-vg.svg | JoseArroyave/football-logos — Operário_Várzea-Grandense.svg |
-| Araguaína | araguaina-to.svg | JoseArroyave/football-logos — Araguaína_Futebol_e_Regatas.svg |
-| Central-PE | central-pe.svg | JoseArroyave/football-logos — Central_Sport_Club.svg |
-| Laguna | laguna.svg | JoseArroyave/football-logos — Clube_Laguna_SAF.svg |
-| Gazin Porto Velho | gazin-porto-velho.svg | JoseArroyave/football-logos — Porto_Velho_Esporte_Clube.svg |
+### Fontes externas verificadas
 
-
-## Escudos externos verificados — complemento da Etapa 63
-
-Estes oito clubes passaram a exibir escudos a partir de fontes externas identificadas. Como são endereços de terceiros, dependem de conexão com a internet e não ficam garantidos no cache offline:
-
-| Clube | Fonte |
-|---|---|
-| Feira Forte Club | Wikimedia Commons — Feira Forte Club.svg |
-| SSA FC | Wikimedia Commons — SSAFC.png |
-| Goianésia | Wikimedia Commons — Escudo Goianésia EC.png |
-| Rio Branco-AC | Site oficial do Rio Branco-AC — Logo_Rio_Branco.svg |
-| Rio Branco VN | Wikimedia Commons — Rio Branco-VN.png |
-| Murici | Wikimedia Commons — Murici SC.png |
-| Horizonte | Wikimedia Commons — Horizonte Futebol Clube.png |
-| Estrela do Norte | Wikimedia Commons — Escudo Estrela do Norte FC 2021.png |
-
+| Clube | ID no catálogo | Origem do escudo |
+|---|---|---|
+| Feira Forte Club | feira-forte | Wikimedia Commons — Feira Forte Club.svg |
+| SSA FC | ssa | Wikimedia Commons — SSAFC.png |
+| Goianésia | goianesia | Wikimedia Commons — Escudo Goianésia EC.png |
+| Rio Branco-AC | rio-branco-ac | Site oficial do Rio Branco-AC — Logo_Rio_Branco.svg |
+| Rio Branco VN | rio-branco-vn | Wikimedia Commons — Rio Branco-VN.png |
+| Murici | murici | Wikimedia Commons — Murici SC.png |
+| Horizonte | horizonte | Wikimedia Commons — Horizonte Futebol Clube.png |
+| Estrela do Norte | estrela-do-norte | Wikimedia Commons — Escudo Estrela do Norte FC 2021.png |
 | Baré | bare | Wikimedia Commons — BaréEC logo.png |
 | Santa Cruz de Natal | santa-cruz-rn | Wikimedia Commons — Santa Cruz de Natal 2023 logo.svg |
 | Izabelense | izabelense | Wikimedia Commons — Escudo Izabelense.gif |
@@ -389,11 +384,12 @@ Estes oito clubes passaram a exibir escudos a partir de fontes externas identifi
 | Flamengo-PI | flamengo-pi | Wikimedia Commons — EC Flamengo-PI (BRA) 2023.png |
 | Potiguar de Mossoró | potiguar | Wikimedia Commons — Potiguar de Mossoro logo.png |
 | Corumbaense | corumbaense | Wikimedia Commons — Escudo do Corumbaense Futebol Clube 2022.jpg |
-
 | Barcelona-RO | barcelona-ro | Escudos FC — barcelona_ro.png |
 | Sport Genus | sport-genus | Escudos FC — genus_ro.jpg |
 | Rondoniense | rondoniense | Escudos FC — rondoniense_ro.png |
 | Ji-Paraná | ji-parana | Escudos FC — ji_parana_ro.png |
 | Rolim de Moura | rolim-de-moura | Escudos FC — rolimdemoura.png |
 | Vilhena | vilhena | Escudos FC — vilhena_ro.png |
-| Gazin Porto Velho | gazin-porto-velho | Escudos FC — porto_velho_ro.png |
+| Fluminense de Feira | fluminense-de-feira | Wikimedia Commons — Fluminense de Feira.svg |
+
+Esses 22 endereços externos dependem de conexão com a internet e não ficam garantidos no cache offline. As fontes foram conferidas para corresponder ao clube indicado.
