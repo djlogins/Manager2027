@@ -105,3 +105,23 @@ export const CONMEBOL_RANKING_2027 = Object.freeze({
   "instituto": null, "deportes-limache": null, "deportes-la-serena": null,
   "albion-uru": null
 });
+
+
+// Associação nacional oficial dos participantes. Usada nas restrições dos sorteios.
+const CONMEBOL_ASSOCIATION_GROUPS = Object.freeze({
+  argentina: ["boca-juniors","river-plate","rosario-central","argentinos-juniors","platense","belgrano","independiente-rivadavia","instituto","lanus","estudiantes","barracas-central","velez-sarsfield","gimnasia-la-plata"],
+  bolivia: ["bolivar","always-ready","real-potosi","the-strongest","nacional-potosi","aurora","guabira","oriente-petrolero"],
+  brazil: ["bahia","palmeiras","flamengo","cruzeiro","fluminense","gremio","athletico-pr","santos","red-bull-bragantino","vasco","sao-paulo","atletico-mg","corinthians","coritiba"],
+  chile: ["colo-colo","universidad-de-chile","coquimbo-unido","everton","universidad-catolica","deportes-la-serena","nublense","deportes-limache"],
+  colombia: ["junior","independiente-santa-fe","america-cali","atletico-nacional","independiente-medellin","once-caldas","deportivo-cali","atletico-bucaramanga"],
+  ecuador: ["independiente-del-valle","macara","aucas","universidad-catolica-ecuador","libertad-fc-ecuador","liga-de-quito","guayaquil-city","barcelona-sc-ecuador"],
+  paraguay: ["olimpia-paraguay","nacional-paraguay","recoleta-paraguay","libertad-paraguay","guarani-paraguay","cerro-porteno","sportivo-ameliano","sportivo-trinidense"],
+  peru: ["universitario-peru","alianza-lima","fbc-melgar","sport-huancayo","cienciano","sporting-cristal","cusco-fc","deportivo-garcilaso"],
+  uruguay: ["penarol","liverpool-uru","nacional-uru","montevideo-city-torque","wanderers-uru","deportivo-maldonado","albion-uru","racing-uru"],
+  venezuela: ["carabobo","metropolitanos","deportivo-la-guaira","deportivo-tachira","ucv-venezuela","portuguesa-ven","estudiantes-merida","academia-puerto-cabello"]
+});
+export const CONMEBOL_ASSOCIATION_BY_CLUB = Object.freeze(
+  Object.fromEntries(Object.entries(CONMEBOL_ASSOCIATION_GROUPS).flatMap(([associationId, clubIds]) =>
+    clubIds.map(clubId => [clubId, associationId])
+  ))
+);
