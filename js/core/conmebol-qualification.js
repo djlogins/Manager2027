@@ -664,11 +664,12 @@ export function buildSudamericanaPlayoffFixtures({
 }
 
 
-export function rankConmebolGroupPlacements({ groups = {}, position, seed = "conmebol-performance" } = {}) {
+export function rankConmebolGroupPlacements({ groups = {}, position, seed = "conmebol-performance", rankOffset = 0 } = {}) {
   if (![1,2,3].includes(position)) throw new RangeError("A posição deve ser primeiro, segundo ou terceiro lugar do grupo.");
   const rows = Object.values(groups).map(group => {
     const standings = group.standings ?? group.table ?? [];
-    return standings.find(row => row.rank === position) ?? standings[position - 1] ?? null;
+    const row = standings.find(item => item.rank === position) ?? standings[position - 1] ?? null;
+    return row ? { ...row, groupId: group.id } : null;
   }).filter(Boolean);
   if (rows.length !== 8) throw new RangeError("A classificação comparativa exige oito grupos completos.");
   return [...rows].sort((a,b) =>
@@ -678,5 +679,5 @@ export function rankConmebolGroupPlacements({ groups = {}, position, seed = "con
     (a.redCards ?? 0)-(b.redCards ?? 0) ||
     (a.yellowCards ?? 0)-(b.yellowCards ?? 0) ||
     stableHash(seed + a.clubId)-stableHash(seed + b.clubId)
-  ).map((row,index) => ({ ...row, performanceRank: index + 1 }));
+  ).map((row,index) => ({ ...row, performanceRank: rankOffset + index + 1 }));
 }
