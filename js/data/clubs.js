@@ -438,7 +438,7 @@ export const clubs = Object.freeze([
   { id:"bogota-fc", name:"Bogotá FC", country:"Colômbia", countryId:"colombia", city:"Bogotá", competitionIds:["copa-betplay-colombia-2027"] , crestSource:"https://escudosfc.com.br/images/bogota_col.png" },
   { id:"leones-fc", name:"Leones FC", country:"Colômbia", countryId:"colombia", city:"Itagüí", competitionIds:["copa-betplay-colombia-2027"] , crestSource:"https://escudosfc.com.br/images/leones_col.png" },
   { id:"independiente-yumbo", name:"Independiente Yumbo", country:"Colômbia", countryId:"colombia", city:"Yumbo", competitionIds:["copa-betplay-colombia-2027"] , crestSource:"https://escudosfc.com.br/images/huila_col.png" },
-  { id:"atletico-fc", name:"Atlético FC", country:"Colômbia", countryId:"colombia", city:"Cali", competitionIds:["copa-betplay-colombia-2027"] , crestSource:"https://escudosfc.com.br/images/atletico_col.png" }
+  { id:"atletico-fc", name:"Atlético FC", country:"Colômbia", countryId:"colombia", city:"Cali", competitionIds:["copa-betplay-colombia-2027"] , crestSource:"https://escudosfc.com.br/images/atletico_col.png" },
   { id:"aucas", name:"Aucas", country:"Equador", countryId:"ecuador", city:"Quito", competitionIds:["liga-pro-ecuador-2027","copa-ecuador-2027","copa-intermedia-ecuador-2027"] },
   { id:"barcelona-sc-ecuador", name:"Barcelona SC", country:"Equador", countryId:"ecuador", city:"Guayaquil", competitionIds:["liga-pro-ecuador-2027","copa-ecuador-2027","copa-intermedia-ecuador-2027"] },
   { id:"deportivo-cuenca", name:"Deportivo Cuenca", country:"Equador", countryId:"ecuador", city:"Cuenca", competitionIds:["liga-pro-ecuador-2027","copa-ecuador-2027","copa-intermedia-ecuador-2027"] },
