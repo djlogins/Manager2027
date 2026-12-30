@@ -1,3 +1,8 @@
+## [0.158.20] — Etapa 73: validação do calendário Chile 4
+- Ajusta o teste de integração para usar os 16 clubes reais cadastrados na Primera División chilena, reproduzindo os mesmos participantes usados pelo calendário.
+- Mantém a exclusão dos clubes rebaixados das vagas continentais.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.19] — Etapa 73: elegibilidade dos clubes chilenos
 - O cálculo do Chile 3 e do confronto Chile 4 agora exclui clubes rebaixados ao fim da temporada, usando os repasses previstos nas bases ANFP.
 - Acrescenta teste em que o campeão da Copa Chile é rebaixado e o vice assume a vaga de definição.
