@@ -1,3 +1,9 @@
+## [0.158.15] — Etapa 73: vagas continentais da Venezuela
+- A distribuição venezuelana passa a seguir a prioridade do regulamento 2026: campeão absoluto, vice e melhores posições da tabela acumulada para a Libertadores.
+- As vagas da Sul-Americana consideram os vice-campeões do Apertura e Clausura; duplicidades e vaga de clube rebaixado são repassadas pela tabela acumulada.
+- Incluídos testes para repasses, sobreposição e inelegibilidade do último colocado.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.14] — Etapa 73: critérios oficiais de repasse do Uruguai
 - A vaga da Copa AUF Uruguay é repassada pela tabela anual quando o campeão já está classificado pela liga ou não pertence à primeira divisão elegível para a temporada continental.
 - As duas primeiras vagas seguem os finalistas da Liga AUF; a terceira vem da melhor posição anual restante.
