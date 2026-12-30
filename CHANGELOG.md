@@ -1,3 +1,9 @@
+## [0.155.3] — Ajuste do regulamento APF e calendário da Copa Paraguay
+
+- Alinha a Fase 1 ao regulamento oficial APF 2026: UFI em 7 chaves diretas e um triangular; Primera B + Primera C em 13 chaves diretas e um triangular.
+- Mantém 24 classificados para a Fase 2 e as 78 partidas oficiais, incluindo o terceiro lugar.
+- Organiza as datas geradas em janelas sucessivas para evitar sobreposição entre fases.
+
 ## [0.155.2] — Ajustes finais da Etapa 69: futebol paraguaio 2027
 
 - Corrige a primeira fase da Copa Paraguay com classificatórias separadas para UFI, Primera B e Primera C, conforme a estrutura APF de referência.
