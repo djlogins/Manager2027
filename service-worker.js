@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "manager2027-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v265`;
+const CACHE_NAME = `${CACHE_PREFIX}v266`;
 const APP_SHELL = [
   "./","./index.html","./css/global.css","./js/core/app.js","./js/core/registry.js",
   "./js/core/events.js","./js/core/game-state.js","./js/core/diagnostics.js",
@@ -67,6 +67,31 @@ const APP_SHELL = [
   "./assets/crests/argentina/alvarado.svg",
   "./assets/crests/argentina/atenas-rio-cuarto.svg",
   "./assets/crests/argentina/kimberley.svg",
+  "./assets/crests/uruguay/penarol.svg",
+  "./assets/crests/uruguay/deportivo-maldonado.svg",
+  "./assets/crests/uruguay/liverpool-uru.svg",
+  "./assets/crests/uruguay/albion-uru.svg",
+  "./assets/crests/uruguay/central-espanol.svg",
+  "./assets/crests/uruguay/juventud-las-piedras.svg",
+  "./assets/crests/uruguay/boston-river.svg",
+  "./assets/crests/uruguay/colon-uru.svg",
+  "./assets/crests/uruguay/montevideo-city-torque.svg",
+  "./assets/crests/uruguay/racing-uru.svg",
+  "./assets/crests/uruguay/nacional-uru.svg",
+  "./assets/crests/uruguay/wanderers-uru.svg",
+  "./assets/crests/uruguay/defensor-sporting.svg",
+  "./assets/crests/uruguay/cerro-uru.svg",
+  "./assets/crests/uruguay/plaza-colonia.svg",
+  "./assets/crests/uruguay/rentistas.svg",
+  "./assets/crests/uruguay/cerro-largo.svg",
+  "./assets/crests/uruguay/danubio.svg",
+  "./assets/crests/uruguay/progreso-uru.svg",
+  "./assets/crests/uruguay/atenas-san-carlos.svg",
+  "./assets/crests/uruguay/cerrito.svg",
+  "./assets/crests/uruguay/fenix-uru.svg",
+  "./assets/crests/uruguay/oriental-la-paz.svg",
+  "./assets/crests/uruguay/river-plate-uru.svg",
+  "./assets/crests/uruguay/rampla-juniors.svg",
 ];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));self.skipWaiting();});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim();});
