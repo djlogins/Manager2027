@@ -579,10 +579,14 @@ export function resolveConmebolTwoLegTie({ firstLeg, secondLeg } = {}) {
   goals.set(secondLeg.home, (goals.get(secondLeg.home) ?? 0) + readMatchGoals(secondLeg.result, "home"));
   goals.set(secondLeg.away, (goals.get(secondLeg.away) ?? 0) + readMatchGoals(secondLeg.result, "away"));
   const [home, away] = [...goals.entries()].sort((a,b) => b[1]-a[1]);
-  if (home[1] !== away[1]) return { winner: home[0], loser: away[0], aggregate: Object.fromEntries(goals), decidedBy: "aggregate" };
   const homePens = secondLeg.result.homePenalties ?? secondLeg.result.homePenaltiesScore ?? null;
   const awayPens = secondLeg.result.awayPenalties ?? secondLeg.result.awayPenaltiesScore ?? null;
-  if (homePens === null || awayPens === null) {
+  if (home[1] !== away[1]) {
+    if (homePens !== null || awayPens !== null) throw new Error("Pênaltis só podem ser registrados com empate no agregado.");
+    return { winner: home[0], loser: away[0], aggregate: Object.fromEntries(goals), decidedBy: "aggregate" };
+  }
+  if ((homePens === null) !== (awayPens === null)) throw new Error("O placar de pênaltis precisa informar os dois clubes.");
+  if (homePens === null) {
     return { winner: null, loser: null, aggregate: Object.fromEntries(goals), decidedBy: null, requiresPenalties: true };
   }
   if (Number(homePens) === Number(awayPens)) throw new Error("A disputa de pênaltis precisa ter um vencedor.");
