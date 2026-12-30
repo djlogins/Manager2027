@@ -1,3 +1,10 @@
+## [0.158.1] — Etapa 72: correções de validação
+
+- Atualiza o catálogo e os testes para os 14 clubes venezuelanos.
+- Exclui a Liga FUTVE da contagem de estaduais brasileiros usados na Série D.
+- Atualiza a validação CONMEBOL para reconhecer a Liga FUTVE como competição jogável.
+- Versão de correção: 0.158.1; cache offline v269.
+
 ## [0.158.0] — Etapa 72: Liga FUTVE 2027
 
 - Libera a Primeira Divisão venezuelana com os 14 clubes de 2027; Barquisimeto SC substitui Anzoátegui após o acesso e descenso.
