@@ -9,6 +9,7 @@ import { collectConmebolNationalPlaces } from "./conmebol-qualification.js";
 import { getParaguayContinentalPlaces } from "./paraguay-engine.js";
 import { getColombiaContinentalPlaces } from "./colombia-engine.js";
 import { getArgentinaContinentalPlaces } from "./argentina-engine.js";
+import { getUruguayContinentalPlaces } from "./uruguay-engine.js";
 import { simulateMatch } from "./match-simulation.js";
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -200,7 +201,7 @@ export function simulateGlobalFootball(career, {
         qualifiedForNextSeason: progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null,
         finalRanking: progress.finalRanking ?? null,
         nationalPlaces: typeof historicalEngine.getNationalPlaces === "function" ? historicalEngine.getNationalPlaces() : null,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         competitionComplete: progress.competitionComplete === true,
         updatedAt: historicalYear + "-12-31"
       };
@@ -360,7 +361,7 @@ export function simulateGlobalFootball(career, {
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
         promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
       if (competitionId === career.competitionId && seasonYear === lastYear) {
@@ -411,6 +412,16 @@ export function simulateGlobalFootball(career, {
         teams: getClubsForCompetition("liga-profesional-argentina-2027")
       });
       if (argentinaPlaces.status === "completed") argentinaLeague.nationalPlaces = argentinaPlaces;
+    }
+    const uruguayLeague = season.competitions["uruguay-primera-2027"];
+    const uruguayCup = season.competitions["copa-auf-uruguay-2027"];
+    if (uruguayLeague?.progressSnapshot && uruguayCup?.progressSnapshot) {
+      const uruguayPlaces = getUruguayContinentalPlaces({
+        leagueProgress: uruguayLeague.progressSnapshot,
+        cupProgress: uruguayCup.progressSnapshot,
+        teams: getClubsForCompetition("uruguay-primera-2027")
+      });
+      if (uruguayPlaces.status === "completed") uruguayLeague.nationalPlaces = uruguayPlaces;
     }
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog);
   }
