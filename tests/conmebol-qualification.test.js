@@ -236,12 +236,13 @@ test("Brasil: não classifica clube inelegível à Série A 2028 e repassa pela 
 test("CONMEBOL: mantém cinco vagas brasileiras em grupos e duas preliminares após repasse continental", () => {
   const extended = JSON.parse(JSON.stringify(nationalPlaces));
   extended.brazil.leagueRanking = Array.from({ length: 20 }, (_, i) => "brazil-league-" + (i + 1));
-  extended.brazil.cupChampion = "brazil-lib-1";
-  extended.brazil.cupRunnerUp = "brazil-lib-2";
+  extended.brazil.libertadores = extended.brazil.leagueRanking.slice(0, 7);
+  extended.brazil.cupChampion = "brazil-league-1";
+  extended.brazil.cupRunnerUp = "brazil-league-2";
   extended.brazil.eligibleSerieA2028 = extended.brazil.leagueRanking;
   const result = allocateConmebolSeason({
     nationalPlaces: extended,
-    libertadoresChampion: "brazil-lib-1",
+    libertadoresChampion: "brazil-league-1",
     sudamericanaChampion: "continental-sul-winner"
   });
   const brazilRows = result.competitions.libertadores.filter(row => row.associationId === "brazil");
@@ -249,5 +250,5 @@ test("CONMEBOL: mantém cinco vagas brasileiras em grupos e duas preliminares ap
   assert.equal(brazilRows.filter(row => row.phase === "group").length, 5);
   assert.equal(brazilRows.filter(row => row.phase === "preliminary").length, 2);
   assert.equal(brazilRows.some(row => row.clubId === "brazil-lib-1"), false);
-  assert.ok(brazilRows.some(row => row.clubId === "brazil-lib-2" && row.phase === "group"));
+  assert.ok(brazilRows.some(row => row.clubId === "brazil-league-2" && row.phase === "group"));
 });
