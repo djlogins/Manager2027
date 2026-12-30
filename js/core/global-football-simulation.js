@@ -10,7 +10,18 @@ import { getParaguayContinentalPlaces } from "./paraguay-engine.js";
 import { getColombiaContinentalPlaces } from "./colombia-engine.js";
 import { getArgentinaContinentalPlaces } from "./argentina-engine.js";
 import { getUruguayContinentalPlaces } from "./uruguay-engine.js";
+import { getChilePlayoffSetup, getChileContinentalPlaces } from "./chile-qualification.js";
 import { simulateMatch } from "./match-simulation.js";
+function getChilePlayoffParticipantsForYear(state, year) {
+  const comps = state?.seasons?.[String(year)]?.competitions ?? {};
+  const setup = getChilePlayoffSetup({
+    leagueProgress: comps["chile-primera-2027"]?.progressSnapshot,
+    copaLigaProgress: comps["copa-de-la-liga-chile-2027"]?.progressSnapshot,
+    copaChileProgress: comps["copa-chile-2027"]?.progressSnapshot,
+    teams: getClubsForCompetition("chile-primera-2027")
+  });
+  return setup.status === "playoff-required" ? setup.participants : null;
+}
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + "T00:00:00Z");
@@ -109,7 +120,7 @@ export function simulateGlobalFootball(career, {
         "paraguay-primera-2027", "copa-paraguay-2027",
         "liga-betplay-colombia-2027", "copa-betplay-colombia-2027",
         "liga-profesional-argentina-2027", "copa-argentina-2027",
-        "uruguay-primera-2027", "copa-auf-uruguay-2027"
+        "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027"
       ].includes(competitionId) && !snapshot?.progressSnapshot;
       if (snapshot?.competitionComplete === true && Array.isArray(snapshot.finalRanking) &&
           !needsNationalRefresh && !needsContinentalSnapshot) continue;
@@ -130,7 +141,9 @@ export function simulateGlobalFootball(career, {
         const historicalParticipants = {
           ...(getBrazilianSeasonParticipants(previousState, historicalYear) ?? {}),
           ...(competitionId === "supercopa-do-brasil-2027" && getSupercopaParticipants(previousState, historicalYear)
-            ? { supercopa: getSupercopaParticipants(previousState, historicalYear) } : {})
+            ? { supercopa: getSupercopaParticipants(previousState, historicalYear) } : {}),
+          ...(getChilePlayoffParticipantsForYear(previousState, historicalYear)
+            ? { chile4Playoff: getChilePlayoffParticipantsForYear(previousState, historicalYear) } : {})
         };
         historicalEngine = createSeasonEngine(competitionId, historicalResults, {
           seasonYear: historicalYear,
@@ -202,7 +215,7 @@ export function simulateGlobalFootball(career, {
         qualifiedForNextSeason: progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null,
         finalRanking: progress.finalRanking ?? null,
         nationalPlaces: typeof historicalEngine.getNationalPlaces === "function" ? historicalEngine.getNationalPlaces() : null,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         competitionComplete: progress.competitionComplete === true,
         updatedAt: historicalYear + "-12-31"
       };
@@ -218,7 +231,8 @@ export function simulateGlobalFootball(career, {
       : getBrazilianSeasonParticipants(previousState, year);
     if (base) participantsByYear.set(year, base);
     const supercopa = getSupercopaParticipants(previousState, year);
-    const participants = { ...(base ?? {}), ...(supercopa ? { supercopa } : {}) };
+    const chile4Playoff = getChilePlayoffParticipantsForYear(previousState, year);
+    const participants = { ...(base ?? {}), ...(supercopa ? { supercopa } : {}), ...(chile4Playoff ? { chile4Playoff } : {}) };
     return Object.keys(participants).length ? participants : null;
   };
   const scheduleOptions = {
@@ -362,9 +376,10 @@ export function simulateGlobalFootball(career, {
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
         promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
+      if (["chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027"].includes(competitionId)) refreshGlobalSchedule();
       if (competitionId === career.competitionId && seasonYear === lastYear) {
         selectedCompetitionResults.splice(0, selectedCompetitionResults.length,
           ...seasonResults.map(({ competitionId: _c, seasonYear: _y, date: _d, home: _h, away: _a, source: _s, ...result }) => result));
@@ -413,6 +428,20 @@ export function simulateGlobalFootball(career, {
         teams: getClubsForCompetition("liga-profesional-argentina-2027")
       });
       if (argentinaPlaces.status === "completed") argentinaLeague.nationalPlaces = argentinaPlaces;
+    }
+    const chileLeague = season.competitions["chile-primera-2027"];
+    const chileLigaCup = season.competitions["copa-de-la-liga-chile-2027"];
+    const chileCup = season.competitions["copa-chile-2027"];
+    const chilePlayoff = season.competitions["chile4-playoff-2027"];
+    if (chileLeague?.progressSnapshot && chileLigaCup?.progressSnapshot && chileCup?.progressSnapshot) {
+      const chilePlaces = getChileContinentalPlaces({
+        leagueProgress: chileLeague.progressSnapshot,
+        copaLigaProgress: chileLigaCup.progressSnapshot,
+        copaChileProgress: chileCup.progressSnapshot,
+        playoffProgress: chilePlayoff?.progressSnapshot,
+        teams: getClubsForCompetition("chile-primera-2027")
+      });
+      if (chilePlaces.status === "completed") chileLeague.nationalPlaces = chilePlaces;
     }
     const uruguayLeague = season.competitions["uruguay-primera-2027"];
     const uruguayCup = season.competitions["copa-auf-uruguay-2027"];
