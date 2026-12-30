@@ -40,6 +40,7 @@ function match(id, phase, home, away, date, names, extra={}) {
     ...(extra.round ? {round:extra.round}:{}),
     ...(extra.leg ? {leg:extra.leg,tieId:extra.tieId}:{}),
     ...(extra.allowPenalties ? {allowPenalties:true}:{}),
+    ...(extra.allowExtraTime ? {allowExtraTime:true}:{}),
     ...(extra.groupId ? {groupId:extra.groupId}:{}),
     ...(extra.neutralVenue ? {neutralVenue:true,homeAdvantage:false}:{})
   };
