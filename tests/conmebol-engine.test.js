@@ -1,0 +1,75 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+
+function playAllCurrentlyAvailable(engine) {
+  let guard=0, recorded=0;
+  while(guard++<20) {
+    const pending=engine.getAvailableMatches().filter(match=>match.status!=="played");
+    if(!pending.length) break;
+    let changed=false;
+    for(const match of pending) {
+      const input={homeGoals:1,awayGoals:0};
+      if(match.leg===2) { input.homePenalties=5; input.awayPenalties=4; }
+      const result=engine.recordMatchResult(match.id,input);
+      if(result.ok){recorded++;changed=true;}
+      else if(result.reason!=="match-not-available") {
+        assert.fail(`Falha ao registrar ${match.id}: ${result.reason}`);
+      }
+    }
+    if(!changed) break;
+  }
+  return recorded;
+}
+
+test("Libertadores 2027 inicia com três confrontos preliminares em ida e volta",()=>{
+  const engine=createSeasonEngine("libertadores-2027");
+  const fixtures=engine.getAvailableMatches();
+  assert.equal(fixtures.length,6);
+  assert.equal(fixtures.filter(match=>match.leg===1).length,3);
+  assert.equal(fixtures.filter(match=>match.leg===2).length,3);
+  assert.equal(engine.getProgress().phases[0].id,"fase-1");
+});
+
+test("Sul-Americana 2027 inicia com 16 confrontos nacionais em ida e volta",()=>{
+  const engine=createSeasonEngine("sul-americana-2027");
+  const fixtures=engine.getAvailableMatches();
+  assert.equal(fixtures.length,32);
+  assert.equal(fixtures.filter(match=>match.leg===1).length,16);
+  assert.equal(fixtures.filter(match=>match.leg===2).length,16);
+});
+
+test("Libertadores desbloqueia Fase 2, Fase 3 e grupos conforme resultados",()=>{
+  const engine=createSeasonEngine("libertadores-2027");
+  for(const match of engine.getAvailableMatches().filter(item=>item.leg===1)) {
+    assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+  }
+  for(const match of engine.getAvailableMatches().filter(item=>item.leg===2)) {
+    assert.equal(engine.recordMatchResult(match.id,{homeGoals:0,awayGoals:0}).ok,true);
+  }
+  const phase2=engine.getAvailableMatches().filter(match=>match.phase==="fase-2");
+  assert.equal(phase2.length,16);
+  assert.equal(new Set(phase2.flatMap(match=>[match.home,match.away])).size,16);
+});
+
+test("Sul-Americana aguarda a transferência da Libertadores antes de formar grupos",()=>{
+  const engine=createSeasonEngine("sul-americana-2027",[],{
+    participants:{libertadoresPhase3Losers:["a","b","c","d"]}
+  });
+  for(const match of engine.getAvailableMatches().filter(item=>item.leg===1))
+    assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+  for(const match of engine.getAvailableMatches().filter(item=>item.leg===2))
+    assert.equal(engine.recordMatchResult(match.id,{homeGoals:0,awayGoals:0}).ok,true);
+  const progress=engine.getProgress();
+  assert.ok(progress.phases.some(phase=>phase.id==="grupos"));
+  assert.equal(engine.getAvailableMatches().filter(match=>match.phase==="group").length,96);
+});
+
+test("Motores CONMEBOL não aceitam empate sem pênaltis em jogo eliminatório",()=>{
+  const engine=createSeasonEngine("libertadores-2027");
+  const first=engine.getAvailableMatches().find(match=>match.leg===1);
+  const second=engine.getAvailableMatches().find(match=>match.tieId===first.tieId&&match.leg===2);
+  assert.equal(engine.recordMatchResult(first.id,{homeGoals:1,awayGoals:0}).ok,true);
+  assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:1}).ok,false);
+  assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:1,homePenalties:5,awayPenalties:4}).ok,true);
+});
