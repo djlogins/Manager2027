@@ -562,7 +562,7 @@ export const clubs = Object.freeze([
   {"id":"general-caballero-canindeyu","name":"General Caballero (K)","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"10-de-julio","name":"10 de Julio","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"atletico-naciones-unidas","name":"Atlético Naciones Unidas","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
-  {"id":"general-caballero-alto-paraguay","name":"General Caballero (FO)","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]}
+  {"id":"general-caballero-alto-paraguay","name":"General Caballero (FO)","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   { id: "adt-peru", name: "ADT", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
   { id: "alianza-atletico", name: "Alianza Atlético", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
   { id: "alianza-lima", name: "Alianza Lima", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
