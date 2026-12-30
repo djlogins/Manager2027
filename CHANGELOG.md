@@ -1,3 +1,11 @@
+## [0.157.0] — Etapa 71: início da integração uruguaia
+
+- Cadastra os 16 clubes da Primera División 2027 e a base de 44 participantes da Copa AUF Uruguay, adaptada às movimentações conhecidas.
+- Disponibiliza a Primera División e a Copa AUF na seleção de carreira do Uruguai.
+- Inicia o motor da Liga AUF com Copa de la Liga em grupos, Apertura e Clausura; partidas individuais usam calendário gerado dentro das janelas anunciadas.
+- A progressão integral da Copa AUF e a distribuição continental automática ainda serão implementadas e testadas nesta etapa, antes do preview.
+- Atualiza versão para 0.157.0 e cache offline para v265.
+
 ## [0.156.3] — Escudos da Liga 1 peruana
 
 - Vincula escudos de referência dos 18 clubes participantes usando imagens diretas identificadas para cada equipe.
