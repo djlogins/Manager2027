@@ -1,3 +1,13 @@
+## [0.158.30] — Etapa 73: CONMEBOL 2027 integrada
+- Implementa motores completos da Libertadores e da Sul-Americana 2027, com fases preliminares, grupos, playoffs, oitavas, quartas, semifinais e finais.
+- Aplica os cruzamentos C1-C8 da Fase 3, o campeão vigente no Grupo A da Libertadores, restrições de associação nos sorteios e critérios de desempate oficiais.
+- Implementa ranking de desempenho, sorteios de oitavas, chaves fixas de quartas e semifinais e mando de campo conforme desempenho.
+- Aplica placar agregado sem gol qualificado, prorrogação de 30 minutos nas finais e pênaltis quando necessários.
+- Integra os quatro eliminados da Fase 3 da Libertadores aos grupos da Sul-Americana e os oito terceiros colocados ao playoff.
+- Integra as duas competições à simulação global, ao calendário e aos snapshots de temporada.
+- Consolida as vagas nacionais das dez associações e os campeões continentais para a alocação de 2028; a classificação permanece incompleta enquanto faltarem vagas ou campeões.
+- Atualiza versão, testes e cache offline.
+
 ## [0.158.29] — Etapa 73: base CONMEBOL 2027
 - Cadastra os 47 participantes iniciais da Libertadores e os 44 participantes iniciais da Sul-Americana, com os confrontos preliminares oficiais.
 - Registra ranking CONMEBOL 2027 e associação nacional dos clubes para os sorteios.
