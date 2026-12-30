@@ -44,7 +44,7 @@ function groupFixtures(id, year, groups, startDate) {
 }
 function makeRow(id,teams) {
   const t=teams.find(x=>x.id===id);
-  return {clubId:id,clubName:t?.name??id,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,goalDifference:0,points:0};
+  return {clubId:id,clubName:t?.name??id,played:0,wins:0,draws:0,losses:0,goalsFor:0,goalsAgainst:0,goalDifference:0,awayGoals:0,yellowCards:0,redCards:0,points:0};
 }
 function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResults=[],kind="liga"}={}) {
   const groups=kind==="liga"?LIGA_GROUPS:COPA_CHILE_GROUPS;
@@ -58,17 +58,17 @@ function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResul
   const matchEngine=createMatchEngine(savedResults);
   const resultMap=()=>new Map(matchEngine.getResults().map(r=>[r.matchId,r]));
   const groupTable=(groupId)=>{
-    const rows=new Map(groups[groupId].map(id=>[id,makeRow(id,teams)])),results=resultMap();
+    const rows=new Map(groups[groupId].map((id,index)=>[id,{...makeRow(id,teams),seed:index}])),results=resultMap();
     for(const m of initial.filter(x=>x.group===groupId)){
       const r=results.get(m.id);if(!r)continue;
       const h=rows.get(m.home),a=rows.get(m.away);h.played++;a.played++;
-      h.goalsFor+=r.homeGoals;h.goalsAgainst+=r.awayGoals;a.goalsFor+=r.awayGoals;a.goalsAgainst+=r.homeGoals;
+      h.goalsFor+=r.homeGoals;h.goalsAgainst+=r.awayGoals;a.goalsFor+=r.awayGoals;a.goalsAgainst+=r.homeGoals;a.awayGoals+=r.awayGoals;h.yellowCards+=Number(r.homeYellowCards??0);a.yellowCards+=Number(r.awayYellowCards??0);h.redCards+=Number(r.homeRedCards??0);a.redCards+=Number(r.awayRedCards??0);
       if(r.homeGoals>r.awayGoals){h.wins++;h.points+=3;a.losses++;}
       else if(r.homeGoals<r.awayGoals){a.wins++;a.points+=3;h.losses++;}
       else{h.draws++;a.draws++;h.points++;a.points++;}
     }
     return [...rows.values()].map(r=>({...r,goalDifference:r.goalsFor-r.goalsAgainst}))
-      .sort((a,b)=>b.points-a.points||b.goalDifference-a.goalDifference||b.wins-a.wins||b.goalsFor-a.goalsFor||a.clubName.localeCompare(b.clubName,"pt-BR"));
+      .sort((a,b)=>b.points-a.points||b.goalDifference-a.goalDifference||b.wins-a.wins||b.goalsFor-a.goalsFor||b.awayGoals-a.awayGoals||a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.seed-b.seed);
   };
   const groupsComplete=results=>initial.every(m=>results.has(m.id));
   function winnerSingle(match,results){
@@ -165,7 +165,7 @@ function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResul
     getGroups:()=>Object.entries(groups).map(([id,clubIds])=>({id,name:`Grupo ${id}`,clubIds})),
     getStandings:groupId=>groupId?groupTable(groupId):Object.keys(groups).flatMap(groupTable),
     getTopScorers:()=>[],getStatistics:()=>({totalMatches:getProgress().totalMatches,matchesPlayed:matchEngine.getResults().length}),
-    getRules:()=>({groups,groupStage:"quatro equipes por grupo, turno e returno; seis partidas por clube; dois primeiros avançam.",knockout:kind==="liga"?"Quartas e semifinais em ida e volta; final em jogo único.":"Oitavas, quartas e semifinais em ida e volta; final em jogo único.",participants:expected,totalMatches:getProgress().totalMatches}),
+    getRules:()=>({groups,groupStage:"quatro equipes por grupo, turno e returno; seis partidas por clube; dois primeiros avançam. Desempates: pontos, saldo de gols, vitórias, gols marcados, gols como visitante, menos cartões vermelhos, menos amarelos e ranking de grupo.",knockout:kind==="liga"?"Quartas e semifinais em ida e volta; final em jogo único.":"Oitavas, quartas e semifinais em ida e volta; final em jogo único.",participants:expected,totalMatches:getProgress().totalMatches}),
     getNationalPlaces:()=>{const p=getProgress();return {status:p.champion?"completed":"awaiting-completion",places:kind==="liga"?{copaLibertadores2028:{clubs:p.champion?[p.champion]:[],required:1,status:p.champion?"qualified":"pending",source:"Campeão da Copa de la Liga Chile 2027 — vaga Chile 3 da Libertadores 2028."}}:{chile4Playoff2028:{clubs:p.champion?[p.champion]:[],required:1,status:p.champion?"awaiting-league-third-place-and-playoff":"pending",source:"Campeão da Copa Chile 2027 disputa o Chile 4 contra o 3º colocado da Liga de Primera; perdedor recebe vaga na Sul-Americana."}}};},
     getCoverage:()=>kind==="liga"?"Copa de la Liga Chile 2027: 16 clubes da Primera División, quatro grupos, seis jogos por clube; dois primeiros avançam às quartas, depois semifinais e final. Formato 2027 reportado em dezembro de 2026; datas e grupos gerados pelo Manager2027.":"Copa Chile 2027: 32 clubes da Primera División e Primera B, oito grupos regionais; dois primeiros avançam às oitavas, quartas e semifinais em ida e volta e final única. Formato baseado nas bases oficiais de 2026 até publicação das bases 2027."
   });
