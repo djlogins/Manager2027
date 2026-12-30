@@ -81,7 +81,7 @@ export const footballContinents = Object.freeze([
       planned("copa-sul-sudeste-2027", "Copa Sul-Sudeste 2027")
     ]),
     country("chile", "Chile", [available("chile-primera-2027", "Liga de Primera Chile 2027"), available("copa-chile-2027", "Copa Chile 2027"), available("copa-de-la-liga-chile-2027", "Copa de la Liga Chile 2027")]),
-    country("colombia", "Colômbia", [planned("colombia-primera-a", "Primera A")]),
+    country("colombia", "Colômbia", [available("liga-betplay-colombia-2027", "Liga BetPlay 2027"), available("copa-betplay-colombia-2027", "Copa BetPlay 2027")]),
     country("ecuador", "Equador", [planned("ecuador-ligapro", "LigaPro Serie A")]),
     country("paraguay", "Paraguai", [planned("paraguay-primera", "Primera División")]),
     country("peru", "Peru", [planned("peru-liga-1", "Liga 1")]),
