@@ -182,3 +182,50 @@ test("CONMEBOL: consolida vagas paraguaias da liga e da Copa Paraguay", () => {
   assert.equal(result.places.copaLibertadores2028.phase1[0], "py-cup");
   assert.equal(result.places.copaSulAmericana2028.clubs.length, 4);
 });
+
+
+test("Brasil: distribui as sete vagas da Libertadores conforme o REC 2027", async () => {
+  const { buildBrazilianContinentalPlaces2028 } = await import("../js/core/conmebol-qualification.js");
+  const result = buildBrazilianContinentalPlaces2028({
+    leagueRanking: ["br-1","br-2","br-3","br-4","br-5","br-6","br-7","br-8","br-9","br-10","br-11","br-12"],
+    cupChampion: "br-cup-champ",
+    cupRunnerUp: "br-cup-runner"
+  });
+  assert.equal(result.libertadores.length, 7);
+  assert.deepEqual(result.libertadores.slice(0, 5).map(row => row.clubId),
+    ["br-1","br-2","br-3","br-4","br-cup-champ"]);
+  assert.deepEqual(result.libertadores.slice(5).map(row => row.clubId),
+    ["br-cup-runner","br-5"]);
+  assert.deepEqual(result.libertadores.map(row => row.phase),
+    ["group","group","group","group","group","preliminary","preliminary"]);
+  assert.deepEqual(result.sudamericana.map(row => row.clubId),
+    ["br-6","br-7","br-8","br-9","br-10","br-11"]);
+  assert.equal(result.complete, true);
+});
+
+test("Brasil: se o campeão da Copa também for campeão continental, o vice herda a vaga direta", async () => {
+  const { buildBrazilianContinentalPlaces2028 } = await import("../js/core/conmebol-qualification.js");
+  const result = buildBrazilianContinentalPlaces2028({
+    leagueRanking: ["br-1","br-2","br-3","br-4","br-5","br-6","br-7","br-8","br-9","br-10","br-11","br-12"],
+    cupChampion: "br-cup-champ",
+    cupRunnerUp: "br-cup-runner",
+    continentalChampions: ["br-cup-champ"]
+  });
+  assert.deepEqual(result.libertadores.slice(0, 5).map(row => row.clubId),
+    ["br-1","br-2","br-3","br-4","br-cup-runner"]);
+  assert.deepEqual(result.libertadores.slice(5).map(row => row.clubId), ["br-5","br-6"]);
+  assert.equal(result.sudamericana.some(row => row.clubId === "br-cup-champ"), false);
+});
+
+test("Brasil: não classifica clube inelegível à Série A 2028 e repassa pela tabela", async () => {
+  const { buildBrazilianContinentalPlaces2028 } = await import("../js/core/conmebol-qualification.js");
+  const result = buildBrazilianContinentalPlaces2028({
+    leagueRanking: ["br-1","br-2","br-3","br-4","br-5","br-6","br-7","br-8","br-9","br-10","br-11","br-12"],
+    cupChampion: "br-1",
+    cupRunnerUp: "br-6",
+    eligibleSerieA2028: ["br-1","br-2","br-3","br-4","br-6","br-7","br-8","br-9","br-10","br-11","br-12"]
+  });
+  assert.equal(result.libertadores.some(row => row.clubId === "br-5"), false);
+  assert.equal(result.libertadores.length, 7);
+  assert.equal(result.libertadores.some(row => row.clubId === "br-7"), true);
+});
