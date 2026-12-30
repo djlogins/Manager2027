@@ -36,3 +36,4 @@ test("catálogo, regras e motor geral reconhecem as competições paraguaias",()
  assert.equal(createSeasonEngine("copa-paraguay-2027").getFixtures().length,26);
 });
 
+
