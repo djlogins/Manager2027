@@ -1,3 +1,9 @@
+## [0.158.23] — Etapa 73: classificação equatoriana revisada
+- Corrige a distribuição continental para refletir o formato aprovado da LigaPro 2027: campeão e vice dos playoffs, líder da fase regular e campeão da Copa Ecuador na Libertadores; 2º, 3º e 4º da tabela e campeão da Copa de la Liga na Sul-Americana.
+- Em caso de duplicidade na Copa de la Liga, prioriza o vice antes do repasse pela tabela acumulada.
+- Guarda snapshots históricos das três competições equatorianas e integra o cálculo à consolidação continental global.
+- Atualiza o nome oficial da Copa de la Liga e sincroniza versão, testes e cache offline.
+
 ## [0.158.22] — Etapa 73: critérios equatorianos de classificação
 - Adiciona a consolidação das oito vagas equatorianas para 2028: campeão e vice da LigaPro, líder da fase regular e campeão elegível da Copa Ecuador na Libertadores; 2º, 3º e 4º da fase regular e campeão da Copa Intermedia na Sul-Americana.
 - Repassa vagas de campeões duplicados ou inelegíveis pela tabela regular e exclui os clubes rebaixados.
