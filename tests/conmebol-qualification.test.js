@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  allocateConmebolSeason,
+  buildSudamericana2027Entry,
+  buildSudamericanaGroupEntrants,
+  buildSudamericanaPlayoffEntrants
+} from "../js/core/conmebol-qualification.js";
+
+const nationalPlaces = Object.fromEntries([
+  ["argentina", 6], ["bolivia", 4], ["brazil", 7], ["chile", 4], ["colombia", 4],
+  ["ecuador", 4], ["paraguay", 4], ["peru", 4], ["uruguay", 4], ["venezuela", 4]
+].map(([association, count]) => [association, {
+  libertadores: Array.from({ length: count }, (_, i) => association + "-lib-" + (i + 1)),
+  sudamericana: Array.from({ length: association === "argentina" || association === "brazil" ? 6 : 4 }, (_, i) => association + "-sul-" + (i + 1))
+}]));
+
+test("CONMEBOL: respeita as 45 vagas nacionais da Libertadores e não duplica clubes", () => {
+  const result = allocateConmebolSeason({ nationalPlaces });
+  assert.equal(result.competitions.libertadores.length, 45);
+  assert.equal(new Set(result.competitions.libertadores.map(row => row.clubId)).size, 45);
+  assert.equal(result.complete, true);
+});
+
+test("CONMEBOL: campeões continentais entram sem duplicar vaga nacional", () => {
+  const result = allocateConmebolSeason({
+    nationalPlaces,
+    libertadoresChampion: "argentina-lib-3",
+    sudamericanaChampion: "brazil-sul-2"
+  });
+  assert.equal(result.competitions.libertadores.length, 45);
+  assert.equal(result.competitions.libertadores.filter(row => row.clubId === "argentina-lib-3").length, 1);
+  assert.equal(result.competitions.libertadores.filter(row => row.clubId === "brazil-sul-2").length, 1);
+});
+
+test("CONMEBOL: aponta vagas nacionais ausentes sem inventar classificados", () => {
+  const result = allocateConmebolSeason({ nationalPlaces: { brazil: { libertadores: ["a"], sudamericana: ["b"] } } });
+  assert.ok(result.missing.length > 0);
+  assert.equal(result.competitions.libertadores.length, 1);
+});
+
+test("Sul-Americana 2027: 32 entram na preliminar e 12 diretamente nos grupos", () => {
+  const result = buildSudamericana2027Entry({ nationalPlaces });
+  assert.equal(result.preliminaryClubCount, 32);
+  assert.equal(result.directGroupClubCount, 12);
+  assert.equal(result.complete, true);
+});
+
+test("Sul-Americana: 16 vencedores, 12 diretos e quatro transferidos completam 32", () => {
+  const result = buildSudamericanaGroupEntrants({
+    preliminaryWinners: Array.from({ length: 16 }, (_, i) => "winner-" + i),
+    directGroups: Array.from({ length: 12 }, (_, i) => "direct-" + i),
+    libertadoresThirdQualifyingLosers: Array.from({ length: 4 }, (_, i) => "lib-loser-" + i)
+  });
+  assert.equal(result.clubs.length, 32);
+  assert.equal(result.complete, true);
+});
+
+test("Sul-Americana: terceiros dos oito grupos da Libertadores vão ao playoff", () => {
+  const groups = Array.from({ length: 8 }, (_, i) => ({
+    rows: [{ clubId: "first-" + i }, { clubId: "second-" + i }, { clubId: "third-" + i }, { clubId: "fourth-" + i }]
+  }));
+  assert.equal(buildSudamericanaPlayoffEntrants(groups).length, 8);
+});
