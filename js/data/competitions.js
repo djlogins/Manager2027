@@ -4,7 +4,7 @@ export const competitions = Object.freeze([
   {
     id: "libertadores-2027", name: "CONMEBOL Libertadores", shortName: "Libertadores",
     season: 2027, country: "América do Sul", federation: "CONMEBOL", tier: "Competição continental",
-    status: "available", participantCount: 47, startDate: "2027-02-02", endDate: "2027-11-27",
+    status: "planned", participantCount: 47, startDate: "2027-02-02", endDate: "2027-11-27",
     format: {
       preliminary: "47 clubes: Fase 1 com seis equipes em três confrontos; Fase 2 com 16 confrontos; Fase 3 com oito confrontos. Os quatro vencedores da Fase 3 entram nos grupos e os quatro perdedores passam à fase de grupos da Sul-Americana.",
       groupStage: "32 clubes em oito grupos de quatro, seis rodadas; os dois primeiros avançam às oitavas e o terceiro vai aos playoffs da Sul-Americana.",
@@ -17,7 +17,7 @@ export const competitions = Object.freeze([
   {
     id: "sul-americana-2027", name: "CONMEBOL Sul-Americana", shortName: "Sul-Americana",
     season: 2027, country: "América do Sul", federation: "CONMEBOL", tier: "Competição continental",
-    status: "available", participantCount: 56, startDate: "2027-02-23", endDate: "2027-11-20",
+    status: "planned", participantCount: 56, startDate: "2027-02-23", endDate: "2027-11-20",
     format: {
       preliminary: "44 clubes nacionais: 32 disputam 16 confrontos de ida e volta entre clubes da mesma associação; 12 clubes da Argentina e do Brasil entram diretamente nos grupos.",
       groupStage: "32 clubes em oito grupos de quatro: 16 vencedores da preliminar, 12 diretos e quatro perdedores da Fase 3 da Libertadores.",
