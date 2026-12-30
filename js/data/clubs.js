@@ -401,7 +401,7 @@ export const clubs = Object.freeze([
   { id: "curico-unido", name: "Curicó Unido", country: "Chile", countryId: "chile", city: "Curicó", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/curico_unido_chi.png" },
   { id: "universidad-de-concepcion", name: "Universidad de Concepción", country: "Chile", countryId: "chile", city: "Concepción", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/un_concepcion_chi.png" },
   { id: "deportes-temuco", name: "Deportes Temuco", country: "Chile", countryId: "chile", city: "Temuco", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/temuco.gif" },
-  { id: "deportes-puerto-montt", name: "Deportes Puerto Montt", country: "Chile", countryId: "chile", city: "Puerto Montt", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/puertomontt.png" }
+  { id: "deportes-puerto-montt", name: "Deportes Puerto Montt", country: "Chile", countryId: "chile", city: "Puerto Montt", competitionIds: ["copa-chile-2027"], crestSource: "https://escudosfc.com.br/images/puertomontt.png" },
   // Colômbia 2027 — 20 clubes da Liga BetPlay e os demais afiliados somente para a Copa BetPlay.
   { id:"alianza-fc", name:"Alianza FC", country:"Colômbia", countryId:"colombia", city:"Valledupar", competitionIds:["liga-betplay-colombia-2027","copa-betplay-colombia-2027"] },
   { id:"america-cali", name:"América de Cali", country:"Colômbia", countryId:"colombia", city:"Cali", competitionIds:["liga-betplay-colombia-2027","copa-betplay-colombia-2027"] },
