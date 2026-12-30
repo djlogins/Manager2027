@@ -211,7 +211,7 @@ test("rotas CONMEBOL usam somente a primeira divisão e preservam as competiçõ
     colombia: ["liga-betplay-colombia-2027"],
     ecuador: ["liga-pro-ecuador-2027"],
     paraguay: ["paraguay-primera-2027"],
-    peru: ["peru-liga-1"],
+    peru: ["peru-liga-1-2027"],
     uruguay: ["uruguay-primera"],
     venezuela: ["venezuela-liga-futve"]
   };
