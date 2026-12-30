@@ -39,7 +39,7 @@ export function createParaguayCupEngine({seasonYear=2027,teams=[],savedResults=[
   const r=rs(),out=[...initial];
   if(!initial.every(m=>r.has(m.id)))return out;
   const directWinners=initial.filter(m=>m.phase==="fase-1").map(m=>winner(m,r));
-  const advancing=[...directWinners,...triangleTop(triUFI,r),...triangleTop(triBC,r)];
+  let advancing=[...directWinners,...triangleTop(triUFI,r),...triangleTop(triBC,r)];
   if(advancing.length!==24||advancing.some(x=>!x))return out;
   const stages=[
    {name:"fase-2",entrants:I,month:6,day:2},
