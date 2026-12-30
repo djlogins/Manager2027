@@ -57,7 +57,14 @@ function dateForMatch(competitionId, matchId, seasonYear, participants = null) {
 }
 function recordSimulatedMatch(engine, match, simulated) {
   let recorded = engine.recordMatchResult(match.id, simulated);
-  if (!recorded.ok && ["penalties-required","aggregate-tie-requires-penalties","draw-requires-penalties"].includes(recorded.reason)) {
+  if (!recorded.ok && recorded.reason === "extra-time-required") {
+    let hash = 0;
+    for (const character of String(match.id)) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+    const extraTimeHomeGoals = hash % 3;
+    const extraTimeAwayGoals = (hash >>> 4) % 3;
+    recorded = engine.recordMatchResult(match.id, { ...simulated, extraTimeHomeGoals, extraTimeAwayGoals });
+  }
+  if (!recorded.ok && ["penalties-required","aggregate-tie-requires-penalties","draw-requires-penalties","extra-time-tie-requires-penalties"].includes(recorded.reason)) {
     let hash = 0;
     for (const character of String(match.id)) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
     const homePenalties = 4 + (hash % 3);
