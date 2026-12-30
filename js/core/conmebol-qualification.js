@@ -79,6 +79,10 @@ export function collectConmebolNationalPlaces(seasonSnapshot = {}, catalog = [],
     });
     collected.brazil.libertadoresEntries = brazil.libertadores.map(row => ({ ...row }));
     collected.brazil.sudamericanaEntries = brazil.sudamericana.map(row => ({ ...row }));
+    collected.brazil.leagueRanking = leagueRanking;
+    collected.brazil.cupChampion = cupProgress.champion ?? cupCandidates[0] ?? null;
+    collected.brazil.cupRunnerUp = cupProgress.runnerUp ?? cupCandidates[1] ?? null;
+    collected.brazil.eligibleSerieA2028 = eligibleByAssociation.brazil ?? null;
     collected.brazil.libertadores = unique(brazil.libertadores.map(row => row.clubId));
     collected.brazil.sudamericana = unique(brazil.sudamericana.map(row => row.clubId));
   }
@@ -200,6 +204,26 @@ export function allocateConmebolSeason({
     const eligible = eligibleByAssociation[associationId] ?? null;
     const libRanking = rankedEligible(places.libertadores, eligible);
     const sulRanking = rankedEligible(places.sudamericana, eligible);
+
+    // Brasil possui fases de entrada diferentes para as vagas nacionais:
+    // cinco vagas de grupos e duas preliminares, conforme o REC 2027.
+    if (associationId === "brazil" && Array.isArray(places.leagueRanking)) {
+      const brazil = buildBrazilianContinentalPlaces2028({
+        leagueRanking: places.leagueRanking,
+        cupChampion: places.cupChampion,
+        cupRunnerUp: places.cupRunnerUp,
+        continentalChampions: continentalWinners,
+        eligibleSerieA2028: places.eligibleSerieA2028 ?? eligible
+      });
+      libertadores.push(...brazil.libertadores);
+      sudamericana.push(...brazil.sudamericana);
+      if (!brazil.complete) missing.push(...brazil.missing.map(item => ({ associationId, ...item })));
+      origins[associationId] = {
+        libertadores: brazil.libertadores.map(row => row.clubId),
+        sudamericana: brazil.sudamericana.map(row => row.clubId)
+      };
+      continue;
+    }
 
     // Os campeões continentais ocupam vagas próprias. Se também estiverem
     // classificados pela associação, a vaga nacional é repassada ao próximo
