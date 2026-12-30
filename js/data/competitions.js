@@ -568,6 +568,21 @@ export const competitions = Object.freeze([
     calendarPolicy: "Participantes da Liga de Primera e Liga de Ascenso 2027 confirmados. Estrutura de 32 clubes e oito grupos segue as bases oficiais de 2026 como referência provisória; grupos e datas gerados pelo Manager2027 até publicação das bases 2027.",
     officialSource: "Federación de Fútbol de Chile/ANFP — Bases Copa Chile 2026; Cooperativa, lista da Primera B 2027 em 28/12/2026; T13, participantes da Primera 2027 em 13/12/2026."
   }
+
+  {
+    id:"liga-betplay-colombia-2027",name:"Liga BetPlay",shortName:"Liga BetPlay",season:2027,country:"Colômbia",federation:"DIMAYOR",tier:"Primeira Divisão",status:"available",participantCount:20,startDate:"2027-01-23",endDate:"2027-12-12",
+    format:{firstPhase:"Apertura e Finalización; cada torneio tem 20 datas: 19 rodadas de todos contra todos e uma data de clássicos.",quadrangulars:"Os oito melhores avançam a dois quadrangulares semifinais de quatro clubes, com jogos de ida e volta.",final:"Os líderes dos quadrangulares disputam a final em ida e volta.",relegation:"Rebaixamento por média de pontos (promedio), conforme regulamento DIMAYOR."},
+    rulesStatus:"2027-format-reported; apertura-fixture-published; finalizacion-calendar-generated; detailed-2027-rec-pending",
+    calendarPolicy:"Abertura em janeiro e Finalización no segundo semestre; calendário da segunda metade gerado pelo Manager2027 até publicação oficial.",
+    officialSource:"DIMAYOR — fixture Liga BetPlay I-2027; RCN/Claro Sports — formato de 20 datas, clássicos e quadrangulares."
+  },
+  {
+    id:"copa-betplay-colombia-2027",name:"Copa BetPlay",shortName:"Copa BetPlay",season:2027,country:"Colômbia",federation:"DIMAYOR",tier:"Copa nacional",status:"available",participantCount:36,startDate:"2027-03-03",endDate:"2027-11-28",
+    format:{participants:"36 clubes afiliados à DIMAYOR: 20 da Liga BetPlay e 16 do Torneo BetPlay; a segunda divisão não é cadastrada como competição jogável.",stages:"Formato de 2027 pendente de publicação. A referência de 2026 prevê Fase 1A em grupos, Fase 1B em mata-mata e fases eliminatórias até a final.",continentalPlaces:"Campeão elegível recebe a vaga Colombia 1 na Copa Sul-Americana 2028. Se não estiver na Liga BetPlay na temporada seguinte ou já tiver vaga continental, a vaga é redistribuída pela reclasificación; o vice não herda automaticamente."},
+    rulesStatus:"2027-regulation-pending; 2026-DIMAYOR-regulation-reference; continental-slot-confirmed-as-2027-model",
+    calendarPolicy:"Datas e chaveamento provisórios até publicação do regulamento 2027.",
+    officialSource:"DIMAYOR — Regulamento Copa BetPlay 2026, arts. 5–18; decisões da Assembleia DIMAYOR 2026."
+  },
 ]);
 
 export function getCompetitionById(competitionId) {
