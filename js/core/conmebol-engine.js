@@ -35,7 +35,7 @@ function match(id, phase, home, away, date, names, extra={}) {
   return {
     id, competitionId: extra.competitionId, phase, home, away,
     homeName:clubName(names,home), awayName:clubName(names,away),
-    date, seasonYear:Number(date.slice(0,4)), dateSource:extra.dateSource ?? "conmebol-official-calendar-window",
+    date, seasonYear:Number(date.slice(0,4)), dateSource:extra.dateSource ?? "manager-generated-day-within-official-calendar-window",
     status:"scheduled", homeGoals:null, awayGoals:null,
     ...(extra.round ? {round:extra.round}:{}),
     ...(extra.leg ? {leg:extra.leg,tieId:extra.tieId}:{}),
@@ -278,6 +278,7 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       const hasExtraHome=input.extraTimeHomeGoals!==undefined, hasExtraAway=input.extraTimeAwayGoals!==undefined;
       const hasExtra=hasExtraHome&&hasExtraAway;
       const hasAnyExtra=hasExtraHome||hasExtraAway;
+      if(hasExtraHome!==hasExtraAway)return {ok:false,reason:"incomplete-extra-time"};
       if(input.homeGoals!==input.awayGoals&&hasAnyExtra)return {ok:false,reason:"extra-time-not-required"};
       if(input.homeGoals===input.awayGoals&&!hasExtra)return {ok:false,reason:"extra-time-required"};
       if(hasExtra&&!hasPens&&input.extraTimeHomeGoals===input.extraTimeAwayGoals)return {ok:false,reason:"extra-time-tie-requires-penalties"};
