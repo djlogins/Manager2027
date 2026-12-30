@@ -1,4 +1,11 @@
-## [0.155.1] — Correções da Etapa 69: futebol paraguaio 2027
+## [0.155.2] — Ajustes finais da Etapa 69: futebol paraguaio 2027
+
+- Corrige a primeira fase da Copa Paraguay com classificatórias separadas para UFI, Primera B e Primera C, conforme a estrutura APF de referência.
+- Completa as fases até a final e a disputa do terceiro lugar, totalizando 78 partidas.
+- Aplica os critérios de desempate do Regulamento Geral APF 2026 e sorteio simulado quando necessário.
+- Atualiza os 12 clubes da primeira divisão de 2027, preservando a base de 74 participantes da Copa de 2026.
+- Adiciona escudos com fontes verificáveis aos 12 clubes da liga e a clubes adicionais da Copa.
+- Atualiza versão para 0.155.2 e cache offline para v256.
 
 - Corrige a chave da Copa Paraguay para gerar somente a rodada ativa em cada fase, totalizando 78 partidas, incluindo a disputa do terceiro lugar.
 - Ajusta os 12 clubes da liga à composição da primeira divisão de 2027 e preserva os 74 participantes da Copa com base em 2026.
