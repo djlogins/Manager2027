@@ -1,3 +1,9 @@
+## [0.158.10] — Etapa 73: integração das vagas argentinas
+- A classificação argentina combina os campeões semestrais, a tabela anual e a Copa Argentina.
+- Repasses pela tabela anual evitam duplicidades na Libertadores e na Sul-Americana.
+- Snapshots atuais e históricos preservam os resultados necessários; testes de classificação argentina adicionados.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.9] — Etapa 73: integração das vagas colombianas
 - A Liga BetPlay I e II e a Copa BetPlay passam a ser consolidadas em conjunto para calcular quatro vagas à Libertadores e quatro à Sul-Americana.
 - A distribuição usa os campeões semestrais, a reclasificación e o campeão elegível da Copa BetPlay, com repasse quando o vencedor da copa não pertence à primeira divisão cadastrada.
