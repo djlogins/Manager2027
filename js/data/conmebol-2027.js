@@ -68,3 +68,40 @@ export const SULAMERICANA_2027 = Object.freeze({
     { id: "S1-VEN-2", home: "estudiantes-merida", away: "academia-puerto-cabello", leg1: "2027-02-23", leg2: "2027-03-02" }
   ])
 });
+
+
+// Ranking CONMEBOL publicado em 14/12/2026. null = S/R no documento oficial.
+export const CONMEBOL_RANKING_2027 = Object.freeze({
+  "palmeiras": 1, "flamengo": 2, "boca-juniors": 3, "river-plate": 4,
+  "atletico-mg": 5, "penarol": 6, "sao-paulo": 7, "fluminense": 8,
+  "liga-de-quito": 9, "nacional-uru": 10, "estudiantes": 11, "racing-argentina": 12,
+  "independiente-del-valle": 13, "olimpia-paraguay": 14, "corinthians": 15,
+  "internacional": 16, "cerro-porteno": 17, "gremio": 18, "athletico-pr": 19,
+  "botafogo": 20, "bolivar": 21, "lanus": 22, "libertad-paraguay": 23,
+  "santos": 24, "cruzeiro": 25, "colo-colo": 26, "independiente-argentina": 27,
+  "barcelona-sc-ecuador": 28, "velez-sarsfield": 29, "atletico-nacional": 30,
+  "universidad-catolica": 31, "universitario-peru": 32, "america-cali": 33,
+  "sporting-cristal": 34, "san-lorenzo": 35, "junior": 36, "fortaleza": 37,
+  "defensa-y-justicia": 38, "red-bull-bragantino": 39, "rosario-central": 40,
+  "alianza-lima": 41, "universidad-de-chile": 42, "independiente-medellin": 43,
+  "vasco": 44, "independiente-santa-fe": 45, "the-strongest": 46,
+  "emelec": 47,
+  "argentinos-juniors": 54, "deportivo-cali": 55, "deportivo-tachira": 56,
+  "fbc-melgar": 57, "cienciano": 58, "montevideo-city-torque": 59,
+  "once-caldas": 60, "coquimbo-unido": 61, "always-ready": 62,
+  "universidad-catolica-ecuador": 65, "platense": 66, "bahia": 67,
+  "independiente-rivadavia": 69, "ucv-venezuela": 88, "carabobo": 89,
+  "deportivo-la-guaira": 90, "academia-puerto-cabello": 92,
+  "racing-montevideo": 93, "liverpool-uru": 94, "atletico-bucaramanga": 95,
+  "oriente-petrolero": 98, "nacional-potosi": 101, "nacional-paraguay": 102,
+  "macara": 104, "metropolitanos": 106, "wanderers-uru": 110,
+  "sportivo-ameliano": 111, "nublense": 112, "aucas": 114,
+  "estudiantes-merida": 115, "recoleta-paraguay": 116, "belgrano": 118,
+  "cusco-fc": 124, "portuguesa-ven": 129, "deportivo-garcilaso": 142,
+  "gimnasia-la-plata": 150, "barracas-central": 158, "sport-huancayo": 161,
+  "sportivo-trinidense": 165, "guabira": 177, "coritiba": 198,
+  "real-potosi": 206, "aurora": 216, "deportivo-maldonado": 246,
+  "libertad-fc-ecuador": 255, "guayaquil-city": 265,
+  "instituto": null, "deportes-limache": null, "deportes-la-serena": null,
+  "albion-uru": null
+});
