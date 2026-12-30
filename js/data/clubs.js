@@ -488,7 +488,7 @@ export const clubs = Object.freeze([
   { id:"union-deportiva-juvenil", name:"Unión Deportiva Juvenil", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"] },
   { id:"7-de-febrero", name:"7 de Febrero", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"] },
   { id:"beju-cal-sport", name:"Bejucal Sport", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"] },
-  { id:"quito-amateur", name:"Quito", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"] }
+  { id:"quito-amateur", name:"Quito", country:"Equador", countryId:"ecuador", competitionIds:["copa-ecuador-2027"] },
   {"id":"cerro-porteno","name":"Cerro Porteño","country":"Paraguai","countryId":"paraguay","competitionIds":["paraguay-primera-2027","copa-paraguay-2027"]},
   {"id":"olimpia-paraguay","name":"Olimpia","country":"Paraguai","countryId":"paraguay","competitionIds":["paraguay-primera-2027","copa-paraguay-2027"]},
   {"id":"libertad-paraguay","name":"Libertad","country":"Paraguai","countryId":"paraguay","competitionIds":["paraguay-primera-2027","copa-paraguay-2027"]},
