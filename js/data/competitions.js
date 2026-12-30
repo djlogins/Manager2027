@@ -518,7 +518,7 @@ export const competitions = Object.freeze([
   {
     id: "division-profesional-bolivia-2027", name: "División Profesional", shortName: "Liga Boliviana",
     season: 2027, country: "Bolívia", federation: "FBF", tier: "Primeira divisão",
-    status: "available", participantCount: 16, startDate: "2027-06-06", endDate: "2027-12-12",
+    status: "available", participantCount: 16, startDate: "2027-06-06", endDate: "2027-12-31",
     format: { firstPhase: "Pontos corridos em turno e returno; 16 clubes, 30 rodadas e 240 partidas.", continentalPlaces: "Campeão e vice-campeão: Libertadores 2028; 3º ao 6º: Copa Sul-Americana 2028." },
     rulesStatus: "16-participants-confirmed; 2027-format-reported; detailed-regulations-pending-fbf",
     calendarPolicy: "Calendário gerado pelo Manager2027 de junho a dezembro, com 30 rodadas. Datas individuais são simuladas até publicação da tabela oficial.",
