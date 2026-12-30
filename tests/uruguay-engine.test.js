@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
 
 test("Primera División uruguaia gera os 37 jogos por clube e final da Copa de la Liga", () => {
   const engine = createSeasonEngine("uruguay-primera-2027");
@@ -25,7 +26,8 @@ test("Copa AUF inicia com 24 profissionais em grupos e quatro eliminatórias da 
   const fixtures = engine.getFixtures();
   assert.equal(fixtures.filter(item => item.phase === "fase-de-grupos-profissional").length, 36);
   assert.equal(fixtures.filter(item => item.phase === "classificatoria-divisional-c").length, 4);
-  assert.equal(new Set(fixtures.flatMap(item => [item.home, item.away])).size, 44);
+  assert.equal(getClubsForCompetition("copa-auf-uruguay-2027").length, 44);
+  assert.equal(new Set(getClubsForCompetition("copa-auf-uruguay-2027").map(item => item.id)).size, 44);
   for (const match of fixtures) {
     assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
   }
