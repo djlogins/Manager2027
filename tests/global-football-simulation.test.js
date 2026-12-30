@@ -206,5 +206,5 @@ test("simulação global transfere os quatro eliminados da Libertadores para os 
   assert.equal(lib.libertadoresPhase3Losers.length,4);
   assert.ok(sud.phases.some(phase=>phase.id==="grupos"));
   assert.equal(sud.groups && Object.keys(sud.groups).length,8);
-  assert.equal(sud.generatedFixtures.filter(match=>match.phase==="grupos").length,96);
+  assert.equal(sud.generatedFixtures.filter(match=>match.phase==="group").length,96);
 });
