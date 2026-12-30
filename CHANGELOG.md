@@ -1,3 +1,13 @@
+## [0.147.0] — Etapa 64: Copa Argentina 2027
+
+- Adiciona os 34 clubes que completam os 64 participantes oficiais da Copa Argentina.
+- Importa os 32 confrontos sorteados dos 32 avos de final.
+- Implementa seis fases eliminatórias em jogo único, campo neutro e decisão por pênaltis.
+- Conecta o campeão à vaga da Copa Libertadores 2028.
+- Integra a competição à geografia argentina, ao calendário e ao motor geral de temporadas.
+- Atualiza o cache offline para v243; saves existentes preservados.
+- As datas dos jogos além do início previsto em 20/01 e das fases posteriores ainda são geradas pelo Manager2027, pois a programação detalhada não foi publicada.
+
 ## [0.146.0] — Etapa 63: escudos brasileiros adicionais
 
 - Vincula 23 escudos locais e 107 fontes externas a clubes brasileiros que estavam sem imagem no catálogo.
