@@ -11,16 +11,16 @@ const SUD = "sul-americana-2027";
 const GROUP_DATES = ["2027-04-07","2027-04-13","2027-04-27","2027-05-04","2027-05-18","2027-05-25"];
 const KNOCKOUT = {
   libertadores: [
-    { id:"oitavas", name:"Oitavas de final", dates:["2027-08-11","2027-08-18"], legs:2 },
-    { id:"quartas", name:"Quartas de final", dates:["2027-09-15","2027-09-22"], legs:2 },
-    { id:"semifinal", name:"Semifinais", dates:["2027-10-20","2027-10-27"], legs:2 },
-    { id:"final", name:"Final", dates:["2027-11-27"], legs:1 }
+    { id:"oitavas", name:"Oitavas de final", dates:["2027-08-11","2027-08-18"], legs:2, count:8 },
+    { id:"quartas", name:"Quartas de final", dates:["2027-09-15","2027-09-22"], legs:2, count:4 },
+    { id:"semifinal", name:"Semifinais", dates:["2027-10-20","2027-10-27"], legs:2, count:2 },
+    { id:"final", name:"Final", dates:["2027-11-27"], legs:1, count:1 }
   ],
   sudamericana: [
-    { id:"oitavas", name:"Oitavas de final", dates:["2027-08-11","2027-08-18"], legs:2 },
-    { id:"quartas", name:"Quartas de final", dates:["2027-09-15","2027-09-22"], legs:2 },
-    { id:"semifinal", name:"Semifinais", dates:["2027-10-20","2027-10-27"], legs:2 },
-    { id:"final", name:"Final", dates:["2027-11-20"], legs:1 }
+    { id:"oitavas", name:"Oitavas de final", dates:["2027-08-11","2027-08-18"], legs:2, count:8 },
+    { id:"quartas", name:"Quartas de final", dates:["2027-09-15","2027-09-22"], legs:2, count:4 },
+    { id:"semifinal", name:"Semifinais", dates:["2027-10-20","2027-10-27"], legs:2, count:2 },
+    { id:"final", name:"Final", dates:["2027-11-20"], legs:1, count:1 }
   ]
 };
 const unique = values => [...new Set(values.filter(Boolean))];
@@ -35,7 +35,7 @@ function match(id, phase, home, away, date, names, extra={}) {
   return {
     id, competitionId: extra.competitionId, phase, home, away,
     homeName:clubName(names,home), awayName:clubName(names,away),
-    date, dateSource:extra.dateSource ?? "conmebol-official-calendar-window",
+    date, seasonYear:Number(date.slice(0,4)), dateSource:extra.dateSource ?? "conmebol-official-calendar-window",
     status:"scheduled", homeGoals:null, awayGoals:null,
     ...(extra.round ? {round:extra.round}:{}),
     ...(extra.leg ? {leg:extra.leg,tieId:extra.tieId}:{}),
@@ -158,7 +158,6 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       const complete3=winners3.length===4&&winners3.every(Boolean);
       addPhase("fase-3","Fase 3",fixtures3,complete3,"Quatro confrontos em ida e volta; vencedores entram nos grupos e perdedores transferem-se à Sul-Americana.");
       if(!complete3) return finish();
-      const sortedThirds=rankConmebolGroupPlacements; // keep helper reference for later stage
       libPhase3Losers=winners3.map(item=>item.loser);
       const pots=buildLibertadoresGroupPots({
         directTeams:data.groupDirect,phase3Winners:winners3.map(item=>item.winner),
@@ -236,7 +235,7 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
         competitionId,seasonYear,phases,note,groups:groupTables??groups??null,
         champion,runnerUp,competitionComplete:Boolean(champion),
         finalRanking:champion?[champion,runnerUp]:null,
-        matchesPlayed:played,matchesTotal:isLib?77:77,
+        matchesPlayed:played,matchesTotal:isLib?155:173,
         libertadoresThirds:libThirds,libertadoresPhase3Losers:libPhase3Losers,
         generatedFixtures:allFixtures
       };
