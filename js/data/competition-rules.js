@@ -330,7 +330,7 @@ export const competitionRules = Object.freeze({
     source: "ANFP — formato de Primera División de 30 datas e dois rebaixados; regras de 2027 detalhadas ainda pendentes",
     firstPhase: { type: "double-round-robin", clubs: 16, rounds: 30, matches: 240, matchesPerClub: 30 },
     champion: { criterion: "most-points-after-30-rounds", tiedFirstPlace: "single-match; penalties-if-drawn" },
-    tiebreakers: ["points","goalDifference","wins","goalsFor","awayGoals","redCards","yellowCards","lot"],
+    tiebreakers: ["points","wins","goalDifference","goalsFor","headToHead","redCards","yellowCards"],
     relegation: { places: 2, destination: "chile-primera-b-2028" },
     nationalQualification: {
       copaLibertadores: { directGroupStage: 2, ranking: [1,2], season: 2028 },
