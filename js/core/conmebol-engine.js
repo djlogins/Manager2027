@@ -49,6 +49,13 @@ function tieWinner(first,second,results) {
   if(!hasScore(a) || (second && !hasScore(b))) return null;
   if(!second) {
     if(a.homeGoals!==a.awayGoals) return {winner:a.homeGoals>a.awayGoals?first.home:first.away,loser:a.homeGoals>a.awayGoals?first.away:first.home};
+    if(first.allowExtraTime===true) {
+      if(!Number.isInteger(a.extraTimeHomeGoals)||!Number.isInteger(a.extraTimeAwayGoals)) return null;
+      if(a.extraTimeHomeGoals!==a.extraTimeAwayGoals) return {
+        winner:a.extraTimeHomeGoals>a.extraTimeAwayGoals?first.home:first.away,
+        loser:a.extraTimeHomeGoals>a.extraTimeAwayGoals?first.away:first.home
+      };
+    }
     if(Number.isInteger(a.homePenalties)&&Number.isInteger(a.awayPenalties)&&a.homePenalties!==a.awayPenalties)
       return {winner:a.homePenalties>a.awayPenalties?first.home:first.away,loser:a.homePenalties>a.awayPenalties?first.away:first.home};
     return null;
@@ -92,7 +99,9 @@ function makeKnockoutRound({competitionId,phase,qualifiers,dates,names,year,roun
   const fixtures=[];
   qualifiers.forEach(([home,away],index)=>{
     const id=`${competitionId}-${year}-${phase}-${index+1}`;
-    if(legs===1) fixtures.push(match(id,phase,home,away,shiftYear(dates[0],year),names,{competitionId,round,allowPenalties:true}));
+    if(legs===1) fixtures.push(match(id,phase,home,away,shiftYear(dates[0],year),names,{
+      competitionId,round,allowPenalties:true,allowExtraTime:phase==="final"
+    }));
     else fixtures.push(...makeTwoLegTie(id,competitionId,phase,home,away,dates,names,year,{round}));
   });
   return fixtures;
@@ -264,6 +273,15 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       const aggregateAway=firstResult.awayGoals+input.homeGoals;
       if(aggregateHome===aggregateAway&&!hasPens)return {ok:false,reason:"aggregate-tie-requires-penalties"};
       if(aggregateHome!==aggregateAway&&hasPens)return {ok:false,reason:"penalties-require-aggregate-tie"};
+    } else if(fixture.allowExtraTime) {
+      const hasExtraHome=input.extraTimeHomeGoals!==undefined, hasExtraAway=input.extraTimeAwayGoals!==undefined;
+      const hasExtra=hasExtraHome&&hasExtraAway;
+      const hasAnyExtra=hasExtraHome||hasExtraAway;
+      if(input.homeGoals!==input.awayGoals&&hasAnyExtra)return {ok:false,reason:"extra-time-not-required"};
+      if(input.homeGoals===input.awayGoals&&!hasExtra)return {ok:false,reason:"extra-time-required"};
+      if(hasExtra&&!hasPens&&input.extraTimeHomeGoals===input.extraTimeAwayGoals)return {ok:false,reason:"extra-time-tie-requires-penalties"};
+      if(hasExtra&&input.extraTimeHomeGoals!==input.extraTimeAwayGoals&&hasPens)return {ok:false,reason:"penalties-not-required"};
+      if(hasExtra&&input.extraTimeHomeGoals===input.extraTimeAwayGoals&&hasPens&&input.homePenalties===input.awayPenalties)return {ok:false,reason:"invalid-penalties"};
     } else if(fixture.allowPenalties) {
       if(input.homeGoals===input.awayGoals&&!hasPens)return {ok:false,reason:"draw-requires-penalties"};
       if(input.homeGoals!==input.awayGoals&&hasPens)return {ok:false,reason:"penalties-require-draw"};
