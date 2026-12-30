@@ -10,6 +10,7 @@ import { createArgentineSeasonEngine } from "./argentina-engine.js";
 import { createColombiaLeagueEngine, createCopaBetPlayEngine } from "./colombia-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
+import { createParaguayLeagueEngine, createParaguayCupEngine } from "./paraguay-engine.js";
 import { createCopaChileEngine, createCopaDeLaLigaChileEngine } from "./chile-cup-engine.js";
 import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
@@ -77,6 +78,8 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027, participants = null } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "paraguay-primera-2027") { const e=createParaguayLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
+  if (competitionId === "copa-paraguay-2027") { const e=createParaguayCupEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "copa-argentina-2027") {
     const teams = getClubsForCompetition(competitionId);
     const cup = createCopaArgentinaSeasonEngine({ seasonYear, teams, savedResults });
