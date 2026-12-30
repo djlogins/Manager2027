@@ -47,7 +47,7 @@ test("Liga 1 Peru: gera Play-Offs jogáveis no cenário de bicampeão e aloca va
   assert.equal(engine.recordMatchResult(secondLeg.id, { homeGoals: 1, awayGoals: 0, homePenalties: 4, awayPenalties: 3 }).ok, true);
   const finalLegs = engine.getAvailableMatches().filter(match => match.phase === "playoff-fase-2");
   assert.equal(finalLegs.length, 2);
-  for (const match of finalLegs) assert.equal(engine.recordMatchResult(match.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
+  for (const match of finalLegs) {\n    const score = match.leg === 2 ? { homeGoals: 1, awayGoals: 0, homePenalties: 4, awayPenalties: 3 } : { homeGoals: 1, awayGoals: 0 };\n    assert.equal(engine.recordMatchResult(match.id, score).ok, true);\n  }
   const places = engine.getNationalPlaces();
   assert.equal(places.status, "completed");
   assert.equal(places.places.copaLibertadores2028.clubs.length, 4);
