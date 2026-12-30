@@ -515,7 +515,6 @@ export function simulateGlobalFootball(career, {
     season.conmebolNationalPlaces = collectConmebolNationalPlaces(season, competitionCatalog, {
       eligibleByAssociation
     });
-    if (year === 2027) season.conmebolAllocation2028 = clone(season.conmebolAllocationNextSeason);
     const libertadoresChampion = season.competitions["libertadores-2027"]?.progressSnapshot?.champion ?? null;
     const sudamericanaChampion = season.competitions["sul-americana-2027"]?.progressSnapshot?.champion ?? null;
     season.continentalChampions = [libertadoresChampion, sudamericanaChampion].filter(Boolean);
@@ -526,6 +525,7 @@ export function simulateGlobalFootball(career, {
       sudamericanaChampion,
       eligibleByAssociation
     });
+    if (year === 2027) season.conmebolAllocation2028 = clone(season.conmebolAllocationNextSeason);
   }
   previousState.lastSummary = { fromDate, toDate, simulatedMatches: summary.simulatedMatches, competitions: summary.competitions, results: summary.results.slice(-40) };
   return {
