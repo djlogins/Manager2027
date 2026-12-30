@@ -104,7 +104,13 @@ export function simulateGlobalFootball(career, {
         (competitionId !== "brasileirao-serie-a-2027" && !Array.isArray(snapshot?.promoted)) ||
         (competitionId === "brasileirao-serie-d-2027" && !Array.isArray(snapshot?.qualifiedForNextSeason))
       );
-      if (snapshot?.competitionComplete === true && Array.isArray(snapshot.finalRanking) && !needsNationalRefresh) continue;
+      const needsContinentalSnapshot = [
+        "paraguay-primera-2027", "copa-paraguay-2027",
+        "liga-betplay-colombia-2027", "copa-betplay-colombia-2027",
+        "liga-profesional-argentina-2027", "copa-argentina-2027"
+      ].includes(competitionId) && !snapshot?.progressSnapshot;
+      if (snapshot?.competitionComplete === true && Array.isArray(snapshot.finalRanking) &&
+          !needsNationalRefresh && !needsContinentalSnapshot) continue;
 
       const allStoredHistoricalResults = normalizeResults(previousState.competitions[competitionId]?.results);
       let historicalResults = resultsForSeason(allStoredHistoricalResults, historicalYear);
