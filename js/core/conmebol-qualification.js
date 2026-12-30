@@ -103,6 +103,12 @@ export function allocateConmebolSeason({
     if (sulRanking.length < rules.sudamericana) missing.push({ associationId, competition: "sudamericana", required: rules.sudamericana, available: sulRanking.length });
     const lib = fillSlots(libRanking, rules.libertadores);
     const sul = fillSlots(sulRanking, rules.sudamericana, lib);
+    if (lib.length < rules.libertadores && !missing.some(item => item.associationId === associationId && item.competition === "libertadores")) {
+      missing.push({ associationId, competition: "libertadores", required: rules.libertadores, available: lib.length });
+    }
+    if (sul.length < rules.sudamericana && !missing.some(item => item.associationId === associationId && item.competition === "sudamericana")) {
+      missing.push({ associationId, competition: "sudamericana", required: rules.sudamericana, available: sul.length });
+    }
     libertadores.push(...lib.map((clubId, index) => ({ clubId, associationId, slot: index + 1, source: "national" })));
     sudamericana.push(...sul.map((clubId, index) => ({ clubId, associationId, slot: index + 1, source: "national" })));
     origins[associationId] = { libertadores: lib, sudamericana: sul };
