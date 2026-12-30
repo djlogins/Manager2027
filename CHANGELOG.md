@@ -1,3 +1,7 @@
+## [0.158.4] — Etapa 73: validação de vagas CONMEBOL sem duplicidades
+- Identifica vagas insuficientes quando clubes já alocados à Libertadores também aparecem na lista da Sul-Americana.
+- Mantém a distribuição incompleta explícita, sem preencher vagas artificialmente.
+
 ## [0.158.3] — Etapa 73: base de integração CONMEBOL
 
 - Snapshots históricos e atuais passam a preservar as saídas de vagas nacionais dos motores de competição.
