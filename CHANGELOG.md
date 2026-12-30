@@ -1,3 +1,10 @@
+## [0.158.28] — Etapa 73: repasses brasileiros CONMEBOL
+- Aplica as cinco vagas nacionais de grupos e duas preliminares da Libertadores conforme o REC da Série A 2027.
+- Repassa vagas quando campeão ou vice da Copa do Brasil também aparece na classificação do Brasileirão ou já possui vaga continental.
+- Considera a elegibilidade na Série A de 2028 e não fecha a distribuição brasileira antes da definição do campeão e vice da Copa do Brasil.
+- Preserva a fase de entrada de cada vaga e inclui testes de repasse, duplicidade e elegibilidade.
+- Atualiza versão e cache offline.
+
 ## [0.158.27] — Etapa 73: validação do repasse continental
 - Corrige o teste de repasse para verificar o identificador do clube dentro do registro de vaga.
 - Mantém a regra de reposição da vaga nacional quando o campeão continental já estava classificado.
