@@ -357,3 +357,11 @@ Biblioteca local de escudos. Os arquivos são armazenados no próprio aplicativo
 
 - Os arquivos desta etapa foram copiados da coleção brasileira do repositório [JoseArroyave/football-logos](https://github.com/JoseArroyave/football-logos/tree/5ab11fed47427b3003f4b276554491fe683387b1/logos/brazil), que declara licença MIT.
 - Os 17 escudos foram vinculados aos respectivos cadastros e incluídos no cache offline v242.
+
+| Fluminense de Feira | fluminense-de-feira.svg | JoseArroyave/football-logos — Fluminense_Esporte_Clube.svg |
+| Independência-AC | independencia-ac.svg | JoseArroyave/football-logos — Independência_Futebol_Clube.svg |
+| Operário-VG | operario-vg.svg | JoseArroyave/football-logos — Operário_Várzea-Grandense.svg |
+| Araguaína | araguaina-to.svg | JoseArroyave/football-logos — Araguaína_Futebol_e_Regatas.svg |
+| Central-PE | central-pe.svg | JoseArroyave/football-logos — Central_Sport_Club.svg |
+| Laguna | laguna.svg | JoseArroyave/football-logos — Clube_Laguna_SAF.svg |
+| Gazin Porto Velho | gazin-porto-velho.svg | JoseArroyave/football-logos — Porto_Velho_Esporte_Clube.svg |
