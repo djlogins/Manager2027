@@ -189,7 +189,7 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       phases.push({id,name,state:phaseState(fixtures,results,complete),matches:fixtures.map(item=>({...item,...(results.has(item.id)?{...results.get(item.id),status:"played"}:{})})),note});
     };
     let champion=null,runnerUp=null,libThirds=[],libPhase3Losers=[];
-    let groups=null,groupFixtures=[],groupTables=null;
+    let groups=null,groupFixtures=[],groupTables=null,performanceRankByClub=new Map();
     const first=generated.get(isLib?"fase-1":"primeira-fase")??[];
     const firstWinners=resolveTies(first,results);
     const firstComplete=firstWinners.length>0&&firstWinners.every(Boolean);
@@ -252,51 +252,75 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
     if(!groupComplete) return finish();
 
     if(isLib) {
-      const thirds=rankConmebolGroupPlacements({groups:groupTables,position:3});
+      const leaders=rankConmebolGroupPlacements({groups:groupTables,position:1,rankOffset:0});
+      const runners=rankConmebolGroupPlacements({groups:groupTables,position:2,rankOffset:8});
+      const thirds=rankConmebolGroupPlacements({groups:groupTables,position:3,rankOffset:16});
       libThirds=thirds.map(item=>item.clubId);
-      const pairs=groupKnockoutPairs(groupTables);
-      let next=pairs, roundIndex=0;
+      const draw=drawLibertadoresRoundOf16(groupTables,LIB+"-2027");
+      performanceRankByClub=draw.rankByClub;
+      let next=draw.pairs, roundIndex=0;
       for(const config of KNOCKOUT.libertadores) {
-        const fixtures=makeKnockoutRound({competitionId,phase:config.id,qualifiers:next,dates:config.dates,names,year:seasonYear,round:roundIndex+4,legs:config.legs});
+        const fixtures=makeKnockoutRound({
+          competitionId,phase:config.id,qualifiers:next,dates:config.dates,names,
+          year:seasonYear,round:roundIndex+4,legs:config.legs,rankByClub:performanceRankByClub
+        });
         generated.set(config.id,fixtures);
         const winners=resolveTies(fixtures,results);
         const complete=winners.length===config.count&&winners.every(Boolean);
-        addPhase(config.id,config.name,fixtures,complete,config.legs===2?"Ida e volta; placar agregado e pênaltis se necessário.":"Final em jogo único; empate decidido por pênaltis.");
+        addPhase(config.id,config.name,fixtures,complete,
+          config.legs===2?"Ida e volta; mando definido pelo desempenho da fase de grupos; pênaltis se necessário.":
+          "Final em campo neutro; prorrogação e pênaltis se necessário.");
         if(!complete) return finish();
         if(config.id==="final") {champion=winners[0].winner;runnerUp=winners[0].loser;break;}
         const advancing=winners.map(item=>item.winner);
-        next=Array.from({length:advancing.length/2},(_,i)=>[advancing[i*2],advancing[i*2+1]]);
+        if(config.id==="oitavas") next=bracketQuarterfinals(advancing,performanceRankByClub);
+        else if(config.id==="quartas") next=bracketSemifinals(advancing,performanceRankByClub);
+        else next=[advancing];
         roundIndex++;
       }
     } else {
-      const seconds=rankConmebolGroupPlacements({groups:groupTables,position:2}).map(item=>item.clubId);
+      const seconds=rankConmebolGroupPlacements({groups:groupTables,position:2,rankOffset:8});
       const thirds=unique(participants.libertadoresThirds??[]);
       if(thirds.length!==8) return finish("Aguardando os oito terceiros colocados da Libertadores para o playoff.");
-      const playoff=buildSudamericanaPlayoffFixtures({sudamericanaRunnerUps:seconds,libertadoresThirds:thirds,firstLegDate:"2027-07-13",secondLegDate:"2027-07-20"})
-        .flatMap(item=>[item.firstLeg,item.secondLeg].map(fixture=>({...fixture,homeName:clubName(names,fixture.home),awayName:clubName(names,fixture.away),seasonYear,status:"scheduled",allowPenalties:fixture.leg===2})));
-      playoff.forEach((item,index)=>{
-        item.leg=index%2+1;
-        item.tieId=playoff[Math.floor(index/2)*2].id.replace(/-1$/,"");
-        item.allowPenalties=item.leg===2;
-      });
+      libThirds=thirds;
+      performanceRankByClub=new Map([
+        ...seconds.map((row)=>[row.clubId,row.performanceRank]),
+        ...thirds.map((clubId,index)=>[clubId,17+index])
+      ]);
+      const playoff=buildSudamericanaPlayoffFixtures({
+        sudamericanaRunnerUps:seconds.map(row=>row.clubId),libertadoresThirds:thirds,
+        firstLegDate:"2027-07-13",secondLegDate:"2027-07-20"
+      }).flatMap(item=>[
+        {...item.firstLeg,homeName:clubName(names,item.firstLeg.home),awayName:clubName(names,item.firstLeg.away),seasonYear,status:"scheduled",leg:1,allowPenalties:false},
+        {...item.secondLeg,homeName:clubName(names,item.secondLeg.home),awayName:clubName(names,item.secondLeg.away),seasonYear,status:"scheduled",leg:2,allowPenalties:true}
+      ]);
+      playoff.forEach((item,index)=>{item.tieId=playoff[Math.floor(index/2)*2].id.replace(/-1$/,"");});
       generated.set("playoff",playoff);
       const winners=resolveTies(playoff,results);
       const complete=winners.length===8&&winners.every(Boolean);
-      addPhase("playoff","Playoff de acesso às oitavas",playoff,complete,"Segundos da Sul-Americana contra terceiros da Libertadores, em ida e volta.");
+      addPhase("playoff","Playoff de acesso às oitavas",playoff,complete,
+        "Classificados 9º a 16º da Sul-Americana contra 24º a 17º da Libertadores; terceiros da Libertadores mandam a ida.");
       if(!complete) return finish();
-      const leaders=rankConmebolGroupPlacements({groups:groupTables,position:1}).map(item=>item.clubId);
-      let next=leaders.map((leader,index)=>[winners[index].winner,leader]);
-      let roundIndex=0;
+      const draw=drawSudamericanaRoundOf16(groupTables,winners,performanceRankByClub,SUD+"-2027");
+      performanceRankByClub=draw.rankByClub;
+      let next=draw.pairs, roundIndex=0;
       for(const config of KNOCKOUT.sudamericana) {
-        const fixtures=makeKnockoutRound({competitionId,phase:config.id,qualifiers:next,dates:config.dates,names,year:seasonYear,round:roundIndex+5,legs:config.legs});
+        const fixtures=makeKnockoutRound({
+          competitionId,phase:config.id,qualifiers:next,dates:config.dates,names,
+          year:seasonYear,round:roundIndex+5,legs:config.legs,rankByClub:performanceRankByClub
+        });
         generated.set(config.id,fixtures);
         const roundWinners=resolveTies(fixtures,results);
         const completeRound=roundWinners.length===config.count&&roundWinners.every(Boolean);
-        addPhase(config.id,config.name,fixtures,completeRound,config.legs===2?"Ida e volta; placar agregado e pênaltis se necessário.":"Final em jogo único; empate decidido por pênaltis.");
+        addPhase(config.id,config.name,fixtures,completeRound,
+          config.legs===2?"Ida e volta; mando definido pelo desempenho da fase de grupos; pênaltis se necessário.":
+          "Final em campo neutro; prorrogação e pênaltis se necessário.");
         if(!completeRound) return finish();
         if(config.id==="final"){champion=roundWinners[0].winner;runnerUp=roundWinners[0].loser;break;}
         const advancing=roundWinners.map(item=>item.winner);
-        next=Array.from({length:advancing.length/2},(_,i)=>[advancing[i*2],advancing[i*2+1]]);
+        if(config.id==="oitavas") next=bracketQuarterfinals(advancing,performanceRankByClub);
+        else if(config.id==="quartas") next=bracketSemifinals(advancing,performanceRankByClub);
+        else next=[advancing];
         roundIndex++;
       }
     }
@@ -311,6 +335,7 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
         finalRanking:champion?[champion,runnerUp]:null,
         matchesPlayed:played,matchesTotal:isLib?155:173,
         libertadoresThirds:libThirds,libertadoresPhase3Losers:libPhase3Losers,
+        performanceRanking:[...performanceRankByClub.entries()].map(([clubId,performanceRank])=>({clubId,performanceRank})).sort((a,b)=>a.performanceRank-b.performanceRank),
         generatedFixtures:allFixtures
       };
     }
