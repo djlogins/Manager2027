@@ -1,3 +1,12 @@
+## [0.151.0] — Etapa 66: Liga de Primera Chile 2027
+
+- Adiciona os 16 clubes confirmados da primeira divisão chilena de 2027, com escudos vinculados ao catálogo EscudosFC.
+- Implementa pontos corridos em turno e returno: 16 clubes, 30 rodadas e 240 partidas.
+- Registra dois rebaixados e a distribuição-base de vagas continentais de 2028, deixando o confronto Chile 4 dependente do campeão da Copa Chile.
+- Libera o Chile na seleção de carreira; carreiras chilenas começam em 01/01/2027 para aproveitar a janela de transferências.
+- A tabela detalhada ainda não foi publicada: datas das rodadas são geradas pelo Manager2027 dentro da janela de 30/01 a 05/12/2027.
+- Atualiza a versão para 0.151.0 e o cache offline para v247; saves existentes preservados.
+
 ## [0.150.0] — Início da carreira boliviana em janeiro
 
 - Carreiras iniciadas com clubes bolivianos agora começam em 01/01/2027, antes da Copa División Profesional e da liga.
