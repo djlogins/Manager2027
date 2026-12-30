@@ -373,7 +373,7 @@ export const competitionRules = Object.freeze({
     tiebreakers:["points","wins","goalDifference","goalsFor","headToHead","fairPlay"],
     calendar:{aperturaStart:"2027-01-23",finalizacionStart:"2027-07-10",finalizacionDatesGenerated:true}
   },
-  ,"copa-betplay-colombia-2027":{
+  "copa-betplay-colombia-2027":{
     source:"DIMAYOR — Regulamento Copa BetPlay 2026 (arts. 5–18) como referência provisória; regulamento 2027 pendente",
     participants:{total:36,ligaBetPlay:20,torneoBetPlay:16,secondDivisionPlayable:false},
     qualification:{competition:"copa-sul-americana-2028",slot:"Colombia 1",winnerMustBeInLigaBetPlayNextSeason:true,redistribution:"melhor elegível na reclasificación; vice não herda automaticamente"},
