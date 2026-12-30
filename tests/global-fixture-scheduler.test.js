@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildGlobalFixtureSchedule } from "../js/core/global-fixture-scheduler.js";
+import { getCompetitionById } from "../js/data/competitions.js";
 
 const catalog = [
   { id: "liga-a", name: "Liga A", countryId: "brazil" },
@@ -148,4 +149,20 @@ test("competições continentais priorizam meio de semana sem tratar ligas estra
   assert.ok([2, 3, 4].includes(new Date(byId.get("continental-1").date + "T12:00:00Z").getUTCDay()));
   assert.equal(byId.get("english-1").date, "2027-05-10");
   assert.equal(byId.get("domestic-semi").date, "2027-05-10");
+});
+
+test("a edição fixa da Copa Argentina 2027 não reaparece duplicada no ano seguinte", () => {
+  const competition = getCompetitionById("copa-argentina-2027");
+  const cupCareer = {
+    ...career,
+    clubId: "atenas-rio-cuarto",
+    competitionId: "copa-argentina-2027"
+  };
+  const result = buildGlobalFixtureSchedule(cupCareer, {
+    catalog: [competition],
+    futureSeasonYears: 1
+  });
+  assert.equal(result.fixtures.length, 32);
+  assert.ok(result.fixtures.every(match => match.seasonYear === 2027));
+  assert.equal(result.fixtures.filter(match => match.home === "atenas-rio-cuarto" || match.away === "atenas-rio-cuarto").length, 1);
 });
