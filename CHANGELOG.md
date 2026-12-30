@@ -1,3 +1,8 @@
+## [0.158.14] — Etapa 73: critérios oficiais de repasse do Uruguai
+- A vaga da Copa AUF Uruguay é repassada pela tabela anual quando o campeão já está classificado pela liga ou não pertence à primeira divisão elegível para a temporada continental.
+- As duas primeiras vagas seguem os finalistas da Liga AUF; a terceira vem da melhor posição anual restante.
+- Testes cobrem duplicidade e campeão da copa inelegível; versão, testes e cache offline sincronizados.
+
 ## [0.158.13] — Etapa 73: vagas continentais do Uruguai
 - A Liga Uruguaia e a Copa AUF Uruguay passam a ser consolidadas em conjunto: três vagas da tabela anual e a vaga do campeão da copa.
 - Quando o campeão da copa já está entre os três primeiros, a vaga é repassada pela tabela anual; a Sul-Americana recebe os quatro melhores elegíveis restantes.
