@@ -44,8 +44,9 @@ test("Libertadores: sorteio respeita a restrição de país com exceção para u
     libertadoresChampion: "palmeiras",
     sudamericanaChampion: "boca-juniors"
   });
-  const groups = drawConmebolGroups({ pots, teamsById, seed: "libertadores-2027", allowSameCountryWithPhase3: true });
+  const groups = drawConmebolGroups({ pots, teamsById, seed: "libertadores-2027", allowSameCountryWithPhase3: true, fixedGroupA: "palmeiras" });
   assert.equal(Object.keys(groups).length, 8);
+  assert.equal(groups.A.teams[0].clubId, "palmeiras");
   for (const group of Object.values(groups)) {
     assert.equal(group.teams.length, 4);
     const countries = new Map();
