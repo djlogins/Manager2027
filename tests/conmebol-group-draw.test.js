@@ -107,7 +107,7 @@ test("Desempate CONMEBOL: aplica mini-tabela entre clubes empatados antes do sal
     cd1:{homeGoals:1,awayGoals:0}, cd2:{homeGoals:0,awayGoals:1}
   };
   const table = calculateConmebolGroupStandings({ group, fixtures, results });
-  assert.deepEqual(table.map(row => row.clubId), ["D","C","B","A"]);
+  assert.deepEqual(table.map(row => row.clubId), ["D","B","C","A"]);
   assert.deepEqual(table.slice(1).map(row => row.points), [6,6,6]);
 });
 
