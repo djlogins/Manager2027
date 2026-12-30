@@ -9,6 +9,7 @@ import { createMatchEngine } from "./match-engine.js";
 import { createArgentineSeasonEngine } from "./argentina-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
+import { createCopaChileEngine, createCopaDeLaLigaChileEngine } from "./chile-cup-engine.js";
 import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
 import { createSerieCSeasonEngine2028 } from "./serie-c-engine-2028.js";
@@ -165,6 +166,28 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
         };
       },
       getCoverage: () => "30 rodadas e 240 partidas. Participantes e formato confirmados; datas distribuídas pelo Manager2027 entre 30/01 e 05/12/2027, até a publicação da tabela detalhada da ANFP."
+    });
+  }
+  if (competitionId === "copa-chile-2027") {
+    const cup = createCopaChileEngine({ seasonYear, teams: getClubsForCompetition(competitionId), savedResults });
+    return Object.freeze({
+      getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
+      getProgress: cup.getProgress, getGroups: cup.getGroups,
+      getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics, getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
+    });
+  }
+  if (competitionId === "copa-de-la-liga-chile-2027") {
+    const cup = createCopaDeLaLigaChileEngine({ seasonYear, teams: getClubsForCompetition(competitionId), savedResults });
+    return Object.freeze({
+      getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
+      getProgress: cup.getProgress, getGroups: cup.getGroups,
+      getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics, getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
     });
   }
   if (competitionId === "liga-profesional-argentina-2027") {
