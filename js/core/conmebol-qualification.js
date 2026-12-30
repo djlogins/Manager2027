@@ -466,3 +466,99 @@ export function generateConmebolGroupFixtures({ competitionId, groups, dates = C
   }
   return fixtures;
 }
+
+
+function readMatchGoals(result, side) {
+  return Number(result?.[`${side}Goals`] ?? result?.[`${side}Score`] ?? result?.score?.[side] ?? 0);
+}
+function readCardCount(result, side, card) {
+  const direct = result?.[`${side}${card}Cards`];
+  const nested = result?.cards?.[side]?.[card.toLowerCase()];
+  return Number(direct ?? nested ?? 0);
+}
+function groupResultMap(results) {
+  if (Array.isArray(results)) return new Map(results.map(result => [result.matchId ?? result.id, result]));
+  return new Map(Object.entries(results ?? {}));
+}
+
+export function calculateConmebolGroupStandings({ group, fixtures = [], results = {}, seed = "conmebol-2027" } = {}) {
+  if (!group?.teams || group.teams.length !== 4) throw new RangeError("A tabela CONMEBOL exige um grupo com quatro clubes.");
+  const resultMap = groupResultMap(results);
+  const rows = new Map(group.teams.map(entry => {
+    const clubId = typeof entry === "string" ? entry : entry.clubId;
+    return [clubId, {
+      clubId, played: 0, wins: 0, draws: 0, losses: 0,
+      goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0,
+      redCards: 0, yellowCards: 0
+    }];
+  }));
+  const completed = [];
+  for (const fixture of fixtures) {
+    const result = resultMap.get(fixture.id);
+    if (!result || !rows.has(fixture.home) || !rows.has(fixture.away)) continue;
+    const homeGoals = readMatchGoals(result, "home");
+    const awayGoals = readMatchGoals(result, "away");
+    if (!Number.isFinite(homeGoals) || !Number.isFinite(awayGoals)) continue;
+    const home = rows.get(fixture.home), away = rows.get(fixture.away);
+    home.played += 1; away.played += 1;
+    home.goalsFor += homeGoals; home.goalsAgainst += awayGoals;
+    away.goalsFor += awayGoals; away.goalsAgainst += homeGoals;
+    home.redCards += readCardCount(result, "home", "Red");
+    away.redCards += readCardCount(result, "away", "Red");
+    home.yellowCards += readCardCount(result, "home", "Yellow");
+    away.yellowCards += readCardCount(result, "away", "Yellow");
+    if (homeGoals > awayGoals) { home.wins += 1; away.losses += 1; home.points += 3; }
+    else if (homeGoals < awayGoals) { away.wins += 1; home.losses += 1; away.points += 3; }
+    else { home.draws += 1; away.draws += 1; home.points += 1; away.points += 1; }
+    completed.push({ fixture, homeGoals, awayGoals });
+  }
+  for (const row of rows.values()) row.goalDifference = row.goalsFor - row.goalsAgainst;
+
+  const headToHead = (clubIds, targetId) => {
+    const stats = { points: 0, goalDifference: 0, goalsFor: 0 };
+    for (const match of completed) {
+      const { fixture, homeGoals, awayGoals } = match;
+      if (!clubIds.has(fixture.home) || !clubIds.has(fixture.away)) continue;
+      if (fixture.home === targetId) {
+        stats.goalsFor += homeGoals;
+        stats.goalDifference += homeGoals - awayGoals;
+        stats.points += homeGoals > awayGoals ? 3 : homeGoals === awayGoals ? 1 : 0;
+      } else if (fixture.away === targetId) {
+        stats.goalsFor += awayGoals;
+        stats.goalDifference += awayGoals - homeGoals;
+        stats.points += awayGoals > homeGoals ? 3 : homeGoals === homeGoals ? 1 : 0;
+      }
+    }
+    return stats;
+  };
+
+  let tiedGroups = [];
+  const byPoints = new Map();
+  for (const row of rows.values()) byPoints.set(row.points, [...(byPoints.get(row.points) ?? []), row]);
+  tiedGroups = [...byPoints.entries()].sort((a,b) => b[0]-a[0]).map(([,items]) => items);
+
+  const refine = (groups, score, direction = "desc") => groups.flatMap(items => {
+    if (items.length < 2) return [items];
+    const keyed = new Map();
+    const ids = new Set(items.map(row => row.clubId));
+    for (const row of items) {
+      const value = score(row, ids);
+      keyed.set(value, [...(keyed.get(value) ?? []), row]);
+    }
+    const values = [...keyed.keys()].sort((a,b) => direction === "desc" ? b-a : a-b);
+    return values.map(value => keyed.get(value));
+  });
+
+  tiedGroups = refine(tiedGroups, row => headToHead(new Set(tiedGroups.flat().map(item => item.clubId)), row.clubId).points);
+  // A cada novo empate, os critérios seguintes consideram somente os clubes ainda empatados.
+  tiedGroups = refine(tiedGroups, (row, ids) => headToHead(ids, row.clubId).goalDifference);
+  tiedGroups = refine(tiedGroups, (row, ids) => headToHead(ids, row.clubId).goalsFor);
+  tiedGroups = refine(tiedGroups, row => row.goalDifference);
+  tiedGroups = refine(tiedGroups, row => row.goalsFor);
+  tiedGroups = refine(tiedGroups, row => row.redCards, "asc");
+  tiedGroups = refine(tiedGroups, row => row.yellowCards, "asc");
+  tiedGroups = tiedGroups.map(items => items.length > 1
+    ? [...items].sort((a,b) => stableHash(seed + a.clubId)-stableHash(seed + b.clubId))
+    : items);
+  return tiedGroups.flat().map((row, index) => ({ ...row, rank: index + 1 }));
+}
