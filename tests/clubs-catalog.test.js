@@ -234,7 +234,7 @@ test("24 clubes brasileiros adicionais têm escudos locais válidos e disponíve
 
 
 test("oito clubes adicionais usam fontes externas de escudos identificadas", () => {
-  const sources = ["feira-forte","ssa","goianesia","rio-branco-ac","rio-branco-vn","murici","horizonte","estrela-do-norte","bare","santa-cruz-rn","izabelense","atletico-pi","flamengo-pi","potiguar","corumbaense"];
+  const sources = ["feira-forte","ssa","goianesia","rio-branco-ac","rio-branco-vn","murici","horizonte","estrela-do-norte","bare","santa-cruz-rn","izabelense","atletico-pi","flamengo-pi","potiguar","corumbaense","barcelona-ro","sport-genus","rondoniense","ji-parana","rolim-de-moura","vilhena","gazin-porto-velho"];
   for (const id of sources) {
     const club = getClubById(id);
     assert.match(club?.crestSource ?? "", /^https:\/\//, "Fonte externa ausente: " + id);
