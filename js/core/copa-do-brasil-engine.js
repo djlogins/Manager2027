@@ -240,7 +240,7 @@ export function createCopaDoBrasilSeasonEngine({ seasonYear = 2027, savedResults
     getNationalPlaces: () => {
       const progress = getProgress();
       return progress.competitionComplete
-        ? { status: "determined", places: { copaLibertadores2028: { clubs: [progress.champion], required: 1, status: "champion-direct-qualification" } } }
+        ? { status: "determined", places: { copaLibertadores2028: { clubs: [progress.champion, progress.runnerUp].filter(Boolean), required: 2, status: "champion-and-runner-up-qualified", source: "REC CBF Copa do Brasil 2027, art. 4º: campeão na fase de grupos e vice-campeão na fase preliminar; repasses conforme elegibilidade na Série A." } } }
         : { status: "awaiting-champion", places: {} };
     },
     getCoverage: () => "128 participantes e fases de entrada conforme relação oficial da CBF publicada em 07/12/2026. Os 20 confrontos, mandos e datas da primeira fase seguem a tabela detalhada da CBF. Sorteios das fases seguintes e datas-base ainda não importadas: confrontos posteriores são gerados pelo Manager2027 e devem ser substituídos quando a CBF publicar/confirmar os respectivos sorteios e tabela."
