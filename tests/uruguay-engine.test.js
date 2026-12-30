@@ -34,6 +34,12 @@ test("Copa AUF inicia com 24 profissionais em grupos e quatro eliminatórias da 
   const round32 = engine.getFixtures().filter(item => item.phase === "dezesseis-avos");
   assert.equal(round32.length, 16);
   assert.equal(engine.getRules().participants, 44);
+  assert.equal(engine.getRules().startingParticipants, 44);
+  assert.equal(engine.getRules().secondPhaseParticipants, 40);
+  assert.match(engine.getCoverage(), /44 clubes na fase inicial.*40 participantes da fase principal/);
+  assert.equal(engine.getRules().professionalPhase.includes("24 clubes profissionais"), true);
+  assert.equal(engine.getRules().divisionalC.includes("Oito clubes"), true);
+  assert.equal(engine.getRules().amateurPhase.includes("dez da OFI"), true);
   assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.required, 1);
   for (const phase of ["dezesseis-avos", "oitavas", "quartas", "semifinal", "final"]) {
     for (const match of engine.getFixtures().filter(item => item.phase === phase)) {
