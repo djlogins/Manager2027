@@ -12,8 +12,8 @@ test("clubes uruguaios com escudo local possuem arquivo SVG válido", async () =
   for (const club of linkedClubs) {
     const path = new URL("../" + club.crest, import.meta.url);
     const svg = await readFile(path, "utf8");
-    assert.match(svg, /<svg[\\s>]/i, club.id + " deve conter SVG");
-    assert.doesNotMatch(svg, /<script\\b|<foreignObject\\b|(?:href|xlink:href)\\s*=\\s*["']https?:/i, club.id + " não pode carregar conteúdo externo");
+    assert.match(svg, /<svg[\s>]/i, club.id + " deve conter SVG");
+    assert.doesNotMatch(svg, /<script\b|<foreignObject\b|(?:href|xlink:href)\s*=\s*["']https?:/i, club.id + " não pode carregar conteúdo externo");
     assert.ok(serviceWorker.includes("./" + club.crest), club.id + " deve estar no cache offline");
   }
 });
