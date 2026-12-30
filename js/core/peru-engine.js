@@ -202,11 +202,20 @@ export function createPeruLeagueEngine({ seasonYear = 2027, teams = [], savedRes
       { id: "clausura", name: "Torneo Clausura", state: isComplete(second) ? "completed" : second.some(match => results().has(match.id)) ? "in-progress" : "scheduled", matches: second, standings: clausura, champion: isComplete(second) ? clausura[0]?.clubId : null }
     ];
     if (completed) phases.push({ id: "playoffs", name: "Play-Offs", state: playoffComplete ? "completed" : playoffMatches.length ? playoffMatches.some(match => results().has(match.id)) ? "in-progress" : "scheduled" : "not-required", matches: playoffMatches, mode: playoff.info?.mode });
-    const finalRanking = playoff.info?.mode === "double-champion" && playoff.info.runnerUp
-      ? [playoff.info.champion, playoff.info.runnerUp, ...overall.map(row => row.clubId).filter(id => ![playoff.info.champion, playoff.info.runnerUp, playoff.info.phase1Winner].includes(id))]
-      : playoff.info?.champion
-        ? [playoff.info.champion, ...overall.map(row => row.clubId).filter(id => id !== playoff.info.champion)]
-        : null;
+    let finalRanking = null;
+    if (playoff.info?.mode === "double-champion" && playoff.info.runnerUp && playoff.info.phase1Loser && playoff.info.finalLoser) {
+      finalRanking = [playoff.info.champion, playoff.info.runnerUp, playoff.info.finalLoser, playoff.info.phase1Loser,
+        ...overall.map(row => row.clubId).filter(id => ![playoff.info.champion, playoff.info.runnerUp, playoff.info.finalLoser, playoff.info.phase1Loser].includes(id))];
+    } else if (playoff.info?.champion && playoff.info.finalLoser) {
+      const semifinalLosers = playoff.info.semifinalLosers ?? (playoff.info.semifinalPairs ?? []).map(tie => {
+        const winner = aggregateWinner(tie.firstLeg, tie.secondLeg, results());
+        return tieLoser(tie.firstLeg, tie.secondLeg, winner);
+      }).filter(Boolean);
+      if (playoff.info.semifinalLoser) semifinalLosers.push(playoff.info.semifinalLoser);
+      semifinalLosers.sort((a, b) => overall.findIndex(row => row.clubId === a) - overall.findIndex(row => row.clubId === b));
+      finalRanking = [playoff.info.champion, playoff.info.finalLoser, ...semifinalLosers,
+        ...overall.map(row => row.clubId).filter(id => ![playoff.info.champion, playoff.info.finalLoser, ...semifinalLosers].includes(id))];
+    }
     return {
       competitionId: LEAGUE, seasonYear, totalMatches: regular.length + playoffMatches.length,
       matchesPlayed: results().size, competitionComplete: completed && (playoffMatches.length === 0 || playoffComplete),
