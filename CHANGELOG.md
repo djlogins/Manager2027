@@ -5,6 +5,13 @@
 - Inclui testes de formato, progressão das fases e validação dos 16 participantes.
 - Atualiza versão e cache offline.
 
+## [0.158.25] — Etapa 73: motor da Copa de la Liga equatoriana
+- Implementa quatro grupos de quatro clubes, com classificação dos dois primeiros de cada grupo.
+- Acrescenta quartas, semifinais e final em ida e volta, com decisão por pênaltis quando o agregado termina empatado.
+- Registra campeão e vice para a consolidação das vagas continentais de 2028.
+- Inclui testes de formato, progressão das fases e validação dos 16 participantes.
+- Atualiza versão e cache offline.
+
 ## [0.158.24] — Etapa 73: repasse sequencial no Equador
 - Corrige a Sul-Americana equatoriana: primeiro são preenchidas as três vagas da tabela acumulada, repassando duplicidades às posições seguintes; depois é aplicada a vaga da Copa de la Liga, com prioridade ao vice se o campeão já estiver na Libertadores.
 - Mantém as quatro vagas da Libertadores na ordem dos títulos e posições oficiais de 2027.
