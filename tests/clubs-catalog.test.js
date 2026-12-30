@@ -252,7 +252,7 @@ test("clubes paraguaios da primeira divisão e escudos adicionais usam fontes ex
  const paraguayLeague=getClubsForCompetition("paraguay-primera-2027");
  assert.equal(paraguayLeague.length,12);
  assert.ok(paraguayLeague.every(club=>(club.crestSource??"").startsWith("https://")), "todos os 12 clubes da liga precisam de escudo");
- for(const id of ["rubi-nu","san-lorenzo-paraguay","atletico-tembetary","presidente-hayes","sol-de-america","deportivo-capiata","encarnacion-fc","fernando-de-la-mora","sportivo-carapegua","3-de-noviembre","1-de-marzo-fdm","tacuary","resistencia-paraguay","independiente-cg","sportivo-iteno"]){
+ for(const id of ["rubi-nu","san-lorenzo-paraguay","atletico-tembetary","presidente-hayes","sol-de-america","deportivo-capiata","encarnacion-fc","fernando-de-la-mora","sportivo-carapegua","3-de-noviembre","1-de-marzo-fdm","tacuary","resistencia-paraguay","independiente-cg","sportivo-iteno","12-de-junio","12-de-octubre-itaugua","12-de-octubre-sd","24-de-setiembre","29-de-setiembre","atletico-colegiales","fulgencio-yegros","river-plate-paraguay","guairena","paraguari-ac","martin-ledesma","sport-colombia","general-caballero-cg","general-caballero-zc","general-diaz","pilcomayo-fc","sport-colonial","capitan-figari"]){
   const club=getClubById(id);
   assert.ok(club && (club.crestSource??"").startsWith("https://"), id+" precisa de escudo");
  }
