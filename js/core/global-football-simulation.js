@@ -354,7 +354,7 @@ export function simulateGlobalFootball(career, {
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
         promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
       if (competitionId === career.competitionId && seasonYear === lastYear) {
