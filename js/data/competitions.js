@@ -509,7 +509,7 @@ export const competitions = Object.freeze([
   {
     id: "copa-division-profesional-bolivia-2027", name: "Copa División Profesional", shortName: "Copa División Profesional",
     season: 2027, country: "Bolívia", federation: "FBF", tier: "Copa nacional",
-    status: "available", careerSelectable: false, participantCount: 16, startDate: "2027-01-29", endDate: "2027-05-30",
+    status: "available", careerSelectable: false, participantCount: 16, startDate: "2027-01-29", endDate: "2027-06-09",
     format: { firstPhase: "16 clubes divididos em dois grupos de oito, com jogos de ida e volta; os quatro primeiros de cada grupo avançam.", quarterFinals: "Oito classificados disputam quartas de final; cruzamentos entre grupos.", semiFinals: "Semifinais eliminatórias.", final: "Final nacional para definir o campeão." },
     rulesStatus: "2027-format-and-groups-reported; detailed-fixture-and-knockout-regulations-pending-fbf",
     calendarPolicy: "Calendário jogável gerado pelo Manager2027 dentro da janela de janeiro a maio; datas e cruzamentos são provisórios até publicação integral da FBF.",
@@ -518,7 +518,7 @@ export const competitions = Object.freeze([
   {
     id: "division-profesional-bolivia-2027", name: "División Profesional", shortName: "Liga Boliviana",
     season: 2027, country: "Bolívia", federation: "FBF", tier: "Primeira divisão",
-    status: "available", participantCount: 16, startDate: "2027-06-06", endDate: "2027-12-31",
+    status: "available", participantCount: 16, startDate: "2027-06-12", endDate: "2027-12-06",
     format: { firstPhase: "Pontos corridos em turno e returno; 16 clubes, 30 rodadas e 240 partidas.", continentalPlaces: "Campeão e vice-campeão: Libertadores 2028; 3º ao 6º: Copa Sul-Americana 2028." },
     rulesStatus: "16-participants-confirmed; 2027-format-reported; detailed-regulations-pending-fbf",
     calendarPolicy: "Calendário gerado pelo Manager2027 de junho a dezembro, com 30 rodadas. Datas individuais são simuladas até publicação da tabela oficial.",
