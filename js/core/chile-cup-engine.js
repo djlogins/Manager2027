@@ -36,7 +36,7 @@ function groupFixtures(id, year, groups, startDate) {
     ];
     rounds.forEach((pairs,r)=>pairs.forEach(([h,a],i)=>fixtures.push({
       id:`${id}-${year}-${group}-r${r+1}-${i+1}`,competitionId:id,seasonYear:year,round:r+1,
-      phase:"groups",group,home:ids[h],away:ids[a],date:addDays(startDate,r*7),
+      phase:"groups",group,home:ids[h],away:ids[a],date:addDays(startDate,r===5?34:r*7),
       dateSource:"game-generated; 2027 detailed fixture pending",status:"scheduled",homeGoals:null,awayGoals:null
     })));
   }
@@ -90,7 +90,7 @@ function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResul
     return win;
   }
   const phases=kind==="liga"
-    ?[{id:"quartas",name:"Quartas de final",ties:4,date:`${seasonYear}-06-30`},{id:"semifinal",name:"Semifinais",ties:2,date:`${seasonYear}-07-07`},{id:"final",name:"Final",ties:1,date:`${seasonYear}-07-18`,single:true}]
+    ?[{id:"quartas",name:"Quartas de final",ties:4,firstDate:`${seasonYear}-06-30`,date:`${seasonYear}-07-04`},{id:"semifinal",name:"Semifinais",ties:2,firstDate:`${seasonYear}-07-07`,date:`${seasonYear}-07-11`},{id:"final",name:"Final",ties:1,date:`${seasonYear}-07-18`,single:true}]
     :[{id:"oitavas",name:"Oitavas de final",ties:8,date:`${seasonYear}-06-20`},{id:"quartas",name:"Quartas de final",ties:4,date:`${seasonYear}-08-01`},{id:"semifinal",name:"Semifinais",ties:2,date:`${seasonYear}-10-10`},{id:"final",name:"Final",ties:1,date:`${seasonYear}-11-28`,single:true}];
   function buildKnockout(results=resultMap()){
     if(!groupsComplete(results))return [];
@@ -120,7 +120,7 @@ function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResul
         if(config.single){
           matches.push({id:`${competitionId}-${seasonYear}-${config.id}-${tie}`,competitionId,seasonYear,round:initial.length/8+index+1,phase:config.id,roundName:config.name,tie,home:a,away:b,homeName:names.get(a),awayName:names.get(b),date:config.date,neutralVenue:true,homeAdvantage:false,allowPenalties:true,status:"scheduled"});
         } else {
-          matches.push({id:`${competitionId}-${seasonYear}-${config.id}-${tie}-1`,competitionId,seasonYear,round:index+2,phase:config.id,roundName:config.name,tie,leg:1,home:a,away:b,homeName:names.get(a),awayName:names.get(b),date:addDays(config.date,-7),status:"scheduled"});
+          matches.push({id:`${competitionId}-${seasonYear}-${config.id}-${tie}-1`,competitionId,seasonYear,round:index+2,phase:config.id,roundName:config.name,tie,leg:1,home:a,away:b,homeName:names.get(a),awayName:names.get(b),date:config.firstDate??addDays(config.date,-7),status:"scheduled"});
           matches.push({id:`${competitionId}-${seasonYear}-${config.id}-${tie}-2`,competitionId,seasonYear,round:index+2,phase:config.id,roundName:config.name,tie,leg:2,home:b,away:a,homeName:names.get(b),awayName:names.get(a),date:config.date,allowPenalties:true,status:"scheduled"});
         }
       });
