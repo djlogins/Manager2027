@@ -115,6 +115,7 @@ test("as regras estaduais cadastradas completam as 64 vagas da Série D sem depe
     competition.country !== "Bolivia" &&
     competition.country !== "Chile" &&
     competition.country !== "Colômbia" &&
+    competition.country !== "Equador" &&
     competition.federation && competition.federation !== "CBF" &&
     competition.federation !== "AFA" &&
     String(competition.id).endsWith("-2027") &&
