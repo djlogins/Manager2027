@@ -563,6 +563,24 @@ export const clubs = Object.freeze([
   {"id":"10-de-julio","name":"10 de Julio","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"atletico-naciones-unidas","name":"Atlético Naciones Unidas","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]},
   {"id":"general-caballero-alto-paraguay","name":"General Caballero (FO)","country":"Paraguai","countryId":"paraguay","competitionIds":["copa-paraguay-2027"]}
+  { id: "adt-peru", name: "ADT", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "alianza-atletico", name: "Alianza Atlético", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "alianza-lima", name: "Alianza Lima", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "atletico-grau", name: "Atlético Grau", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "carlos-mannucci", name: "Carlos A. Mannucci", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "cd-moquegua", name: "CD Moquegua", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "cienciano", name: "Cienciano", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "comerciantes-unidos", name: "Comerciantes Unidos", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "cusco-fc", name: "Cusco FC", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "deportivo-garcilaso", name: "Deportivo Garcilaso", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "fbc-melgar", name: "FBC Melgar", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "juan-pablo-ii", name: "Juan Pablo II College", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "los-chankas", name: "Los Chankas", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "sport-huancayo", name: "Sport Huancayo", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "sporting-cristal", name: "Sporting Cristal", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "universitario-peru", name: "Universitario", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "san-martin-peru", name: "Universidad San Martín", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
+  { id: "deportivo-binacional", name: "Deportivo Binacional", country: "Peru", countryId: "peru", competitionIds: ["peru-liga-1-2027"] },
 ]);
 
 export function getClubsForCompetition(competitionId) {
