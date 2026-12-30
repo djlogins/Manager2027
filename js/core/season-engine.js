@@ -103,8 +103,8 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     const teams = getClubsForCompetition(competitionId);
     const league = createNationalLeagueEngine({
       competitionId, seasonYear, teams,
-      startDate: `${seasonYear}-06-06`,
-      calendar: { roundIntervals: Array(29).fill(7) },
+      startDate: `${seasonYear}-06-12`,
+      calendar: { roundIntervals: Array(29).fill(6) },
       savedResults, relegationPlaces: 0
     });
     return Object.freeze({
