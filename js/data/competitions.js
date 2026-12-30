@@ -537,6 +537,36 @@ export const competitions = Object.freeze([
     rulesStatus: "16-participants-confirmed; 30-round-double-round-robin-format-confirmed; detailed-fixture-and-full-2027-rules-pending",
     calendarPolicy: "A temporada deve começar no fim de janeiro e terminar no início de dezembro. Como a tabela detalhada 2027 ainda não foi publicada, o Manager2027 distribui as 30 rodadas entre 30/01 e 05/12; confrontos e datas são gerados e identificados como provisórios.",
     officialSource: "ANFP — acordo de formato da Primera División; T13 e Cooperativa, lista de participantes e calendário projetado para 2027, dezembro de 2026; EscudosFC, catálogo Chile 2027."
+  },
+  {
+    id: "copa-de-la-liga-chile-2027", name: "Copa de la Liga Chile", shortName: "Copa de la Liga",
+    season: 2027, country: "Chile", countryId: "chile", federation: "ANFP", tier: "Copa nacional",
+    status: "available", participantCount: 16, startDate: "2027-05-24", endDate: "2027-07-18",
+    format: {
+      participants: "Os 16 clubes da Liga de Primera 2027.",
+      groupStage: "Quatro grupos de quatro clubes, turno e returno; seis partidas por equipe. Os dois primeiros de cada grupo avançam.",
+      quarterFinals: "Oito clubes em quatro confrontos de ida e volta.",
+      semiFinals: "Quatro clubes em dois confrontos de ida e volta.",
+      final: "Partida única em campo neutro; empate decidido nos pênaltis.",
+      continentalPlaces: "Campeão classifica-se diretamente à Libertadores 2028 como Chile 3; em caso de duplicidade, vaga passa ao vice-campeão e segue a regra de redistribuição da ANFP."
+    },
+    rulesStatus: "2027-format-reported-2026-12-08; official-detailed-bases-and-groups-pending",
+    calendarPolicy: "Janela entre 24/05 e meados de julho, conforme calendário reportado pela imprensa chilena. Grupos, confrontos e datas gerados pelo Manager2027 até publicação das bases e tabela detalhada da ANFP.",
+    officialSource: "ANFP — bases Copa de la Liga 2026 como referência; ADN Deportes, 08/12/2026, formato 2027 com quartas de final."
+  },
+  {
+    id: "copa-chile-2027", name: "Copa Chile", shortName: "Copa Chile",
+    season: 2027, country: "Chile", countryId: "chile", federation: "FFCh/ANFP", tier: "Copa nacional",
+    status: "available", participantCount: 32, startDate: "2027-03-06", endDate: "2027-11-28",
+    format: {
+      participants: "16 clubes da Liga de Primera e 16 clubes da Liga de Ascenso.",
+      groupStage: "Oito grupos regionais de quatro clubes, com dois clubes de cada divisão por grupo; turno e returno, seis partidas por equipe. Os dois primeiros avançam.",
+      knockout: "Oitavas, quartas e semifinais em ida e volta; final em partida única e campo neutro. Empates no agregado são decididos nos pênaltis.",
+      continentalPlaces: "Campeão disputa partida única contra o 3º colocado da Liga de Primera pelo Chile 4 da Libertadores 2028. O perdedor recebe vaga na Sul-Americana 2028. Se campeão/vice já estiver classificado, aplica-se a redistribuição da ANFP."
+    },
+    rulesStatus: "2027-participants-confirmed; 2026-official-format-used-as-provisional-reference-pending-2027-bases",
+    calendarPolicy: "Participantes da Liga de Primera e Liga de Ascenso 2027 confirmados. Estrutura de 32 clubes e oito grupos segue as bases oficiais de 2026 como referência provisória; grupos e datas gerados pelo Manager2027 até publicação das bases 2027.",
+    officialSource: "Federación de Fútbol de Chile/ANFP — Bases Copa Chile 2026; Cooperativa, lista da Primera B 2027 em 28/12/2026; T13, participantes da Primera 2027 em 13/12/2026."
   }
 ]);
 
