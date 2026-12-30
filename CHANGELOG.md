@@ -3,6 +3,11 @@
 - A vaga da Copa Paraguay é distribuída com a regra de elegibilidade da primeira divisão e os repasses previstos no motor paraguaio; a saída consolidada passa a alimentar a transição CONMEBOL.
 - Versão, testes e cache offline sincronizados.
 
+## [0.158.6] — Etapa 73: integração das vagas do Paraguai
+- O fluxo global preserva os dados finais da Primera División e da Copa Paraguay para calcular em conjunto as vagas continentais.
+- A vaga da Copa Paraguay é distribuída com a regra de elegibilidade da primeira divisão e os repasses previstos no motor paraguaio; a saída consolidada passa a alimentar a transição CONMEBOL.
+- Versão, testes e cache offline sincronizados.
+
 ## [0.158.5] — Etapa 73: integração das vagas brasileiras da CONMEBOL
 - Brasileirão Série A passa a registrar as cinco posições nacionais da Libertadores e a classificação completa como fila de repasse para a Sul-Americana.
 - Copa do Brasil passa a registrar campeão e vice como classificados à Libertadores, conforme os regulamentos oficiais da CBF para 2027.
