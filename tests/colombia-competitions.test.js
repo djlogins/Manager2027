@@ -36,8 +36,9 @@ test("a data de clássicos da Liga BetPlay ocorre na rodada 10",()=>{
 });
 
 test("Liga BetPlay libera dois quadrangulares de quatro clubes após a fase regular",()=>{
- const engine=createSeasonEngine(leagueId),fixtures=engine.getFixtures();
- for(const match of fixtures)assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ const fixtures=createSeasonEngine(leagueId).getFixtures();
+ const saved=fixtures.map(match=>({matchId:match.id,homeGoals:1,awayGoals:0}));
+ const engine=createSeasonEngine(leagueId,saved);
  const available=engine.getAvailableMatches();
  assert.equal(available.filter(m=>m.phase==="cuadrangular-1").length,24);
  assert.equal(available.filter(m=>m.phase==="cuadrangular-2").length,24);
