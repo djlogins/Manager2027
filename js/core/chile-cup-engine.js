@@ -139,7 +139,7 @@ function createChileCupEngine({competitionId,seasonYear=2027,teams=[],savedResul
     const match=allMatches().find(m=>m.id===matchId);if(!match)return {ok:false,reason:"match-not-available"};
     if(!scoreOk(input?.homeGoals)||!scoreOk(input?.awayGoals))return {ok:false,reason:"invalid-score"};
     const tiedAggregate=match.phase==="final"?input.homeGoals===input.awayGoals:
-      match.leg===2?(()=>{const first=resultMap().get(match.id.replace(/-2$/,"-1"));return Boolean(first)&&first.homeGoals+first.awayGoals===input.homeGoals+input.awayGoals;})():false;
+      match.leg===2?(()=>{const first=resultMap().get(match.id.replace(/-2$/,"-1"));return Boolean(first)&&first.homeGoals+input.awayGoals===first.awayGoals+input.homeGoals;})():false;
     if(match.allowPenalties){
       const hasPens=Number.isInteger(input.homePenalties)||Number.isInteger(input.awayPenalties);
       if(tiedAggregate&&(!Number.isInteger(input.homePenalties)||!Number.isInteger(input.awayPenalties)||input.homePenalties===input.awayPenalties))return {ok:false,reason:"draw-requires-penalties"};
