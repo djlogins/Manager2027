@@ -189,7 +189,7 @@ test("CONMEBOL: consolida vagas paraguaias da liga e da Copa Paraguay", () => {
 test("Brasil: distribui as sete vagas da Libertadores conforme o REC 2027", async () => {
   const { buildBrazilianContinentalPlaces2028 } = await import("../js/core/conmebol-qualification.js");
   const result = buildBrazilianContinentalPlaces2028({
-    leagueRanking: ["br-1","br-2","br-3","br-4","br-5","br-6","br-7","br-8","br-9","br-10","br-11","br-12"],
+    leagueRanking: ["br-1","br-2","br-3","br-4","br-5","br-cup-champ","br-cup-runner","br-8","br-9","br-10","br-11","br-12","br-13"],
     cupChampion: "br-cup-champ",
     cupRunnerUp: "br-cup-runner"
   });
@@ -209,14 +209,14 @@ test("Brasil: se o campeão da Copa também for campeão continental, o vice her
   const { buildBrazilianContinentalPlaces2028 } = await import("../js/core/conmebol-qualification.js");
   const result = buildBrazilianContinentalPlaces2028({
     leagueRanking: ["br-1","br-2","br-3","br-4","br-5","br-6","br-7","br-8","br-9","br-10","br-11","br-12"],
-    cupChampion: "br-cup-champ",
-    cupRunnerUp: "br-cup-runner",
-    continentalChampions: ["br-cup-champ"]
+    cupChampion: "br-1",
+    cupRunnerUp: "br-7",
+    continentalChampions: ["br-1"]
   });
   assert.deepEqual(result.libertadores.slice(0, 5).map(row => row.clubId),
-    ["br-1","br-2","br-3","br-4","br-cup-runner"]);
-  assert.deepEqual(result.libertadores.slice(5).map(row => row.clubId), ["br-5","br-6"]);
-  assert.equal(result.sudamericana.some(row => row.clubId === "br-cup-champ"), false);
+    ["br-2","br-3","br-4","br-7","br-5"]);
+  assert.deepEqual(result.libertadores.slice(5).map(row => row.clubId), ["br-6","br-8"]);
+  assert.equal(result.sudamericana.some(row => row.clubId === "br-1"), false);
 });
 
 test("Brasil: não classifica clube inelegível à Série A 2028 e repassa pela tabela", async () => {
