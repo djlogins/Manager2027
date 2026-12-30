@@ -9,6 +9,7 @@ import { createMatchEngine } from "./match-engine.js";
 import { createArgentineSeasonEngine } from "./argentina-engine.js";
 import { createPeruLeagueEngine } from "./peru-engine.js";
 import { createUruguayLeagueEngine, createUruguayCupEngine } from "./uruguay-engine.js";
+import { createVenezuelaLeagueEngine } from "./venezuela-engine.js";
 import { createColombiaLeagueEngine, createCopaBetPlayEngine } from "./colombia-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
@@ -80,6 +81,7 @@ function shiftDateYear(value, seasonYear) {
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027, participants = null } = {}) {
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "venezuela-liga-futve-2027") { const e=createVenezuelaLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "uruguay-primera-2027") { const e=createUruguayLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "copa-auf-uruguay-2027") { const e=createUruguayCupEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "peru-liga-1-2027") {
