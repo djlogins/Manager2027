@@ -1,3 +1,8 @@
+## [0.155.5] — Correção de progressão da Copa Paraguay
+
+- Corrige a atualização dos classificados entre as fases para permitir completar o chaveamento sem erro de execução.
+- Atualiza versão para 0.155.5 e cache offline para v259.
+
 ## [0.155.4] — Ampliação dos escudos paraguaios
 
 - Acrescenta escudos de fontes diretas para 50 dos 74 participantes da Copa Paraguay; os 24 restantes permanecem sem escudo porque não foi possível confirmar um arquivo confiável, evitando imagens inventadas ou de clubes homônimos.
