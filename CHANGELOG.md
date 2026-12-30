@@ -1,3 +1,9 @@
+## [0.157.1] — Escudos oficiais do Uruguai
+
+- Adiciona 25 escudos vetoriais de clubes uruguaios em arquivos locais, preservando transparência, proporções e cores.
+- Vincula os escudos aos cadastros de clubes da Primera División e da Copa AUF; inclui todos os novos arquivos no cache offline.
+- Atualiza versão para 0.157.1 e cache offline para v266.
+
 ## [0.157.0] — Etapa 71: início da integração uruguaia
 
 - Cadastra os 16 clubes da Primera División 2027 e a base de 44 participantes da Copa AUF Uruguay, adaptada às movimentações conhecidas.
