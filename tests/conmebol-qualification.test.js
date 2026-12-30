@@ -272,3 +272,30 @@ test("Brasil: não fecha sete vagas enquanto a Copa do Brasil não tiver campeã
   assert.deepEqual(collected.brazil.libertadores, ["br-1","br-2","br-3","br-4","br-5"]);
   assert.equal(collected.brazil.libertadoresEntries, undefined);
 });
+
+
+test("CONMEBOL: usa vagas consolidadas da liga e ordena a exceção da copa boliviana",()=>{
+  const catalog=[
+    {id:"liga-profesional-argentina-2027",country:"Argentina"},
+    {id:"copa-argentina-2027",country:"Argentina"},
+    {id:"division-profesional-bolivia-2027",country:"Bolívia"},
+    {id:"copa-division-profesional-bolivia-2027",country:"Bolívia"}
+  ];
+  const seasonSnapshot={competitions:{
+    "liga-profesional-argentina-2027":{nationalPlaces:{places:{
+      copaLibertadores2028:{clubs:["arg-lib-1","arg-lib-2","arg-lib-3","arg-lib-4","arg-lib-5","arg-lib-6"]},
+      copaSulAmericana2028:{clubs:["arg-sul-1","arg-sul-2","arg-sul-3","arg-sul-4","arg-sul-5","arg-sul-6"]}
+    }}},
+    "copa-argentina-2027":{nationalPlaces:{places:{copaLibertadores2028:{clubs:["arg-cup-champion"]}}}},
+    "division-profesional-bolivia-2027":{nationalPlaces:{places:{
+      copaLibertadores2028:{clubs:["bol-lib-1","bol-lib-2"]},
+      copaSulAmericana2028:{clubs:["bol-sul-1","bol-sul-2","bol-sul-3","bol-sul-4"]}
+    }}},
+    "copa-division-profesional-bolivia-2027":{nationalPlaces:{places:{
+      copaLibertadores2028:{clubs:["bol-cup-champion","bol-cup-runner-up"]}
+    }}}
+  }};
+  const collected=collectConmebolNationalPlaces(seasonSnapshot,catalog);
+  assert.deepEqual(collected.argentina.libertadores,["arg-lib-1","arg-lib-2","arg-lib-3","arg-lib-4","arg-lib-5","arg-lib-6"]);
+  assert.deepEqual(collected.bolivia.libertadores,["bol-lib-1","bol-lib-2","bol-cup-champion","bol-cup-runner-up"]);
+});
