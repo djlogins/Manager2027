@@ -1,6 +1,6 @@
 ## [0.146.0] — Etapa 63: escudos brasileiros adicionais
 
-- Vincula 24 escudos locais e oito fontes externas a clubes brasileiros que estavam sem imagem no catálogo.
+- Vincula 24 escudos locais e 15 fontes externas a clubes brasileiros que estavam sem imagem no catálogo.
 - Adiciona os arquivos SVG ao cache offline v242 e registra a origem dos arquivos.
 - Inclui testes para validar os escudos e seus vínculos.
 - A busca inicial identificou outros clubes sem escudo; a cobertura será ampliada em novas rodadas desta etapa.
@@ -303,7 +303,7 @@
 ## [0.114.0] — 2026-12-26
 
 ### Adicionado
-- Campeonato Alagoano Série A 2027: oito clubes, primeira fase em turno único (28 jogos), semifinais e final em ida e volta.
+- Campeonato Alagoano Série A 2027: 15 clubes, primeira fase em turno único (28 jogos), semifinais e final em ida e volta.
 - Tabela detalhada da FAF de 18/12/2026 integrada com datas, horários e estádios publicados; locais ainda indefinidos permanecem sem preenchimento inventado.
 - Um rebaixamento, conforme o regulamento divulgado.
 - Motor de temporada, progressão de fases, critérios de desempate e testes automatizados do Alagoano.
