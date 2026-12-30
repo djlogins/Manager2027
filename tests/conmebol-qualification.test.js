@@ -254,3 +254,21 @@ test("CONMEBOL: mantém cinco vagas brasileiras em grupos e duas preliminares ap
   assert.ok(result.competitions.libertadores.some(row => row.clubId === "brazil-league-1" && row.source === "continental-champion"));
   assert.ok(brazilNationalRows.some(row => row.clubId === "brazil-league-2" && row.phase === "group"));
 });
+
+
+test("Brasil: não fecha sete vagas enquanto a Copa do Brasil não tiver campeão e vice", () => {
+  const catalog = [
+    { id: "brasileirao-serie-a-2027" },
+    { id: "copa-do-brasil-2027" }
+  ];
+  const collected = collectConmebolNationalPlaces({
+    competitions: {
+      "brasileirao-serie-a-2027": { nationalPlaces: { places: {
+        copaLibertadores2028: { clubs: ["br-1","br-2","br-3","br-4","br-5"] },
+        brazilianLeagueRanking: ["br-1","br-2","br-3","br-4","br-5","br-6","br-7","br-8","br-9","br-10","br-11","br-12"]
+      } } }
+    }
+  }, catalog);
+  assert.deepEqual(collected.brazil.libertadores, ["br-1","br-2","br-3","br-4","br-5"]);
+  assert.equal(collected.brazil.libertadoresEntries, undefined);
+});
