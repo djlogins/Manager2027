@@ -57,7 +57,7 @@ function dateForMatch(competitionId, matchId, seasonYear, participants = null) {
 }
 function recordSimulatedMatch(engine, match, simulated) {
   let recorded = engine.recordMatchResult(match.id, simulated);
-  if (!recorded.ok && recorded.reason === "penalties-required") {
+  if (!recorded.ok && ["penalties-required","aggregate-tie-requires-penalties","draw-requires-penalties"].includes(recorded.reason)) {
     let hash = 0;
     for (const character of String(match.id)) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
     const homePenalties = 4 + (hash % 3);
