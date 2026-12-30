@@ -35,11 +35,12 @@ export function createBoliviaCupEngine({seasonYear=2027,teams=[],savedResults=[]
     const ids=GROUPS[groupId], rows=new Map(ids.map(id=>[id,row(id,teams)])), results=resultMap();
     for(const match of initial.filter(m=>m.group===groupId || (m.group==="cross" && (GROUPS[groupId].includes(m.home) || GROUPS[groupId].includes(m.away))))) {
       const result=results.get(match.id); if(!result)continue;
-      const h=rows.get(match.home),a=rows.get(match.away); h.played++;a.played++;
-      h.goalsFor+=result.homeGoals;h.goalsAgainst+=result.awayGoals;a.goalsFor+=result.awayGoals;a.goalsAgainst+=result.homeGoals;
-      if(result.homeGoals>result.awayGoals){h.wins++;h.points+=3;a.losses++;}
-      else if(result.homeGoals<result.awayGoals){a.wins++;a.points+=3;h.losses++;}
-      else{h.draws++;a.draws++;h.points++;a.points++;}
+      const h=rows.get(match.home),a=rows.get(match.away);
+      if(h){h.played++;h.goalsFor+=result.homeGoals;h.goalsAgainst+=result.awayGoals;}
+      if(a){a.played++;a.goalsFor+=result.awayGoals;a.goalsAgainst+=result.homeGoals;}
+      if(result.homeGoals>result.awayGoals){if(h){h.wins++;h.points+=3;}if(a)a.losses++;}
+      else if(result.homeGoals<result.awayGoals){if(a){a.wins++;a.points+=3;}if(h)h.losses++;}
+      else{if(h){h.draws++;h.points++;}if(a){a.draws++;a.points++;}}
     }
     return [...rows.values()].map(r=>({...r,goalDifference:r.goalsFor-r.goalsAgainst})).sort((a,b)=>b.points-a.points||b.wins-a.wins||b.goalDifference-a.goalDifference||b.goalsFor-a.goalsFor||a.clubName.localeCompare(b.clubName,"pt-BR"));
   }
