@@ -1,3 +1,11 @@
+## [0.156.1] — Correção dos Play-Offs da Liga 1 do Peru
+
+- Implementa progressão jogável dos Play-Offs em ida e volta, incluindo cenários de campeões distintos, bicampeão e classificação direta.
+- Aplica os critérios de desempate do regulamento FPF 2026: pontos, saldo de gols e pênaltis.
+- Corrige a distribuição de quatro vagas para Libertadores e quatro para Sul-Americana conforme a classificação final.
+- Amplia os testes automatizados para a conclusão da temporada e os Play-Offs.
+- Atualiza versão para 0.156.1 e cache offline para v262.
+
 ## [0.156.0] — Etapa 70: Liga 1 do Peru 2027
 
 - Cadastra 18 clubes, incluindo o Deportivo Binacional; Sport Boys permanece fora por pendência de elegibilidade.
