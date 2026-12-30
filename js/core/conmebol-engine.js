@@ -218,7 +218,11 @@ export function createConmebolSeasonEngine({competitionId,seasonYear=2027,teams=
       if(thirds.length!==8) return finish("Aguardando os oito terceiros colocados da Libertadores para o playoff.");
       const playoff=buildSudamericanaPlayoffFixtures({sudamericanaRunnerUps:seconds,libertadoresThirds:thirds,firstLegDate:"2027-07-13",secondLegDate:"2027-07-20"})
         .flatMap(item=>[item.firstLeg,item.secondLeg].map(fixture=>({...fixture,homeName:clubName(names,fixture.home),awayName:clubName(names,fixture.away),seasonYear,status:"scheduled",allowPenalties:fixture.leg===2})));
-      playoff.forEach((item,index)=>{item.leg=index%2+1;item.tieId=playoff[Math.floor(index/2)*2].id.replace(/-1$/,"");});
+      playoff.forEach((item,index)=>{
+        item.leg=index%2+1;
+        item.tieId=playoff[Math.floor(index/2)*2].id.replace(/-1$/,"");
+        item.allowPenalties=item.leg===2;
+      });
       generated.set("playoff",playoff);
       const winners=resolveTies(playoff,results);
       const complete=winners.length===8&&winners.every(Boolean);
