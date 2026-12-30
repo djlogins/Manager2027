@@ -1,0 +1,23 @@
+name: Testes do Manager2027
+
+on:
+  push:
+    branches:
+      - main
+      - "etapa-**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Executar testes automatizados
+        run: npm test

@@ -1,3 +1,25 @@
+## [0.157.2] — Correção das fases da Copa AUF Uruguay
+
+- Esclarece que a edição de referência começa com 44 clubes: 24 profissionais em grupos, oito da Divisional C em quatro eliminatórias, dois da Divisional D e dez da OFI.
+- Registra que os quatro vencedores da Divisional C completam os 40 participantes da fase principal, conforme o formato de 2026.
+- Atualiza regras exibidas, cobertura e testes para distinguir fase inicial de fase principal.
+- Atualiza versão para 0.157.2 e cache offline para v267.
+
+## [0.157.1] — Escudos oficiais do Uruguai
+
+- Adiciona 25 escudos vetoriais de clubes uruguaios em arquivos locais, preservando transparência, proporções e cores.
+- Vincula os escudos aos cadastros de clubes da Primera División e da Copa AUF; inclui todos os novos arquivos no cache offline.
+- Atualiza versão para 0.157.1 e cache offline para v266.
+
+## [0.157.0] — Etapa 71: início da integração uruguaia
+
+- Cadastra os 16 clubes da Primera División 2027 e a base de 44 participantes da Copa AUF Uruguay, adaptada às movimentações conhecidas.
+- Disponibiliza a Primera División e a Copa AUF na seleção de carreira do Uruguai.
+- Implementa o motor da Primera División com grupos da Copa de la Liga, final curta, Apertura, Clausura e Tabla Anual; a final curta não soma pontos à classificação anual.
+- Implementa a Copa AUF com 44 clubes, grupos profissionais, classificatória da Divisional C e mata-mata até a final; empate eliminatório exige decisão por pênaltis.
+- Vincula o campeão da Copa AUF à vaga Uruguay 4 da Libertadores 2028; a temporada uruguaia permanece isolada na branch até a validação completa dos testes.
+- Atualiza versão para 0.157.0 e cache offline para v265.
+
 ## [0.156.3] — Escudos da Liga 1 peruana
 
 - Vincula escudos de referência dos 18 clubes participantes usando imagens diretas identificadas para cada equipe.
