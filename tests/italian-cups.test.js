@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getItalianCoppaItaliaParticipants, createItalianCoppaItaliaSeasonEngine } from "../js/core/italian-coppa-italia-engine.js";
 import { createItalianSupercoppaSeasonEngine } from "../js/core/italian-supercoppa-engine.js";
+import { getItalianSupercoppaParticipants } from "../js/core/italian-season-transition.js";
 
 test("Coppa Italia 2026/27 reúne 44 clubes e sete fases", () => {
   const participants = getItalianCoppaItaliaParticipants();
@@ -47,4 +48,25 @@ test("Supercoppa exige prorrogação e pênaltis se o empate persistir", () => {
   });
   assert.equal(result.ok, true);
   assert.equal(engine.getProgress().champion, "inter");
+});
+
+
+test("Supercoppa 2028 usa campeões da carreira anterior e evita duplicidade", () => {
+  const state = { seasons: { "2027": { competitions: {
+    "italy-serie-a-2026-27": { competitionComplete: true, champion: "inter" },
+    "italy-coppa-italia-2026-27": { competitionComplete: true, champion: "inter", runnerUp: "roma" }
+  } } } };
+  const participants = getItalianSupercoppaParticipants(state, 2028);
+  assert.deepEqual(participants.map(club => club.id), ["inter", "roma"]);
+  const engine = createItalianSupercoppaSeasonEngine({ seasonYear: 2028, participants });
+  const [match] = engine.getAvailableMatches();
+  assert.equal(match.home, "inter");
+  assert.equal(match.away, "roma");
+  assert.equal(match.date, "2028-12-22");
+  assert.equal(match.id, "italy-supercoppa-2028-final");
+});
+
+test("Supercoppa futura aguarda os dois campeonatos anteriores concluírem", () => {
+  assert.equal(getItalianSupercoppaParticipants({ seasons: {} }, 2028), null);
+  assert.throws(() => createItalianSupercoppaSeasonEngine({ seasonYear: 2028 }), /Participantes da Supercoppa/);
 });
