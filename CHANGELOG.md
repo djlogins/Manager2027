@@ -1,3 +1,12 @@
+## 0.158.75 — Supercoppa Italiana dinâmica por temporada
+
+- A edição 2026/27 mantém os participantes oficiais Inter e Lazio.
+- A partir de 2027/28, os participantes são definidos pelos resultados da temporada anterior da carreira: campeão da Serie A e campeão da Coppa Italia.
+- Se o mesmo clube vencer as duas competições, a vaga é repassada ao vice-campeão da Coppa Italia.
+- O motor gera uma edição própria a cada temporada, com identificador e calendário anual, e aguarda a conclusão das competições anteriores antes de definir os participantes.
+- Incluídos testes para classificação dinâmica, repasse por título duplo e bloqueio enquanto os resultados anteriores não estiverem concluídos.
+- Cache do Service Worker atualizado para v343.
+
 # Histórico de versões
 
 ## [0.158.74] — Etapa 78: Coppa Italia e Supercoppa Italiana
