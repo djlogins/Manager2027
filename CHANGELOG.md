@@ -1,3 +1,9 @@
+## [0.158.33] — Etapa 75: motores iniciais dos rankings
+- Cria cálculos CBF e CONMEBOL para desempenho de novas temporadas, com pesos e depreciação documentados.
+- Mantém a pontuação oficial inicial como base externa, sem inventar posições ou valores ausentes; pontuações CBF de posições sem tabela confirmada permanecem sem cálculo.
+- Adiciona testes de pontuação e isolamento dos dados entre carreiras.
+- Atualiza versão do aplicativo, pacote e cache offline.
+
 ## [0.158.32] — Etapa 75: remoção da Copa Sul-Sudeste
 - Remove a Copa Sul-Sudeste do catálogo geográfico brasileiro, conforme decisão de encerramento da competição.
 - Atualiza versão do aplicativo, pacote e cache offline.
