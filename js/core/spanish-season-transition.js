@@ -1,0 +1,43 @@
+import { clubs as clubCatalog, getClubsForCompetition } from "../data/clubs.js";
+const IDS=Object.freeze({laliga:"spain-laliga-2026-27",segunda:"spain-segunda-2026-27",federacion:"spain-primera-federacion-2026-27",copa:"spain-copa-del-rey-2026-27"});
+const unique=values=>[...new Set((values??[]).filter(Boolean))];
+function progress(state,year,id){const value=state?.seasons?.[String(year)]?.competitions?.[id];return value?.progressSnapshot??value??null;}
+function ids(value){return (value??[]).map(item=>typeof item==="string"?item:item?.id).filter(Boolean);}
+function objects(values,catalog){const byId=new Map(catalog.map(club=>[club.id,club]));return values.map(id=>byId.get(id)).filter(Boolean).map(club=>({...club}));}
+function ranking(p){return ids(p?.finalRanking??p?.standings?.map(row=>row.clubId));}
+export function getSpanishSeasonParticipants(state,seasonYear,{clubs}={}){
+ if(!Number.isInteger(seasonYear)||seasonYear<2028||seasonYear>2100)return null;
+ const previous=seasonYear-1;
+ const laliga=progress(state,previous,IDS.laliga),segunda=progress(state,previous,IDS.segunda),fed=progress(state,previous,IDS.federacion);
+ if(!laliga?.competitionComplete||!segunda?.competitionComplete||!fed?.competitionComplete)return null;
+ const aDown=unique(laliga.relegated),bUp=unique(segunda.promoted),bDown=unique(segunda.relegated),cUp=unique(fed.promoted);
+ if(aDown.length!==3||bUp.length!==3||bDown.length!==4||cUp.length!==2)return null;
+ const prior=state?.seasonParticipants?.[String(previous)]??{
+  spainSegunda:getClubsForCompetition(IDS.segunda),
+  spainPrimeraFederacion:{group1:getClubsForCompetition(IDS.federacion).slice(0,20),group2:getClubsForCompetition(IDS.federacion).slice(20)}
+ };
+ const secondIds=ids(prior.spainSegunda??getClubsForCompetition(IDS.segunda));
+ const fedGroups=prior.spainPrimeraFederacion??{group1:getClubsForCompetition(IDS.federacion).slice(0,20),group2:getClubsForCompetition(IDS.federacion).slice(20)};
+ const fedIds=[...ids(fedGroups.group1),...ids(fedGroups.group2)];
+ const nextSecond=unique([...secondIds.filter(id=>!bUp.includes(id)&&!bDown.includes(id)),...aDown,...cUp]);
+ // Sem rebaixamento na Primera Federación: os 40 participantes restantes continuam.
+ const nextFed=unique([...fedIds.filter(id=>!cUp.includes(id)),...bDown]);
+ const catalog=Array.isArray(clubs)?clubs:clubCatalog;
+ const spainSegunda=objects(nextSecond,catalog),nextFedObjects=objects(nextFed,catalog);
+ if(spainSegunda.length!==22||nextFedObjects.length!==40)return null;
+ return {seasonYear,status:"complete",spainSegunda,spainPrimeraFederacion:{group1:nextFedObjects.slice(0,20),group2:nextFedObjects.slice(20)},transition:{fromSeason:previous,segundaPromoted:bUp,segundaRelegated:bDown,primeraFederacionPromoted:cUp,primeraFederacionRelegated:[]}};
+}
+export function getSpanishSupercopaParticipants(state,seasonYear,{clubs}={}){
+ if(!Number.isInteger(seasonYear)||seasonYear<2028||seasonYear>2100)return null;
+ const previous=seasonYear-1,l=progress(state,previous,IDS.laliga),c=progress(state,previous,IDS.copa);
+ if(!l?.competitionComplete||!c?.competitionComplete)return null;
+ const leagueRank=ranking(l);
+ const finalists=unique([c.finalist,c.runnerUp,...(c.finalists??[]),...(c.finalRanking??[]).slice(0,2)]);
+ const cupFinalists=unique([c.finalist,c.runnerUp,...(c.finalists??[])]);
+ if(cupFinalists.length!==2)return null;
+ const selected=[...cupFinalists];
+ for(const id of leagueRank){if(selected.length>=4)break;if(!selected.includes(id))selected.push(id);}
+ if(selected.length!==4)return null;
+ const catalog=Array.isArray(clubs)?clubs:clubCatalog,teams=objects(selected,catalog);
+ return teams.length===4?teams:null;
+}
