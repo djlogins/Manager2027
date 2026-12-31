@@ -1,3 +1,38 @@
+## [0.158.77] — Correção da sincronização e validação da Etapa 78
+
+### Corrigido
+- Versão interna do aplicativo alinhada ao pacote e à interface.
+- Teste do identificador de cache atualizado para a versão vigente do Service Worker.
+- Histórico, versão, arquivos de entrada, testes e cache sincronizados.
+
+## 0.158.76 — Correção de sintaxe e execução dos testes
+
+- Corrigida a vírgula ausente no cadastro da Coppa Italia, que impedia o carregamento do módulo de competições e fazia falhar os testes automatizados.
+- Suíte completa deve ser reexecutada para validar a correção e a continuidade dinâmica da Supercoppa Italiana.
+
+## 0.158.75 — Supercoppa Italiana dinâmica por temporada
+
+- A edição 2026/27 mantém os participantes oficiais Inter e Lazio.
+- A partir de 2027/28, os participantes são definidos pelos resultados da temporada anterior da carreira: campeão da Serie A e campeão da Coppa Italia.
+- Se o mesmo clube vencer as duas competições, a vaga é repassada ao vice-campeão da Coppa Italia.
+- O motor gera uma edição própria a cada temporada, com identificador e calendário anual, e aguarda a conclusão das competições anteriores antes de definir os participantes.
+- Incluídos testes para classificação dinâmica, repasse por título duplo e bloqueio enquanto os resultados anteriores não estiverem concluídos.
+- Cache do Service Worker atualizado para v343.
+
+# Histórico de versões
+
+## [0.158.74] — Etapa 78: Coppa Italia e Supercoppa Italiana
+- Integra a Coppa Italia 2026/27 com 44 participantes: 20 da Serie A, 20 da Serie B e quatro convidados da Serie C.
+- Implementa sete fases e a chave oficial: preliminar e trentaduesimi com confrontos e datas oficiais, sedicesimi, oitavas, quartas, semifinais em ida e volta e final única.
+- Inclui a Supercoppa Italiana 2026/27 entre Inter e Lazio, com prorrogação e pênaltis.
+- Acrescenta testes automatizados e atualiza cache offline.
+
+## [0.158.73] — Etapa 78: Supercoppa Italiana 2026/27
+- Cadastra a edição oficial em partida única entre Inter e Lazio, em 22/12/2026, no Stadio Giuseppe Meazza.
+- Implementa prorrogação após empate em 90 minutos e pênaltis se persistir a igualdade.
+- Mantém o formato das próximas edições dependente da decisão anual da Lega Serie A.
+- Atualiza versão e cache offline.
+
 # Histórico de versões
 
 ## [0.158.72] — Corrigir conclusão do play-out da Serie B

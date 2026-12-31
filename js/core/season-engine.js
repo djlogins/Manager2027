@@ -1,6 +1,8 @@
 import { getClubsForCompetition } from "../data/clubs.js";
 import { europeanLeagues2026_27, uefaAccessList2027_28 } from "../data/european-leagues-2026-27.js";
 import { createItalianSerieBSeasonEngine, createItalianSerieCSeasonEngine } from "./italian-leagues-engine.js";
+import { createItalianSupercoppaSeasonEngine } from "./italian-supercoppa-engine.js";
+import { createItalianCoppaItaliaSeasonEngine } from "./italian-coppa-italia-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -670,6 +672,8 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     const league = createItalianSerieCSeasonEngine({ seasonYear, savedResults, teams });
     return league;
   }
+  if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
+  if (competitionId === "italy-supercoppa-2026-27") return createItalianSupercoppaSeasonEngine({ seasonYear, savedResults, participants: participants?.italySupercoppa });
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {
     const league = createNationalLeagueEngine({
