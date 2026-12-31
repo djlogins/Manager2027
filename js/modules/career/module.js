@@ -48,6 +48,7 @@ import { createManagerJourney } from "../../core/manager-journey.js";
 import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, setCareerCollectiveTrainingPlan, setCareerStaffLevel, applyMatchFatigue } from "../../core/player-development.js";
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
+import { createCareerRankingsState } from "../../core/club-rankings-engine.js";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -259,6 +260,10 @@ export const careerModule = {
         };
         const migrated = storage.save(savedCareer);
         if (migrated.ok) savedCareer = migrated.career;
+      }
+      if (!savedCareer.rankingsState || savedCareer.rankingsState.baselineYear !== 2027) {
+        const migratedRankings = storage.save({ ...savedCareer, rankingsState: createCareerRankingsState(savedCareer.rankingsState?.baselineYear === 2027 ? savedCareer.rankingsState : {}) });
+        if (migratedRankings.ok) savedCareer = migratedRankings.career;
       }
       if (savedCareer.disciplineVersion !== 1) {
         const disciplineSeason = createCareerSeasonEngine(savedCareer);
@@ -1155,7 +1160,8 @@ root.addEventListener("submit", event => {
         clubFinanceState: createClubFinance(getClubFinanceProfile(clubId) ?? { clubId }).exportState(),
         currentDate: getCareerStartDate(competition, getClubById(clubId)),
         dayHistory: [],
-        playerAvailability: {}
+        playerAvailability: {},
+        rankingsState: createCareerRankingsState()
       };
       const result = storage.save(career);
       if (!result.ok) {
