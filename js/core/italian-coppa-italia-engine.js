@@ -4,14 +4,24 @@ import { createMatchEngine } from "./match-engine.js";
 
 const ID = "italy-coppa-italia-2026-27";
 const PRELIMINARY_IDS = ["itb-ascoli","itb-benevento","itb-vicenza","itb-arezzo","itc-potenza","itc-union-brescia","itc-ravenna","itc-catania"];
-const BYE_IDS = ["inter","bologna","como","napoli","juventus","atalanta","milan","fiorentina"];
+const BYE_IDS = ["inter","bologna","milan","como","roma","juventus","atalanta","napoli"];
 const PRELIMINARY_PAIRS = [["itb-ascoli","itc-potenza"],["itb-arezzo","itc-union-brescia"],["itb-benevento","itc-ravenna"],["itb-vicenza","itc-catania"]];
+const ROUND32_PAIRS = [
+  ["parma",{winner:3}],["cagliari",{winner:1}],["monza","itb-avellino"],["fiorentina",{winner:2}],
+  ["itb-catanzaro","itb-sudtirol"],["udinese","itb-padova"],["venezia","itb-modena"],["torino","itb-carrarese"],
+  ["frosinone","itb-juve-stabia"],["genoa",{winner:0}],["itb-hellas-verona","itb-virtus-entella"],["lazio","itb-mantova"],
+  ["itb-pisa","itb-empoli"],["sassuolo","itb-cesena"],["itb-cremonese","itb-sampdoria"],["itb-palermo","lecce"]
+];
+const SEDICESIMI_PAIRS = [[9,4],[11,15],[7,2],[14,0],[1,10],[13,8],[5,6],[12,3]];
+const OTTAVI_PAIRS = [["inter",{winner:0}],["bologna",{winner:1}],[{winner:2},"milan"],[{winner:3},"como"],["roma",{winner:4}],["juventus",{winner:5}],[{winner:6},"atalanta"],[{winner:7},"napoli"]];
+const QUARTER_PAIRS = [[0,1],[2,3],[4,5],[6,7]];
 const DATES = Object.freeze({
-  preliminary:"2026-08-09", round32:"2026-08-16",
-  round16a:"2026-09-02", round16b:"2026-09-15",
-  roundOf16a:"2026-12-02", roundOf16b:"2026-12-16",
-  quarter1:"2027-02-03", quarter2:"2027-02-10",
-  semi1:"2027-03-03", semi2:"2027-04-21", final:"2027-05-19"
+  preliminary:["2026-08-08","2026-08-09","2026-08-09","2026-08-08"],
+  round32:["2026-08-14","2026-08-14","2026-08-14","2026-08-14","2026-08-15","2026-08-15","2026-08-15","2026-08-15","2026-08-16","2026-08-16","2026-08-16","2026-08-16","2026-08-17","2026-08-17","2026-08-17","2026-08-17"],
+  round16:["2026-09-02","2026-09-02","2026-09-02","2026-09-02","2026-09-15","2026-09-15","2026-09-15","2026-09-15"],
+  roundOf16:["2026-12-01","2026-12-02","2026-12-03","2026-12-15","2026-12-16","2027-01-12","2027-01-13","2027-01-26"],
+  quarter:["2027-02-03","2027-02-03","2027-02-10","2027-02-10"],
+  semi:["2027-03-03","2027-04-21"], final:"2027-05-19"
 });
 const configs = [
   { id:"preliminary", name:"Preliminar", type:"single" },
@@ -70,7 +80,7 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
     allowExtraTime:phase==="semi"||phase==="final",neutralVenue:phase==="final",...(leg?{leg}:{}),...extra
   });
   const pairs=(clubs)=>Array.from({length:clubs.length/2},(_,i)=>[clubs[i],clubs[clubs.length-1-i]]);
-  generated.set("preliminary",PRELIMINARY_PAIRS.map(([home,away],i)=>match("preliminary",i,home,away,DATES.preliminary)));
+  generated.set("preliminary",PRELIMINARY_PAIRS.map(([home,away],i)=>match("preliminary",i,home,away,DATES.preliminary[i])));
   const getResultMap=()=>resultMap(engine.getResults());
   function build() {
     const results=getResultMap(), phases=[];
@@ -88,21 +98,21 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
       if(cfg.id==="final") break;
       const next=cfg.id==="preliminary"?"round32":cfg.id==="round32"?"round16":cfg.id==="round16"?"roundOf16":cfg.id==="roundOf16"?"quarter":cfg.id==="quarter"?"semi":"final";
       if(generated.has(next)) continue;
-      let entrants;
-      if(cfg.id==="preliminary") entrants=[...participants.direct.map(c=>c.id),...qualified];
-      else if(cfg.id==="round16") entrants=[...participants.bye.map(c=>c.id),...qualified];
-      else entrants=qualified;
-      const sorted=entrants;
-      const pairList=pairs(sorted);
+      const resolveSlot = slot => typeof slot === "string" ? slot : qualified[slot.winner];
+      let pairList;
+      if(cfg.id==="preliminary") pairList=ROUND32_PAIRS.map(([a,b])=>[resolveSlot(a),resolveSlot(b)]);
+      else if(cfg.id==="round32") pairList=SEDICESIMI_PAIRS.map(([a,b])=>[qualified[a],qualified[b]]);
+      else if(cfg.id==="round16") pairList=OTTAVI_PAIRS.map(([a,b])=>[resolveSlot(a),resolveSlot(b)]);
+      else if(cfg.id==="roundOf16") pairList=QUARTER_PAIRS.map(([a,b])=>[qualified[a],qualified[b]]);
+      else pairList=Array.from({length:qualified.length/2},(_,i)=>[qualified[i*2],qualified[i*2+1]]);
       if(next==="semi") {
-        const dates=[DATES.semi1,DATES.semi2];
         generated.set(next,pairList.map(([a,b],i)=>[
-          match(next,i,a,b,dates[0],1,{tieId:`semi-${i}`,allowExtraTimeOnAggregateTie:true}),
-          match(next,i,b,a,dates[1],2,{tieId:`semi-${i}`,allowExtraTimeOnAggregateTie:true})
+          match(next,i,a,b,DATES.semi[0],1,{tieId:"semi-"+i,allowExtraTimeOnAggregateTie:true}),
+          match(next,i,b,a,DATES.semi[1],2,{tieId:"semi-"+i,allowExtraTimeOnAggregateTie:true})
         ]).flat());
       } else {
-        const date=next==="round32"?DATES.round32:next==="round16"?DATES.round16a:next==="roundOf16"?DATES.roundOf16a:next==="quarter"?DATES.quarter1:DATES.final;
-        generated.set(next,pairList.map(([a,b],i)=>match(next,i,a,b,date)));
+        const dateFor = (phase,index) => phase==="round32"?DATES.round32[index]:phase==="round16"?DATES.round16[index]:phase==="roundOf16"?DATES.roundOf16[index]:phase==="quarter"?DATES.quarter[index]:DATES.final;
+        generated.set(next,pairList.map(([a,b],i)=>match(next,i,a,b,dateFor(next,i))));
       }
     }
     const finalPhase=phases.find(p=>p.id==="final");
