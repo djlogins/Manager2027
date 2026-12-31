@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## [0.158.73] — Etapa 78: Supercoppa Italiana 2026/27
+- Cadastra a edição oficial em partida única entre Inter e Lazio, em 22/12/2026, no Stadio Giuseppe Meazza.
+- Implementa prorrogação após empate em 90 minutos e pênaltis se persistir a igualdade.
+- Mantém o formato das próximas edições dependente da decisão anual da Lega Serie A.
+- Atualiza versão e cache offline.
+
+# Histórico de versões
+
 ## [0.158.72] — Corrigir conclusão do play-out da Serie B
 - Resolve o empate no placar agregado do play-out pela classificação da temporada, conforme o critério de desempate da liga, sem deixar a quarta vaga de rebaixamento pendente.
 - Mantém o playoff de acesso e a estrutura aprovada da Serie C, sem rebaixamento.
