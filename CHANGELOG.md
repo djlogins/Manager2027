@@ -1,3 +1,8 @@
+## [0.158.52] — Integridade das bases oficiais
+
+- Adiciona testes para garantir identificadores únicos, posições válidas e correspondência real dos clubes das bases CBF e CONMEBOL com o catálogo.
+- Atualiza versão para 0.158.52 e cache offline para v320.
+
 ## [0.158.51] — Transparência da base dos rankings
 
 - Informa na tela que as listas mostram apenas clubes com correspondência segura no catálogo e que a pontuação CONMEBOL acompanha os jogos e fases registrados.
