@@ -1,3 +1,15 @@
+## [0.158.78] — Etapa 79: estrutura inicial das competições espanholas
+
+### Incluído
+- Cadastro dos 22 clubes da Segunda División e dos 40 clubes da Primera Federación, separados nos dois grupos oficiais.
+- Motores iniciais das duas ligas: 42 rodadas na Segunda e 38 rodadas por grupo na Primera Federación.
+- Configuração da Primera Federación sem rebaixamento no jogo, conforme decisão do usuário.
+- Transição anual espanhola e motor da Supercopa em Final Four, com pênaltis diretamente após empate.
+- Integração inicial com a simulação e o calendário global; versão e cache offline atualizados para v345.
+
+### Em desenvolvimento
+- Playoff da Primera Federación, chave completa da Copa del Rey com participantes inferiores e revisão da lista de clubes da LaLiga.
+
 ## [0.158.77] — Correção da sincronização e validação da Etapa 78
 
 ### Corrigido
