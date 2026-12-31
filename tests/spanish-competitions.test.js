@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getClubsForCompetition } from "../js/data/clubs.js";
+import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonEngine } from "../js/core/spanish-leagues-engine.js";
+import { createSpanishSupercopaSeasonEngine } from "../js/core/spanish-supercopa-engine.js";
+import { getSpanishSupercopaParticipants } from "../js/core/spanish-season-transition.js";
+
+test("Segunda División espanhola gera 42 rodadas e 462 partidas",()=>{
+ const teams=getClubsForCompetition("spain-segunda-2026-27");
+ const engine=createSpanishSegundaSeasonEngine({teams});
+ const fixtures=engine.getFixtures();
+ assert.equal(teams.length,22);
+ assert.equal(fixtures.length,462);
+ assert.equal(new Set(fixtures.map(m=>m.round)).size,42);
+ assert.equal(engine.getProgress().relegated,null);
+});
+
+test("Primera Federación gera dois grupos de 20 e não registra rebaixados",()=>{
+ const teams=getClubsForCompetition("spain-primera-federacion-2026-27");
+ const engine=createSpanishPrimeraFederacionSeasonEngine();
+ assert.equal(teams.length,40);
+ assert.equal(engine.getGroups().length,2);
+ assert.deepEqual(engine.getGroups().map(g=>g.clubIds.length),[20,20]);
+ assert.equal(engine.getFixtures().length,760);
+ assert.deepEqual(engine.getProgress().relegated,[]);
+});
+
+test("Supercopa espanhola 2026/27 começa com quatro clubes oficiais e formato Final Four",()=>{
+ const engine=createSpanishSupercopaSeasonEngine();
+ const fixtures=engine.getFixtures();
+ assert.equal(fixtures.length,2);
+ assert.equal(new Set(engine.getProgress().participants).size,4);
+ assert.equal(fixtures.every(m=>m.allowExtraTime===false&&m.allowPenalties===true),true);
+});
+
+test("Supercopa futura só classifica após LaLiga e Copa terminarem e completa vagas por classificação",()=>{
+ const state={seasons:{"2027":{competitions:{
+  "spain-laliga-2026-27":{progressSnapshot:{competitionComplete:true,champion:"real-madrid",finalRanking:["real-madrid","barcelona","atletico-madrid","real-sociedad","villarreal"]}},
+  "spain-copa-del-rey-2026-27":{progressSnapshot:{competitionComplete:true,finalist:"barcelona",runnerUp:"real-sociedad"}}
+ }}}};
+ const participants=getSpanishSupercopaParticipants(state,2028);
+ assert.deepEqual(participants.map(t=>t.id),["barcelona","real-sociedad","real-madrid","atletico-madrid"]);
+ assert.equal(getSpanishSupercopaParticipants({seasons:{}},2028),null);
+});
