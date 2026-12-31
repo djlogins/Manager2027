@@ -96,7 +96,7 @@ test("simulação global processa a Recopa e salva seu campeão", () => {
   });
   assert.equal(result.ok, true);
   const progress = result.career.globalFootballState.seasons["2027"].competitions["recopa-sul-americana-2027"].progressSnapshot;
-  assert.equal(progress.competitionComplete, true);
+  assert.equal(progress.competitionComplete, true, JSON.stringify({ progress, summary: result.summary, fixtureSchedule: result.career.globalFootballState.fixtureSchedule }));
   assert.equal(progress.matchesPlayed, 2);
   assert.ok(progress.champion);
 });
