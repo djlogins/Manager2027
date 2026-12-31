@@ -1,3 +1,8 @@
+## [0.158.50] — Teste de atualização da Copa do Brasil
+
+- Adiciona teste para garantir que os pontos CBF acompanhem a fase alcançada na Copa do Brasil antes do encerramento do torneio.
+- Atualiza versão para 0.158.50 e cache offline para v318.
+
 ## [0.158.49] — Ajuste dos testes de rankings
 
 - Ajusta os dados de teste da Copa do Brasil para refletir o formato real dos snapshots, com placares registrados nas partidas.
