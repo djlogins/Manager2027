@@ -388,21 +388,21 @@ export const competitionRules = Object.freeze({
     firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380},
     tiebreakers:["goalDifference","goalsFor","headToHead","awayGoalsHeadToHead"],
     relegation:{places:3,destination:"EFL Championship 2027/28"},
-    continentalQualification:{source:"UEFA Access List 2027/28 (a publicar); places determined by association coefficient and domestic cup outcomes",dynamic:true}
+    continentalQualification:{source:"UEFA Access List 2027/28 — associação rank 1; ajustes por vencedor da copa, campeões europeus e EPS",championsLeagueLeaguePhase:4,europaLeague:{domesticCupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6},dynamic:true}
   },
   "spain-laliga-2026-27": {
     source:"RFEF / LALIGA — regras de classificação e calendário 2026/27",
     firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380},
     tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","fairPlay","playoff"],
     relegation:{places:3,destination:"Segunda División 2027/28"},
-    continentalQualification:{source:"UEFA Access List 2027/28 (a publicar); places determined by association coefficient and Copa del Rey",dynamic:true}
+    continentalQualification:{source:"UEFA Access List 2027/28 — associação rank 3; ajustes por Copa del Rey, campeões europeus e EPS",championsLeagueLeaguePhase:4,europaLeague:{domesticCupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6},dynamic:true}
   },
   "germany-bundesliga-2026-27": {
     source:"DFL — Bundesliga 2026/27",
     firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},
     tiebreakers:["goalDifference","goalsFor","headToHeadPoints","headToHeadGoalDifference","headToHeadAwayGoals","overallAwayGoals","playoff"],
     relegation:{direct:2,playoff:{leaguePlace:16,opponent:"2. Bundesliga 3rd place",legs:2}},
-    continentalQualification:{source:"UEFA Access List 2027/28 (a publicar); domestic cup and titleholder adjustments apply",dynamic:true}
+    continentalQualification:{source:"UEFA Access List 2027/28 — associação rank 4; ajustes por DFB-Pokal, campeões europeus e EPS",championsLeagueLeaguePhase:4,europaLeague:{domesticCupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6},dynamic:true}
   },
   "italy-serie-a-2026-27": {
     source:"FIGC / Lega Serie A — regulamento Serie A 2026/27",
@@ -410,7 +410,7 @@ export const competitionRules = Object.freeze({
     tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","draw"],
     relegation:{places:3,decisiveTiePlayoff:"When the tie determines the last relegation place, a single-match playoff is used under FIGC rules."},
     titlePlayoff:"A tie for first place between two clubs is decided by a single match; penalties follow a level score, without extra time.",
-    continentalQualification:{source:"UEFA Access List 2027/28 (a publicar); Coppa Italia and titleholder adjustments apply",dynamic:true}
+    continentalQualification:{source:"UEFA Access List 2027/28 — associação rank 2; ajustes por Coppa Italia, campeões europeus e EPS",championsLeagueLeaguePhase:4,europaLeague:{domesticCupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6},dynamic:true}
   }
 });
 
