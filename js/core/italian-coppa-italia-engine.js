@@ -140,6 +140,12 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
   function recordMatchResult(matchId,input) {
     const available=getAvailableMatches(), m=available.find(x=>x.id===matchId);
     if(!m)return {ok:false,reason:"match-not-available"};
+    const currentResults=getResultMap();
+    if(currentResults.has(matchId)) {
+      const dependent=getAvailableMatches().some(item=>item.id!==matchId&&currentResults.has(item.id)&&
+        (item.round>m.round||(item.tieId&&item.tieId===m.tieId&&Number(item.leg??0)>Number(m.leg??0))));
+      if(dependent)return {ok:false,reason:"dependent-results-exist"};
+    }
     if(m.leg===1&&(input?.homePenalties!==undefined||input?.awayPenalties!==undefined))return {ok:false,reason:"penalties-not-allowed"};
     if(m.leg===2) {
       const first=available.find(x=>x.tieId===m.tieId&&x.leg===1), firstResult=first?getResultMap().get(first.id):null;
