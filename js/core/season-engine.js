@@ -1,4 +1,5 @@
 import { getClubsForCompetition } from "../data/clubs.js";
+import { europeanLeagues2026_27 } from "../data/european-leagues-2026-27.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -657,6 +658,25 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
         }
       };
     }, getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
+  }
+  const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
+  if (europeanLeague) {
+    const league = createNationalLeagueEngine({
+      competitionId, seasonYear, teams: getClubsForCompetition(competitionId),
+      startDate: europeanLeague.startDate,
+      calendar: getCompetitionById(competitionId)?.gameCalendar ?? {},
+      savedResults, relegationPlaces: europeanLeague.relegationPlaces
+    });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers, getStatistics: league.getStatistics,
+      getGroups: () => [{ id:"geral", name:"Classificação geral", clubIds:getClubsForCompetition(competitionId).map(club => club.id) }],
+      getRules: () => getCompetitionRules(competitionId),
+      getNationalPlaces: () => ({ status:"awaiting-final-ranking-and-UEFA-access-list", places:{} }),
+      getCoverage: () => europeanLeague.participantCount + " clubes; " + league.getFixtures().length + " partidas geradas para a temporada 2026/27. As datas geradas não substituem a tabela oficial."
+    });
   }
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);
