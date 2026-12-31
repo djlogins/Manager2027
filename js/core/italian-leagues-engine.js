@@ -66,7 +66,7 @@ export function createItalianSerieCSeasonEngine({ seasonYear = 2027, savedResult
         competitionId: competitionId + "-" + groupId,
         seasonYear,
         teams: selected,
-        startDate: dateForSeason(seasonYear, "-08-23"),
+        startDate: dateForSeason(seasonYear, "-08-21"),
         calendar: { roundIntervals: Array.from({ length: 37 }, (_, index) => [3, 12, 19, 26].includes(index) ? 3 : 7), minRestDays: 3 },
         savedResults,
         relegationPlaces: 0,
