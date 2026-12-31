@@ -76,8 +76,10 @@ test("fotografia CONMEBOL 2027 preserva os valores oficiais dos clubes brasileir
   const palmeiras = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "palmeiras");
   const vasco = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "vasco");
   const bangu = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "bangu");
+  const boca = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "boca-juniors");
   assert.deepEqual(palmeiras, { clubId: "palmeiras", position: 1, historic: 1181.6, performance: 9623, total: 10804.6 });
   assert.deepEqual(vasco, { clubId: "vasco", position: 44, historic: 457.6, performance: 1210.8, total: 1668.4 });
+  assert.deepEqual(boca, { clubId: "boca-juniors", position: 3, historic: 2875.2, performance: 5199.1, total: 8074.3 });
   assert.deepEqual(bangu, { clubId: "bangu", position: 261, historic: 8, performance: 0, total: 8 });
   assert.ok(CONMEBOL_RANKING_2027_OFFICIAL.every(row =>
     Math.abs(row.historic + row.performance - row.total) < 0.000001
