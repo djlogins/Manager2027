@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { europeanLeagueClubs2026_27, europeanLeagues2026_27 } from "../js/data/european-leagues-2026-27.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
+import { getCompetitionById } from "../js/data/competitions.js";
+import { getCompetitionRules } from "../js/data/competition-rules.js";
+import { getCompetitionsForCountry } from "../js/data/football-geography.js";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+import { getCareerStartDate } from "../js/core/career-global-agenda.js";
+
+const expected = [
+  ["england-premier-league-2026-27",20,380,"2026-08-21","2027-05-28","england"],
+  ["spain-laliga-2026-27",20,380,"2026-08-14","2027-05-28","spain"],
+  ["germany-bundesliga-2026-27",18,306,"2026-08-21","2027-05-21","germany"],
+  ["italy-serie-a-2026-27",20,380,"2026-08-23","2027-05-30","italy"]
+];
+
+test("Etapa 76: catálogo europeu contém 78 clubes únicos e 4 ligas", () => {
+  assert.equal(europeanLeagueClubs2026_27.length,78);
+  assert.equal(new Set(europeanLeagueClubs2026_27.map(club => club.id)).size,78);
+  assert.equal(europeanLeagues2026_27.length,4);
+  for (const [id,count] of expected.map(([id,count])=>[id,count])) {
+    assert.equal(getClubsForCompetition(id).length,count,id);
+  }
+});
+
+test("Etapa 76: quatro ligas aparecem como disponíveis no catálogo geográfico", () => {
+  for (const [id,,,,,countryId] of expected) {
+    const entry = getCompetitionsForCountry(countryId).find(item => item.id === id);
+    assert.ok(entry,id);
+    assert.equal(entry.status,"available",id);
+  }
+});
+
+test("Etapa 76: motor gera todos os jogos, rodadas e datas da temporada partida em 2026", () => {
+  for (const [id,count,matches,firstDate,lastDate] of expected) {
+    const engine = createSeasonEngine(id);
+    const fixtures = engine.getFixtures();
+    assert.equal(fixtures.length,matches,id);
+    assert.equal(engine.getStandings().length,count,id);
+    assert.equal(new Set(fixtures.map(match => match.round)).size,count === 18 ? 34 : 38,id);
+    assert.equal(fixtures[0].date,firstDate,id);
+    assert.equal(fixtures.at(-1).date,lastDate,id);
+    assert.ok(fixtures.every(match => match.date >= "2026-07-01" && match.date <= "2027-05-31"),id);
+    assert.equal(engine.getProgress().competitionComplete,false,id);
+  }
+});
+
+test("Etapa 76: início da carreira europeia é 01/07/2026", () => {
+  for (const [id,,,,,countryId] of expected) {
+    const competition = getCompetitionById(id);
+    assert.equal(getCareerStartDate(competition,{countryId}),"2026-07-01",id);
+  }
+});
+
+test("Etapa 76: regras e referências UEFA estão registradas sem fixar vagas", () => {
+  for (const [id] of expected) {
+    const rules = getCompetitionRules(id);
+    assert.ok(rules?.firstPhase);
+    assert.equal(rules.continentalQualification.dynamic,true);
+  }
+});
