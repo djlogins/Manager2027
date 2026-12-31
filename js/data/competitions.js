@@ -641,7 +641,7 @@ export const competitions = Object.freeze([
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Inglaterra", countryId:"england", federation:"The FA / Premier League",
     tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30", relegationPlaces:3, gameCalendar:{roundIntervals:[...Array(18).fill(7),28,...Array(18).fill(7)],minRestDays:3},
     format:{ firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegation:"Os três últimos são rebaixados à EFL Championship." },
-    rulesStatus:"official-2026-27-participants-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
+    rulesStatus:"official-2026-27-participants-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-pending-2027-28-uefa-access-list",
     calendarPolicy:"Carreira começa em 01/07/2026 para permitir a janela de verão. Rodadas geradas semanalmente a partir da abertura oficial da temporada; datas individuais não são apresentadas como tabela oficial.",
     officialSource:"Premier League — line-up 2026/27 e FAQ de calendário."
   },
@@ -657,7 +657,7 @@ export const competitions = Object.freeze([
   {
     id:"germany-bundesliga-2026-27", name:"Bundesliga 2026/27", shortName:"Bundesliga",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFL",
-    tier:"Primeira divisão", status:"available", participantCount:18, startDate:"2026-08-21", endDate:"2027-05-22", relegationPlaces:2, gameCalendar:{roundIntervals:[...Array(16).fill(7),49,...Array(16).fill(7)],minRestDays:3},
+    tier:"Primeira divisão", status:"available", participantCount:18, startDate:"2026-08-28", endDate:"2027-05-22", relegationPlaces:2, gameCalendar:{roundIntervals:[...Array(13).fill(7),19,24,14,...Array(17).fill(7)],minRestDays:3},
     format:{ firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas.", relegation:"Os dois últimos são rebaixados diretamente; o 16º disputa playoff de permanência contra o 3º da 2. Bundesliga." },
     rulesStatus:"official-2026-27-participants-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
     calendarPolicy:"Carreira começa em 01/07/2026. A liga tem 34 rodadas; o playoff de permanência será tratado em etapa própria quando o motor de divisões alemãs for implementado.",
