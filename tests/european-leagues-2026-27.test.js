@@ -78,6 +78,8 @@ test("Etapa 76: temporadas europeias futuras avançam um ano sem duplicar rodada
       assert.ok(byPair.has(`${match.round + half}|${match.away}|${match.home}`), `${id} mando não invertido: ${match.home} x ${match.away}`);
     }
   }
+  const brazilianNextSeason = createSeasonEngine("brasileirao-serie-a-2027", [], { seasonYear: 2028 }).getFixtures();
+  assert.equal(brazilianNextSeason[0].date, "2028-01-27");
 });
 
 test("Etapa 76: início da carreira europeia é 01/07/2026", () => {
