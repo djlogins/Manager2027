@@ -1,3 +1,8 @@
+## [0.158.49] — Ajuste dos testes de rankings
+
+- Ajusta os dados de teste da Copa do Brasil para refletir o formato real dos snapshots, com placares registrados nas partidas.
+- Atualiza versão para 0.158.49 e cache offline para v317.
+
 ## [0.158.48] — Pontuação CBF parcial durante a temporada
 
 - Recalcula a pontuação CBF conforme os resultados das ligas com tabela única e o avanço na Copa do Brasil; marca os valores como provisórios até a conclusão das competições.
