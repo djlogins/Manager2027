@@ -1,3 +1,9 @@
+## [0.158.38] — Base oficial CONMEBOL 2027
+
+- Cadastra os valores históricos, de desempenho e totais publicados em 14/12/2026 para clubes brasileiros com correspondência inequívoca no catálogo do jogo.
+- Inicializa novas carreiras com essa fotografia oficial e migra saves antigos sem apagar os registros anuais já acumulados.
+- Inclui testes de conferência dos valores oficiais e atualiza versão para 0.158.38 e cache offline para v306.
+
 ## [0.158.37] — Etapa 75: integração da Copa do Brasil ao ranking CBF
 - Registra a pontuação oficial da Copa do Brasil por fase alcançada, da primeira fase à final, incluindo campeão e vice.
 - Mantém registros separados por competição para somar Copa do Brasil e Brasileirão sem sobrescrever ou duplicar pontos.
