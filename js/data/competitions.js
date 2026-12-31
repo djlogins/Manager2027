@@ -639,7 +639,7 @@ export const competitions = Object.freeze([
   {
     id:"england-premier-league-2026-27", name:"Premier League 2026/27", shortName:"Premier League",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Inglaterra", countryId:"england", federation:"The FA / Premier League",
-    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30", relegationPlaces:3,
+    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30", relegationPlaces:3, gameCalendar:{roundIntervals:[...Array(18).fill(7),28,...Array(18).fill(7)],minRestDays:3},
     format:{ firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegation:"Os três últimos são rebaixados à EFL Championship." },
     rulesStatus:"official-2026-27-participants-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
     calendarPolicy:"Carreira começa em 01/07/2026 para permitir a janela de verão. Rodadas geradas semanalmente a partir da abertura oficial da temporada; datas individuais não são apresentadas como tabela oficial.",
@@ -648,7 +648,7 @@ export const competitions = Object.freeze([
   {
     id:"spain-laliga-2026-27", name:"LaLiga EA SPORTS 2026/27", shortName:"LaLiga",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Espanha", countryId:"spain", federation:"RFEF / LALIGA",
-    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-14", endDate:"2027-05-30", relegationPlaces:3,
+    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-14", endDate:"2027-05-30", relegationPlaces:3, gameCalendar:{roundIntervals:[...Array(18).fill(7),35,...Array(18).fill(7)],minRestDays:3},
     format:{ firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegation:"Os três últimos são rebaixados à Segunda División." },
     rulesStatus:"official-2026-27-participants-and-calendar-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
     calendarPolicy:"Carreira começa em 01/07/2026. A primeira rodada oficial inicia no fim de semana de 14 a 16/08/2026; partidas geradas pelo motor permanecem identificadas como calendário do jogo.",
@@ -657,7 +657,7 @@ export const competitions = Object.freeze([
   {
     id:"germany-bundesliga-2026-27", name:"Bundesliga 2026/27", shortName:"Bundesliga",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFL",
-    tier:"Primeira divisão", status:"available", participantCount:18, startDate:"2026-08-21", endDate:"2027-05-22", relegationPlaces:2,
+    tier:"Primeira divisão", status:"available", participantCount:18, startDate:"2026-08-21", endDate:"2027-05-22", relegationPlaces:2, gameCalendar:{roundIntervals:[...Array(16).fill(7),49,...Array(16).fill(7)],minRestDays:3},
     format:{ firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas.", relegation:"Os dois últimos são rebaixados diretamente; o 16º disputa playoff de permanência contra o 3º da 2. Bundesliga." },
     rulesStatus:"official-2026-27-participants-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
     calendarPolicy:"Carreira começa em 01/07/2026. A liga tem 34 rodadas; o playoff de permanência será tratado em etapa própria quando o motor de divisões alemãs for implementado.",
@@ -666,7 +666,7 @@ export const competitions = Object.freeze([
   {
     id:"italy-serie-a-2026-27", name:"Serie A Enilive 2026/27", shortName:"Serie A",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega Serie A",
-    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-23", endDate:"2027-05-30", relegationPlaces:3,
+    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-23", endDate:"2027-05-30", relegationPlaces:3, gameCalendar:{roundIntervals:[...Array(18).fill(7),28,...Array(18).fill(7)],minRestDays:3},
     format:{ firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegation:"Três vagas de rebaixamento; empate decisivo pela permanência pode exigir playoff conforme o regulamento FIGC." },
     rulesStatus:"official-2026-27-club-licenses-confirmed; league-format-confirmed; fixtures-generated-by-game; italian-head-to-head-tiebreakers-pending-dedicated-implementation",
     calendarPolicy:"Carreira começa em 01/07/2026. A temporada oficial inicia no fim de semana de 23/08/2026 e termina em 30/05/2027.",
