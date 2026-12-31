@@ -40,7 +40,7 @@ export function createSpanishSegundaSeasonEngine({seasonYear=2027,savedResults=[
     return {...p,phases:[{id:"league",name:"Liga — 42 rodadas",state:p.competitionComplete?"completed":p.matchesPlayed?"in-progress":"scheduled"},{id:"playoff",name:"Playoff de acesso — 3º ao 6º",state:promoted?"completed":matches.length?"scheduled":"waiting"}],promoted,playoffWinners:winners,finalRanking:promoted?[...promoted,...p.finalRanking.filter(id=>!promoted.includes(id))]:p.finalRanking};
   }
   return Object.freeze({...wrapLeague(league,[{id:"geral",name:"Classificação geral",clubIds:teams.map(t=>t.id)}]),getFixtures, getAvailableMatches:getFixtures,
-    recordMatchResult:(id,input)=>league.getFixtures().some(m=>m.id===id)?league.recordMatchResult(id,input):matchEngine.recordMatchResult(id,input),
+    recordMatchResult:(id,input)=>league.getFixtures().some(m=>m.id===id)?league.recordMatchResult(id,input):matchEngine.record(getFixtures().find(m=>m.id===id),input),
     getResults:()=>[...league.getResults(),...matchEngine.getResults()],getProgress,
     getStandings:league.getStandings,getRules:()=>({promotion:"2 acessos diretos; 3º a 6º disputam playoff por uma vaga.",relegation:"4 últimos rebaixados."})});
 }
