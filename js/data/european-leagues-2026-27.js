@@ -186,3 +186,10 @@ export const europeanLeagues2026_27 = Object.freeze([
   { id:"germany-bundesliga-2026-27", countryId:"germany", country:"Alemanha", name:"Bundesliga 2026/27", shortName:"Bundesliga", season:2027, startDate:"2026-08-28", endDate:"2027-05-22", participantCount:18, relegationPlaces:2, firstMatchDate:"2026-08-21", calendarType:"split-year" },
   { id:"italy-serie-a-2026-27", countryId:"italy", country:"Itália", name:"Serie A Enilive 2026/27", shortName:"Serie A", season:2027, startDate:"2026-08-23", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-23", calendarType:"split-year" }
 ]);
+
+export const uefaAccessList2027_28 = Object.freeze({
+  england:{associationRank:1,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}},
+  italy:{associationRank:2,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}},
+  spain:{associationRank:3,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}},
+  germany:{associationRank:4,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}}
+});
