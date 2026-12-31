@@ -1,3 +1,10 @@
+## [0.158.77] — Correção da sincronização e validação da Etapa 78
+
+### Corrigido
+- Versão interna do aplicativo alinhada ao pacote e à interface.
+- Teste do identificador de cache atualizado para a versão vigente do Service Worker.
+- Histórico, versão, arquivos de entrada, testes e cache sincronizados.
+
 ## 0.158.76 — Correção de sintaxe e execução dos testes
 
 - Corrigida a vírgula ausente no cadastro da Coppa Italia, que impedia o carregamento do módulo de competições e fazia falhar os testes automatizados.
