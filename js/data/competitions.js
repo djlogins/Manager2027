@@ -693,6 +693,15 @@ export const competitions = Object.freeze([
     calendarPolicy:"Carreira começa em 01/07/2026. A Serie C 2026/27 começou em 23/08/2026 e a fase regular termina em 25/04/2027; calendário interno gerado sem se apresentar como tabela oficial.",
     officialSource:"Lega Pro — organico e calendário 2026/27; Linee Guida 2025-2028; regulamento dos play-offs 2026/27."
   },
+  {
+    id:"italy-supercoppa-2026-27", name:"EA SPORTS FC Supercup 2026/27", shortName:"Supercoppa Italiana",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega Serie A",
+    tier:"Supercopa nacional", status:"available", participantCount:2, startDate:"2026-12-22", endDate:"2026-12-22",
+    format:{ final:"Partida única entre Inter (campeão da Serie A 2025/26) e Lazio (finalista da Coppa Italia 2025/26, após coincidência do campeão nacional e vencedor da Copa). Empate após 90 minutos: prorrogação de 30 minutos e, persistindo, pênaltis." },
+    rulesStatus:"official-2026-27-participants-date-venue-and-match-format-confirmed",
+    calendarPolicy:"Edição 2026/27 em 22/12/2026, no Stadio Giuseppe Meazza, em Milão. O formato de edições futuras depende da decisão anual da Lega Serie A.",
+    officialSource:"Lega Serie A — comunicado EA SPORTS FC Supercup 2026/27 de 01/10/2026 e Comunicato Ufficiale n. 43."
+  },
 ]); 
 
 export function getCompetitionById(competitionId) {
