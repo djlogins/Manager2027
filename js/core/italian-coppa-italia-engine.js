@@ -48,7 +48,7 @@ function resolveTwo(matches, results) {
   if(matches.length!==2) return null;
   const first=results.get(matches[0].id), second=results.get(matches[1].id);
   if(!first||!second) return null;
-  const home=first.homeGoals+second.awayGoals, away=first.awayGoals+second.homeGoals;
+  const home=first.homeGoals+second.awayGoals+Number(second.extraTimeHomeGoals??0), away=first.awayGoals+second.homeGoals+Number(second.extraTimeAwayGoals??0);
   if(home!==away) return home>away?matches[0].home:matches[0].away;
   if(Number.isInteger(second.homePenalties)&&Number.isInteger(second.awayPenalties)&&second.homePenalties!==second.awayPenalties)
     return second.homePenalties>second.awayPenalties?matches[1].home:matches[1].away;
@@ -88,15 +88,15 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
       if(generated.has(next)) continue;
       let entrants;
       if(cfg.id==="preliminary") entrants=[...participants.direct.map(c=>c.id),...qualified];
-      else if(cfg.id==="roundOf16") entrants=[...participants.bye.map(c=>c.id),...qualified];
+      else if(cfg.id==="round16") entrants=[...participants.bye.map(c=>c.id),...qualified];
       else entrants=qualified;
       const sorted=entrants;
       const pairList=pairs(sorted);
       if(next==="semi") {
         const dates=[DATES.semi1,DATES.semi2];
         generated.set(next,pairList.map(([a,b],i)=>[
-          match(next,i,a,b,dates[0],1,{tieId:`semi-${i}`}),
-          match(next,i,b,a,dates[1],2,{tieId:`semi-${i}`})
+          match(next,i,a,b,dates[0],1,{tieId:`semi-${i}`,allowExtraTimeOnAggregateTie:true}),
+          match(next,i,b,a,dates[1],2,{tieId:`semi-${i}`,allowExtraTimeOnAggregateTie:true})
         ]).flat());
       } else {
         const date=next==="round32"?DATES.round32:next==="round16"?DATES.round16a:next==="roundOf16"?DATES.roundOf16a:next==="quarter"?DATES.quarter1:DATES.final;
