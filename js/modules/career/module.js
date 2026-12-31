@@ -49,9 +49,10 @@ import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingI
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
 import { createCareerRankingsState } from "../../core/club-rankings-engine.js";
-import { CONMEBOL_RANKING_2027_OFFICIAL } from "../../data/conmebol-2027.js";
+import { CONMEBOL_RANKING_2027_OFFICIAL, CBF_RANKING_2027_OFFICIAL } from "../../data/conmebol-2027.js";
 
 const OFFICIAL_2027_RANKING_BASE = Object.freeze({
+  cbf: CBF_RANKING_2027_OFFICIAL.map(row => ({ clubId: row.clubId, position: row.position, points: row.points })),
   conmebol: CONMEBOL_RANKING_2027_OFFICIAL.map(row => ({ clubId: row.clubId, position: row.position, historic: row.historic, performance: row.performance, total: row.total }))
 });
 
