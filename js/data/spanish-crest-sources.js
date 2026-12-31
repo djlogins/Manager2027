@@ -115,5 +115,14 @@ export const spanishCrestSources = Object.freeze({
   "cupreserve-alaves-b": source("Deportivo_Alavés.svg"),
   "cupreserve-rayo-cantabria": source("Racing_Santander.svg"),
   "cupreserve-marino-luanco": source("Marino_de_Luanco.svg"),
+  "cup-covadonga": "https://cdcovadonga.com/wp-content/uploads/2023/06/logo-cod-peq-ok.webp",
+  "cup-laredo": "https://images.seeklogo.com/logo-png/61/1/cd-laredo-logo-png_seeklogo-616839.png",
+  "cup-manacor": "https://assets.laliga.com/assets/2022/10/24/xlarge/526ac95e8614ea63399c6227c477a21b.png",
+  "cup-cuarte": "https://r2.thesportsdb.com/images/media/team/badge/v2p2zk1730693630.png",
+  "cup-tarancon": "https://cdn.resfu.com/img_data/equipos/4282.png",
+  "cup-anaitasuna": "https://r2.thesportsdb.com/images/media/team/badge/um09uy1726501356.png",
+  "cup-baztan": "https://pbs.twimg.com/profile_images/1699722915204173824/c4EaePII.jpg",
+  "cup-varea": "https://dondeverlo.com/escudos/team_142545.png",
+  "cup-trival-valderas": "https://api.clupik.com/clubs/10724/seo/image.jpg",
 });
 export const spanishCrestSourceIds = Object.freeze(Object.keys(spanishCrestSources));
