@@ -736,10 +736,10 @@ export const competitions = Object.freeze([
   {
     id:"spain-copa-del-rey-2026-27", name:"Copa del Rey 2026/27", shortName:"Copa del Rey",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Espanha", countryId:"spain", federation:"RFEF",
-    tier:"Copa nacional", status:"available", participantCount:126, startDate:"2026-10-07", endDate:"2027-04-24",
-    format:{participants:"126 clubes: equipes das divisões nacionais e representantes territoriais classificados; clubes de divisões inferiores participam somente desta copa e não tornam suas ligas jogáveis.",knockout:"Eliminatórias em jogo único, exceto semifinais em ida e volta; final em partida única. Os quatro participantes da Supercopa entram na fase de 16-avos de final. Empate nos jogos únicos: prorrogação e pênaltis."},
-    rulesStatus:"official-rfef-2026-27-copa-format-confirmed; participant-roster-and-bracket-integration-pending",
-    calendarPolicy:"A chave e as entradas por fase serão integradas com os participantes da carreira e os classificados territoriais.",
+    tier:"Copa nacional", status:"available", participantCount:126, startDate:"2026-09-16", endDate:"2027-04-24",
+    format:{participants:"126 clubes: equipes das divisões nacionais e representantes territoriais classificados; clubes de divisões inferiores participam somente desta copa e não tornam suas ligas jogáveis.",knockout:"Eliminatória prévia e semifinais em ida e volta; primeira eliminatória (56 jogos), segunda (28), dezesseis-avos (32 clubes, com os quatro da Supercopa), oitavas, quartas e final em jogo único. Empates em jogos únicos: prorrogação e pênaltis."},
+    rulesStatus:"official-rfef-2026-27-format-and-126-participants-registered; career-generated-bracket-integrated",
+    calendarPolicy:"A chave é gerada dentro da carreira, com entrada dos quatro classificados à Supercopa nos dezesseis-avos e janela de datas oficiais.",
     officialSource:"RFEF — Bases de Competición de la Copa de S.M. el Rey 2026/27."
   },
   {
