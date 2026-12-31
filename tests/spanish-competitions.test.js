@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getClubsForCompetition } from "../js/data/clubs.js";
+import { getClubsForCompetition, getClubById } from "../js/data/clubs.js";
 import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonEngine } from "../js/core/spanish-leagues-engine.js";
 import { createSpanishSupercopaSeasonEngine } from "../js/core/spanish-supercopa-engine.js";
 import { getSpanishSupercopaParticipants, getSpanishSeasonParticipants, getSpanishCopaDelReyParticipants } from "../js/core/spanish-season-transition.js";
@@ -71,4 +71,11 @@ test("Copa del Rey das temporadas seguintes atualiza os classificados das divisÃ
  assert.equal(teams.length,126);
  assert.equal(new Set(teams.map(t=>t.id)).size,126);
  assert.equal(teams.filter(t=>t.supercopa).length,4);
+});
+
+test("carreiras espanholas incluem as copas nacionais e a Supercopa inicial tem quatro clubes",()=>{
+ const barcelona=getClubById("barcelona");
+ assert.ok(barcelona.competitionIds.includes("spain-copa-del-rey-2026-27"));
+ assert.ok(barcelona.competitionIds.includes("spain-supercopa-2026-27"));
+ assert.equal(getClubsForCompetition("spain-supercopa-2026-27").length,4);
 });
