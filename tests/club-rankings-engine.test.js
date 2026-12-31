@@ -1,5 +1,6 @@
 import test from "node:test";
 import { CONMEBOL_RANKING_2027_OFFICIAL, CBF_RANKING_2027_OFFICIAL } from "../js/data/conmebol-2027.js";
+import { getClubById } from "../js/data/clubs.js";
 import assert from "node:assert/strict";
 import {
   calculateCbfLeaguePoints,
@@ -140,4 +141,13 @@ test("Sul-Americana concede bônus de playoff/R16 sem contar vitórias na fase p
   const points = Object.fromEntries(records.map(row => [row.clubId, row.points]));
   assert.equal(points["group-club"], 108);
   assert.equal(points["playoff-loser"], 60);
+});
+
+
+test("bases oficiais usam identificadores únicos existentes no catálogo do jogo", () => {
+  for (const rows of [CBF_RANKING_2027_OFFICIAL, CONMEBOL_RANKING_2027_OFFICIAL]) {
+    assert.equal(new Set(rows.map(row => row.clubId)).size, rows.length);
+    assert.ok(rows.every(row => Number.isInteger(row.position) && row.position > 0));
+    assert.ok(rows.every(row => getClubById(row.clubId)));
+  }
 });
