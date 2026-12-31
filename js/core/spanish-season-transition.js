@@ -11,7 +11,7 @@ export function getSpanishSeasonParticipants(state,seasonYear,{clubs}={}){
  const laliga=progress(state,previous,IDS.laliga),segunda=progress(state,previous,IDS.segunda),fed=progress(state,previous,IDS.federacion);
  if(!laliga?.competitionComplete||!segunda?.competitionComplete||!fed?.competitionComplete)return null;
  const aDown=unique(laliga.relegated),bUp=unique(segunda.promoted),bDown=unique(segunda.relegated),cUp=unique(fed.promoted);
- if(aDown.length!==3||bUp.length!==3||bDown.length!==4||cUp.length!==2)return null;
+ if(aDown.length!==3||bUp.length!==3||bDown.length!==4||cUp.length!==4)return null;
  const prior=state?.seasonParticipants?.[String(previous)]??{
   spainSegunda:getClubsForCompetition(IDS.segunda),
   spainPrimeraFederacion:{group1:getClubsForCompetition(IDS.federacion).slice(0,20),group2:getClubsForCompetition(IDS.federacion).slice(20)}
