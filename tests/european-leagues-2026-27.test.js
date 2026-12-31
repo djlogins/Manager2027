@@ -59,6 +59,24 @@ test("Etapa 76: temporadas europeias futuras avançam um ano sem duplicar rodada
     assert.equal(nextReturn.length, 10, id);
     assert.notEqual(nextReturn[0].date, currentReturn[0].date, id);
     assert.equal(new Set(next.map(match => match.date)).size, next.length / (id.includes("bundesliga") ? 9 : 10), id);
+    const rounds = new Map();
+    for (const match of next) {
+      const list = rounds.get(match.round) ?? [];
+      list.push(match);
+      rounds.set(match.round, list);
+    }
+    const half = id.includes("bundesliga") ? 17 : 19;
+    assert.equal(rounds.size, half * 2, id);
+    for (let round = 1; round <= half * 2; round++) {
+      const games = rounds.get(round) ?? [];
+      const expectedGames = id.includes("bundesliga") ? 9 : 10;
+      assert.equal(games.length, expectedGames, `${id} rodada ${round}`);
+      assert.equal(new Set(games.flatMap(match => [match.home, match.away])).size, expectedGames * 2, `${id} clubes repetidos na rodada ${round}`);
+    }
+    const byPair = new Map(next.map(match => [`${match.round}|${match.home}|${match.away}`, match]));
+    for (const match of next.filter(item => item.round <= half)) {
+      assert.ok(byPair.has(`${match.round + half}|${match.away}|${match.home}`), `${id} mando não invertido: ${match.home} x ${match.away}`);
+    }
   }
 });
 
