@@ -6,6 +6,7 @@ import {
   calculateCbfCupPoints,
   calculateCbfRankingPoints,
   calculateConmebolCompetitionPoints,
+  calculateConmebolCompetitionSeasonRecords,
   calculateConmebolSeasonPoints,
   applyConmebolYearDepreciation,
   createCareerRankingsState,
@@ -89,4 +90,52 @@ test("fotografia CBF 2027 preserva posições e pontos oficiais dos clubes mapea
   const vasco = CBF_RANKING_2027_OFFICIAL.find(row => row.clubId === "vasco");
   assert.deepEqual(flamengo, { clubId: "flamengo", position: 1, points: 15832 });
   assert.deepEqual(vasco, { clubId: "vasco", position: 5, points: 12950 });
+});
+
+
+test("Libertadores calcula participação, resultados, fase eliminatória e eliminação preliminar", () => {
+  const records = calculateConmebolCompetitionSeasonRecords({
+    competition: "libertadores",
+    progress: {
+      competitionComplete: true, champion: "champion", runnerUp: "runner",
+      phases: [
+        { id: "fase-1", state: "completed", matches: [{ home: "prelim-loser", away: "prelim-winner", homeGoals: 0, awayGoals: 1 }] },
+        { id: "fase-2", state: "completed", matches: [{ home: "prelim-winner", away: "phase2-loser", homeGoals: 2, awayGoals: 0 }] },
+        { id: "fase-3", state: "completed", matches: [{ home: "prelim-winner", away: "phase3-loser", homeGoals: 1, awayGoals: 0 }] },
+        { id: "grupos", state: "completed", matches: [
+          { home: "champion", away: "group-opponent", homeGoals: 2, awayGoals: 0 },
+          { home: "runner", away: "group-opponent-2", homeGoals: 1, awayGoals: 1 },
+          { home: "r16-loser", away: "group-opponent-3", homeGoals: 0, awayGoals: 0 }
+        ] },
+        { id: "oitavas", state: "completed", matches: [{ home: "champion", away: "r16-loser", homeGoals: 1, awayGoals: 0 }] },
+        { id: "quartas", state: "completed", matches: [{ home: "champion", away: "quarter-opponent", homeGoals: 2, awayGoals: 1 }] },
+        { id: "semifinal", state: "completed", matches: [{ home: "champion", away: "semi-opponent", homeGoals: 1, awayGoals: 0 }] },
+        { id: "final", state: "completed", matches: [{ home: "champion", away: "runner", homeGoals: 1, awayGoals: 0 }] }
+      ]
+    }
+  });
+  const points = Object.fromEntries(records.map(row => [row.clubId, row.points]));
+  assert.equal(points.champion, 1400);
+  assert.equal(points.runner, 640);
+  assert.equal(points["r16-loser"], 240);
+  assert.equal(points["prelim-loser"], 25);
+  assert.equal(points["phase2-loser"], 25);
+  assert.equal(points["phase3-loser"], 25);
+});
+
+test("Sul-Americana concede bônus de playoff/R16 sem contar vitórias na fase preliminar", () => {
+  const records = calculateConmebolCompetitionSeasonRecords({
+    competition: "sudamericana",
+    progress: {
+      competitionComplete: false,
+      phases: [
+        { id: "grupos", state: "completed", matches: [{ home: "group-club", away: "group-rival", homeGoals: 2, awayGoals: 0 }] },
+        { id: "playoff", state: "completed", matches: [{ home: "playoff-loser", away: "playoff-winner", homeGoals: 0, awayGoals: 1 }] },
+        { id: "oitavas", state: "in-progress", matches: [{ home: "playoff-winner", away: "other-club", homeGoals: null, awayGoals: null }] }
+      ]
+    }
+  });
+  const points = Object.fromEntries(records.map(row => [row.clubId, row.points]));
+  assert.equal(points["group-club"], 108);
+  assert.equal(points["playoff-loser"], 60);
 });
