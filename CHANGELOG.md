@@ -1,3 +1,8 @@
+## [0.158.45] — Bônus por campeão nacional CONMEBOL
+
+- Inclui os 50 pontos anuais concedidos pela CONMEBOL ao campeão da liga nacional de cada associação, com a depreciação anual oficial.
+- Adiciona teste de integração para o bônus de campeão e atualiza versão para 0.158.45 e cache offline para v313.
+
 ## [0.158.44] — Ranking CONMEBOL nos potes continentais
 
 - Consolida as posições oficiais de 2027 com os clubes mapeados no catálogo e usa essa base atualizada na ordenação dos potes da Libertadores e da Sul-Americana.
