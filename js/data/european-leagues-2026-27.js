@@ -22,6 +22,26 @@ const officialEnglishCrests = Object.freeze({
   "sunderland":"https://resources.premierleague.com/premierleague25/badges-alt/56.svg",
   "tottenham-hotspur":"https://resources.premierleague.com/premierleague25/badges-alt/6.svg"
 });
+const officialGermanCrests = Object.freeze({
+  "bayern-munich":"https://assets.football-logos.cc/logos/germany/1500x1500/bayern-munchen.1eac18e8.png",
+  "borussia-dortmund":"https://assets.football-logos.cc/logos/germany/1500x1500/borussia-dortmund.145250de.png",
+  "rb-leipzig":"https://assets.football-logos.cc/logos/germany/1500x1500/rb-leipzig.ea056608.png",
+  "vfb-stuttgart":"https://assets.football-logos.cc/logos/germany/1500x1500/vfb-stuttgart.f5cd8411.png",
+  "hoffenheim":"https://assets.football-logos.cc/logos/germany/1500x1500/hoffenheim.2f2360de.png",
+  "bayer-leverkusen":"https://assets.football-logos.cc/logos/germany/1500x1500/bayer-leverkusen.ada32552.png",
+  "freiburg":"https://assets.football-logos.cc/logos/germany/1500x1500/freiburg.54adc1be.png",
+  "eintracht-frankfurt":"https://assets.football-logos.cc/logos/germany/1500x1500/eintracht-frankfurt.7c29dd10.png",
+  "augsburg":"https://assets.football-logos.cc/logos/germany/1500x1500/augsburg.d9c1d8e1.png",
+  "mainz-05":"https://assets.football-logos.cc/logos/germany/1500x1500/mainz-05.8c9e3bc2.png",
+  "union-berlin":"https://assets.football-logos.cc/logos/germany/1500x1500/union-berlin.c52a8c27.png",
+  "borussia-monchengladbach":"https://assets.football-logos.cc/logos/germany/1500x1500/borussia-monchengladbach.b7e9b162.png",
+  "hamburger-sv":"https://assets.football-logos.cc/logos/germany/1500x1500/hamburger-sv.4429099c.png",
+  "fc-koln":"https://assets.football-logos.cc/logos/germany/1500x1500/koln.a7446cd4.png",
+  "werder-bremen":"https://assets.football-logos.cc/logos/germany/1500x1500/werder-bremen.1f55046e.png",
+  "schalke-04":"https://assets.football-logos.cc/logos/germany/1500x1500/schalke-04.1bf03bd5.png",
+  "elversberg":"https://assets.football-logos.cc/logos/germany/1500x1500/sv-elversberg.a3127b4f.png",
+  "paderborn":"https://assets.football-logos.cc/logos/germany/1500x1500/paderborn.6f11a6bf.png"
+});
 const officialItalianCrests = Object.freeze({
   "atalanta":"https://media-sdp.legaseriea.it/clubLogos/b5846a2413804c2e8cab8b773b18370a_light.webp",
   "bologna":"https://media-sdp.legaseriea.it/clubLogos/4af71b35aab34ad5a7d06148abe66ad6_light.webp",
@@ -71,7 +91,8 @@ const club = (id, name, country, competitionId) => Object.freeze({
   competitionIds: Object.freeze([competitionId]),
   ...(country === "Espanha" && officialSpanishCrests[id] ? { crestSource: officialSpanishCrests[id] } : {}),
   ...(country === "Inglaterra" && officialEnglishCrests[id] ? { crestSource: officialEnglishCrests[id] } : {}),
-  ...(country === "Itália" && officialItalianCrests[id] ? { crestSource: officialItalianCrests[id] } : {})
+  ...(country === "Itália" && officialItalianCrests[id] ? { crestSource: officialItalianCrests[id] } : {}),
+  ...(country === "Alemanha" && officialGermanCrests[id] ? { crestSource: officialGermanCrests[id] } : {})
 });
 
 export const europeanLeagueClubs2026_27 = Object.freeze([
