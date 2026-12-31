@@ -183,3 +183,28 @@ test("atravessa a virada do ano, simula a temporada seguinte e arquiva a classif
   assert.equal(result.career.globalFootballState.version, 2);
   assert.equal(result.career.globalFootballState.seasons["2028"].competitions["paulista-a1-2027"].matchesWithResults, 8);
 });
+
+
+test("simulação global transfere os quatro eliminados da Libertadores para os grupos da Sul-Americana",()=>{
+  const career={
+    id:"career-conmebol-cross",
+    clubId:"vasco",
+    competitionId:"brasileirao-serie-a-2027",
+    matchResults:[]
+  };
+  const result=simulateGlobalFootball(career,{
+    fromDate:"2027-01-01",
+    toDate:"2027-03-20",
+    competitionIds:["libertadores-2027","sul-americana-2027"],
+    getPlayers:neutralSquads,
+    getTeamStrength:neutralStrength
+  });
+  assert.equal(result.ok,true);
+  const season=result.career.globalFootballState.seasons["2027"];
+  const lib=season.competitions["libertadores-2027"].progressSnapshot;
+  const sud=season.competitions["sul-americana-2027"].progressSnapshot;
+  assert.equal(lib.libertadoresPhase3Losers.length,4);
+  assert.ok(sud.phases.some(phase=>phase.id==="grupos"));
+  assert.equal(sud.groups && Object.keys(sud.groups).length,8);
+  assert.equal(sud.phases.find(phase=>phase.id==="grupos").matches.length,96);
+});

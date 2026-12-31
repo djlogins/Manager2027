@@ -1,3 +1,5 @@
+import { LIBERTADORES_2027, SULAMERICANA_2027 } from "./conmebol-2027.js";
+
 // Catálogo inicial de participantes das competições estaduais de 2027.
 // Escudos oficiais do Carioca e do Paulistão vinculados aos assets locais.
 export const clubs = Object.freeze([
@@ -642,6 +644,18 @@ export const clubs = Object.freeze([
 ]); 
 
 export function getClubsForCompetition(competitionId) {
+  if (competitionId === "libertadores-2027") {
+    const ids = [
+      ...LIBERTADORES_2027.groupDirect,
+      ...LIBERTADORES_2027.phase1ClubIds,
+      ...LIBERTADORES_2027.phase2FixedClubIds
+    ];
+    return ids.map(getClubById).filter(Boolean);
+  }
+  if (competitionId === "sul-americana-2027") {
+    return [...SULAMERICANA_2027.directGroups, ...SULAMERICANA_2027.preliminary]
+      .map(getClubById).filter(Boolean);
+  }
   return clubs.filter(club => club.competitionIds.includes(competitionId));
 }
 

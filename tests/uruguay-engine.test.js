@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
+import { getUruguayContinentalPlaces } from "../js/core/uruguay-engine.js";
 
 test("Primera División uruguaia gera os 37 jogos por clube e final da Copa de la Liga", () => {
   const engine = createSeasonEngine("uruguay-primera-2027");
@@ -75,4 +76,33 @@ test("Liga uruguaia conclui a tabela anual e entrega as vagas domésticas defini
   const places = engine.getNationalPlaces().places.copaLibertadores2028;
   assert.equal(places.status, "determined");
   assert.equal(places.clubs.length, 3);
+});
+
+
+test("Uruguai consolida Copa AUF e tabela anual sem duplicar vagas", () => {
+  const teams = Array.from({ length: 16 }, (_, index) => ({ id: "uru-" + (index + 1) }));
+  const ranking = teams.map(team => ({ clubId: team.id }));
+  const result = getUruguayContinentalPlaces({
+    leagueProgress: { competitionComplete: true, champion: "uru-1", annualStandings: ranking, phases: [{ id: "final-campeonato", matches: [{ home: "uru-1", away: "uru-2" }] }] },
+    cupProgress: { competitionComplete: true, champion: "uru-2" },
+    teams
+  });
+  assert.equal(result.status, "completed");
+  assert.deepEqual(result.places.copaLibertadores2028.clubs, ["uru-1", "uru-2", "uru-3", "uru-4"]);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["uru-5", "uru-6", "uru-7", "uru-8"]);
+});
+
+
+test("Uruguai repassa a vaga da Copa AUF se o campeão não estiver na primeira divisão", () => {
+  const teams = Array.from({ length: 16 }, (_, index) => ({ id: "uru-" + (index + 1) }));
+  const ranking = teams.map(team => ({ clubId: team.id }));
+  const result = getUruguayContinentalPlaces({
+    leagueProgress: { competitionComplete: true, champion: "uru-1", annualStandings: ranking,
+      phases: [{ id: "final-campeonato", matches: [{ home: "uru-1", away: "uru-2" }] }] },
+    cupProgress: { competitionComplete: true, champion: "campeao-segunda-divisao" },
+    teams
+  });
+  assert.equal(result.status, "completed");
+  assert.deepEqual(result.places.copaLibertadores2028.clubs, ["uru-1", "uru-2", "uru-3", "uru-4"]);
+  assert.deepEqual(result.places.copaSulAmericana2028.clubs, ["uru-5", "uru-6", "uru-7", "uru-8"]);
 });

@@ -204,5 +204,17 @@ test("Bolívia 2027: Copa División Profesional tem grupos e mata-mata progressi
   const progress = engine.getProgress();
   assert.equal(progress.competitionComplete, true);
   assert.ok(progress.champion);
-  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.clubs[0], progress.champion);
+  assert.ok(progress.runnerUp);
+  assert.equal(progress.finalRanking.length, 2);
+  assert.deepEqual(engine.getNationalPlaces().places.copaLibertadores2028.clubs, [progress.champion, progress.runnerUp]);
+  assert.equal(engine.getNationalPlaces().places.copaLibertadores2028.required, 2);
+});
+
+test("Libertadores e Sul-Americana usam motores continentais próprios", () => {
+  const libertadores = createSeasonEngine("libertadores-2027");
+  const sulAmericana = createSeasonEngine("sul-americana-2027");
+  assert.equal(libertadores.getFixtures().length, 6);
+  assert.equal(sulAmericana.getFixtures().length, 32);
+  assert.equal(libertadores.getProgress().competitionComplete, false);
+  assert.equal(sulAmericana.getProgress().competitionComplete, false);
 });

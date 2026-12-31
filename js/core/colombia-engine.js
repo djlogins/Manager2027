@@ -12,6 +12,51 @@ const CLASSICS = [
 const APERTURA_START = "2027-01-23";
 const FINALIZACION_START = "2027-07-10";
 const DAY = 7;
+
+/**
+ * Consolida as vagas colombianas conforme o modelo DIMAYOR 2026 usado como
+ * referência para 2027: campeões dos dois torneios semestrais e reclasificación;
+ * o campeão elegível da Copa BetPlay recebe uma vaga na Sul-Americana.
+ */
+export function getColombiaContinentalPlaces({ leagueProgress, cupProgress, teams = [] } = {}) {
+  if (!leagueProgress?.competitionComplete || !cupProgress?.competitionComplete) {
+    return { status: "awaiting-completion", places: {} };
+  }
+  const ranking = (leagueProgress.finalRanking ?? []).map(row =>
+    typeof row === "string" ? row : row?.clubId
+  ).filter(Boolean);
+  const eligible = new Set(teams.map(team => team.id));
+  const champions = [...new Set((leagueProgress.champions ?? []).filter(id => eligible.has(id)))];
+  if (!champions.length || ranking.length < 8) return { status: "insufficient-qualification-data", places: {} };
+  const libertadores = [...champions];
+  for (const id of ranking) {
+    if (!libertadores.includes(id)) libertadores.push(id);
+    if (libertadores.length === 4) break;
+  }
+  const cupChampion = cupProgress.champion && eligible.has(cupProgress.champion) ? cupProgress.champion : null;
+  const sudamericana = [];
+  if (cupChampion && !libertadores.includes(cupChampion)) sudamericana.push(cupChampion);
+  for (const id of ranking) {
+    if (libertadores.includes(id) || sudamericana.includes(id)) continue;
+    sudamericana.push(id);
+    if (sudamericana.length === 4) break;
+  }
+  return {
+    status: libertadores.length === 4 && sudamericana.length === 4 ? "completed" : "insufficient-qualification-data",
+    places: {
+      copaLibertadores2028: {
+        clubs: libertadores, required: 4,
+        status: libertadores.length === 4 ? "allocated" : "incomplete",
+        source: "Campeões da Liga BetPlay I e II e melhores posições seguintes da reclasificación, conforme referência dos artigos 30 e 31 do regulamento DIMAYOR 2026."
+      },
+      copaSulAmericana2028: {
+        clubs: sudamericana, required: 4,
+        status: sudamericana.length === 4 ? "allocated" : "incomplete",
+        source: "Campeão elegível da Copa BetPlay e três melhores posições restantes da reclasificación, sem duplicar clubes classificados à Libertadores."
+      }
+    }
+  };
+}
 function dateAt(start, days) { const d=new Date(start+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
 function hasScore(r) { return Boolean(r && Number.isInteger(r.homeGoals) && Number.isInteger(r.awayGoals)); }
 function winner(match, results) { const r=results.get(match.id); if(!hasScore(r)||r.homeGoals===r.awayGoals)return null; return r.homeGoals>r.awayGoals?match.home:match.away; }

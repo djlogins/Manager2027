@@ -86,8 +86,8 @@ export function createBoliviaCupEngine({seasonYear=2027,teams=[],savedResults=[]
       {id:"groups",name:"Fase de grupos",matches:initial.map(m=>matches.find(x=>x.id===m.id)),count:128},
       ...knockout(results).map(round=>({id:round[0].phase,name:round[0].roundName,matches:round.map(m=>matches.find(x=>x.id===m.id)),count:round.length}))
     ];
-    const final=phases.find(p=>p.id==="final"),champion=final&&winner(final.matches[0],results);
-    return {competitionId:ID,seasonYear,totalMatches:143,matchesPlayed:results.size,competitionComplete:Boolean(champion),champion,phases,finalRanking:champion?[champion]:null};
+    const final=phases.find(p=>p.id==="final"),finalMatch=final?.matches?.[0],champion=finalMatch&&winner(finalMatch,results),runnerUp=champion?(champion===finalMatch.home?finalMatch.away:finalMatch.home):null;
+    return {competitionId:ID,seasonYear,totalMatches:143,matchesPlayed:results.size,competitionComplete:Boolean(champion),champion,runnerUp,phases,finalRanking:champion?[champion,runnerUp]:null};
   }
   return Object.freeze({
     getFixtures:()=>initial.map(m=>({...m})),getAvailableMatches:allMatches,recordMatchResult,
@@ -96,7 +96,7 @@ export function createBoliviaCupEngine({seasonYear=2027,teams=[],savedResults=[]
     getStandings:groupId=>groupId?groupTable(groupId):[...groupTable("A"),...groupTable("B")],
     getTopScorers:()=>[],getStatistics:()=>({totalMatches:143,matchesPlayed:matchEngine.getResults().length}),
     getRules:()=>({format:"Dois grupos de oito, ida e volta, mais confrontos intergrupos; quatro primeiros de cada grupo avançam às quartas, depois semifinais e final em jogo único.",groups:GROUPS,knockout:"jogo único; empate decidido por pênaltis"}),
-    getNationalPlaces:()=>{const champion=getProgress().champion;return {status:champion?"completed":"awaiting-completion",places:{copaLibertadores2028:{clubs:champion?[champion]:[],required:1,status:champion?"qualified":"pending",source:"Campeão da Copa División Profesional 2027."}}};},
+    getNationalPlaces:()=>{const progress=getProgress(),clubs=[progress.champion,progress.runnerUp].filter(Boolean);return {status:progress.competitionComplete?"completed":"awaiting-completion",places:{copaLibertadores2028:{clubs,required:2,status:progress.competitionComplete?"qualified":"pending",source:"Campeão e vice-campeão do torneio por séries 2027: vagas Bolivia 3 e Bolivia 4 da Libertadores 2028, conforme formato aprovado pela FBF em dezembro de 2026."}}};},
     getCoverage:()=>"Fase de grupos e mata-mata gerados pelo Manager2027; datas provisórias até confirmação da FBF."
   });
 }

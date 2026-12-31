@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { getColombiaContinentalPlaces } from "../js/core/colombia-engine.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { getCompetitionById } from "../js/data/competitions.js";
 
@@ -53,4 +54,27 @@ test("Copa BetPlay reúne 36 afiliados sem cadastrar uma segunda divisão jogáv
  assert.equal(engine.getFixtures().filter(m=>m.phase==="fase-1a").length,40);
  assert.equal(engine.getFixtures().filter(m=>m.phase==="fase-1b").length,16);
  assert.equal(getClubsForCompetition("torneo-betplay-colombia-2027").length,0);
+});
+
+
+test("Colômbia consolida campeões semestrais, reclasificación e Copa BetPlay",()=>{
+ const teams=Array.from({length:20},(_,i)=>({id:`col-${i+1}`}));
+ const ranking=teams.map(team=>({clubId:team.id}));
+ const result=getColombiaContinentalPlaces({
+  leagueProgress:{competitionComplete:true,champions:["col-2","col-4"],finalRanking:ranking},
+  cupProgress:{competitionComplete:true,champion:"col-5"},teams
+ });
+ assert.equal(result.status,"completed");
+ assert.deepEqual(result.places.copaLibertadores2028.clubs,["col-2","col-4","col-1","col-3"]);
+ assert.deepEqual(result.places.copaSulAmericana2028.clubs,["col-5","col-6","col-7","col-8"]);
+});
+
+test("Colômbia repassa a vaga da Copa BetPlay quando o campeão não é elegível",()=>{
+ const teams=Array.from({length:20},(_,i)=>({id:`col-${i+1}`}));
+ const result=getColombiaContinentalPlaces({
+  leagueProgress:{competitionComplete:true,champions:["col-1","col-2"],finalRanking:teams.map(team=>({clubId:team.id}))},
+  cupProgress:{competitionComplete:true,champion:"club-outside-primera"},teams
+ });
+ assert.equal(result.status,"completed");
+ assert.deepEqual(result.places.copaSulAmericana2028.clubs,["col-5","col-6","col-7","col-8"]);
 });

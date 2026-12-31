@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createArgentineSeasonEngine } from "../js/core/argentina-engine.js";
+import { createArgentineSeasonEngine, getArgentinaContinentalPlaces } from "../js/core/argentina-engine.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 
@@ -109,4 +109,17 @@ test("regras argentinas não incluem rebaixamento nem segunda divisão", () => {
   assert.equal(rules.relegation, false);
   assert.equal(rules.secondDivision, false);
   assert.equal(engine.getProgress().totalMatches, 480);
+});
+
+
+test("Argentina consolida Liga e Copa com repasse de vagas duplicadas", () => {
+ const teams=Array.from({length:30},(_,i)=>({id:`arg-${i+1}`}));
+ const ranking=teams.map(team=>({clubId:team.id}));
+ const result=getArgentinaContinentalPlaces({
+  leagueProgress:{competitionComplete:true,annualStandings:ranking,phases:[{champion:"arg-2"},{champion:"arg-3"}]},
+  cupProgress:{competitionComplete:true,champion:"arg-2"},teams
+ });
+ assert.equal(result.status,"completed");
+ assert.deepEqual(result.places.copaLibertadores2028.clubs,["arg-1","arg-2","arg-3","arg-4","arg-5","arg-6"]);
+ assert.deepEqual(result.places.copaSulAmericana2028.clubs,["arg-7","arg-8","arg-9","arg-10","arg-11","arg-12"]);
 });

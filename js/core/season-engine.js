@@ -15,6 +15,8 @@ import { createNationalLeagueEngine } from "./national-league-engine.js";
 import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
 import { createParaguayLeagueEngine, createParaguayCupEngine } from "./paraguay-engine.js";
 import { createCopaChileEngine, createCopaDeLaLigaChileEngine } from "./chile-cup-engine.js";
+import { createEcuadorCopaDeLaLigaEngine } from "./ecuador-cup-engine.js";
+import { createChile4PlayoffEngine } from "./chile-qualification.js";
 import { createSerieBSeasonEngine } from "./serie-b-engine.js";
 import { createSerieCSeasonEngine } from "./serie-c-engine.js";
 import { createSerieCSeasonEngine2028 } from "./serie-c-engine-2028.js";
@@ -49,6 +51,7 @@ import { createCopaNorteSeasonEngine } from "./copa-norte-engine.js";
 import { createCopaVerdeSeasonEngine } from "./copa-verde-engine.js";
 import { createCopaDoBrasilSeasonEngine } from "./copa-do-brasil-engine.js";
 import { createSupercopaSeasonEngine } from "./supercopa-do-brasil-engine.js";
+import { createConmebolSeasonEngine } from "./conmebol-engine.js";
 import { createCopaArgentinaSeasonEngine } from "./copa-argentina-engine.js";
 import { getBrazilianNationalCompetition, brasileiraoSerieA2027Clubs, brasileiraoSerieB2027Clubs, brasileiraoSerieC2027Clubs, brasileiraoSerieD2027Clubs } from "../data/brazilian-national-competitions.js";
 
@@ -80,7 +83,38 @@ function shiftDateYear(value, seasonYear) {
   return date.toISOString().slice(0, 10);
 }
 export function createSeasonEngine(competitionId, savedResults = [], { seasonYear = 2027, participants = null } = {}) {
+  if (competitionId === "chile4-playoff-2027") {
+    const playoff = createChile4PlayoffEngine({
+      seasonYear,
+      participants: participants?.chile4Playoff ?? [],
+      savedResults
+    });
+    return Object.freeze({
+      getFixtures: playoff.getFixtures, getAvailableMatches: playoff.getAvailableMatches,
+      recordMatchResult: playoff.recordMatchResult, getResults: playoff.getResults,
+      getProgress: playoff.getProgress, getGroups: playoff.getGroups,
+      getStandings: playoff.getStandings, getTopScorers: playoff.getTopScorers,
+      getStatistics: playoff.getStatistics, getRules: playoff.getRules,
+      getNationalPlaces: playoff.getNationalPlaces, getCoverage: playoff.getCoverage
+    });
+  }
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "libertadores-2027" || competitionId === "sul-americana-2027") {
+    const conmebol = createConmebolSeasonEngine({
+      competitionId, seasonYear, teams: competitionId === "sul-americana-2027"
+        ? [...getClubsForCompetition(competitionId), ...getClubsForCompetition("libertadores-2027")]
+        : getClubsForCompetition(competitionId),
+      savedResults, participants
+    });
+    return Object.freeze({
+      getFixtures: conmebol.getFixtures, getAvailableMatches: conmebol.getAvailableMatches,
+      recordMatchResult: conmebol.recordMatchResult, getResults: conmebol.getResults,
+      getProgress: conmebol.getProgress, getGroups: conmebol.getGroups,
+      getStandings: conmebol.getStandings, getTopScorers: conmebol.getTopScorers,
+      getStatistics: conmebol.getStatistics, getRules: conmebol.getRules,
+      getNationalPlaces: conmebol.getNationalPlaces, getCoverage: conmebol.getCoverage
+    });
+  }
   if (competitionId === "venezuela-liga-futve-2027") { const e=createVenezuelaLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "uruguay-primera-2027") { const e=createUruguayLeagueEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "copa-auf-uruguay-2027") { const e=createUruguayCupEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
@@ -195,6 +229,17 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "copa-de-la-liga-chile-2027") {
     const cup = createCopaDeLaLigaChileEngine({ seasonYear, teams: getClubsForCompetition(competitionId), savedResults });
+    return Object.freeze({
+      getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
+      recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
+      getProgress: cup.getProgress, getGroups: cup.getGroups,
+      getStandings: cup.getStandings, getTopScorers: cup.getTopScorers,
+      getStatistics: cup.getStatistics, getRules: cup.getRules,
+      getNationalPlaces: cup.getNationalPlaces, getCoverage: cup.getCoverage
+    });
+  }
+  if (competitionId === "copa-intermedia-ecuador-2027") {
+    const cup = createEcuadorCopaDeLaLigaEngine({ seasonYear, teams: getClubsForCompetition(competitionId), savedResults });
     return Object.freeze({
       getFixtures: cup.getFixtures, getAvailableMatches: cup.getAvailableMatches,
       recordMatchResult: cup.recordMatchResult, getResults: cup.getResults,
@@ -588,7 +633,18 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
       const progress = league.getProgress();
       return { ...progress, phases: [{ id: "league", name: "Pontos corridos — turno e returno", state: progress.competitionComplete ? "completed" : progress.matchesPlayed ? "in-progress" : "scheduled", matches: [], champion: progress.champion, note: progress.competitionComplete ? "Temporada concluída. Campeão e quatro rebaixados definidos." : "A tabela é atualizada conforme os resultados são registrados. Consulte o Calendário para ver as 38 rodadas." }] };
     };
-    return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult: (matchId, input) => league.updateMatchResult(matchId, input), getResults: league.getResults, getProgress, getGroups, getStandings: () => league.getStandings(), getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: () => ({ tiebreakers: national?.tiebreakers ?? ["wins", "goalDifference", "goalsFor", "headToHead"] }), getNationalPlaces: () => ({ status: "available-after-season", competitionId }), getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
+    return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult: (matchId, input) => league.updateMatchResult(matchId, input), getResults: league.getResults, getProgress, getGroups, getStandings: () => league.getStandings(), getTopScorers: league.getTopScorers, getStatistics: league.getStatistics, getRules: () => ({ tiebreakers: national?.tiebreakers ?? ["wins", "goalDifference", "goalsFor", "headToHead"] }), getNationalPlaces: () => {
+      const progress = league.getProgress();
+      const ranking = progress.competitionComplete ? (progress.finalRanking ?? []) : [];
+      return {
+        status: progress.competitionComplete ? "provisional-awaiting-copa-do-brasil" : "awaiting-season-completion",
+        places: {
+          copaLibertadores2028: { clubs: ranking.slice(0, 5), required: 5, status: progress.competitionComplete ? "provisional" : "pending", source: "REC CBF Brasileirão Série A 2027, art. 6º: quatro primeiros na fase de grupos e quinto na fase preliminar." },
+          copaSulAmericana2028: { clubs: ranking, required: 6, status: progress.competitionComplete ? "candidate-ranking" : "pending", source: "REC CBF Brasileirão Série A 2027, art. 7º: seis melhores colocados não classificados à Libertadores." },
+          brazilianLeagueRanking: ranking
+        }
+      };
+    }, getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
   }
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);

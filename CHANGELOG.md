@@ -1,3 +1,171 @@
+## [0.158.30] — Etapa 73: CONMEBOL 2027 integrada
+- Implementa motores completos da Libertadores e da Sul-Americana 2027, com fases preliminares, grupos, playoffs, oitavas, quartas, semifinais e finais.
+- Aplica os cruzamentos C1-C8 da Fase 3, o campeão vigente no Grupo A da Libertadores, restrições de associação nos sorteios e critérios de desempate oficiais.
+- Implementa ranking de desempenho, sorteios de oitavas, chaves fixas de quartas e semifinais e mando de campo conforme desempenho.
+- Aplica placar agregado sem gol qualificado, prorrogação de 30 minutos nas finais e pênaltis quando necessários.
+- Integra os quatro eliminados da Fase 3 da Libertadores aos grupos da Sul-Americana e os oito terceiros colocados ao playoff.
+- Integra as duas competições à simulação global, ao calendário e aos snapshots de temporada.
+- Consolida as vagas nacionais das dez associações e os campeões continentais para a alocação de 2028; a classificação permanece incompleta enquanto faltarem vagas ou campeões.
+- Atualiza versão, testes e cache offline.
+
+## [0.158.29] — Etapa 73: base CONMEBOL 2027
+- Cadastra os 47 participantes iniciais da Libertadores e os 44 participantes iniciais da Sul-Americana, com os confrontos preliminares oficiais.
+- Registra ranking CONMEBOL 2027 e associação nacional dos clubes para os sorteios.
+- Implementa potes, sorteio de grupos, calendário de seis rodadas e critérios oficiais de desempate.
+- Implementa definição por saldo agregado e pênaltis, além dos cruzamentos do playoff da Sul-Americana.
+- Mantém as duas competições em preparação e bloqueia o motor genérico até a integração completa das fases e das transferências entre torneios.
+- Atualiza versão e cache offline.
+
+## [0.158.28] — Etapa 73: repasses brasileiros CONMEBOL
+- Aplica as cinco vagas nacionais de grupos e duas preliminares da Libertadores conforme o REC da Série A 2027.
+- Repassa vagas quando campeão ou vice da Copa do Brasil também aparece na classificação do Brasileirão ou já possui vaga continental.
+- Considera a elegibilidade na Série A de 2028 e não fecha a distribuição brasileira antes da definição do campeão e vice da Copa do Brasil.
+- Preserva a fase de entrada de cada vaga e inclui testes de repasse, duplicidade e elegibilidade.
+- Atualiza versão e cache offline.
+
+## [0.158.27] — Etapa 73: validação do repasse continental
+- Corrige o teste de repasse para verificar o identificador do clube dentro do registro de vaga.
+- Mantém a regra de reposição da vaga nacional quando o campeão continental já estava classificado.
+- Atualiza versão e cache offline.
+
+## [0.158.26] — Etapa 73: repasse correto das vagas continentais
+- Corrige a alocação da Libertadores e da Sul-Americana quando os campeões continentais também se classificam por seus campeonatos nacionais.
+- Repassa a vaga nacional ao próximo clube elegível, sem duplicar participantes nem reduzir o total de vagas.
+- Inclui teste cobrindo a reposição de vagas e mantém explícitas as vagas nacionais ainda ausentes.
+- Atualiza versão e cache offline.
+
+## [0.158.25] — Etapa 73: motor da Copa de la Liga equatoriana
+- Implementa quatro grupos de quatro clubes, com classificação dos dois primeiros de cada grupo.
+- Acrescenta quartas, semifinais e final em ida e volta, com decisão por pênaltis quando o agregado termina empatado.
+- Registra campeão e vice para a consolidação das vagas continentais de 2028.
+- Inclui testes de formato, progressão das fases e validação dos 16 participantes.
+- Atualiza versão e cache offline.
+
+## [0.158.25] — Etapa 73: motor da Copa de la Liga equatoriana
+- Implementa quatro grupos de quatro clubes, com classificação dos dois primeiros de cada grupo.
+- Acrescenta quartas, semifinais e final em ida e volta, com decisão por pênaltis quando o agregado termina empatado.
+- Registra campeão e vice para a consolidação das vagas continentais de 2028.
+- Inclui testes de formato, progressão das fases e validação dos 16 participantes.
+- Atualiza versão e cache offline.
+
+## [0.158.24] — Etapa 73: repasse sequencial no Equador
+- Corrige a Sul-Americana equatoriana: primeiro são preenchidas as três vagas da tabela acumulada, repassando duplicidades às posições seguintes; depois é aplicada a vaga da Copa de la Liga, com prioridade ao vice se o campeão já estiver na Libertadores.
+- Mantém as quatro vagas da Libertadores na ordem dos títulos e posições oficiais de 2027.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.23] — Etapa 73: classificação equatoriana revisada
+- Corrige a distribuição continental para refletir o formato aprovado da LigaPro 2027: campeão e vice dos playoffs, líder da fase regular e campeão da Copa Ecuador na Libertadores; 2º, 3º e 4º da tabela e campeão da Copa de la Liga na Sul-Americana.
+- Em caso de duplicidade na Copa de la Liga, prioriza o vice antes do repasse pela tabela acumulada.
+- Guarda snapshots históricos das três competições equatorianas e integra o cálculo à consolidação continental global.
+- Atualiza o nome oficial da Copa de la Liga e sincroniza versão, testes e cache offline.
+
+## [0.158.22] — Etapa 73: critérios equatorianos de classificação
+- Adiciona a consolidação das oito vagas equatorianas para 2028: campeão e vice da LigaPro, líder da fase regular e campeão elegível da Copa Ecuador na Libertadores; 2º, 3º e 4º da fase regular e campeão da Copa Intermedia na Sul-Americana.
+- Repassa vagas de campeões duplicados ou inelegíveis pela tabela regular e exclui os clubes rebaixados.
+- Inclui testes de distribuição, duplicidade e inelegibilidade; versão e cache offline sincronizados.
+
+## [0.158.21] — Etapa 73: data do confronto Chile 4
+- Ajusta a categoria do confronto interno para que o calendário o trate como partida nacional de fim de semana, sem deslocá-lo para a janela de meio de semana reservada a torneios continentais.
+- Mantém a data-base de 12/12/2027 e o ajuste automático apenas se houver conflito real de descanso.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.20] — Etapa 73: validação do calendário Chile 4
+- Ajusta o teste de integração para usar os 16 clubes reais cadastrados na Primera División chilena, reproduzindo os mesmos participantes usados pelo calendário.
+- Mantém a exclusão dos clubes rebaixados das vagas continentais.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.19] — Etapa 73: elegibilidade dos clubes chilenos
+- O cálculo do Chile 3 e do confronto Chile 4 agora exclui clubes rebaixados ao fim da temporada, usando os repasses previstos nas bases ANFP.
+- Acrescenta teste em que o campeão da Copa Chile é rebaixado e o vice assume a vaga de definição.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.18] — Etapa 73: definição do Chile 4
+- Implementa o confronto único entre o 3º colocado da Liga de Primera e o campeão elegível da Copa Chile; o vencedor fica com Chile 4 da Libertadores e o perdedor com Chile 4 da Sul-Americana.
+- Aplica as substituições por duplicidade previstas nas bases ANFP 2026: vice da Copa Chile e, se necessário, melhor colocado elegível da liga. Quando os dois finalistas da Copa de la Liga já ocupam Chile 1 e 2, Chile 3 e 4 são repassados aos 3º e 4º da liga.
+- O confronto interno entra no calendário global, tem resultados consolidados e não aparece como competição selecionável de carreira.
+- Inclui testes de repasse, confronto, pênaltis e calendário; versão e cache offline sincronizados.
+
+## [0.158.17] — Etapa 73: prioridade das vagas venezuelanas
+- Ajusta a ordem oficial da Libertadores venezuelana: campeão absoluto, líder anual (ou vice quando o campeão também lidera), vice da final e repasse pela tabela.
+- Mantém os vice-campeões do Apertura e Clausura como primeiras opções da Sul-Americana, com repasse se já classificados à Libertadores ou rebaixados.
+- Teste adicional cobre o cenário em que o líder anual não é o campeão absoluto; versão, testes e cache sincronizados.
+
+## [0.158.16] — Etapa 73: recuperação das rotinas uruguaias
+- Restaura as funções auxiliares de calendário e classificação da liga uruguaia, preservando a nova consolidação continental.
+- Mantém a regra de vagas da Libertadores e da Sul-Americana com repasse por duplicidade ou inelegibilidade.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.15] — Etapa 73: vagas continentais da Venezuela
+- A distribuição venezuelana passa a seguir a prioridade do regulamento 2026: campeão absoluto, vice e melhores posições da tabela acumulada para a Libertadores.
+- As vagas da Sul-Americana consideram os vice-campeões do Apertura e Clausura; duplicidades e vaga de clube rebaixado são repassadas pela tabela acumulada.
+- Incluídos testes para repasses, sobreposição e inelegibilidade do último colocado.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.14] — Etapa 73: critérios oficiais de repasse do Uruguai
+- A vaga da Copa AUF Uruguay é repassada pela tabela anual quando o campeão já está classificado pela liga ou não pertence à primeira divisão elegível para a temporada continental.
+- As duas primeiras vagas seguem os finalistas da Liga AUF; a terceira vem da melhor posição anual restante.
+- Testes cobrem duplicidade e campeão da copa inelegível; versão, testes e cache offline sincronizados.
+
+## [0.158.13] — Etapa 73: vagas continentais do Uruguai
+- A Liga Uruguaia e a Copa AUF Uruguay passam a ser consolidadas em conjunto: três vagas da tabela anual e a vaga do campeão da copa.
+- Quando o campeão da copa já está entre os três primeiros, a vaga é repassada pela tabela anual; a Sul-Americana recebe os quatro melhores elegíveis restantes.
+- Snapshots atuais e históricos preservam os dados de progresso dos dois torneios; teste de duplicidade e repasse incluído.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.12] — Etapa 73: reconstrução de snapshots continentais históricos
+- A simulação histórica agora reconstrói snapshots completos de Argentina, Colômbia e Paraguai quando saves antigos ainda não guardam os dados de progresso necessários à consolidação das vagas.
+- Evita que uma classificação final previamente arquivada impeça a recuperação dos campeões e das tabelas usadas nos repasses continentais.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.11] — Etapa 73: snapshots históricos argentinos
+- Snapshots de temporadas anteriores preservam os dados da Liga Profesional e da Copa Argentina para consolidar as vagas sem perder a fila de repasse.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.10] — Etapa 73: integração das vagas argentinas
+- A classificação argentina combina os campeões semestrais, a tabela anual e a Copa Argentina.
+- Repasses pela tabela anual evitam duplicidades na Libertadores e na Sul-Americana.
+- Snapshots atuais e históricos preservam os resultados necessários; testes de classificação argentina adicionados.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.9] — Etapa 73: integração das vagas colombianas
+- A Liga BetPlay I e II e a Copa BetPlay passam a ser consolidadas em conjunto para calcular quatro vagas à Libertadores e quatro à Sul-Americana.
+- A distribuição usa os campeões semestrais, a reclasificación e o campeão elegível da Copa BetPlay, com repasse quando o vencedor da copa não pertence à primeira divisão cadastrada.
+- Snapshots atuais e históricos preservam os dados necessários; testes de classificação colombiana adicionados.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.8] — Etapa 73: vagas bolivianas da Libertadores
+- A Copa División Profesional 2027 passa a registrar campeão e vice como Bolivia 3 e Bolivia 4 da Libertadores 2028.
+- O resultado segue o formato aprovado para 2027, preservando as duas vagas da liga para Bolivia 1 e Bolivia 2 e as quatro posições da liga para a Sul-Americana.
+- Incluído teste automatizado para as duas vagas da Copa; versão, testes e cache offline sincronizados.
+
+## [0.158.7] — Etapa 73: preservação histórica das vagas paraguaias
+- Snapshots de temporadas anteriores passam a preservar os dados completos da Primera División e da Copa Paraguay, permitindo consolidar as vagas continentais após a simulação histórica.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.6] — Etapa 73: integração das vagas do Paraguai
+- O fluxo global preserva os dados finais da Primera División e da Copa Paraguay para calcular em conjunto as vagas continentais.
+- A vaga da Copa Paraguay é distribuída com a regra de elegibilidade da primeira divisão e os repasses previstos no motor paraguaio; a saída consolidada passa a alimentar a transição CONMEBOL.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.5] — Etapa 73: integração das vagas brasileiras da CONMEBOL
+- Brasileirão Série A passa a registrar as cinco posições nacionais da Libertadores e a classificação completa como fila de repasse para a Sul-Americana.
+- Copa do Brasil passa a registrar campeão e vice como classificados à Libertadores, conforme os regulamentos oficiais da CBF para 2027.
+- Consolidação reconhece as competições nacionais brasileiras mesmo sem campo de país no catálogo e prioriza os finalistas da Copa do Brasil, com repasses pela tabela da Série A.
+- Adicionado teste para a identificação e ordenação das vagas brasileiras.
+- Versão, testes e cache offline sincronizados.
+
+## [0.158.4] — Etapa 73: validação de vagas CONMEBOL sem duplicidades
+- Identifica vagas insuficientes quando clubes já alocados à Libertadores também aparecem na lista da Sul-Americana.
+- Mantém a distribuição incompleta explícita, sem preencher vagas artificialmente.
+
+## [0.158.3] — Etapa 73: base de integração CONMEBOL
+
+- Snapshots históricos e atuais passam a preservar as saídas de vagas nacionais dos motores de competição.
+- Criada consolidação por associação das vagas nacionais registradas por ligas e copas, mantendo a origem e sem preencher vagas ausentes artificialmente.
+- Ampliados os testes de distribuição continental, fases de entrada da Sul-Americana e consolidação dos snapshots.
+- Versão do aplicativo e cache offline sincronizados para v271.
+- A integração dos participantes e os motores das competições continentais seguem em desenvolvimento; esta versão ainda não representa a etapa concluída.
+
 ## [0.158.2] — Etapa 72: escudos da Liga FUTVE
 
 - Adicionados 13 escudos vetoriais locais dos participantes venezuelanos, preservando transparência e proporções originais.

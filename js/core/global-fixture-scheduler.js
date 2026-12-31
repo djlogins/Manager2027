@@ -5,6 +5,8 @@ import { competitions as competitionCatalog } from "../data/competitions.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
+import { getChilePlayoffSetup } from "./chile-qualification.js";
+import { getClubsForCompetition } from "../data/clubs.js";
 
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -113,6 +115,25 @@ export function buildGlobalFixtureSchedule(career, {
             const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
             if (qualified) seasonParticipants.supercopa = qualified;
           }
+          const comps = career.globalFootballState?.seasons?.[String(seasonYear)]?.competitions ?? {};
+          const libertadoresProgress = comps["libertadores-2027"]?.progressSnapshot;
+          seasonParticipants.libertadoresPhase3Losers = libertadoresProgress?.libertadoresPhase3Losers ?? [];
+          seasonParticipants.libertadoresThirds = libertadoresProgress?.libertadoresThirds ?? [];
+          const chileSetup = getChilePlayoffSetup({
+            leagueProgress: comps["chile-primera-2027"]?.progressSnapshot,
+            copaLigaProgress: comps["copa-de-la-liga-chile-2027"]?.progressSnapshot,
+            copaChileProgress: comps["copa-chile-2027"]?.progressSnapshot,
+            teams: getClubsForCompetition("chile-primera-2027")
+          });
+          if (chileSetup.status === "playoff-required") seasonParticipants.chile4Playoff = chileSetup.participants;
+          const previousSeason = career.globalFootballState?.seasons?.[String(seasonYear - 1)];
+          const conmebolAllocation = previousSeason?.conmebolAllocationNextSeason ?? previousSeason?.conmebolAllocation2028;
+          if (conmebolAllocation?.competitions) seasonParticipants.conmebol = {
+            libertadores: conmebolAllocation.competitions.libertadores ?? [],
+            sudamericana: conmebolAllocation.competitions.sudamericana ?? [],
+            complete: conmebolAllocation.complete,
+            missing: conmebolAllocation.missing ?? []
+          };
           participantsByYear.set(seasonYear, seasonParticipants);
         }
         const participants = participantsByYear.get(seasonYear);

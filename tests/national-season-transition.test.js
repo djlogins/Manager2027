@@ -121,6 +121,7 @@ test("as regras estaduais cadastradas completam as 64 vagas da Série D sem depe
     competition.country !== "Venezuela" &&
     competition.federation && competition.federation !== "CBF" &&
     competition.federation !== "AFA" &&
+    competition.federation !== "CONMEBOL" &&
     String(competition.id).endsWith("-2027") &&
     !/copa|taça|regional|seletivo/i.test(String(competition.tier ?? "") + " " + String(competition.name ?? ""))
   );

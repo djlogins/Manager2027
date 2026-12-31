@@ -29,7 +29,7 @@ function asTeams(clubIds, clubsById) {
 }
 function stateCompetition(item) {
   const tier = String(item?.tier ?? "").toLowerCase();
-  return Boolean(item?.country !== "Bolivia" && item?.federation && item.federation !== "CBF" &&
+  return Boolean(item?.country !== "Bolivia" && item?.federation && item.federation !== "CBF" && item.federation !== "CONMEBOL" &&
     String(item.id ?? "").endsWith("-2027") &&
     !/copa|taça|regional|seletivo/.test(tier + " " + String(item.name ?? "")));
 }

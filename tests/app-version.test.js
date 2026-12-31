@@ -11,7 +11,7 @@ const [app, index, pkg, serviceWorker, changelog] = await Promise.all([
   readFile(new URL("../service-worker.js", import.meta.url), "utf8"),
   readFile(new URL("../CHANGELOG.md", import.meta.url), "utf8")
 ]);
-const packageVersion = JSON.parse(pkg).version;
+const packageVersion = JSON.parse(pkg).version; // Conferência de versão e histórico da Etapa 73.
 const jsRoot = fileURLToPath(new URL("../js/", import.meta.url));
 async function collectRuntimeJavaScript(directory = jsRoot) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -41,7 +41,7 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v270`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v298`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
@@ -61,6 +61,7 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/data/fifa-competitions.js",
     "./js/core/global-calendar.js",
     "./js/core/supercopa-do-brasil-engine.js",
+    "./js/core/conmebol-qualification.js",
     "./js/core/career-global-agenda.js",
     "./js/core/sergipano-engine.js",
     "./js/core/sul-mato-grossense-engine.js",

@@ -31,6 +31,42 @@ function table(ids, teams, matches, results) {
   }
   return [...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })).sort((a,b) => b.points-a.points || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || a.clubName.localeCompare(b.clubName,"pt-BR"));
 }
+/** Consolida as três vagas da tabela anual e a vaga do campeão da Copa AUF. */
+export function getUruguayContinentalPlaces({ leagueProgress, cupProgress, teams = [] } = {}) {
+  if (!leagueProgress?.competitionComplete || !cupProgress?.competitionComplete || !cupProgress.champion) {
+    return { status: "awaiting-completion", places: {} };
+  }
+  const ranking = (leagueProgress.annualStandings ?? leagueProgress.finalRanking ?? [])
+    .map(row => typeof row === "string" ? row : row?.clubId).filter(Boolean);
+  const eligible = new Set(teams.map(team => team.id));
+  if (ranking.length < 8) return { status: "insufficient-qualification-data", places: {} };
+
+  const finalMatch = leagueProgress.phases?.find(phase => phase.id === "final-campeonato")?.matches?.[0];
+  const champion = leagueProgress.champion;
+  const runnerUp = finalMatch
+    ? (finalMatch.home === champion ? finalMatch.away : finalMatch.home)
+    : ranking.find(id => id !== champion) ?? null;
+  const libertadores = [];
+  const add = id => { if (id && eligible.has(id) && !libertadores.includes(id)) libertadores.push(id); };
+  add(champion);
+  add(runnerUp);
+  add(ranking.find(id => id !== champion && id !== runnerUp));
+  // A Copa AUF winner only uses Uruguay 4 if it belongs to the first division
+  // in the continental season; otherwise the slot is repassed through the annual table.
+  add(cupProgress.champion);
+  for (const id of ranking) { if (libertadores.length >= 4) break; add(id); }
+  const sudamericana = ranking.filter(id => !libertadores.includes(id)).slice(0, 4);
+  return {
+    status: libertadores.length === 4 && sudamericana.length === 4 ? "completed" : "insufficient-qualification-data",
+    places: {
+      copaLibertadores2028: { clubs: libertadores, required: 4, status: libertadores.length === 4 ? "allocated" : "incomplete",
+        source: "Campeão e vice da Liga AUF, melhor posição seguinte da tabela anual e campeão elegível da Copa AUF Uruguay; vagas duplicadas ou inelegíveis são repassadas pela tabela anual." },
+      copaSulAmericana2028: { clubs: sudamericana, required: 4, status: sudamericana.length === 4 ? "allocated" : "incomplete",
+        source: "Quatro melhores posições elegíveis da tabela anual que não estejam classificadas à Libertadores." }
+    }
+  };
+}
+
 export function createUruguayLeagueEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
   if (!validTeams(teams, 16)) throw new TypeError("A Primera División uruguaia exige 16 clubes.");
   const ids = teams.map(team => team.id), matchEngine = createMatchEngine(savedResults);
