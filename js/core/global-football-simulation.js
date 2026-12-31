@@ -5,6 +5,7 @@ import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
+import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { allocateConmebolSeason, collectConmebolNationalPlaces } from "./conmebol-qualification.js";
 import { getParaguayContinentalPlaces } from "./paraguay-engine.js";
 import { getColombiaContinentalPlaces } from "./colombia-engine.js";
@@ -157,6 +158,8 @@ export function simulateGlobalFootball(career, {
           ...(getBrazilianSeasonParticipants(previousState, historicalYear) ?? {}),
           ...(competitionId === "supercopa-do-brasil-2027" && getSupercopaParticipants(previousState, historicalYear)
             ? { supercopa: getSupercopaParticipants(previousState, historicalYear) } : {}),
+          ...(competitionId === "recopa-sul-americana-2027" && getRecopaParticipants(previousState, historicalYear)
+            ? { recopa: getRecopaParticipants(previousState, historicalYear) } : {}),
           ...(getChilePlayoffParticipantsForYear(previousState, historicalYear)
             ? { chile4Playoff: getChilePlayoffParticipantsForYear(previousState, historicalYear) } : {}),
           ...(competitionId === "sul-americana-2027" ? {
@@ -250,6 +253,7 @@ export function simulateGlobalFootball(career, {
       : getBrazilianSeasonParticipants(previousState, year);
     if (base) participantsByYear.set(year, base);
     const supercopa = getSupercopaParticipants(previousState, year);
+    const recopa = getRecopaParticipants(previousState, year);
     const chile4Playoff = getChilePlayoffParticipantsForYear(previousState, year);
     const previousSeason = previousState.seasons[String(year - 1)];
     const conmebolAllocation = previousSeason?.conmebolAllocationNextSeason
@@ -262,6 +266,7 @@ export function simulateGlobalFootball(career, {
     } : null;
     const participants = {
       ...(base ?? {}), ...(supercopa ? { supercopa } : {}),
+      ...(recopa ? { recopa } : {}),
       ...(chile4Playoff ? { chile4Playoff } : {}),
       ...(conmebol ? { conmebol } : {})
     };
