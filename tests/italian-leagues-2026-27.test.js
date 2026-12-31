@@ -7,6 +7,7 @@ import { getCompetitionRules } from "../js/data/competition-rules.js";
 import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { getCareerStartDate } from "../js/core/career-global-agenda.js";
+import { getItalianSeasonParticipants } from "../js/core/italian-season-transition.js";
 
 const bId = "italy-serie-b-2026-27";
 const cId = "italy-serie-c-2026-27";
@@ -89,4 +90,63 @@ test("Etapa 77: regras de acesso e rebaixamento registram as particularidades it
   assert.deepEqual(c.promotion.playoff.ineligibleClubs,["itc-juventus-next-gen","itc-atalanta-u23","itc-inter-u23"]);
   assert.equal(c.relegation.destination,"Serie D");
   assert.match(c.relegation.format,/não é hardcoded/i);
+});
+
+
+test("Etapa 77: Serie B abre playoffs e play-out depois das 38 rodadas", () => {
+  const engine=createSeasonEngine(bId);
+  const regular=engine.getFixtures();
+  for(const match of regular) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+  const postseason=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
+  assert.equal(postseason.length,4);
+  assert.equal(postseason.filter(match=>match.phase==="promotion-playoff-preliminary").length,2);
+  assert.equal(postseason.filter(match=>match.phase==="relegation-playout").length,2);
+});
+
+test("Etapa 77: Serie C gera os seis play-outs de ida e volta e identifica nove rebaixados", () => {
+  const engine=createSeasonEngine(cId);
+  for(const match of engine.getFixtures()) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+  let postseason=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
+  assert.equal(postseason.length,12);
+  for(let pass=0;pass<2;pass++){
+    for(const match of postseason) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+    postseason=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
+  }
+  const progress=engine.getProgress();
+  assert.equal(progress.regularSeasonComplete,true);
+  assert.equal(progress.relegated.length,9);
+  assert.equal(progress.relegationPending,false);
+  assert.equal(progress.competitionComplete,false);
+  assert.equal(progress.promotionPlayoffPending,true);
+});
+
+test("Etapa 77: transição italiana conecta Serie A, B e C e aguarda nove promovidos da Serie D", () => {
+  const a=getClubsForCompetition("italy-serie-a-2026-27");
+  const b=getClubsForCompetition(bId);
+  const cc=getClubsForCompetition(cId);
+  const aDown=a.slice(0,3).map(club=>club.id);
+  const bUp=b.slice(0,3).map(club=>club.id);
+  const bDown=b.slice(3,7).map(club=>club.id);
+  const cUp=cc.slice(0,4).map(club=>club.id);
+  const cDown=cc.slice(4,13).map(club=>club.id);
+  const dUp=Array.from({length:9},(_,i)=>({id:"itd-promoted-"+i,name:"Serie D promoted "+i,country:"Itália",countryId:"italy"}));
+  const state={
+    seasonParticipants:{"2027":{serieA:a,italySerieB:b,italySerieC:cc}},
+    seasons:{"2027":{competitions:{
+      "italy-serie-a-2026-27":{competitionComplete:true,relegated:aDown},
+      [bId]:{competitionComplete:true,promoted:bUp,relegated:bDown},
+      [cId]:{competitionComplete:true,promoted:cUp,relegated:cDown}
+    }}}
+  };
+  const allClubs=[...a,...b,...cc,...dUp];
+  const pending=getItalianSeasonParticipants(state,2028,{clubs:allClubs});
+  assert.equal(pending.status,"awaiting-serie-d");
+  assert.equal(pending.serieB.length,20);
+  assert.equal(pending.missingSerieDPlaces,9);
+  const complete=getItalianSeasonParticipants(state,2028,{clubs:allClubs,serieDPromoted:dUp.map(club=>club.id)});
+  assert.equal(complete.status,"complete");
+  assert.equal(complete.serieB.length,20);
+  assert.equal(complete.serieC.length,60);
+  assert.ok(bDown.every(id=>complete.serieC.some(club=>club.id===id)));
+  assert.ok(cUp.every(id=>complete.serieB.some(club=>club.id===id)));
 });
