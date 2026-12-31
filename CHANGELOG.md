@@ -5,7 +5,8 @@
 - Disponibiliza as duas divisões na seleção de carreira italiana e integra seus motores de temporada, classificação e calendário.
 - Registra as regras FIGC 2026/27 de promoção e rebaixamento da Serie B, incluindo os critérios de playoff e play-out.
 - Registra os três acessos diretos da Serie C e a vaga adicional por playoff nacional; impede promoção das equipes Sub-23.
-- Inclui os escudos oficiais publicados pela Lega B para os 20 participantes da Serie B. Os escudos individuais dos 60 clubes da Serie C e a simulação dos playoffs de acesso/rebaixamento permanecem em validação antes da liberação final.
+- Vincula escudos oficiais publicados pela Lega B e pela Lega Pro aos 80 participantes das duas divisões.
+- Mantém explícito que a simulação dos playoffs de acesso e dos play-outs de rebaixamento ainda precisa ser concluída antes da liberação final.
 - Atualiza versão, testes e cache offline.
 
 ## [0.158.65] — Ajustar validação da transição de temporadas
