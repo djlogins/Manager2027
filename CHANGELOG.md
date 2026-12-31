@@ -1,3 +1,8 @@
+## [0.158.46] — Painel dos rankings oficiais
+
+- Adiciona uma área própria na carreira para consultar os rankings CBF e CONMEBOL, com posição inicial de 2027, pontos atualizados e destaque para o clube do treinador.
+- Inclui a nova tela no cache offline e testes de ordenação e pontuação; atualiza versão para 0.158.46 e cache para v314.
+
 ## [0.158.45] — Bônus por campeão nacional CONMEBOL
 
 - Inclui os 50 pontos anuais concedidos pela CONMEBOL ao campeão da liga nacional de cada associação, com a depreciação anual oficial.
