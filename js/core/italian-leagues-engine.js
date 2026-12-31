@@ -243,12 +243,12 @@ export function createItalianSerieCSeasonEngine({ seasonYear = 2027, savedResult
       competitionId,seasonYear,totalMatches:getRegularFixtures().length+postResults.size+getPost().fixtures.length,
       matchesPlayed:getResults().length,competitionComplete:false,regularSeasonComplete:regularComplete,
       champion:null,promoted:directPromoted,directPromoted,
-      promotionPlayoffPending:true,promotionPlayoffQualifiers:null,
+      promotionPlayoffPending:true,promotionPlayoffStatus:regularComplete?"awaiting-coppa-italia-serie-c-winner":"not-started",promotionPlayoffQualifiers:regularComplete?groupEngines.flatMap(group=>group.league.getStandings().slice(1,10).map(row=>row.clubId)):null,
       relegated:relegationComplete?post.relegated:null,relegationPending:!relegationComplete,
       groupProgress:perGroup,relegationGroups:post.groups,
       finalRanking:regularComplete?getGroups().flatMap(group=>groupEngines.find(item=>item.groupId===group.id).league.getStandings().map(row=>row.clubId)):null,
       promotionRules:rules.promotion,relegationRules:rules.relegation,
-      note:"Os três campeões de grupo sobem diretamente. A quarta vaga depende do playoff nacional de 28 clubes, que inclui a vencedora da Coppa Italia Serie C; essa copa não faz parte desta etapa. O rebaixamento à Serie D é disputado após a fase regular."
+      note:"Os três campeões de grupo sobem diretamente. A quarta vaga depende do playoff nacional de 28 clubes (2º a 10º dos três grupos e vencedora da Coppa Italia Serie C). A competição de copa não faz parte desta etapa; por isso o quarto acesso permanece pendente, sem inventar uma vaga. O rebaixamento à Serie D é definido nos play-outs."
     };
   };
   return Object.freeze({
