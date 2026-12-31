@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonEngine } from "../js/core/spanish-leagues-engine.js";
 import { createSpanishSupercopaSeasonEngine } from "../js/core/spanish-supercopa-engine.js";
-import { getSpanishSupercopaParticipants, getSpanishSeasonParticipants } from "../js/core/spanish-season-transition.js";
+import { getSpanishSupercopaParticipants, getSpanishSeasonParticipants, getSpanishCopaDelReyParticipants } from "../js/core/spanish-season-transition.js";
 
 test("Segunda División espanhola gera 42 rodadas e 462 partidas",()=>{
  const teams=getClubsForCompetition("spain-segunda-2026-27");
@@ -57,4 +57,18 @@ test("Copa del Rey tem 126 clubes, 20 na prévia e quatro cabeças da Supercopa"
  const firstRound=engine.getFixtures().filter(m=>m.phase==="first-round");
  assert.equal(firstRound.length,56);
  assert.equal(firstRound.some(m=>["barcelona","real-madrid","atletico-madrid","real-sociedad"].includes(m.home)||["barcelona","real-madrid","atletico-madrid","real-sociedad"].includes(m.away)),false);
+});
+
+test("Copa del Rey das temporadas seguintes atualiza os classificados das divisões jogáveis",()=>{
+ const laliga=getClubsForCompetition("spain-laliga-2026-27"),segunda=getClubsForCompetition("spain-segunda-2026-27"),fed=getClubsForCompetition("spain-primera-federacion-2026-27");
+ const state={seasonParticipants:{"2027":{spainLaLiga:laliga,spainSegunda:segunda,spainPrimeraFederacion:{group1:fed.slice(0,20),group2:fed.slice(20)}}},seasons:{"2027":{competitions:{
+  "spain-laliga-2026-27":{progressSnapshot:{competitionComplete:true,finalRanking:laliga.map(t=>t.id),relegated:[]}},
+  "spain-segunda-2026-27":{progressSnapshot:{competitionComplete:true,finalRanking:segunda.map(t=>t.id),promoted:[],relegated:[]}},
+  "spain-primera-federacion-2026-27":{progressSnapshot:{competitionComplete:true,groups:[{id:"grupo-1",standings:fed.slice(0,20).map((t,i)=>({clubId:t.id,points:60-i,goalDifference:30-i}))},{id:"grupo-2",standings:fed.slice(20).map((t,i)=>({clubId:t.id,points:59-i,goalDifference:29-i}))}]}},
+  "spain-copa-del-rey-2026-27":{progressSnapshot:{competitionComplete:true,finalist:"barcelona",runnerUp:"real-sociedad"}}
+ }}}};
+ const teams=getSpanishCopaDelReyParticipants(state,2028);
+ assert.equal(teams.length,126);
+ assert.equal(new Set(teams.map(t=>t.id)).size,126);
+ assert.equal(teams.filter(t=>t.supercopa).length,4);
 });
