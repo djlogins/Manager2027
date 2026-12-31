@@ -18,9 +18,9 @@ export function calculateCbfLeaguePoints({ division, position, participantCount 
   if (place === 2) return championPoints * 0.8;
   if (place === 3) return championPoints * 0.75;
   if (place === 4) return championPoints * 0.7;
-  // A tabela oficial detalhada para as demais posições deve ser carregada da fonte CBF;
-  // não interpolar nem estimar pontuação ausente.
-  return null;
+  if (place >= 24) return championPoints * 0.51;
+  if (place >= 5 && place <= 23) return championPoints * (0.69 - (place - 5) * 0.01);
+  return 0;
 }
 
 export function calculateCbfCupPoints(stage) {
