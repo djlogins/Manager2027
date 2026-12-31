@@ -112,6 +112,70 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
   return { fixtures:post, promoted, promotionWinner, promotionPending, relegated, relegationPending, relegationPlayout, thirdDirect, directFourthRelegated };
 }
 
+
+export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResults = [], teams = [], competitionId = "italy-serie-b-2026-27" } = {}) {
+  if (teams.length !== 20) throw new TypeError("A Serie B italiana precisa ter 20 clubes.");
+  const league = createNationalLeagueEngine({
+    competitionId, seasonYear, teams,
+    startDate: dateForSeason(seasonYear, "-08-21"),
+    calendar: { roundIntervals: Array.from({ length: 37 }, (_, index) => [3, 12, 19, 26].includes(index) ? 3 : 7), minRestDays: 3 },
+    savedResults, relegationPlaces: 3,
+    tiebreakers: getCompetitionRules(competitionId)?.tiebreakers
+  });
+  const postResults = new Map(savedResults.filter(result => result?.matchId?.includes("-post-")).map(result => [result.matchId, result]));
+  const rules = getCompetitionRules(competitionId);
+  const getPost = () => buildSerieBPostSeason({
+    competitionId, seasonYear, standings: league.getStandings(), results: postResults
+  });
+  const getFixtures = () => [
+    ...league.getFixtures(),
+    ...[...postResults.values()].map(result => ({ ...result, status: "played" })),
+    ...getPost().fixtures.map(match => matchResult(match, postResults))
+  ];
+  const getResults = () => [...league.getResults(), ...postResults.values()];
+  const recordMatchResult = (matchId, input) => {
+    if (league.getFixtures().some(match => match.id === matchId)) return league.recordMatchResult(matchId, input);
+    const match = getPost().fixtures.find(item => item.id === matchId);
+    if (!match) return { ok: false, reason: "match-not-found" };
+    if (!Number.isInteger(input?.homeGoals) || input.homeGoals < 0 || !Number.isInteger(input?.awayGoals) || input.awayGoals < 0) return { ok: false, reason: "invalid-score" };
+    if (input.homeGoals === input.awayGoals && !Number.isInteger(input.extraTimeHomeGoals)) return { ok: false, reason: "extra-time-required" };
+    if (input.homeGoals === input.awayGoals && Number(input.extraTimeHomeGoals ?? 0) === Number(input.extraTimeAwayGoals ?? 0) && !Number.isInteger(input.homePenalties)) return { ok: false, reason: "penalties-required" };
+    if (Number.isInteger(input.homePenalties) && (!Number.isInteger(input.awayPenalties) || input.homePenalties === input.awayPenalties)) return { ok: false, reason: "invalid-penalties" };
+    postResults.set(matchId, {
+      ...match, matchId, homeGoals: input.homeGoals, awayGoals: input.awayGoals,
+      ...(Number.isInteger(input.extraTimeHomeGoals) ? { extraTimeHomeGoals: input.extraTimeHomeGoals, extraTimeAwayGoals: input.extraTimeAwayGoals ?? 0 } : {}),
+      ...(Number.isInteger(input.homePenalties) ? { homePenalties: input.homePenalties, awayPenalties: input.awayPenalties } : {})
+    });
+    return { ok: true, result: postResults.get(matchId), results: getResults() };
+  };
+  const getProgress = () => {
+    const regular = league.getProgress();
+    const post = getPost();
+    return {
+      ...regular, competitionId, seasonYear,
+      totalMatches: league.getFixtures().length + postResults.size + post.fixtures.length,
+      matchesPlayed: getResults().length,
+      competitionComplete: regular.competitionComplete && !post.promotionPending && !post.relegationPending,
+      promoted: post.promotionPending ? null : post.promoted,
+      promotionPlayoffWinner: post.promotionWinner,
+      promotionPlayoffPending: post.promotionPending,
+      relegated: post.relegationPending ? null : post.relegated,
+      relegationPending: post.relegationPending,
+      relegationPlayout: post.relegationPlayout,
+      promotionRules: rules?.promotion, relegationRules: rules?.relegation
+    };
+  };
+  return Object.freeze({
+    getFixtures, getAvailableMatches: () => getFixtures().filter(match => match.status !== "played"),
+    recordMatchResult, getResults, getProgress,
+    getStandings: () => league.getStandings(),
+    getTopScorers: () => league.getTopScorers(),
+    getStatistics: () => league.getStatistics(),
+    getRules: () => rules,
+    getCoverage: () => "20 clubes; 38 rodadas, 380 partidas; playoff de acesso e play-out de permanência."
+  });
+}
+
 export function createItalianSerieCSeasonEngine({ seasonYear = 2027, savedResults = [], teams = [], competitionId = "italy-serie-c-2026-27" } = {}) {
   const groups = Object.entries(italianSerieCGroups2026_27);
   const postResults = new Map(savedResults.filter(result=>result?.matchId?.includes("-post-")).map(result=>[result.matchId,result]));
