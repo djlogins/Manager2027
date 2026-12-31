@@ -3,7 +3,7 @@
 ### Incluído
 - Lista de 126 participantes da Copa del Rey 2026/27, incluindo clubes de divisões inferiores e representantes territoriais somente para a copa.
 - Motor com eliminatória prévia e semifinais em ida e volta; demais fases em jogo único; quatro participantes da Supercopa entram nos dezesseis-avos.
-- Participantes da Copa das próximas temporadas passam a ser derivados das classificações da carreira nas divisões jogáveis, preservando os participantes dos escalões inferiores que não são ligas jogáveis.
+- Participantes da Copa das próximas temporadas passam a ser derivados das classificações da carreira nas divisões jogáveis; clubes reservas da Segunda Federación cobrem vagas de equipes que mudaram de divisão, sem ativar ligas inferiores.
 - Versão, testes, histórico e cache offline sincronizados para v346.
 
 ### Em validação
