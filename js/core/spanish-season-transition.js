@@ -21,14 +21,19 @@ export function getSpanishSeasonParticipants(state,seasonYear,{clubs}={}){
  const nextLaliga=unique([...laligaIds.filter(id=>!aDown.includes(id)),...bUp]);
  const secondIds=ids(prior.spainSegunda??getClubsForCompetition(IDS.segunda));
  const fedGroups=prior.spainPrimeraFederacion??{group1:getClubsForCompetition(IDS.federacion).slice(0,20),group2:getClubsForCompetition(IDS.federacion).slice(20)};
- const fedIds=[...ids(fedGroups.group1),...ids(fedGroups.group2)];
+ const group1Ids=ids(fedGroups.group1).filter(id=>!cUp.includes(id));
+ const group2Ids=ids(fedGroups.group2).filter(id=>!cUp.includes(id));
+ // Mantém os dois grupos de 20; os quatro rebaixados da Segunda preenchem as vagas abertas.
+ const incomingGroup1=bDown.slice(0,Math.max(0,20-group1Ids.length));
+ const incomingGroup2=bDown.slice(incomingGroup1.length,incomingGroup1.length+Math.max(0,20-group2Ids.length));
+ const nextFedGroup1=unique([...group1Ids,...incomingGroup1]);
+ const nextFedGroup2=unique([...group2Ids,...incomingGroup2]);
  const nextSecond=unique([...secondIds.filter(id=>!bUp.includes(id)&&!bDown.includes(id)),...aDown,...cUp]);
- // Sem rebaixamento na Primera Federación: os 40 participantes restantes continuam.
- const nextFed=unique([...fedIds.filter(id=>!cUp.includes(id)),...bDown]);
  const catalog=Array.isArray(clubs)?clubs:clubCatalog;
- const spainLaLiga=objects(nextLaliga,catalog),spainSegunda=objects(nextSecond,catalog),nextFedObjects=objects(nextFed,catalog);
- if(spainLaLiga.length!==20||spainSegunda.length!==22||nextFedObjects.length!==40)return null;
- return {seasonYear,status:"complete",spainLaLiga,spainSegunda,spainPrimeraFederacion:{group1:nextFedObjects.slice(0,20),group2:nextFedObjects.slice(20)},transition:{fromSeason:previous,segundaPromoted:bUp,segundaRelegated:bDown,primeraFederacionPromoted:cUp,primeraFederacionRelegated:[]}};
+ const spainLaLiga=objects(nextLaliga,catalog),spainSegunda=objects(nextSecond,catalog);
+ const nextFedGroup1Objects=objects(nextFedGroup1,catalog),nextFedGroup2Objects=objects(nextFedGroup2,catalog);
+ if(spainLaLiga.length!==20||spainSegunda.length!==22||nextFedGroup1Objects.length!==20||nextFedGroup2Objects.length!==20)return null;
+ return {seasonYear,status:"complete",spainLaLiga,spainSegunda,spainPrimeraFederacion:{group1:nextFedGroup1Objects,group2:nextFedGroup2Objects},transition:{fromSeason:previous,segundaPromoted:bUp,segundaRelegated:bDown,primeraFederacionPromoted:cUp,primeraFederacionRelegated:[]}};
 }
 export function getSpanishSupercopaParticipants(state,seasonYear,{clubs}={}){
  if(!Number.isInteger(seasonYear)||seasonYear<2028||seasonYear>2100)return null;
