@@ -1,4 +1,4 @@
-import { getClubsForCompetition } from "../data/clubs.js";
+import { clubs as clubCatalog, getClubsForCompetition } from "../data/clubs.js";
 
 const IDS = Object.freeze({
   serieA:"italy-serie-a-2026-27",
@@ -27,7 +27,7 @@ export function getItalianSeasonParticipants(globalFootballState, seasonYear, {
 } = {}) {
   if(!Number.isInteger(seasonYear)||seasonYear<2028||seasonYear>2100) return null;
   const previousYear=seasonYear-1;
-  const catalog=Array.isArray(clubs)?clubs:[];
+  const catalog=Array.isArray(clubs)?clubs:clubCatalog;
   const prior=globalFootballState?.seasonParticipants?.[String(previousYear)] ?? {
     italySerieA:getClubsForCompetition(IDS.serieA),
     italySerieB:getClubsForCompetition(IDS.serieB),
