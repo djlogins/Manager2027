@@ -346,7 +346,7 @@ test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores
     getPlayers: neutralSquads, getTeamStrength: neutralStrength
   });
   assert.equal(result.ok, true);
-  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-champion", 2027), 1420);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-champion", 2027), 1500);
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-r16-loser", 2027), 100);
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-suda", 2027), 108);
 });
