@@ -57,7 +57,8 @@ export function renderCareerRankingsPanel({ career, getClubName = id => id } = {
   return `
     <section class="career-ranking-intro">
       <p class="eyebrow">RANKINGS OFICIAIS • TEMPORADA ${year}</p>
-      <p>As posições iniciais seguem as listas oficiais de 2027. Os pontos de novas temporadas são somados conforme os resultados registrados nesta carreira.</p>
+      <p>As posições iniciais seguem as listas oficiais de 2027. As tabelas exibem os clubes com correspondência identificada no catálogo do jogo; clubes sem identificação segura não são associados por suposição.</p>
+      <p>Os pontos das novas temporadas são somados conforme os resultados desta carreira. A pontuação CONMEBOL acompanha jogos e fases registrados.</p>
       ${cbfIsProvisional ? '<p><strong>CBF:</strong> pontuação parcial e provisória, calculada pela classificação atual e pelas fases já alcançadas na Copa do Brasil.</p>' : ""}
     </section>
     ${renderTable({ title: "Ranking Nacional de Clubes", subtitle: "CBF • FUTEBOL MASCULINO", rows: cbfRows, currentClubId: career.clubId })}
