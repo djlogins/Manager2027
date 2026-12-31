@@ -1,5 +1,5 @@
 import test from "node:test";
-import { CONMEBOL_RANKING_2027_OFFICIAL } from "../js/data/conmebol-2027.js";
+import { CONMEBOL_RANKING_2027_OFFICIAL, CBF_RANKING_2027_OFFICIAL } from "../js/data/conmebol-2027.js";
 import assert from "node:assert/strict";
 import {
   calculateCbfLeaguePoints,
@@ -81,4 +81,12 @@ test("fotografia CONMEBOL 2027 preserva os valores oficiais dos clubes brasileir
   assert.ok(CONMEBOL_RANKING_2027_OFFICIAL.every(row =>
     Math.abs(row.historic + row.performance - row.total) < 0.000001
   ));
+});
+
+
+test("fotografia CBF 2027 preserva posições e pontos oficiais dos clubes mapeados", () => {
+  const flamengo = CBF_RANKING_2027_OFFICIAL.find(row => row.clubId === "flamengo");
+  const vasco = CBF_RANKING_2027_OFFICIAL.find(row => row.clubId === "vasco");
+  assert.deepEqual(flamengo, { clubId: "flamengo", position: 1, points: 15832 });
+  assert.deepEqual(vasco, { clubId: "vasco", position: 5, points: 12950 });
 });
