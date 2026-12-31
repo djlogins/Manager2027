@@ -412,6 +412,24 @@ export const competitionRules = Object.freeze({
     titlePlayoff:"A tie for first place between two clubs is decided by a single match; penalties follow a level score, without extra time.",
     continentalQualification:{source:"UEFA Access List 2027/28 — associação rank 2; ajustes por Coppa Italia, campeões europeus e EPS",championsLeagueLeaguePhase:4,europaLeague:{domesticCupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6},dynamic:true}
   }
+
+  "italy-serie-b-2026-27": {
+    source:"FIGC Comunicato Ufficiale 25/A de 28/07/2026; Lega B — regulamento e elenco 2026/27",
+    firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380,calendar:"Lega B 2026/27; rodadas assimétricas; partidas internas geradas pelo Manager2027"},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","draw"],
+    promotion:{direct:2,playoff:{places:[3,4,5,6,7,8],thirdDirectIfLeadOverFourthGreaterThan:14,semifinalAndFinal:"two-legs",extraTimeOnlyIfRegulationRequires:true,penaltiesOnlyWhenRequired:true},destination:"italy-serie-a-2027-28"},
+    relegation:{direct:3,playout:{places:[16,17],leg1At:17,leg2At:16,trigger:"difference between 16th and 17th is 4 points or fewer",destination:"italy-serie-c-2027-28"}},
+    notes:["A 4ª equipe é rebaixada diretamente se o 17º terminar a mais de quatro pontos do 16º; caso contrário, disputa play-out.","A terceira vaga de acesso é direta se a vantagem do 3º sobre o 4º superar 14 pontos; caso contrário, playoff entre 3º e 8º."]
+  },
+  "italy-serie-c-2026-27": {
+    source:"Lega Pro Comunicato 30/L de 29/07/2026; calendário sazonal 2026/27; FIGC/NOIF",
+    firstPhase:{type:"three-regional-double-round-robin-groups",groups:3,clubsPerGroup:20,rounds:38,matchesPerGroup:380,totalMatches:1140},
+    groups:["Girone A","Girone B","Girone C"],
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","draw"],
+    promotion:{direct:3,onePerGroup:true,playoff:{additionalPlaces:1,scope:"national",eligiblePositions:"as defined by Lega Pro playoff regulations",ineligibleClubTypes:["U23 second teams"],ineligibleClubs:["itc-juventus-next-gen","itc-atalanta-u23","itc-inter-u23"]},destination:"italy-serie-b-2027-28"},
+    relegation:{destination:"Serie D",format:"Pending the specific 2026/27 Lega Pro relegation communiqué; no number of places or play-out pairing is hardcoded."},
+    notes:["Juventus Next Gen, Atalanta U23 e Inter U23 participam normalmente da classificação, mas não podem obter promoção à Serie B.","A composição dos três grupos é a divulgada oficialmente pela Lega Pro para 2026/27."]
+  },
 });
 
 export function getCompetitionRules(competitionId) {
