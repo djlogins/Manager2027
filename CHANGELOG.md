@@ -1,4 +1,4 @@
-## [0.158.82] — Etapa 80: escudos dos clubes espanhóis
+## [0.158.83] — Etapa 80: escudos dos clubes espanhóis
 
 ### Incluído
 - Vincula escudos SVG atuais aos clubes da Segunda División, Primera Federación e aos participantes da Copa del Rey que possuem arquivo confirmado.
