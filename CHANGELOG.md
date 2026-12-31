@@ -1,3 +1,8 @@
+## [0.158.53] — Detalhamento do ranking CONMEBOL
+
+- Exibe separadamente pontuação histórica, desempenho e total no ranking CONMEBOL; os novos pontos da carreira são somados à parcela de desempenho.
+- Inclui testes do cálculo e da apresentação das três parcelas; atualiza versão para 0.158.53 e cache offline para v321.
+
 ## [0.158.52] — Integridade das bases oficiais
 
 - Adiciona testes para garantir identificadores únicos, posições válidas e correspondência real dos clubes das bases CBF e CONMEBOL com o catálogo.
