@@ -1,3 +1,14 @@
+## [0.158.79] — Etapa 79: Copa del Rey e Supercopa da Espanha
+
+### Incluído
+- Lista de 126 participantes da Copa del Rey 2026/27, incluindo clubes de divisões inferiores e representantes territoriais somente para a copa.
+- Motor com eliminatória prévia e semifinais em ida e volta; demais fases em jogo único; quatro participantes da Supercopa entram nos dezesseis-avos.
+- Participantes da Copa das próximas temporadas passam a ser derivados das classificações da carreira nas divisões jogáveis, preservando os participantes dos escalões inferiores que não são ligas jogáveis.
+- Versão, testes, histórico e cache offline sincronizados para v346.
+
+### Em validação
+- Integração do calendário, transições anuais e conferência final da chave completa.
+
 ## [0.158.78] — Etapa 79: estrutura inicial das competições espanholas
 
 ### Incluído
