@@ -124,5 +124,14 @@ export const spanishCrestSources = Object.freeze({
   "cup-baztan": "https://pbs.twimg.com/profile_images/1699722915204173824/c4EaePII.jpg",
   "cup-varea": "https://dondeverlo.com/escudos/team_142545.png",
   "cup-trival-valderas": "https://api.clupik.com/clubs/10724/seo/image.jpg",
+  "cup-pamplona": "https://mutilvera.com/documentos/club/34/Pamplona.png",
+  "cup-alcazar": "https://sportingdealcazar.com/wp-content/uploads/2020/10/sporting-alcazar-png.png",
+  "cup-atletico-calatayud": "https://r2.thesportsdb.com/images/media/team/badge/swagpw1759033603.png",
+  "cup-san-jose": "https://pbs.twimg.com/profile_images/1981270134841905152/ElgcDy2t.jpg",
+  "cup-lebrijana": "https://pbs.twimg.com/profile_images/1451528427417313285/AHsISRWo_400x400.jpg",
+  "cup-maracena": "https://r2.thesportsdb.com/images/media/team/badge/orafsh1758951972.png",
+  "cup-noja": "https://r2.thesportsdb.com/images/media/team/badge/wuj6jp1750022764.png",
+  "cup-prat": "https://images.seeklogo.com/logo-png/34/1/ae-prat-logo-png_seeklogo-341734.png",
+  "cup-ribadesella": "https://cdn.kibrispdr.org/data/111/download-logo-ortuseight-12.png",
 });
 export const spanishCrestSourceIds = Object.freeze(Object.keys(spanishCrestSources));
