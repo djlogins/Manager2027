@@ -105,11 +105,17 @@ export function getCareerCbfPoints(state, clubId, currentYear) {
   return finite(baseline) + calculateCbfRankingPoints(records, currentYear);
 }
 
-export function getCareerConmebolPoints(state, clubId, currentYear) {
-  const baseline = state?.conmebol?.find(row => row.clubId === clubId)?.total ?? 0;
+export function getCareerConmebolBreakdown(state, clubId, currentYear) {
+  const baseline = state?.conmebol?.find(row => row.clubId === clubId) ?? {};
+  const historic = finite(baseline.historic);
   const records = (state?.conmebolSeasonRecords ?? []).filter(row => row.clubId === clubId);
-  const newSeasonPoints = records.reduce((sum, row) => sum + applyConmebolYearDepreciation(row.points, row.year, currentYear), 0);
-  return finite(baseline) + newSeasonPoints;
+  const performance = finite(baseline.performance) +
+    records.reduce((sum, row) => sum + applyConmebolYearDepreciation(row.points, row.year, currentYear), 0);
+  return { historic, performance, total: historic + performance };
+}
+
+export function getCareerConmebolPoints(state, clubId, currentYear) {
+  return getCareerConmebolBreakdown(state, clubId, currentYear).total;
 }
 
 
