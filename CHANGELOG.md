@@ -1,3 +1,11 @@
+## [0.158.80] — Correção da seleção das competições espanholas
+
+### Corrigido
+- Libera LaLiga, Segunda División, Primera Federación, Copa del Rey e Supercopa de España na criação de carreira, usando os identificadores reais já integrados aos motores.
+- Remove a exibição duplicada de LaLiga na lista de caminhos de classificação continental, comparando os nomes normalizados.
+- Acrescenta testes de disponibilidade e validação de clubes nas competições espanholas.
+- Sincroniza versão do aplicativo, histórico, testes e cache offline para v347.
+
 ## [0.158.79] — Etapa 79: Copa del Rey e Supercopa da Espanha
 
 ### Incluído
