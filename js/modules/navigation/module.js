@@ -23,6 +23,7 @@ const PAGE_TITLES = {
   "career-area-finance": "Finanças",
   "career-area-calendar": "Calendário",
   "career-area-competitions": "Competições",
+  "career-area-rankings": "Rankings oficiais",
   "career-area-staff": "Comissão técnica",
   "career-area-scouting": "Observação e olheiros",
   "career-area-youth": "Categorias de base",
