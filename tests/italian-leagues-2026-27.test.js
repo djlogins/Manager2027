@@ -89,11 +89,11 @@ test("Etapa 77: regras de acesso e rebaixamento registram as particularidades it
   assert.equal(b.relegation.direct,3);
   assert.equal(c.promotion.direct,3);
   assert.deepEqual(c.promotion.playoff.ineligibleClubs,["itc-juventus-next-gen","itc-atalanta-u23","itc-inter-u23"]);
-  assert.equal(c.relegation.playout.destination,"Serie D");
-  assert.equal(c.relegation.direct,1);
-  assert.deepEqual(c.relegation.playout.pairings,[[16,19],[17,18]]);
-  assert.equal(c.relegation.playout.legs,2);
-  assert.match(c.relegation.playout.trigger,/8 points/i);
+  assert.equal(c.promotion.playoff.teams,4);
+  assert.equal(c.promotion.playoff.finalVenue,"neutral");
+  assert.equal(c.relegation.direct,0);
+  assert.equal(c.relegation.playout,null);
+  assert.equal(c.relegation.total,0);
 });
 
 
@@ -132,25 +132,49 @@ test("Etapa 77: Serie B conclui o playoff de acesso e o play-out antes de fechar
   assert.ok(!progress.relegated.includes(table[16].clubId));
 });
 
-test("Etapa 77: Serie C gera os seis play-outs de ida e volta e identifica nove rebaixados", () => {
+test("Etapa 77: Serie C usa playoff próprio de quatro clubes e não tem rebaixamento", () => {
   const engine=createSeasonEngine(cId);
   for(const match of engine.getFixtures()) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
-  let postseason=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
-  assert.equal(postseason.length,12);
-  for(let pass=0;pass<2;pass++){
-    for(const match of postseason) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
-    postseason=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
-  }
-  const progress=engine.getProgress();
+  let progress=engine.getProgress();
   assert.equal(progress.regularSeasonComplete,true);
-  assert.equal(progress.relegated.length,9);
+  assert.equal(progress.directPromoted.length,3);
+  assert.equal(progress.promotionPlayoffQualifiers.length,4);
+  assert.equal(progress.relegated.length,0);
   assert.equal(progress.relegationPending,false);
-  const expected=[];
-  for(const group of ["A","B","C"]){const table=engine.getStandings(group);expected.push(table[17].clubId,table[18].clubId,table[19].clubId);}
-  assert.deepEqual([...progress.relegated].sort(),expected.sort());
-  assert.equal(progress.competitionComplete,false);
-  assert.equal(progress.promotionPlayoffPending,true);
+  assert.equal(progress.promotionPlayoffStatus,"not-started");
+  let postseason=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
+  assert.equal(postseason.length,2);
+  assert.ok(postseason.every(match=>match.extraTimeAllowed));
+  for(const match of postseason) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+  postseason=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
+  assert.equal(postseason.length,1);
+  assert.equal(postseason[0].phase,"promotion-playoff-final");
+  assert.equal(postseason[0].neutralVenue,true);
+  assert.equal(engine.recordMatchResult(postseason[0].id,{homeGoals:1,awayGoals:0}).ok,true);
+  progress=engine.getProgress();
+  assert.equal(progress.competitionComplete,true);
+  assert.equal(progress.promoted.length,4);
+  assert.equal(progress.relegated.length,0);
+  assert.equal(progress.relegationPending,false);
 });
+
+test("Etapa 77: transição italiana mantém Serie B com 20 e Serie C com 60 clubes sem Serie D", () => {
+  const a=getClubsForCompetition("italy-serie-a-2026-27"), b=getClubsForCompetition(bId), cc=getClubsForCompetition(cId);
+  const aDown=a.slice(0,3).map(club=>club.id), bUp=b.slice(0,3).map(club=>club.id);
+  const bDown=b.slice(3,7).map(club=>club.id), cUp=cc.slice(0,4).map(club=>club.id);
+  const state={seasonParticipants:{"2027":{serieA:a,italySerieB:b,italySerieC:cc}},seasons:{"2027":{competitions:{
+    "italy-serie-a-2026-27":{competitionComplete:true,relegated:aDown},
+    [bId]:{competitionComplete:true,promoted:bUp,relegated:bDown},
+    [cId]:{competitionComplete:true,promoted:cUp,relegated:[]}
+  }}}};
+  const next=getItalianSeasonParticipants(state,2028,{clubs:[...a,...b,...cc]});
+  assert.equal(next.status,"complete");
+  assert.equal(next.serieB.length,20);
+  assert.equal(next.serieC.length,60);
+  assert.ok(bDown.every(id=>next.serieC.some(club=>club.id===id)));
+  assert.ok(cUp.every(id=>next.serieB.some(club=>club.id===id)));
+});
+
 
 test("Etapa 77: transição italiana conecta Serie A, B e C e aguarda nove promovidos da Serie D", () => {
   const a=getClubsForCompetition("italy-serie-a-2026-27");
