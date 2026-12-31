@@ -103,3 +103,26 @@ test("valida a sequência geográfica e clube participante", () => {
   assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "piauiense-2027", clubId: "river-pi" }), true);
   assert.equal(isValidCareerSelection({ continentId: "south-america", countryId: "brazil", competitionId: "piauiense-2027", clubId: "vasco" }), false);
 });
+
+
+test("Espanha libera as quatro novas competições e mantém a LaLiga sem cartão duplicado", () => {
+  const options = getPlayableCompetitionsForCountry("spain");
+  assert.deepEqual(options.map(item => item.id), [
+    "spain-laliga-2026-27",
+    "spain-segunda-2026-27",
+    "spain-primera-federacion-2026-27",
+    "spain-copa-del-rey-2026-27",
+    "spain-supercopa-2026-27"
+  ]);
+  for (const competitionId of options.map(item => item.id)) {
+    assert.ok(getClubsForCompetition(competitionId).length > 0, competitionId);
+  }
+  assert.equal(isValidCareerSelection({
+    continentId: "europe", countryId: "spain",
+    competitionId: "spain-segunda-2026-27", clubId: getClubsForCompetition("spain-segunda-2026-27")[0].id
+  }), true);
+  assert.equal(isValidCareerSelection({
+    continentId: "europe", countryId: "spain",
+    competitionId: "spain-copa-del-rey-2026-27", clubId: "barcelona"
+  }), true);
+});
