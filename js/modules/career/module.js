@@ -268,7 +268,8 @@ export const careerModule = {
         if (migrated.ok) savedCareer = migrated.career;
       }
       if (!savedCareer.rankingsState || savedCareer.rankingsState.baselineYear !== 2027 ||
-          !Array.isArray(savedCareer.rankingsState.conmebol) || savedCareer.rankingsState.conmebol.length === 0) {
+          !Array.isArray(savedCareer.rankingsState.conmebol) || savedCareer.rankingsState.conmebol.length === 0 ||
+          !Array.isArray(savedCareer.rankingsState.cbf) || savedCareer.rankingsState.cbf.length === 0) {
         const previousRankings = savedCareer.rankingsState ?? {};
         const migratedRankings = storage.save({
           ...savedCareer,
@@ -276,6 +277,8 @@ export const careerModule = {
             ...createCareerRankingsState(OFFICIAL_2027_RANKING_BASE),
             ...previousRankings,
             baselineYear: 2027,
+            cbf: Array.isArray(previousRankings.cbf) && previousRankings.cbf.length
+              ? previousRankings.cbf : OFFICIAL_2027_RANKING_BASE.cbf,
             conmebol: Array.isArray(previousRankings.conmebol) && previousRankings.conmebol.length
               ? previousRankings.conmebol : OFFICIAL_2027_RANKING_BASE.conmebol,
             cbfSeasonRecords: Array.isArray(previousRankings.cbfSeasonRecords) ? previousRankings.cbfSeasonRecords : [],
