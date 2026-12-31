@@ -26,6 +26,7 @@ test("painel exibe os rankings CBF e CONMEBOL recalculados para a carreira", () 
   assert.match(html, /Ranking Nacional de Clubes/);
   assert.match(html, /CONMEBOL/);
   assert.match(html, /pontuação parcial e provisória/);
+  assert.match(html, /não são associados por suposição/);
   assert.equal((html.match(/class="user-club"/g) ?? []).length, 2);
   const cbfBody = html.split("Ranking Nacional de Clubes")[1].split("</tbody>")[0];
   assert.ok(cbfBody.indexOf("Clube A") < cbfBody.indexOf("Clube B"));
