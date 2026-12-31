@@ -1,3 +1,9 @@
+## [0.158.42] — Integração dos resultados CONMEBOL
+
+- Calcula pontos da Libertadores e da Sul-Americana por participação, vitórias, empates, fase alcançada e eliminação preliminar conforme a tabela oficial.
+- Atualiza o ranking da carreira conforme os snapshots das competições, mesmo antes do encerramento da temporada; reprocessamentos substituem os registros da mesma competição sem duplicar pontos.
+- Adiciona testes unitários e de integração da simulação global; atualiza versão para 0.158.42 e cache offline para v310.
+
 ## [0.158.41] — Ajuste do teste de migração dos rankings
 
 - Atualiza a verificação automatizada para a estrutura expandida da migração das bases CBF e CONMEBOL.
