@@ -108,7 +108,7 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
     const champion=finalMatch?resolveSingle(finalMatch,getResultMap()):null;
     const runnerUp=champion&&finalMatch?(champion===finalMatch.home?finalMatch.away:finalMatch.home):null;
     return {phases,champion,runnerUp,competitionComplete:Boolean(champion),finalRanking:champion?[champion,runnerUp]:null,
-      matchesPlayed:engine.getResults().length,matchesTotal:43,clubs:44};
+      matchesPlayed:engine.getResults().length,matchesTotal:45,clubs:44};
   }
   function getAvailableMatches(){build();return [...generated.values()].flat().map(m=>({...m,...(getResultMap().has(m.id)?{...getResultMap().get(m.id),status:"played"}:{})}));}
   function recordMatchResult(matchId,input) {
@@ -136,7 +136,7 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
   return Object.freeze({
     getFixtures:()=>generated.get("preliminary")??[],getAvailableMatches,recordMatchResult,getResults:engine.getResults,
     getProgress:build,getGroups:()=>[],getStandings:()=>[],getTopScorers:()=>[],
-    getStatistics:()=>({clubs:44,phases:7,matchesPlayed:engine.getResults().length,matchesTotal:43}),
+    getStatistics:()=>({clubs:44,phases:7,matchesPlayed:engine.getResults().length,matchesTotal:45}),
     getRules:()=>({participants:44,entry:{preliminary:8,round32:28,roundOf16:8},singleMatch:["preliminary","round32","round16","roundOf16","quarter","final"],semifinal:"two-legs",extraTime:["semifinal","final"],penalties:"after-extra-time-in-semi-and-final;direct-after-90-in-single-match-rounds"}),
     getNationalPlaces:()=>({status:"not-applicable"}),getCoverage:()=>"44 clubes: 20 Serie A, 20 Serie B e quatro convidados da Serie C. Formato de sete fases conforme regulamento da Lega Serie A; confrontos subsequentes gerados conforme chave do jogo."
   });
