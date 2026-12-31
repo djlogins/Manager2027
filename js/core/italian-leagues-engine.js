@@ -104,10 +104,10 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
       fixture(competitionId+"-"+seasonYear+"-post-r1",competitionId,seasonYear,40,"relegation-playout",fourthPlace.clubId,fifthPlace.clubId,dateForSeason(seasonYear,"-06-02")),
       fixture(competitionId+"-"+seasonYear+"-post-r2",competitionId,seasonYear,41,"relegation-playout",fifthPlace.clubId,fourthPlace.clubId,dateForSeason(seasonYear,"-06-06"))
     ];
-    const loser = twoLegWinner(playOut[0],playOut[1],results,ranking,{extraTimeOnEqualLeaguePoints:true,leaguePoints,tiedWinner:fifthPlace.clubId});
+    const survivor = twoLegWinner(playOut[0],playOut[1],results,ranking,{extraTimeOnEqualLeaguePoints:true,leaguePoints,tiedWinner:fifthPlace.clubId});
     relegationPlayout = playOut.map(match=>matchResult(match,results));
-    if (!loser) { relegationPending = true; post.push(...playOut.filter(match=>!results.has(match.id))); }
-    else relegated.push(loser);
+    if (!survivor) { relegationPending = true; post.push(...playOut.filter(match=>!results.has(match.id))); }
+    else relegated.push(survivor===fourthPlace.clubId?fifthPlace.clubId:fourthPlace.clubId);
   }
   return { fixtures:post, promoted, promotionWinner, promotionPending, relegated, relegationPending, relegationPlayout, thirdDirect, directFourthRelegated };
 }
@@ -135,11 +135,12 @@ function buildSerieCPlayouts({ competitionId, seasonYear, groupEngines, results 
       }
       const first=fixture(competitionId+"-"+seasonYear+"-post-"+group.groupId+"-"+(index+1)+"a",competitionId,seasonYear,39,"relegation-playout-"+group.groupId,higher.clubId,lower.clubId,dateForSeason(seasonYear,"-05-09"));
       const second=fixture(competitionId+"-"+seasonYear+"-post-"+group.groupId+"-"+(index+1)+"b",competitionId,seasonYear,40,"relegation-playout-"+group.groupId,lower.clubId,higher.clubId,dateForSeason(seasonYear,"-05-16"));
-      const loser=twoLegWinner(first,second,results,ranking);
-      if (!loser) {
+      const survivor=twoLegWinner(first,second,results,ranking);
+      if (!survivor) {
         pending.push(first,second);
         pairSummaries.push({higher:higher.clubId,lower:lower.clubId,status:"playout-pending",fixtures:[first.id,second.id]});
       } else {
+        const loser=survivor===higher.clubId?lower.clubId:higher.clubId;
         relegated.push(loser);
         groupRelegated.push(loser);
         pairSummaries.push({higher:higher.clubId,lower:lower.clubId,status:"completed",relegated:loser});
