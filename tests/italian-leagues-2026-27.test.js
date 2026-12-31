@@ -19,6 +19,11 @@ test("Etapa 77: Serie B e Serie C italianas têm 20 e 60 clubes oficiais únicos
   assert.equal(getClubsForCompetition(cId).length,60);
 });
 
+test("Etapa 77: os 80 clubes usam escudos publicados pelas ligas oficiais", () => {
+  assert.ok(italianSerieB2026_27.every(club => /^https:\/\/d5rzfs5ck83rq\.cloudfront\.net\/legab\.it\//.test(club.crestSource ?? "")));
+  assert.ok(italianSerieC2026_27.every(club => /^https:\/\/www\.seriec\.com\/storage\/app\/media\//.test(club.crestSource ?? "")));
+});
+
 test("Etapa 77: Serie C mantém os três grupos oficiais com 20 clubes cada", () => {
   assert.deepEqual(Object.keys(italianSerieCGroups2026_27),["A","B","C"]);
   for (const [groupId,clubIds] of Object.entries(italianSerieCGroups2026_27)) {
