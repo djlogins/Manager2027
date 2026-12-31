@@ -1,3 +1,34 @@
+## [0.158.80] — Correção da seleção das competições espanholas
+
+### Corrigido
+- Libera LaLiga, Segunda División, Primera Federación, Copa del Rey e Supercopa de España na criação de carreira, usando os identificadores reais já integrados aos motores.
+- Remove a exibição duplicada de LaLiga na lista de caminhos de classificação continental, comparando os nomes normalizados.
+- Acrescenta testes de disponibilidade e validação de clubes nas competições espanholas.
+- Sincroniza versão do aplicativo, histórico, testes e cache offline para v347.
+
+## [0.158.79] — Etapa 79: Copa del Rey e Supercopa da Espanha
+
+### Incluído
+- Lista de 126 participantes da Copa del Rey 2026/27, incluindo clubes de divisões inferiores e representantes territoriais somente para a copa.
+- Motor com eliminatória prévia e semifinais em ida e volta; demais fases em jogo único; quatro participantes da Supercopa entram nos dezesseis-avos.
+- Participantes da Copa das próximas temporadas passam a ser derivados das classificações da carreira nas divisões jogáveis; clubes reservas da Segunda Federación cobrem vagas de equipes que mudaram de divisão, sem ativar ligas inferiores.
+- Versão, testes, histórico e cache offline sincronizados para v346.
+
+### Em validação
+- Integração do calendário, transições anuais e conferência final da chave completa.
+
+## [0.158.78] — Etapa 79: estrutura inicial das competições espanholas
+
+### Incluído
+- Cadastro dos 22 clubes da Segunda División e dos 40 clubes da Primera Federación, separados nos dois grupos oficiais.
+- Motores iniciais das duas ligas: 42 rodadas na Segunda e 38 rodadas por grupo na Primera Federación.
+- Configuração da Primera Federación sem rebaixamento no jogo, conforme decisão do usuário.
+- Transição anual espanhola e motor da Supercopa em Final Four, com pênaltis diretamente após empate.
+- Integração inicial com a simulação e o calendário global; versão e cache offline atualizados para v345.
+
+### Em desenvolvimento
+- Playoff da Primera Federación, chave completa da Copa del Rey com participantes inferiores e revisão da lista de clubes da LaLiga.
+
 ## [0.158.77] — Correção da sincronização e validação da Etapa 78
 
 ### Corrigido
