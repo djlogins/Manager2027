@@ -93,6 +93,6 @@ export const europeanLeagueClubs2026_27 = Object.freeze([
 export const europeanLeagues2026_27 = Object.freeze([
   { id:"england-premier-league-2026-27", countryId:"england", country:"Inglaterra", name:"Premier League 2026/27", shortName:"Premier League", season:2027, startDate:"2026-08-21", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-21", calendarType:"split-year" },
   { id:"spain-laliga-2026-27", countryId:"spain", country:"Espanha", name:"LaLiga EA SPORTS 2026/27", shortName:"LaLiga", season:2027, startDate:"2026-08-14", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-14", calendarType:"split-year" },
-  { id:"germany-bundesliga-2026-27", countryId:"germany", country:"Alemanha", name:"Bundesliga 2026/27", shortName:"Bundesliga", season:2027, startDate:"2026-08-21", endDate:"2027-05-22", participantCount:18, relegationPlaces:2, firstMatchDate:"2026-08-21", calendarType:"split-year" },
+  { id:"germany-bundesliga-2026-27", countryId:"germany", country:"Alemanha", name:"Bundesliga 2026/27", shortName:"Bundesliga", season:2027, startDate:"2026-08-28", endDate:"2027-05-22", participantCount:18, relegationPlaces:2, firstMatchDate:"2026-08-21", calendarType:"split-year" },
   { id:"italy-serie-a-2026-27", countryId:"italy", country:"Itália", name:"Serie A Enilive 2026/27", shortName:"Serie A", season:2027, startDate:"2026-08-23", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-23", calendarType:"split-year" }
 ]);
