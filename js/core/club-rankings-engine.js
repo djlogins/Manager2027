@@ -111,3 +111,87 @@ export function getCareerConmebolPoints(state, clubId, currentYear) {
   const newSeasonPoints = records.reduce((sum, row) => sum + applyConmebolYearDepreciation(row.points, row.year, currentYear), 0);
   return finite(baseline) + newSeasonPoints;
 }
+
+
+// Converte o snapshot real das fases CONMEBOL em pontos anuais por clube.
+// Jogos preliminares não geram pontos por vitória/empate; apenas a eliminação
+// preliminar recebe o bônus próprio. Vitórias/empates contam da fase de grupos.
+export function calculateConmebolCompetitionSeasonRecords({ competition, progress, source = null }) {
+  const tableId = competition === "libertadores" ? "libertadores" :
+    competition === "sudamericana" ? "sudamericana" : null;
+  if (!tableId || !Array.isArray(progress?.phases)) return [];
+  const phases = progress.phases;
+  const participantsFor = phase => new Set((phase?.matches ?? []).flatMap(match =>
+    [match.home, match.away].filter(id => typeof id === "string" && id)
+  ));
+  const groupPhase = phases.find(phase => phase.id === "grupos");
+  const groupParticipants = participantsFor(groupPhase);
+  const preliminaryIds = tableId === "libertadores"
+    ? new Set(["fase-1", "fase-2", "fase-3"])
+    : new Set(["primeira-fase"]);
+  const preliminaryEliminated = new Set();
+  const achievements = new Map();
+  const stats = new Map();
+  const ensure = clubId => {
+    if (!stats.has(clubId)) stats.set(clubId, { wins: 0, draws: 0 });
+    return stats.get(clubId);
+  };
+  const setAchievement = (clubId, achievement) => {
+    if (clubId && !achievements.has(clubId)) achievements.set(clubId, achievement);
+  };
+
+  phases.forEach((phase, index) => {
+    const clubs = participantsFor(phase);
+    if (preliminaryIds.has(phase.id) && phase.state === "completed") {
+      const nextParticipants = participantsFor(phases[index + 1]);
+      for (const clubId of clubs) {
+        if (!nextParticipants.has(clubId)) preliminaryEliminated.add(clubId);
+      }
+    }
+
+    if (!["grupos", "oitavas", "quartas", "semifinal", "final"].includes(phase.id)) return;
+    for (const match of phase.matches ?? []) {
+      if (!Number.isInteger(match.homeGoals) || !Number.isInteger(match.awayGoals)) continue;
+      const home = match.home, away = match.away;
+      if (!home || !away) continue;
+      const homeStats = ensure(home), awayStats = ensure(away);
+      if (match.homeGoals > match.awayGoals) homeStats.wins++;
+      else if (match.awayGoals > match.homeGoals) awayStats.wins++;
+      else { homeStats.draws++; awayStats.draws++; }
+    }
+
+    const achievementByPhase = tableId === "libertadores"
+      ? { oitavas: "roundOf16", quartas: "quarterfinal", semifinal: "semifinal" }
+      : { playoff: "playoff", oitavas: "playoff", quartas: "quarterfinal", semifinal: "semifinal" };
+    const achievement = achievementByPhase[phase.id];
+    if (!achievement || phase.state !== "completed") return;
+    const nextParticipants = participantsFor(phases[index + 1]);
+    for (const clubId of clubs) {
+      if (!nextParticipants.has(clubId)) setAchievement(clubId, achievement);
+    }
+  });
+
+  if (progress.competitionComplete === true) {
+    setAchievement(progress.champion, "champion");
+    setAchievement(progress.runnerUp, "runnerUp");
+  }
+
+  const allClubs = new Set([
+    ...groupParticipants,
+    ...preliminaryEliminated,
+    ...achievements.keys(),
+    ...stats.keys()
+  ]);
+  return [...allClubs].map(clubId => {
+    const record = stats.get(clubId) ?? { wins: 0, draws: 0 };
+    const points = calculateConmebolCompetitionPoints({
+      competition: tableId,
+      achievement: achievements.get(clubId),
+      wins: record.wins,
+      draws: record.draws,
+      groupParticipation: groupParticipants.has(clubId),
+      preliminaryParticipation: preliminaryEliminated.has(clubId)
+    });
+    return { clubId, points, source: source ?? tableId };
+  }).filter(row => row.points > 0);
+}
