@@ -108,8 +108,10 @@ export function getCareerCbfPoints(state, clubId, currentYear) {
 export function getCareerConmebolBreakdown(state, clubId, currentYear) {
   const baseline = state?.conmebol?.find(row => row.clubId === clubId) ?? {};
   const historic = finite(baseline.historic);
+  const baselinePerformance = baseline.performance == null
+    ? Math.max(0, finite(baseline.total) - historic) : finite(baseline.performance);
   const records = (state?.conmebolSeasonRecords ?? []).filter(row => row.clubId === clubId);
-  const performance = finite(baseline.performance) +
+  const performance = baselinePerformance +
     records.reduce((sum, row) => sum + applyConmebolYearDepreciation(row.points, row.year, currentYear), 0);
   return { historic, performance, total: historic + performance };
 }
