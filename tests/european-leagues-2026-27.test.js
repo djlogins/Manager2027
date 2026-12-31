@@ -47,6 +47,21 @@ test("Etapa 76: motor gera todos os jogos, rodadas e datas da temporada partida 
   }
 });
 
+test("Etapa 76: temporadas europeias futuras avançam um ano sem duplicar rodadas", () => {
+  for (const [id,, , firstDate] of expected) {
+    const current = createSeasonEngine(id, [], { seasonYear: 2027 }).getFixtures();
+    const next = createSeasonEngine(id, [], { seasonYear: 2028 }).getFixtures();
+    const nextFirstDate = String(firstDate).replace("2026-", "2027-");
+    assert.equal(next.find(match => match.round === 1)?.date, nextFirstDate, id);
+    assert.notEqual(next.find(match => match.round === 1)?.date, current.find(match => match.round === 1)?.date, id);
+    const currentReturn = current.filter(match => match.round === 20);
+    const nextReturn = next.filter(match => match.round === 20);
+    assert.equal(nextReturn.length, 10, id);
+    assert.notEqual(nextReturn[0].date, currentReturn[0].date, id);
+    assert.equal(new Set(next.map(match => match.date)).size, next.length / (id.includes("bundesliga") ? 9 : 10), id);
+  }
+});
+
 test("Etapa 76: início da carreira europeia é 01/07/2026", () => {
   for (const [id,,,,,countryId] of expected) {
     const competition = getCompetitionById(id);
