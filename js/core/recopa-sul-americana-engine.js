@@ -1,4 +1,5 @@
 import { createMatchEngine } from "./match-engine.js";
+import { getClubById } from "../data/clubs.js";
 
 const COMPETITION_ID = "recopa-sul-americana-2027";
 const OFFICIAL_2027 = Object.freeze([
@@ -17,14 +18,17 @@ export function getRecopaParticipants(globalFootballState, seasonYear) {
   const sudamericanaChampion = sudamericana.finalRanking?.[0] ?? sudamericana.champion;
   if (!libertadoresChampion || !sudamericanaChampion || libertadoresChampion === sudamericanaChampion) return null;
   return [
-    { id: sudamericanaChampion, name: sudamericanaChampion },
-    { id: libertadoresChampion, name: libertadoresChampion }
+    { id: sudamericanaChampion, name: getClubById(sudamericanaChampion)?.name ?? sudamericanaChampion },
+    { id: libertadoresChampion, name: getClubById(libertadoresChampion)?.name ?? libertadoresChampion }
   ];
 }
 
 function normalizeParticipants(value) {
   if (!Array.isArray(value) || value.length !== 2) return null;
-  const clubs = value.map(item => typeof item === "string" ? { id: item, name: item } : item);
+  const clubs = value.map(item => {
+    const id = typeof item === "string" ? item : item?.id;
+    return { ...(typeof item === "string" ? {} : item), id, name: (typeof item === "object" && item?.name) || getClubById(id)?.name || id };
+  });
   if (clubs.some(club => !club?.id) || clubs[0].id === clubs[1].id) return null;
   return clubs;
 }
