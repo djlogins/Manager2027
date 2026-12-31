@@ -40,7 +40,8 @@ export function getItalianCoppaItaliaParticipants() {
 }
 function resolveSingle(match, results) {
   const result=results.get(match.id); if(!result) return null;
-  if(result.homeGoals!==result.awayGoals) return result.homeGoals>result.awayGoals?match.home:match.away;
+  const homeGoals=result.homeGoals+Number(result.extraTimeHomeGoals??0), awayGoals=result.awayGoals+Number(result.extraTimeAwayGoals??0);
+  if(homeGoals!==awayGoals) return homeGoals>awayGoals?match.home:match.away;
   if(Number.isInteger(result.homePenalties)&&Number.isInteger(result.awayPenalties)&&result.homePenalties!==result.awayPenalties)
     return result.homePenalties>result.awayPenalties?match.home:match.away;
   return null;
