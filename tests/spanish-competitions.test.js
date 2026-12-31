@@ -42,3 +42,19 @@ test("Supercopa futura só classifica após LaLiga e Copa terminarem e completa 
  assert.deepEqual(participants.map(t=>t.id),["barcelona","real-sociedad","real-madrid","atletico-madrid"]);
  assert.equal(getSpanishSupercopaParticipants({seasons:{}},2028),null);
 });
+
+test("Copa del Rey tem 126 clubes, 20 na prévia e quatro cabeças da Supercopa",async()=>{
+ const { createSpanishCopaDelReySeasonEngine }=await import("../js/core/spanish-copa-del-rey-engine.js");
+ const teams=getClubsForCompetition("spain-copa-del-rey-2026-27");
+ const engine=createSpanishCopaDelReySeasonEngine();
+ assert.equal(teams.length,126);
+ assert.equal(teams.filter(t=>t.tier==="territorial").length,20);
+ assert.equal(teams.filter(t=>t.supercopa).length,4);
+ const prelim=engine.getFixtures();
+ assert.equal(prelim.length,20);
+ assert.equal(new Set(prelim.map(m=>m.tieId)).size,10);
+ for(const match of prelim)assert.equal(engine.recordMatchResult(match.id,{homeGoals:match.leg===1?1:0,awayGoals:0,...(match.leg===2?{}:{})}).ok,true);
+ const firstRound=engine.getFixtures().filter(m=>m.phase==="first-round");
+ assert.equal(firstRound.length,56);
+ assert.equal(firstRound.some(m=>["barcelona","real-madrid","atletico-madrid","real-sociedad"].includes(m.home)||["barcelona","real-madrid","atletico-madrid","real-sociedad"].includes(m.away)),false);
+});
