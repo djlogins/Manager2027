@@ -1,3 +1,9 @@
+## [0.158.37] — Etapa 75: integração da Copa do Brasil ao ranking CBF
+- Registra a pontuação oficial da Copa do Brasil por fase alcançada, da primeira fase à final, incluindo campeão e vice.
+- Mantém registros separados por competição para somar Copa do Brasil e Brasileirão sem sobrescrever ou duplicar pontos.
+- Persiste o retrato das fases da Copa do Brasil no histórico da carreira para permitir o cálculo do ranking.
+- Atualiza versão, testes e cache offline; a base oficial completa de 2027, os resultados CONMEBOL e a tela de consulta continuam pendentes.
+
 ## [0.158.36] — Etapa 75: integração inicial do ranking CBF às temporadas
 - Conecta as classificações finais concluídas das Séries A, B, C e D à pontuação anual do ranking CBF em cada carreira.
 - Preserva registros de outras competições no mesmo ano e evita compartilhar alterações entre saves.
