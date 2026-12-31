@@ -103,7 +103,7 @@ test("somente as quatro primeiras divisões europeias implementadas liberam carr
     italy:["italy-serie-a-2026-27"]
   };
   for (const item of getContinentalPathwaysByConfederation("UEFA")) {
-    assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId), playable[item.associationId] ?? []);
+    assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId).map(row => row.id), playable[item.associationId] ?? []);
   }
 });
 
