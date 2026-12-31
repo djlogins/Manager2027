@@ -682,7 +682,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {
     const league = createNationalLeagueEngine({
-      competitionId, seasonYear, teams: getClubsForCompetition(competitionId),
+      competitionId, seasonYear, teams: competitionId === "spain-laliga-2026-27" && participants?.spainLaLiga ? participants.spainLaLiga : getClubsForCompetition(competitionId),
       startDate: shiftDateYear(europeanLeague.startDate, seasonYear - 1),
       calendar: getCompetitionById(competitionId)?.gameCalendar ?? {},
       savedResults, relegationPlaces: europeanLeague.relegationPlaces,
