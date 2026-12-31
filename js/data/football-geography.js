@@ -96,14 +96,14 @@ export const footballContinents = Object.freeze([
   ]) }),
   Object.freeze({ id: "europe", name: "Europa", countries: Object.freeze([
     country("germany", "Alemanha", [
-      planned("germany-bundesliga", "Bundesliga"),
+      available("germany-bundesliga-2026-27", "Bundesliga 2026/27"),
       planned("germany-2-bundesliga", "2. Bundesliga"),
       planned("germany-3-liga", "3. Liga")
     ]),
     country("belgium", "Bélgica", [planned("belgium-pro-league", "Pro League")]),
     country("scotland", "Escócia", [planned("scotland-premiership", "Premiership")]),
     country("spain", "Espanha", [
-      planned("spain-laliga", "LaLiga"),
+      available("spain-laliga-2026-27", "LaLiga 2026/27"),
       planned("spain-segunda-division", "Segunda División"),
       planned("spain-primera-federacion", "Primera Federación")
     ]),
@@ -117,13 +117,13 @@ export const footballContinents = Object.freeze([
       planned("netherlands-eerste-divisie", "Eerste Divisie")
     ]),
     country("england", "Inglaterra", [
-      planned("england-premier-league", "Premier League"),
+      available("england-premier-league-2026-27", "Premier League 2026/27"),
       planned("england-championship", "EFL Championship"),
       planned("england-league-one", "EFL League One"),
       planned("england-league-two", "EFL League Two")
     ]),
     country("italy", "Itália", [
-      planned("italy-serie-a", "Serie A"),
+      available("italy-serie-a-2026-27", "Serie A 2026/27"),
       planned("italy-serie-b", "Serie B"),
       planned("italy-serie-c", "Serie C")
     ]),
