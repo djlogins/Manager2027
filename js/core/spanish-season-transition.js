@@ -1,4 +1,5 @@
 import { clubs as clubCatalog, getClubsForCompetition } from "../data/clubs.js";
+import { spanishCopaDelRey2026_27 } from "../data/spanish-copa-del-rey-2026-27.js";
 const IDS=Object.freeze({laliga:"spain-laliga-2026-27",segunda:"spain-segunda-2026-27",federacion:"spain-primera-federacion-2026-27",copa:"spain-copa-del-rey-2026-27"});
 const unique=values=>[...new Set((values??[]).filter(Boolean))];
 function progress(state,year,id){const value=state?.seasons?.[String(year)]?.competitions?.[id];return value?.progressSnapshot??value??null;}
@@ -42,4 +43,33 @@ export function getSpanishSupercopaParticipants(state,seasonYear,{clubs}={}){
  if(selected.length!==4)return null;
  const catalog=Array.isArray(clubs)?clubs:clubCatalog,teams=objects(selected,catalog);
  return teams.length===4?teams:null;
+}
+
+/** Participantes da Copa del Rey: classificação da carreira para as divisões jogáveis;
+ * os escalões inferiores e representantes territoriais continuam exclusivos da copa. */
+export function getSpanishCopaDelReyParticipants(state,seasonYear,{clubs}={}){
+ if(!Number.isInteger(seasonYear)||seasonYear<2027||seasonYear>2100)return null;
+ if(seasonYear===2027)return spanishCopaDelRey2026_27.map(club=>({...club}));
+ const previous=seasonYear-1;
+ const laliga=progress(state,previous,IDS.laliga),segunda=progress(state,previous,IDS.segunda),fed=progress(state,previous,IDS.federacion);
+ if(!laliga?.competitionComplete||!segunda?.competitionComplete||!fed?.competitionComplete)return null;
+ const prior=state?.seasonParticipants?.[String(previous)]??{};
+ const catalog=Array.isArray(clubs)?clubs:clubCatalog;
+ const laligaIds=ids(prior.spainLaLiga??getClubsForCompetition(IDS.laliga));
+ const segundaIds=ids(prior.spainSegunda??getClubsForCompetition(IDS.segunda));
+ const laligaTeams=objects(laligaIds,catalog);
+ const segundaRank=ids(segunda.finalRanking);
+ const secondBase=segundaRank.length?segundaRank:segundaIds;
+ const segundaTeams=objects(secondBase.filter(id=>id!=="sp2-celta-fortuna").slice(0,21),catalog);
+ const groupTables=fed.groups??[];
+ const firstGroup=groupTables.find(g=>g.id==="grupo-1")?.standings??[];
+ const secondGroup=groupTables.find(g=>g.id==="grupo-2")?.standings??[];
+ let firstFedIds=[...firstGroup.slice(0,5),...secondGroup.slice(0,5)].map(row=>row.clubId);
+ const sixth=[firstGroup[5],secondGroup[5]].filter(Boolean).sort((a,b)=>b.points-a.points||b.goalDifference-a.goalDifference);
+ if(sixth[0])firstFedIds.push(sixth[0].clubId);
+ if(firstFedIds.length!==11){firstFedIds=spanishCopaDelRey2026_27.filter(t=>t.tier==="primera-federacion").map(t=>t.id);}
+ const primeraFedTeams=objects(firstFedIds,catalog);
+ const lower=spanishCopaDelRey2026_27.filter(t=>["segunda-federacion","tercera-federacion","copa-federacion","territorial"].includes(t.tier)).map(t=>({...t}));
+ const all=[...laligaTeams,...segundaTeams,...primeraFedTeams,...lower];
+ return all.length===126&&new Set(all.map(t=>t.id)).size===126?all:null;
 }
