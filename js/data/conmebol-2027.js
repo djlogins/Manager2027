@@ -125,3 +125,51 @@ export const CONMEBOL_ASSOCIATION_BY_CLUB = Object.freeze(
     clubIds.map(clubId => [clubId, associationId])
   ))
 );
+
+
+// Fotografia oficial do ranking CONMEBOL 2027 para clubes brasileiros já
+// identificados no catálogo do Manager2027. Valores copiados do documento
+// emitido em 14/12/2026; clubes sem correspondência inequívoca ficam de fora.
+export const CONMEBOL_RANKING_2027_OFFICIAL = Object.freeze([
+  ["palmeiras",1,1181.6,9623,10804.6],
+  ["flamengo",2,698.8,8737.9,9436.7],
+  ["atletico-mg",5,503.2,5699.5,6202.7],
+  ["sao-paulo",7,1838.8,3815.6,5654.4],
+  ["fluminense",8,431.2,5077.6,5508.8],
+  ["corinthians",15,732,3231.5,3963.5],
+  ["internacional",16,1118.8,2804,3922.8],
+  ["gremio",18,1256.4,2600.5,3856.9],
+  ["athletico-pr",19,289.2,3487.5,3776.7],
+  ["botafogo-rj",20,215.2,3486.6,3701.8],
+  ["santos",24,1176.4,2206.2,3382.6],
+  ["cruzeiro",25,1252.8,1976.3,3229.1],
+  ["fortaleza",37,0,2046.7,2046.7],
+  ["red-bull-bragantino",39,0,1798.4,1798.4],
+  ["vasco",44,457.6,1210.8,1668.4],
+  ["bahia",67,73.6,664.6,738.2],
+  ["atletico-go",71,4.8,622.8,627.6],
+  ["mirassol",76,0,600,600],
+  ["ceara",83,0,517.2,517.2],
+  ["america-mg",86,0,475.8,475.8],
+  ["cuiaba",103,0,381.6,381.6],
+  ["goias",108,121.6,241.2,362.8],
+  ["vitoria",144,4.8,162,166.8],
+  ["chapecoense",151,102,49.4,151.4],
+  ["guarani",154,138,0,138],
+  ["sport",179,66.4,26.7,93.1],
+  ["ponte-preta",182,69.6,12.3,81.9],
+  ["coritiba",198,59.2,0,59.2],
+  ["criciuma",200,56,0,56],
+  ["paysandu",208,48,0,48],
+  ["parana-clube",225,28,0,28],
+  ["juventude",237,20,0,20],
+  ["nautico",248,16,0,16],
+  ["bangu",261,8,0,8],
+  ["avai",268,7.2,0,7.2],
+  ["santa-cruz",272,4.8,0,4.8],
+  ["figueirense",292,0,0,0],
+  ["portuguesa-sp",292,0,0,0],
+  ["joinville",292,0,0,0]
+].map(([clubId, position, historic, performance, total]) => Object.freeze({
+  clubId, position, historic, performance, total
+})));
