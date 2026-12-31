@@ -5,6 +5,7 @@ import { competitions as competitionCatalog } from "../data/competitions.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getItalianSeasonParticipants, getItalianSupercoppaParticipants } from "./italian-season-transition.js";
+import { getSpanishSeasonParticipants, getSpanishSupercopaParticipants } from "./spanish-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { getChilePlayoffSetup } from "./chile-qualification.js";
@@ -114,7 +115,9 @@ export function buildGlobalFixtureSchedule(career, {
           const baseParticipants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
           const italianParticipants = getItalianSeasonParticipants(career.globalFootballState, seasonYear);
           const italianSupercoppa = getItalianSupercoppaParticipants(career.globalFootballState, seasonYear);
-          const seasonParticipants = { ...(baseParticipants ?? {}), ...(italianParticipants ? { italySerieB: italianParticipants.serieB, ...(italianParticipants.serieC ? { italySerieC: italianParticipants.serieC } : {}) } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}) };
+          const spanish = getSpanishSeasonParticipants(career.globalFootballState, seasonYear);
+          const spanishSupercopa = getSpanishSupercopaParticipants(career.globalFootballState, seasonYear);
+          const seasonParticipants = { ...(baseParticipants ?? {}), ...(italianParticipants ? { italySerieB: italianParticipants.serieB, ...(italianParticipants.serieC ? { italySerieC: italianParticipants.serieC } : {}) } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}), ...(spanish ? { spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}), ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}) };
           if (competition.id === "supercopa-do-brasil-2027") {
             const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
             if (qualified) seasonParticipants.supercopa = qualified;
