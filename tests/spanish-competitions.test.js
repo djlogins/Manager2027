@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonEngine } from "../js/core/spanish-leagues-engine.js";
 import { createSpanishSupercopaSeasonEngine } from "../js/core/spanish-supercopa-engine.js";
-import { getSpanishSupercopaParticipants } from "../js/core/spanish-season-transition.js";
+import { getSpanishSupercopaParticipants, getSpanishSeasonParticipants } from "../js/core/spanish-season-transition.js";
 
 test("Segunda División espanhola gera 42 rodadas e 462 partidas",()=>{
  const teams=getClubsForCompetition("spain-segunda-2026-27");
