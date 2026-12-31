@@ -1,3 +1,8 @@
+## 0.158.76 — Correção de sintaxe e execução dos testes
+
+- Corrigida a vírgula ausente no cadastro da Coppa Italia, que impedia o carregamento do módulo de competições e fazia falhar os testes automatizados.
+- Suíte completa deve ser reexecutada para validar a correção e a continuidade dinâmica da Supercoppa Italiana.
+
 ## 0.158.75 — Supercoppa Italiana dinâmica por temporada
 
 - A edição 2026/27 mantém os participantes oficiais Inter e Lazio.
