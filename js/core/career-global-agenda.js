@@ -64,6 +64,7 @@ export function getCareerStartDate(competition, club = null) {
   const isArgentineClub = club?.countryId === "argentina" || club?.country === "Argentina" || competition?.countryId === "argentina" || competition?.country === "Argentina";
   const isBolivianClub = club?.countryId === "bolivia" || club?.country === "Bolívia" || competition?.countryId === "bolivia" || competition?.country === "Bolívia";
   const isChileanClub = club?.countryId === "chile" || club?.country === "Chile" || competition?.countryId === "chile" || competition?.country === "Chile";
+  if (competition?.calendarType === "split-year" || ["england","spain","germany","italy"].includes(competition?.countryId) || ["england","spain","germany","italy"].includes(club?.countryId)) return String(season - 1) + "-07-01";
   if (isBrazilianClub || isArgentineClub || isBolivianClub || isChileanClub) return String(season) + "-01-01";
   return competition?.startDate ?? String(season) + "-01-01";
 }
