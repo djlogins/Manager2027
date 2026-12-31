@@ -14,6 +14,7 @@ import { getUruguayContinentalPlaces } from "./uruguay-engine.js";
 import { getChilePlayoffSetup, getChileContinentalPlaces } from "./chile-qualification.js";
 import { getEcuadorContinentalPlaces } from "./ecuador-engine.js";
 import { simulateMatch } from "./match-simulation.js";
+import { calculateCbfLeaguePoints, createCareerRankingsState, recordCareerRankingSeason } from "./club-rankings-engine.js";
 function getChilePlayoffParticipantsForYear(state, year) {
   const comps = state?.seasons?.[String(year)]?.competitions ?? {};
   const setup = getChilePlayoffSetup({
@@ -532,6 +533,46 @@ export function simulateGlobalFootball(career, {
       requireContinentalChampions: true
     });
     if (year === 2027) season.conmebolAllocation2028 = clone(season.conmebolAllocationNextSeason);
+  }
+  // Registra pontuação das Séries A-D somente quando a classificação final oficial da temporada está fechada.
+  // O registro é idempotente por temporada e preserva dados de outras competições já contabilizadas.
+  let rankingsState = career.rankingsState?.baselineYear === 2027
+    ? clone(career.rankingsState)
+    : createCareerRankingsState();
+  const divisionByCompetition = {
+    "brasileirao-serie-a-2027": "A",
+    "brasileirao-serie-b-2027": "B",
+    "brasileirao-serie-c-2027": "C",
+    "brasileirao-serie-d-2027": "D"
+  };
+  for (const year of years) {
+    const season = previousState.seasons[String(year)];
+    if (!season?.competitions) continue;
+    const cbfByClub = new Map(
+      (rankingsState.cbfSeasonRecords ?? []).filter(row => row.year === year).map(row => [row.clubId, { ...row }])
+    );
+    let hasCompletedNationalLeague = false;
+    for (const [competitionId, division] of Object.entries(divisionByCompetition)) {
+      const snapshot = season.competitions[competitionId];
+      const ranking = snapshot?.finalRanking;
+      if (snapshot?.competitionComplete !== true || !Array.isArray(ranking) || !ranking.length) continue;
+      hasCompletedNationalLeague = true;
+      ranking.forEach((clubId, index) => {
+        if (typeof clubId !== "string" || !clubId) return;
+        const points = calculateCbfLeaguePoints({
+          division, position: index + 1, participantCount: ranking.length
+        });
+        cbfByClub.set(clubId, { clubId, points, source: competitionId });
+      });
+    }
+    if (!hasCompletedNationalLeague) continue;
+    const existingConmebol = (rankingsState.conmebolSeasonRecords ?? []).filter(row => row.year === year);
+    const recorded = recordCareerRankingSeason(rankingsState, {
+      year,
+      cbfRecords: [...cbfByClub.values()],
+      conmebolRecords: existingConmebol
+    });
+    if (recorded.ok) rankingsState = recorded.state;
   }
   previousState.lastSummary = { fromDate, toDate, simulatedMatches: summary.simulatedMatches, competitions: summary.competitions, results: summary.results.slice(-40) };
   return {
