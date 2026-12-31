@@ -15,7 +15,7 @@ test("painel exibe os rankings CBF e CONMEBOL recalculados para a carreira", () 
         { clubId: "club-a", position: 2, total: 90 },
         { clubId: "club-b", position: 1, total: 200 }
       ],
-      cbfSeasonRecords: [{ clubId: "club-b", year: 2027, points: 10, source: "brasileirao-serie-a-2027" }],
+      cbfSeasonRecords: [{ clubId: "club-b", year: 2027, points: 10, source: "brasileirao-serie-a-2027", provisional: true }],
       conmebolSeasonRecords: [{ clubId: "club-b", year: 2027, points: 50, source: "libertadores-2027" }]
     }
   };
@@ -25,6 +25,7 @@ test("painel exibe os rankings CBF e CONMEBOL recalculados para a carreira", () 
   });
   assert.match(html, /Ranking Nacional de Clubes/);
   assert.match(html, /CONMEBOL/);
+  assert.match(html, /pontuação parcial e provisória/);
   assert.equal((html.match(/class="user-club"/g) ?? []).length, 2);
   const cbfBody = html.split("Ranking Nacional de Clubes")[1].split("</tbody>")[0];
   assert.ok(cbfBody.indexOf("Clube A") < cbfBody.indexOf("Clube B"));
