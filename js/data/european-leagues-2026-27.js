@@ -22,6 +22,28 @@ const officialEnglishCrests = Object.freeze({
   "sunderland":"https://resources.premierleague.com/premierleague25/badges-alt/56.svg",
   "tottenham-hotspur":"https://resources.premierleague.com/premierleague25/badges-alt/6.svg"
 });
+const officialItalianCrests = Object.freeze({
+  "atalanta":"https://media-sdp.legaseriea.it/clubLogos/b5846a2413804c2e8cab8b773b18370a_light.webp",
+  "bologna":"https://media-sdp.legaseriea.it/clubLogos/4af71b35aab34ad5a7d06148abe66ad6_light.webp",
+  "cagliari":"https://media-sdp.legaseriea.it/clubLogos/25aecd0eda3e4453aabd9a9d5e7fba0d_light.webp",
+  "como":"https://media-sdp.legaseriea.it/clubLogos/367e70bf50b346209f8a0f16429850cb_light.webp",
+  "fiorentina":"https://media-sdp.legaseriea.it/clubLogos/5bce12d5bd864c2297695d970f92576d_light.webp",
+  "frosinone":"https://media-sdp.legaseriea.it/clubLogos/b283fcc0aeda401bb081fcd764e290db_light.webp",
+  "genoa":"https://media-sdp.legaseriea.it/clubLogos/8c7aa94d22f44738951748e2ccdf319a_light.webp",
+  "inter":"https://media-sdp.legaseriea.it/clubLogos/b7421caff23448c49134fa4f9095ee09_light.webp",
+  "juventus":"https://media-sdp.legaseriea.it/clubLogos/0ae9210dce6f4f9b9d50aeeb19b0d371.webp",
+  "lazio":"https://media-sdp.legaseriea.it/clubLogos/fe6490f2b16e45be9956a1cd04aaf3a2_light.webp",
+  "lecce":"https://media-sdp.legaseriea.it/clubLogos/ced7bf0df3a140dfa48138311122133b_light.webp",
+  "milan":"https://media-sdp.legaseriea.it/clubLogos/d0867ddf777c41789ca282b8276002b0_light.webp",
+  "monza":"https://media-sdp.legaseriea.it/clubLogos/9ba470f39580450fac7654956ba574fa_light.webp",
+  "napoli":"https://media-sdp.legaseriea.it/clubLogos/f791dab8f0e4449e9884dd8dbd42dbcc.webp",
+  "parma":"https://media-sdp.legaseriea.it/clubLogos/3294993c79b14d918ccdc78da0fb90c5_light.webp",
+  "roma":"https://media-sdp.legaseriea.it/clubLogos/8ddc09c1aa73448da2dff953edd95d82_light.webp",
+  "sassuolo":"https://media-sdp.legaseriea.it/clubLogos/b70390ba4e3c4bc2947a37617d53e8a3_light.webp",
+  "torino":"https://media-sdp.legaseriea.it/clubLogos/a55dcc2058e94976b572262fc564a74c_light.webp",
+  "udinese":"https://media-sdp.legaseriea.it/clubLogos/630b1e3631db42498d1b7bc94595c5e0_light.webp",
+  "venezia":"https://media-sdp.legaseriea.it/clubLogos/a28236708d214df3a2e2e04ceb7e5c54_light.webp"
+});
 const officialSpanishCrests = Object.freeze({
   "athletic-club":"https://assets.laliga.com/assets/2019/06/07/xsmall/athletic.png",
   "atletico-madrid":"https://assets.laliga.com/assets/2024/06/17/xsmall/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
@@ -48,7 +70,8 @@ const club = (id, name, country, competitionId) => Object.freeze({
   id, name, country, countryId: country === "Inglaterra" ? "england" : country === "Espanha" ? "spain" : country === "Alemanha" ? "germany" : "italy",
   competitionIds: Object.freeze([competitionId]),
   ...(country === "Espanha" && officialSpanishCrests[id] ? { crestSource: officialSpanishCrests[id] } : {}),
-  ...(country === "Inglaterra" && officialEnglishCrests[id] ? { crestSource: officialEnglishCrests[id] } : {})
+  ...(country === "Inglaterra" && officialEnglishCrests[id] ? { crestSource: officialEnglishCrests[id] } : {}),
+  ...(country === "Itália" && officialItalianCrests[id] ? { crestSource: officialItalianCrests[id] } : {})
 });
 
 export const europeanLeagueClubs2026_27 = Object.freeze([
