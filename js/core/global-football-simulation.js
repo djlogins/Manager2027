@@ -555,20 +555,37 @@ export function simulateGlobalFootball(career, {
 
     for (const [competitionId, division] of Object.entries(divisionByCompetition)) {
       const snapshot = season.competitions[competitionId];
-      const ranking = snapshot?.finalRanking;
-      if (snapshot?.competitionComplete !== true || !Array.isArray(ranking) || !ranking.length) continue;
-      ranking.forEach((clubId, index) => {
+      if (!snapshot) continue;
+      const complete = snapshot.competitionComplete === true;
+      let rankingRows = null;
+      if (complete && Array.isArray(snapshot.finalRanking) && snapshot.finalRanking.length) {
+        rankingRows = snapshot.finalRanking.map(clubId => ({ clubId, played: 1 }));
+      } else if (!complete && Array.isArray(snapshot.standings) && snapshot.standings.length === 1 &&
+          Array.isArray(snapshot.standings[0]?.rows) &&
+          snapshot.standings[0].rows.some(row => Number(row.played) > 0)) {
+        rankingRows = snapshot.standings[0].rows;
+      }
+      if (!rankingRows?.length) continue;
+      rankingRows.forEach((row, index) => {
+        const clubId = typeof row === "string" ? row : row?.clubId;
         if (typeof clubId !== "string" || !clubId) return;
+        if (!complete && Number(row.played) <= 0) return;
         const points = calculateCbfLeaguePoints({
-          division, position: index + 1, participantCount: ranking.length
+          division, position: index + 1, participantCount: rankingRows.length
         });
-        cbfBySource.set(clubId + ":" + competitionId, { clubId, points, source: competitionId });
+        cbfBySource.set(clubId + ":" + competitionId, {
+          clubId, points, source: competitionId, provisional: !complete
+        });
       });
     }
 
     const cupSnapshot = season.competitions["copa-do-brasil-2027"];
     const cupProgress = cupSnapshot?.progressSnapshot;
-    if (cupSnapshot?.competitionComplete === true && Array.isArray(cupProgress?.phases)) {
+    const cupComplete = cupSnapshot?.competitionComplete === true;
+    const cupHasPlayedMatch = Array.isArray(cupProgress?.phases) && cupProgress.phases.some(phase =>
+      (phase.matches ?? []).some(match => Number.isInteger(match.homeGoals) && Number.isInteger(match.awayGoals))
+    );
+    if (cupHasPlayedMatch) {
       const highestPhaseByClub = new Map();
       for (const phase of cupProgress.phases) {
         const phaseNumber = Number(String(phase.id ?? "").match(/phase-(\d+)/)?.[1]);
@@ -584,11 +601,11 @@ export function simulateGlobalFootball(career, {
       const runnerUp = cupProgress.runnerUp ?? null;
       for (const [clubId, phaseNumber] of highestPhaseByClub) {
         const stage = phaseNumber === 9
-          ? (clubId === champion ? "champion" : clubId === runnerUp ? "runnerUp" : "phase-8")
+          ? (cupComplete ? (clubId === champion ? "champion" : clubId === runnerUp ? "runnerUp" : "phase-8") : "phase-8")
           : "phase-" + phaseNumber;
         const points = calculateCbfCupPoints(stage);
         cbfBySource.set(clubId + ":copa-do-brasil-2027", {
-          clubId, points, source: "copa-do-brasil-2027"
+          clubId, points, source: "copa-do-brasil-2027", provisional: !cupComplete
         });
       }
     }
