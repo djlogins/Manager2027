@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { europeanLeagueClubs2026_27, europeanLeagues2026_27 } from "../js/data/european-leagues-2026-27.js";
+import { europeanLeagueClubs2026_27, europeanLeagues2026_27, uefaAccessList2027_28 } from "../js/data/european-leagues-2026-27.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { getCompetitionById } from "../js/data/competitions.js";
 import { getCompetitionRules } from "../js/data/competition-rules.js";
@@ -107,4 +107,19 @@ test("Etapa 76: aplica o desempate direto da Espanha e Itália antes do saldo ge
   ]);
   assert.deepEqual(rankRows(rows,results,fixtures,["headToHeadPoints","headToHeadGoalDifference","goalDifference"]).map(row=>row.clubId),["a","b"]);
   assert.deepEqual(rankRows(rows,results,fixtures,["goalDifference","goalsFor","headToHead"]).map(row=>row.clubId),["b","a"]);
+});
+
+test("Etapa 76: quatro ligas recebem a distribuição-base UEFA 2027/28", () => {
+  for (const countryId of ["england","italy","spain","germany"]) {
+    const allocation = uefaAccessList2027_28[countryId];
+    assert.equal(allocation.championsLeagueLeaguePhase,4);
+    assert.equal(allocation.europaLeague.leaguePosition,5);
+    assert.equal(allocation.europaLeague.cupWinner,true);
+    assert.equal(allocation.conferenceLeague.leaguePosition,6);
+  }
+  const engine = createSeasonEngine("england-premier-league-2026-27");
+  const places = engine.getNationalPlaces();
+  assert.equal(places.accessList,"UEFA 2027/28");
+  assert.equal(places.associationRank,1);
+  assert.equal(places.status,"awaiting-season-completion");
 });
