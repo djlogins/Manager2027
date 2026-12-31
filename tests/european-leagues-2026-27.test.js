@@ -7,7 +7,7 @@ import { getCompetitionRules } from "../js/data/competition-rules.js";
 import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { rankRows } from "../js/core/national-league-engine.js";
-import { getCareerStartDate, getTransferWindowForDate } from "../js/core/career-global-agenda.js";
+import { getCareerStartDate, getCareerMatchSeasonYear, getTransferWindowForDate } from "../js/core/career-global-agenda.js";
 
 const expected = [
   ["england-premier-league-2026-27",20,380,"2026-08-21","2027-05-28","england"],
@@ -72,6 +72,17 @@ test("Etapa 76: carreira europeia inicia no primeiro dia da janela de verão", (
   const start = getTransferWindowForDate("2026-07-01");
   assert.deepEqual(start,{id:"mid-year",label:"Janela do meio do ano",startDate:"2026-07-01",endDate:"2026-08-31"});
   assert.equal(getTransferWindowForDate("2026-08-31")?.id,"mid-year");
+});
+
+test("Etapa 76: partidas em 2026 usam o identificador da temporada europeia 2027", () => {
+  for (const [id] of expected) {
+    const seasonYear = getCareerMatchSeasonYear(
+      { competitionId:id, season:2027, currentDate:"2026-07-01" },
+      { competitionId:id, date:"2026-08-23" }
+    );
+    assert.equal(seasonYear,2027,id);
+    assert.doesNotThrow(() => createSeasonEngine(id,[],{seasonYear}));
+  }
 });
 
 test("Etapa 76: os 20 clubes da Premier League usam escudos oficiais da liga", () => {
