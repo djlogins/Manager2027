@@ -85,7 +85,7 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
       else {
         const final = [
           fixture(competitionId+"-"+seasonYear+"-post-f1",competitionId,seasonYear,42,"promotion-playoff-final",sw1,sw2,dateForSeason(seasonYear,"-06-06")),
-          fixture(competitionId+"-"+seasonYear+"-post-f2",competitionId,seasonYear,43,"promotion-playoff-final",sw2,sw1,dateForSeason(seasonYear,"-06-10"),true)
+          fixture(competitionId+"-"+seasonYear+"-post-f2",competitionId,seasonYear,43,"promotion-playoff-final",sw2,sw1,dateForSeason(seasonYear,"-06-10"))
         ];
         promotionWinner = twoLegWinner(final[0],final[1],results,ranking,{extraTimeOnEqualLeaguePoints:true,leaguePoints});
         promotionPending = !promotionWinner;
@@ -102,7 +102,7 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
   else if (fourthPlace && fifthPlace) {
     const playOut = [
       fixture(competitionId+"-"+seasonYear+"-post-r1",competitionId,seasonYear,40,"relegation-playout",fourthPlace.clubId,fifthPlace.clubId,dateForSeason(seasonYear,"-06-02")),
-      fixture(competitionId+"-"+seasonYear+"-post-r2",competitionId,seasonYear,41,"relegation-playout",fifthPlace.clubId,fourthPlace.clubId,dateForSeason(seasonYear,"-06-06"),fourthPlace.points===fifthPlace.points)
+      fixture(competitionId+"-"+seasonYear+"-post-r2",competitionId,seasonYear,41,"relegation-playout",fifthPlace.clubId,fourthPlace.clubId,dateForSeason(seasonYear,"-06-06"))
     ];
     const loser = twoLegWinner(playOut[0],playOut[1],results,ranking,{extraTimeOnEqualLeaguePoints:true,leaguePoints});
     relegationPlayout = playOut.map(match=>matchResult(match,results));
