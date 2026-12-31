@@ -1,3 +1,9 @@
+## [0.158.58] — Escudos oficiais das ligas inglesa e espanhola
+
+- Vincula os 20 escudos oficiais da Premier League e os 20 escudos oficiais da LALIGA para 2026/27.
+- Mantém a carreira europeia com início em 01/07/2026 para aproveitar a janela de verão até 31/08/2026.
+- Atualiza versão do app para 0.158.58 e cache offline para v326.
+
 ## [0.158.57] — Escudos oficiais da LaLiga 2026/27
 
 - Vincula os 20 escudos oficiais da LALIGA aos clubes espanhóis da temporada 2026/27.
