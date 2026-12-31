@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## [0.158.70] — Corrigir calendário e pós-temporada da Serie B italiana
+- Mantém os 380 jogos regulares da Serie B separados dos quatro jogos iniciais de pós-temporada.
+- Libera os dois jogos do playoff de acesso e os dois do play-out somente após a 38ª rodada; as vagas de acesso e rebaixamento são concluídas pelos respectivos mata-matas.
+- Mantém o playoff de acesso para a terceira vaga da Serie A e o play-out para a quarta vaga de rebaixamento, sem alterar a Serie C.
+- Sincroniza versão do aplicativo, histórico, testes e cache offline v338.
+
+
 ## [0.158.69] — Correção do motor da Serie B italiana
 - Restaura o motor e a exportação da Serie B, preservando seus playoffs de acesso e play-out.
 - Mantém as regras aprovadas da Serie C: três acessos diretos, playoff próprio para a quarta vaga e nenhum rebaixamento.
