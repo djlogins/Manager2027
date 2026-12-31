@@ -23,7 +23,7 @@ export function createItalianSupercoppaSeasonEngine({ seasonYear = 2027, savedRe
     dateSource: "official-lega-serie-a-calendar",
     venue: "Stadio Giuseppe Meazza, Milano",
     neutralVenue: true,
-    extraTimeAllowed: true,
+    allowExtraTime: true,
     allowPenalties: true,
     status: "scheduled"
   });
