@@ -183,7 +183,8 @@ export function createNationalLeagueEngine({
   startDate = `${seasonYear}-01-27`,
   calendar = {},
   savedResults = [],
-  relegationPlaces = 4
+  relegationPlaces = 4,
+  tiebreakers = null
 } = {}) {
   if (typeof competitionId !== "string" || !competitionId || !Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100 || !validTeams(teams) || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !Number.isInteger(relegationPlaces) || relegationPlaces < 0 || relegationPlaces >= teams.length) {
     throw new TypeError("Configuração inválida para a liga nacional.");
