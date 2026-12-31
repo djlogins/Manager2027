@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## [0.158.72] — Corrigir conclusão do play-out da Serie B
+- Resolve o empate no placar agregado do play-out pela classificação da temporada, conforme o critério de desempate da liga, sem deixar a quarta vaga de rebaixamento pendente.
+- Mantém o playoff de acesso e a estrutura aprovada da Serie C, sem rebaixamento.
+- Sincroniza versão, testes e cache offline v340.
+
+
 ## [0.158.71] — Concluir corretamente o playoff da Serie B
 - Corrige a decisão do playoff final em dois jogos: quando os placares agregados terminam empatados, a classificação da temporada não bloqueia a conclusão do confronto.
 - Mantém o registro de prorrogação e pênaltis quando necessários e a estrutura de acesso/rebaixamento aprovada.
