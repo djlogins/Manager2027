@@ -71,5 +71,9 @@ export function getSpanishCopaDelReyParticipants(state,seasonYear,{clubs}={}){
  const primeraFedTeams=objects(firstFedIds,catalog);
  const lower=spanishCopaDelRey2026_27.filter(t=>["segunda-federacion","tercera-federacion","copa-federacion","territorial"].includes(t.tier)).map(t=>({...t}));
  const all=[...laligaTeams,...segundaTeams,...primeraFedTeams,...lower];
- return all.length===126&&new Set(all.map(t=>t.id)).size===126?all:null;
+ const supercopa=getSpanishSupercopaParticipants(state,seasonYear);
+ if(!supercopa||supercopa.length!==4)return null;
+ const superIds=new Set(supercopa.map(t=>t.id));
+ const marked=all.map(t=>({...t,supercopa:superIds.has(t.id)}));
+ return marked.length===126&&new Set(marked.map(t=>t.id)).size===126?marked:null;
 }
