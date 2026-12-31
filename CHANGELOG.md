@@ -1,3 +1,8 @@
+## [0.158.40] — Migração dos rankings
+
+- Corrige a migração de carreiras antigas para garantir que as bases oficiais CBF e CONMEBOL sejam carregadas em conjunto, sem apagar registros anuais existentes.
+- Atualiza versão para 0.158.40 e cache offline para v308.
+
 ## [0.158.39] — Base oficial CBF 2027
 
 - Cadastra posições e pontuações do Ranking Nacional de Clubes masculino de 2027 para os clubes com identificação inequívoca no catálogo atual.
