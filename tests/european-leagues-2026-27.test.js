@@ -6,6 +6,7 @@ import { getCompetitionById } from "../js/data/competitions.js";
 import { getCompetitionRules } from "../js/data/competition-rules.js";
 import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { rankRows } from "../js/core/national-league-engine.js";
 import { getCareerStartDate, getTransferWindowForDate } from "../js/core/career-global-agenda.js";
 
 const expected = [
@@ -89,4 +90,21 @@ test("Etapa 76: os 18 clubes da Bundesliga usam escudos atuais", () => {
   const clubs = getClubsForCompetition("germany-bundesliga-2026-27");
   assert.equal(clubs.length,18);
   assert.ok(clubs.every(club => /^https:\/\/assets\.football-logos\.cc\/logos\/germany\/1500x1500\/.+\.png$/.test(club.crestSource ?? "")));
+});
+
+test("Etapa 76: aplica o desempate direto da Espanha e Itália antes do saldo geral", () => {
+  const rows = [
+    {clubId:"a",clubName:"A",points:20,wins:5,goalDifference:-5,goalsFor:10,awayGoals:1,redCards:0,yellowCards:0},
+    {clubId:"b",clubName:"B",points:20,wins:5,goalDifference:5,goalsFor:20,awayGoals:4,redCards:0,yellowCards:0}
+  ];
+  const fixtures = [
+    {id:"a-home",home:"a",away:"b"},
+    {id:"b-home",home:"b",away:"a"}
+  ];
+  const results = new Map([
+    ["a-home",{homeGoals:2,awayGoals:0}],
+    ["b-home",{homeGoals:1,awayGoals:1}]
+  ]);
+  assert.deepEqual(rankRows(rows,results,fixtures,["headToHeadPoints","headToHeadGoalDifference","goalDifference"]).map(row=>row.clubId),["a","b"]);
+  assert.deepEqual(rankRows(rows,results,fixtures,["goalDifference","goalsFor","headToHead"]).map(row=>row.clubId),["b","a"]);
 });
