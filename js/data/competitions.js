@@ -37,6 +37,17 @@ export const competitions = Object.freeze([
     officialSource: "CBF — Supercopa Rei 2027 e calendário do futebol brasileiro"
   },
   {
+    id: "recopa-sul-americana-2027", name: "CONMEBOL Recopa Sul-Americana", shortName: "Recopa Sul-Americana",
+    season: 2027, country: "América do Sul", federation: "CONMEBOL", tier: "Competição continental",
+    status: "available", participantCount: 2, startDate: "2027-02-18", endDate: "2027-02-25",
+    format: {
+      final: "Dois jogos entre os campeões da Libertadores e da Sul-Americana de 2026. Boca Juniors recebe a ida em 18/02; Palmeiras recebe a volta em 25/02. Sem gol qualificado; empate no agregado leva à prorrogação de 30 minutos e, se necessário, pênaltis."
+    },
+    rulesStatus: "official-2027-participants-dates-and-venues-confirmed; two-legged-final; aggregate-goal-difference-extra-time-and-penalties",
+    calendarPolicy: "Edição 2027 com datas oficiais da CONMEBOL. Edições futuras usam os campeões da Libertadores e da Sul-Americana da temporada anterior e aguardam a conclusão das duas competições.",
+    officialSource: "CONMEBOL — Agenda da Recopa 2027; Manual de Clubes Libertadores 2027; Regulamento Recopa 2026, Art. 17"
+  },
+  {
     id: "copa-do-brasil-2027", name: "Copa do Brasil", shortName: "Copa do Brasil",
     season: 2027, country: "Brasil", federation: "CBF", tier: "Copa nacional",
     status: "available", participantCount: 128, startDate: "2027-01-05", endDate: "2027-12-05",
