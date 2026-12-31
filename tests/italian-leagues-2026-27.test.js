@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { italianSerieB2026_27, italianSerieC2026_27, italianSerieCGroups2026_27 } from "../js/data/italian-leagues-2026-27.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
+import { getCompetitionById } from "../js/data/competitions.js";
+import { getCompetitionRules } from "../js/data/competition-rules.js";
+import { getCompetitionsForCountry } from "../js/data/football-geography.js";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+import { getCareerStartDate } from "../js/core/career-global-agenda.js";
+
+const bId = "italy-serie-b-2026-27";
+const cId = "italy-serie-c-2026-27";
+
+test("Etapa 77: Serie B e Serie C italianas têm 20 e 60 clubes oficiais únicos", () => {
+  assert.equal(italianSerieB2026_27.length,20);
+  assert.equal(italianSerieC2026_27.length,60);
+  assert.equal(new Set([...italianSerieB2026_27,...italianSerieC2026_27].map(club=>club.id)).size,80);
+  assert.equal(getClubsForCompetition(bId).length,20);
+  assert.equal(getClubsForCompetition(cId).length,60);
+});
+
+test("Etapa 77: Serie C mantém os três grupos oficiais com 20 clubes cada", () => {
+  assert.deepEqual(Object.keys(italianSerieCGroups2026_27),["A","B","C"]);
+  for (const [groupId,clubIds] of Object.entries(italianSerieCGroups2026_27)) {
+    assert.equal(clubIds.length,20,groupId);
+    assert.equal(new Set(clubIds).size,20,groupId);
+    assert.ok(clubIds.every(id=>italianSerieC2026_27.some(club=>club.id===id)),groupId);
+  }
+  assert.ok(italianSerieC2026_27.some(club=>club.id==="itc-juventus-next-gen"));
+  assert.ok(italianSerieC2026_27.some(club=>club.id==="itc-atalanta-u23"));
+  assert.ok(italianSerieC2026_27.some(club=>club.id==="itc-inter-u23"));
+});
+
+test("Etapa 77: as duas divisões aparecem disponíveis na carreira italiana", () => {
+  for (const id of [bId,cId]) {
+    const competition = getCompetitionById(id);
+    assert.ok(competition);
+    assert.equal(competition.status,"available");
+    assert.equal(getCompetitionsForCountry("italy").find(item=>item.id===id)?.status,"available");
+    assert.equal(getCareerStartDate(competition,{countryId:"italy"}),"2026-07-01");
+    assert.ok(getCompetitionRules(id));
+  }
+});
+
+test("Etapa 77: Serie B gera 38 rodadas e 380 jogos sem duplicar clubes na rodada", () => {
+  const engine=createSeasonEngine(bId);
+  const fixtures=engine.getFixtures();
+  assert.equal(fixtures.length,380);
+  assert.equal(engine.getStandings().length,20);
+  assert.equal(new Set(fixtures.map(match=>match.round)).size,38);
+  for(let round=1;round<=38;round++){
+    const games=fixtures.filter(match=>match.round===round);
+    assert.equal(games.length,10);
+    assert.equal(new Set(games.flatMap(match=>[match.home,match.away])).size,20);
+  }
+  assert.equal(fixtures[0].date,"2026-08-21");
+});
+
+test("Etapa 77: Serie C gera 1.140 jogos, separados em três calendários independentes", () => {
+  const engine=createSeasonEngine(cId);
+  const fixtures=engine.getFixtures();
+  assert.equal(fixtures.length,1140);
+  assert.equal(engine.getGroups().length,3);
+  assert.equal(engine.getStandings("A").length,20);
+  assert.equal(engine.getStandings("B").length,20);
+  assert.equal(engine.getStandings("C").length,20);
+  for(const group of ["A","B","C"]){
+    const matches=fixtures.filter(match=>match.groupId===group);
+    assert.equal(matches.length,380,group);
+    for(let round=1;round<=38;round++){
+      const games=matches.filter(match=>match.round===round);
+      assert.equal(games.length,10,group+" rodada "+round);
+      assert.equal(new Set(games.flatMap(match=>[match.home,match.away])).size,20,group+" rodada "+round);
+    }
+  }
+});
+
+test("Etapa 77: regras de acesso e rebaixamento registram as particularidades italianas", () => {
+  const b=getCompetitionRules(bId), c=getCompetitionRules(cId);
+  assert.equal(b.promotion.direct,2);
+  assert.deepEqual(b.promotion.playoff.places,[3,4,5,6,7,8]);
+  assert.equal(b.relegation.direct,3);
+  assert.equal(c.promotion.direct,3);
+  assert.deepEqual(c.promotion.playoff.ineligibleClubs,["itc-juventus-next-gen","itc-atalanta-u23","itc-inter-u23"]);
+  assert.equal(c.relegation.destination,"Serie D");
+  assert.match(c.relegation.format,/não é hardcoded/i);
+});
