@@ -126,3 +126,22 @@ test("Espanha libera as quatro novas competições e mantém a LaLiga sem cartã
     competitionId: "spain-copa-del-rey-2026-27", clubId: "barcelona"
   }), true);
 });
+
+
+test("Itália libera Serie A, Serie B, Serie C, Coppa Italia e Supercoppa com participantes", () => {
+  const options = getPlayableCompetitionsForCountry("italy");
+  assert.deepEqual(options.map(item => item.id), [
+    "italy-coppa-italia-2026-27",
+    "italy-serie-a-2026-27",
+    "italy-serie-b-2026-27",
+    "italy-serie-c-2026-27",
+    "italy-supercoppa-2026-27"
+  ]);
+  const coppaClubs = getClubsForCompetition("italy-coppa-italia-2026-27");
+  assert.equal(coppaClubs.length, 44);
+  assert.equal(new Set(coppaClubs.map(club => club.id)).size, 44);
+  assert.equal(isValidCareerSelection({
+    continentId: "europe", countryId: "italy",
+    competitionId: "italy-coppa-italia-2026-27", clubId: "inter"
+  }), true);
+});
