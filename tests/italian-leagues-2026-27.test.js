@@ -89,7 +89,10 @@ test("Etapa 77: regras de acesso e rebaixamento registram as particularidades it
   assert.equal(c.promotion.direct,3);
   assert.deepEqual(c.promotion.playoff.ineligibleClubs,["itc-juventus-next-gen","itc-atalanta-u23","itc-inter-u23"]);
   assert.equal(c.relegation.destination,"Serie D");
-  assert.match(c.relegation.format,/não é hardcoded/i);
+  assert.equal(c.relegation.direct,1);
+  assert.deepEqual(c.relegation.playout.pairings,[[16,19],[17,18]]);
+  assert.equal(c.relegation.playout.legs,2);
+  assert.match(c.relegation.playout.trigger,/8 points/i);
 });
 
 
