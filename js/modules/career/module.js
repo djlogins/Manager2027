@@ -49,6 +49,11 @@ import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingI
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
 import { createCareerRankingsState } from "../../core/club-rankings-engine.js";
+import { CONMEBOL_RANKING_2027_OFFICIAL } from "../../data/conmebol-2027.js";
+
+const OFFICIAL_2027_RANKING_BASE = Object.freeze({
+  conmebol: CONMEBOL_RANKING_2027_OFFICIAL.map(row => ({ clubId: row.clubId, position: row.position, historic: row.historic, performance: row.performance, total: row.total }))
+});
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -261,8 +266,21 @@ export const careerModule = {
         const migrated = storage.save(savedCareer);
         if (migrated.ok) savedCareer = migrated.career;
       }
-      if (!savedCareer.rankingsState || savedCareer.rankingsState.baselineYear !== 2027) {
-        const migratedRankings = storage.save({ ...savedCareer, rankingsState: createCareerRankingsState(savedCareer.rankingsState?.baselineYear === 2027 ? savedCareer.rankingsState : {}) });
+      if (!savedCareer.rankingsState || savedCareer.rankingsState.baselineYear !== 2027 ||
+          !Array.isArray(savedCareer.rankingsState.conmebol) || savedCareer.rankingsState.conmebol.length === 0) {
+        const previousRankings = savedCareer.rankingsState ?? {};
+        const migratedRankings = storage.save({
+          ...savedCareer,
+          rankingsState: {
+            ...createCareerRankingsState(OFFICIAL_2027_RANKING_BASE),
+            ...previousRankings,
+            baselineYear: 2027,
+            conmebol: Array.isArray(previousRankings.conmebol) && previousRankings.conmebol.length
+              ? previousRankings.conmebol : OFFICIAL_2027_RANKING_BASE.conmebol,
+            cbfSeasonRecords: Array.isArray(previousRankings.cbfSeasonRecords) ? previousRankings.cbfSeasonRecords : [],
+            conmebolSeasonRecords: Array.isArray(previousRankings.conmebolSeasonRecords) ? previousRankings.conmebolSeasonRecords : []
+          }
+        });
         if (migratedRankings.ok) savedCareer = migratedRankings.career;
       }
       if (savedCareer.disciplineVersion !== 1) {
@@ -1161,7 +1179,7 @@ root.addEventListener("submit", event => {
         currentDate: getCareerStartDate(competition, getClubById(clubId)),
         dayHistory: [],
         playerAvailability: {},
-        rankingsState: createCareerRankingsState()
+        rankingsState: createCareerRankingsState(OFFICIAL_2027_RANKING_BASE)
       };
       const result = storage.save(career);
       if (!result.ok) {
