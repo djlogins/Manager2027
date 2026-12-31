@@ -686,7 +686,7 @@ export const competitions = Object.freeze([
   {
     id:"italy-serie-c-2026-27", name:"Serie C Sky Wifi 2026/27", shortName:"Serie C",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega Pro",
-    tier:"Terceira divisão", status:"available", participantCount:60, startDate:"2026-08-21", endDate:"2027-06-07",
+    tier:"Terceira divisão", status:"available", participantCount:60, startDate:"2026-08-23", endDate:"2027-06-07",
     gameCalendar:{roundIntervals:Array.from({length:37},(_,index)=>[3,12,19,26].includes(index)?3:7),minRestDays:3},
     format:{firstPhase:"60 clubes em três grupos regionais de 20 (Girone A, B e C); cada grupo disputa turno e returno, 38 rodadas e 380 partidas.",promotion:"Os campeões dos três grupos sobem diretamente à Serie B. A quarta vaga é decidida pelo playoff nacional da Serie C, com restrição às equipes Sub-23: Juventus Next Gen, Atalanta U23 e Inter U23 não podem ser promovidas.",relegation:"A última colocada de cada grupo cai diretamente; 16º x 19º e 17º x 18º disputam play-outs em ida e volta. Se a diferença superar oito pontos, o confronto não ocorre e a pior colocada cai diretamente."},
     rulesStatus:"official-2026-27-organic-and-three-groups-confirmed; direct-promotion-and-national-playoff-format-confirmed; relegation-playout-rules-confirmed-from-2025-2028-lega-pro-guidelines; generated-fixtures-not-official-fixture-list",
