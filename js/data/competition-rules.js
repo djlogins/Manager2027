@@ -430,6 +430,12 @@ export const competitionRules = Object.freeze({
     relegation:{direct:0,playout:null,total:0,destination:null},
     notes:["Os três campeões de grupo garantem acesso direto à Serie B.","A quarta vaga é decidida em playoff próprio do Manager2027: três vice-campeões e o melhor terceiro; semifinal e final em jogo único, prorrogação e pênaltis se necessário.","A Serie C não tem rebaixamento, play-out ou dependência da Serie D.","A Coppa Italia Serie C não integra o Manager2027 nesta etapa."]
   },
+  "italy-supercoppa-2026-27": {
+    source:"Lega Serie A — EA SPORTS FC Supercup 2026/27; Comunicato Ufficiale n. 43",
+    participants:["inter","lazio"],
+    final:{type:"single-match",date:"2026-12-22",venue:"Stadio Giuseppe Meazza, Milano",neutralVenue:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
+    notes:["Inter entra como campeão da Serie A 2025/26.","Lazio entra como finalista da Coppa Italia 2025/26, pois Inter venceu também a Coppa Italia.","O formato das edições seguintes não é presumido: a Lega Serie A decide anualmente entre os formatos autorizados."]
+  },
 });
 
 export function getCompetitionRules(competitionId) {
