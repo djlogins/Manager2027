@@ -69,6 +69,21 @@ export function getCareerStartDate(competition, club = null) {
   return competition?.startDate ?? String(season) + "-01-01";
 }
 
+export function getCareerMatchSeasonYear(career, match, catalog = competitionCatalog) {
+  const explicitSeason = Number(match?.seasonYear);
+  if (Number.isInteger(explicitSeason) && explicitSeason >= 2027) return explicitSeason;
+  const competitionId = match?.competitionId ?? career?.competitionId;
+  const competition = (Array.isArray(catalog) ? catalog : []).find(item => item.id === competitionId);
+  if (competition?.calendarType === "split-year") {
+    const competitionSeason = Number(competition.season);
+    if (Number.isInteger(competitionSeason) && competitionSeason >= 2027) return competitionSeason;
+  }
+  const matchYear = Number(String(match?.date ?? "").slice(0, 4));
+  if (Number.isInteger(matchYear) && matchYear >= 2027) return matchYear;
+  const storedSeason = Number(career?.season);
+  return Number.isInteger(storedSeason) && storedSeason >= 2027 ? storedSeason : 2027;
+}
+
 export function buildCalendarMonth(year, month, events = [], { transferWindow = true } = {}) {
   const numericYear = Number(year), numericMonth = Number(month);
   if (!Number.isInteger(numericYear) || numericYear < 1 || numericYear > 9999 ||
