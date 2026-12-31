@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  calculateCbfLeaguePoints,
+  calculateCbfCupPoints,
+  calculateCbfRankingPoints,
+  calculateConmebolCompetitionPoints,
+  calculateConmebolSeasonPoints,
+  applyConmebolYearDepreciation,
+  createCareerRankingsState,
+  recordCareerRankingSeason,
+  getCareerCbfPoints,
+  getCareerConmebolPoints
+} from "../js/core/club-rankings-engine.js";
+
+test("pontuação CBF usa os valores oficiais confirmados para os quatro primeiros", () => {
+  assert.equal(calculateCbfLeaguePoints({ division: "A", position: 1, participantCount: 20 }), 800);
+  assert.equal(calculateCbfLeaguePoints({ division: "B", position: 2, participantCount: 20 }), 320);
+  assert.equal(calculateCbfLeaguePoints({ division: "C", position: 3, participantCount: 20 }), 150);
+  assert.equal(calculateCbfLeaguePoints({ division: "D", position: 4, participantCount: 64 }), 70);
+  assert.equal(calculateCbfLeaguePoints({ division: "A", position: 5, participantCount: 20 }), null);
+  assert.equal(calculateCbfLeaguePoints({ division: "A", position: 1, participantCount: 0 }), 0);
+});
+
+test("Copa do Brasil usa a tabela oficial de fases", () => {
+  assert.equal(calculateCbfCupPoints("champion"), 600);
+  assert.equal(calculateCbfCupPoints("runnerUp"), 480);
+  assert.equal(calculateCbfCupPoints("round1"), 10);
+  assert.equal(calculateCbfCupPoints("unknown"), 0);
+});
+
+test("ranking CBF aplica pesos 5, 4, 3, 2 e 1 às cinco temporadas", () => {
+  const rows = [2027, 2026, 2025, 2024, 2023, 2022].map(year => ({ year, points: 10 }));
+  assert.equal(calculateCbfRankingPoints(rows, 2027), 150);
+});
+
+test("ranking CONMEBOL soma desempenho e aplica depreciação anual", () => {
+  assert.equal(calculateConmebolCompetitionPoints({ competition: "libertadores", achievement: "champion", wins: 2, draws: 1, groupParticipation: true }), 1260);
+  assert.equal(calculateConmebolCompetitionPoints({ competition: "sudamericana", achievement: "runnerUp", wins: 1 }), 348);
+  assert.equal(calculateConmebolSeasonPoints({ libertadores: 1000, sudamericana: 0, domesticLeagueChampion: true, seasonYear: 2027 }), 1050);
+  assert.equal(applyConmebolYearDepreciation(100, 2027, 2027), 100);
+  assert.equal(applyConmebolYearDepreciation(100, 2027, 2028), 90);
+  assert.equal(applyConmebolYearDepreciation(100, 2027, 2037), 0);
+});
+
+test("dados e evolução dos rankings ficam isolados por carreira", () => {
+  const base = { cbf: [{ clubId: "clube-a", points: 100 }], conmebol: [{ clubId: "clube-a", total: 500 }] };
+  const careerOne = createCareerRankingsState(base);
+  const careerTwo = createCareerRankingsState(base);
+  const result = recordCareerRankingSeason(careerOne, {
+    year: 2027,
+    cbfRecords: [{ clubId: "clube-a", points: 10 }],
+    conmebolRecords: [{ clubId: "clube-a", points: 50 }]
+  });
+  assert.equal(result.ok, true);
+  assert.equal(getCareerCbfPoints(result.state, "clube-a", 2027), 150);
+  assert.equal(getCareerConmebolPoints(result.state, "clube-a", 2027), 550);
+  assert.equal(getCareerCbfPoints(careerTwo, "clube-a", 2027), 100);
+  assert.equal(getCareerConmebolPoints(careerTwo, "clube-a", 2027), 500);
+  assert.equal(recordCareerRankingSeason(careerTwo, { year: 2026 }).reason, "invalid-season");
+});
