@@ -26,8 +26,11 @@ export function calculateCbfLeaguePoints({ division, position, participantCount 
 export function calculateCbfCupPoints(stage) {
   const points = {
     champion: 600, runnerUp: 480, semifinal: 450, fourthPlace: 400,
-    quarterfinal: 300, round5: 200, round4: 100, round3: 50,
-    round2: 25, round1: 10
+    quarterfinal: 400, roundOf16: 300, round5: 200, round4: 100,
+    round3: 50, round2: 25, round1: 10,
+    "phase-1": 10, "phase-2": 25, "phase-3": 50,
+    "phase-4": 100, "phase-5": 200, "phase-6": 300,
+    "phase-7": 400, "phase-8": 450
   };
   return finite(points[stage]);
 }
