@@ -66,6 +66,8 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/core/sergipano-engine.js",
     "./js/core/sul-mato-grossense-engine.js",
     "./js/core/tocantinense-engine.js",
+    "./js/core/italian-leagues-engine.js",
+    "./js/data/italian-leagues-2026-27.js",
     "./js/data/rosters/index.js",
     "./js/modules/career/finance-view.js",
     "./js/modules/career/market-view.js",
