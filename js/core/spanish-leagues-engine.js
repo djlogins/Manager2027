@@ -15,34 +15,23 @@ function wrapLeague(engine, groups) {
   });
 }
 export function createSpanishSegundaSeasonEngine({seasonYear=2027,savedResults=[],teams=getClubsForCompetition(SEGUNDA)}={}) {
-  if(!Array.isArray(teams)||teams.length!==22) throw new TypeError("A Segunda División exige 22 clubes.");
-  const league=createNationalLeagueEngine({competitionId:SEGUNDA,seasonYear,teams,startDate:String(seasonYear-1)+"-08-15",savedResults,relegationPlaces:4});
-  const matchEngine=createMatchEngine(savedResults), byId=new Map(teams.map(t=>[t.id,t]));
-  function playoff() {
-    const progress=league.getProgress(); if(!progress.competitionComplete) return [];
-    const table=league.getStandings(), pairs=[[table[2],table[5]],[table[3],table[4]]];
-    const start=addDays(league.getFixtures().at(-1)?.date??String(seasonYear)+"-06-01",5);
-    return pairs.flatMap(([a,b],i)=>a&&b?[
-      {id:SEGUNDA+"-"+seasonYear+"-po"+i+"-1",competitionId:SEGUNDA,seasonYear,phase:"promotion-playoff",round:43,leg:1,home:b.clubId,away:a.clubId,date:start,status:"scheduled",allowExtraTime:true,allowPenalties:true},
-      {id:SEGUNDA+"-"+seasonYear+"-po"+i+"-2",competitionId:SEGUNDA,seasonYear,phase:"promotion-playoff",round:44,leg:2,home:a.clubId,away:b.clubId,date:addDays(start,4),status:"scheduled",allowExtraTime:true,allowPenalties:true}
-    ]:[]);
-  }
-  function getFixtures(){const results=new Map(matchEngine.getResults().map(r=>[r.matchId,r]));return [...league.getFixtures(),...playoff()].map(m=>({...m,homeName:byId.get(m.home)?.name??m.home,awayName:byId.get(m.away)?.name??m.away,...(results.has(m.id)?{...results.get(m.id),status:"played"}:{})}));}
-  function getProgress(){
-    const p=league.getProgress(), matches=playoff(), results=new Map(matchEngine.getResults().map(r=>[r.matchId,r]));
-    const winners=[];
-    for(let i=0;i<2;i++){const a=matches[i*2],b=matches[i*2+1],ra=a&&results.get(a.id),rb=b&&results.get(b.id);if(!ra||!rb)continue;
-      const h=ra.homeGoals+rb.awayGoals+Number(rb.extraTimeAwayGoals??0),v=ra.awayGoals+rb.homeGoals+Number(rb.extraTimeHomeGoals??0);
-      if(h!==v)winners.push(h>v?a.away:a.home);
-      else if(Number.isInteger(rb.homePenalties)&&Number.isInteger(rb.awayPenalties)&&rb.homePenalties!==rb.awayPenalties)winners.push(rb.homePenalties>rb.awayPenalties?b.home:b.away);
-    }
-    const promoted=p.competitionComplete&&winners.length===2?[...p.finalRanking.slice(0,2),...winners]:null;
-    return {...p,phases:[{id:"league",name:"Liga — 42 rodadas",state:p.competitionComplete?"completed":p.matchesPlayed?"in-progress":"scheduled"},{id:"playoff",name:"Playoff de acesso — 3º ao 6º",state:promoted?"completed":matches.length?"scheduled":"waiting"}],promoted,playoffWinners:winners,finalRanking:promoted?[...promoted,...p.finalRanking.filter(id=>!promoted.includes(id))]:p.finalRanking};
-  }
-  return Object.freeze({...wrapLeague(league,[{id:"geral",name:"Classificação geral",clubIds:teams.map(t=>t.id)}]),getFixtures, getAvailableMatches:getFixtures,
-    recordMatchResult:(id,input)=>league.getFixtures().some(m=>m.id===id)?league.recordMatchResult(id,input):matchEngine.record(getFixtures().find(m=>m.id===id),input),
-    getResults:()=>[...league.getResults(),...matchEngine.getResults()],getProgress,
-    getStandings:league.getStandings,getRules:()=>({promotion:"2 acessos diretos; 3º a 6º disputam playoff por uma vaga.",relegation:"4 últimos rebaixados."})});
+ if(!Array.isArray(teams)||teams.length!==22)throw new TypeError("A Segunda División exige 22 clubes.");
+ const league=createNationalLeagueEngine({competitionId:SEGUNDA,seasonYear,teams,startDate:String(seasonYear-1)+"-08-15",savedResults,relegationPlaces:4});
+ const playoffEngine=createMatchEngine(savedResults),byId=new Map(teams.map(t=>[t.id,t]));
+ const map=()=>new Map(playoffEngine.getResults().map(r=>[r.matchId,r]));
+ const tieWinner=(matches,results)=>{if(matches.length!==2)return null;const x=results.get(matches[0].id),y=results.get(matches[1].id);if(!x||!y)return null;const home=x.homeGoals+y.awayGoals+Number(y.extraTimeAwayGoals??0),away=x.awayGoals+y.homeGoals+Number(y.extraTimeHomeGoals??0);if(home!==away)return home>away?matches[0].home:matches[0].away;if(Number.isInteger(y.homePenalties)&&Number.isInteger(y.awayPenalties)&&y.homePenalties!==y.awayPenalties)return y.homePenalties>y.awayPenalties?matches[1].home:matches[1].away;return null;};
+ const make=(phase,tie,leg,home,away,date)=>({id:SEGUNDA+"-"+seasonYear+"-"+phase+"-"+tie+"-l"+leg,competitionId:SEGUNDA,seasonYear,phase,tieId:tie,leg,round:phase==="promotion-playoff"?43+leg:45+leg,home,away,date,status:"scheduled",allowExtraTime:leg===2,allowExtraTimeOnAggregateTie:leg===2,allowPenalties:true,dateSource:"game-generated"});
+ function playoff(){
+  if(!league.getProgress().competitionComplete)return [];
+  const table=league.getStandings(),base=String(seasonYear)+"-06-01";
+  const semis=[["s1",table[2],table[5]],["s2",table[3],table[4]]].flatMap(([id,h,l])=>h&&l?[make("promotion-playoff",id,1,l.clubId,h.clubId,base),make("promotion-playoff",id,2,h.clubId,l.clubId,addDays(base,7))]:[]);
+  const results=map(),w1=tieWinner(semis.filter(m=>m.tieId==="s1"),results),w2=tieWinner(semis.filter(m=>m.tieId==="s2"),results);
+  if(!w1||!w2)return semis;
+  return [...semis,make("promotion-playoff-final","final",1,w2,w1,addDays(base,14)),make("promotion-playoff-final","final",2,w1,w2,addDays(base,21))];
+ }
+ function getFixtures(){const results=map();return [...league.getFixtures(),...playoff()].map(m=>({...m,homeName:byId.get(m.home)?.name??m.home,awayName:byId.get(m.away)?.name??m.away,...(results.has(m.id)?{...results.get(m.id),status:"played"}:{})}));}
+ function getProgress(){const p=league.getProgress(),matches=playoff(),results=map(),semis=["s1","s2"].map(t=>tieWinner(matches.filter(m=>m.tieId===t),results));const finalWinner=tieWinner(matches.filter(m=>m.tieId==="final"),results);const promoted=p.competitionComplete&&finalWinner?[...p.finalRanking.slice(0,2),finalWinner]:null;return {...p,totalMatches:league.getFixtures().length+matches.length,matchesPlayed:league.getResults().length+playoffEngine.getResults().filter(r=>matches.some(m=>m.id===r.matchId)).length,phases:[{id:"league",name:"Liga — 42 rodadas",state:p.competitionComplete?"completed":p.matchesPlayed?"in-progress":"scheduled"},{id:"playoff",name:"Playoff de acesso — semifinal e final, ida e volta",state:finalWinner?"completed":semis.every(Boolean)?"final":"in-progress"}],promoted,playoffWinners:finalWinner?[finalWinner]:[],finalRanking:promoted?[...promoted,...p.finalRanking.filter(id=>!promoted.includes(id))]:p.finalRanking};}
+ return Object.freeze({getFixtures,getAvailableMatches:getFixtures,recordMatchResult:(id,input)=>league.getFixtures().some(m=>m.id===id)?league.recordMatchResult(id,input):playoff().some(m=>m.id===id)?playoffEngine.record(playoff().find(m=>m.id===id),input):{ok:false,reason:"match-not-available"},getResults:()=>[...league.getResults(),...playoffEngine.getResults()],getProgress,getStandings:league.getStandings,getGroups:()=>[{id:"geral",name:"Classificação geral",clubIds:teams.map(t=>t.id)}],getTopScorers:league.getTopScorers,getStatistics:()=>({totalMatches:getProgress().totalMatches,matchesPlayed:getProgress().matchesPlayed}),getRules:()=>({promotion:"Os dois primeiros sobem diretamente; 3º x 6º e 4º x 5º disputam semifinais em ida e volta; os vencedores decidem a terceira vaga em final de ida e volta.",relegation:"Os quatro últimos são rebaixados à Primera Federación."})});
 }
 export function createSpanishPrimeraFederacionSeasonEngine({seasonYear=2027,savedResults=[],groups=null}={}) {
  const source=groups??{group1:getClubsForCompetition(FED).slice(0,20),group2:getClubsForCompetition(FED).slice(20)};
