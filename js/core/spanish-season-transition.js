@@ -62,10 +62,10 @@ export function getSpanishCopaDelReyParticipants(state,seasonYear,{clubs}={}){
  const catalog=Array.isArray(clubs)?clubs:clubCatalog;
  const laligaIds=ids(prior.spainLaLiga??getClubsForCompetition(IDS.laliga));
  const segundaIds=ids(prior.spainSegunda??getClubsForCompetition(IDS.segunda));
- const laligaTeams=objects(laligaIds,catalog);
+ const laligaTeams=objects(laligaIds,catalog).map(t=>({...t,tier:"primera"}));
  const segundaRank=ids(segunda.finalRanking);
  const secondBase=segundaRank.length?segundaRank:segundaIds;
- const segundaTeams=objects(secondBase.filter(id=>id!=="sp2-celta-fortuna").slice(0,21),catalog);
+ const segundaTeams=objects(secondBase.filter(id=>id!=="sp2-celta-fortuna").slice(0,21),catalog).map(t=>({...t,tier:"segunda"}));
  const groupTables=fed.groups??[];
  const firstGroup=groupTables.find(g=>g.id==="grupo-1")?.standings??[];
  const secondGroup=groupTables.find(g=>g.id==="grupo-2")?.standings??[];
@@ -73,7 +73,7 @@ export function getSpanishCopaDelReyParticipants(state,seasonYear,{clubs}={}){
  const sixth=[firstGroup[5],secondGroup[5]].filter(Boolean).sort((a,b)=>b.points-a.points||b.goalDifference-a.goalDifference);
  if(sixth[0])firstFedIds.push(sixth[0].clubId);
  if(firstFedIds.length!==11){firstFedIds=spanishCopaDelRey2026_27.filter(t=>t.tier==="primera-federacion").map(t=>t.id);}
- const primeraFedTeams=objects(firstFedIds,catalog);
+ const primeraFedTeams=objects(firstFedIds,catalog).map(t=>({...t,tier:"primera-federacion"}));
  const occupied=new Set([...laligaTeams,...segundaTeams,...primeraFedTeams].map(t=>t.id));
  const lowerBase=spanishCopaDelRey2026_27.filter(t=>["segunda-federacion","tercera-federacion","copa-federacion","territorial"].includes(t.tier));
  const lowerSecond=lowerBase.filter(t=>t.tier==="segunda-federacion"&&!occupied.has(t.id));
