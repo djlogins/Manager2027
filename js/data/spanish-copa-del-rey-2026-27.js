@@ -69,4 +69,17 @@ export const spanishCopaDelRey2026_27=Object.freeze([
  item("cup-tavernes","UE Tavernes de la Valldigna","territorial"),item("cup-tedeon","CD Tedeón","territorial")
 ]);
 export const spanishCopaDelReyOnlyClubs2026_27=Object.freeze(spanishCopaDelRey2026_27.filter(club=>club.id.startsWith("cup-")));
+
+export const spanishCopaDelReyReserveClubs2026_27=Object.freeze([
+ item("cupreserve-bergantinos","Bergantiños FC","segunda-federacion"),
+ item("cupreserve-atletico-astorga","Atlético Astorga","segunda-federacion"),
+ item("cupreserve-compostela","SD Compostela","segunda-federacion"),
+ item("cupreserve-gernika","SD Gernika Club","segunda-federacion"),
+ item("cupreserve-basconia","CD Basconia","segunda-federacion"),
+ item("cupreserve-eibar-b","Eibar B","segunda-federacion"),
+ item("cupreserve-alaves-b","Deportivo Alavés B","segunda-federacion"),
+ item("cupreserve-rayo-cantabria","Rayo Cantabria","segunda-federacion"),
+ item("cupreserve-marino-luanco","Marino de Luanco","segunda-federacion")
+]);
+
 export function getSpanishCopaDelReyParticipants(){return spanishCopaDelRey2026_27.map(club=>({...club}));}
