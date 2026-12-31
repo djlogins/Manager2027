@@ -1,3 +1,8 @@
+## [0.158.55] — Conferência das primeiras posições oficiais
+
+- Amplia os testes de conferência das posições e pontuações iniciais dos rankings CBF e CONMEBOL com clubes do Brasil, Argentina e Equador.
+- Atualiza versão para 0.158.55 e cache offline para v323.
+
 ## [0.158.54] — Compatibilidade com saves anteriores
 
 - Mantém a pontuação CONMEBOL correta em saves antigos que armazenavam apenas o total, reconstruindo a parcela de desempenho sem perder pontos.
