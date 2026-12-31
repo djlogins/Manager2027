@@ -104,7 +104,7 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
       fixture(competitionId+"-"+seasonYear+"-post-r1",competitionId,seasonYear,40,"relegation-playout",fourthPlace.clubId,fifthPlace.clubId,dateForSeason(seasonYear,"-06-02")),
       fixture(competitionId+"-"+seasonYear+"-post-r2",competitionId,seasonYear,41,"relegation-playout",fifthPlace.clubId,fourthPlace.clubId,dateForSeason(seasonYear,"-06-06"))
     ];
-    const survivor = twoLegWinner(playOut[0],playOut[1],results,ranking,{extraTimeOnEqualLeaguePoints:true,leaguePoints,tiedWinner:fifthPlace.clubId});
+    const survivor = twoLegWinner(playOut[0],playOut[1],results,ranking);
     relegationPlayout = playOut.map(match=>matchResult(match,results));
     if (!survivor) { relegationPending = true; post.push(...playOut.filter(match=>!results.has(match.id))); }
     else relegated.push(survivor===fourthPlace.clubId?fifthPlace.clubId:fourthPlace.clubId);
