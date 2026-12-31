@@ -1,3 +1,8 @@
+## [0.158.41] — Ajuste do teste de migração dos rankings
+
+- Atualiza a verificação automatizada para a estrutura expandida da migração das bases CBF e CONMEBOL.
+- Atualiza versão para 0.158.41 e cache offline para v309.
+
 ## [0.158.40] — Migração dos rankings
 
 - Corrige a migração de carreiras antigas para garantir que as bases oficiais CBF e CONMEBOL sejam carregadas em conjunto, sem apagar registros anuais existentes.
