@@ -358,3 +358,38 @@ test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores
   assert.equal(getCareerCbfPoints(result.career.rankingsState, "cbf-live-b", 2027), 3200);
   assert.equal(result.career.rankingsState.cbfSeasonRecords.find(row => row.clubId === "cbf-live-a").provisional, true);
 });
+
+
+test("ranking CBF acompanha a fase provisória alcançada na Copa do Brasil", () => {
+  const career = {
+    id: "career-cbf-cup-provisional",
+    clubId: "club-a",
+    competitionId: "copa-do-brasil-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState(),
+    globalFootballState: {
+      version: 2, competitions: {}, seasons: {
+        "2027": { seasonYear: 2027, competitions: {
+          "copa-do-brasil-2027": {
+            competitionComplete: false,
+            progressSnapshot: {
+              competitionComplete: false,
+              phases: [
+                { id: "phase-1", matches: [{ home: "club-a", away: "club-b", homeGoals: 1, awayGoals: 0 }] },
+                { id: "phase-2", matches: [{ home: "club-a", away: "club-c", homeGoals: 0, awayGoals: 1 }] }
+              ]
+            }
+          }
+        } }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31", toDate: "2027-12-31", competitionIds: [],
+    getPlayers: neutralSquads, getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "club-a", 2027), 125);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "club-b", 2027), 50);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.find(row => row.clubId === "club-a").provisional, true);
+});
