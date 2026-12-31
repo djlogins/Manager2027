@@ -665,7 +665,8 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
       competitionId, seasonYear, teams: getClubsForCompetition(competitionId),
       startDate: europeanLeague.startDate,
       calendar: getCompetitionById(competitionId)?.gameCalendar ?? {},
-      savedResults, relegationPlaces: europeanLeague.relegationPlaces
+      savedResults, relegationPlaces: europeanLeague.relegationPlaces,
+      tiebreakers: getCompetitionRules(competitionId)?.tiebreakers ?? null
     });
     return Object.freeze({
       getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
