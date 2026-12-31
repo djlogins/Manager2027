@@ -657,6 +657,7 @@ export const clubs = Object.freeze([
 } : club));
 
 export function getClubsForCompetition(competitionId) {
+  if (competitionId === "spain-supercopa-2026-27") return spanishCopaDelRey2026_27.filter(entry => entry.supercopa).map(entry => ({ ...(getClubById(entry.id) ?? entry), competitionIds: [...new Set([...(getClubById(entry.id)?.competitionIds ?? []), competitionId])], supercopa: true }));
   if (competitionId === "spain-copa-del-rey-2026-27") return spanishCopaDelRey2026_27.map(entry => ({ ...(getClubById(entry.id) ?? entry), tier: entry.tier, ...(entry.supercopa ? { supercopa: true } : {}) }));
   if (competitionId === "libertadores-2027") {
     const ids = [
