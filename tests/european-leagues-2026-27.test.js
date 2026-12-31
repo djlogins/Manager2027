@@ -11,7 +11,7 @@ import { getCareerStartDate } from "../js/core/career-global-agenda.js";
 const expected = [
   ["england-premier-league-2026-27",20,380,"2026-08-21","2027-05-28","england"],
   ["spain-laliga-2026-27",20,380,"2026-08-14","2027-05-28","spain"],
-  ["germany-bundesliga-2026-27",18,306,"2026-08-21","2027-05-21","germany"],
+  ["germany-bundesliga-2026-27",18,306,"2026-08-28","2027-05-22","germany"],
   ["italy-serie-a-2026-27",20,380,"2026-08-23","2027-05-30","italy"]
 ];
 
