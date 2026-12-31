@@ -21,7 +21,8 @@ export function createMatchEngine(initialResults = []) {
     const hasExtraTimeAway = extraTimeAwayGoals !== undefined && extraTimeAwayGoals !== null && extraTimeAwayGoals !== "";
     if (hasExtraTimeHome !== hasExtraTimeAway) return { ok: false, reason: "incomplete-extra-time" };
     const hasExtraTime = hasExtraTimeHome && hasExtraTimeAway;
-    if (hasExtraTime && (match.allowExtraTime !== true || homeGoals !== awayGoals ||
+    if (hasExtraTime && (match.allowExtraTime !== true ||
+        (homeGoals !== awayGoals && match.allowExtraTimeOnAggregateTie !== true) ||
         !isNonNegativeInteger(Number(extraTimeHomeGoals)) || !isNonNegativeInteger(Number(extraTimeAwayGoals)))) {
       return { ok: false, reason: "invalid-extra-time" };
     }
