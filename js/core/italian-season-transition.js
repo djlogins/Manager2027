@@ -35,3 +35,19 @@ export function getItalianSeasonParticipants(globalFootballState, seasonYear, { 
   if(serieBTeams.length!==20||serieCTeams.length!==60) return null;
   return {seasonYear,status:"complete",serieB:serieBTeams,serieC:serieCTeams,transition:{fromSeason:previousYear,serieARelegated:aRelegated,serieBPromoted:bPromoted,serieBRelegated:bRelegated,serieCPromoted:cPromoted,serieCRelegated:[]}};
 }
+
+
+/** Define os participantes da Supercoppa seguinte a partir dos campeões da carreira. */
+export function getItalianSupercoppaParticipants(globalFootballState, seasonYear, { clubs } = {}) {
+  if (!Number.isInteger(seasonYear) || seasonYear < 2028 || seasonYear > 2100) return null;
+  const previousYear = seasonYear - 1;
+  const serieA = savedProgress(globalFootballState, previousYear, IDS.serieA);
+  const coppa = savedProgress(globalFootballState, previousYear, "italy-coppa-italia-2026-27");
+  if (serieA?.competitionComplete !== true || coppa?.competitionComplete !== true ||
+      typeof serieA.champion !== "string" || typeof coppa.champion !== "string") return null;
+  const ids = unique([serieA.champion, coppa.champion === serieA.champion ? coppa.runnerUp : coppa.champion]);
+  if (ids.length !== 2) return null;
+  const catalog = Array.isArray(clubs) ? clubs : clubCatalog;
+  const teams = teamObjects(ids, catalog);
+  return teams.length === 2 ? teams : null;
+}
