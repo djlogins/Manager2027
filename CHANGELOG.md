@@ -1,3 +1,8 @@
+## [0.158.51] — Transparência da base dos rankings
+
+- Informa na tela que as listas mostram apenas clubes com correspondência segura no catálogo e que a pontuação CONMEBOL acompanha os jogos e fases registrados.
+- Atualiza versão para 0.158.51 e cache offline para v319.
+
 ## [0.158.50] — Teste de atualização da Copa do Brasil
 
 - Adiciona teste para garantir que os pontos CBF acompanhem a fase alcançada na Copa do Brasil antes do encerramento do torneio.
