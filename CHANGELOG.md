@@ -1,3 +1,9 @@
+## [0.158.36] — Etapa 75: integração inicial do ranking CBF às temporadas
+- Conecta as classificações finais concluídas das Séries A, B, C e D à pontuação anual do ranking CBF em cada carreira.
+- Preserva registros de outras competições no mesmo ano e evita compartilhar alterações entre saves.
+- Mantém a base oficial completa de 2027, o cálculo de Copa do Brasil/CONMEBOL e a tela de consulta como trabalhos pendentes.
+- Atualiza versão, testes e cache offline.
+
 ## [0.158.35] — Etapa 75: estado de rankings por carreira
 - Inicializa um estado próprio de rankings em cada nova carreira, sem compartilhar alterações entre saves.
 - Migra carreiras existentes com uma estrutura vazia e compatível, preservando qualquer base oficial 2027 já anexada.
