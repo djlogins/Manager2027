@@ -291,3 +291,11 @@ export const CBF_RANKING_2027_OFFICIAL = Object.freeze([
   ["villa-nova",208,150],["cruzeiro-al",214,102],["nova-mutum",217,100],["dourados-ms",217,100],
   ["paranoa-df",223,76],
 ].map(([clubId, position, points]) => Object.freeze({ clubId, position, points })));
+
+
+// Posições oficiais consolidadas para a ordenação dos potes continentais.
+// A fotografia numérica atualizada prevalece sobre o mapa parcial legado.
+export const CONMEBOL_RANKING_2027_COMPLETE = Object.freeze({
+  ...CONMEBOL_RANKING_2027,
+  ...Object.fromEntries(CONMEBOL_RANKING_2027_OFFICIAL.map(row => [row.clubId, row.position]))
+});
