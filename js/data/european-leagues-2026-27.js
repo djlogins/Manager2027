@@ -1,5 +1,27 @@
 // Participantes oficiais das quatro ligas europeias na temporada 2026/27.
 // As listas são separadas por competição para permitir atualização anual sem alterar IDs de clubes.
+const officialEnglishCrests = Object.freeze({
+  "afc-bournemouth":"https://resources.premierleague.com/premierleague25/badges-alt/91.svg",
+  "arsenal-england":"https://resources.premierleague.com/premierleague25/badges-alt/3.svg",
+  "aston-villa":"https://resources.premierleague.com/premierleague25/badges-alt/7.svg",
+  "brentford":"https://resources.premierleague.com/premierleague25/badges-alt/94.svg",
+  "brighton":"https://resources.premierleague.com/premierleague25/badges-alt/36.svg",
+  "chelsea":"https://resources.premierleague.com/premierleague25/badges-alt/8.svg",
+  "coventry-city":"https://resources.premierleague.com/premierleague25/badges-alt/9.svg",
+  "crystal-palace":"https://resources.premierleague.com/premierleague25/badges-alt/31.svg",
+  "everton-england":"https://resources.premierleague.com/premierleague25/badges-alt/11.svg",
+  "fulham":"https://resources.premierleague.com/premierleague25/badges-alt/54.svg",
+  "hull-city":"https://resources.premierleague.com/premierleague25/badges-alt/88.svg",
+  "ipswich-town":"https://resources.premierleague.com/premierleague25/badges-alt/40.svg",
+  "leeds-united":"https://resources.premierleague.com/premierleague25/badges-alt/2.svg",
+  "liverpool":"https://resources.premierleague.com/premierleague25/badges-alt/14.svg",
+  "manchester-city":"https://resources.premierleague.com/premierleague25/badges-alt/43.svg",
+  "manchester-united":"https://resources.premierleague.com/premierleague25/badges-alt/1.svg",
+  "newcastle-united":"https://resources.premierleague.com/premierleague25/badges-alt/4.svg",
+  "nottingham-forest":"https://resources.premierleague.com/premierleague25/badges-alt/17.svg",
+  "sunderland":"https://resources.premierleague.com/premierleague25/badges-alt/56.svg",
+  "tottenham-hotspur":"https://resources.premierleague.com/premierleague25/badges-alt/6.svg"
+});
 const officialSpanishCrests = Object.freeze({
   "athletic-club":"https://assets.laliga.com/assets/2019/06/07/xsmall/athletic.png",
   "atletico-madrid":"https://assets.laliga.com/assets/2024/06/17/xsmall/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
@@ -25,7 +47,8 @@ const officialSpanishCrests = Object.freeze({
 const club = (id, name, country, competitionId) => Object.freeze({
   id, name, country, countryId: country === "Inglaterra" ? "england" : country === "Espanha" ? "spain" : country === "Alemanha" ? "germany" : "italy",
   competitionIds: Object.freeze([competitionId]),
-  ...(country === "Espanha" && officialSpanishCrests[id] ? { crestSource: officialSpanishCrests[id] } : {})
+  ...(country === "Espanha" && officialSpanishCrests[id] ? { crestSource: officialSpanishCrests[id] } : {}),
+  ...(country === "Inglaterra" && officialEnglishCrests[id] ? { crestSource: officialEnglishCrests[id] } : {})
 });
 
 export const europeanLeagueClubs2026_27 = Object.freeze([
