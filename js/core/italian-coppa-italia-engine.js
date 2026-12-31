@@ -48,7 +48,7 @@ function resolveTwo(matches, results) {
   if(matches.length!==2) return null;
   const first=results.get(matches[0].id), second=results.get(matches[1].id);
   if(!first||!second) return null;
-  const home=first.homeGoals+second.awayGoals+Number(second.extraTimeHomeGoals??0), away=first.awayGoals+second.homeGoals+Number(second.extraTimeAwayGoals??0);
+  const home=first.homeGoals+second.awayGoals+Number(second.extraTimeAwayGoals??0), away=first.awayGoals+second.homeGoals+Number(second.extraTimeHomeGoals??0);
   if(home!==away) return home>away?matches[0].home:matches[0].away;
   if(Number.isInteger(second.homePenalties)&&Number.isInteger(second.awayPenalties)&&second.homePenalties!==second.awayPenalties)
     return second.homePenalties>second.awayPenalties?matches[1].home:matches[1].away;
