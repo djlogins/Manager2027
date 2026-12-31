@@ -572,7 +572,7 @@ export function simulateGlobalFootball(career, {
     if (cupSnapshot?.competitionComplete === true && Array.isArray(cupProgress?.phases)) {
       const highestPhaseByClub = new Map();
       for (const phase of cupProgress.phases) {
-        const phaseNumber = Number(String(phase.id ?? "").match(/phase-(\\d+)/)?.[1]);
+        const phaseNumber = Number(String(phase.id ?? "").match(/phase-(\d+)/)?.[1]);
         if (!Number.isInteger(phaseNumber)) continue;
         for (const match of phase.matches ?? []) {
           for (const clubId of [match.home, match.away]) {
