@@ -4,6 +4,7 @@ import { getClubById, getClubsForCompetition } from "../data/clubs.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
+import { getItalianSeasonParticipants } from "./italian-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { allocateConmebolSeason, collectConmebolNationalPlaces } from "./conmebol-qualification.js";
@@ -252,7 +253,9 @@ export function simulateGlobalFootball(career, {
     const base = participantsByYear.has(year)
       ? participantsByYear.get(year)
       : getBrazilianSeasonParticipants(previousState, year);
-    if (base) participantsByYear.set(year, base);
+    const italian = getItalianSeasonParticipants(previousState, year);
+    const combinedBase = { ...(base ?? {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}) };
+    if (Object.keys(combinedBase).length) participantsByYear.set(year, combinedBase);
     const supercopa = getSupercopaParticipants(previousState, year);
     const recopa = getRecopaParticipants(previousState, year);
     const chile4Playoff = getChilePlayoffParticipantsForYear(previousState, year);
@@ -266,7 +269,7 @@ export function simulateGlobalFootball(career, {
       missing: conmebolAllocation.missing ?? []
     } : null;
     const participants = {
-      ...(base ?? {}), ...(supercopa ? { supercopa } : {}),
+      ...combinedBase, ...(supercopa ? { supercopa } : {}),
       ...(recopa ? { recopa } : {}),
       ...(chile4Playoff ? { chile4Playoff } : {}),
       ...(conmebol ? { conmebol } : {})
