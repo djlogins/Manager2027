@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## [0.158.74] — Etapa 78: Coppa Italia e Supercoppa Italiana
+- Integra a Coppa Italia 2026/27 com 44 participantes: 20 da Serie A, 20 da Serie B e quatro convidados da Serie C.
+- Implementa sete fases, com jogos únicos até as quartas, semifinais em ida e volta e final única.
+- Inclui a Supercoppa Italiana 2026/27 entre Inter e Lazio, com prorrogação e pênaltis.
+- Acrescenta testes automatizados e atualiza cache offline.
+
 ## [0.158.73] — Etapa 78: Supercoppa Italiana 2026/27
 - Cadastra a edição oficial em partida única entre Inter e Lazio, em 22/12/2026, no Stadio Giuseppe Meazza.
 - Implementa prorrogação após empate em 90 minutos e pênaltis se persistir a igualdade.
