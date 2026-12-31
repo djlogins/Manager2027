@@ -690,7 +690,7 @@ export const competitions = Object.freeze([
     gameCalendar:{roundIntervals:Array.from({length:37},(_,index)=>[3,12,19,26].includes(index)?3:7),minRestDays:3},
     format:{firstPhase:"60 clubes em três grupos regionais de 20 (Girone A, B e C); cada grupo disputa turno e returno, 38 rodadas e 380 partidas.",promotion:"Os campeões dos três grupos sobem diretamente à Serie B. A quarta vaga é decidida pelo playoff nacional da Serie C, com restrição às equipes Sub-23: Juventus Next Gen, Atalanta U23 e Inter U23 não podem ser promovidas.",relegation:"A última colocada de cada grupo cai diretamente; 16º x 19º e 17º x 18º disputam play-outs em ida e volta. Se a diferença superar oito pontos, o confronto não ocorre e a pior colocada cai diretamente."},
     rulesStatus:"official-2026-27-organic-and-three-groups-confirmed; direct-promotion-and-national-playoff-format-confirmed; relegation-playout-rules-confirmed-from-2025-2028-lega-pro-guidelines; generated-fixtures-not-official-fixture-list",
-    calendarPolicy:"Carreira começa em 01/07/2026. A Serie C 2026/27 começou em 21/08/2026 e a fase regular termina em 25/04/2027; calendário interno gerado sem se apresentar como tabela oficial.",
+    calendarPolicy:"Carreira começa em 01/07/2026. A Serie C 2026/27 começou em 23/08/2026 e a fase regular termina em 25/04/2027; calendário interno gerado sem se apresentar como tabela oficial.",
     officialSource:"Lega Pro — organico e calendário 2026/27; Linee Guida 2025-2028; regulamento dos play-offs 2026/27."
   },
 ]); 
