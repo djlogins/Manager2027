@@ -122,11 +122,11 @@ function buildSerieCPlayouts({ competitionId, seasonYear, groupEngines, results 
       continue;
     }
     relegated.push(rows[19].clubId);
+    const groupRelegated = [rows[19].clubId];
     const pairs = [[rows[15],rows[18]],[rows[16],rows[17]]];
     const pairSummaries = [];
     for (let index=0;index<pairs.length;index++) {
       const [higher,lower]=pairs[index];
-      const groupRelegated = [rows[19].clubId];
       if (higher.points-lower.points>8) {
         relegated.push(lower.clubId);
         groupRelegated.push(lower.clubId);
@@ -163,7 +163,7 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
   const postResults = new Map(savedResults.filter(result=>result?.matchId?.includes("-post-")).map(result=>[result.matchId,result]));
   const regularFixtures=league.getFixtures();
   const currentPost=()=>league.getProgress().competitionComplete ? buildSerieBPostSeason({competitionId,seasonYear,standings:league.getStandings(),results:postResults}) : {fixtures:[],promoted:null,relegated:null,promotionPending:true,relegationPending:true};
-  const getFixtures=()=>[...regularFixtures,...currentPost().fixtures.map(match=>matchResult(match,postResults))];
+  const getFixtures=()=>[...regularFixtures,...[...postResults.values()].filter(result=>result.home&&result.away).map(result=>({...result,status:"played"})),...currentPost().fixtures.map(match=>matchResult(match,postResults))];
   const getAvailableMatches=()=>getFixtures().filter(match=>match.status!=="played");
   const recordMatchResult=(matchId,input)=>{
     if(regularFixtures.some(match=>match.id===matchId)) return league.recordMatchResult(matchId,input);
@@ -180,7 +180,7 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
     }
     if(!Number.isInteger(input?.homeGoals)||input.homeGoals<0||!Number.isInteger(input?.awayGoals)||input.awayGoals<0) return {ok:false,reason:"invalid-score"};
     if(match.extraTimeAllowed&&input.homeGoals===input.awayGoals&&!Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
-    postResults.set(matchId,{matchId,homeGoals:input.homeGoals,awayGoals:input.awayGoals,...(Number.isInteger(input.extraTimeHomeGoals)?{extraTimeHomeGoals:input.extraTimeHomeGoals,extraTimeAwayGoals:input.extraTimeAwayGoals??0}:{}),...(Number.isInteger(input.homePenalties)?{homePenalties:input.homePenalties,awayPenalties:input.awayPenalties??0}:{})});
+    postResults.set(matchId,{...match,matchId,homeGoals:input.homeGoals,awayGoals:input.awayGoals,...(Number.isInteger(input.extraTimeHomeGoals)?{extraTimeHomeGoals:input.extraTimeHomeGoals,extraTimeAwayGoals:input.extraTimeAwayGoals??0}:{}),...(Number.isInteger(input.homePenalties)?{homePenalties:input.homePenalties,awayPenalties:input.awayPenalties??0}:{})});
     return {ok:true,result:postResults.get(matchId),results:getResults()};
   };
   const getResults=()=>[...league.getResults(),...postResults.values()];
@@ -222,7 +222,7 @@ export function createItalianSerieCSeasonEngine({ seasonYear = 2027, savedResult
   const getStandings=groupId=>groupId?groupEngines.find(group=>group.groupId===groupId)?.league.getStandings()??[]:groupEngines.flatMap(group=>group.league.getStandings().map(row=>({...row,groupId:group.groupId,groupName:"Girone "+group.groupId})));
   const getRegularFixtures=()=>groupEngines.flatMap(group=>group.league.getFixtures().map(match=>({...match,competitionId,groupId:group.groupId,groupName:"Girone "+group.groupId})));
   const getPost=()=>groupEngines.every(group=>group.league.getProgress().competitionComplete)?buildSerieCPlayouts({competitionId,seasonYear,groupEngines,results:postResults}):{fixtures:[],relegated:[],pending:true,groups:{}};
-  const getFixtures=()=>[...getRegularFixtures(),...getPost().fixtures.map(match=>matchResult(match,postResults))];
+  const getFixtures=()=>[...getRegularFixtures(),...[...postResults.values()].filter(result=>result.home&&result.away).map(result=>({...result,status:"played"})),...getPost().fixtures.map(match=>matchResult(match,postResults))];
   const getResults=()=>groupEngines.flatMap(group=>group.league.getResults()).concat([...postResults.values()]);
   const recordMatchResult=(matchId,input)=>{
     const owner=groupEngines.find(group=>group.league.getFixtures().some(match=>match.id===matchId));
@@ -230,7 +230,7 @@ export function createItalianSerieCSeasonEngine({ seasonYear = 2027, savedResult
     const match=getPost().fixtures.find(item=>item.id===matchId);
     if(!match) return {ok:false,reason:"match-not-found"};
     if(!Number.isInteger(input?.homeGoals)||input.homeGoals<0||!Number.isInteger(input?.awayGoals)||input.awayGoals<0) return {ok:false,reason:"invalid-score"};
-    postResults.set(matchId,{matchId,homeGoals:input.homeGoals,awayGoals:input.awayGoals});
+    postResults.set(matchId,{...match,matchId,homeGoals:input.homeGoals,awayGoals:input.awayGoals});
     return {ok:true,result:postResults.get(matchId),results:getResults()};
   };
   const getProgress=()=>{
@@ -240,7 +240,7 @@ export function createItalianSerieCSeasonEngine({ seasonYear = 2027, savedResult
     const post=getPost();
     const relegationComplete=regularComplete&&!post.pending;
     return {
-      competitionId,seasonYear,totalMatches:getRegularFixtures().length+getPost().fixtures.length,
+      competitionId,seasonYear,totalMatches:getRegularFixtures().length+postResults.size+getPost().fixtures.length,
       matchesPlayed:getResults().length,competitionComplete:false,regularSeasonComplete:regularComplete,
       champion:null,promoted:directPromoted,directPromoted,
       promotionPlayoffPending:true,promotionPlayoffQualifiers:null,
