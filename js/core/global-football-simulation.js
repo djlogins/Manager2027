@@ -260,7 +260,7 @@ export function simulateGlobalFootball(career, {
     const italian = getItalianSeasonParticipants(previousState, year);
     const spanish = getSpanishSeasonParticipants(previousState, year);
     const spanishSupercopa = getSpanishSupercopaParticipants(previousState, year);
-    const combinedBase = { ...(base ?? {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
+    const combinedBase = { ...(base ?? {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
     if (Object.keys(combinedBase).length) participantsByYear.set(year, combinedBase);
     const supercopa = getSupercopaParticipants(previousState, year);
     const italianSupercoppa = getItalianSupercoppaParticipants(previousState, year);
