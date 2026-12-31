@@ -17,7 +17,7 @@ export function createSpanishCopaDelReySeasonEngine({seasonYear=2027,savedResult
  const byId=new Map(teams.map(t=>[t.id,t])),engine=createMatchEngine(savedResults.filter(r=>String(r.matchId).startsWith(ID+"-"+seasonYear+"-")));
  const base=String(seasonYear-1),date={pre1:base+"-09-16",pre2:base+"-09-23",r1:base+"-10-28",r2:base+"-12-02",r32:base+"-12-16",r16:String(seasonYear)+"-01-06",qf:String(seasonYear)+"-01-13",sf1:String(seasonYear)+"-02-10",sf2:String(seasonYear)+"-03-03",final:String(seasonYear)+"-04-24"};
  const resultMap=()=>new Map(engine.getResults().map(r=>[r.matchId,r]));
- const match=(phase,tie,leg,home,away,matchDate,extra={})=>({id:ID+"-"+seasonYear+"-"+phase+"-"+tie+(leg?"-l"+leg:""),competitionId:ID,seasonYear,phase,tieId:tie,...(leg?{leg}:{}),round:({preliminary:1,first-round:2,second-round:3,round-of-32:4,round-of-16:5,quarter-final:6,semi-final:7,final:8})[phase],home:home.id??home,away:away.id??away,date:matchDate,status:"scheduled",allowExtraTime:true,allowExtraTimeOnAggregateTie:leg===2,allowPenalties:true,dateSource:"official-competition-window",...extra});
+ const match=(phase,tie,leg,home,away,matchDate,extra={})=>({id:ID+"-"+seasonYear+"-"+phase+"-"+tie+(leg?"-l"+leg:""),competitionId:ID,seasonYear,phase,tieId:tie,...(leg?{leg}:{}),round:({preliminary:1,"first-round":2,"second-round":3,"round-of-32":4,"round-of-16":5,"quarter-final":6,"semi-final":7,final:8})[phase],home:home.id??home,away:away.id??away,date:matchDate,status:"scheduled",allowExtraTime:!leg||leg===2,allowExtraTimeOnAggregateTie:leg===2,allowPenalties:true,dateSource:"official-competition-window",...extra});
  const team=id=>byId.get(id)??{id,name:id,tier:"segunda"};
  function build(){
   const results=resultMap(),phases=[];
