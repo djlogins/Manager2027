@@ -5,6 +5,7 @@ import { createItalianSupercoppaSeasonEngine } from "./italian-supercoppa-engine
 import { createItalianCoppaItaliaSeasonEngine } from "./italian-coppa-italia-engine.js";
 import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonEngine } from "./spanish-leagues-engine.js";
 import { createSpanishSupercopaSeasonEngine } from "./spanish-supercopa-engine.js";
+import { createSpanishCopaDelReySeasonEngine } from "./spanish-copa-del-rey-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -678,6 +679,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "spain-segunda-2026-27") return createSpanishSegundaSeasonEngine({ seasonYear, savedResults, teams: participants?.spainSegunda ?? getClubsForCompetition(competitionId) });
   if (competitionId === "spain-primera-federacion-2026-27") return createSpanishPrimeraFederacionSeasonEngine({ seasonYear, savedResults, groups: participants?.spainPrimeraFederacion ?? null });
   if (competitionId === "spain-supercopa-2026-27") return createSpanishSupercopaSeasonEngine({ seasonYear, savedResults, participants: participants?.spainSupercopa ?? null });
+  if (competitionId === "spain-copa-del-rey-2026-27") return createSpanishCopaDelReySeasonEngine({ seasonYear, savedResults, participants: participants?.spainCopaDelRey ?? null });
   if (competitionId === "italy-supercoppa-2026-27") return createItalianSupercoppaSeasonEngine({ seasonYear, savedResults, participants: participants?.italySupercoppa });
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {
