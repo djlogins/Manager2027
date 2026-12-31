@@ -1,3 +1,10 @@
+## [0.158.31] — Etapa 74: Recopa Sul-Americana 2027
+- Cadastra a Recopa 2027 entre Boca Juniors e Palmeiras, campeões continentais de 2026, com ida em Buenos Aires em 18/02 e volta em São Paulo em 25/02.
+- Implementa dois jogos, saldo agregado sem gol qualificado, prorrogação de 30 minutos e pênaltis quando persistir o empate.
+- Integra os campeões da Libertadores e da Sul-Americana como participantes automáticos das edições futuras, somente após a conclusão das duas competições.
+- Integra a Recopa ao motor de temporadas, calendário e simulação global.
+- Atualiza versão, testes e cache offline.
+
 ## [0.158.30] — Etapa 73: CONMEBOL 2027 integrada
 - Implementa motores completos da Libertadores e da Sul-Americana 2027, com fases preliminares, grupos, playoffs, oitavas, quartas, semifinais e finais.
 - Aplica os cruzamentos C1-C8 da Fase 3, o campeão vigente no Grupo A da Libertadores, restrições de associação nos sorteios e critérios de desempate oficiais.
