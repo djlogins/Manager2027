@@ -438,7 +438,7 @@ export const competitionRules = Object.freeze({
     singleMatch:["preliminary","round32","round16","roundOf16","quarter","final"],
     semifinal:{legs:2,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},
     final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
-    notes:["Empates nos jogos únicos até as quartas são decididos diretamente nos pênaltis.","A Coppa Italia Serie C não faz parte do Manager2027."]
+    notes:["Empates nos jogos únicos até as quartas são decididos diretamente nos pênaltis.","Os mandos seguem as posições oficiais de entrada no tabellone; nas semifinais, a equipe com menor número de entrada decide em casa.","A Coppa Italia Serie C não faz parte do Manager2027."]
   },
   "italy-supercoppa-2026-27": {
     source:"Lega Serie A — EA SPORTS FC Supercup 2026/27; Comunicato Ufficiale n. 43",
