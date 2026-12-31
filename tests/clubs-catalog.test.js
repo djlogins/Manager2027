@@ -293,7 +293,7 @@ test("clubes das ligas espanholas têm escudos reais vinculados", () => {
   const unique = [...new Map(leagueClubs.map(club => [club.id, club])).values()];
   assert.equal(unique.length, 82);
   for (const club of unique) {
-    assert.match(club.crestSource ?? "", /^https:\\/\\//, "Escudo ausente: " + club.id);
+    assert.ok((club.crestSource ?? "").startsWith("https://"), "Escudo ausente: " + club.id);
   }
 });
 
