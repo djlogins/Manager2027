@@ -255,12 +255,12 @@ test("classificação final das Séries A-D atualiza o ranking CBF dentro do sav
 
 test("ranking CBF soma os pontos oficiais da Copa do Brasil conforme a última fase alcançada", () => {
   const phases = [
-    { id: "phase-1", matches: [{ home: "clube-a", away: "clube-b" }] },
-    { id: "phase-2", matches: [{ home: "clube-b", away: "clube-c" }] },
-    { id: "phase-5", matches: [{ home: "clube-d", away: "clube-e" }] },
-    { id: "phase-6", matches: [{ home: "clube-d", away: "clube-f" }] },
-    { id: "phase-7", matches: [{ home: "clube-d", away: "clube-g" }] },
-    { id: "phase-8", matches: [{ home: "clube-d", away: "clube-h" }] },
+    { id: "phase-1", matches: [{ home: "clube-a", away: "clube-b", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-2", matches: [{ home: "clube-b", away: "clube-c", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-5", matches: [{ home: "clube-d", away: "clube-e", homeGoals: 1, awayGoals: 0, homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-6", matches: [{ home: "clube-d", away: "clube-f", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-7", matches: [{ home: "clube-d", away: "clube-g", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-8", matches: [{ home: "clube-d", away: "clube-h", homeGoals: 1, awayGoals: 0 }] },
     { id: "phase-9", matches: [{ home: "clube-d", away: "clube-e" }] }
   ];
   const career = {
