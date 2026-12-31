@@ -663,7 +663,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (europeanLeague) {
     const league = createNationalLeagueEngine({
       competitionId, seasonYear, teams: getClubsForCompetition(competitionId),
-      startDate: europeanLeague.startDate,
+      startDate: shiftDateYear(europeanLeague.startDate, seasonYear - 1),
       calendar: getCompetitionById(competitionId)?.gameCalendar ?? {},
       savedResults, relegationPlaces: europeanLeague.relegationPlaces,
       tiebreakers: getCompetitionRules(competitionId)?.tiebreakers ?? null
