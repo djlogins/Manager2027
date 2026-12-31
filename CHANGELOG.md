@@ -1,3 +1,9 @@
+## [0.158.59] — Escudos oficiais da Serie A italiana
+
+- Vincula os 20 escudos oficiais da Lega Serie A aos clubes italianos 2026/27.
+- Mantém escudos oficiais já integrados da Premier League e da LALIGA.
+- Atualiza versão do app para 0.158.59 e cache offline para v327.
+
 ## [0.158.58] — Escudos oficiais das ligas inglesa e espanhola
 
 - Vincula os 20 escudos oficiais da Premier League e os 20 escudos oficiais da LALIGA para 2026/27.
