@@ -251,3 +251,59 @@ test("classificação final das Séries A-D atualiza o ranking CBF dentro do sav
   assert.equal(getCareerCbfPoints(result.career.rankingsState, "flamengo", 2027), 19832);
   assert.equal(career.rankingsState.cbfSeasonRecords.length, 0);
 });
+
+
+test("ranking CBF soma os pontos oficiais da Copa do Brasil conforme a última fase alcançada", () => {
+  const phases = [
+    { id: "phase-1", matches: [{ home: "clube-a", away: "clube-b" }] },
+    { id: "phase-2", matches: [{ home: "clube-b", away: "clube-c" }] },
+    { id: "phase-5", matches: [{ home: "clube-d", away: "clube-e" }] },
+    { id: "phase-6", matches: [{ home: "clube-d", away: "clube-f" }] },
+    { id: "phase-7", matches: [{ home: "clube-d", away: "clube-g" }] },
+    { id: "phase-8", matches: [{ home: "clube-d", away: "clube-h" }] },
+    { id: "phase-9", matches: [{ home: "clube-d", away: "clube-e" }] }
+  ];
+  const career = {
+    id: "career-ranking-cbf-cup",
+    clubId: "clube-d",
+    competitionId: "copa-do-brasil-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState(),
+    globalFootballState: {
+      version: 2,
+      competitions: {},
+      seasons: {
+        "2027": {
+          seasonYear: 2027,
+          competitions: {
+            "copa-do-brasil-2027": {
+              competitionId: "copa-do-brasil-2027",
+              seasonYear: 2027,
+              competitionComplete: true,
+              finalRanking: ["clube-d", "clube-e"],
+              progressSnapshot: { champion: "clube-d", runnerUp: "clube-e", phases }
+            }
+          }
+        }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31",
+    toDate: "2027-12-31",
+    competitionIds: [],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  const rows = result.career.rankingsState.cbfSeasonRecords;
+  assert.equal(rows.find(row => row.clubId === "clube-a").points, 10);
+  assert.equal(rows.find(row => row.clubId === "clube-b").points, 25);
+  assert.equal(rows.find(row => row.clubId === "clube-c").points, 25);
+  assert.equal(rows.find(row => row.clubId === "clube-f").points, 300);
+  assert.equal(rows.find(row => row.clubId === "clube-g").points, 400);
+  assert.equal(rows.find(row => row.clubId === "clube-h").points, 450);
+  assert.equal(rows.find(row => row.clubId === "clube-e").points, 480);
+  assert.equal(rows.find(row => row.clubId === "clube-d").points, 600);
+  assert.equal(career.rankingsState.cbfSeasonRecords.length, 0);
+});
