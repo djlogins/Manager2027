@@ -41,7 +41,7 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v334`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v335`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
@@ -67,6 +67,7 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/core/sul-mato-grossense-engine.js",
     "./js/core/tocantinense-engine.js",
     "./js/core/italian-leagues-engine.js",
+    "./js/core/italian-season-transition.js",
     "./js/data/italian-leagues-2026-27.js",
     "./js/data/rosters/index.js",
     "./js/modules/career/finance-view.js",
