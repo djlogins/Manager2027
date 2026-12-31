@@ -5,7 +5,7 @@ import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getItalianSeasonParticipants, getItalianSupercoppaParticipants } from "./italian-season-transition.js";
-import { getSpanishSeasonParticipants, getSpanishSupercopaParticipants } from "./spanish-season-transition.js";
+import { getSpanishSeasonParticipants, getSpanishSupercopaParticipants, getSpanishCopaDelReyParticipants } from "./spanish-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { allocateConmebolSeason, collectConmebolNationalPlaces } from "./conmebol-qualification.js";
@@ -260,6 +260,7 @@ export function simulateGlobalFootball(career, {
     const italian = getItalianSeasonParticipants(previousState, year);
     const spanish = getSpanishSeasonParticipants(previousState, year);
     const spanishSupercopa = getSpanishSupercopaParticipants(previousState, year);
+    const spanishCopa = getSpanishCopaDelReyParticipants(previousState, year);
     const combinedBase = { ...(base ?? {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
     if (Object.keys(combinedBase).length) participantsByYear.set(year, combinedBase);
     const supercopa = getSupercopaParticipants(previousState, year);
@@ -279,6 +280,7 @@ export function simulateGlobalFootball(career, {
       ...combinedBase, ...(supercopa ? { supercopa } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}),
       ...(recopa ? { recopa } : {}),
       ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}),
+      ...(spanishCopa ? { spainCopaDelRey: spanishCopa } : {}),
       ...(chile4Playoff ? { chile4Playoff } : {}),
       ...(conmebol ? { conmebol } : {})
     };
