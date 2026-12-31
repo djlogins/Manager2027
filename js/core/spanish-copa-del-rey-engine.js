@@ -36,7 +36,7 @@ export function createSpanishCopaDelReySeasonEngine({seasonYear=2027,savedResult
   phases.push({id:"second-round",name:"Segunda eliminatória — 28 jogos",matches:second,state:secondWinners.every(Boolean)?"completed":second.some(m=>results.has(m.id))?"in-progress":"scheduled"});
   if(!secondWinners.every(Boolean))return {phases,complete:false};
   const seededSecond=sorted(secondWinners.map(team)),low=seededSecond.slice(0,4),rest=seededSecond.slice(4);
-  const round32Pairs=[...superTeams.map((club,i)=>[club,low[i]]),...pairOpposites(rest)];
+  const round32Pairs=[...superTeams.map((club,i)=>[low[i],club]),...pairOpposites(rest)];
   const round32=round32Pairs.map(([a,b],i)=>match("round-of-32","r32-"+i,null,a,b,date.r32));
   const r32Winners=round32.map(m=>resolveSingle(m,results));
   phases.push({id:"round-of-32",name:"Dezesseis-avos de final — 32 clubes",matches:round32,state:r32Winners.every(Boolean)?"completed":round32.some(m=>results.has(m.id))?"in-progress":"scheduled"});
