@@ -72,6 +72,7 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/core/spanish-season-transition.js",
     "./js/core/spanish-supercopa-engine.js",
     "./js/data/spanish-leagues-2026-27.js",
+    "./js/data/spanish-copa-del-rey-2026-27.js",
     "./js/data/italian-leagues-2026-27.js",
     "./js/data/rosters/index.js",
     "./js/modules/career/finance-view.js",
