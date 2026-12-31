@@ -173,3 +173,54 @@ export const CONMEBOL_RANKING_2027_OFFICIAL = Object.freeze([
 ].map(([clubId, position, historic, performance, total]) => Object.freeze({
   clubId, position, historic, performance, total
 })));
+
+
+// Ranking Nacional de Clubes CBF 2027: fotografia masculina oficial.
+// Inclui apenas clubes do catálogo atual com identificação inequívoca.
+export const CBF_RANKING_2027_OFFICIAL = Object.freeze([
+  ["flamengo",1,15832],["palmeiras",2,15480],["corinthians",3,14206],["atletico-mg",4,13690],
+  ["vasco",5,12950],["fluminense",6,12894],["cruzeiro",7,12795],["bahia",8,12516],
+  ["athletico-pr",9,12468],["sao-paulo",10,12442],["botafogo-rj",11,12264],["gremio",12,11765],
+  ["internacional",13,10957],["santos",14,10272],["red-bull-bragantino",15,10248],["fortaleza",16,9424],
+  ["vitoria",17,9390],["juventude",18,8798],["mirassol",19,7854],["coritiba",20,7611],
+  ["atletico-go",21,6996],["ceara",22,6784],["goias",23,6508],["crb",24,6489],
+  ["chapecoense",25,6347],["remo",26,6191],["sport",27,6057],["america-mg",28,5853],
+  ["cuiaba",29,5651],["novorizontino",30,5609],["criciuma",31,5542],["operario-pr",32,5371],
+  ["vila-nova",33,5128],["paysandu",34,4472],["avai",35,4226],["athletic",36,4194],
+  ["botafogo-sp",37,4059],["ponte-preta",38,4009],["londrina",39,3431],["amazonas",40,3387],
+  ["volta-redonda",41,3270],["nautico",42,3267],["sao-bernardo",43,3266],["brusque",44,3238],
+  ["maringa",45,3083],["csa",47,2876],["ituano",48,2785],["guarani",49,2767],
+  ["ypiranga-rs",50,2686],["tombense",51,2568],["botafogo-pb",52,2551],["figueirense",53,2408],
+  ["ferroviaria",54,2398],["abc",55,2375],["retro",56,2355],["caxias",57,2190],
+  ["barra-sc",58,2123],["sampaio-correa-ma",59,2033],["floresta",60,1904],["nova-iguacu",61,1879],
+  ["anapolis",62,1850],["aguia-maraba",63,1829],["america-rn",64,1789],["aparecidense",65,1694],
+  ["jacuipense",66,1692],["maranhao",67,1628],["manaus",68,1545],["ferroviario-ce",69,1529],
+  ["sousa",70,1476],["sao-jose-rs",71,1472],["santa-cruz",72,1455],["inter-de-limeira",73,1451],
+  ["asa",75,1374],["altos",76,1358],["porto-velho",77,1329],["portuguesa-rj",78,1237],
+  ["tocantinopolis",79,1231],["tuna-luso",80,1194],["ceilandia",81,1159],["trem-ap",82,1150],
+  ["portuguesa-sp",83,1148],["capital-df",84,1139],
+  ["maracana",85,1137],["fc-cascavel",86,1092],["operario-ms",87,1086],["pouso-alegre",89,1058],
+  ["manauara",90,1044],["humaita",91,1015],["cianorte",92,997],["fluminense-pi",94,986],
+  ["brasiliense",95,970],["uberlandia",96,954],["sao-luiz",98,920],["guarany-bage",99,909],
+  ["mixto",100,890],["juazeirense",101,888],["sao-raimundo-rr",102,861],["operario-vg",103,841],
+  ["treze",104,788],["uniao-mt",106,760],["gas",107,759],["real-noroeste",108,746],
+  ["azuriz",109,736],["rio-branco-es",110,728],["joinville",112,709],["marcilio-dias",113,685],
+  ["independencia-ac",114,684],["imperatriz",117,616],["goiatuba",118,609],["moto-club",120,596],
+  ["nacional-am",121,595],["cse",122,559],["crac",123,513],["luverdense",124,512],
+  ["madureira",125,505],["gama",127,500],["central-pe",128,495],["oratorio-ap",130,480],
+  ["santa-cruz-rn",131,457],["santa-catarina",132,455],["boavista",133,429],["capital-to",134,428],
+  ["vitoria-es",136,407],["uniao-to",137,404],["guapore",138,400],["velo-clube",139,380],
+  ["betim",139,380],["porto-ba",139,380],["maguary",139,380],["ivinhema",139,380],
+  ["xv-piracicaba",146,357],["sao-joseense",146,357],["penedense",148,329],["porto-vitoria",148,329],
+  ["castanhal",150,326],["princesa-solimoes",151,317],["rio-branco-ac",151,317],["santo-andre",153,306],
+  ["sampaio-correa-rj",155,305],["serra-branca",155,305],["iape",155,305],["laguna",155,305],
+  ["piaui",155,305],["galvez",155,305],["araguaina-to",155,305],["monte-roraima",155,305],
+  ["jequie",163,304],["petrolina",166,303],["real-brasilia",166,303],["campinense",168,285],
+  ["hercilio-luz",172,265],["potiguar",173,261],["noroeste",174,255],
+  ["novo-hamburgo",174,255],["agro",174,255],["decisao",174,255],["camboriu",184,216],
+  ["horizonte",185,204],["ji-parana",191,200],["sao-jose-sp",195,153],["murici",208,150],
+  ["primavera",210,125],["desportiva-ferroviaria",210,125],["independente-ap",210,125],
+  ["parana-clube",222,84],["urT",223,76],["ic as a",223,76],["cameta",195,153],
+  ["villa-nova",208,150],["cruzeiro-al",214,102],["nova-mutum",217,100],["dourados-ms",217,100],
+  ["paranoa-df",223,76],["porto-velho",77,1329]
+].map(([clubId, position, points]) => Object.freeze({ clubId, position, points })));
