@@ -712,6 +712,45 @@ export const competitions = Object.freeze([
     calendarPolicy:"Edição 2026/27 em 22/12/2026, no Stadio Giuseppe Meazza, em Milão. O formato de edições futuras depende da decisão anual da Lega Serie A.",
     officialSource:"Lega Serie A — comunicado EA SPORTS FC Supercup 2026/27 de 01/10/2026 e Comunicato Ufficiale n. 43."
   },
+
+  {
+    id:"spain-segunda-2026-27", name:"LaLiga HYPERMOTION 2026/27", shortName:"Segunda División",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Espanha", countryId:"spain", federation:"RFEF / LALIGA",
+    tier:"Segunda divisão", status:"available", participantCount:22, startDate:"2026-08-15", endDate:"2027-06-20",
+    gameCalendar:{minRestDays:3},
+    format:{league:"22 clubes em grupo único, turno e returno, 42 rodadas.",promotion:"Os dois primeiros sobem diretamente à LaLiga. Do 3º ao 6º lugar disputam playoff por uma vaga adicional.",relegation:"Os quatro últimos são rebaixados à Primera Federación."},
+    rulesStatus:"official-2026-27-competition-size-and-promotion-relegation-format-confirmed; generated-fixtures",
+    calendarPolicy:"Calendário interno gerado a partir de agosto de 2026; resultados e acessos das próximas temporadas vêm da carreira.",
+    officialSource:"RFEF — Bases de Competición de Primera y Segunda División 2026/27."
+  },
+  {
+    id:"spain-primera-federacion-2026-27", name:"Primera Federación 2026/27", shortName:"Primera Federación",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Espanha", countryId:"spain", federation:"RFEF",
+    tier:"Terceira divisão", status:"available", participantCount:40, startDate:"2026-08-29", endDate:"2027-05-30",
+    gameCalendar:{minRestDays:3},
+    format:{league:"40 clubes em dois grupos de 20, com turno e returno e 38 rodadas por grupo.",promotion:"Os campeões dos dois grupos sobem diretamente. Os clubes do 2º ao 5º lugar de cada grupo disputam playoff cruzado; os dois vencedores completam quatro acessos à Segunda División.",relegation:"Não implementado no Manager2027, conforme configuração aprovada para esta carreira."},
+    rulesStatus:"official-2026-27-groups-and-promotion-format-confirmed; relegation-disabled-by-game-design",
+    calendarPolicy:"Dois grupos independentes; as quatro vagas de acesso são registradas na transição anual da carreira.",
+    officialSource:"RFEF — Bases de Competición de Primera Federación 2026/27."
+  },
+  {
+    id:"spain-copa-del-rey-2026-27", name:"Copa del Rey 2026/27", shortName:"Copa del Rey",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Espanha", countryId:"spain", federation:"RFEF",
+    tier:"Copa nacional", status:"available", participantCount:126, startDate:"2026-10-07", endDate:"2027-04-24",
+    format:{participants:"126 clubes: equipes das divisões nacionais e representantes territoriais classificados; clubes de divisões inferiores participam somente desta copa e não tornam suas ligas jogáveis.",knockout:"Eliminatórias em jogo único, exceto semifinais em ida e volta; final em partida única. Os quatro participantes da Supercopa entram na fase de 16-avos de final. Empate nos jogos únicos: prorrogação e pênaltis."},
+    rulesStatus:"official-rfef-2026-27-copa-format-confirmed; participant-roster-and-bracket-integration-pending",
+    calendarPolicy:"A chave e as entradas por fase serão integradas com os participantes da carreira e os classificados territoriais.",
+    officialSource:"RFEF — Bases de Competición de la Copa de S.M. el Rey 2026/27."
+  },
+  {
+    id:"spain-supercopa-2026-27", name:"Supercopa de España 2026/27", shortName:"Supercopa da Espanha",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Espanha", countryId:"spain", federation:"RFEF",
+    tier:"Supercopa nacional", status:"available", participantCount:4, startDate:"2027-01-06", endDate:"2027-01-10",
+    format:{participants:"Finalistas da Copa del Rey anterior e os dois primeiros da LaLiga anterior. Se houver coincidência, as vagas da liga passam aos próximos melhores classificados.",finalFour:"Duas semifinais e final, todas em jogo único. Empate após 90 minutos vai diretamente aos pênaltis, sem prorrogação."},
+    rulesStatus:"official-final-four-format-and-qualification-criteria-confirmed; future-participants-derived-from-career-results",
+    calendarPolicy:"Edições futuras aguardam o encerramento da LaLiga e da Copa del Rey da temporada anterior da carreira.",
+    officialSource:"RFEF — Bases de Competición de la Supercopa de España 2026/27."
+  },
 ]); 
 
 export function getCompetitionById(competitionId) {
