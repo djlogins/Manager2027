@@ -87,6 +87,7 @@ export const spanishCrestSources = Object.freeze({
   "cup-rsd-alcala": source("RSD_Alcalá.svg"),
   "cup-arosa": source("Arosa_SC.svg"),
   "cup-llanera": source("UD_Llanera.svg"),
+  "cup-gimnastica-torrelavega": source("Gimnástica_Torrelavega.svg"),
   "cup-portugalete": source("Portugalete.svg"),
   "cup-manresa": source("Manresa.svg"),
   "cup-castellonense": source("Castellonense.svg"),
