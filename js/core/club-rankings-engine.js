@@ -18,10 +18,9 @@ export function calculateCbfLeaguePoints({ division, position, participantCount 
   if (place === 2) return championPoints * 0.8;
   if (place === 3) return championPoints * 0.75;
   if (place === 4) return championPoints * 0.7;
-  const fourth = championPoints * 0.7;
-  const fifth = championPoints * 0.65;
-  const step = (fourth - fifth) / 19;
-  return Math.max(championPoints * 0.05, fourth - (place - 4) * step);
+  // A tabela oficial detalhada para as demais posições deve ser carregada da fonte CBF;
+  // não interpolar nem estimar pontuação ausente.
+  return null;
 }
 
 export function calculateCbfCupPoints(stage) {
@@ -59,10 +58,11 @@ export function calculateConmebolCompetitionPoints({ competition, achievement, w
     + (preliminaryParticipation ? table.preliminaryParticipation : 0);
 }
 
-export function applyConmebolYearDepreciation(points, seasonYear) {
+export function applyConmebolYearDepreciation(points, seasonYear, currentYear = 2027) {
   const year = Math.floor(finite(seasonYear));
-  if (year < 2017 || year > 2026) return year > 2026 ? finite(points) : 0;
-  return finite(points) * CONMEBOL_YEAR_WEIGHT(year);
+  const current = Math.floor(finite(currentYear));
+  if (year < 2017 || year > current || current < year) return 0;
+  return finite(points) * Math.max(0, 1 - (current - year) * 0.1);
 }
 
 export function calculateConmebolSeasonPoints({ libertadores = 0, sudamericana = 0, domesticLeagueChampion = false, seasonYear }) {
@@ -105,6 +105,6 @@ export function getCareerCbfPoints(state, clubId, currentYear) {
 export function getCareerConmebolPoints(state, clubId, currentYear) {
   const baseline = state?.conmebol?.find(row => row.clubId === clubId)?.total ?? 0;
   const records = (state?.conmebolSeasonRecords ?? []).filter(row => row.clubId === clubId);
-  const newSeasonPoints = records.reduce((sum, row) => sum + applyConmebolYearDepreciation(row.points, row.year), 0);
+  const newSeasonPoints = records.reduce((sum, row) => sum + applyConmebolYearDepreciation(row.points, row.year, currentYear), 0);
   return finite(baseline) + newSeasonPoints;
 }
