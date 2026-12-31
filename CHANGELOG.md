@@ -1,3 +1,8 @@
+## [0.158.54] — Compatibilidade com saves anteriores
+
+- Mantém a pontuação CONMEBOL correta em saves antigos que armazenavam apenas o total, reconstruindo a parcela de desempenho sem perder pontos.
+- Atualiza versão para 0.158.54 e cache offline para v322.
+
 ## [0.158.53] — Detalhamento do ranking CONMEBOL
 
 - Exibe separadamente pontuação histórica, desempenho e total no ranking CONMEBOL; os novos pontos da carreira são somados à parcela de desempenho.
