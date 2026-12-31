@@ -147,7 +147,7 @@ test("as 28 primeiras divisões estaduais aparecem no Brasil; Maranhense e demai
 
 
 test("competições regionais brasileiras 2027 usam janela CBF e identificam projeções de 2026", () => {
-  const ids = ["copa-do-nordeste-2027","copa-sul-sudeste-2027","copa-norte-2027","copa-centro-oeste-2027","copa-verde-2027"];
+  const ids = ["copa-do-nordeste-2027","copa-norte-2027","copa-centro-oeste-2027","copa-verde-2027"];
   for (const id of ids) {
     const competition = getBrazilianNationalCompetition(id);
     assert.ok(competition, id);
@@ -158,18 +158,17 @@ test("competições regionais brasileiras 2027 usam janela CBF e identificam pro
     assert.equal(competition.projectedFormat.referenceSeason, 2026);
   }
   assert.equal(getBrazilianNationalCompetition("copa-do-nordeste-2027").participantCount, 20);
-  assert.equal(getBrazilianNationalCompetition("copa-sul-sudeste-2027").participantCount, 12);
   assert.equal(getBrazilianNationalCompetition("copa-verde-2027").participantCount, 2);
   assert.equal(new Set(brazilianNationalCompetitions.map(item => item.id)).size, brazilianNationalCompetitions.length);
 });
 
-test("Copa do Nordeste, Norte, Centro-Oeste e decisão da Copa Verde estão disponíveis; Sul-Sudeste segue planejada", () => {
+test("Copa do Nordeste, Norte, Centro-Oeste e decisão da Copa Verde estão disponíveis; Sul-Sudeste foi removida", () => {
   const catalog = getCompetitionsForCountry("brazil");
   assert.equal(catalog.find(item => item.id === "copa-do-nordeste-2027")?.status, "available");
   assert.equal(catalog.find(item => item.id === "copa-centro-oeste-2027")?.status, "available");
   assert.equal(catalog.find(item => item.id === "copa-norte-2027")?.status, "available");
   assert.equal(catalog.find(item => item.id === "copa-verde-2027")?.status, "available");
-  assert.equal(catalog.find(item => item.id === "copa-sul-sudeste-2027")?.status, "planned");
+  assert.equal(catalog.some(item => item.id === "copa-sul-sudeste-2027"), false);
 });
 
 
