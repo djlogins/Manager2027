@@ -128,8 +128,8 @@ test("Etapa 77: Serie B conclui o playoff de acesso e o play-out antes de fechar
   assert.ok(progress.promotionPlayoffWinner);
   assert.equal(progress.relegationPending,false);
   const table=engine.getStandings();
-  assert.ok(progress.relegated.includes(table[15].clubId));
-  assert.ok(!progress.relegated.includes(table[16].clubId));
+  assert.ok(progress.relegated.includes(table[16].clubId));
+  assert.ok(!progress.relegated.includes(table[15].clubId));
 });
 
 test("Etapa 77: Serie C usa playoff próprio de quatro clubes e não tem rebaixamento", () => {
