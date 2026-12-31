@@ -64,48 +64,110 @@ function makeFixtures(competitionId, teams, seasonYear, startDate, calendar = {}
 }
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function rowFor(team) {
-  return { clubId: team.id, clubName: team.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0, yellowCards: 0, redCards: 0 };
+  return { clubId: team.id, clubName: team.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, awayGoals: 0, points: 0, yellowCards: 0, redCards: 0 };
 }
 function compareBasic(a, b) {
   return b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor;
 }
-function rankRows(rows, results, fixtures) {
-  const sorted = [...rows].sort((a, b) => compareBasic(a, b));
-  const ranked = [];
-  for (let index = 0; index < sorted.length;) {
-    let end = index + 1;
-    while (end < sorted.length && compareBasic(sorted[index], sorted[end]) === 0) end++;
-    const group = sorted.slice(index, end);
-    let headToHeadResolved = false;
-    if (group.length === 2) {
-      const [a, b] = group;
-      const direct = fixtures.filter(match =>
-        (match.home === a.clubId && match.away === b.clubId) ||
-        (match.home === b.clubId && match.away === a.clubId)
-      );
-      if (direct.length && direct.every(match => results.has(match.id))) {
-        let aPoints = 0, bPoints = 0, aGoals = 0, bGoals = 0;
-        for (const match of direct) {
-          const result = results.get(match.id);
-          const aHome = match.home === a.clubId;
-          const aFor = aHome ? result.homeGoals : result.awayGoals;
-          const bFor = aHome ? result.awayGoals : result.homeGoals;
-          aGoals += aFor; bGoals += bFor;
-          if (aFor > bFor) aPoints += 3;
-          else if (aFor < bFor) bPoints += 3;
-          else { aPoints++; bPoints++; }
-        }
-        if (aPoints !== bPoints || aGoals !== bGoals) {
-          group.sort((left, right) => left.clubId === a.clubId
-            ? (bPoints - aPoints || bGoals - aGoals)
-            : (aPoints - bPoints || aGoals - bGoals));
-          headToHeadResolved = true;
+function miniTableFor(clubId, tiedIds, results, fixtures) {
+  const stats = { points:0, goalsFor:0, goalsAgainst:0, awayGoals:0 };
+  for (const match of fixtures) {
+    if (!tiedIds.has(match.home) || !tiedIds.has(match.away) || (match.home !== clubId && match.away !== clubId)) continue;
+    const result = results.get(match.id);
+    if (!result) continue;
+    const isHome = match.home === clubId;
+    const scored = isHome ? result.homeGoals : result.awayGoals;
+    const conceded = isHome ? result.awayGoals : result.homeGoals;
+    stats.goalsFor += scored;
+    stats.goalsAgainst += conceded;
+    if (!isHome) stats.awayGoals += scored;
+    if (scored > conceded) stats.points += 3;
+    else if (scored === conceded) stats.points++;
+  }
+  stats.goalDifference = stats.goalsFor - stats.goalsAgainst;
+  return stats;
+}
+function criterionValue(row, criterion, mini) {
+  switch (criterion) {
+    case "wins": return row.wins;
+    case "goalDifference": return row.goalDifference;
+    case "goalsFor": return row.goalsFor;
+    case "awayGoals": case "overallAwayGoals": return row.awayGoals ?? 0;
+    case "headToHead": return [mini.points, mini.goalDifference, mini.awayGoals];
+    case "headToHeadPoints": return mini.points;
+    case "headToHeadGoalDifference": return mini.goalDifference;
+    case "headToHeadAwayGoals": case "awayGoalsHeadToHead": return mini.awayGoals;
+    case "fairPlay": return -((row.redCards ?? 0) * 3 + (row.yellowCards ?? 0));
+    case "redCards": return -(row.redCards ?? 0);
+    case "yellowCards": return -(row.yellowCards ?? 0);
+    default: return null;
+  }
+}
+function compareCriterionValues(a, b) {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    for (let index = 0; index < Math.max(a.length,b.length); index++) {
+      const diff = Number(b[index] ?? 0) - Number(a[index] ?? 0);
+      if (diff) return diff;
+    }
+    return 0;
+  }
+  if (a === null || b === null) return 0;
+  return Number(b) - Number(a);
+}
+export function rankRows(rows, results, fixtures, tiebreakers = null) {
+  if (!Array.isArray(tiebreakers) || !tiebreakers.length) {
+    const sorted = [...rows].sort((a,b) => compareBasic(a,b));
+    const ranked = [];
+    for (let index=0; index<sorted.length;) {
+      let end=index+1;
+      while(end<sorted.length && compareBasic(sorted[index],sorted[end])===0) end++;
+      const group=sorted.slice(index,end);
+      let resolved=false;
+      if(group.length===2){
+        const [a,b]=group;
+        const direct=fixtures.filter(match=>(match.home===a.clubId&&match.away===b.clubId)||(match.home===b.clubId&&match.away===a.clubId));
+        if(direct.length&&direct.every(match=>results.has(match.id))){
+          const miniA=miniTableFor(a.clubId,new Set([a.clubId,b.clubId]),results,fixtures);
+          const miniB=miniTableFor(b.clubId,new Set([a.clubId,b.clubId]),results,fixtures);
+          if(miniA.points!==miniB.points||miniA.goalDifference!==miniB.goalDifference){
+            group.sort((left,right)=>left.clubId===a.clubId?compareCriterionValues(miniA.points,miniB.points):compareCriterionValues(miniB.points,miniA.points));
+            resolved=true;
+          }
         }
       }
+      if(!resolved)group.sort((a,b)=>a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR"));
+      ranked.push(...group);index=end;
     }
-    if (!headToHeadResolved) group.sort((a, b) => a.redCards - b.redCards || a.yellowCards - b.yellowCards || a.clubName.localeCompare(b.clubName, "pt-BR"));
-    ranked.push(...group);
-    index = end;
+    return ranked;
+  }
+  const sorted=[...rows].sort((a,b)=>b.points-a.points);
+  const ranked=[];
+  for(let index=0;index<sorted.length;){
+    let end=index+1;
+    while(end<sorted.length&&sorted[index].points===sorted[end].points)end++;
+    const group=sorted.slice(index,end);
+    const tiedIds=new Set(group.map(row=>row.clubId));
+    const miniByClub=new Map(group.map(row=>[row.clubId,miniTableFor(row.clubId,tiedIds,results,fixtures)]));
+    group.sort((a,b)=>{
+      const miniA=miniByClub.get(a.clubId),miniB=miniByClub.get(b.clubId);
+      for(const criterion of tiebreakers){
+        const diff=compareCriterionValues(criterionValue(a,criterion,miniA),criterionValue(b,criterion,miniB));
+        if(diff)return diff;
+      }
+      return a.redCards-b.redCards||a.yellowCards-b.yellowCards||a.clubName.localeCompare(b.clubName,"pt-BR");
+    });
+    for(let cursor=0;cursor<group.length;){
+      let tieEnd=cursor+1;
+      while(tieEnd<group.length&&tiebreakers.every(criterion=>compareCriterionValues(
+        criterionValue(group[cursor],criterion,miniByClub.get(group[cursor].clubId)),
+        criterionValue(group[tieEnd],criterion,miniByClub.get(group[tieEnd].clubId))
+      )===0))tieEnd++;
+      if(tieEnd-cursor>1&&tiebreakers.some(criterion=>["playoff","draw"].includes(criterion))){
+        for(let pending=cursor;pending<tieEnd;pending++)group[pending].tiebreakerPending=true;
+      }
+      cursor=tieEnd;
+    }
+    ranked.push(...group);index=end;
   }
   return ranked;
 }
@@ -135,14 +197,14 @@ export function createNationalLeagueEngine({
       const home = rows.get(match.home), away = rows.get(match.away);
       home.played++; away.played++;
       home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals;
-      away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals;
+      away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals; away.awayGoals += result.awayGoals;
       home.yellowCards += Number(result.homeYellowCards ?? 0); away.yellowCards += Number(result.awayYellowCards ?? 0);
       home.redCards += Number(result.homeRedCards ?? 0); away.redCards += Number(result.awayRedCards ?? 0);
       if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
       else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
       else { home.draws++; away.draws++; home.points++; away.points++; }
     }
-    return rankRows([...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })), results, fixtures);
+    return rankRows([...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })), results, fixtures, tiebreakers);
   }
   function getTopScorers(limit = 10) {
     const scorers = new Map();
