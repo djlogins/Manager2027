@@ -48,7 +48,8 @@ import { createManagerJourney } from "../../core/manager-journey.js";
 import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingIntensity, setCareerCollectiveTrainingPlan, setCareerStaffLevel, applyMatchFatigue } from "../../core/player-development.js";
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
-import { createCareerRankingsState } from "../../core/club-rankings-engine.js";
+import { renderCareerRankingsPanel } from "./rankings-view.js";
+import { createCareerRankingsState, getCareerCbfPoints, getCareerConmebolPoints } from "../../core/club-rankings-engine.js";
 import { CONMEBOL_RANKING_2027_OFFICIAL, CBF_RANKING_2027_OFFICIAL } from "../../data/conmebol-2027.js";
 
 const OFFICIAL_2027_RANKING_BASE = Object.freeze({
@@ -640,6 +641,9 @@ export const careerModule = {
       const financePanel = view === "career-area-finance" && currentCareer && activeCareerFinance
         ? renderCareerFinancePanel({ career: currentCareer, finance: activeCareerFinance, engine: activeMarketEngine })
         : "";
+      const rankingsPanel = view === "career-area-rankings" && currentCareer
+        ? renderCareerRankingsPanel({ career: currentCareer, getClubName: clubId => getClubById(clubId)?.name ?? clubId })
+        : "";
       const trainingEngine = view === "career-area-squad-training" && currentCareer?.playerMarketState ? createPlayerMarketEngine([], currentCareer.playerMarketState) : activeMarketEngine;
       const trainingPanel = view === "career-area-squad-training" && currentCareer && trainingEngine ? renderCareerTrainingPanel({ career: currentCareer, engine: trainingEngine, getClubName: id => getClubById(id)?.name ?? id }) : "";
        const contractsPanel = view === "career-area-squad-contracts" && currentCareer && activeCareerFinance && activeMarketEngine
@@ -817,13 +821,14 @@ export const careerModule = {
               <p>Gerencie seu time e acompanhe a temporada em áreas separadas.</p>
             </section>
             ${centralCommandHtml}
-            <section class="career-menu-grid" aria-label="14 áreas de gerenciamento da carreira">
+            <section class="career-menu-grid" aria-label="15 áreas de gerenciamento da carreira">
               <button class="career-menu-card" type="button" data-route="career-area-overview"><span>⌂</span><strong>VISÃO GERAL</strong><small>Resumo do clube e da temporada</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-squad"><span>♟</span><strong>MEU ELENCO</strong><small>Jogadores, posições e contratos</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-tactics"><span>▤</span><strong>TÁTICAS E ESCALAÇÃO</strong><small>Formações, titulares e estratégias</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-training"><span>⚽</span><strong>TREINAMENTOS</strong><small>Preparação e evolução da equipe</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-calendar"><span>▦</span><strong>CALENDÁRIO</strong><small>Jogos e compromissos</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-competitions"><span>🏆</span><strong>COMPETIÇÕES</strong><small>Tabelas, fases e resultados</small></button>
+              <button class="career-menu-card" type="button" data-route="career-area-rankings"><span>📊</span><strong>RANKINGS</strong><small>Classificações oficiais CBF e CONMEBOL</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-market"><span>⇄</span><strong>MERCADO</strong><small>Contratações, vendas e empréstimos</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-finance"><span>R$</span><strong>FINANÇAS</strong><small>Caixa, salários e orçamento</small></button>
               <button class="career-menu-card" type="button" data-route="career-area-staff"><span>♜</span><strong>COMISSÃO TÉCNICA</strong><small>Profissionais e equipe de apoio</small></button>
@@ -842,13 +847,14 @@ export const careerModule = {
               <div class="career-area-heading">
                 <button type="button" class="secondary-button" data-route="${view.startsWith("career-area-squad-") ? "career-area-squad" : "career-dashboard"}">← ${view.startsWith("career-area-squad-") ? "Meu Elenco" : "Painel da carreira"}</button>
                 <p class="eyebrow">ÁREA DO CLUBE</p>
-                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-squad-contracts":"Contratos do elenco", "career-area-squad-training":"Centro de treinamento", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-inbox-archived":"Mensagens arquivadas", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
+                <h2>${({ "career-area-overview":"Visão geral", "career-area-squad":"Meu elenco", "career-area-squad-contracts":"Contratos do elenco", "career-area-squad-training":"Centro de treinamento", "career-area-tactics":"Táticas e escalação", "career-area-training":"Treinamentos", "career-area-market":"Mercado", "career-area-finance":"Finanças", "career-area-calendar":"Calendário", "career-area-competitions":"Competições", "career-area-rankings":"Rankings oficiais", "career-area-staff":"Comissão técnica", "career-area-scouting":"Observação e olheiros", "career-area-youth":"Categorias de base", "career-area-club":"Clube", "career-area-board":"Diretoria", "career-area-inbox":"Central de mensagens", "career-area-inbox-archived":"Mensagens arquivadas", "career-area-settings":"Configurações" })[view] ?? "Área da carreira"}</h2>
               </div>
               ${view === "career-area-market" ? marketPanel : ""}
               ${view === "career-area-finance" ? financePanel : ""}
               ${view === "career-area-board" ? managerJourneyPanel : ""}
               ${view === "career-area-calendar" ? monthlyCalendarPanel : ""}
               ${view === "career-area-competitions" ? `<section class="season-panel"><p class="eyebrow">CLASSIFICAÇÃO</p>${standingsHtml}</section>${competitionStatsHtml}<section class="season-panel"><p class="eyebrow">FASES COMPLEMENTARES</p><div class="fixture-list">${progressSummary}${progressHtml}</div></section>` : ""}
+              ${view === "career-area-rankings" ? rankingsPanel : ""}
               ${view === "career-area-overview" ? `<section class="overview-quick-grid"><article><small>JOGADORES NO ELENCO</small><strong>${clubRosterCount ?? "—"}</strong></article><article><small>POSIÇÃO NA COMPETIÇÃO</small><strong>${clubStanding ? `${clubStandingIndex + 1}º • ${clubStanding.points} pts` : "Aguardando tabela"}</strong></article><article><small>SALDO EM CAIXA</small><strong>${financeOverview ? formatCareerMoney(financeOverview.balance) : "Não disponível"}</strong></article><article><small>ORÇAMENTO DE TRANSFERÊNCIAS</small><strong>${financeOverview ? formatCareerMoney(financeOverview.transferBudget) : "Não disponível"}</strong></article></section>${latestSummaryHtml}<section class="overview-news-card"><p class="eyebrow">NOTÍCIAS E ACONTECIMENTOS</p><ul class="overview-list">${overviewNews}</ul></section><section class="overview-news-card"><p class="eyebrow">AGENDA DOS PRÓXIMOS SETE DIAS</p><ul class="overview-list">${overviewAgenda}</ul></section><p class="career-muted">A Visão Geral mostra somente dados já registrados nesta carreira. Lesões, suspensões, treinamentos e mensagens serão exibidos quando esses sistemas estiverem implementados.</p>` : ""}
               ${view === "career-area-squad" ? squadAreaMenu : ""}
               ${view === "career-area-squad-plantel" ? squadPanel : ""}
