@@ -12,8 +12,18 @@ const ROUND32_PAIRS = [
   ["frosinone","itb-juve-stabia"],["genoa",{winner:0}],["itb-hellas-verona","itb-virtus-entella"],["lazio","itb-mantova"],
   ["itb-pisa","itb-empoli"],["sassuolo","itb-cesena"],["itb-cremonese","itb-sampdoria"],["itb-palermo","lecce"]
 ];
-const SEDICESIMI_PAIRS = [[9,4],[11,15],[7,2],[14,0],[1,10],[13,8],[5,6],[12,3]];
+const SEDICESIMI_PAIRS = [[9,4],[15,11],[7,2],[0,14],[1,10],[13,8],[5,6],[3,12]];
 const OTTAVI_PAIRS = [["inter",{winner:0}],["bologna",{winner:1}],["milan",{winner:2}],["como",{winner:3}],["roma",{winner:4}],["juventus",{winner:5}],["atalanta",{winner:6}],["napoli",{winner:7}]];
+const SEED_POSITION = Object.freeze({
+  inter:1,napoli:2,roma:3,como:4,milan:5,juventus:6,atalanta:7,bologna:8,
+  lazio:9,udinese:10,sassuolo:11,torino:12,parma:13,cagliari:14,fiorentina:15,genoa:16,
+  lecce:17,venezia:18,frosinone:19,monza:20,
+  "itb-cremonese":21,"itb-hellas-verona":22,"itb-pisa":23,"itb-catanzaro":24,"itb-palermo":25,
+  "itb-modena":26,"itb-juve-stabia":27,"itb-avellino":28,"itb-mantova":29,"itb-padova":30,
+  "itb-cesena":31,"itb-carrarese":32,"itb-sampdoria":33,"itb-virtus-entella":34,"itb-empoli":35,
+  "itb-sudtirol":36,"itb-vicenza":37,"itb-arezzo":38,"itb-benevento":39,"itb-ascoli":40,
+  "itc-catania":41,"itc-union-brescia":42,"itc-ravenna":43,"itc-potenza":44
+});
 const QUARTER_PAIRS = [[0,1],[3,2],[4,5],[7,6]];
 const DATES = Object.freeze({
   preliminary:["2026-08-08","2026-08-09","2026-08-09","2026-08-08"],
@@ -106,10 +116,14 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
       else if(cfg.id==="roundOf16") pairList=QUARTER_PAIRS.map(([a,b])=>[qualified[a],qualified[b]]);
       else pairList=Array.from({length:qualified.length/2},(_,i)=>[qualified[i*2],qualified[i*2+1]]);
       if(next==="semi") {
-        generated.set(next,pairList.map(([a,b],i)=>[
-          match(next,i,a,b,DATES.semi[0],1,{tieId:"semi-"+i,allowExtraTimeOnAggregateTie:true}),
-          match(next,i,b,a,DATES.semi[1],2,{tieId:"semi-"+i,allowExtraTimeOnAggregateTie:true})
-        ]).flat());
+        generated.set(next,pairList.map(([a,b],i)=>{
+          const aSeed=SEED_POSITION[a]??99, bSeed=SEED_POSITION[b]??99;
+          const firstHome=aSeed<bSeed?b:a, firstAway=aSeed<bSeed?a:b;
+          return [
+            match(next,i,firstHome,firstAway,DATES.semi[0],1,{tieId:"semi-"+i,allowExtraTimeOnAggregateTie:true}),
+            match(next,i,firstAway,firstHome,DATES.semi[1],2,{tieId:"semi-"+i,allowExtraTimeOnAggregateTie:true})
+          ];
+        }).flat());
       } else {
         const dateFor = (phase,index) => phase==="round32"?DATES.round32[index]:phase==="round16"?DATES.round16[index]:phase==="roundOf16"?DATES.roundOf16[index]:phase==="quarter"?DATES.quarter[index]:DATES.final;
         generated.set(next,pairList.map(([a,b],i)=>match(next,i,a,b,dateFor(next,i))));
