@@ -30,7 +30,7 @@ test("estado de rankings preserva fotografia inicial e registra temporada sem al
 
 test("criação e migração de carreira inicializam estado próprio de rankings", async () => {
   const source = await readFile(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
-  assert.match(source, /rankingsState: createCareerRankingsState\(\)/);
+  assert.match(source, /rankingsState: createCareerRankingsState\(OFFICIAL_2027_RANKING_BASE\)/);
   assert.match(source, /if \(!savedCareer\.rankingsState/);
   assert.match(source, /storage\.save\(\{ \.\.\.savedCareer, rankingsState:/);
 });
