@@ -1,6 +1,7 @@
 import { LIBERTADORES_2027, SULAMERICANA_2027 } from "./conmebol-2027.js";
 import { europeanLeagueClubs2026_27 } from "./european-leagues-2026-27.js";
 import { italianLeagueClubs2026_27 } from "./italian-leagues-2026-27.js";
+import { italianSerieC2026_27 } from "./italian-leagues-2026-27.js";
 import { spanishSegunda2026_27, spanishPrimeraFederacion2026_27 } from "./spanish-leagues-2026-27.js";
 import { spanishCopaDelReyOnlyClubs2026_27, spanishCopaDelReyReserveClubs2026_27, spanishCopaDelRey2026_27 } from "./spanish-copa-del-rey-2026-27.js";
 import { spanishCrestSources } from "./spanish-crest-sources.js";
@@ -659,6 +660,13 @@ export const clubs = Object.freeze([
 } : club));
 
 export function getClubsForCompetition(competitionId) {
+  if (competitionId === "italy-coppa-italia-2026-27") {
+    const serieA = clubs.filter(club => club.competitionIds.includes("italy-serie-a-2026-27"));
+    const serieB = clubs.filter(club => club.competitionIds.includes("italy-serie-b-2026-27"));
+    const serieCIds = ["itc-potenza", "itc-union-brescia", "itc-ravenna", "itc-catania"];
+    const serieC = serieCIds.map(id => italianSerieC2026_27.find(club => club.id === id)).filter(Boolean);
+    return [...serieA, ...serieB, ...serieC];
+  }
   if (competitionId === "spain-supercopa-2026-27") return spanishCopaDelRey2026_27.filter(entry => entry.supercopa).map(entry => ({ ...(getClubById(entry.id) ?? entry), competitionIds: [...new Set([...(getClubById(entry.id)?.competitionIds ?? []), competitionId])], supercopa: true }));
   if (competitionId === "spain-copa-del-rey-2026-27") return spanishCopaDelRey2026_27.map(entry => ({ ...(getClubById(entry.id) ?? entry), tier: entry.tier, ...(entry.supercopa ? { supercopa: true } : {}) }));
   if (competitionId === "libertadores-2027") {
