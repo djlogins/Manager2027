@@ -1,3 +1,9 @@
+## [0.158.48] — Pontuação CBF parcial durante a temporada
+
+- Recalcula a pontuação CBF conforme os resultados das ligas com tabela única e o avanço na Copa do Brasil; marca os valores como provisórios até a conclusão das competições.
+- Corrige a rota de navegação da área Rankings e atualiza testes do menu e da pontuação parcial.
+- Atualiza versão para 0.158.48 e cache offline para v316.
+
 ## [0.158.47] — Atualização parcial do ranking CBF
 
 - Atualiza a pontuação CBF durante a temporada conforme a classificação atual das ligas com tabela única e as fases alcançadas na Copa do Brasil.
