@@ -6,7 +6,7 @@ import { getCompetitionById } from "../js/data/competitions.js";
 import { getCompetitionRules } from "../js/data/competition-rules.js";
 import { getCompetitionsForCountry } from "../js/data/football-geography.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
-import { getCareerStartDate } from "../js/core/career-global-agenda.js";
+import { getCareerStartDate, getTransferWindowForDate } from "../js/core/career-global-agenda.js";
 
 const expected = [
   ["england-premier-league-2026-27",20,380,"2026-08-21","2027-05-28","england"],
@@ -65,4 +65,10 @@ test("Etapa 76: os 20 clubes da LaLiga usam escudos oficiais da LALIGA", () => {
   const clubs = getClubsForCompetition("spain-laliga-2026-27");
   assert.equal(clubs.length,20);
   assert.ok(clubs.every(club => /^https:\/\/assets\.laliga\.com\//.test(club.crestSource ?? "")));
+});
+
+test("Etapa 76: carreira europeia inicia no primeiro dia da janela de verão", () => {
+  const start = getTransferWindowForDate("2026-07-01");
+  assert.deepEqual(start,{id:"mid-year",label:"Janela do meio do ano",startDate:"2026-07-01",endDate:"2026-08-31"});
+  assert.equal(getTransferWindowForDate("2026-08-31")?.id,"mid-year");
 });
