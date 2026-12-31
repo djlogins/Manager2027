@@ -1,3 +1,9 @@
+## [0.158.62] — Vagas continentais UEFA 2027/28
+
+- Registra a distribuição-base da lista de acesso 2027/28 para Inglaterra, Itália, Espanha e Alemanha: quatro vagas diretas à Champions, vencedor da copa + 5º à Europa League e 6º à Conference League.
+- Liga a classificação da carreira às posições finais; mantém pendentes os ajustes por copas nacionais, campeões europeus e European Performance Spots.
+- Atualiza versão para 0.158.62 e cache offline para v330.
+
 ## [0.158.61] — Desempates das ligas europeias
 
 - Liga o motor de classificação aos critérios de desempate próprios da Premier League, LaLiga, Bundesliga e Serie A.
