@@ -29,7 +29,7 @@ export function getItalianSeasonParticipants(globalFootballState, seasonYear, {
   const previousYear=seasonYear-1;
   const catalog=Array.isArray(clubs)?clubs:[];
   const prior=globalFootballState?.seasonParticipants?.[String(previousYear)] ?? {
-    serieA:getClubsForCompetition(IDS.serieA),
+    italySerieA:getClubsForCompetition(IDS.serieA),
     italySerieB:getClubsForCompetition(IDS.serieB),
     italySerieC:getClubsForCompetition(IDS.serieC)
   };
@@ -42,9 +42,9 @@ export function getItalianSeasonParticipants(globalFootballState, seasonYear, {
   const bRelegated=unique(serieB.relegated);
   const cPromoted=unique(serieC.promoted);
   const cRelegated=unique(serieC.relegated);
-  const aIds=idsOf(prior.serieA ?? getClubsForCompetition(IDS.serieA));
-  const bIds=idsOf(prior.italySerieB ?? prior.serieB ?? getClubsForCompetition(IDS.serieB));
-  const cIds=idsOf(prior.italySerieC ?? prior.serieC ?? getClubsForCompetition(IDS.serieC));
+  const aIds=idsOf(prior.italySerieA ?? getClubsForCompetition(IDS.serieA));
+  const bIds=idsOf(prior.italySerieB ?? getClubsForCompetition(IDS.serieB));
+  const cIds=idsOf(prior.italySerieC ?? getClubsForCompetition(IDS.serieC));
   if(aRelegated.length!==3||bPromoted.length!==3||bRelegated.length!==4||cPromoted.length!==4||cRelegated.length!==9) return null;
   const nextBIds=unique([
     ...bIds.filter(id=>!bPromoted.includes(id)&&!bRelegated.includes(id)),
