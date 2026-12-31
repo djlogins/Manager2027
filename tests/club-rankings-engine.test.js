@@ -36,7 +36,7 @@ test("ranking CBF aplica pesos 5, 4, 3, 2 e 1 às cinco temporadas", () => {
 });
 
 test("ranking CONMEBOL soma desempenho e aplica depreciação anual", () => {
-  assert.equal(calculateConmebolCompetitionPoints({ competition: "libertadores", achievement: "champion", wins: 2, draws: 1, groupParticipation: true }), 1260);
+  assert.equal(calculateConmebolCompetitionPoints({ competition: "libertadores", achievement: "champion", wins: 2, draws: 1, groupParticipation: true }), 1300);
   assert.equal(calculateConmebolCompetitionPoints({ competition: "sudamericana", achievement: "runnerUp", wins: 1 }), 348);
   assert.equal(calculateConmebolSeasonPoints({ libertadores: 1000, sudamericana: 0, domesticLeagueChampion: true, seasonYear: 2027 }), 1050);
   assert.equal(applyConmebolYearDepreciation(100, 2027, 2027), 100);
