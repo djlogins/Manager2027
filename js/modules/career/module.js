@@ -49,7 +49,7 @@ import { processCareerDevelopment, setPlayerDevelopmentFocus, setPlayerTrainingI
 import { renderCareerInboxPanel } from "./inbox-view.js";
 import { renderCareerTrainingPanel } from "./training-view.js";
 import { renderCareerRankingsPanel } from "./rankings-view.js";
-import { createCareerRankingsState, getCareerCbfPoints, getCareerConmebolPoints } from "../../core/club-rankings-engine.js";
+import { createCareerRankingsState } from "../../core/club-rankings-engine.js";
 import { CONMEBOL_RANKING_2027_OFFICIAL, CBF_RANKING_2027_OFFICIAL } from "../../data/conmebol-2027.js";
 
 const OFFICIAL_2027_RANKING_BASE = Object.freeze({
