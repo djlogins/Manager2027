@@ -133,5 +133,9 @@ export const spanishCrestSources = Object.freeze({
   "cup-noja": "https://r2.thesportsdb.com/images/media/team/badge/wuj6jp1750022764.png",
   "cup-prat": "https://images.seeklogo.com/logo-png/34/1/ae-prat-logo-png_seeklogo-341734.png",
   "cup-ribadesella": "https://cdn.kibrispdr.org/data/111/download-logo-ortuseight-12.png",
+  "cup-atletico-melilla": "https://futbol-regional.es/media/historico/escudos/31402.jpg",
+  "cup-hortaleza": "https://pbs.twimg.com/profile_images/1479541748732944392/3uVSoTsR.jpg",
+  "cup-talayuela": "https://www.fexfutbol.com/pnfg/pimg/Clubes/00100_0000105877_IMG_20210613_190503.png",
+  "cup-tavernes": "https://static.wixstatic.com/media/5de91b_34eccf0d54f54ab894ea7d1d5eb6d697~mv2.jpg/v1/fill/w_771%2Ch_960%2Cal_c%2Cq_85/5de91b_34eccf0d54f54ab894ea7d1d5eb6d697~mv2.jpg",
 });
 export const spanishCrestSourceIds = Object.freeze(Object.keys(spanishCrestSources));
