@@ -1,3 +1,8 @@
+## [0.158.32] — Etapa 75: remoção da Copa Sul-Sudeste
+- Remove a Copa Sul-Sudeste do catálogo geográfico brasileiro, conforme decisão de encerramento da competição.
+- Atualiza versão do aplicativo, pacote e cache offline.
+- Rankings CBF e CONMEBOL seguem em implementação nesta etapa; ainda não são apresentados como concluídos.
+
 ## [0.158.31] — Etapa 74: Recopa Sul-Americana 2027
 - Cadastra a Recopa 2027 entre Boca Juniors e Palmeiras, campeões continentais de 2026, com ida em Buenos Aires em 18/02 e volta em São Paulo em 25/02.
 - Implementa dois jogos, saldo agregado sem gol qualificado, prorrogação de 30 minutos e pênaltis quando persistir o empate.
