@@ -2,7 +2,7 @@
 // A base oficial de 2027 é fornecida separadamente; este módulo nunca inventa posições ou pontos iniciais.
 
 const CBF_WEIGHTS = Object.freeze([5, 4, 3, 2, 1]);
-const CONMEBOL_YEAR_WEIGHT = year => Math.max(0, 1 - (2026 - year) * 0.1);
+const CONMEBOL_YEAR_WEIGHT = year => Math.min(1, Math.max(0, 1 - (2026 - year) * 0.1));
 
 function finite(value) {
   return Number.isFinite(Number(value)) ? Number(value) : 0;
