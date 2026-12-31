@@ -72,3 +72,9 @@ test("Etapa 76: carreira europeia inicia no primeiro dia da janela de verão", (
   assert.deepEqual(start,{id:"mid-year",label:"Janela do meio do ano",startDate:"2026-07-01",endDate:"2026-08-31"});
   assert.equal(getTransferWindowForDate("2026-08-31")?.id,"mid-year");
 });
+
+test("Etapa 76: os 20 clubes da Premier League usam escudos oficiais da liga", () => {
+  const clubs = getClubsForCompetition("england-premier-league-2026-27");
+  assert.equal(clubs.length,20);
+  assert.ok(clubs.every(club => /^https:\/\/resources\.premierleague\.com\/premierleague25\/badges-alt\/\d+\.svg$/.test(club.crestSource ?? "")));
+});
