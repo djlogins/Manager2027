@@ -18,7 +18,8 @@ test("pontuação CBF usa os valores oficiais confirmados para os quatro primeir
   assert.equal(calculateCbfLeaguePoints({ division: "B", position: 2, participantCount: 20 }), 320);
   assert.equal(calculateCbfLeaguePoints({ division: "C", position: 3, participantCount: 20 }), 150);
   assert.equal(calculateCbfLeaguePoints({ division: "D", position: 4, participantCount: 64 }), 70);
-  assert.equal(calculateCbfLeaguePoints({ division: "A", position: 5, participantCount: 20 }), null);
+  assert.equal(calculateCbfLeaguePoints({ division: "A", position: 5, participantCount: 20 }), 552);
+  assert.equal(calculateCbfLeaguePoints({ division: "A", position: 24, participantCount: 24 }), 408);
   assert.equal(calculateCbfLeaguePoints({ division: "A", position: 1, participantCount: 0 }), 0);
 });
 
