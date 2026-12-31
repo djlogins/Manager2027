@@ -102,9 +102,9 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
   else if (fourthPlace && fifthPlace) {
     const playOut = [
       fixture(competitionId+"-"+seasonYear+"-post-r1",competitionId,seasonYear,40,"relegation-playout",fourthPlace.clubId,fifthPlace.clubId,dateForSeason(seasonYear,"-06-02")),
-      fixture(competitionId+"-"+seasonYear+"-post-r2",competitionId,seasonYear,41,"relegation-playout",fifthPlace.clubId,fourthPlace.clubId,dateForSeason(seasonYear,"-06-06"))
+      fixture(competitionId+"-"+seasonYear+"-post-r2",competitionId,seasonYear,41,"relegation-playout",fifthPlace.clubId,fourthPlace.clubId,dateForSeason(seasonYear,"-06-06"),fourthPlace.points===fifthPlace.points)
     ];
-    const loser = twoLegWinner(playOut[0],playOut[1],results,ranking);
+    const loser = twoLegWinner(playOut[0],playOut[1],results,ranking,{extraTimeOnEqualLeaguePoints:true,leaguePoints});
     relegationPlayout = playOut.map(match=>matchResult(match,results));
     if (!loser) { relegationPending = true; post.push(...playOut.filter(match=>!results.has(match.id))); }
     else relegated.push(loser);
@@ -169,19 +169,14 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
     if(regularFixtures.some(match=>match.id===matchId)) return league.recordMatchResult(matchId,input);
     const match=currentPost().fixtures.find(item=>item.id===matchId);
     if(!match) return {ok:false,reason:"match-not-found"};
-    if(match.id.endsWith("-post-f2") && Number.isInteger(input?.homeGoals) && Number.isInteger(input?.awayGoals)) {
-      const existing=postResults.get(match.id);
+    if((match.id.endsWith("-post-f2")||match.id.endsWith("-post-r2")) && Number.isInteger(input?.homeGoals) && Number.isInteger(input?.awayGoals)) {
       const candidate=new Map(postResults); candidate.set(match.id,{...input,matchId});
-      const current=buildSerieBPostSeason({competitionId,seasonYear,standings:league.getStandings(),results:candidate});
-      if(current.promotionPending && input.homeGoals!==input.awayGoals) {
-        const finalFirst=fixture(competitionId+"-"+seasonYear+"-post-f1",competitionId,seasonYear,42,"promotion-playoff-final",match.away,match.home,dateForSeason(seasonYear,"-06-06"));
-        const firstResult=candidate.get(finalFirst.id);
-        const tiedAggregate=firstResult && firstResult.homeGoals+input.awayGoals===firstResult.awayGoals+input.homeGoals;
-        const sameLeaguePoints=firstResult && league.getStandings().find(row=>row.clubId===finalFirst.home)?.points===league.getStandings().find(row=>row.clubId===finalFirst.away)?.points;
-        if(tiedAggregate && sameLeaguePoints && !Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
-        if(tiedAggregate && sameLeaguePoints && Number(input.extraTimeHomeGoals??0)===Number(input.extraTimeAwayGoals??0) && !Number.isInteger(input.homePenalties)) return {ok:false,reason:"penalties-required"};
-      }
-      void existing;
+      const firstId=match.id.endsWith("-post-f2")?match.id.replace("-post-f2","-post-f1"):match.id.replace("-post-r2","-post-r1");
+      const firstResult=candidate.get(firstId);
+      const tiedAggregate=firstResult && firstResult.homeGoals+input.awayGoals===firstResult.awayGoals+input.homeGoals;
+      const sameLeaguePoints=firstResult && league.getStandings().find(row=>row.clubId===firstResult.home)?.points===league.getStandings().find(row=>row.clubId===firstResult.away)?.points;
+      if(tiedAggregate && sameLeaguePoints && !Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
+      if(tiedAggregate && sameLeaguePoints && Number(input.extraTimeHomeGoals??0)===Number(input.extraTimeAwayGoals??0) && !Number.isInteger(input.homePenalties)) return {ok:false,reason:"penalties-required"};
     }
     if(!Number.isInteger(input?.homeGoals)||input.homeGoals<0||!Number.isInteger(input?.awayGoals)||input.awayGoals<0) return {ok:false,reason:"invalid-score"};
     if(match.extraTimeAllowed&&input.homeGoals===input.awayGoals&&!Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
