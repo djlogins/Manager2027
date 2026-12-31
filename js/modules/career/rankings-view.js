@@ -53,10 +53,12 @@ export function renderCareerRankingsPanel({ career, getClubName = id => id } = {
   const year = Math.max(2027, Number(career.season) || Number(String(career.currentDate ?? "").slice(0, 4)) || 2027);
   const cbfRows = rankingRows(career, "cbf", getClubName, year);
   const conmebolRows = rankingRows(career, "conmebol", getClubName, year);
+  const cbfIsProvisional = (career.rankingsState?.cbfSeasonRecords ?? []).some(row => row.year === year && row.provisional);
   return `
     <section class="career-ranking-intro">
       <p class="eyebrow">RANKINGS OFICIAIS • TEMPORADA ${year}</p>
       <p>As posições iniciais seguem as listas oficiais de 2027. Os pontos de novas temporadas são somados conforme os resultados registrados nesta carreira.</p>
+      ${cbfIsProvisional ? '<p><strong>CBF:</strong> pontuação parcial e provisória, calculada pela classificação atual e pelas fases já alcançadas na Copa do Brasil.</p>' : ""}
     </section>
     ${renderTable({ title: "Ranking Nacional de Clubes", subtitle: "CBF • FUTEBOL MASCULINO", rows: cbfRows, currentClubId: career.clubId })}
     ${renderTable({ title: "Ranking de Clubes", subtitle: "CONMEBOL • AMÉRICA DO SUL", rows: conmebolRows, currentClubId: career.clubId, decimals: 1 })}`;
