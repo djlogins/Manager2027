@@ -1,3 +1,9 @@
+## [0.158.63] — Corrigir abertura de partidas europeias
+
+- Carreiras da temporada 2026/27 continuam iniciando em 01/07/2026 para aproveitar a janela de verão.
+- Ao abrir uma partida marcada em 2026, o motor agora usa o identificador da temporada europeia 2027, evitando erro de temporada inválida.
+- Acrescentado teste de integração para as quatro ligas e sincronizados versão, histórico e cache offline v331.
+
 ## [0.158.62] — Vagas continentais UEFA 2027/28
 
 - Registra a distribuição-base da lista de acesso 2027/28 para Inglaterra, Itália, Espanha e Alemanha: quatro vagas diretas à Champions, vencedor da copa + 5º à Europa League e 6º à Conference League.
