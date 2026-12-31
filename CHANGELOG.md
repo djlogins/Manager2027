@@ -1,3 +1,12 @@
+## [0.158.84] — Etapa 81: correção da disponibilidade da Coppa Italia
+
+### Corrigido
+- Inclui Coppa Italia 2026/27 no catálogo geográfico da Itália, permitindo que apareça na criação de carreira.
+- Vincula os 44 participantes oficiais da competição ao seletor de clubes: 20 da Serie A, 20 da Serie B e quatro da Serie C.
+- Mantém as ligas italianas e a Supercoppa Italiana disponíveis.
+- Acrescenta testes de disponibilidade, quantidade de participantes e validação da escolha de clube.
+- Atualiza a versão do aplicativo e o cache offline para v351.
+
 ## [0.158.83] — Etapa 80: escudos dos clubes espanhóis
 
 ### Incluído
