@@ -1,4 +1,5 @@
 import test from "node:test";
+import { CONMEBOL_RANKING_2027_OFFICIAL } from "../js/data/conmebol-2027.js";
 import assert from "node:assert/strict";
 import {
   calculateCbfLeaguePoints,
@@ -67,4 +68,17 @@ test("dados e evolução dos rankings ficam isolados por carreira", () => {
   assert.equal(getCareerCbfPoints(careerTwo, "clube-a", 2027), 100);
   assert.equal(getCareerConmebolPoints(careerTwo, "clube-a", 2027), 500);
   assert.equal(recordCareerRankingSeason(careerTwo, { year: 2026 }).reason, "invalid-season");
+});
+
+
+test("fotografia CONMEBOL 2027 preserva os valores oficiais dos clubes brasileiros mapeados", () => {
+  const palmeiras = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "palmeiras");
+  const vasco = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "vasco");
+  const bangu = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "bangu");
+  assert.deepEqual(palmeiras, { clubId: "palmeiras", position: 1, historic: 1181.6, performance: 9623, total: 10804.6 });
+  assert.deepEqual(vasco, { clubId: "vasco", position: 44, historic: 457.6, performance: 1210.8, total: 1668.4 });
+  assert.deepEqual(bangu, { clubId: "bangu", position: 261, historic: 8, performance: 0, total: 8 });
+  assert.ok(CONMEBOL_RANKING_2027_OFFICIAL.every(row =>
+    Math.abs(row.historic + row.performance - row.total) < 0.000001
+  ));
 });
