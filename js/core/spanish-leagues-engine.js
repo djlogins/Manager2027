@@ -17,7 +17,7 @@ function wrapLeague(engine, groups) {
 export function createSpanishSegundaSeasonEngine({seasonYear=2027,savedResults=[],teams=getClubsForCompetition(SEGUNDA)}={}) {
  if(!Array.isArray(teams)||teams.length!==22)throw new TypeError("A Segunda División exige 22 clubes.");
  const league=createNationalLeagueEngine({competitionId:SEGUNDA,seasonYear,teams,startDate:String(seasonYear-1)+"-08-15",savedResults,relegationPlaces:4});
- const playoffEngine=createMatchEngine(savedResults),byId=new Map(teams.map(t=>[t.id,t]));
+ const playoffEngine=createMatchEngine(savedResults.filter(r=>String(r.matchId).startsWith(SEGUNDA+"-"+seasonYear+"-promotion-playoff"))),byId=new Map(teams.map(t=>[t.id,t]));
  const map=()=>new Map(playoffEngine.getResults().map(r=>[r.matchId,r]));
  const tieWinner=(matches,results)=>{if(matches.length!==2)return null;const x=results.get(matches[0].id),y=results.get(matches[1].id);if(!x||!y)return null;const home=x.homeGoals+y.awayGoals+Number(y.extraTimeAwayGoals??0),away=x.awayGoals+y.homeGoals+Number(y.extraTimeHomeGoals??0);if(home!==away)return home>away?matches[0].home:matches[0].away;if(Number.isInteger(y.homePenalties)&&Number.isInteger(y.awayPenalties)&&y.homePenalties!==y.awayPenalties)return y.homePenalties>y.awayPenalties?matches[1].home:matches[1].away;return null;};
  const make=(phase,tie,leg,home,away,date)=>({id:SEGUNDA+"-"+seasonYear+"-"+phase+"-"+tie+"-l"+leg,competitionId:SEGUNDA,seasonYear,phase,tieId:tie,leg,round:phase==="promotion-playoff"?43+leg:45+leg,home,away,date,status:"scheduled",allowExtraTime:leg===2,allowExtraTimeOnAggregateTie:leg===2,allowPenalties:true,dateSource:"game-generated"});
@@ -38,7 +38,7 @@ export function createSpanishPrimeraFederacionSeasonEngine({seasonYear=2027,save
  if(source.group1?.length!==20||source.group2?.length!==20)throw new TypeError("A Primera Federación exige dois grupos de 20 clubes.");
  const a=createNationalLeagueEngine({competitionId:FED+"-g1",seasonYear,teams:source.group1,startDate:String(seasonYear-1)+"-08-29",savedResults});
  const b=createNationalLeagueEngine({competitionId:FED+"-g2",seasonYear,teams:source.group2,startDate:String(seasonYear-1)+"-08-29",savedResults});
- const playoffEngine=createMatchEngine(savedResults),byId=new Map([...source.group1,...source.group2].map(t=>[t.id,t]));
+ const playoffEngine=createMatchEngine(savedResults.filter(r=>String(r.matchId).startsWith(FED+"-"+seasonYear+"-playoff-"))),byId=new Map([...source.group1,...source.group2].map(t=>[t.id,t]));
  const results=()=>new Map(playoffEngine.getResults().map(r=>[r.matchId,r]));
  const groupsMeta=[{id:"grupo-1",name:"Grupo 1",clubIds:source.group1.map(t=>t.id)},{id:"grupo-2",name:"Grupo 2",clubIds:source.group2.map(t=>t.id)}];
  const groupComplete=()=>a.getProgress().competitionComplete&&b.getProgress().competitionComplete;
