@@ -672,6 +672,27 @@ export const competitions = Object.freeze([
     calendarPolicy:"Carreira começa em 01/07/2026. A temporada oficial inicia no fim de semana de 23/08/2026 e termina em 30/05/2027.",
     officialSource:"Lega Serie A — datas da temporada 2026/27; FIGC — licenças nacionais dos clubes."
   },
+
+  {
+    id:"italy-serie-b-2026-27", name:"Serie BKT 2026/27", shortName:"Serie B",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega B",
+    tier:"Segunda divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30",
+    gameCalendar:{roundIntervals:Array.from({length:37},(_,index)=>[5,13,21,29].includes(index)?3:7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.",promotion:"Os dois primeiros sobem diretamente à Serie A. A terceira vaga é definida por acesso direto do 3º se a vantagem sobre o 4º superar 14 pontos; caso contrário, playoff entre 3º e 8º.",relegation:"Três últimos rebaixados diretamente; o 17º também cai se ficar a mais de quatro pontos do 16º. Caso contrário, play-out entre 17º e 16º."},
+    rulesStatus:"official-2026-27-clubs-and-promotion-relegation-rules-confirmed; generated-fixtures-not-official-fixture-list",
+    calendarPolicy:"Carreira europeia começa em 01/07/2026. Temporada 2026/27 inicia em 21/08/2026; rodadas geradas pelo Manager2027 não substituem a tabela oficial da Lega B.",
+    officialSource:"Lega B — elenco 2026/27; FIGC Comunicato Ufficiale 25/A, reproduzido no Comunicato Lega Pro 26/L de 29/07/2026."
+  },
+  {
+    id:"italy-serie-c-2026-27", name:"Serie C Sky Wifi 2026/27", shortName:"Serie C",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega Pro",
+    tier:"Terceira divisão", status:"available", participantCount:60, startDate:"2026-08-23", endDate:"2027-06-07",
+    gameCalendar:{roundIntervals:Array.from({length:37},(_,index)=>[3,12,19,26].includes(index)?3:7),minRestDays:3},
+    format:{firstPhase:"60 clubes em três grupos regionais de 20 (Girone A, B e C); cada grupo disputa turno e returno, 38 rodadas e 380 partidas.",promotion:"Os campeões dos três grupos sobem diretamente à Serie B. A quarta vaga é decidida pelo playoff nacional da Serie C, com restrição às equipes Sub-23: Juventus Next Gen, Atalanta U23 e Inter U23 não podem ser promovidas.",relegation:"Rebaixamento à Serie D conforme regulamento FIGC/Lega Pro; o número de vagas e o formato dos play-out são definidos nos comunicados anuais da competição."},
+    rulesStatus:"official-2026-27-organic-and-three-groups-confirmed; promotion-path-confirmed; relegation-playout-format-awaiting-specific-2026-27-competition-communique; generated-fixtures-not-official-fixture-list",
+    calendarPolicy:"Carreira começa em 01/07/2026. A Lega Pro publicou início em 23/08/2026 e término da fase regular em 25/04/2027; calendário interno gerado sem se apresentar como tabela oficial.",
+    officialSource:"Lega Pro — Comunicati 30/L (organico 2026/27), calendário sazonal 2026/27 e regras FIGC de promoção; regras de play-off/play-out da edição 2026/27."
+  },
 ]); 
 
 export function getCompetitionById(competitionId) {
