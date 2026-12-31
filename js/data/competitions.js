@@ -700,7 +700,7 @@ export const competitions = Object.freeze([
     gameCalendar:{roundIntervals:[7,14,13,14,14,42,7,49,77],minRestDays:3},
     format:{firstPhase:"44 clubes: 20 da Serie A, 20 da Serie B e quatro convidados da Serie C. Oito começam no preliminar, 28 entram nos 32-avos e oito cabeças de chave entram nas oitavas.",knockout:"Preliminar, 32-avos, 16-avos, oitavas e quartas em jogo único; semifinais em ida e volta; final em jogo único. Empate em jogos únicos até as quartas: pênaltis após 90 minutos. Semifinais e final: prorrogação e pênaltis se necessário."},
     rulesStatus:"official-2026-27-format-participants-opening-draw-and-bracket-confirmed",
-    calendarPolicy:"Calendário e chave oficial da Lega Serie A 2026/27 importados; a carreira gera resultados próprios sem copiar placares reais."
+    calendarPolicy:"Calendário e chave oficial da Lega Serie A 2026/27 importados; a carreira gera resultados próprios sem copiar placares reais.",
     officialSource:"Lega Serie A — Regolamento Coppa Italia 2026/27 e calendário ufficiale."
   },
   {
