@@ -13,8 +13,8 @@ const ROUND32_PAIRS = [
   ["itb-pisa","itb-empoli"],["sassuolo","itb-cesena"],["itb-cremonese","itb-sampdoria"],["itb-palermo","lecce"]
 ];
 const SEDICESIMI_PAIRS = [[9,4],[11,15],[7,2],[14,0],[1,10],[13,8],[5,6],[12,3]];
-const OTTAVI_PAIRS = [["inter",{winner:0}],["bologna",{winner:1}],[{winner:2},"milan"],[{winner:3},"como"],["roma",{winner:4}],["juventus",{winner:5}],[{winner:6},"atalanta"],[{winner:7},"napoli"]];
-const QUARTER_PAIRS = [[0,1],[2,3],[4,5],[6,7]];
+const OTTAVI_PAIRS = [["inter",{winner:0}],["bologna",{winner:1}],["milan",{winner:2}],["como",{winner:3}],["roma",{winner:4}],["juventus",{winner:5}],["atalanta",{winner:6}],["napoli",{winner:7}]];
+const QUARTER_PAIRS = [[0,1],[3,2],[4,5],[7,6]];
 const DATES = Object.freeze({
   preliminary:["2026-08-08","2026-08-09","2026-08-09","2026-08-08"],
   round32:["2026-08-14","2026-08-14","2026-08-14","2026-08-14","2026-08-15","2026-08-15","2026-08-15","2026-08-15","2026-08-16","2026-08-16","2026-08-16","2026-08-16","2026-08-17","2026-08-17","2026-08-17","2026-08-17"],
