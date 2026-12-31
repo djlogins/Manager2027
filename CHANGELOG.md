@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## [0.158.71] — Concluir corretamente o playoff da Serie B
+- Corrige a decisão do playoff final em dois jogos: quando os placares agregados terminam empatados, a classificação da temporada não bloqueia a conclusão do confronto.
+- Mantém o registro de prorrogação e pênaltis quando necessários e a estrutura de acesso/rebaixamento aprovada.
+- Sincroniza versão, histórico, testes e cache offline v339.
+
+
 ## [0.158.70] — Corrigir calendário e pós-temporada da Serie B italiana
 - Mantém os 380 jogos regulares da Serie B separados dos quatro jogos iniciais de pós-temporada.
 - Libera os dois jogos do playoff de acesso e os dois do play-out somente após a 38ª rodada; as vagas de acesso e rebaixamento são concluídas pelos respectivos mata-matas.
