@@ -53,12 +53,9 @@ function makeFixtures(competitionId, teams, seasonYear, startDate, calendar = {}
     away: match.home
   })));
   const rounds = [...firstLeg, ...secondLeg];
-  // Ligas com temporada partida começam no ano anterior ao identificador da temporada.
-  // Ex.: temporada 2027 começa em 2026; temporada 2028 começa em 2027.
-  const seasonStartDate = shiftDateYear(startDate, seasonYear - 1) ?? startDate;
   return rounds.flatMap(games => games.map(match => ({
     ...match,
-    date: dateForRound(match.round, seasonStartDate, calendar, seasonYear),
+    date: dateForRound(match.round, startDate, calendar, seasonYear),
     status: "scheduled",
     homeGoals: null,
     awayGoals: null,
