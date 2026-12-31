@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { simulateGlobalFootball } from "../js/core/global-football-simulation.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { createCareerRankingsState, getCareerCbfPoints } from "../js/core/club-rankings-engine.js";
 
 const neutralSquads = () => [];
 const neutralStrength = () => 70;
@@ -207,4 +208,46 @@ test("simulação global transfere os quatro eliminados da Libertadores para os 
   assert.ok(sud.phases.some(phase=>phase.id==="grupos"));
   assert.equal(sud.groups && Object.keys(sud.groups).length,8);
   assert.equal(sud.phases.find(phase=>phase.id==="grupos").matches.length,96);
+});
+
+
+test("classificação final das Séries A-D atualiza o ranking CBF dentro do save", () => {
+  const career = {
+    id: "career-ranking-cbf-integration",
+    clubId: "flamengo",
+    competitionId: "brasileirao-serie-a-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState({
+      cbf: [{ clubId: "flamengo", points: 15832 }]
+    }),
+    globalFootballState: {
+      version: 2,
+      competitions: {},
+      seasons: {
+        "2027": {
+          seasonYear: 2027,
+          competitions: {
+            "brasileirao-serie-a-2027": {
+              competitionId: "brasileirao-serie-a-2027",
+              seasonYear: 2027,
+              competitionComplete: true,
+              finalRanking: ["flamengo", "palmeiras", "corinthians", "vasco"]
+            }
+          }
+        }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31",
+    toDate: "2027-12-31",
+    competitionIds: [],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.length, 4);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.find(row => row.clubId === "flamengo").points, 800);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "flamengo", 2027), 19832);
+  assert.equal(career.rankingsState.cbfSeasonRecords.length, 0);
 });
