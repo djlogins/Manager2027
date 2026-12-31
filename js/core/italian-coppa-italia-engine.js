@@ -5,6 +5,7 @@ import { createMatchEngine } from "./match-engine.js";
 const ID = "italy-coppa-italia-2026-27";
 const PRELIMINARY_IDS = ["itb-ascoli","itb-benevento","itb-vicenza","itb-arezzo","itc-potenza","itc-union-brescia","itc-ravenna","itc-catania"];
 const BYE_IDS = ["inter","bologna","como","napoli","juventus","atalanta","milan","fiorentina"];
+const PRELIMINARY_PAIRS = [["itb-ascoli","itc-potenza"],["itb-arezzo","itc-union-brescia"],["itb-benevento","itc-ravenna"],["itb-vicenza","itc-catania"]];
 const DATES = Object.freeze({
   preliminary:"2026-08-09", round32:"2026-08-16",
   round16a:"2026-09-02", round16b:"2026-09-15",
@@ -68,7 +69,7 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
     allowExtraTime:phase==="semi"||phase==="final",neutralVenue:phase==="final",...(leg?{leg}:{}),...extra
   });
   const pairs=(clubs)=>Array.from({length:clubs.length/2},(_,i)=>[clubs[i],clubs[clubs.length-1-i]]);
-  generated.set("preliminary",pairs(participants.preliminary).map(([a,b],i)=>match("preliminary",i,a.id,b.id,DATES.preliminary)));
+  generated.set("preliminary",PRELIMINARY_PAIRS.map(([home,away],i)=>match("preliminary",i,home,away,DATES.preliminary)));
   const getResultMap=()=>resultMap(engine.getResults());
   function build() {
     const results=getResultMap(), phases=[];
