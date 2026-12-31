@@ -1,3 +1,39 @@
+# Histórico de versões
+
+## [0.158.72] — Corrigir conclusão do play-out da Serie B
+- Resolve o empate no placar agregado do play-out pela classificação da temporada, conforme o critério de desempate da liga, sem deixar a quarta vaga de rebaixamento pendente.
+- Mantém o playoff de acesso e a estrutura aprovada da Serie C, sem rebaixamento.
+- Sincroniza versão, testes e cache offline v340.
+
+
+## [0.158.71] — Concluir corretamente o playoff da Serie B
+- Corrige a decisão do playoff final em dois jogos: quando os placares agregados terminam empatados, a classificação da temporada não bloqueia a conclusão do confronto.
+- Mantém o registro de prorrogação e pênaltis quando necessários e a estrutura de acesso/rebaixamento aprovada.
+- Sincroniza versão, histórico, testes e cache offline v339.
+
+
+## [0.158.70] — Corrigir calendário e pós-temporada da Serie B italiana
+- Mantém os 380 jogos regulares da Serie B separados dos quatro jogos iniciais de pós-temporada.
+- Libera os dois jogos do playoff de acesso e os dois do play-out somente após a 38ª rodada; as vagas de acesso e rebaixamento são concluídas pelos respectivos mata-matas.
+- Mantém o playoff de acesso para a terceira vaga da Serie A e o play-out para a quarta vaga de rebaixamento, sem alterar a Serie C.
+- Sincroniza versão do aplicativo, histórico, testes e cache offline v338.
+
+
+## [0.158.69] — Correção do motor da Serie B italiana
+- Restaura o motor e a exportação da Serie B, preservando seus playoffs de acesso e play-out.
+- Mantém as regras aprovadas da Serie C: três acessos diretos, playoff próprio para a quarta vaga e nenhum rebaixamento.
+- Atualiza a versão do aplicativo e o cache offline.
+
+
+## [0.158.68] — Etapa 77: playoff próprio da Serie C e transição equilibrada
+- Mantém a Serie B com 20 clubes: três acessos à Serie A e quatro rebaixamentos à Serie C.
+- Mantém a Serie C com 60 clubes em três grupos de 20; os três campeões sobem diretamente.
+- Implementa a quarta vaga da Serie C por playoff próprio do Manager2027: três vice-campeões e o melhor terceiro, semifinais e final em jogo único, prorrogação e pênaltis quando necessários.
+- Remove integralmente os play-outs e o rebaixamento da Serie C; não há dependência de Serie D.
+- Conecta a transição B/C com quatro clubes em cada sentido, preservando 20 clubes na Serie B e 60 na Serie C.
+- A Coppa Italia Serie C permanece fora do projeto.
+- Atualiza versão do app, testes e cache offline para v336.
+
 ## [0.158.65] — Ajustar validação da transição de temporadas
 
 - Mantém as verificações das quatro ligas europeias e corrige o teste auxiliar brasileiro para validar a temporada-base de 2027.

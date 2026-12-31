@@ -1,5 +1,6 @@
 import { getClubsForCompetition } from "../data/clubs.js";
 import { europeanLeagues2026_27, uefaAccessList2027_28 } from "../data/european-leagues-2026-27.js";
+import { createItalianSerieBSeasonEngine, createItalianSerieCSeasonEngine } from "./italian-leagues-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -658,6 +659,16 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
         }
       };
     }, getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
+  }
+  if (competitionId === "italy-serie-b-2026-27") {
+    const teams = participants?.italySerieB ?? getClubsForCompetition(competitionId);
+    const league = createItalianSerieBSeasonEngine({ seasonYear, savedResults, teams });
+    return league;
+  }
+  if (competitionId === "italy-serie-c-2026-27") {
+    const teams = participants?.italySerieC ?? getClubsForCompetition(competitionId);
+    const league = createItalianSerieCSeasonEngine({ seasonYear, savedResults, teams });
+    return league;
   }
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {

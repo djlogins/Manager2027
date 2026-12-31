@@ -411,7 +411,25 @@ export const competitionRules = Object.freeze({
     relegation:{places:3,decisiveTiePlayoff:"When the tie determines the last relegation place, a single-match playoff is used under FIGC rules."},
     titlePlayoff:"A tie for first place between two clubs is decided by a single match; penalties follow a level score, without extra time.",
     continentalQualification:{source:"UEFA Access List 2027/28 — associação rank 2; ajustes por Coppa Italia, campeões europeus e EPS",championsLeagueLeaguePhase:4,europaLeague:{domesticCupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6},dynamic:true}
-  }
+  },
+
+  "italy-serie-b-2026-27": {
+    source:"FIGC Comunicato Ufficiale 25/A de 28/07/2026; Lega B — regulamento e elenco 2026/27",
+    firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380,calendar:"Lega B 2026/27; rodadas assimétricas; partidas internas geradas pelo Manager2027"},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","draw"],
+    promotion:{direct:2,playoff:{places:[3,4,5,6,7,8],thirdDirectIfLeadOverFourthGreaterThan:14,semifinalAndFinal:"two-legs",extraTimeOnlyIfRegulationRequires:true,penaltiesOnlyWhenRequired:true},destination:"italy-serie-a-2027-28"},
+    relegation:{direct:3,playout:{places:[16,17],leg1At:16,leg2At:17,trigger:"16th is directly relegated if its points lead over 17th is greater than 4; otherwise they play two legs, and 17th survives a tie on points and goal difference unless league-points equality requires extra time and penalties",destination:"italy-serie-c-2027-28"}},
+    notes:["A 4ª equipe é rebaixada diretamente se o 17º terminar a mais de quatro pontos do 16º; caso contrário, disputa play-out.","A terceira vaga de acesso é direta se a vantagem do 3º sobre o 4º superar 14 pontos; caso contrário, playoff entre 3º e 8º."]
+  },
+  "italy-serie-c-2026-27": {
+    source:"Lega Pro/FIGC — composição e fase regular 2026/27; playoff de acesso adaptado e aprovado para o Manager2027",
+    firstPhase:{type:"three-regional-double-round-robin-groups",groups:3,clubsPerGroup:20,rounds:38,matchesPerGroup:380,totalMatches:1140},
+    groups:["Girone A","Girone B","Girone C"],
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","draw"],
+    promotion:{direct:3,onePerGroup:true,playoff:{additionalPlaces:1,teams:4,qualifiers:["three group runners-up","best third-place team across groups"],ineligibleClubs:["itc-juventus-next-gen","itc-atalanta-u23","itc-inter-u23"],semifinals:"single-match",pairings:["best runner-up vs best third-place","second-best runner-up vs third-best runner-up"],higherCampaignHomeAdvantage:true,final:"single-match",finalVenue:"neutral",tieBreak:"extra-time-then-penalties"},destination:"italy-serie-b-2027-28"},
+    relegation:{direct:0,playout:null,total:0,destination:null},
+    notes:["Os três campeões de grupo garantem acesso direto à Serie B.","A quarta vaga é decidida em playoff próprio do Manager2027: três vice-campeões e o melhor terceiro; semifinal e final em jogo único, prorrogação e pênaltis se necessário.","A Serie C não tem rebaixamento, play-out ou dependência da Serie D.","A Coppa Italia Serie C não integra o Manager2027 nesta etapa."]
+  },
 });
 
 export function getCompetitionRules(competitionId) {
