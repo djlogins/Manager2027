@@ -614,6 +614,28 @@ export function simulateGlobalFootball(career, {
       }
     }
 
+    // A convenção CONMEBOL concede 50 pontos anuais ao campeão da liga nacional.
+    const domesticLeagueIds = [
+      "brasileirao-serie-a-2027", "liga-profesional-argentina-2027",
+      "division-profesional-bolivia-2027", "chile-primera-2027",
+      "liga-betplay-colombia-2027", "liga-pro-ecuador-2027",
+      "paraguay-primera-2027", "peru-liga-1-2027",
+      "uruguay-primera-2027", "venezuela-liga-futve-2027"
+    ];
+    for (const competitionId of domesticLeagueIds) {
+      const snapshot = season.competitions[competitionId];
+      if (snapshot?.competitionComplete !== true) continue;
+      const source = "domestic-league-champion:" + competitionId;
+      for (const [key, row] of conmebolBySource) {
+        if (row.source === source) conmebolBySource.delete(key);
+      }
+      if (typeof snapshot.champion === "string" && snapshot.champion) {
+        conmebolBySource.set(snapshot.champion + ":" + source, {
+          clubId: snapshot.champion, points: 50, source
+        });
+      }
+    }
+
     if (!cbfBySource.size && !conmebolBySource.size) continue;
     const recorded = recordCareerRankingSeason(rankingsState, {
       year,
