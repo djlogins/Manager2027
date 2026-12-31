@@ -212,7 +212,7 @@ export const CBF_RANKING_2027_OFFICIAL = Object.freeze([
   ["vitoria-es",136,407],["uniao-to",137,404],["guapore",138,400],["velo-clube",139,380],
   ["betim",139,380],["porto-ba",139,380],["maguary",139,380],["ivinhema",139,380],
   ["xv-piracicaba",146,357],["sao-joseense",146,357],["penedense",148,329],["porto-vitoria",148,329],
-  ["castanhal",150,326],["princesa-solimoes",151,317],["rio-branco-ac",151,317],["santo-andre",153,306],
+  ["castanhal",150,326],["princesa-solimoes",151,317],["rio-branco-ac",151,317],
   ["sampaio-correa-rj",155,305],["serra-branca",155,305],["iape",155,305],["laguna",155,305],
   ["piaui",155,305],["galvez",155,305],["araguaina-to",155,305],["monte-roraima",155,305],
   ["jequie",163,304],["petrolina",166,303],["real-brasilia",166,303],["campinense",168,285],
@@ -220,7 +220,7 @@ export const CBF_RANKING_2027_OFFICIAL = Object.freeze([
   ["novo-hamburgo",174,255],["agro",174,255],["decisao",174,255],["camboriu",184,216],
   ["horizonte",185,204],["ji-parana",191,200],["sao-jose-sp",195,153],["murici",208,150],
   ["primavera",210,125],["desportiva-ferroviaria",210,125],["independente-ap",210,125],
-  ["parana-clube",222,84],["urT",223,76],["ic as a",223,76],["cameta",195,153],
+  ["parana-clube",222,84],["urt",223,76],["icasa",223,76],["cameta",195,153],
   ["villa-nova",208,150],["cruzeiro-al",214,102],["nova-mutum",217,100],["dourados-ms",217,100],
-  ["paranoa-df",223,76],["porto-velho",77,1329]
+  ["paranoa-df",223,76],
 ].map(([clubId, position, points]) => Object.freeze({ clubId, position, points })));
