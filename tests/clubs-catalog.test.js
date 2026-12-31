@@ -301,7 +301,7 @@ test("participantes da Copa del Rey usam escudos confirmados sempre que há arqu
   const copaClubs = getClubsForCompetition("spain-copa-del-rey-2026-27");
   assert.equal(copaClubs.length, 126);
   const withCrest = copaClubs.filter(club => club.crest || club.crestSource);
-  assert.ok(withCrest.length >= 107, "escudos vinculados: " + withCrest.length + "/126");
+  assert.ok(withCrest.length >= 116, "escudos vinculados: " + withCrest.length + "/126");
   for (const id of Object.keys(spanishCrestSources)) {
     const club = getClubById(id);
     assert.ok(club && club.crestSource?.startsWith("https://"), "Fonte de escudo não aplicada: " + id);
