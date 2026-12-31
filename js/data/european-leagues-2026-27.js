@@ -1,8 +1,31 @@
 // Participantes oficiais das quatro ligas europeias na temporada 2026/27.
 // As listas são separadas por competição para permitir atualização anual sem alterar IDs de clubes.
+const officialSpanishCrests = Object.freeze({
+  "athletic-club":"https://assets.laliga.com/assets/2019/06/07/xsmall/athletic.png",
+  "atletico-madrid":"https://assets.laliga.com/assets/2024/06/17/xsmall/cbc5c8cc8c3e8abd0e175c00ee53b723.png",
+  "osasuna":"https://assets.laliga.com/assets/2019/06/07/xsmall/osasuna.png",
+  "celta-vigo":"https://assets.laliga.com/assets/2025/07/11/xsmall/0a796827f9e758d7d750db805adde7c5.png",
+  "alaves":"https://assets.laliga.com/assets/2020/09/01/xsmall/27002754a98bf535807fe49a24cc63ea.png",
+  "elche":"https://assets.laliga.com/assets/2019/06/07/xsmall/elche.png",
+  "barcelona":"https://assets.laliga.com/assets/2019/06/07/xsmall/barcelona.png",
+  "getafe":"https://assets.laliga.com/assets/2023/05/12/xsmall/dc59645c96bc2c9010341c16dd6d4bfa.png",
+  "levante":"https://assets.laliga.com/assets/2019/06/07/xsmall/levante.png",
+  "malaga":"https://assets.laliga.com/assets/2019/06/07/xsmall/malaga.png",
+  "racing-santander":"https://assets.laliga.com/assets/2019/06/07/xsmall/racing.png",
+  "rayo-vallecano":"https://assets.laliga.com/assets/2023/04/27/xsmall/57d9950a8745ead226c04d37235c0786.png",
+  "deportivo-la-coruna":"https://assets.laliga.com/assets/2026/06/24/xsmall/6b88661529a2c06840c8bf6bddd90970.png",
+  "espanyol":"https://assets.laliga.com/assets/2025/07/02/xsmall/e9177f6edd72c6360602adbca85e442f.png",
+  "real-betis":"https://assets.laliga.com/assets/2022/09/15/xsmall/e4a09419d3bd115b8f3dab73d480e146.png",
+  "real-madrid":"https://assets.laliga.com/assets/2019/06/07/xsmall/real-madrid.png",
+  "real-sociedad":"https://assets.laliga.com/assets/2019/06/07/xsmall/real-sociedad.png",
+  "sevilla":"https://assets.laliga.com/assets/2019/06/07/xsmall/sevilla.png",
+  "valencia":"https://assets.laliga.com/assets/2019/06/07/xsmall/valencia.png",
+  "villarreal":"https://assets.laliga.com/assets/2019/06/07/xsmall/villarreal.png"
+});
 const club = (id, name, country, competitionId) => Object.freeze({
   id, name, country, countryId: country === "Inglaterra" ? "england" : country === "Espanha" ? "spain" : country === "Alemanha" ? "germany" : "italy",
-  competitionIds: Object.freeze([competitionId])
+  competitionIds: Object.freeze([competitionId]),
+  ...(country === "Espanha" && officialSpanishCrests[id] ? { crestSource: officialSpanishCrests[id] } : {})
 });
 
 export const europeanLeagueClubs2026_27 = Object.freeze([
