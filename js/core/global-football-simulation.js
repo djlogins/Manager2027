@@ -4,7 +4,7 @@ import { getClubById, getClubsForCompetition } from "../data/clubs.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { buildGlobalFixtureSchedule } from "./global-fixture-scheduler.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
-import { getItalianSeasonParticipants } from "./italian-season-transition.js";
+import { getItalianSeasonParticipants, getItalianSupercoppaParticipants } from "./italian-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { allocateConmebolSeason, collectConmebolNationalPlaces } from "./conmebol-qualification.js";
@@ -158,8 +158,11 @@ export function simulateGlobalFootball(career, {
         const historicalLibertadores = previousState.seasons[String(historicalYear)]?.competitions?.["libertadores-2027"]?.progressSnapshot;
         const historicalParticipants = {
           ...(getBrazilianSeasonParticipants(previousState, historicalYear) ?? {}),
+          ...(competitionId === "italy-supercoppa-2026-27" && getItalianSupercoppaParticipants(previousState, historicalYear) ? { italySupercoppa: getItalianSupercoppaParticipants(previousState, historicalYear) } : {}),
           ...(competitionId === "supercopa-do-brasil-2027" && getSupercopaParticipants(previousState, historicalYear)
             ? { supercopa: getSupercopaParticipants(previousState, historicalYear) } : {}),
+          ...(competitionId === "italy-supercoppa-2026-27" && getItalianSupercoppaParticipants(previousState, historicalYear)
+            ? { italySupercoppa: getItalianSupercoppaParticipants(previousState, historicalYear) } : {}),
           ...(competitionId === "recopa-sul-americana-2027" && getRecopaParticipants(previousState, historicalYear)
             ? { recopa: getRecopaParticipants(previousState, historicalYear) } : {}),
           ...(getChilePlayoffParticipantsForYear(previousState, historicalYear)
@@ -257,6 +260,7 @@ export function simulateGlobalFootball(career, {
     const combinedBase = { ...(base ?? {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}) };
     if (Object.keys(combinedBase).length) participantsByYear.set(year, combinedBase);
     const supercopa = getSupercopaParticipants(previousState, year);
+    const italianSupercoppa = getItalianSupercoppaParticipants(previousState, year);
     const recopa = getRecopaParticipants(previousState, year);
     const chile4Playoff = getChilePlayoffParticipantsForYear(previousState, year);
     const previousSeason = previousState.seasons[String(year - 1)];
@@ -269,7 +273,7 @@ export function simulateGlobalFootball(career, {
       missing: conmebolAllocation.missing ?? []
     } : null;
     const participants = {
-      ...combinedBase, ...(supercopa ? { supercopa } : {}),
+      ...combinedBase, ...(supercopa ? { supercopa } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}),
       ...(recopa ? { recopa } : {}),
       ...(chile4Playoff ? { chile4Playoff } : {}),
       ...(conmebol ? { conmebol } : {})
@@ -336,7 +340,7 @@ export function simulateGlobalFootball(career, {
       };
       const hasNationalParticipants = participants &&
         ["serieA", "serieB", "serieC", "serieD"].every(key => Array.isArray(participants[key]));
-      const hasSupercopaParticipants = Array.isArray(participants?.supercopa);
+      const hasSupercopaParticipants = Array.isArray(participants?.supercopa) || Array.isArray(participants?.italySupercoppa);
       if (seasonYear >= 2028 &&
           ((hasNationalParticipants && !refreshedParticipantYears.has(seasonYear)) ||
            (hasSupercopaParticipants && !refreshedSupercopaYears.has(seasonYear)))) {
