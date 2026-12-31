@@ -1,6 +1,7 @@
 import { LIBERTADORES_2027, SULAMERICANA_2027 } from "./conmebol-2027.js";
 import { europeanLeagueClubs2026_27 } from "./european-leagues-2026-27.js";
 import { italianLeagueClubs2026_27 } from "./italian-leagues-2026-27.js";
+import { spanishSegunda2026_27, spanishPrimeraFederacion2026_27 } from "./spanish-leagues-2026-27.js";
 
 // Catálogo inicial de participantes das competições estaduais de 2027.
 // Escudos oficiais do Carioca e do Paulistão vinculados aos assets locais.
@@ -644,7 +645,9 @@ export const clubs = Object.freeze([
   { id: "ucv-venezuela", name: "Universidad Central (UCV)", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"], crest: "assets/crests/venezuela/ucv-venezuela.svg" },
   { id: "zamora", name: "Zamora FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"], crest: "assets/crests/venezuela/zamora.svg" },
   ...europeanLeagueClubs2026_27,
-  ...italianLeagueClubs2026_27
+  ...italianLeagueClubs2026_27,
+  ...spanishSegunda2026_27,
+  ...spanishPrimeraFederacion2026_27
 ]);
 
 export function getClubsForCompetition(competitionId) {
