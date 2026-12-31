@@ -578,7 +578,7 @@ export function simulateGlobalFootball(career, {
   return {
     ok: true,
     career: {
-      ...career, globalFootballState: previousState,
+      ...career, globalFootballState: previousState, rankingsState,
       ...(competitionIds.includes(career.competitionId) ? { matchResults: selectedCompetitionResults } : {}),
       season: lastYear, updatedAt: new Date().toISOString()
     },
