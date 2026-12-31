@@ -149,21 +149,22 @@ export function calculateConmebolCompetitionSeasonRecords({ competition, progres
       }
     }
 
-    if (!["grupos", "oitavas", "quartas", "semifinal", "final"].includes(phase.id)) return;
-    for (const match of phase.matches ?? []) {
-      if (!Number.isInteger(match.homeGoals) || !Number.isInteger(match.awayGoals)) continue;
-      const home = match.home, away = match.away;
-      if (!home || !away) continue;
-      const homeStats = ensure(home), awayStats = ensure(away);
-      if (match.homeGoals > match.awayGoals) homeStats.wins++;
-      else if (match.awayGoals > match.homeGoals) awayStats.wins++;
-      else { homeStats.draws++; awayStats.draws++; }
+    if (["grupos", "oitavas", "quartas", "semifinal", "final"].includes(phase.id)) {
+      for (const match of phase.matches ?? []) {
+        if (!Number.isInteger(match.homeGoals) || !Number.isInteger(match.awayGoals)) continue;
+        const home = match.home, away = match.away;
+        if (!home || !away) continue;
+        const homeStats = ensure(home), awayStats = ensure(away);
+        if (match.homeGoals > match.awayGoals) homeStats.wins++;
+        else if (match.awayGoals > match.homeGoals) awayStats.wins++;
+        else { homeStats.draws++; awayStats.draws++; }
+      }
     }
 
     const achievementByPhase = tableId === "libertadores"
       ? { oitavas: "roundOf16", quartas: "quarterfinal", semifinal: "semifinal" }
       : { playoff: "playoff", oitavas: "playoff", quartas: "quarterfinal", semifinal: "semifinal" };
-    const achievement = achievementByPhase[phase.id];
+    const achievement = achievementByPhase[phase.id] ?? (tableId === "sudamericana" && phase.id === "playoff" ? "playoff" : null);
     if (!achievement || phase.state !== "completed") return;
     const nextParticipants = participantsFor(phases[index + 1]);
     for (const clubId of clubs) {
