@@ -84,3 +84,9 @@ test("Etapa 76: os 20 clubes da Serie A usam escudos oficiais da Lega Serie A", 
   assert.equal(clubs.length,20);
   assert.ok(clubs.every(club => /^https:\/\/media-sdp\.legaseriea\.it\/clubLogos\//.test(club.crestSource ?? "")));
 });
+
+test("Etapa 76: os 18 clubes da Bundesliga usam escudos atuais", () => {
+  const clubs = getClubsForCompetition("germany-bundesliga-2026-27");
+  assert.equal(clubs.length,18);
+  assert.ok(clubs.every(club => /^https:\/\/assets\.football-logos\.cc\/logos\/germany\/1500x1500\/.+\.png$/.test(club.crestSource ?? "")));
+});
