@@ -164,6 +164,6 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
     getProgress:build,getGroups:()=>[],getStandings:()=>[],getTopScorers:()=>[],
     getStatistics:()=>({clubs:44,phases:7,matchesPlayed:engine.getResults().length,matchesTotal:45}),
     getRules:()=>({participants:44,entry:{preliminary:8,round32:28,roundOf16:8},singleMatch:["preliminary","round32","round16","roundOf16","quarter","final"],semifinal:"two-legs",extraTime:["semifinal","final"],penalties:"after-extra-time-in-semi-and-final;direct-after-90-in-single-match-rounds"}),
-    getNationalPlaces:()=>({status:"not-applicable"}),getCoverage:()=>"44 clubes: 20 Serie A, 20 Serie B e quatro convidados da Serie C. Formato de sete fases conforme regulamento da Lega Serie A; confrontos subsequentes gerados conforme chave do jogo."
+    getNationalPlaces:()=>({status:"not-applicable"}),getCoverage:()=>"44 clubes: 20 Serie A, 20 Serie B e quatro convidados da Serie C. Turno preliminar e trentaduesimi seguem a tabela oficial; chave e mandos respeitam as posições de entrada e o regulamento da Lega Serie A."
   });
 }
