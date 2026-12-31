@@ -1,5 +1,5 @@
 import { clubs as clubCatalog, getClubsForCompetition } from "../data/clubs.js";
-import { spanishCopaDelRey2026_27 } from "../data/spanish-copa-del-rey-2026-27.js";
+import { spanishCopaDelRey2026_27, spanishCopaDelReyReserveClubs2026_27 } from "../data/spanish-copa-del-rey-2026-27.js";
 const IDS=Object.freeze({laliga:"spain-laliga-2026-27",segunda:"spain-segunda-2026-27",federacion:"spain-primera-federacion-2026-27",copa:"spain-copa-del-rey-2026-27"});
 const unique=values=>[...new Set((values??[]).filter(Boolean))];
 function progress(state,year,id){const value=state?.seasons?.[String(year)]?.competitions?.[id];return value?.progressSnapshot??value??null;}
@@ -74,7 +74,13 @@ export function getSpanishCopaDelReyParticipants(state,seasonYear,{clubs}={}){
  if(sixth[0])firstFedIds.push(sixth[0].clubId);
  if(firstFedIds.length!==11){firstFedIds=spanishCopaDelRey2026_27.filter(t=>t.tier==="primera-federacion").map(t=>t.id);}
  const primeraFedTeams=objects(firstFedIds,catalog);
- const lower=spanishCopaDelRey2026_27.filter(t=>["segunda-federacion","tercera-federacion","copa-federacion","territorial"].includes(t.tier)).map(t=>({...t}));
+ const occupied=new Set([...laligaTeams,...segundaTeams,...primeraFedTeams].map(t=>t.id));
+ const lowerBase=spanishCopaDelRey2026_27.filter(t=>["segunda-federacion","tercera-federacion","copa-federacion","territorial"].includes(t.tier));
+ const lowerSecond=lowerBase.filter(t=>t.tier==="segunda-federacion"&&!occupied.has(t.id));
+ const reserveNeeded=Math.max(0,25-lowerSecond.length);
+ const reserve=spanishCopaDelReyReserveClubs2026_27.filter(t=>!occupied.has(t.id)).slice(0,reserveNeeded);
+ const lowerOther=lowerBase.filter(t=>t.tier!=="segunda-federacion");
+ const lower=[...lowerSecond,...reserve,...lowerOther].map(t=>({...t}));
  const all=[...laligaTeams,...segundaTeams,...primeraFedTeams,...lower];
  const supercopa=getSpanishSupercopaParticipants(state,seasonYear);
  if(!supercopa||supercopa.length!==4)return null;
