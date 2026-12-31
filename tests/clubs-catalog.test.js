@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { clubs, getClubsForCompetition, getClubById } from "../js/data/clubs.js";
+import { spanishCrestSources } from "../js/data/spanish-crest-sources.js";
 import { competitions } from "../js/data/competitions.js";
 import { getPlayableCompetitionsForCountry } from "../js/core/career-selection.js";
 import { brasileiraoSerieD2027Clubs } from "../js/data/brazilian-national-competitions.js";
@@ -12,7 +13,7 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 788);
+  assert.equal(clubs.length, 928);
   assert.equal(getClubsForCompetition('venezuela-liga-futve-2027').length, 14);
   assert.equal(getClubsForCompetition('uruguay-primera-2027').length, 16);
   assert.equal(getClubsForCompetition('copa-auf-uruguay-2027').length, 44);
@@ -280,4 +281,29 @@ test("clubes paraguaios da primeira divisão e escudos adicionais usam fontes ex
   const club=getClubById(id);
   assert.ok(club && (club.crestSource??"").startsWith("https://"), id+" precisa de escudo");
  }
+});
+
+
+test("clubes das ligas espanholas têm escudos reais vinculados", () => {
+  const leagueClubs = [
+    ...getClubsForCompetition("spain-laliga-2026-27"),
+    ...getClubsForCompetition("spain-segunda-2026-27"),
+    ...getClubsForCompetition("spain-primera-federacion-2026-27")
+  ];
+  const unique = [...new Map(leagueClubs.map(club => [club.id, club])).values()];
+  assert.equal(unique.length, 82);
+  for (const club of unique) {
+    assert.ok((club.crestSource ?? "").startsWith("https://"), "Escudo ausente: " + club.id);
+  }
+});
+
+test("participantes da Copa del Rey usam escudos confirmados sempre que há arquivo disponível", () => {
+  const copaClubs = getClubsForCompetition("spain-copa-del-rey-2026-27");
+  assert.equal(copaClubs.length, 126);
+  const withCrest = copaClubs.filter(club => club.crest || club.crestSource);
+  assert.ok(withCrest.length >= 120, "escudos vinculados: " + withCrest.length + "/126");
+  for (const id of Object.keys(spanishCrestSources)) {
+    const club = getClubById(id);
+    assert.ok(club && club.crestSource?.startsWith("https://"), "Fonte de escudo não aplicada: " + id);
+  }
 });
