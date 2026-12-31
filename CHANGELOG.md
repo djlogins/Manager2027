@@ -1,3 +1,8 @@
+## [0.158.34] — Etapa 75: correções de validação dos rankings
+- Corrige a expectativa de pontuação CONMEBOL para incluir os pontos de participação na fase de grupos junto ao desempenho informado.
+- Sincroniza o número do cache offline com a versão atual do aplicativo.
+- Mantém a remoção da Copa Sul-Sudeste e os motores de pontuação em desenvolvimento.
+
 ## [0.158.33] — Etapa 75: motores iniciais dos rankings
 - Cria cálculos CBF e CONMEBOL para desempenho de novas temporadas, com pesos e depreciação documentados.
 - Mantém a pontuação oficial inicial como base externa, sem inventar posições ou valores ausentes; pontuações CBF de posições sem tabela confirmada permanecem sem cálculo.
