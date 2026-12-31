@@ -1,3 +1,9 @@
+## [0.158.65] — Ajustar validação da transição de temporadas
+
+- Mantém as verificações das quatro ligas europeias e corrige o teste auxiliar brasileiro para validar a temporada-base de 2027.
+- Não cria participantes artificiais para 2028: a próxima temporada brasileira continua dependendo dos resultados anteriores e das regras de acesso/rebaixamento.
+- Atualiza versão do app e cache offline para v333.
+
 ## [0.158.64] — Corrigir repetição de rodadas entre temporadas europeias
 
 - Ajusta o ano-base das datas de cada temporada partida: 2026/27 começa em 2026 e 2027/28 começa em 2027, evitando que o calendário global coloque as mesmas rodadas em duas temporadas diferentes.
