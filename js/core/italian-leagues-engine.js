@@ -87,7 +87,7 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
           fixture(competitionId+"-"+seasonYear+"-post-f1",competitionId,seasonYear,42,"promotion-playoff-final",sw1,sw2,dateForSeason(seasonYear,"-06-06")),
           fixture(competitionId+"-"+seasonYear+"-post-f2",competitionId,seasonYear,43,"promotion-playoff-final",sw2,sw1,dateForSeason(seasonYear,"-06-10"))
         ];
-        promotionWinner = twoLegWinner(final[0],final[1],results,ranking,{extraTimeOnEqualLeaguePoints:true,leaguePoints});
+        promotionWinner = twoLegWinner(final[0],final[1],results,ranking);
         promotionPending = !promotionWinner;
         if (!promotionWinner) post.push(...final.filter(match=>!results.has(match.id)));
         else promoted.push(promotionWinner);
