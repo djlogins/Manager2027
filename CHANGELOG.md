@@ -1,3 +1,9 @@
+## [0.158.60] — Escudos da Bundesliga 2026/27
+
+- Vincula os 18 escudos atuais da Bundesliga aos clubes alemães da temporada 2026/27.
+- As quatro ligas europeias agora têm escudos vinculados para todos os 78 participantes.
+- Atualiza versão do app para 0.158.60 e cache offline para v328.
+
 ## [0.158.59] — Escudos oficiais da Serie A italiana
 
 - Vincula os 20 escudos oficiais da Lega Serie A aos clubes italianos 2026/27.
