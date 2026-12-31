@@ -123,7 +123,14 @@ export function createItalianCoppaItaliaSeasonEngine({seasonYear=2027,savedResul
       if(aggregateHome!==aggregateAway&&(input?.extraTimeHomeGoals!==undefined||input?.homePenalties!==undefined))return {ok:false,reason:"extra-time-not-required"};
     }
     if(m.allowExtraTime&&m.phase==="final"&&input?.homeGoals===input?.awayGoals&&input?.extraTimeHomeGoals===undefined)return {ok:false,reason:"extra-time-required"};
-    if(m.allowPenalties&&m.leg!==1&&input?.homeGoals===input?.awayGoals&&!input?.homePenalties&&m.phase!=="semi"&&m.phase!=="final")return {ok:false,reason:"draw-requires-penalties"};
+    if(m.phase==="final"&&input?.extraTimeHomeGoals!==undefined&&input.extraTimeHomeGoals===input.extraTimeAwayGoals&&input?.homePenalties===undefined)return {ok:false,reason:"extra-time-tie-requires-penalties"};
+    if(m.phase==="semi"&&m.leg===2){
+      const first=available.find(x=>x.tieId===m.tieId&&x.leg===1), prior=first?getResultMap().get(first.id):null;
+      const totalHome=prior.homeGoals+Number(input?.awayGoals)+Number(input?.extraTimeAwayGoals??0);
+      const totalAway=prior.awayGoals+Number(input?.homeGoals)+Number(input?.extraTimeHomeGoals??0);
+      if(totalHome===totalAway&&input?.extraTimeHomeGoals!==undefined&&input?.homePenalties===undefined)return {ok:false,reason:"extra-time-tie-requires-penalties"};
+    }
+    if(m.allowPenalties&&m.leg!==1&&input?.homeGoals===input?.awayGoals&&input?.homePenalties===undefined&&m.phase!=="semi"&&m.phase!=="final")return {ok:false,reason:"draw-requires-penalties"};
     return engine.record(m,input);
   }
   return Object.freeze({
