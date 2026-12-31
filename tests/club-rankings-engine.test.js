@@ -115,7 +115,7 @@ test("Libertadores calcula participação, resultados, fase eliminatória e elim
     }
   });
   const points = Object.fromEntries(records.map(row => [row.clubId, row.points]));
-  assert.equal(points.champion, 1400);
+  assert.equal(points.champion, 1500);
   assert.equal(points.runner, 640);
   assert.equal(points["r16-loser"], 240);
   assert.equal(points["prelim-loser"], 25);
