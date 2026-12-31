@@ -78,3 +78,9 @@ test("Etapa 76: os 20 clubes da Premier League usam escudos oficiais da liga", (
   assert.equal(clubs.length,20);
   assert.ok(clubs.every(club => /^https:\/\/resources\.premierleague\.com\/premierleague25\/badges-alt\/\d+\.svg$/.test(club.crestSource ?? "")));
 });
+
+test("Etapa 76: os 20 clubes da Serie A usam escudos oficiais da Lega Serie A", () => {
+  const clubs = getClubsForCompetition("italy-serie-a-2026-27");
+  assert.equal(clubs.length,20);
+  assert.ok(clubs.every(club => /^https:\/\/media-sdp\.legaseriea\.it\/clubLogos\//.test(club.crestSource ?? "")));
+});
