@@ -1,3 +1,9 @@
+## [0.158.47] — Atualização parcial do ranking CBF
+
+- Atualiza a pontuação CBF durante a temporada conforme a classificação atual das ligas com tabela única e as fases alcançadas na Copa do Brasil.
+- Identifica a pontuação CBF como provisória até o encerramento das competições e substitui os valores parciais pelos definitivos ao concluir a temporada.
+- Inclui testes de integração e atualiza versão para 0.158.47 e cache offline para v315.
+
 ## [0.158.46] — Painel dos rankings oficiais
 
 - Adiciona uma área própria na carreira para consultar os rankings CBF e CONMEBOL, com posição inicial de 2027, pontos atualizados e destaque para o clube do treinador.
