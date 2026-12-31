@@ -54,7 +54,7 @@ function matchResult(match, resultMap) {
 function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }) {
   const ranking = rankedMap(standings), leaguePoints = pointsMap(standings);
   const third = standings[2], fourth = standings[3];
-  const thirdDirect = Boolean(third && fourth && third.points - fourth.points > 14);
+  const thirdDirect = false; // A terceira vaga é sempre decidida pelo playoff aprovado para esta etapa.
   const post = [];
   let promoted = standings.slice(0, 2).map(row => row.clubId);
   let promotionWinner = thirdDirect ? third?.clubId ?? null : null;
@@ -97,7 +97,7 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
 
   const fourthPlace = standings[15], fifthPlace = standings[16];
   const relegationGap = fourthPlace && fifthPlace ? fourthPlace.points - fifthPlace.points : 0;
-  const directFourthRelegated = Boolean(fourthPlace && fifthPlace && relegationGap > 4);
+  const directFourthRelegated = false; // A quarta queda é sempre decidida pelo play-out desta etapa.
   if (directFourthRelegated) relegated.push(fourthPlace.clubId);
   else if (fourthPlace && fifthPlace) {
     const playOut = [
@@ -127,11 +127,14 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
   const getPost = () => buildSerieBPostSeason({
     competitionId, seasonYear, standings: league.getStandings(), results: postResults
   });
-  const getFixtures = () => [
+  const getFixtures = () => {
+    if (!league.getProgress().competitionComplete) return league.getFixtures();
+    return [
     ...league.getFixtures(),
     ...[...postResults.values()].map(result => ({ ...result, status: "played" })),
     ...getPost().fixtures.map(match => matchResult(match, postResults))
   ];
+  };
   const getResults = () => [...league.getResults(), ...postResults.values()];
   const recordMatchResult = (matchId, input) => {
     if (league.getFixtures().some(match => match.id === matchId)) return league.recordMatchResult(matchId, input);
