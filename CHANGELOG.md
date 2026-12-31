@@ -1,13 +1,12 @@
 # Histórico de versões
 
-## [0.158.66] — Etapa 77: divisões italianas Serie B e Serie C 2026/27
-- Cadastra os 20 participantes oficiais da Serie B e os 60 participantes da Serie C, organizados nos três grupos regionais oficiais.
-- Disponibiliza as duas divisões na seleção de carreira italiana e integra seus motores de temporada, classificação e calendário.
-- Registra as regras FIGC 2026/27 de promoção e rebaixamento da Serie B, incluindo os critérios de playoff e play-out.
-- Registra os três acessos diretos da Serie C e a vaga adicional por playoff nacional; impede promoção das equipes Sub-23.
-- Vincula escudos oficiais publicados pela Lega B e pela Lega Pro aos 80 participantes das duas divisões.
-- Mantém explícito que a simulação dos playoffs de acesso e dos play-outs de rebaixamento ainda precisa ser concluída antes da liberação final.
-- Atualiza versão, testes e cache offline.
+## [0.158.67] — Etapa 77: pós-temporada e transições das divisões italianas
+- Implementa os playoffs e o play-out da Serie B 2026/27 com confrontos em ida única/ida e volta, critérios de classificação, prorrogação e pênaltis quando o regulamento determina.
+- Implementa os play-outs da Serie C por grupo: 16º x 19º e 17º x 18º, em ida e volta, com limite de oito pontos; registra as nove vagas de rebaixamento à Serie D.
+- Mantém a quarta promoção da Serie C pendente da fase nacional de playoffs, que inclui a vencedora da Coppa Italia Serie C; não inventa esse participante nem um vencedor.
+- Liga as saídas da Serie B às entradas da Serie C, as saídas da Serie C às entradas da Serie B e os rebaixamentos à Serie A; a composição completa da próxima Serie C aguarda os nove promovidos da Serie D, divisão ainda fora desta etapa.
+- Inclui snapshots das classificações italianas na simulação global e preparação da composição futura das duas divisões.
+- Atualiza versão do app, testes e cache offline para v335.
 
 ## [0.158.65] — Ajustar validação da transição de temporadas
 
