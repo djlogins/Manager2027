@@ -5,6 +5,7 @@ import { competitions as competitionCatalog } from "../data/competitions.js";
 import { createSeasonEngine } from "./season-engine.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
+import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { getChilePlayoffSetup } from "./chile-qualification.js";
 import { getClubsForCompetition } from "../data/clubs.js";
 
@@ -114,6 +115,10 @@ export function buildGlobalFixtureSchedule(career, {
           if (competition.id === "supercopa-do-brasil-2027") {
             const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
             if (qualified) seasonParticipants.supercopa = qualified;
+          }
+          if (competition.id === "recopa-sul-americana-2027") {
+            const qualified = getRecopaParticipants(career.globalFootballState, seasonYear);
+            if (qualified) seasonParticipants.recopa = qualified;
           }
           const comps = career.globalFootballState?.seasons?.[String(seasonYear)]?.competitions ?? {};
           const libertadoresProgress = comps["libertadores-2027"]?.progressSnapshot;
