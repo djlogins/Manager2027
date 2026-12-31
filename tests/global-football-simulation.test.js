@@ -336,7 +336,8 @@ test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores
       version: 2, competitions: {}, seasons: {
         "2027": { seasonYear: 2027, competitions: {
           "libertadores-2027": { competitionComplete: true, progressSnapshot: libertadores },
-          "sul-americana-2027": { competitionComplete: false, progressSnapshot: sulAmericana }
+          "sul-americana-2027": { competitionComplete: false, progressSnapshot: sulAmericana },
+          "liga-profesional-argentina-2027": { competitionComplete: true, champion: "domestic-champion" }
         } }
       }
     }
@@ -349,4 +350,5 @@ test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-champion", 2027), 1500);
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-r16-loser", 2027), 100);
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-suda", 2027), 108);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "domestic-champion", 2027), 50);
 });
