@@ -383,6 +383,35 @@ export const competitionRules = Object.freeze({
   "paraguay-primera-2027": { source:"APF — Calendário oficial Copa de Primera 2027; regulamento 2026 como referência para classificação.", participants:{clubs:12}, apertura:{type:"double-round-robin",rounds:22,matches:132,startDate:"2027-01-29",endDate:"2027-06-27"}, clausura:{type:"double-round-robin",rounds:22,matches:132,startDate:"2027-07-16",endDate:"2027-12-05"}, annualTable:{type:"aggregate-apertura-clausura"}, relegation:{places:2,method:"promedio-trienal",status:"not-calculated-without-prior-season-data"}, nationalQualification:{libertadores:"Campeões Apertura e Clausura; vagas preliminares pela tabela acumulada, ajustadas à Copa Paraguay.",sudamericana:"Quatro melhores elegíveis seguintes na tabela acumulada."},calendarCoverage:"Datas oficiais de abertura e encerramento; confrontos e datas de rodada gerados pelo Manager2027."},
   "copa-paraguay-2027": { source:"APF — Copa Paraguay 2026: 74 clubes e sistema de entrada escalonada.", participants:{total:74,sourceSeason:2026,ufi:17,primeraC:12,primeraB:17,intermedia:16,divisionHonor:12}, phases:[{phase:1,clubs:46,format:"17 UFI em 7 chaves diretas e 1 triangular; 17 Primera B + 12 Primera C em 13 chaves diretas e 1 triangular; 24 avançam."},{phase:2,entrants:16,division:"Intermedia",clubs:40,qualifiers:20},{phase:3,entrants:12,division:"División de Honor",clubs:32,qualifiers:16},{phase:4,name:"Oitavas",matches:8},{phase:5,name:"Quartas",matches:4},{phase:6,name:"Semifinais",matches:2},{phase:7,name:"Final e terceiro lugar",matches:2}],totalMatches:78,tiebreaker:"Fase 1 triangular: pontos, confronto direto, saldo de gols, gols a favor e sorteio, conforme Regulamento Geral APF 2026. Mata-mata: jogo único e pênaltis em caso de empate.",nationalQualification:{copaLibertadores:{slot:"Paraguay 4",phase:1,season:2028,ranking:["champion"],duplicate:"Se o campeão já estiver classificado à Libertadores ou Sul-Americana, a vaga passa ao vice elegível da Primera División 2027, depois ao terceiro elegível; se nenhum puder usá-la, retorna à tabela acumulada."}}}
 
+  ,"england-premier-league-2026-27": {
+    source:"Premier League — regras oficiais 2026/27",
+    firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380},
+    tiebreakers:["goalDifference","goalsFor","headToHead","awayGoalsHeadToHead"],
+    relegation:{places:3,destination:"EFL Championship 2027/28"},
+    continentalQualification:{source:"UEFA Access List 2026/27; places determined by association coefficient and domestic cup outcomes",dynamic:true}
+  },
+  "spain-laliga-2026-27": {
+    source:"RFEF / LALIGA — regras de classificação e calendário 2026/27",
+    firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","fairPlay","playoff"],
+    relegation:{places:3,destination:"Segunda División 2027/28"},
+    continentalQualification:{source:"UEFA Access List 2026/27; places determined by association coefficient and Copa del Rey",dynamic:true}
+  },
+  "germany-bundesliga-2026-27": {
+    source:"DFL — Bundesliga 2026/27",
+    firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},
+    tiebreakers:["goalDifference","goalsFor","headToHeadPoints","headToHeadGoalDifference","headToHeadAwayGoals","overallAwayGoals","playoff"],
+    relegation:{direct:2,playoff:{leaguePlace:16,opponent:"2. Bundesliga 3rd place",legs:2}},
+    continentalQualification:{source:"UEFA Access List 2026/27; domestic cup and titleholder adjustments apply",dynamic:true}
+  },
+  "italy-serie-a-2026-27": {
+    source:"FIGC / Lega Serie A — regulamento Serie A 2026/27",
+    firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","draw"],
+    relegation:{places:3,decisiveTiePlayoff:"When the tie determines the last relegation place, a single-match playoff is used under FIGC rules."},
+    titlePlayoff:"A tie for first place between two clubs is decided by a single match; penalties follow a level score, without extra time.",
+    continentalQualification:{source:"UEFA Access List 2026/27; Coppa Italia and titleholder adjustments apply",dynamic:true}
+  }
 });
 
 export function getCompetitionRules(competitionId) {
