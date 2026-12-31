@@ -103,6 +103,28 @@ test("Etapa 77: Serie B abre playoffs e play-out depois das 38 rodadas", () => {
   assert.equal(postseason.filter(match=>match.phase==="relegation-playout").length,2);
 });
 
+
+test("Etapa 77: Serie B conclui o playoff de acesso e o play-out antes de fechar a temporada", () => {
+  const engine=createSeasonEngine(bId);
+  for(const match of engine.getFixtures()) engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0});
+  for(let pass=0;pass<10;pass++){
+    const pending=engine.getAvailableMatches().filter(match=>match.id.includes("-post-"));
+    if(!pending.length) break;
+    for(const match of pending){
+      let result=engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0});
+      if(result.reason==="extra-time-required") result=engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0,extraTimeHomeGoals:1,extraTimeAwayGoals:0});
+      if(result.reason==="penalties-required") result=engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0,extraTimeHomeGoals:1,extraTimeAwayGoals:0,homePenalties:5,awayPenalties:4});
+      assert.equal(result.ok,true,match.id+" "+result.reason);
+    }
+  }
+  const progress=engine.getProgress();
+  assert.equal(progress.competitionComplete,true);
+  assert.equal(progress.promoted.length,3);
+  assert.equal(progress.relegated.length,4);
+  assert.ok(progress.promotionPlayoffWinner);
+  assert.equal(progress.relegationPending,false);
+});
+
 test("Etapa 77: Serie C gera os seis play-outs de ida e volta e identifica nove rebaixados", () => {
   const engine=createSeasonEngine(cId);
   for(const match of engine.getFixtures()) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
