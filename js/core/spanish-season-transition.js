@@ -16,7 +16,7 @@ export function getSpanishSeasonParticipants(state,seasonYear,{clubs}={}){
   spainSegunda:getClubsForCompetition(IDS.segunda),
   spainPrimeraFederacion:{group1:getClubsForCompetition(IDS.federacion).slice(0,20),group2:getClubsForCompetition(IDS.federacion).slice(20)}
  };
- const secondIds=ids(prior.spainSegunda??getClubsForCompetition(IDS.segunda));
+ const laligaIds=ids(prior.spainLaLiga??getClubsForCompetition(IDS.laliga));\n const nextLaliga=unique([...laligaIds.filter(id=>!aDown.includes(id)),...bUp]);\n const secondIds=ids(prior.spainSegunda??getClubsForCompetition(IDS.segunda));
  const fedGroups=prior.spainPrimeraFederacion??{group1:getClubsForCompetition(IDS.federacion).slice(0,20),group2:getClubsForCompetition(IDS.federacion).slice(20)};
  const fedIds=[...ids(fedGroups.group1),...ids(fedGroups.group2)];
  const nextSecond=unique([...secondIds.filter(id=>!bUp.includes(id)&&!bDown.includes(id)),...aDown,...cUp]);
