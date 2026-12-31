@@ -56,7 +56,7 @@ test("Etapa 76: temporadas europeias futuras avançam um ano sem duplicar rodada
     assert.notEqual(next.find(match => match.round === 1)?.date, current.find(match => match.round === 1)?.date, id);
     const currentReturn = current.filter(match => match.round === 20);
     const nextReturn = next.filter(match => match.round === 20);
-    assert.equal(nextReturn.length, 10, id);
+    assert.equal(nextReturn.length, id.includes("bundesliga") ? 9 : 10, id);
     assert.notEqual(nextReturn[0].date, currentReturn[0].date, id);
     assert.equal(new Set(next.map(match => match.date)).size, next.length / (id.includes("bundesliga") ? 9 : 10), id);
     const rounds = new Map();
