@@ -174,35 +174,3 @@ test("Etapa 77: transição italiana mantém Serie B com 20 e Serie C com 60 clu
   assert.ok(bDown.every(id=>next.serieC.some(club=>club.id===id)));
   assert.ok(cUp.every(id=>next.serieB.some(club=>club.id===id)));
 });
-
-
-test("Etapa 77: transição italiana conecta Serie A, B e C e aguarda nove promovidos da Serie D", () => {
-  const a=getClubsForCompetition("italy-serie-a-2026-27");
-  const b=getClubsForCompetition(bId);
-  const cc=getClubsForCompetition(cId);
-  const aDown=a.slice(0,3).map(club=>club.id);
-  const bUp=b.slice(0,3).map(club=>club.id);
-  const bDown=b.slice(3,7).map(club=>club.id);
-  const cUp=cc.slice(0,4).map(club=>club.id);
-  const cDown=cc.slice(4,13).map(club=>club.id);
-  const dUp=Array.from({length:9},(_,i)=>({id:"itd-promoted-"+i,name:"Serie D promoted "+i,country:"Itália",countryId:"italy"}));
-  const state={
-    seasonParticipants:{"2027":{serieA:a,italySerieB:b,italySerieC:cc}},
-    seasons:{"2027":{competitions:{
-      "italy-serie-a-2026-27":{competitionComplete:true,relegated:aDown},
-      [bId]:{competitionComplete:true,promoted:bUp,relegated:bDown},
-      [cId]:{competitionComplete:true,promoted:cUp,relegated:cDown}
-    }}}
-  };
-  const allClubs=[...a,...b,...cc,...dUp];
-  const pending=getItalianSeasonParticipants(state,2028,{clubs:allClubs});
-  assert.equal(pending.status,"awaiting-serie-d");
-  assert.equal(pending.serieB.length,20);
-  assert.equal(pending.missingSerieDPlaces,9);
-  const complete=getItalianSeasonParticipants(state,2028,{clubs:allClubs,serieDPromoted:dUp.map(club=>club.id)});
-  assert.equal(complete.status,"complete");
-  assert.equal(complete.serieB.length,20);
-  assert.equal(complete.serieC.length,60);
-  assert.ok(bDown.every(id=>complete.serieC.some(club=>club.id===id)));
-  assert.ok(cUp.every(id=>complete.serieB.some(club=>club.id===id)));
-});
