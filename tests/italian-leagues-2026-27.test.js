@@ -126,6 +126,9 @@ test("Etapa 77: Serie B conclui o playoff de acesso e o play-out antes de fechar
   assert.equal(progress.relegated.length,4);
   assert.ok(progress.promotionPlayoffWinner);
   assert.equal(progress.relegationPending,false);
+  const table=engine.getStandings();
+  assert.ok(progress.relegated.includes(table[15].clubId));
+  assert.ok(!progress.relegated.includes(table[16].clubId));
 });
 
 test("Etapa 77: Serie C gera os seis play-outs de ida e volta e identifica nove rebaixados", () => {
@@ -141,6 +144,9 @@ test("Etapa 77: Serie C gera os seis play-outs de ida e volta e identifica nove 
   assert.equal(progress.regularSeasonComplete,true);
   assert.equal(progress.relegated.length,9);
   assert.equal(progress.relegationPending,false);
+  const expected=[];
+  for(const group of ["A","B","C"]){const table=engine.getStandings(group);expected.push(table[17].clubId,table[18].clubId,table[19].clubId);}
+  assert.deepEqual([...progress.relegated].sort(),expected.sort());
   assert.equal(progress.competitionComplete,false);
   assert.equal(progress.promotionPlayoffPending,true);
 });
