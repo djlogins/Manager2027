@@ -34,5 +34,5 @@ test("criação e migração de carreira inicializam estado próprio de rankings
   assert.match(source, /cbf: Array\.isArray\(previousRankings\.cbf\)/);
   assert.match(source, /conmebol: Array\.isArray\(previousRankings\.conmebol\)/);
   assert.match(source, /if \(!savedCareer\.rankingsState/);
-  assert.match(source, /storage\.save\(\{ \.\.\.savedCareer, rankingsState:/);
+  assert.match(source, /storage\.save\(\{\s*\.\.\.savedCareer,\s*rankingsState:/);
 });
