@@ -1,3 +1,9 @@
+## [0.158.35] — Etapa 75: estado de rankings por carreira
+- Inicializa um estado próprio de rankings em cada nova carreira, sem compartilhar alterações entre saves.
+- Migra carreiras existentes com uma estrutura vazia e compatível, preservando qualquer base oficial 2027 já anexada.
+- Atualiza versão, histórico, testes e cache offline.
+- A pontuação oficial inicial e a tela dos rankings ainda dependem da integração completa dos dados oficiais; não são apresentadas como concluídas.
+
 ## [0.158.34] — Etapa 75: correções de validação dos rankings
 - Corrige a expectativa de pontuação CONMEBOL para incluir os pontos de participação na fase de grupos junto ao desempenho informado.
 - Sincroniza o número do cache offline com a versão atual do aplicativo.
