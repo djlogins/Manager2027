@@ -8,14 +8,14 @@ const club = (id, name, country, competitionId) => Object.freeze({
 export const europeanLeagueClubs2026_27 = Object.freeze([
   // Premier League — 2026/27
     club("afc-bournemouth","AFC Bournemouth","Inglaterra","england-premier-league-2026-27"),
-    club("arsenal","Arsenal","Inglaterra","england-premier-league-2026-27"),
+    club("arsenal-england","Arsenal","Inglaterra","england-premier-league-2026-27"),
     club("aston-villa","Aston Villa","Inglaterra","england-premier-league-2026-27"),
     club("brentford","Brentford","Inglaterra","england-premier-league-2026-27"),
     club("brighton","Brighton & Hove Albion","Inglaterra","england-premier-league-2026-27"),
     club("chelsea","Chelsea","Inglaterra","england-premier-league-2026-27"),
     club("coventry-city","Coventry City","Inglaterra","england-premier-league-2026-27"),
     club("crystal-palace","Crystal Palace","Inglaterra","england-premier-league-2026-27"),
-    club("everton","Everton","Inglaterra","england-premier-league-2026-27"),
+    club("everton-england","Everton","Inglaterra","england-premier-league-2026-27"),
     club("fulham","Fulham","Inglaterra","england-premier-league-2026-27"),
     club("hull-city","Hull City","Inglaterra","england-premier-league-2026-27"),
     club("ipswich-town","Ipswich Town","Inglaterra","england-premier-league-2026-27"),
