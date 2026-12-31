@@ -27,6 +27,14 @@ test("Copa do Brasil usa a tabela oficial de fases", () => {
   assert.equal(calculateCbfCupPoints("champion"), 600);
   assert.equal(calculateCbfCupPoints("runnerUp"), 480);
   assert.equal(calculateCbfCupPoints("round1"), 10);
+  assert.equal(calculateCbfCupPoints("phase-1"), 10);
+  assert.equal(calculateCbfCupPoints("phase-2"), 25);
+  assert.equal(calculateCbfCupPoints("phase-3"), 50);
+  assert.equal(calculateCbfCupPoints("phase-4"), 100);
+  assert.equal(calculateCbfCupPoints("phase-5"), 200);
+  assert.equal(calculateCbfCupPoints("phase-6"), 300);
+  assert.equal(calculateCbfCupPoints("phase-7"), 400);
+  assert.equal(calculateCbfCupPoints("phase-8"), 450);
   assert.equal(calculateCbfCupPoints("unknown"), 0);
 });
 
