@@ -29,7 +29,7 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
     if (fourthDirectRelegation && table[16]) directRelegated.push(table[16].clubId);
     return {
       ...progress,
-      promoted: thirdDirect ? directPromoted : null,
+      promoted: directPromoted,
       directPromoted,
       promotionPlayoffQualifiers: thirdDirect ? [] : table.slice(2, 8).map(row => row.clubId),
       relegated: fourthDirectRelegation ? directRelegated : directRelegated,
