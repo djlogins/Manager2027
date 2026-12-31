@@ -1,3 +1,9 @@
+## [0.158.64] — Corrigir repetição de rodadas entre temporadas europeias
+
+- Ajusta o ano-base das datas de cada temporada partida: 2026/27 começa em 2026 e 2027/28 começa em 2027, evitando que o calendário global coloque as mesmas rodadas em duas temporadas diferentes.
+- Acrescenta testes para as quatro ligas, cobrindo datas distintas, quantidade de jogos por rodada, ausência de clubes repetidos e inversão dos mandos no returno.
+- Atualiza versão do app e cache offline para v332.
+
 ## [0.158.63] — Corrigir abertura de partidas europeias
 
 - Carreiras da temporada 2026/27 continuam iniciando em 01/07/2026 para aproveitar a janela de verão.
