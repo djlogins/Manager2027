@@ -1,3 +1,9 @@
+## [0.158.39] — Base oficial CBF 2027
+
+- Cadastra posições e pontuações do Ranking Nacional de Clubes masculino de 2027 para os clubes com identificação inequívoca no catálogo atual.
+- Novas carreiras e saves antigos passam a receber a fotografia inicial CBF junto à base CONMEBOL, preservando registros anuais já acumulados.
+- Inclui testes de conferência dos pontos oficiais e atualiza versão para 0.158.39 e cache offline para v307.
+
 ## [0.158.38] — Base oficial CONMEBOL 2027
 
 - Cadastra os valores históricos, de desempenho e totais publicados em 14/12/2026 para clubes brasileiros com correspondência inequívoca no catálogo do jogo.
