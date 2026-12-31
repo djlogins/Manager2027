@@ -1,3 +1,9 @@
+## [0.158.57] — Escudos oficiais da LaLiga 2026/27
+
+- Vincula os 20 escudos oficiais da LALIGA aos clubes espanhóis da temporada 2026/27.
+- Mantém as quatro ligas europeias integradas na carreira com início em 01/07/2026.
+- Atualiza a versão do app para 0.158.57 e o cache offline para v325.
+
 ## [0.158.56] — Primeiras ligas europeias 2026/27
 
 - Cadastra os 78 participantes oficiais da Premier League, LaLiga, Bundesliga e Serie A 2026/27 e ativa as quatro competições no catálogo.
