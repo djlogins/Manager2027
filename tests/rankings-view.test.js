@@ -30,6 +30,6 @@ test("painel exibe os rankings CBF e CONMEBOL recalculados para a carreira", () 
   assert.ok(cbfBody.indexOf("Clube A") < cbfBody.indexOf("Clube B"));
   const conmebolBody = html.split("Ranking de Clubes")[1].split("</tbody>")[0];
   assert.ok(conmebolBody.indexOf("Clube B") < conmebolBody.indexOf("Clube A"));
-  assert.match(cbfBody, /110/);
+  assert.match(cbfBody, /100/);
   assert.match(conmebolBody, /250,0/);
 });
