@@ -653,6 +653,7 @@ export const clubs = Object.freeze([
 ]);
 
 export function getClubsForCompetition(competitionId) {
+  if (competitionId === "spain-copa-del-rey-2026-27") return spanishCopaDelRey2026_27.map(entry => ({ ...(getClubById(entry.id) ?? entry), tier: entry.tier, ...(entry.supercopa ? { supercopa: true } : {}) }));
   if (competitionId === "libertadores-2027") {
     const ids = [
       ...LIBERTADORES_2027.groupDirect,
