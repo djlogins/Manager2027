@@ -127,10 +127,15 @@ export function rankRows(rows, results, fixtures, tiebreakers = null) {
         const [a,b]=group;
         const direct=fixtures.filter(match=>(match.home===a.clubId&&match.away===b.clubId)||(match.home===b.clubId&&match.away===a.clubId));
         if(direct.length&&direct.every(match=>results.has(match.id))){
-          const miniA=miniTableFor(a.clubId,new Set([a.clubId,b.clubId]),results,fixtures);
-          const miniB=miniTableFor(b.clubId,new Set([a.clubId,b.clubId]),results,fixtures);
-          if(miniA.points!==miniB.points||miniA.goalDifference!==miniB.goalDifference){
-            group.sort((left,right)=>left.clubId===a.clubId?compareCriterionValues(miniA.points,miniB.points):compareCriterionValues(miniB.points,miniA.points));
+          const tiedIds=new Set([a.clubId,b.clubId]);
+          const miniA=miniTableFor(a.clubId,tiedIds,results,fixtures);
+          const miniB=miniTableFor(b.clubId,tiedIds,results,fixtures);
+          if(miniA.points!==miniB.points||miniA.goalsFor!==miniB.goalsFor){
+            group.sort((left,right)=>{
+              const leftMini=left.clubId===a.clubId?miniA:miniB;
+              const rightMini=right.clubId===a.clubId?miniA:miniB;
+              return rightMini.points-leftMini.points||rightMini.goalsFor-leftMini.goalsFor;
+            });
             resolved=true;
           }
         }
