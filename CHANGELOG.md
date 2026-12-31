@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## [0.158.69] — Correção do motor da Serie B italiana
+- Restaura o motor e a exportação da Serie B, preservando seus playoffs de acesso e play-out.
+- Mantém as regras aprovadas da Serie C: três acessos diretos, playoff próprio para a quarta vaga e nenhum rebaixamento.
+- Atualiza a versão do aplicativo e o cache offline.
+
+
 ## [0.158.68] — Etapa 77: playoff próprio da Serie C e transição equilibrada
 - Mantém a Serie B com 20 clubes: três acessos à Serie A e quatro rebaixamentos à Serie C.
 - Mantém a Serie C com 60 clubes em três grupos de 20; os três campeões sobem diretamente.
