@@ -13,7 +13,8 @@ import {
   createCareerRankingsState,
   recordCareerRankingSeason,
   getCareerCbfPoints,
-  getCareerConmebolPoints
+  getCareerConmebolPoints,
+  getCareerConmebolBreakdown
 } from "../js/core/club-rankings-engine.js";
 
 test("pontuação CBF usa os valores oficiais confirmados para os quatro primeiros", () => {
@@ -150,4 +151,19 @@ test("bases oficiais usam identificadores únicos existentes no catálogo do jog
     assert.ok(rows.every(row => Number.isInteger(row.position) && row.position > 0));
     assert.ok(rows.every(row => getClubById(row.clubId)));
   }
+});
+
+
+test("ranking CONMEBOL mantém histórico e soma os novos resultados no desempenho", () => {
+  const state = createCareerRankingsState({
+    conmebol: [{ clubId: "club-a", historic: 120, performance: 300, total: 420 }]
+  });
+  const recorded = recordCareerRankingSeason(state, {
+    year: 2027, conmebolRecords: [{ clubId: "club-a", points: 80, source: "libertadores-2027" }]
+  });
+  assert.equal(recorded.ok, true);
+  assert.deepEqual(getCareerConmebolBreakdown(recorded.state, "club-a", 2027), {
+    historic: 120, performance: 380, total: 500
+  });
+  assert.equal(getCareerConmebolPoints(recorded.state, "club-a", 2027), 500);
 });
