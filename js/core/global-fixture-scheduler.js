@@ -117,7 +117,7 @@ export function buildGlobalFixtureSchedule(career, {
           const italianSupercoppa = getItalianSupercoppaParticipants(career.globalFootballState, seasonYear);
           const spanish = getSpanishSeasonParticipants(career.globalFootballState, seasonYear);
           const spanishSupercopa = getSpanishSupercopaParticipants(career.globalFootballState, seasonYear);
-          const seasonParticipants = { ...(baseParticipants ?? {}), ...(italianParticipants ? { italySerieB: italianParticipants.serieB, ...(italianParticipants.serieC ? { italySerieC: italianParticipants.serieC } : {}) } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}), ...(spanish ? { spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}), ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}) };
+          const seasonParticipants = { ...(baseParticipants ?? {}), ...(italianParticipants ? { italySerieB: italianParticipants.serieB, ...(italianParticipants.serieC ? { italySerieC: italianParticipants.serieC } : {}) } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}), ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}) };
           if (competition.id === "supercopa-do-brasil-2027") {
             const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
             if (qualified) seasonParticipants.supercopa = qualified;
