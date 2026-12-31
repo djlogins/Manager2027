@@ -66,6 +66,7 @@ test("Etapa 77: Serie C gera 1.140 jogos, separados em três calendários indepe
   const engine=createSeasonEngine(cId);
   const fixtures=engine.getFixtures();
   assert.equal(fixtures.length,1140);
+  assert.equal(fixtures[0].date,"2026-08-23");
   assert.equal(engine.getGroups().length,3);
   assert.equal(engine.getStandings("A").length,20);
   assert.equal(engine.getStandings("B").length,20);
