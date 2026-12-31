@@ -108,10 +108,10 @@ test("valida a sequência geográfica e clube participante", () => {
 test("Espanha libera as quatro novas competições e mantém a LaLiga sem cartão duplicado", () => {
   const options = getPlayableCompetitionsForCountry("spain");
   assert.deepEqual(options.map(item => item.id), [
-    "spain-laliga-2026-27",
-    "spain-segunda-2026-27",
-    "spain-primera-federacion-2026-27",
     "spain-copa-del-rey-2026-27",
+    "spain-laliga-2026-27",
+    "spain-primera-federacion-2026-27",
+    "spain-segunda-2026-27",
     "spain-supercopa-2026-27"
   ]);
   for (const competitionId of options.map(item => item.id)) {
