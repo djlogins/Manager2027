@@ -1,3 +1,9 @@
+## [0.158.43] — Ampliação da base CONMEBOL 2027
+
+- Amplia a fotografia oficial CONMEBOL para 106 clubes com identificadores existentes no catálogo, incluindo valores históricos, de desempenho, posição e total.
+- Confere automaticamente a soma das parcelas históricas e de desempenho e remove associações sem correspondência inequívoca no jogo.
+- Atualiza versão para 0.158.43 e cache offline para v311.
+
 ## [0.158.42] — Integração dos resultados CONMEBOL
 
 - Calcula pontos da Libertadores e da Sul-Americana por participação, vitórias, empates, fase alcançada e eliminação preliminar conforme a tabela oficial.
