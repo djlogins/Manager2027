@@ -430,6 +430,16 @@ export const competitionRules = Object.freeze({
     relegation:{direct:0,playout:null,total:0,destination:null},
     notes:["Os três campeões de grupo garantem acesso direto à Serie B.","A quarta vaga é decidida em playoff próprio do Manager2027: três vice-campeões e o melhor terceiro; semifinal e final em jogo único, prorrogação e pênaltis se necessário.","A Serie C não tem rebaixamento, play-out ou dependência da Serie D.","A Coppa Italia Serie C não integra o Manager2027 nesta etapa."]
   },
+  "italy-coppa-italia-2026-27": {
+    source:"Lega Serie A — Regolamento Coppa Italia 2026/27",
+    participants:{total:44,serieA:20,serieB:20,serieC:4,serieCInvited:["itc-potenza","itc-union-brescia","itc-ravenna","itc-catania"]},
+    entry:{preliminary:8,round32:28,roundOf16:8},
+    phases:["preliminary","round32","round16","roundOf16","quarter","semi","final"],
+    singleMatch:["preliminary","round32","round16","roundOf16","quarter","final"],
+    semifinal:{legs:2,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},
+    final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
+    notes:["Empates nos jogos únicos até as quartas são decididos diretamente nos pênaltis.","A Coppa Italia Serie C não faz parte do Manager2027."]
+  },
   "italy-supercoppa-2026-27": {
     source:"Lega Serie A — EA SPORTS FC Supercup 2026/27; Comunicato Ufficiale n. 43",
     participants:["inter","lazio"],
