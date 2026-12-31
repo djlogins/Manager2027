@@ -74,7 +74,7 @@ test("dados e evolução dos rankings ficam isolados por carreira", () => {
 });
 
 
-test("fotografia CONMEBOL 2027 preserva os valores oficiais dos clubes brasileiros mapeados", () => {
+test("fotografia CONMEBOL 2027 preserva os valores oficiais dos clubes mapeados", () => {
   const palmeiras = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "palmeiras");
   const vasco = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "vasco");
   const river = CONMEBOL_RANKING_2027_OFFICIAL.find(row => row.clubId === "river-plate");
