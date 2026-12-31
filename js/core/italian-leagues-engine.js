@@ -173,11 +173,13 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
       const existing=postResults.get(match.id);
       const candidate=new Map(postResults); candidate.set(match.id,{...input,matchId});
       const current=buildSerieBPostSeason({competitionId,seasonYear,standings:league.getStandings(),results:candidate});
-      if(current.promotionPending && league.getStandings()[2]?.points===league.getStandings()[3]?.points && input.homeGoals!==input.awayGoals) {
+      if(current.promotionPending && input.homeGoals!==input.awayGoals) {
         const finalFirst=fixture(competitionId+"-"+seasonYear+"-post-f1",competitionId,seasonYear,42,"promotion-playoff-final",match.away,match.home,dateForSeason(seasonYear,"-06-06"));
-        const finalSecond=match;
         const firstResult=candidate.get(finalFirst.id);
-        if(firstResult && firstResult.homeGoals+input.awayGoals===firstResult.awayGoals+input.homeGoals && !Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
+        const tiedAggregate=firstResult && firstResult.homeGoals+input.awayGoals===firstResult.awayGoals+input.homeGoals;
+        const sameLeaguePoints=firstResult && league.getStandings().find(row=>row.clubId===finalFirst.home)?.points===league.getStandings().find(row=>row.clubId===finalFirst.away)?.points;
+        if(tiedAggregate && sameLeaguePoints && !Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
+        if(tiedAggregate && sameLeaguePoints && Number(input.extraTimeHomeGoals??0)===Number(input.extraTimeAwayGoals??0) && !Number.isInteger(input.homePenalties)) return {ok:false,reason:"penalties-required"};
       }
       void existing;
     }
@@ -247,7 +249,7 @@ export function createItalianSerieCSeasonEngine({ seasonYear = 2027, savedResult
       matchesPlayed:getResults().length,competitionComplete:false,regularSeasonComplete:regularComplete,
       champion:null,promoted:directPromoted,directPromoted,
       promotionPlayoffPending:true,promotionPlayoffQualifiers:null,
-      relegated:regularComplete?post.relegated:null,relegationPending:!relegationComplete,
+      relegated:relegationComplete?post.relegated:null,relegationPending:!relegationComplete,
       groupProgress:perGroup,relegationGroups:post.groups,
       finalRanking:regularComplete?getGroups().flatMap(group=>groupEngines.find(item=>item.groupId===group.id).league.getStandings().map(row=>row.clubId)):null,
       promotionRules:rules.promotion,relegationRules:rules.relegation,
