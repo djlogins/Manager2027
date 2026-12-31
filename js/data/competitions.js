@@ -636,6 +636,42 @@ export const competitions = Object.freeze([
   {id:"uruguay-primera-2027",name:"Primera División Uruguaya",shortName:"Primera División",season:2027,country:"Uruguai",countryId:"uruguay",federation:"AUF",tier:"Primeira Divisão",status:"available",participantCount:16,startDate:"2027-01-01",endDate:"2027-12-01",format:{copaDeLaLiga:"Dois grupos de oito, turno único, final entre os campeões; pontos da fase de grupos somam à Tabla Anual.",apertura:"15 rodadas em turno único.",clausura:"15 rodadas em turno único.",annualTable:"37 jogos por clube: 7 da Copa de la Liga, 15 do Apertura e 15 do Clausura.",championship:"Semifinal entre campeões do Apertura e Clausura; vencedor enfrenta o líder da Tabla Anual.",relegation:"Conforme média trienal; não calculada sem histórico completo."},rulesStatus:"2027-format-reported; individual-fixtures-generated",calendarPolicy:"Carreira uruguaia inicia em 01/01; calendário de partidas gerado dentro das janelas AUF.",officialSource:"AUF — formato e calendário da temporada 2027."},
   {id:"copa-auf-uruguay-2027",name:"Copa AUF Uruguay",shortName:"Copa AUF",season:2027,country:"Uruguai",countryId:"uruguay",federation:"AUF",tier:"Copa nacional",status:"available",participantCount:44,startDate:"2027-07-17",endDate:"2027-11-24",format:{participants:"44 clubes na fase inicial, conforme a edição 2026: 16 da Primera División, 8 da Segunda División, 8 da Divisional C, 2 da Divisional D e 10 da OFI. A lista é adaptada às mudanças de divisão confirmadas para 2027, sem duplicidades.",preliminary:"Os oito clubes da Divisional C disputam quatro eliminatórias; os quatro vencedores avançam.",professionalPhase:"24 clubes profissionais em seis grupos de quatro; avançam os dois primeiros de cada grupo e os quatro melhores terceiros (16 clubes).",secondPhase:"40 participantes: 16 profissionais classificados, quatro vencedores da Divisional C, dois da Divisional D e dez da OFI.",knockout:"Dezesseis-avos entre os 16 profissionais classificados e os 16 amadores; depois oitavas, quartas, semifinais e final.",continentalPlaces:"Campeão recebe Uruguay 4 na Libertadores 2028, conforme critério especial aplicado à edição 2026."},rulesStatus:"2026-format-and-participants-reference; 2027-game-adaptation; champion-gets-Uruguay-4-Libertadores-2028",calendarPolicy:"Base de participantes e formato 2026 adaptados às divisões de 2027; calendário gerado pelo Manager2027 dentro da janela AUF anunciada.",officialSource:"AUF — Copa AUF Uruguay 2026; cobertura jornalística da vaga continental 2027."},
   {id:"venezuela-liga-futve-2027",name:"Liga FUTVE 2027",shortName:"Liga FUTVE",season:2027,country:"Venezuela",countryId:"venezuela",federation:"FVF / Liga FUTVE",tier:"Primeira Divisão",status:"available",participantCount:14,startDate:"2027-01-01",endDate:"2027-12-03",format:{apertura:"14 clubes em turno único, 13 rodadas; os oito primeiros avançam às quartas de final.",clausura:"14 clubes em turno único, 13 rodadas; os oito primeiros avançam às quartas de final.",playoffs:"Quartas, semifinais e final em ida e volta; o clube de melhor classificação na fase regular decide em casa.",absoluteFinal:"Se os campeões do Apertura e Clausura forem diferentes, disputam Final Absoluta em ida e volta; a volta será na casa do melhor colocado na tabela acumulada.",annualTable:"Soma apenas os pontos das 13 rodadas da fase regular de cada torneio.",relegation:"Último colocado da tabela acumulada, conforme referência regulamentar de 2026.",continentalPlaces:"Quatro vagas na Libertadores e quatro na Sul-Americana 2028; campeões/finalistas e tabela acumulada, com repasses conforme regulamento 2026."},rulesStatus:"official-2027-format-confirmed; 2027-clubs-confirmed; 2026-continental-allocation-reference; generated-fixtures",calendarPolicy:"Carreira venezuelana começa em 01/01/2027 para permitir a janela de transferências. A primeira rodada começa no fim de semana de 22/01; rodadas e mata-matas usam datas geradas pelo Manager2027.",officialSource:"Liga FUTVE — Assembleia de 17/11/2026; normas reguladoras 2026 como referência para vagas continentais."}
+  {
+    id:"england-premier-league-2026-27", name:"Premier League 2026/27", shortName:"Premier League",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Inglaterra", countryId:"england", federation:"The FA / Premier League",
+    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30", relegationPlaces:3,
+    format:{ firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegation:"Os três últimos são rebaixados à EFL Championship." },
+    rulesStatus:"official-2026-27-participants-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
+    calendarPolicy:"Carreira começa em 01/07/2026 para permitir a janela de verão. Rodadas geradas semanalmente a partir da abertura oficial da temporada; datas individuais não são apresentadas como tabela oficial.",
+    officialSource:"Premier League — line-up 2026/27 e FAQ de calendário."
+  },
+  {
+    id:"spain-laliga-2026-27", name:"LaLiga EA SPORTS 2026/27", shortName:"LaLiga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Espanha", countryId:"spain", federation:"RFEF / LALIGA",
+    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-14", endDate:"2027-05-30", relegationPlaces:3,
+    format:{ firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegation:"Os três últimos são rebaixados à Segunda División." },
+    rulesStatus:"official-2026-27-participants-and-calendar-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
+    calendarPolicy:"Carreira começa em 01/07/2026. A primeira rodada oficial inicia no fim de semana de 14 a 16/08/2026; partidas geradas pelo motor permanecem identificadas como calendário do jogo.",
+    officialSource:"LALIGA — clubes e calendário oficial 2026/27."
+  },
+  {
+    id:"germany-bundesliga-2026-27", name:"Bundesliga 2026/27", shortName:"Bundesliga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFL",
+    tier:"Primeira divisão", status:"available", participantCount:18, startDate:"2026-08-21", endDate:"2027-05-22", relegationPlaces:2,
+    format:{ firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas.", relegation:"Os dois últimos são rebaixados diretamente; o 16º disputa playoff de permanência contra o 3º da 2. Bundesliga." },
+    rulesStatus:"official-2026-27-participants-confirmed; league-format-confirmed; fixtures-generated-by-game; european-access-places-derived-from-uefa-access-list",
+    calendarPolicy:"Carreira começa em 01/07/2026. A liga tem 34 rodadas; o playoff de permanência será tratado em etapa própria quando o motor de divisões alemãs for implementado.",
+    officialSource:"DFL / Bundesliga — lista oficial de clubes 2026/27."
+  },
+  {
+    id:"italy-serie-a-2026-27", name:"Serie A Enilive 2026/27", shortName:"Serie A",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega Serie A",
+    tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-23", endDate:"2027-05-30", relegationPlaces:3,
+    format:{ firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.", relegation:"Três vagas de rebaixamento; empate decisivo pela permanência pode exigir playoff conforme o regulamento FIGC." },
+    rulesStatus:"official-2026-27-club-licenses-confirmed; league-format-confirmed; fixtures-generated-by-game; italian-head-to-head-tiebreakers-pending-dedicated-implementation",
+    calendarPolicy:"Carreira começa em 01/07/2026. A temporada oficial inicia no fim de semana de 23/08/2026 e termina em 30/05/2027.",
+    officialSource:"Lega Serie A — datas da temporada 2026/27; FIGC — licenças nacionais dos clubes."
+  },
 ]); 
 
 export function getCompetitionById(competitionId) {
