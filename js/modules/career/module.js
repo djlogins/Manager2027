@@ -9,7 +9,7 @@ import { createClubWorldState, isValidClubWorldState } from "../../core/club-wor
 import { processClubAdministration } from "../../core/club-administration-ai.js";
 import { addCalendarDays, createCareerTime } from "../../core/career-time.js";
 import { buildCareerGlobalCalendar } from "../../core/global-calendar.js";
-import { getCareerCompetitionFixtures, getCareerCompetitionResults, buildCalendarMonth, getTransferWindowForDate, getCareerStartDate } from "../../core/career-global-agenda.js";
+import { getCareerCompetitionFixtures, getCareerCompetitionResults, buildCalendarMonth, getTransferWindowForDate, getCareerStartDate, getCareerMatchSeasonYear } from "../../core/career-global-agenda.js";
 import { validateManagerBirthDate, applyManagerRetirement } from "../../core/manager-lifecycle.js";
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
@@ -121,7 +121,7 @@ function getCareerSchedule(career) {
 }
 function createCareerMatchSeasonEngine(career, match) {
   const competitionId = match?.competitionId ?? career?.competitionId;
-  const seasonYear = Number(match?.seasonYear ?? String(match?.date ?? career?.currentDate ?? "").slice(0, 4)) || getCareerSeasonYear(career);
+  const seasonYear = getCareerMatchSeasonYear(career, match);
   const participants = getCareerSeasonParticipants(career, seasonYear, competitionId);
   return createSeasonEngine(competitionId, getCareerCompetitionResults(career, competitionId), { seasonYear, participants });
 }

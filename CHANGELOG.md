@@ -1,3 +1,64 @@
+## [0.158.65] — Ajustar validação da transição de temporadas
+
+- Mantém as verificações das quatro ligas europeias e corrige o teste auxiliar brasileiro para validar a temporada-base de 2027.
+- Não cria participantes artificiais para 2028: a próxima temporada brasileira continua dependendo dos resultados anteriores e das regras de acesso/rebaixamento.
+- Atualiza versão do app e cache offline para v333.
+
+## [0.158.64] — Corrigir repetição de rodadas entre temporadas europeias
+
+- Ajusta o ano-base das datas de cada temporada partida: 2026/27 começa em 2026 e 2027/28 começa em 2027, evitando que o calendário global coloque as mesmas rodadas em duas temporadas diferentes.
+- Acrescenta testes para as quatro ligas, cobrindo datas distintas, quantidade de jogos por rodada, ausência de clubes repetidos e inversão dos mandos no returno.
+- Atualiza versão do app e cache offline para v332.
+
+## [0.158.63] — Corrigir abertura de partidas europeias
+
+- Carreiras da temporada 2026/27 continuam iniciando em 01/07/2026 para aproveitar a janela de verão.
+- Ao abrir uma partida marcada em 2026, o motor agora usa o identificador da temporada europeia 2027, evitando erro de temporada inválida.
+- Acrescentado teste de integração para as quatro ligas e sincronizados versão, histórico e cache offline v331.
+
+## [0.158.62] — Vagas continentais UEFA 2027/28
+
+- Registra a distribuição-base da lista de acesso 2027/28 para Inglaterra, Itália, Espanha e Alemanha: quatro vagas diretas à Champions, vencedor da copa + 5º à Europa League e 6º à Conference League.
+- Liga a classificação da carreira às posições finais; mantém pendentes os ajustes por copas nacionais, campeões europeus e European Performance Spots.
+- Atualiza versão para 0.158.62 e cache offline para v330.
+
+## [0.158.61] — Desempates das ligas europeias
+
+- Liga o motor de classificação aos critérios de desempate próprios da Premier League, LaLiga, Bundesliga e Serie A.
+- Calcula mini-tabela de confronto direto, saldo e gols fora quando previstos; sinaliza desempate pendente quando o regulamento exige playoff ou sorteio.
+- Atualiza versão para 0.158.61 e cache offline para v329.
+
+## [0.158.60] — Escudos da Bundesliga 2026/27
+
+- Vincula os 18 escudos atuais da Bundesliga aos clubes alemães da temporada 2026/27.
+- As quatro ligas europeias agora têm escudos vinculados para todos os 78 participantes.
+- Atualiza versão do app para 0.158.60 e cache offline para v328.
+
+## [0.158.59] — Escudos oficiais da Serie A italiana
+
+- Vincula os 20 escudos oficiais da Lega Serie A aos clubes italianos 2026/27.
+- Mantém escudos oficiais já integrados da Premier League e da LALIGA.
+- Atualiza versão do app para 0.158.59 e cache offline para v327.
+
+## [0.158.58] — Escudos oficiais das ligas inglesa e espanhola
+
+- Vincula os 20 escudos oficiais da Premier League e os 20 escudos oficiais da LALIGA para 2026/27.
+- Mantém a carreira europeia com início em 01/07/2026 para aproveitar a janela de verão até 31/08/2026.
+- Atualiza versão do app para 0.158.58 e cache offline para v326.
+
+## [0.158.57] — Escudos oficiais da LaLiga 2026/27
+
+- Vincula os 20 escudos oficiais da LALIGA aos clubes espanhóis da temporada 2026/27.
+- Mantém as quatro ligas europeias integradas na carreira com início em 01/07/2026.
+- Atualiza a versão do app para 0.158.57 e o cache offline para v325.
+
+## [0.158.56] — Primeiras ligas europeias 2026/27
+
+- Cadastra os 78 participantes oficiais da Premier League, LaLiga, Bundesliga e Serie A 2026/27 e ativa as quatro competições no catálogo.
+- Integra as quatro ligas ao motor de pontos corridos; calendário da carreira europeia começa em 01/07/2026 para permitir a janela de verão.
+- Registra formatos, número de rodadas, rebaixamento e referência às vagas UEFA, mantendo explícito que as partidas geradas não substituem tabelas oficiais.
+- Atualiza versão para 0.158.56 e cache offline para v324.
+
 ## [0.158.55] — Conferência das primeiras posições oficiais
 
 - Amplia os testes de conferência das posições e pontuações iniciais dos rankings CBF e CONMEBOL com clubes do Brasil, Argentina e Equador.

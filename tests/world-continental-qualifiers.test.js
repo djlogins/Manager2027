@@ -95,9 +95,15 @@ test("bloco UEFA cobre as associações elegíveis sem inventar liga para Liecht
   assert.ok(cups.every(item => item.qualificationPath === "cup-winner"));
 });
 
-test("todas as competições UEFA permanecem indisponíveis para iniciar carreira", () => {
+test("somente as quatro primeiras divisões europeias implementadas liberam carreira", () => {
+  const playable = {
+    england:["england-premier-league-2026-27"],
+    spain:["spain-laliga-2026-27"],
+    germany:["germany-bundesliga-2026-27"],
+    italy:["italy-serie-a-2026-27"]
+  };
   for (const item of getContinentalPathwaysByConfederation("UEFA")) {
-    assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId), []);
+    assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId).map(row => row.id), playable[item.associationId] ?? []);
   }
 });
 
@@ -119,7 +125,8 @@ test("divisões europeias adicionais aparecem no país correto e continuam plane
       const item = competitions.find(row => row.id === id);
       assert.ok(item, countryId + " deve conter " + id);
       assert.equal(item.status, "planned");
-      assert.deepEqual(getPlayableCompetitionsForCountry(countryId), []);
+      const playable = { germany:["germany-bundesliga-2026-27"], italy:["italy-serie-a-2026-27"], england:["england-premier-league-2026-27"], spain:["spain-laliga-2026-27"] };
+      assert.deepEqual(getPlayableCompetitionsForCountry(countryId).map(item => item.id), playable[countryId] ?? []);
     }
   }
   assert.equal(getCompetitionsForCountry("russia").find(item => item.id === "russia-premier-league").name, "Russian Premier League");

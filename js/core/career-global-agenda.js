@@ -64,8 +64,24 @@ export function getCareerStartDate(competition, club = null) {
   const isArgentineClub = club?.countryId === "argentina" || club?.country === "Argentina" || competition?.countryId === "argentina" || competition?.country === "Argentina";
   const isBolivianClub = club?.countryId === "bolivia" || club?.country === "Bolívia" || competition?.countryId === "bolivia" || competition?.country === "Bolívia";
   const isChileanClub = club?.countryId === "chile" || club?.country === "Chile" || competition?.countryId === "chile" || competition?.country === "Chile";
+  if (competition?.calendarType === "split-year") return String(season - 1) + "-07-01";
   if (isBrazilianClub || isArgentineClub || isBolivianClub || isChileanClub) return String(season) + "-01-01";
   return competition?.startDate ?? String(season) + "-01-01";
+}
+
+export function getCareerMatchSeasonYear(career, match, catalog = competitionCatalog) {
+  const explicitSeason = Number(match?.seasonYear);
+  if (Number.isInteger(explicitSeason) && explicitSeason >= 2027) return explicitSeason;
+  const competitionId = match?.competitionId ?? career?.competitionId;
+  const competition = (Array.isArray(catalog) ? catalog : []).find(item => item.id === competitionId);
+  if (competition?.calendarType === "split-year") {
+    const competitionSeason = Number(competition.season);
+    if (Number.isInteger(competitionSeason) && competitionSeason >= 2027) return competitionSeason;
+  }
+  const matchYear = Number(String(match?.date ?? "").slice(0, 4));
+  if (Number.isInteger(matchYear) && matchYear >= 2027) return matchYear;
+  const storedSeason = Number(career?.season);
+  return Number.isInteger(storedSeason) && storedSeason >= 2027 ? storedSeason : 2027;
 }
 
 export function buildCalendarMonth(year, month, events = [], { transferWindow = true } = {}) {

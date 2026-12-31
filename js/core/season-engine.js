@@ -1,4 +1,5 @@
 import { getClubsForCompetition } from "../data/clubs.js";
+import { europeanLeagues2026_27, uefaAccessList2027_28 } from "../data/european-leagues-2026-27.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -657,6 +658,43 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
         }
       };
     }, getCoverage: () => "38 rodadas e 380 partidas geradas pelo Manager2027; calendário-base da Série A 2027." });
+  }
+  const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
+  if (europeanLeague) {
+    const league = createNationalLeagueEngine({
+      competitionId, seasonYear, teams: getClubsForCompetition(competitionId),
+      startDate: shiftDateYear(europeanLeague.startDate, seasonYear - 1),
+      calendar: getCompetitionById(competitionId)?.gameCalendar ?? {},
+      savedResults, relegationPlaces: europeanLeague.relegationPlaces,
+      tiebreakers: getCompetitionRules(competitionId)?.tiebreakers ?? null
+    });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: league.getProgress, getStandings: league.getStandings,
+      getTopScorers: league.getTopScorers, getStatistics: league.getStatistics,
+      getGroups: () => [{ id:"geral", name:"Classificação geral", clubIds:getClubsForCompetition(competitionId).map(club => club.id) }],
+      getRules: () => getCompetitionRules(competitionId),
+      getNationalPlaces: () => {
+        const progress = league.getProgress();
+        const ranking = progress.competitionComplete ? (progress.finalRanking ?? []) : [];
+        const access = uefaAccessList2027_28[europeanLeague.countryId];
+        const place = position => ranking[position - 1] ? [ranking[position - 1]] : [];
+        return {
+          status: progress.competitionComplete ? "provisional-awaiting-domestic-cup-and-UEFA-rebalancing" : "awaiting-season-completion",
+          accessList: "UEFA 2027/28",
+          associationRank: access.associationRank,
+          places: {
+            championsLeagueLeaguePhase: { clubs: ranking.slice(0, access.championsLeagueLeaguePhase), required: access.championsLeagueLeaguePhase, status: progress.competitionComplete ? "provisional" : "pending" },
+            europaLeagueLeaguePhase: { domesticCupWinner: null, leagueCandidate: place(access.europaLeague.leaguePosition), status: "pending-domestic-cup-winner-and-titleholder-rebalancing" },
+            conferenceLeagueLeaguePhase: { leagueCandidate: place(access.conferenceLeague.leaguePosition), status: "pending-domestic-cup-and-titleholder-rebalancing" },
+            europeanPerformanceSpot: { status: "pending-final-2026-27-association-coefficients" }
+          },
+          note: "A distribuição-base 2027/28 coloca Inglaterra, Itália, Espanha e Alemanha entre as quatro primeiras associações: quatro vagas diretas à fase de liga da Champions, vaga de copa + 5º à Europa League e 6º à Conference League. Ajustes por campeões europeus, vencedor da copa nacional e European Performance Spots continuam pendentes."
+        };
+      },
+      getCoverage: () => europeanLeague.participantCount + " clubes; " + league.getFixtures().length + " partidas geradas para a temporada 2026/27. As datas geradas não substituem a tabela oficial."
+    });
   }
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);
