@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { simulateGlobalFootball } from "../js/core/global-football-simulation.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
-import { createCareerRankingsState, getCareerCbfPoints } from "../js/core/club-rankings-engine.js";
+import { createCareerRankingsState, getCareerCbfPoints, getCareerConmebolPoints } from "../js/core/club-rankings-engine.js";
 
 const neutralSquads = () => [];
 const neutralStrength = () => 70;
@@ -306,4 +306,47 @@ test("ranking CBF soma os pontos oficiais da Copa do Brasil conforme a última f
   assert.equal(rows.find(row => row.clubId === "clube-e").points, 480);
   assert.equal(rows.find(row => row.clubId === "clube-d").points, 600);
   assert.equal(career.rankingsState.cbfSeasonRecords.length, 0);
+});
+
+
+test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores e Sul-Americana", () => {
+  const libertadores = {
+    competitionComplete: true, champion: "club-champion", runnerUp: "club-runner",
+    phases: [
+      { id: "grupos", state: "completed", matches: [{ home: "club-champion", away: "group-rival", homeGoals: 2, awayGoals: 0 }] },
+      { id: "oitavas", state: "completed", matches: [{ home: "club-champion", away: "club-r16-loser", homeGoals: 1, awayGoals: 0 }] },
+      { id: "quartas", state: "completed", matches: [{ home: "club-champion", away: "quarter-rival", homeGoals: 1, awayGoals: 0 }] },
+      { id: "semifinal", state: "completed", matches: [{ home: "club-champion", away: "semi-rival", homeGoals: 1, awayGoals: 0 }] },
+      { id: "final", state: "completed", matches: [{ home: "club-champion", away: "club-runner", homeGoals: 1, awayGoals: 0 }] }
+    ]
+  };
+  const sulAmericana = {
+    competitionComplete: false,
+    phases: [
+      { id: "grupos", state: "completed", matches: [{ home: "club-suda", away: "suda-rival", homeGoals: 2, awayGoals: 0 }] }
+    ]
+  };
+  const career = {
+    id: "career-conmebol-ranking",
+    clubId: "vasco",
+    competitionId: "carioca-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState(),
+    globalFootballState: {
+      version: 2, competitions: {}, seasons: {
+        "2027": { seasonYear: 2027, competitions: {
+          "libertadores-2027": { competitionComplete: true, progressSnapshot: libertadores },
+          "sul-americana-2027": { competitionComplete: false, progressSnapshot: sulAmericana }
+        } }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31", toDate: "2027-12-31", competitionIds: [],
+    getPlayers: neutralSquads, getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-champion", 2027), 1420);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-r16-loser", 2027), 100);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-suda", 2027), 108);
 });
