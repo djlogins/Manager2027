@@ -1,3 +1,10 @@
+## [0.158.56] — Primeiras ligas europeias 2026/27
+
+- Cadastra os 78 participantes oficiais da Premier League, LaLiga, Bundesliga e Serie A 2026/27 e ativa as quatro competições no catálogo.
+- Integra as quatro ligas ao motor de pontos corridos; calendário da carreira europeia começa em 01/07/2026 para permitir a janela de verão.
+- Registra formatos, número de rodadas, rebaixamento e referência às vagas UEFA, mantendo explícito que as partidas geradas não substituem tabelas oficiais.
+- Atualiza versão para 0.158.56 e cache offline para v324.
+
 ## [0.158.55] — Conferência das primeiras posições oficiais
 
 - Amplia os testes de conferência das posições e pontuações iniciais dos rankings CBF e CONMEBOL com clubes do Brasil, Argentina e Equador.
