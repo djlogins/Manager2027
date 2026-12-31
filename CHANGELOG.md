@@ -1,3 +1,9 @@
+## [0.158.61] — Desempates das ligas europeias
+
+- Liga o motor de classificação aos critérios de desempate próprios da Premier League, LaLiga, Bundesliga e Serie A.
+- Calcula mini-tabela de confronto direto, saldo e gols fora quando previstos; sinaliza desempate pendente quando o regulamento exige playoff ou sorteio.
+- Atualiza versão para 0.158.61 e cache offline para v329.
+
 ## [0.158.60] — Escudos da Bundesliga 2026/27
 
 - Vincula os 18 escudos atuais da Bundesliga aos clubes alemães da temporada 2026/27.
