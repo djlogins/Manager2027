@@ -418,7 +418,7 @@ export const competitionRules = Object.freeze({
     firstPhase:{type:"double-round-robin",clubs:20,rounds:38,matches:380,calendar:"Lega B 2026/27; rodadas assimétricas; partidas internas geradas pelo Manager2027"},
     tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","draw"],
     promotion:{direct:2,playoff:{places:[3,4,5,6,7,8],thirdDirectIfLeadOverFourthGreaterThan:14,semifinalAndFinal:"two-legs",extraTimeOnlyIfRegulationRequires:true,penaltiesOnlyWhenRequired:true},destination:"italy-serie-a-2027-28"},
-    relegation:{direct:3,playout:{places:[16,17],leg1At:17,leg2At:16,trigger:"difference between 16th and 17th is 4 points or fewer",destination:"italy-serie-c-2027-28"}},
+    relegation:{direct:3,playout:{places:[16,17],leg1At:16,leg2At:17,trigger:"16th is directly relegated if its points lead over 17th is greater than 4; otherwise they play two legs, and 17th survives a tie on points and goal difference unless league-points equality requires extra time and penalties",destination:"italy-serie-c-2027-28"}},
     notes:["A 4ª equipe é rebaixada diretamente se o 17º terminar a mais de quatro pontos do 16º; caso contrário, disputa play-out.","A terceira vaga de acesso é direta se a vantagem do 3º sobre o 4º superar 14 pontos; caso contrário, playoff entre 3º e 8º."]
   },
   "italy-serie-c-2026-27": {
