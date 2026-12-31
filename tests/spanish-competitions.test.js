@@ -79,3 +79,21 @@ test("carreiras espanholas incluem as copas nacionais e a Supercopa inicial tem 
  assert.ok(barcelona.competitionIds.includes("spain-supercopa-2026-27"));
  assert.equal(getClubsForCompetition("spain-supercopa-2026-27").length,4);
 });
+
+test("Segunda División só conclui a temporada após o playoff e entrega três acessos",()=>{
+ const teams=getClubsForCompetition("spain-segunda-2026-27");
+ const first=createSpanishSegundaSeasonEngine({teams});
+ const savedResults=first.getFixtures().map(match=>({matchId:match.id,homeGoals:1,awayGoals:0}));
+ const engine=createSpanishSegundaSeasonEngine({teams,savedResults});
+ assert.equal(engine.getProgress().competitionComplete,false);
+ const semis=engine.getFixtures().filter(m=>m.phase==="promotion-playoff");
+ assert.equal(semis.length,4);
+ for(const match of semis)assert.equal(engine.recordMatchResult(match.id,{homeGoals:match.leg===1?1:0,awayGoals:0}).ok,true);
+ const final=engine.getFixtures().filter(m=>m.phase==="promotion-playoff-final");
+ assert.equal(final.length,2);
+ for(const match of final)assert.equal(engine.recordMatchResult(match.id,{homeGoals:match.leg===1?1:0,awayGoals:0}).ok,true);
+ const progress=engine.getProgress();
+ assert.equal(progress.competitionComplete,true);
+ assert.equal(progress.promoted.length,3);
+ assert.equal(progress.relegated.length,4);
+});
