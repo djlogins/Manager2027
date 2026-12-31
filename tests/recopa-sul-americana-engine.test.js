@@ -56,8 +56,8 @@ test("edições futuras usam os campeões anteriores apenas quando ambas as copa
     "sul-americana-2027": { progressSnapshot: { competitionComplete: true, finalRanking: ["corinthians", "independiente"] } }
   } } } };
   assert.deepEqual(getRecopaParticipants(state, 2028), [
-    { id: "corinthians", name: "corinthians" },
-    { id: "flamengo", name: "flamengo" }
+    { id: "corinthians", name: "Corinthians" },
+    { id: "flamengo", name: "Flamengo" }
   ]);
   assert.equal(getRecopaParticipants({ seasons: {} }, 2028), null);
   const engine = createSeasonEngine("recopa-sul-americana-2027", [], {
@@ -84,7 +84,7 @@ test("calendário global inclui os dois jogos oficiais da Recopa", () => {
 test("simulação global processa a Recopa e salva seu campeão", () => {
   const career = {
     id: "career-recopa-global",
-    clubId: "palmeiras",
+    clubId: "vasco",
     competitionId: "libertadores-2027",
     currentDate: "2027-02-18",
     matchResults: []
