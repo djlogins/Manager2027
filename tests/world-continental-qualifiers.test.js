@@ -98,7 +98,7 @@ test("bloco UEFA cobre as associações elegíveis sem inventar liga para Liecht
 test("as quatro primeiras divisões europeias e as duas divisões italianas liberadas aparecem na carreira", () => {
   const playable = {
     england:["england-premier-league-2026-27"],
-    spain:["spain-laliga-2026-27","spain-segunda-2026-27","spain-primera-federacion-2026-27","spain-copa-del-rey-2026-27","spain-supercopa-2026-27"],
+    spain:["spain-copa-del-rey-2026-27","spain-laliga-2026-27","spain-primera-federacion-2026-27","spain-segunda-2026-27","spain-supercopa-2026-27"],
     germany:["germany-bundesliga-2026-27"],
     italy:["italy-serie-a-2026-27","italy-serie-b-2026-27","italy-serie-c-2026-27"]
   };
