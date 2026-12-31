@@ -1,9 +1,9 @@
-## [0.158.81] — Etapa 80: escudos dos clubes espanhóis
+## [0.158.82] — Etapa 80: escudos dos clubes espanhóis
 
 ### Incluído
 - Vincula escudos SVG atuais aos clubes da Segunda División, Primera Federación e aos participantes da Copa del Rey que possuem arquivo confirmado.
 - Mantém os escudos oficiais já cadastrados para os clubes da LaLiga e evita substituir imagens existentes.
-- Registra a origem dos arquivos e sincroniza a versão do aplicativo, os testes e o cache offline para v348.
+- Registra a origem dos arquivos e sincroniza a versão do aplicativo, os testes e o cache offline para v349.
 
 ## [0.158.80] — Correção da seleção das competições espanholas
 
