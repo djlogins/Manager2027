@@ -1,3 +1,8 @@
+## [0.158.44] — Ranking CONMEBOL nos potes continentais
+
+- Consolida as posições oficiais de 2027 com os clubes mapeados no catálogo e usa essa base atualizada na ordenação dos potes da Libertadores e da Sul-Americana.
+- Inclui teste de posições oficiais e atualiza versão para 0.158.44 e cache offline para v312.
+
 ## [0.158.43] — Ampliação da base CONMEBOL 2027
 
 - Amplia a fotografia oficial CONMEBOL para 106 clubes com identificadores existentes no catálogo, incluindo valores históricos, de desempenho, posição e total.
