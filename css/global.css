@@ -741,3 +741,41 @@
 .career-day-detail-empty{margin:0;padding:14px;text-align:center}
 .career-day-detail-close{width:100%;margin-top:14px}
 @media(max-width:560px){.career-day-detail-dialog{padding:14px}.career-day-detail-opponent{gap:7px}.career-day-detail-crest{width:32px;height:32px;flex-basis:32px}}
+
+
+/* Etapa 75 — painéis dos rankings oficiais */
+.career-ranking-intro {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-soft, rgba(127, 127, 127, .08));
+  color: var(--text-secondary, inherit);
+}
+.career-ranking-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.career-ranking-heading h3 { margin: 2px 0 0; }
+.career-ranking-current {
+  display: grid;
+  gap: 3px;
+  min-width: 112px;
+  text-align: right;
+}
+.career-ranking-current small,
+.career-ranking-current span {
+  color: var(--text-secondary, inherit);
+  font-size: .78rem;
+}
+.career-ranking-current strong { font-size: 1.15rem; }
+.career-ranking-table { min-width: 540px; }
+.career-ranking-table.is-conmebol { min-width: 700px; }
+@media (max-width: 560px) {
+  .career-ranking-heading { flex-direction: column; }
+  .career-ranking-current { text-align: left; }
+  .career-ranking-table { min-width: 480px; }
+  .career-ranking-table.is-conmebol { min-width: 660px; }
+}

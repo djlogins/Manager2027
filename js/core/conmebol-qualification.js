@@ -1,4 +1,4 @@
-import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027 } from "../data/conmebol-2027.js";
+import { CONMEBOL_ASSOCIATION_BY_CLUB, CONMEBOL_RANKING_2027_COMPLETE } from "../data/conmebol-2027.js";
 
 // Etapa 73 — distribuição e transição das vagas CONMEBOL.
 // Os motores nacionais fornecem listas ordenadas; este módulo aplica os limites
@@ -359,7 +359,7 @@ export function buildSudamericanaPlayoffEntrants(libertadoresGroupStandings = []
 
 
 const CONMEBOL_GROUP_IDS = Object.freeze(["A","B","C","D","E","F","G","H"]);
-const rankingPosition = clubId => CONMEBOL_RANKING_2027[clubId] ?? Number.MAX_SAFE_INTEGER;
+const rankingPosition = clubId => CONMEBOL_RANKING_2027_COMPLETE[clubId] ?? Number.MAX_SAFE_INTEGER;
 const rankClubs = clubs => [...clubs].sort((a,b) => rankingPosition(a)-rankingPosition(b) || String(a).localeCompare(String(b)));
 
 export function buildLibertadoresGroupPots({

@@ -198,27 +198,6 @@ export const brazilianNationalCompetitions = Object.freeze([
       scheduleStatus: "projected-from-2026-official-format; 2027-window-aligned-to-official-cbf-calendar",
       officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
       formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
-  }),
-  Object.freeze({
-      id: "copa-sul-sudeste-2027",
-      name: "Copa Sul-Sudeste 2027",
-      shortName: "Copa Sul-Sudeste",
-      season: 2027,
-      countryId: "brazil",
-      federation: "CBF",
-      tier: "Regional Cup",
-      status: "planned",
-      startDate: "2027-03-24",
-      endDate: "2027-06-13",
-      participantCount: 12,
-      projectedFormat: {
-          referenceSeason: 2026,
-          regionalScope: "clubes das regiões Sul e Sudeste",
-          qualificationProjection: "campeão classificado à terceira fase da Copa do Brasil 2028"
-      },
-      scheduleStatus: "official-2027-window-published-format-and-participants-projected-from-2026",
-      officialSource: "https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027",
-      formatReferenceSource: "https://www.cbf.com.br/futebol-brasileiro"
   })
 ]);
 

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { simulateGlobalFootball } from "../js/core/global-football-simulation.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { createCareerRankingsState, getCareerCbfPoints, getCareerConmebolPoints } from "../js/core/club-rankings-engine.js";
 
 const neutralSquads = () => [];
 const neutralStrength = () => 70;
@@ -207,4 +208,188 @@ test("simulação global transfere os quatro eliminados da Libertadores para os 
   assert.ok(sud.phases.some(phase=>phase.id==="grupos"));
   assert.equal(sud.groups && Object.keys(sud.groups).length,8);
   assert.equal(sud.phases.find(phase=>phase.id==="grupos").matches.length,96);
+});
+
+
+test("classificação final das Séries A-D atualiza o ranking CBF dentro do save", () => {
+  const career = {
+    id: "career-ranking-cbf-integration",
+    clubId: "flamengo",
+    competitionId: "brasileirao-serie-a-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState({
+      cbf: [{ clubId: "flamengo", points: 15832 }]
+    }),
+    globalFootballState: {
+      version: 2,
+      competitions: {},
+      seasons: {
+        "2027": {
+          seasonYear: 2027,
+          competitions: {
+            "brasileirao-serie-a-2027": {
+              competitionId: "brasileirao-serie-a-2027",
+              seasonYear: 2027,
+              competitionComplete: true,
+              finalRanking: ["flamengo", "palmeiras", "corinthians", "vasco"]
+            }
+          }
+        }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31",
+    toDate: "2027-12-31",
+    competitionIds: [],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.length, 4);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.find(row => row.clubId === "flamengo").points, 800);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "flamengo", 2027), 19832);
+  assert.equal(career.rankingsState.cbfSeasonRecords.length, 0);
+});
+
+
+test("ranking CBF soma os pontos oficiais da Copa do Brasil conforme a última fase alcançada", () => {
+  const phases = [
+    { id: "phase-1", matches: [{ home: "clube-a", away: "clube-b", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-2", matches: [{ home: "clube-b", away: "clube-c", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-5", matches: [{ home: "clube-d", away: "clube-e", homeGoals: 1, awayGoals: 0, homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-6", matches: [{ home: "clube-d", away: "clube-f", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-7", matches: [{ home: "clube-d", away: "clube-g", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-8", matches: [{ home: "clube-d", away: "clube-h", homeGoals: 1, awayGoals: 0 }] },
+    { id: "phase-9", matches: [{ home: "clube-d", away: "clube-e" }] }
+  ];
+  const career = {
+    id: "career-ranking-cbf-cup",
+    clubId: "clube-d",
+    competitionId: "copa-do-brasil-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState(),
+    globalFootballState: {
+      version: 2,
+      competitions: {},
+      seasons: {
+        "2027": {
+          seasonYear: 2027,
+          competitions: {
+            "copa-do-brasil-2027": {
+              competitionId: "copa-do-brasil-2027",
+              seasonYear: 2027,
+              competitionComplete: true,
+              finalRanking: ["clube-d", "clube-e"],
+              progressSnapshot: { champion: "clube-d", runnerUp: "clube-e", phases }
+            }
+          }
+        }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31",
+    toDate: "2027-12-31",
+    competitionIds: [],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  const rows = result.career.rankingsState.cbfSeasonRecords;
+  assert.equal(rows.find(row => row.clubId === "clube-a").points, 10);
+  assert.equal(rows.find(row => row.clubId === "clube-b").points, 25);
+  assert.equal(rows.find(row => row.clubId === "clube-c").points, 25);
+  assert.equal(rows.find(row => row.clubId === "clube-f").points, 300);
+  assert.equal(rows.find(row => row.clubId === "clube-g").points, 400);
+  assert.equal(rows.find(row => row.clubId === "clube-h").points, 450);
+  assert.equal(rows.find(row => row.clubId === "clube-e").points, 480);
+  assert.equal(rows.find(row => row.clubId === "clube-d").points, 600);
+  assert.equal(career.rankingsState.cbfSeasonRecords.length, 0);
+});
+
+
+test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores e Sul-Americana", () => {
+  const libertadores = {
+    competitionComplete: true, champion: "club-champion", runnerUp: "club-runner",
+    phases: [
+      { id: "grupos", state: "completed", matches: [{ home: "club-champion", away: "group-rival", homeGoals: 2, awayGoals: 0 }] },
+      { id: "oitavas", state: "completed", matches: [{ home: "club-champion", away: "club-r16-loser", homeGoals: 1, awayGoals: 0 }] },
+      { id: "quartas", state: "completed", matches: [{ home: "club-champion", away: "quarter-rival", homeGoals: 1, awayGoals: 0 }] },
+      { id: "semifinal", state: "completed", matches: [{ home: "club-champion", away: "semi-rival", homeGoals: 1, awayGoals: 0 }] },
+      { id: "final", state: "completed", matches: [{ home: "club-champion", away: "club-runner", homeGoals: 1, awayGoals: 0 }] }
+    ]
+  };
+  const sulAmericana = {
+    competitionComplete: false,
+    phases: [
+      { id: "grupos", state: "completed", matches: [{ home: "club-suda", away: "suda-rival", homeGoals: 2, awayGoals: 0 }] }
+    ]
+  };
+  const career = {
+    id: "career-conmebol-ranking",
+    clubId: "vasco",
+    competitionId: "carioca-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState(),
+    globalFootballState: {
+      version: 2, competitions: {}, seasons: {
+        "2027": { seasonYear: 2027, competitions: {
+          "brasileirao-serie-a-2027": { competitionComplete: false, standings: [{ groupId: "geral", rows: [
+            { clubId: "cbf-live-a", played: 1 }, { clubId: "cbf-live-b", played: 1 }, { clubId: "cbf-live-c", played: 0 }
+          ] }] },
+          "libertadores-2027": { competitionComplete: true, progressSnapshot: libertadores },
+          "sul-americana-2027": { competitionComplete: false, progressSnapshot: sulAmericana },
+          "liga-profesional-argentina-2027": { competitionComplete: true, champion: "domestic-champion" }
+        } }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31", toDate: "2027-12-31", competitionIds: [],
+    getPlayers: neutralSquads, getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-champion", 2027), 1500);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-r16-loser", 2027), 100);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-suda", 2027), 108);
+  assert.equal(getCareerConmebolPoints(result.career.rankingsState, "domestic-champion", 2027), 50);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "cbf-live-a", 2027), 4000);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "cbf-live-b", 2027), 3200);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.find(row => row.clubId === "cbf-live-a").provisional, true);
+});
+
+
+test("ranking CBF acompanha a fase provisória alcançada na Copa do Brasil", () => {
+  const career = {
+    id: "career-cbf-cup-provisional",
+    clubId: "club-a",
+    competitionId: "copa-do-brasil-2027",
+    matchResults: [],
+    rankingsState: createCareerRankingsState(),
+    globalFootballState: {
+      version: 2, competitions: {}, seasons: {
+        "2027": { seasonYear: 2027, competitions: {
+          "copa-do-brasil-2027": {
+            competitionComplete: false,
+            progressSnapshot: {
+              competitionComplete: false,
+              phases: [
+                { id: "phase-1", matches: [{ home: "club-a", away: "club-b", homeGoals: 1, awayGoals: 0 }] },
+                { id: "phase-2", matches: [{ home: "club-a", away: "club-c", homeGoals: 0, awayGoals: 1 }] }
+              ]
+            }
+          }
+        } }
+      }
+    }
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2027-12-31", toDate: "2027-12-31", competitionIds: [],
+    getPlayers: neutralSquads, getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "club-a", 2027), 125);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "club-b", 2027), 50);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.find(row => row.clubId === "club-a").provisional, true);
 });

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getParaguayContinentalPlaces } from "../js/core/paraguay-engine.js";
+import { CONMEBOL_RANKING_2027_COMPLETE } from "../js/data/conmebol-2027.js";
 import {
   allocateConmebolSeason,
   buildSudamericana2027Entry,
@@ -309,4 +310,12 @@ test("Alocação CONMEBOL 2028 não fica completa sem os dois campeões continen
   assert.equal(allocation.complete,false);
   assert.ok(allocation.missing.some(item=>item.competition==="libertadores"&&item.source==="continental-champion"));
   assert.ok(allocation.missing.some(item=>item.competition==="sudamericana"&&item.source==="continental-champion"));
+});
+
+
+test("potes continentais usam a fotografia oficial consolidada do ranking CONMEBOL 2027", () => {
+  assert.equal(CONMEBOL_RANKING_2027_COMPLETE.palmeiras, 1);
+  assert.equal(CONMEBOL_RANKING_2027_COMPLETE["boca-juniors"], 3);
+  assert.equal(CONMEBOL_RANKING_2027_COMPLETE["botafogo-rj"], 20);
+  assert.equal(CONMEBOL_RANKING_2027_COMPLETE["wanderers-uru"], 110);
 });

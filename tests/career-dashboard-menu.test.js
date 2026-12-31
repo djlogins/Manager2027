@@ -3,18 +3,18 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const source = readFileSync(new URL("../js/modules/career/module.js", import.meta.url), "utf8");
-const routes = ["overview","squad","tactics","training","calendar","competitions","market","finance","staff","scouting","youth","club","board","inbox"];
+const routes = ["overview","squad","tactics","training","calendar","competitions","rankings","market","finance","staff","scouting","youth","club","board","inbox"];
 
-test("painel apresenta as 14 áreas de gerenciamento", () => {
+test("painel apresenta as 15 áreas de gerenciamento", () => {
   const start = source.indexOf('<section class="career-menu-grid"');
   const end = source.indexOf("</section>", start);
   const menu = source.slice(start, end);
   const cards = [...menu.matchAll(/data-route="career-area-([a-z-]+)"/g)].map(match => match[1]);
-  assert.equal(cards.length, 14);
+  assert.equal(cards.length, 15);
   assert.deepEqual(cards, routes);
 });
 
-test("configurações fica separada das 14 áreas principais", () => {
+test("configurações fica separada das 15 áreas principais", () => {
   const start = source.indexOf('<section class="career-menu-grid"');
   const end = source.indexOf("</section>", start);
   const menu = source.slice(start, end);

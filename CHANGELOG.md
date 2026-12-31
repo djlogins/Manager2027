@@ -1,3 +1,133 @@
+## [0.158.55] — Conferência das primeiras posições oficiais
+
+- Amplia os testes de conferência das posições e pontuações iniciais dos rankings CBF e CONMEBOL com clubes do Brasil, Argentina e Equador.
+- Atualiza versão para 0.158.55 e cache offline para v323.
+
+## [0.158.54] — Compatibilidade com saves anteriores
+
+- Mantém a pontuação CONMEBOL correta em saves antigos que armazenavam apenas o total, reconstruindo a parcela de desempenho sem perder pontos.
+- Atualiza versão para 0.158.54 e cache offline para v322.
+
+## [0.158.53] — Detalhamento do ranking CONMEBOL
+
+- Exibe separadamente pontuação histórica, desempenho e total no ranking CONMEBOL; os novos pontos da carreira são somados à parcela de desempenho.
+- Inclui testes do cálculo e da apresentação das três parcelas; atualiza versão para 0.158.53 e cache offline para v321.
+
+## [0.158.52] — Integridade das bases oficiais
+
+- Adiciona testes para garantir identificadores únicos, posições válidas e correspondência real dos clubes das bases CBF e CONMEBOL com o catálogo.
+- Atualiza versão para 0.158.52 e cache offline para v320.
+
+## [0.158.51] — Transparência da base dos rankings
+
+- Informa na tela que as listas mostram apenas clubes com correspondência segura no catálogo e que a pontuação CONMEBOL acompanha os jogos e fases registrados.
+- Atualiza versão para 0.158.51 e cache offline para v319.
+
+## [0.158.50] — Teste de atualização da Copa do Brasil
+
+- Adiciona teste para garantir que os pontos CBF acompanhem a fase alcançada na Copa do Brasil antes do encerramento do torneio.
+- Atualiza versão para 0.158.50 e cache offline para v318.
+
+## [0.158.49] — Ajuste dos testes de rankings
+
+- Ajusta os dados de teste da Copa do Brasil para refletir o formato real dos snapshots, com placares registrados nas partidas.
+- Atualiza versão para 0.158.49 e cache offline para v317.
+
+## [0.158.48] — Pontuação CBF parcial durante a temporada
+
+- Recalcula a pontuação CBF conforme os resultados das ligas com tabela única e o avanço na Copa do Brasil; marca os valores como provisórios até a conclusão das competições.
+- Corrige a rota de navegação da área Rankings e atualiza testes do menu e da pontuação parcial.
+- Atualiza versão para 0.158.48 e cache offline para v316.
+
+## [0.158.47] — Atualização parcial do ranking CBF
+
+- Atualiza a pontuação CBF durante a temporada conforme a classificação atual das ligas com tabela única e as fases alcançadas na Copa do Brasil.
+- Identifica a pontuação CBF como provisória até o encerramento das competições e substitui os valores parciais pelos definitivos ao concluir a temporada.
+- Inclui testes de integração e atualiza versão para 0.158.47 e cache offline para v315.
+
+## [0.158.46] — Painel dos rankings oficiais
+
+- Adiciona uma área própria na carreira para consultar os rankings CBF e CONMEBOL, com posição inicial de 2027, pontos atualizados e destaque para o clube do treinador.
+- Inclui a nova tela no cache offline e testes de ordenação e pontuação; atualiza versão para 0.158.46 e cache para v314.
+
+## [0.158.45] — Bônus por campeão nacional CONMEBOL
+
+- Inclui os 50 pontos anuais concedidos pela CONMEBOL ao campeão da liga nacional de cada associação, com a depreciação anual oficial.
+- Adiciona teste de integração para o bônus de campeão e atualiza versão para 0.158.45 e cache offline para v313.
+
+## [0.158.44] — Ranking CONMEBOL nos potes continentais
+
+- Consolida as posições oficiais de 2027 com os clubes mapeados no catálogo e usa essa base atualizada na ordenação dos potes da Libertadores e da Sul-Americana.
+- Inclui teste de posições oficiais e atualiza versão para 0.158.44 e cache offline para v312.
+
+## [0.158.43] — Ampliação da base CONMEBOL 2027
+
+- Amplia a fotografia oficial CONMEBOL para 106 clubes com identificadores existentes no catálogo, incluindo valores históricos, de desempenho, posição e total.
+- Confere automaticamente a soma das parcelas históricas e de desempenho e remove associações sem correspondência inequívoca no jogo.
+- Atualiza versão para 0.158.43 e cache offline para v311.
+
+## [0.158.42] — Integração dos resultados CONMEBOL
+
+- Calcula pontos da Libertadores e da Sul-Americana por participação, vitórias, empates, fase alcançada e eliminação preliminar conforme a tabela oficial.
+- Atualiza o ranking da carreira conforme os snapshots das competições, mesmo antes do encerramento da temporada; reprocessamentos substituem os registros da mesma competição sem duplicar pontos.
+- Adiciona testes unitários e de integração da simulação global; atualiza versão para 0.158.42 e cache offline para v310.
+
+## [0.158.41] — Ajuste do teste de migração dos rankings
+
+- Atualiza a verificação automatizada para a estrutura expandida da migração das bases CBF e CONMEBOL.
+- Atualiza versão para 0.158.41 e cache offline para v309.
+
+## [0.158.40] — Migração dos rankings
+
+- Corrige a migração de carreiras antigas para garantir que as bases oficiais CBF e CONMEBOL sejam carregadas em conjunto, sem apagar registros anuais existentes.
+- Atualiza versão para 0.158.40 e cache offline para v308.
+
+## [0.158.39] — Base oficial CBF 2027
+
+- Cadastra posições e pontuações do Ranking Nacional de Clubes masculino de 2027 para os clubes com identificação inequívoca no catálogo atual.
+- Novas carreiras e saves antigos passam a receber a fotografia inicial CBF junto à base CONMEBOL, preservando registros anuais já acumulados.
+- Inclui testes de conferência dos pontos oficiais e atualiza versão para 0.158.39 e cache offline para v307.
+
+## [0.158.38] — Base oficial CONMEBOL 2027
+
+- Cadastra os valores históricos, de desempenho e totais publicados em 14/12/2026 para clubes brasileiros com correspondência inequívoca no catálogo do jogo.
+- Inicializa novas carreiras com essa fotografia oficial e migra saves antigos sem apagar os registros anuais já acumulados.
+- Inclui testes de conferência dos valores oficiais e atualiza versão para 0.158.38 e cache offline para v306.
+
+## [0.158.37] — Etapa 75: integração da Copa do Brasil ao ranking CBF
+- Registra a pontuação oficial da Copa do Brasil por fase alcançada, da primeira fase à final, incluindo campeão e vice.
+- Mantém registros separados por competição para somar Copa do Brasil e Brasileirão sem sobrescrever ou duplicar pontos.
+- Persiste o retrato das fases da Copa do Brasil no histórico da carreira para permitir o cálculo do ranking.
+- Atualiza versão, testes e cache offline; a base oficial completa de 2027, os resultados CONMEBOL e a tela de consulta continuam pendentes.
+
+## [0.158.36] — Etapa 75: integração inicial do ranking CBF às temporadas
+- Conecta as classificações finais concluídas das Séries A, B, C e D à pontuação anual do ranking CBF em cada carreira.
+- Preserva registros de outras competições no mesmo ano e evita compartilhar alterações entre saves.
+- Mantém a base oficial completa de 2027, o cálculo de Copa do Brasil/CONMEBOL e a tela de consulta como trabalhos pendentes.
+- Atualiza versão, testes e cache offline.
+
+## [0.158.35] — Etapa 75: estado de rankings por carreira
+- Inicializa um estado próprio de rankings em cada nova carreira, sem compartilhar alterações entre saves.
+- Migra carreiras existentes com uma estrutura vazia e compatível, preservando qualquer base oficial 2027 já anexada.
+- Atualiza versão, histórico, testes e cache offline.
+- A pontuação oficial inicial e a tela dos rankings ainda dependem da integração completa dos dados oficiais; não são apresentadas como concluídas.
+
+## [0.158.34] — Etapa 75: correções de validação dos rankings
+- Corrige a expectativa de pontuação CONMEBOL para incluir os pontos de participação na fase de grupos junto ao desempenho informado.
+- Sincroniza o número do cache offline com a versão atual do aplicativo.
+- Mantém a remoção da Copa Sul-Sudeste e os motores de pontuação em desenvolvimento.
+
+## [0.158.33] — Etapa 75: motores iniciais dos rankings
+- Cria cálculos CBF e CONMEBOL para desempenho de novas temporadas, com pesos e depreciação documentados.
+- Mantém a pontuação oficial inicial como base externa, sem inventar posições ou valores ausentes; pontuações CBF de posições sem tabela confirmada permanecem sem cálculo.
+- Adiciona testes de pontuação e isolamento dos dados entre carreiras.
+- Atualiza versão do aplicativo, pacote e cache offline.
+
+## [0.158.32] — Etapa 75: remoção da Copa Sul-Sudeste
+- Remove a Copa Sul-Sudeste do catálogo geográfico brasileiro, conforme decisão de encerramento da competição.
+- Atualiza versão do aplicativo, pacote e cache offline.
+- Rankings CBF e CONMEBOL seguem em implementação nesta etapa; ainda não são apresentados como concluídos.
+
 ## [0.158.31] — Etapa 74: Recopa Sul-Americana 2027
 - Cadastra a Recopa 2027 entre Boca Juniors e Palmeiras, campeões continentais de 2026, com ida em Buenos Aires em 18/02 e volta em São Paulo em 25/02.
 - Implementa dois jogos, saldo agregado sem gol qualificado, prorrogação de 30 minutos e pênaltis quando persistir o empate.

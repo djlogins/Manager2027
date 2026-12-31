@@ -14,6 +14,7 @@ import { getUruguayContinentalPlaces } from "./uruguay-engine.js";
 import { getChilePlayoffSetup, getChileContinentalPlaces } from "./chile-qualification.js";
 import { getEcuadorContinentalPlaces } from "./ecuador-engine.js";
 import { simulateMatch } from "./match-simulation.js";
+import { calculateCbfLeaguePoints, calculateCbfCupPoints, calculateConmebolCompetitionSeasonRecords, createCareerRankingsState, recordCareerRankingSeason } from "./club-rankings-engine.js";
 function getChilePlayoffParticipantsForYear(state, year) {
   const comps = state?.seasons?.[String(year)]?.competitions ?? {};
   const setup = getChilePlayoffSetup({
@@ -237,7 +238,7 @@ export function simulateGlobalFootball(career, {
         qualifiedForNextSeason: progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null,
         finalRanking: progress.finalRanking ?? null,
         nationalPlaces: typeof historicalEngine.getNationalPlaces === "function" ? historicalEngine.getNationalPlaces() : null,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "copa-do-brasil-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         competitionComplete: progress.competitionComplete === true,
         updatedAt: historicalYear + "-12-31"
       };
@@ -421,7 +422,7 @@ export function simulateGlobalFootball(career, {
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
         promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "copa-do-brasil-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
       if (["chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "libertadores-2027"].includes(competitionId)) refreshGlobalSchedule();
@@ -533,11 +534,138 @@ export function simulateGlobalFootball(career, {
     });
     if (year === 2027) season.conmebolAllocation2028 = clone(season.conmebolAllocationNextSeason);
   }
+  // Registra pontos CBF de ligas e Copa do Brasil apenas com temporadas concluídas.
+  // Cada competição gera um registro próprio para permitir somar as duas sem duplicar reprocessamentos.
+  let rankingsState = career.rankingsState?.baselineYear === 2027
+    ? clone(career.rankingsState)
+    : createCareerRankingsState();
+  const divisionByCompetition = {
+    "brasileirao-serie-a-2027": "A",
+    "brasileirao-serie-b-2027": "B",
+    "brasileirao-serie-c-2027": "C",
+    "brasileirao-serie-d-2027": "D"
+  };
+  for (const year of years) {
+    const season = previousState.seasons[String(year)];
+    if (!season?.competitions) continue;
+    const cbfBySource = new Map(
+      (rankingsState.cbfSeasonRecords ?? []).filter(row => row.year === year)
+        .map(row => [row.clubId + ":" + (row.source ?? "legacy"), { ...row }])
+    );
+
+    for (const [competitionId, division] of Object.entries(divisionByCompetition)) {
+      const snapshot = season.competitions[competitionId];
+      if (!snapshot) continue;
+      const complete = snapshot.competitionComplete === true;
+      let rankingRows = null;
+      if (complete && Array.isArray(snapshot.finalRanking) && snapshot.finalRanking.length) {
+        rankingRows = snapshot.finalRanking.map(clubId => ({ clubId, played: 1 }));
+      } else if (!complete && Array.isArray(snapshot.standings) && snapshot.standings.length === 1 &&
+          Array.isArray(snapshot.standings[0]?.rows) &&
+          snapshot.standings[0].rows.some(row => Number(row.played) > 0)) {
+        rankingRows = snapshot.standings[0].rows;
+      }
+      if (!rankingRows?.length) continue;
+      rankingRows.forEach((row, index) => {
+        const clubId = typeof row === "string" ? row : row?.clubId;
+        if (typeof clubId !== "string" || !clubId) return;
+        if (!complete && Number(row.played) <= 0) return;
+        const points = calculateCbfLeaguePoints({
+          division, position: index + 1, participantCount: rankingRows.length
+        });
+        cbfBySource.set(clubId + ":" + competitionId, {
+          clubId, points, source: competitionId, provisional: !complete
+        });
+      });
+    }
+
+    const cupSnapshot = season.competitions["copa-do-brasil-2027"];
+    const cupProgress = cupSnapshot?.progressSnapshot;
+    const cupComplete = cupSnapshot?.competitionComplete === true;
+    const cupHasPlayedMatch = Array.isArray(cupProgress?.phases) && cupProgress.phases.some(phase =>
+      (phase.matches ?? []).some(match => Number.isInteger(match.homeGoals) && Number.isInteger(match.awayGoals))
+    );
+    if (cupHasPlayedMatch) {
+      const highestPhaseByClub = new Map();
+      for (const phase of cupProgress.phases) {
+        const phaseNumber = Number(String(phase.id ?? "").match(/phase-(\d+)/)?.[1]);
+        if (!Number.isInteger(phaseNumber)) continue;
+        for (const match of phase.matches ?? []) {
+          for (const clubId of [match.home, match.away]) {
+            if (typeof clubId !== "string" || !clubId) continue;
+            highestPhaseByClub.set(clubId, Math.max(highestPhaseByClub.get(clubId) ?? 0, phaseNumber));
+          }
+        }
+      }
+      const champion = cupProgress.champion ?? cupSnapshot.champion ?? null;
+      const runnerUp = cupProgress.runnerUp ?? null;
+      for (const [clubId, phaseNumber] of highestPhaseByClub) {
+        const stage = phaseNumber === 9
+          ? (cupComplete ? (clubId === champion ? "champion" : clubId === runnerUp ? "runnerUp" : "phase-8") : "phase-8")
+          : "phase-" + phaseNumber;
+        const points = calculateCbfCupPoints(stage);
+        cbfBySource.set(clubId + ":copa-do-brasil-2027", {
+          clubId, points, source: "copa-do-brasil-2027", provisional: !cupComplete
+        });
+      }
+    }
+
+    const existingConmebol = (rankingsState.conmebolSeasonRecords ?? []).filter(row => row.year === year);
+    const conmebolBySource = new Map(existingConmebol.map(row =>
+      [row.clubId + ":" + (row.source ?? "legacy"), { ...row }]
+    ));
+    for (const [competitionId, competition] of [
+      ["libertadores-2027", "libertadores"],
+      ["sul-americana-2027", "sudamericana"]
+    ]) {
+      const progress = season.competitions[competitionId]?.progressSnapshot;
+      if (!progress || !Array.isArray(progress.phases)) continue;
+      for (const [key, row] of conmebolBySource) {
+        if (row.source === competitionId) conmebolBySource.delete(key);
+      }
+      const records = calculateConmebolCompetitionSeasonRecords({
+        competition, progress, source: competitionId
+      });
+      for (const row of records) {
+        conmebolBySource.set(row.clubId + ":" + competitionId, row);
+      }
+    }
+
+    // A convenção CONMEBOL concede 50 pontos anuais ao campeão da liga nacional.
+    const domesticLeagueIds = [
+      "brasileirao-serie-a-2027", "liga-profesional-argentina-2027",
+      "division-profesional-bolivia-2027", "chile-primera-2027",
+      "liga-betplay-colombia-2027", "liga-pro-ecuador-2027",
+      "paraguay-primera-2027", "peru-liga-1-2027",
+      "uruguay-primera-2027", "venezuela-liga-futve-2027"
+    ];
+    for (const competitionId of domesticLeagueIds) {
+      const snapshot = season.competitions[competitionId];
+      if (snapshot?.competitionComplete !== true) continue;
+      const source = "domestic-league-champion:" + competitionId;
+      for (const [key, row] of conmebolBySource) {
+        if (row.source === source) conmebolBySource.delete(key);
+      }
+      if (typeof snapshot.champion === "string" && snapshot.champion) {
+        conmebolBySource.set(snapshot.champion + ":" + source, {
+          clubId: snapshot.champion, points: 50, source
+        });
+      }
+    }
+
+    if (!cbfBySource.size && !conmebolBySource.size) continue;
+    const recorded = recordCareerRankingSeason(rankingsState, {
+      year,
+      cbfRecords: [...cbfBySource.values()],
+      conmebolRecords: [...conmebolBySource.values()]
+    });
+    if (recorded.ok) rankingsState = recorded.state;
+  }
   previousState.lastSummary = { fromDate, toDate, simulatedMatches: summary.simulatedMatches, competitions: summary.competitions, results: summary.results.slice(-40) };
   return {
     ok: true,
     career: {
-      ...career, globalFootballState: previousState,
+      ...career, globalFootballState: previousState, rankingsState,
       ...(competitionIds.includes(career.competitionId) ? { matchResults: selectedCompetitionResults } : {}),
       season: lastYear, updatedAt: new Date().toISOString()
     },
