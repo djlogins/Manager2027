@@ -60,3 +60,9 @@ test("Etapa 76: regras e referências UEFA estão registradas sem fixar vagas", 
     assert.equal(rules.continentalQualification.dynamic,true);
   }
 });
+
+test("Etapa 76: os 20 clubes da LaLiga usam escudos oficiais da LALIGA", () => {
+  const clubs = getClubsForCompetition("spain-laliga-2026-27");
+  assert.equal(clubs.length,20);
+  assert.ok(clubs.every(club => /^https:\/\/assets\.laliga\.com\//.test(club.crestSource ?? "")));
+});
