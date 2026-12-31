@@ -95,8 +95,8 @@ function buildSerieBPostSeason({ competitionId, seasonYear, standings, results }
     }
   } else if (thirdDirect && third) promoted.push(third.clubId);
 
-  const fourthPlace = standings[15], fifthPlace = standings[14];
-  const relegationGap = fourthPlace && fifthPlace ? fifthPlace.points - fourthPlace.points : 0;
+  const fourthPlace = standings[15], fifthPlace = standings[16];
+  const relegationGap = fourthPlace && fifthPlace ? fourthPlace.points - fifthPlace.points : 0;
   const directFourthRelegated = Boolean(fourthPlace && fifthPlace && relegationGap > 4);
   if (directFourthRelegated) relegated.push(fourthPlace.clubId);
   else if (fourthPlace && fifthPlace) {
@@ -126,8 +126,10 @@ function buildSerieCPlayouts({ competitionId, seasonYear, groupEngines, results 
     const pairSummaries = [];
     for (let index=0;index<pairs.length;index++) {
       const [higher,lower]=pairs[index];
+      const groupRelegated = [rows[19].clubId];
       if (higher.points-lower.points>8) {
         relegated.push(lower.clubId);
+        groupRelegated.push(lower.clubId);
         pairSummaries.push({higher:higher.clubId,lower:lower.clubId,status:"lower-relegated-directly"});
         continue;
       }
@@ -139,10 +141,11 @@ function buildSerieCPlayouts({ competitionId, seasonYear, groupEngines, results 
         pairSummaries.push({higher:higher.clubId,lower:lower.clubId,status:"playout-pending",fixtures:[first.id,second.id]});
       } else {
         relegated.push(loser);
+        groupRelegated.push(loser);
         pairSummaries.push({higher:higher.clubId,lower:lower.clubId,status:"completed",relegated:loser});
       }
     }
-    groupSummaries[group.groupId]={complete:pairSummaries.every(pair=>pair.status!=="playout-pending"),relegated:relegated.slice(),playouts:pairSummaries};
+    groupSummaries[group.groupId]={complete:pairSummaries.every(pair=>pair.status!=="playout-pending"),relegated:groupRelegated,playouts:pairSummaries};
   }
   fixtures.push(...pending);
   return { fixtures, relegated, pending:pending.length>0, groups:groupSummaries };
@@ -166,6 +169,18 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
     if(regularFixtures.some(match=>match.id===matchId)) return league.recordMatchResult(matchId,input);
     const match=currentPost().fixtures.find(item=>item.id===matchId);
     if(!match) return {ok:false,reason:"match-not-found"};
+    if(match.id.endsWith("-post-f2") && Number.isInteger(input?.homeGoals) && Number.isInteger(input?.awayGoals)) {
+      const existing=postResults.get(match.id);
+      const candidate=new Map(postResults); candidate.set(match.id,{...input,matchId});
+      const current=buildSerieBPostSeason({competitionId,seasonYear,standings:league.getStandings(),results:candidate});
+      if(current.promotionPending && league.getStandings()[2]?.points===league.getStandings()[3]?.points && input.homeGoals!==input.awayGoals) {
+        const finalFirst=fixture(competitionId+"-"+seasonYear+"-post-f1",competitionId,seasonYear,42,"promotion-playoff-final",match.away,match.home,dateForSeason(seasonYear,"-06-06"));
+        const finalSecond=match;
+        const firstResult=candidate.get(finalFirst.id);
+        if(firstResult && firstResult.homeGoals+input.awayGoals===firstResult.awayGoals+input.homeGoals && !Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
+      }
+      void existing;
+    }
     if(!Number.isInteger(input?.homeGoals)||input.homeGoals<0||!Number.isInteger(input?.awayGoals)||input.awayGoals<0) return {ok:false,reason:"invalid-score"};
     if(match.extraTimeAllowed&&input.homeGoals===input.awayGoals&&!Number.isInteger(input.extraTimeHomeGoals)) return {ok:false,reason:"extra-time-required"};
     postResults.set(matchId,{matchId,homeGoals:input.homeGoals,awayGoals:input.awayGoals,...(Number.isInteger(input.extraTimeHomeGoals)?{extraTimeHomeGoals:input.extraTimeHomeGoals,extraTimeAwayGoals:input.extraTimeAwayGoals??0}:{}),...(Number.isInteger(input.homePenalties)?{homePenalties:input.homePenalties,awayPenalties:input.awayPenalties??0}:{})});
@@ -177,7 +192,7 @@ export function createItalianSerieBSeasonEngine({ seasonYear = 2027, savedResult
     if(!base.competitionComplete) return {...base,promoted:null,relegated:null,promotionPending:true,relegationPending:true};
     const post=currentPost();
     const complete=!post.promotionPending&&!post.relegationPending;
-    return {...base,competitionComplete:complete,regularSeasonComplete:true,promoted:post.promoted,relegated:post.relegated,promotionPending:post.promotionPending,relegationPending:post.relegationPending,promotionPlayoffWinner:post.promotionWinner,relegationPlayout:post.relegationPlayout,directFourthRelegation:post.directFourthRelegated};
+    return {...base,totalMatches:regularFixtures.length+postResults.size+post.fixtures.length,competitionComplete:complete,regularSeasonComplete:true,promoted:post.promoted,relegated:post.relegationPending?null:post.relegated,promotionPending:post.promotionPending,relegationPending:post.relegationPending,promotionPlayoffWinner:post.promotionWinner,relegationPlayout:post.relegationPlayout,directFourthRelegation:post.directFourthRelegated};
   };
   return Object.freeze({
     getFixtures,getAvailableMatches,recordMatchResult,getResults,getProgress,
