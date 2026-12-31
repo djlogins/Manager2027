@@ -1,31 +1,20 @@
 import { createMatchEngine } from "./match-engine.js";
-
 const COMPETITION_ID = "italy-supercoppa-2026-27";
-const PARTICIPANTS = Object.freeze([
-  { id: "inter", name: "Inter" },
-  { id: "lazio", name: "Lazio" }
-]);
-
-export function createItalianSupercoppaSeasonEngine({ seasonYear = 2027, savedResults = [] } = {}) {
-  if (seasonYear !== 2027) throw new Error("O formato e os participantes das próximas edições aguardam confirmação oficial da Lega Serie A.");
-  const [home, away] = PARTICIPANTS;
+const INITIAL_PARTICIPANTS = Object.freeze([{ id: "inter", name: "Inter" }, { id: "lazio", name: "Lazio" }]);
+export function createItalianSupercoppaSeasonEngine({ seasonYear = 2027, savedResults = [], participants = null } = {}) {
+  if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  const selected = seasonYear === 2027 ? INITIAL_PARTICIPANTS : participants;
+  if (!Array.isArray(selected) || selected.length !== 2) throw new Error("Participantes da Supercoppa Italiana aguardam a conclusão da Serie A e da Coppa Italia da temporada anterior.");
+  const normalized = selected.map(item => typeof item === "string" ? { id: item, name: item } : item);
+  if (normalized.some(item => !item?.id) || normalized[0].id === normalized[1].id) throw new Error("Participantes inválidos para a Supercoppa Italiana.");
+  const [home, away] = normalized;
   const match = Object.freeze({
-    id: "italy-supercoppa-2026-27-final",
-    competitionId: COMPETITION_ID,
-    phase: "final",
-    round: 1,
-    final: true,
-    home: home.id,
-    away: away.id,
-    homeName: home.name,
-    awayName: away.name,
-    date: "2026-12-22",
-    dateSource: "official-lega-serie-a-calendar",
-    venue: "Stadio Giuseppe Meazza, Milano",
-    neutralVenue: true,
-    allowExtraTime: true,
-    allowPenalties: true,
-    status: "scheduled"
+    id: "italy-supercoppa-" + seasonYear + "-final", competitionId: COMPETITION_ID, phase: "final", round: 1, final: true,
+    home: home.id, away: away.id, homeName: home.name ?? home.id, awayName: away.name ?? away.id,
+    date: seasonYear === 2027 ? "2026-12-22" : seasonYear + "-12-22",
+    dateSource: seasonYear === 2027 ? "official-lega-serie-a-calendar" : "manager-career-season-calendar",
+    venue: seasonYear === 2027 ? "Stadio Giuseppe Meazza, Milano" : "Sede definida para a edição da carreira",
+    neutralVenue: true, allowExtraTime: true, allowPenalties: true, status: "scheduled"
   });
   const resultsEngine = createMatchEngine(savedResults);
   const getResults = () => resultsEngine.getResults();
@@ -44,29 +33,14 @@ export function createItalianSupercoppaSeasonEngine({ seasonYear = 2027, savedRe
     return resultsEngine.record(match, input);
   }
   function getProgress() {
-    const result = getResult();
-    let champion = null, runnerUp = null;
+    const result = getResult(); let champion = null, runnerUp = null;
     if (result) {
-      const homeGoals = result.homeGoals + Number(result.extraTimeHomeGoals ?? 0);
-      const awayGoals = result.awayGoals + Number(result.extraTimeAwayGoals ?? 0);
-      if (homeGoals !== awayGoals) champion = homeGoals > awayGoals ? match.home : match.away;
+      const hg = result.homeGoals + Number(result.extraTimeHomeGoals ?? 0), ag = result.awayGoals + Number(result.extraTimeAwayGoals ?? 0);
+      if (hg !== ag) champion = hg > ag ? match.home : match.away;
       else if (Number.isInteger(result.homePenalties) && Number.isInteger(result.awayPenalties)) champion = result.homePenalties > result.awayPenalties ? match.home : match.away;
       runnerUp = champion ? (champion === match.home ? match.away : match.home) : null;
     }
-    return {
-      phases: [{ id: "final", name: "Final", state: champion ? "completed" : result ? "in-progress" : "scheduled", matches: getFixtures(),
-        note: "Partida única em Milão. Empate após 90 minutos: prorrogação; persistindo o empate, pênaltis." }],
-      champion, runnerUp, competitionComplete: Boolean(champion),
-      finalRanking: champion ? [champion, runnerUp] : null,
-      matchesPlayed: result ? 1 : 0, matchesTotal: 1, clubs: 2
-    };
+    return { phases: [{ id: "final", name: "Final", state: champion ? "completed" : result ? "in-progress" : "scheduled", matches: getFixtures(), note: "Partida única. Empate após 90 minutos: prorrogação; persistindo o empate, pênaltis." }], champion, runnerUp, competitionComplete: Boolean(champion), finalRanking: champion ? [champion, runnerUp] : null, matchesPlayed: result ? 1 : 0, matchesTotal: 1, clubs: 2 };
   }
-  return Object.freeze({
-    getFixtures, getAvailableMatches: getFixtures, recordMatchResult, getResults, getProgress,
-    getGroups: () => [], getStandings: () => [],
-    getTopScorers: () => [], getStatistics: () => ({ matchesPlayed: getProgress().matchesPlayed, matchesRemaining: getProgress().competitionComplete ? 0 : 1 }),
-    getRules: () => ({ format: "single-match", neutralVenue: true, extraTimeOnDraw: true, penaltiesAfterExtraTime: true }),
-    getNationalPlaces: () => ({ status: "not-applicable" }),
-    getCoverage: () => "Final única entre Inter e Lazio, em 22/12/2026, no Stadio Giuseppe Meazza."
-  });
+  return Object.freeze({ getFixtures, getAvailableMatches: getFixtures, recordMatchResult, getResults, getProgress, getGroups: () => [], getStandings: () => [], getTopScorers: () => [], getStatistics: () => ({ matchesPlayed: getProgress().matchesPlayed, matchesRemaining: getProgress().competitionComplete ? 0 : 1 }), getRules: () => ({ format: "single-match", neutralVenue: true, extraTimeOnDraw: true, penaltiesAfterExtraTime: true }), getNationalPlaces: () => ({ status: "not-applicable" }), getCoverage: () => seasonYear === 2027 ? "Edição oficial 2026/27: Inter x Lazio, em 22/12/2026." : "Participantes definidos pelos campeões da Serie A e da Coppa Italia da temporada anterior; se o mesmo clube vencer ambas, entra o vice-campeão da Coppa Italia." });
 }
