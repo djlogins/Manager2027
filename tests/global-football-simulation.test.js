@@ -335,6 +335,9 @@ test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores
     globalFootballState: {
       version: 2, competitions: {}, seasons: {
         "2027": { seasonYear: 2027, competitions: {
+          "brasileirao-serie-a-2027": { competitionComplete: false, standings: [{ groupId: "geral", rows: [
+            { clubId: "cbf-live-a", played: 1 }, { clubId: "cbf-live-b", played: 1 }, { clubId: "cbf-live-c", played: 0 }
+          ] }] },
           "libertadores-2027": { competitionComplete: true, progressSnapshot: libertadores },
           "sul-americana-2027": { competitionComplete: false, progressSnapshot: sulAmericana },
           "liga-profesional-argentina-2027": { competitionComplete: true, champion: "domestic-champion" }
@@ -351,4 +354,7 @@ test("simulação global atualiza ranking CONMEBOL com snapshots da Libertadores
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-r16-loser", 2027), 100);
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "club-suda", 2027), 108);
   assert.equal(getCareerConmebolPoints(result.career.rankingsState, "domestic-champion", 2027), 50);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "cbf-live-a", 2027), 4000);
+  assert.equal(getCareerCbfPoints(result.career.rankingsState, "cbf-live-b", 2027), 3200);
+  assert.equal(result.career.rankingsState.cbfSeasonRecords.find(row => row.clubId === "cbf-live-a").provisional, true);
 });
