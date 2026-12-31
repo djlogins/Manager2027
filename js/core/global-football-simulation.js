@@ -259,6 +259,7 @@ export function simulateGlobalFootball(career, {
       : getBrazilianSeasonParticipants(previousState, year);
     const italian = getItalianSeasonParticipants(previousState, year);
     const spanish = getSpanishSeasonParticipants(previousState, year);
+    if (spanish) { previousState.seasonParticipants ??= {}; previousState.seasonParticipants[String(year)] ??= clone(spanish); }
     const spanishSupercopa = getSpanishSupercopaParticipants(previousState, year);
     const spanishCopa = getSpanishCopaDelReyParticipants(previousState, year);
     const combinedBase = { ...(base ?? {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
