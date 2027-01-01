@@ -3,6 +3,7 @@
 - Adiciona cache em memória do calendário global por carreira, reutilizando a programação enquanto resultados, participantes, temporada e datas não mudam.
 - Invalida o cache automaticamente quando resultados, placares, participantes ou datas gravadas mudam.
 - Substitui buscas repetidas de resultado por partida por um índice de IDs, reduzindo o custo de montagem do calendário.
+- Evita reconstruir motores e classificações de competições sem partidas pendentes ou alterações em resultados e participantes; mantém o processamento quando uma fase é desbloqueada ou um resultado muda.
 - Acrescenta teste automatizado para reutilização e invalidação correta do cache.
 - Atualiza versão do aplicativo para 0.165.0 e cache do Service Worker para v375.
 ## [0.164.0] — Etapa 89: correção dos escudos da Bélgica
