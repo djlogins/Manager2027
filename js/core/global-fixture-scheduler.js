@@ -103,7 +103,7 @@ function getScheduleFingerprint(career, catalog, futureSeasonYears, minRestDays)
     .sort((a, b) => a[0].localeCompare(b[0]));
   return JSON.stringify([
     career.id, career.currentDate, career.competitionId, resultSignature(career.matchResults),
-    competitionResults, seasonProgress, state.fixtureSchedule ?? {}, futureSeasonYears, minRestDays
+    competitionResults, seasonProgress, state.seasonParticipants ?? {}, state.fixtureSchedule ?? {}, futureSeasonYears, minRestDays
   ]);
 }
 function groupKey(match) {
