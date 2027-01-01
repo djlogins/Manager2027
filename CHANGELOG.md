@@ -1,3 +1,9 @@
+## [0.158.88] — Proteção da transição alemã
+
+- Impede que temporadas alemãs futuras reutilizem listas antigas quando ainda faltarem resultados de acesso/rebaixamento.
+- Mantém Bundesliga e 2. Bundesliga dependentes dos resultados e playoffs concluídos; bloqueia a 3. Liga enquanto não houver os quatro promovidos oficiais das Regionalligen.
+- Atualiza versão para 0.158.88 e cache offline para v355.
+
 ## [0.158.87] — Playoffs alemães e transição de divisões
 
 - Implementa os dois playoffs oficiais de acesso/permanência da Alemanha em ida e volta, sem regra de gol fora e com pênaltis em caso de empate no agregado.
