@@ -5,7 +5,7 @@ function makeMatch(id, round, phase, home, away, date, leg = 1) {
   return { id, round, phase, home, away, date, leg, status: "scheduled", homeGoals: null, awayGoals: null, dateSource: "official-window" };
 }
 function baseRow(team, points = 0) {
-  return { clubId: team.id, clubName: team.name, cupSeed: team.cupSeed ?? 999, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points, awayGoals: 0, awayWins: 0 };
+  return { clubId: team.id, clubName: team.name, cupSeed: team.cupSeed ?? 999, previousSeasonPoints: team.previousSeasonPoints ?? null, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points, awayGoals: 0, awayWins: 0 };
 }
 function applyResult(rows, match, result) {
   const home = rows.get(match.home), away = rows.get(match.away);
@@ -48,7 +48,7 @@ function sortTable(rows, matches = [], results = new Map(), fallbackOrder = {}) 
   return output;
 }
 function sortCupTable(rows) {
-  return [...rows].sort((a,b) => b.points-a.points || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || b.awayGoals-a.awayGoals || b.wins-a.wins || b.awayWins-a.awayWins || a.cupSeed-b.cupSeed);
+  return [...rows].sort((a,b) => b.points-a.points || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || b.awayGoals-a.awayGoals || b.wins-a.wins || b.awayWins-a.awayWins || (b.previousSeasonPoints ?? -1)-(a.previousSeasonPoints ?? -1) || a.cupSeed-b.cupSeed);
 }
 function roundRobin(teams, id, seasonYear, phase, startRound, startDate, legs = 1) {
   const ids = teams.map(team => team.id);
@@ -389,7 +389,7 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
     getFixtures, getAvailableMatches:getFixtures, recordMatchResult, getResults, getProgress,
     getStandings:leagueTable, getTopScorers:()=>[], getStatistics:()=>({totalMatches:fixturesAll().length,matchesPlayed:results.size}),
     getGroups:()=>leaguePots ? leaguePots.map((clubIds,index)=>({id:"pot-"+(index+1),name:"Pote "+(index+1),clubIds})) : null,
-    getRules:()=>({participants:28,qualifying:{firstRound:"14 clubes: 13 SL2 elegíveis + campeão da Copa dos Amadores; um jogo e 12 folgas",secondRound:"22 clubes em 11 jogos; 9 SL1 não europeus entram"},leaguePhase:{clubs:16,groups:4,matchesPerClub:4,homeMatches:2,awayMatches:2,totalMatches:32,matchdayWindows:["01–03/09/2026","08–10/09/2026","15–17/09/2026 (OFI x Olympiacos, UEL)","27–29/10/2026 (demais clubes)","02/12/2026"],tiebreakers:["goalDifference","goalsFor","awayGoals","wins","awayWins","previousSeasonLeaguePosition"]},playerEligibility:{minimumGreekNationalTeamEligiblePlayers:2,birthDateFrom:"2004-01-01",mustRemainOnPitchIncludingExtraTime:true,requiresRosterValidation:true},substitutions:{maximum:5,windows:3,additionalInExtraTime:1},playoff:{positions:[5,6,7,8,9,10,11,12],singleMatch:true,extraTime:false,penalties:true},quarterFinal:{singleMatch:true,extraTime:false,penalties:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}}),
+    getRules:()=>({participants:28,qualifying:{firstRound:"14 clubes: 13 SL2 elegíveis + campeão da Copa dos Amadores; um jogo e 12 folgas",secondRound:"22 clubes em 11 jogos; 9 SL1 não europeus entram"},leaguePhase:{clubs:16,groups:4,matchesPerClub:4,homeMatches:2,awayMatches:2,totalMatches:32,matchdayWindows:["01–03/09/2026","08–10/09/2026","15–17/09/2026 (OFI x Olympiacos, UEL)","27–29/10/2026 (demais clubes)","02/12/2026"],tiebreakers:["goalDifference","goalsFor","awayGoals","wins","awayWins","previousSeasonPoints2025_26"]},playerEligibility:{minimumGreekNationalTeamEligiblePlayers:2,birthDateFrom:"2004-01-01",mustRemainOnPitchIncludingExtraTime:true,requiresRosterValidation:true},substitutions:{maximum:5,windows:3,additionalInExtraTime:1},playoff:{positions:[5,6,7,8,9,10,11,12],singleMatch:true,extraTime:false,penalties:true},quarterFinal:{singleMatch:true,extraTime:false,penalties:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}}),
     getNationalPlaces:()=>({status:getProgress().competitionComplete?"provisional-awaiting-UEFA-admission":"awaiting-cup-completion",accessList:"UEFA 2027/28",europaLeaguePlayoffRound:getProgress().competitionComplete?[getProgress().champion]:[],qualification:"O campeão da Copa da Grécia entra nos play-offs da UEFA Europa League 2027/28, sujeito à redistribuição UEFA."}),
     getCoverage:()=>"28 participantes; 1º pré-eliminatório, 2º pré-eliminatório, League Phase de 16 clubes (4 jogos por equipe), playoffs, quartas, semifinais em ida e volta e final única."
   });
