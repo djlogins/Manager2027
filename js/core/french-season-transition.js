@@ -11,15 +11,12 @@ function baseParticipants(){return {franceLigue1:frenchLigue1Clubs2026_27.map(c=
 /** Participantes e vencedores dos playoffs franceses já definidos na temporada em curso. */
 export function getFrenchPlayoffParticipants(state,seasonYear,competitionId=null){
  if(!Number.isInteger(seasonYear)||seasonYear<2027||seasonYear>2100)return null;
- const l1=snapshot(state,seasonYear,IDS.ligue1),l2=snapshot(state,seasonYear,IDS.ligue2),l3=snapshot(state,seasonYear,IDS.ligue3),cup=snapshot(state,seasonYear,IDS.cup);
- const result={franceCupWinner:cup?.competitionComplete?cup.champion??null:null};
- if(competitionId===IDS.ligue2&&l3?.competitionComplete&&l2?.competitionComplete&&l3.promotionPlayoffWinner&&l2.finalRanking?.[15]){
-  result.franceLigue2Ligue3Barrage=[l3.promotionPlayoffWinner,l2.finalRanking[15]];
- }
- if(competitionId===IDS.ligue1&&l2?.competitionComplete&&l1?.competitionComplete&&l2.promotionPlayoffWinner&&l1.finalRanking?.[15]){
-  result.franceLigue1Ligue2Barrage=[l2.promotionPlayoffWinner,l1.finalRanking[15]];
- }
- return Object.keys(result).some(key=>result[key]!==null&&result[key]!==undefined)?result:null;
+ const l2=snapshot(state,seasonYear,IDS.ligue2),l3=snapshot(state,seasonYear,IDS.ligue3),cup=snapshot(state,seasonYear,IDS.cup);
+ const result={};
+ if(cup?.competitionComplete&&cup.champion)result.franceCupWinner=cup.champion;
+ if(competitionId===IDS.ligue2&&l3?.competitionComplete&&l3.promotionPlayoffWinner)result.franceLigue3PromotionWinner=l3.promotionPlayoffWinner;
+ if(competitionId===IDS.ligue1&&l2?.competitionComplete&&l2.promotionPlayoffWinner)result.franceLigue2PromotionWinner=l2.promotionPlayoffWinner;
+ return Object.keys(result).length?result:null;
 }
 
 /** Calcula os participantes da próxima época; a Ligue 3 não rebaixa clubes para o escalão inferior. */
