@@ -23,5 +23,23 @@ const belgianClubs = [
   id,name,country:"Bélgica",countryId:"belgium",competitionIds:Object.freeze(["belgium-jupiler-pro-league-2026-27","belgium-croky-cup-2026-27"]),crestSource
 }));
 
+const belgiumCupOnlyClubs = [
+  ["be-beerschot","K. Beerschot VA"],
+  ["be-dender","FCV Dender EH"],
+  ["be-eupen","KAS Eupen"],
+  ["be-francs-borains","Royal Francs Borains"],
+  ["be-hasselt","Sporting Hasselt"],
+  ["be-lokeren","KSC Lokeren"],
+  ["be-patro-eisden","Patro Eisden Maasmechelen"],
+  ["be-rfc-liege","RFC Liège"],
+  ["be-seraing","RFC Seraing"],
+  ["be-virton","Royal Excelsior Virton"],
+  ["be-mons","Renaissance Mons"],
+  ["be-heist","KSK Heist"],
+  ["be-nijlen","KFC Nijlen"],
+  ["be-union-rochefortoise","Union Rochefortoise"]
+].map(([id,name])=>Object.freeze({id,name,country:"Bélgica",countryId:"belgium",competitionIds:Object.freeze(["belgium-croky-cup-2026-27"])}));
+
 export const belgiumJupilerProLeagueClubs2026_27 = Object.freeze(belgianClubs);
-export const belgiumCrokyCupClubs2026_27 = Object.freeze([...belgianClubs]);
+export const belgiumCrokyCupOnlyClubs2026_27 = Object.freeze(belgiumCupOnlyClubs);
+export const belgiumCrokyCupClubs2026_27 = Object.freeze([...belgianClubs,...belgiumCupOnlyClubs]);
