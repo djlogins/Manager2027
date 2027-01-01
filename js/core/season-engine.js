@@ -697,7 +697,9 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     });
   }
   if (competitionId === "germany-2-bundesliga-2026-27" || competitionId === "germany-3-liga-2026-27") {
-    const teams = getClubsForCompetition(competitionId);
+    const teams = competitionId === "germany-2-bundesliga-2026-27"
+      ? participants?.germany2Bundesliga ?? getClubsForCompetition(competitionId)
+      : participants?.germany3Liga ?? getClubsForCompetition(competitionId);
     const competition = getCompetitionById(competitionId);
     const league = createNationalLeagueEngine({
       competitionId, seasonYear, teams,
