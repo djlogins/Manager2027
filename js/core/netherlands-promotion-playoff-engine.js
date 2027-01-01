@@ -25,7 +25,7 @@ export function createNetherlandsPromotionPlayoffEngine({seasonYear=2027,partici
   if(!winners[0])return {phases,complete:false};
   pairs=[[eredivisie16,winners[0]]];fixtures=[make(4,1,1,pairs[0][0],pairs[0][1]),make(4,1,2,pairs[0][1],pairs[0][0])];
   winners=[tieWinner(fixtures,map)];phases.push({id:"final",name:"Final — acesso/permanência",matches:fixtures,state:winners[0]?"completed":map.size?"in-progress":"scheduled"});
-  return {phases,complete:Boolean(winners[0]),champion:winners[0]??null,runnerUp:winners[0]?participants.find(id=>id!==winners[0]):null};
+  return {phases,complete:Boolean(winners[0]),champion:winners[0]??null,runnerUp:winners[0]?pairs[0].find(id=>id!==winners[0]):null};
  };
  const getFixtures=()=>build().phases.flatMap(p=>p.matches).map(m=>({...m,...(played().has(m.id)?{...played().get(m.id),status:"played"}:{})}));
  const getProgress=()=>{const b=build(),f=getFixtures();return {competitionId:ID,seasonYear,totalMatches:12,matchesPlayed:f.filter(m=>m.status==="played").length,competitionComplete:b.complete,champion:b.champion??null,runnerUp:b.runnerUp??null,promoted:b.complete&&b.champion!==eredivisie16?[b.champion]:[],relegated:b.complete&&b.champion===eredivisie16?[]:[eredivisie16],finalRanking:b.complete?[b.champion,b.runnerUp]:null,phases:b.phases.map(p=>({id:p.id,name:p.name,state:p.state,totalMatches:p.matches.length,completedMatches:p.matches.filter(m=>played().has(m.id)).length}))};};
