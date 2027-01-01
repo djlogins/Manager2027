@@ -37,7 +37,8 @@ const belgiumCupOnlyClubs = [
   ["be-mons","Renaissance Mons"],
   ["be-heist","KSK Heist"],
   ["be-nijlen","KFC Nijlen"],
-  ["be-union-rochefortoise","Union Rochefortoise"]
+  ["be-union-rochefortoise","Union Rochefortoise"],
+  ["be-habay-la-neuve","R.S.C. Habay-la-Neuve"]
 ].map(([id,name])=>Object.freeze({id,name,country:"Bélgica",countryId:"belgium",competitionIds:Object.freeze(["belgium-croky-cup-2026-27"])}));
 
 export const belgiumJupilerProLeagueClubs2026_27 = Object.freeze(belgianClubs);
