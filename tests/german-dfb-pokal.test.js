@@ -30,6 +30,7 @@ test("primeira fase usa os 32 confrontos oficiais e cobre todos os 64 participan
  assert.equal(fixtures[31].date,"2026-09-02");
  const engine=createGermanDfbPokalSeasonEngine();
  assert.equal(engine.getFixtures().length,32);
+ assert.ok(engine.getFixtures().every(match=>match.dateSource==="official-fixture-list"));
  assert.equal(engine.getProgress().totalMatches,63);
 });
 
