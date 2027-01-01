@@ -7,6 +7,7 @@ import { getBrazilianSeasonParticipants } from "./national-season-transition.js"
 import { getItalianSeasonParticipants, getItalianSupercoppaParticipants } from "./italian-season-transition.js";
 import { getSpanishSeasonParticipants, getSpanishSupercopaParticipants, getSpanishCopaDelReyParticipants } from "./spanish-season-transition.js";
 import { getGermanPlayoffParticipants, getGermanSeasonParticipants } from "./german-season-transition.js";
+import { getFrenchPlayoffParticipants, getFrenchSeasonParticipants } from "./french-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { allocateConmebolSeason, collectConmebolNationalPlaces } from "./conmebol-qualification.js";
@@ -109,6 +110,10 @@ export function simulateGlobalFootball(career, {
       !competitionIds.includes("chile4-playoff-2027")) {
     competitionIds = [...competitionIds, "chile4-playoff-2027"];
   }
+  const frenchCompetitionIds = ["france-coupe-de-france-2026-27","france-ligue-3-2026-27","france-ligue-2-2026-27","france-ligue-3-ligue-2-barrage-2026-27","france-ligue-1-2026-27"];
+  if (competitionIds.some(id => frenchCompetitionIds.includes(id))) {
+    competitionIds = [...new Set([...competitionIds, ...frenchCompetitionIds])];
+  }
   const previousState = career.globalFootballState?.version >= 1 && career.globalFootballState.competitions
     ? clone(career.globalFootballState)
     : { version: 2, createdAt: fromDate, updatedAt: fromDate, lastProcessedDate: null, competitions: {}, seasons: {}, lastSummary: null };
@@ -125,6 +130,8 @@ export function simulateGlobalFootball(career, {
   for (let historicalYear = 2027; historicalYear < firstYear; historicalYear++) {
     const participants = getBrazilianSeasonParticipants(previousState, historicalYear);
     if (participants) previousState.seasonParticipants[String(historicalYear)] ??= clone(participants);
+    const historicalFrench = getFrenchSeasonParticipants(previousState, historicalYear);
+    if (historicalFrench) previousState.seasonParticipants[String(historicalYear)] = { ...(previousState.seasonParticipants[String(historicalYear)] ?? {}), ...clone(historicalFrench) };
     for (const competition of competitionCatalog) {
       const competitionId = competition.id;
       const snapshot = previousState.seasons[String(historicalYear)]?.competitions?.[competitionId];
@@ -136,6 +143,7 @@ export function simulateGlobalFootball(career, {
       );
       const needsContinentalSnapshot = [
         "germany-bundesliga-2026-27", "germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-playoff-2026-27", "germany-2-bundesliga-playoff-2026-27",
+        "france-coupe-de-france-2026-27", "france-ligue-3-2026-27", "france-ligue-3-ligue-2-barrage-2026-27", "france-ligue-2-2026-27", "france-ligue-1-2026-27",
         "paraguay-primera-2027", "copa-paraguay-2027",
         "liga-betplay-colombia-2027", "copa-betplay-colombia-2027",
         "liga-profesional-argentina-2027", "copa-argentina-2027",
@@ -160,6 +168,8 @@ export function simulateGlobalFootball(career, {
       try {
         const historicalLibertadores = previousState.seasons[String(historicalYear)]?.competitions?.["libertadores-2027"]?.progressSnapshot;
         const historicalGermanPlayoff = getGermanPlayoffParticipants(previousState, historicalYear, competitionId);
+        const historicalFrench = getFrenchSeasonParticipants(previousState, historicalYear);
+        const historicalFrenchPlayoffs = getFrenchPlayoffParticipants(previousState, historicalYear, competitionId);
       const historicalParticipants = {
           ...(getBrazilianSeasonParticipants(previousState, historicalYear) ?? {}),
           ...(competitionId === "italy-supercoppa-2026-27" && getItalianSupercoppaParticipants(previousState, historicalYear) ? { italySupercoppa: getItalianSupercoppaParticipants(previousState, historicalYear) } : {}),
@@ -171,6 +181,7 @@ export function simulateGlobalFootball(career, {
             ? { recopa: getRecopaParticipants(previousState, historicalYear) } : {}),
           ...(getChilePlayoffParticipantsForYear(previousState, historicalYear)
             ? { chile4Playoff: getChilePlayoffParticipantsForYear(previousState, historicalYear) } : {}),
+          ...(historicalFrench ?? {}), ...(historicalFrenchPlayoffs ?? {}),
           ...(competitionId === "germany-bundesliga-playoff-2026-27" && historicalGermanPlayoff ? { germanyBundesligaPlayoff: historicalGermanPlayoff } : {}),
           ...(competitionId === "germany-2-bundesliga-playoff-2026-27" && historicalGermanPlayoff ? { germany2BundesligaPlayoff: historicalGermanPlayoff } : {}),
           ...(competitionId === "sul-americana-2027" ? {
@@ -248,17 +259,19 @@ export function simulateGlobalFootball(career, {
         qualifiedForNextSeason: progress.qualifiedForNextSeason ?? progress.qualifiedFor2028D ?? null,
         finalRanking: progress.finalRanking ?? null,
         nationalPlaces: typeof historicalEngine.getNationalPlaces === "function" ? historicalEngine.getNationalPlaces() : null,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "germany-bundesliga-2026-27", "germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-playoff-2026-27", "germany-2-bundesliga-playoff-2026-27", "italy-serie-b-2026-27", "italy-serie-c-2026-27", "italy-coppa-italia-2026-27", "italy-supercoppa-2026-27", "copa-do-brasil-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "germany-bundesliga-2026-27", "germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-playoff-2026-27", "germany-2-bundesliga-playoff-2026-27", "france-coupe-de-france-2026-27", "france-ligue-1-2026-27", "france-ligue-2-2026-27", "france-ligue-3-2026-27", "france-ligue-3-ligue-2-barrage-2026-27", "italy-serie-b-2026-27", "italy-serie-c-2026-27", "italy-coppa-italia-2026-27", "italy-supercoppa-2026-27", "copa-do-brasil-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         competitionComplete: progress.competitionComplete === true,
         updatedAt: historicalYear + "-12-31"
       };
     }
     const nextParticipants = getBrazilianSeasonParticipants(previousState, historicalYear + 1);
-    if (nextParticipants) previousState.seasonParticipants[String(historicalYear + 1)] ??= clone(nextParticipants);
+    if (nextParticipants) previousState.seasonParticipants[String(historicalYear + 1)] = { ...(previousState.seasonParticipants[String(historicalYear + 1)] ?? {}), ...clone(nextParticipants) };
+    const nextFrench = getFrenchSeasonParticipants(previousState, historicalYear + 1);
+    if (nextFrench) previousState.seasonParticipants[String(historicalYear + 1)] = { ...(previousState.seasonParticipants[String(historicalYear + 1)] ?? {}), ...clone(nextFrench) };
   }
   const selectedCompetitionResults = [];
   const participantsByYear = new Map();
-  const getParticipantsForYear = year => {
+  const getParticipantsForYear = (year, competitionId = null) => {
     const base = participantsByYear.has(year)
       ? participantsByYear.get(year)
       : getBrazilianSeasonParticipants(previousState, year);
@@ -267,10 +280,13 @@ export function simulateGlobalFootball(career, {
     const germanBundesligaPlayoff = getGermanPlayoffParticipants(previousState, year, "germany-bundesliga-playoff-2026-27");
     const germanSecondPlayoff = getGermanPlayoffParticipants(previousState, year, "germany-2-bundesliga-playoff-2026-27");
     const spanish = getSpanishSeasonParticipants(previousState, year);
+    const french = getFrenchSeasonParticipants(previousState, year);
+    if (french) { previousState.seasonParticipants ??= {}; previousState.seasonParticipants[String(year)] = { ...(previousState.seasonParticipants[String(year)] ?? {}), ...clone(french) }; }
+    const frenchPlayoffs = getFrenchPlayoffParticipants(previousState, year, competitionId);
     if (spanish) { previousState.seasonParticipants ??= {}; previousState.seasonParticipants[String(year)] ??= clone(spanish); }
     const spanishSupercopa = getSpanishSupercopaParticipants(previousState, year);
     const spanishCopa = getSpanishCopaDelReyParticipants(previousState, year);
-    const combinedBase = { ...(base ?? {}), ...(german ? { germanyBundesliga:german.germanyBundesliga, germany2Bundesliga:german.germany2Bundesliga, germany3Liga:german.germany3Liga } : {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
+    const combinedBase = { ...(base ?? {}), ...(french ?? {}), ...(german ? { germanyBundesliga:german.germanyBundesliga, germany2Bundesliga:german.germany2Bundesliga, germany3Liga:german.germany3Liga } : {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
     if (Object.keys(combinedBase).length) participantsByYear.set(year, combinedBase);
     const supercopa = getSupercopaParticipants(previousState, year);
     const italianSupercoppa = getItalianSupercoppaParticipants(previousState, year);
@@ -292,7 +308,7 @@ export function simulateGlobalFootball(career, {
       ...(germanSecondPlayoff ? { germany2BundesligaPlayoff:germanSecondPlayoff } : {}),
       ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}),
       ...(spanishCopa ? { spainCopaDelRey: spanishCopa } : {}),
-      ...(chile4Playoff ? { chile4Playoff } : {}),
+      ...(chile4Playoff ? { chile4Playoff } : {}), ...(frenchPlayoffs ?? {}),
       ...(conmebol ? { conmebol } : {})
     };
     return Object.keys(participants).length ? participants : null;
@@ -346,7 +362,7 @@ export function simulateGlobalFootball(career, {
     }
     for (const seasonYear of years) {
       if (seasonYear < 2027 || seasonYear > 2100) continue;
-      const participants = getParticipantsForYear(seasonYear);
+      const participants = getParticipantsForYear(seasonYear, competitionId);
       const continentalSnapshot = previousState.seasons[String(seasonYear)]?.competitions?.["libertadores-2027"]?.progressSnapshot;
       const competitionParticipants = {
         ...(participants ?? {}),
@@ -446,7 +462,7 @@ export function simulateGlobalFootball(career, {
         champion: progress.champion ?? null, relegated: progress.relegated ?? null,
         promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
-        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "germany-bundesliga-2026-27", "germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-playoff-2026-27", "germany-2-bundesliga-playoff-2026-27", "italy-serie-b-2026-27", "italy-serie-c-2026-27", "italy-coppa-italia-2026-27", "italy-supercoppa-2026-27", "copa-do-brasil-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "germany-bundesliga-2026-27", "germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-playoff-2026-27", "germany-2-bundesliga-playoff-2026-27", "france-coupe-de-france-2026-27", "france-ligue-1-2026-27", "france-ligue-2-2026-27", "france-ligue-3-2026-27", "france-ligue-3-ligue-2-barrage-2026-27", "italy-serie-b-2026-27", "italy-serie-c-2026-27", "italy-coppa-italia-2026-27", "italy-supercoppa-2026-27", "copa-do-brasil-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
       if (["chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "libertadores-2027"].includes(competitionId)) refreshGlobalSchedule();

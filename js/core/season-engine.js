@@ -8,6 +8,9 @@ import { createSpanishSupercopaSeasonEngine } from "./spanish-supercopa-engine.j
 import { createSpanishCopaDelReySeasonEngine } from "./spanish-copa-del-rey-engine.js";
 import { createGermanPromotionPlayoffEngine } from "./german-promotion-playoff-engine.js";
 import { createGermanDfbPokalSeasonEngine } from "./german-dfb-pokal-engine.js";
+import { createFrenchCoupeDeFranceSeasonEngine } from "./french-coupe-de-france-engine.js";
+import { createFrenchLeagueSeasonEngine } from "./french-leagues-engine.js";
+import { createFrenchPromotionPlayoffEngine } from "./french-promotion-playoff-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -681,6 +684,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
   if (competitionId === "germany-dfb-pokal-2026-27") return createGermanDfbPokalSeasonEngine({ seasonYear, savedResults, participants: participants?.germanyDfbPokal ?? null });
+  if (competitionId === "france-coupe-de-france-2026-27") return createFrenchCoupeDeFranceSeasonEngine({ seasonYear, savedResults, participants: participants?.franceCoupeDeFrance ?? null, ligue1Teams: participants?.franceLigue1 ?? null, ligue2Teams: participants?.franceLigue2 ?? null, ligue3Teams: participants?.franceLigue3 ?? null });
   if (competitionId === "germany-bundesliga-playoff-2026-27" || competitionId === "germany-2-bundesliga-playoff-2026-27") {
     const playoff = createGermanPromotionPlayoffEngine({
       competitionId, seasonYear,
@@ -737,6 +741,13 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "spain-supercopa-2026-27") return createSpanishSupercopaSeasonEngine({ seasonYear, savedResults, participants: participants?.spainSupercopa ?? null });
   if (competitionId === "spain-copa-del-rey-2026-27") return createSpanishCopaDelReySeasonEngine({ seasonYear, savedResults, participants: participants?.spainCopaDelRey ?? null });
   if (competitionId === "italy-supercoppa-2026-27") return createItalianSupercoppaSeasonEngine({ seasonYear, savedResults, participants: participants?.italySupercoppa });
+  if (competitionId === "france-ligue-3-ligue-2-barrage-2026-27") return createFrenchPromotionPlayoffEngine({competitionId,seasonYear,kind:"ligue3-ligue2-barrage",participants:participants?.franceLigue3Ligue2Barrage??[],savedResults});
+  const frenchLeague = getCompetitionById(competitionId);
+  if (["france-ligue-1-2026-27","france-ligue-2-2026-27","france-ligue-3-2026-27"].includes(competitionId) && frenchLeague) {
+    const key = competitionId === "france-ligue-1-2026-27" ? "franceLigue1" : competitionId === "france-ligue-2-2026-27" ? "franceLigue2" : "franceLigue3";
+    const teams = participants?.[key] ?? getClubsForCompetition(competitionId);
+    return createFrenchLeagueSeasonEngine({competition:frenchLeague,competitionId,seasonYear,teams,savedResults,participants:participants??{}});
+  }
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {
     if (competitionId === "germany-bundesliga-2026-27" && seasonYear >= 2028 && !Array.isArray(participants?.germanyBundesliga)) {
