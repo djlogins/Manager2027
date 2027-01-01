@@ -1,3 +1,12 @@
+## [0.159.3] — Etapa 85: Portugal 2026/27
+
+- Cadastra Primeira Liga e Liga Portugal 2 com 18 clubes cada e escudos SVG reais; inclui Benfica B, FC Porto B e Sporting CP B apenas na Segunda Liga.
+- Implementa pontos corridos em turno e returno, dois acessos diretos elegíveis e play-off automático de acesso/permanência entre o 16º da Primeira Liga e o melhor clube elegível seguinte da Liga 2.
+- Preserva a regra personalizada de nenhum rebaixamento da Segunda Liga; equipes B não podem subir nem disputar a Taça.
+- Inclui Taça de Portugal adaptada a 33 participantes das duas divisões: 15 elegíveis da Liga 2, 18 da Liga 1, folgas de sorteio, oitavas, quartas, semifinais em ida e volta e final.
+- Atualiza as cinco vagas europeias portuguesas para 2027/28, com duas vagas diretas à Champions, terceira pré-eliminatória, Europa League e Conference League e redistribuição da vaga da Taça.
+- Integra transição automática de participantes para temporadas futuras, atualiza testes, versão 0.159.3 e cache offline v362.
+
 ## [0.159.2] — Etapa 84: ajustes finais dos playoffs e da Coupe de France
 
 - Separa a barragem Ligue 3 x Ligue 2 para que o playoff da Ligue 2 contra a Ligue 1 fique disponível no calendário correto.
