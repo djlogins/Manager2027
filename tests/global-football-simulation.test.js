@@ -171,6 +171,28 @@ test("clube do treinador passa a ser simulado pela IA depois da demissão", () =
 
 
 
+test("não falha quando motor de liga retorna grupos nulos durante avanço global", () => {
+  const competitionId = "belgium-jupiler-pro-league-2026-27";
+  const firstMatch = createSeasonEngine(competitionId, [], { seasonYear: 2027 }).getAvailableMatches()[0];
+  const career = {
+    id: "career-belgium-null-groups",
+    clubId: firstMatch.home,
+    competitionId,
+    currentDate: firstMatch.date,
+    matchResults: []
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: firstMatch.date,
+    toDate: firstMatch.date,
+    competitionIds: [competitionId],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.ok(result.summary.simulatedMatches > 0);
+  assert.ok(Array.isArray(result.career.globalFootballState.seasons["2027"].competitions[competitionId].standings));
+});
+
 test("simula partidas de temporada dividida ainda em 2026 para manter as fases da copa", () => {
   const competitionId = "belgium-croky-cup-2026-27";
   const firstMatch = createSeasonEngine(competitionId, [], { seasonYear: 2027 }).getAvailableMatches()[0];
