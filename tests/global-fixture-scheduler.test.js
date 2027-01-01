@@ -166,3 +166,21 @@ test("a edição fixa da Copa Argentina 2027 não reaparece duplicada no ano seg
   assert.ok(result.fixtures.every(match => match.seasonYear === 2027));
   assert.equal(result.fixtures.filter(match => match.home === "atenas-rio-cuarto" || match.away === "atenas-rio-cuarto").length, 1);
 });
+
+test("reutiliza o calendário quando os dados da carreira não mudam e invalida após novo resultado", () => {
+  let engineCreations = 0;
+  const custom = [{ id: "cache-league", name: "Liga de cache" }];
+  const customFactory = () => {
+    engineCreations++;
+    return { getAvailableMatches: () => [{ id: "cache-match", competitionId: "cache-league", home: "vasco", away: "flamengo", date: "2027-06-01" }] };
+  };
+  const cachedCareer = { ...career, id: "schedule-cache-test", competitionId: "cache-league", globalFootballState: { competitions: {}, fixtureSchedule: {} } };
+  const first = buildGlobalFixtureSchedule(cachedCareer, { catalog: custom, seasonEngineFactory: customFactory, futureSeasonYears: 0 });
+  const second = buildGlobalFixtureSchedule(cachedCareer, { catalog: custom, seasonEngineFactory: customFactory, futureSeasonYears: 0 });
+  assert.equal(engineCreations, 1);
+  assert.equal(second, first);
+  cachedCareer.globalFootballState.competitions["cache-league"] = { results: [{ matchId: "cache-match", homeGoals: 2, awayGoals: 0 }] };
+  const third = buildGlobalFixtureSchedule(cachedCareer, { catalog: custom, seasonEngineFactory: customFactory, futureSeasonYears: 0 });
+  assert.equal(engineCreations, 2);
+  assert.equal(third.fixtures[0].status, "played");
+});
