@@ -13,6 +13,7 @@ test("DFB-Pokal registra 64 clubes únicos e 16 convidados exclusivamente para a
  const clubs=getClubsForCompetition(ID);
  assert.equal(clubs.length,64);
  assert.equal(new Set(clubs.map(club=>club.id)).size,64);
+ assert.ok(clubs.every(club=>club.competitionIds.includes(ID)));
  assert.equal(germanDfbPokalOnlyClubs2026_27.length,16);
  for(const club of germanDfbPokalOnlyClubs2026_27){
   assert.deepEqual(club.competitionIds,[ID]);
