@@ -89,6 +89,9 @@ test("Transição mantém 18 clubes em cada divisão e não rebaixa ninguém da 
  const next=getPortugalSeasonParticipants(state,2028);
  assert.equal(next.portugalPrimeiraLiga.length,18);
  assert.equal(next.portugalSegundaLiga.length,18);
+ assert.equal(next.portugalCup.length,33);
+ assert.ok(next.portugalPrimeiraLiga.every(c=>c.competitionIds.includes(FIRST)));
+ assert.equal(next.portugalSegundaLiga.filter(c=>c.reserveTeam).length,3);
  assert.equal(next.portugalSegundaLiga.some(c=>c.id===incumbent),true);
  assert.equal(next.transition.secondDivisionRelegated.length,0);
  assert.equal(new Set([...next.portugalPrimeiraLiga,...next.portugalSegundaLiga].map(c=>c.id)).size,36);
