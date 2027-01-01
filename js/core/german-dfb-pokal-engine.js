@@ -62,12 +62,12 @@ export function createGermanDfbPokalSeasonEngine({seasonYear=2027,savedResults=[
   for(let index=0;index<rounds.length;index++){
    const [phase,pairs]=rounds[index];
    const currentPairs=pairs??drawLaterRound(winners,ID+"-"+seasonYear+"-"+phase);
-   fixtures=currentPairs.map(([home,away],i)=>make(phase,i,home,away,dates[phase][i],phase==="final"?{neutralVenue:true}:{}));
+   fixtures=currentPairs.map(([home,away],i)=>make(phase,i,home,away,dates[phase][i],phase==="final"?{neutralVenue:true,venue:"Olympiastadion Berlin",kickoff:"20:00"}:{}));
    winners=fixtures.map(match=>resolve(match,played));
    phases.push({id:phase,name:phaseNames[phase],state:winners.length&&winners.every(Boolean)?"completed":fixtures.some(match=>played.has(match.id))?"in-progress":"scheduled",matches:fixtures});
    if(!winners.length||!winners.every(Boolean))return {phases,complete:false};
   }
-  return {phases,complete:true,champion:winners[0],runnerUp:null};
+  const finalMatch=fixtures[0];\n  return {phases,complete:true,champion:winners[0],runnerUp:finalMatch.home===winners[0]?finalMatch.away:finalMatch.home};
  }
  function getFixtures(){
   const built=build(),played=results();
