@@ -88,29 +88,16 @@ const scheduleCache = new Map();
 
 function getScheduleFingerprint(career, catalog, futureSeasonYears, minRestDays) {
   const state = career.globalFootballState ?? {};
-  const resultSignature = results => (Array.isArray(results) ? results : []).map(result => [
-    result.matchId, result.homeGoals, result.awayGoals, result.homePenalties, result.awayPenalties,
-    result.extraTimeHomeGoals, result.extraTimeAwayGoals, result.date, result.home, result.away
-  ]);
-  const competitionResults = Object.entries(state.competitions ?? {})
-    .map(([id, item]) => [id, resultSignature(item?.results)])
-    .sort((a, b) => a[0].localeCompare(b[0]));
-  const seasonProgress = Object.entries(state.seasons ?? {})
-    .map(([year, season]) => [year, Object.entries(season?.competitions ?? {})
-      .map(([id, item]) => {
-        const progress = item?.progressSnapshot ?? {};
-        return [id, item?.updatedAt, item?.matchesWithResults, item?.champion, item?.finalRanking,
-          item?.promoted, item?.relegated, item?.qualifiedForNextSeason, progress.champion,
-          progress.finalRanking, progress.promoted, progress.relegated, progress.qualifiedForNextSeason,
-          progress.qualifiedFor2028D, progress.libertadoresPhase3Losers, progress.libertadoresThirds,
-          progress.competitionComplete];
-      })
-      .sort((a, b) => a[0].localeCompare(b[0]))])
-    .sort((a, b) => a[0].localeCompare(b[0]));
-  return JSON.stringify([
-    career.id, career.currentDate, career.competitionId, resultSignature(career.matchResults),
-    competitionResults, seasonProgress, state.seasonParticipants ?? {}, state.fixtureSchedule ?? {}, futureSeasonYears, minRestDays
-  ]);
+  const fallbackVersion = state.updatedAt ? null : JSON.stringify({
+    competitions: Object.entries(state.competitions ?? {}).map(([id, item]) => [id,
+      (item?.results ?? []).map(result => [result.matchId, result.homeGoals, result.awayGoals, result.homePenalties, result.awayPenalties])]),
+    seasons: state.seasonParticipants ?? {},
+    fixtureSchedule: state.fixtureSchedule ?? {}
+  });
+  return [career.id, career.currentDate, career.competitionId, career.updatedAt ?? "",
+    state.updatedAt ?? fallbackVersion, state.lastProcessedDate ?? "",
+    career.matchResults?.length ?? 0, state.fixtureSchedule ? Object.keys(state.fixtureSchedule).length : 0,
+    futureSeasonYears, minRestDays].join("|");
 }
 function groupKey(match) {
   return [match.competitionId, match.seasonYear, match.phase ?? "", match.round ?? "", match.date ?? ""].join("|");
