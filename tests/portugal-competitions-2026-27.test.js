@@ -32,6 +32,9 @@ test("Primeira e Segunda Liga geram 306 jogos cada e a Segunda não rebaixa",()=
  const second=createSeasonEngine(SECOND,[],{seasonYear:2027});
  assert.equal(first.getFixtures().length,306);
  assert.equal(second.getFixtures().length,306);
+ assert.equal(first.getFixtures().find(m=>m.round===1).date,"2026-08-09");
+ assert.equal(first.getFixtures().find(m=>m.round===34).date,"2027-05-16");
+ assert.equal(second.getFixtures().find(m=>m.round===34).date,"2027-05-16");
  assert.equal(second.getProgress().relegated.length,0);
  assert.equal(second.getProgress().customRelegationPolicy,"none");
 });
@@ -95,4 +98,22 @@ test("Transição mantém 18 clubes em cada divisão e não rebaixa ninguém da 
  assert.equal(next.portugalSegundaLiga.some(c=>c.id===incumbent),true);
  assert.equal(next.transition.secondDivisionRelegated.length,0);
  assert.equal(new Set([...next.portugalPrimeiraLiga,...next.portugalSegundaLiga].map(c=>c.id)).size,36);
+});
+
+test("vagas europeias portuguesas 2027/28 são redistribuídas conforme o vencedor da Taça",()=>{
+ const initial=createSeasonEngine(FIRST,[],{seasonYear:2027});
+ const saved=initial.getFixtures().map(match=>({matchId:match.id,homeGoals:1,awayGoals:0}));
+ const completed=createSeasonEngine(FIRST,saved,{seasonYear:2027});
+ const ranking=completed.getProgress().finalRanking;
+ assert.equal(ranking.length,18);
+ const cupWinner=ranking[4];
+ const withCup=createSeasonEngine(FIRST,saved,{seasonYear:2027,participants:{portugalCupWinner:cupWinner}});
+ const places=withCup.getNationalPlaces();
+ assert.equal(places.status,"qualified");
+ assert.equal(places.associationRank,6);
+ assert.deepEqual(places.places.europaLeagueLeaguePhase.clubs,[cupWinner]);
+ assert.deepEqual(places.places.europaLeagueQualifying.clubs,[ranking[3]]);
+ assert.deepEqual(places.places.conferenceLeagueQualifying.clubs,[ranking[5]]);
+ assert.equal(places.places.championsLeagueLeaguePhase.clubs.length,2);
+ assert.equal(places.places.championsLeagueQualifying.clubs.length,1);
 });
