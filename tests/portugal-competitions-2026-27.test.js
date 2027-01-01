@@ -46,7 +46,7 @@ test("Taça de Portugal adaptada progride de 33 para 16 e conclui as seis etapas
  let guard=0;
  while(!cup.getProgress().competitionComplete&&guard++<40){
   const pending=cup.getAvailableMatches().filter(m=>m.status!=="played");
-  assert.ok(pending.length>0,"a fase seguinte deve ser desbloqueada: "+JSON.stringify({guard,progress:cup.getProgress(),fixtures:cup.getFixtures().map(m=>({id:m.id,phase:m.phase,status:m.status}))}));
+  assert.ok(pending.length>0,"a fase seguinte deve ser desbloqueada: "+JSON.stringify({guard,progress:cup.getProgress(),fixtures:cup.getFixtures().map(m=>({id:m.id,phase:m.phase,status:m.status})),semiResults:cup.getResults().filter(r=>r.matchId.includes("semi-final"))}));
   for(const match of pending){
    const input={homeGoals:1,awayGoals:0};
    if(match.phase==="semi-final-second"){input.extraTimeHomeGoals=1;input.extraTimeAwayGoals=0;}
