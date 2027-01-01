@@ -63,9 +63,9 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
  }
  function getNationalPlaces(){
   if(id!==IDS.ligue1)return {status:"not-applicable",places:{}};
-  const p=progress(),ranking=p.competitionComplete?(p.finalRanking??[]):[];
+  const base=league.getProgress(),ranking=base.competitionComplete?(base.finalRanking??[]):[];
   const cupWinner=participants.franceCupWinner??null;
-  if(!p.competitionComplete)return {status:"awaiting-season-completion",accessList:"UEFA 2027/28",associationRank:5,places:{}};
+  if(!base.competitionComplete)return {status:"awaiting-season-completion",accessList:"UEFA 2027/28",associationRank:5,places:{}};
   if(!cupWinner)return {status:"awaiting-coupe-de-france-winner",accessList:"UEFA 2027/28",associationRank:5,places:{championsLeagueLeaguePhase:{clubs:ranking.slice(0,3),required:3,status:"provisional"},championsLeagueQualifying:{clubs:ranking.slice(3,4),required:1,status:"provisional"},europaLeagueLeaguePhase:{clubs:ranking.slice(4,5),required:2,status:"awaiting-cup-winner"},conferenceLeagueQualifying:{clubs:ranking.slice(5,6),required:1,status:"awaiting-cup-winner"}}};
   const cupPosition=ranking.indexOf(cupWinner)+1;
   const europa=cupPosition>=1&&cupPosition<=6?unique([ranking[4],ranking[5]]):unique([ranking[4],cupWinner]);
@@ -73,7 +73,7 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
   const conference=ranking[conferencePosition-1]?[ranking[conferencePosition-1]]:[];
   return {status:"qualified",accessList:"UEFA 2027/28",associationRank:5,places:{
    championsLeagueLeaguePhase:{clubs:ranking.slice(0,3),required:3,status:"qualified",source:"1º ao 3º da Ligue 1 — fase de liga da Champions League."},
-   championsLeagueQualifying:{clubs:ranking.slice(3,4),required:1,status:"qualified",source:"4º da Ligue 1 — terceira pré-eliminatória da Champions; se eliminado, entra na fase de liga da Europa League."},
+   championsLeagueQualifying:{clubs:ranking.slice(3,4),required:1,status:"qualified",source:"4º da Ligue 1 — terceira pré-eliminatória e playoff da Champions; se eliminado, entra na fase de liga da Europa League."},
    europaLeagueLeaguePhase:{clubs:europa,required:2,status:"qualified",source:"Vencedor da Coupe de France e vagas redistribuídas pela classificação da Ligue 1."},
    conferenceLeagueQualifying:{clubs:conference,required:1,status:"qualified",source:"Vaga da Conference League redistribuída conforme a posição do vencedor da Coupe de France."}
   },cupWinner,cupWinnerLeaguePosition:cupPosition||null,note:"Distribuição francesa de sete vagas europeias; a vaga da Coupe de France é redistribuída quando o campeão já se classifica pela Ligue 1."};
