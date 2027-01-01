@@ -687,6 +687,11 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
   if (competitionId === "germany-dfb-pokal-2026-27") return createGermanDfbPokalSeasonEngine({ seasonYear, savedResults, participants: participants?.germanyDfbPokal ?? null });
+  if (["portugal-taca-de-portugal-2026-27","portugal-liga-1-2026-27","portugal-liga-2-2026-27","portugal-promotion-playoff-2026-27"].includes(competitionId) && seasonYear >= 2028) {
+    const hasPortugalSeason = Array.isArray(participants?.portugalPrimeiraLiga) && Array.isArray(participants?.portugalSegundaLiga) && Array.isArray(participants?.portugalCup);
+    if (!hasPortugalSeason) throw new Error("Participantes portugueses da nova temporada ainda dependem da conclusão das ligas e do play-off do ano anterior.");
+    if (competitionId === "portugal-promotion-playoff-2026-27" && !Array.isArray(participants?.portugalPromotionPlayoff)) throw new Error("Play-off português ainda depende das classificações finais das duas ligas.");
+  }
   if (competitionId === "portugal-taca-de-portugal-2026-27") return createPortugalTacaDePortugalSeasonEngine({ seasonYear, savedResults, participants: participants?.portugalCup ?? null });
   if (competitionId === "portugal-promotion-playoff-2026-27") return createPortugalPromotionPlayoffEngine({ seasonYear, savedResults, participants: participants?.portugalPromotionPlayoff ?? [] });
   if (["portugal-liga-1-2026-27","portugal-liga-2-2026-27"].includes(competitionId)) {
