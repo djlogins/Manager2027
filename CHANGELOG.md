@@ -1,3 +1,10 @@
+## [0.168.0] — Etapa 91: robustez dos motores na simulação global
+
+- Corrige a falha de avanço quando um motor de competição não oferece os métodos opcionais de grupos ou classificação.
+- A ausência desses métodos deixa de interromper a simulação global das demais partidas e competições.
+- Mantém a correção das temporadas divididas 2026/27 e o teste da eliminatória preliminar da Croky Cup.
+- Versão do aplicativo atualizada para 0.168.0 e cache do Service Worker para v378.
+
 ## [0.167.0] — Etapa 91: continuidade global das temporadas divididas
 
 - Corrige o avanço global de temporadas que começam em um ano e terminam no seguinte, como as competições europeias 2026/27.
