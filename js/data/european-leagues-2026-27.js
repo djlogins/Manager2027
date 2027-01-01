@@ -95,6 +95,8 @@ const club = (id, name, country, competitionId) => Object.freeze({
   ...(country === "Alemanha" && officialGermanCrests[id] ? { crestSource: officialGermanCrests[id] } : {})
 });
 
+import { belgiumJupilerProLeagueClubs2026_27 } from "./belgium-2026-27.js";
+
 export const europeanLeagueClubs2026_27 = Object.freeze([
   // Premier League — 2026/27
     club("afc-bournemouth","AFC Bournemouth","Inglaterra","england-premier-league-2026-27"),
@@ -177,7 +179,8 @@ export const europeanLeagueClubs2026_27 = Object.freeze([
     club("sassuolo","Sassuolo","Itália","italy-serie-a-2026-27"),
     club("torino","Torino","Itália","italy-serie-a-2026-27"),
     club("udinese","Udinese","Itália","italy-serie-a-2026-27"),
-    club("venezia","Venezia","Itália","italy-serie-a-2026-27")
+    club("venezia","Venezia","Itália","italy-serie-a-2026-27"),
+  ...belgiumJupilerProLeagueClubs2026_27
 ]);
 
 export const europeanLeagues2026_27 = Object.freeze([
