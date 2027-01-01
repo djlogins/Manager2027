@@ -97,8 +97,14 @@ function getScheduleFingerprint(career, catalog, futureSeasonYears, minRestDays)
     .sort((a, b) => a[0].localeCompare(b[0]));
   const seasonProgress = Object.entries(state.seasons ?? {})
     .map(([year, season]) => [year, Object.entries(season?.competitions ?? {})
-      .map(([id, item]) => [id, item?.champion, item?.finalRanking, item?.promoted,
-        item?.relegated, item?.qualifiedForNextSeason, item?.progressSnapshot])
+      .map(([id, item]) => {
+        const progress = item?.progressSnapshot ?? {};
+        return [id, item?.updatedAt, item?.matchesWithResults, item?.champion, item?.finalRanking,
+          item?.promoted, item?.relegated, item?.qualifiedForNextSeason, progress.champion,
+          progress.finalRanking, progress.promoted, progress.relegated, progress.qualifiedForNextSeason,
+          progress.qualifiedFor2028D, progress.libertadoresPhase3Losers, progress.libertadoresThirds,
+          progress.competitionComplete];
+      })
       .sort((a, b) => a[0].localeCompare(b[0]))])
     .sort((a, b) => a[0].localeCompare(b[0]));
   return JSON.stringify([
