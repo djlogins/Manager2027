@@ -25,7 +25,7 @@ test("Etapa 84: Ligue 3 não possui rebaixamento por regra do projeto",()=>{
  assert.equal(rules.relegation.policy,"no-relegation-by-project-decision");
 });
 
-test("Etapa 84: Coupe de France adaptada começa com Ligue 2 e Ligue 3 e inclui os 54 profissionais",()=>{
+test("Etapa 84: Coupe de France adaptada recebe Ligue 3, depois Ligue 2 e Ligue 1",()=>{
  const cupId="france-coupe-de-france-2026-27";
  assert.equal(getClubsForCompetition(cupId).length,54);
  assert.equal(getCompetitionById(cupId)?.participantCount,54);
