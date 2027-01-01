@@ -1,5 +1,6 @@
 import { LIBERTADORES_2027, SULAMERICANA_2027 } from "./conmebol-2027.js";
 import { europeanLeagueClubs2026_27 } from "./european-leagues-2026-27.js";
+import { albaniaLeagueClubs2026_27, albaniaCupOnlyClubs2026_27 } from "./albania-2026-27.js";
 import { frenchLeagueClubs2026_27 } from "./french-leagues-2026-27.js";
 import { portugalPrimeiraLigaClubs2026_27, portugalSegundaLigaClubs2026_27 } from "./portugal-leagues-2026-27.js";
 import { germanLowerDivisionClubs2026_27 } from "./german-leagues-2026-27.js";
@@ -662,7 +663,9 @@ export const clubs = Object.freeze([
   ...spanishSegunda2026_27,
   ...spanishPrimeraFederacion2026_27,
   ...spanishCopaDelReyOnlyClubs2026_27,
-  ...spanishCopaDelReyReserveClubs2026_27
+  ...spanishCopaDelReyReserveClubs2026_27,
+  ...albaniaLeagueClubs2026_27,
+  ...albaniaCupOnlyClubs2026_27
 ].map(club => club.countryId === "spain" ? {
   ...club,
   crestSource: club.crestSource ?? spanishCrestSources[club.id],
@@ -674,6 +677,7 @@ export const clubs = Object.freeze([
 } : club));
 
 export function getClubsForCompetition(competitionId) {
+  if (competitionId === "albania-cup-2026-27") return [...albaniaLeagueClubs2026_27, ...albaniaCupOnlyClubs2026_27];
   if (competitionId === "germany-dfb-pokal-2026-27") return germanDfbPokalParticipantIds2026_27.map(getClubById).filter(Boolean);
   if (competitionId === "italy-coppa-italia-2026-27") {
     const serieA = clubs.filter(club => club.competitionIds.includes("italy-serie-a-2026-27"));

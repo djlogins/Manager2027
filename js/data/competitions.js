@@ -807,6 +807,12 @@ export const competitions = Object.freeze([
     calendarPolicy:"Edições futuras aguardam o encerramento da LaLiga e da Copa del Rey da temporada anterior da carreira.",
     officialSource:"RFEF — Bases de Competición de la Supercopa de España 2026/27."
   },
+  {
+    id:"albania-superiore-2026-27",name:"Abissnet Superiore 2026/27",shortName:"Abissnet Superiore",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Albânia",countryId:"albania",federation:"FSHF",tier:"Primeira divisão",status:"available",participantCount:10,startDate:"2026-08-22",endDate:"2027-05-30",format:{regular:"10 clubes em três voltas, 27 rodadas.",finalPhase:"Os seis primeiros disputam play-off em ida e volta (10 rodadas); os quatro últimos disputam play-out em três voltas (9 rodadas). Os pontos da fase regular são reduzidos à metade antes da fase final.",relegation:"Não há rebaixamento no Manager2027; a liga mantém dez clubes."},rulesStatus:"official-2026-27-format; no-relegation-by-user-approved-game-policy; split-phase-engine-pending",calendarPolicy:"Início em 22/08/2026; fase final depende da implementação do motor de divisão de tabela.",officialSource:"FSHF — Abissnet Superiore 2026/27"
+  },
+  {
+    id:"albania-cup-2026-27",name:"Kupa e Shqipërisë 2026/27",shortName:"Copa da Albânia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Albânia",countryId:"albania",federation:"FSHF",tier:"Copa nacional",status:"available",participantCount:16,startDate:"2026-09-16",endDate:"2027-05-20",format:{participants:"16 clubes: dez da Abissnet Superiore e seis convidados exclusivos da copa.",roundOf16:"Partida única.",quarterFinals:"Ida e volta.",semiFinals:"Ida e volta.",final:"Partida única.",qualification:"Campeão classifica-se à UEFA Conference League Q1."},rulesStatus:"manager-simplified-16-club-field; european-qualification-confirmed",calendarPolicy:"Os seis convidados não integram divisão jogável.",officialSource:"FSHF — Kupa e Shqipërisë 2026/27; UEFA Access List 2027/28"
+  }
 ]); 
 
 export function getCompetitionById(competitionId) {

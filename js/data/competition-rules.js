@@ -461,6 +461,8 @@ export const competitionRules = Object.freeze({
     final:{type:"single-match",date:"2026-12-22",venue:"Stadio Giuseppe Meazza, Milano",neutralVenue:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
     notes:["Inter entra como campeão da Serie A 2025/26.","Lazio entra como finalista da Coppa Italia 2025/26, pois Inter venceu também a Coppa Italia.","O formato das edições seguintes não é presumido: a Lega Serie A decide anualmente entre os formatos autorizados."]
   },
+  "albania-superiore-2026-27":{source:"FSHF — Abissnet Superiore 2026/27; política de carreira aprovada pelo usuário",firstPhase:{type:"triple-round-robin",clubs:10,rounds:27,matches:135},split:{topSix:{type:"double-round-robin",rounds:10},bottomFour:{type:"triple-round-robin",rounds:9},pointsHalved:true},relegation:{places:0},continentalQualification:{championsLeagueQualifyingRound:1,conferenceLeagueQualifyingRound:1,leaguePlaces:[2,3],domesticCupWinner:true},tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor"]},
+  "albania-cup-2026-27":{source:"FSHF — Kupa e Shqipërisë 2026/27; formato simplificado aprovado para o Manager2027",participants:{total:16,league:10,cupOnly:6},roundOf16:{legs:1},quarterFinals:{legs:2},semiFinals:{legs:2},final:{legs:1},continentalQualification:{conferenceLeagueQualifyingRound:1}}
 });
 
 export function getCompetitionRules(competitionId) {

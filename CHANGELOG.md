@@ -1,3 +1,15 @@
+## [0.160.1] — Etapa 86: escudos oficiais da Albânia\n\n- Associa escudos SVG transparentes aos dez clubes da Abissnet Superiore e aos seis participantes exclusivos da Kupa e Shqipërisë.\n- Acrescenta teste para garantir que os 16 clubes tenham uma fonte de escudo.\n- Atualiza a versão do aplicativo e do pacote; Service Worker v370.\n\n## [0.160.0] — Etapa 86: correção de sintaxe e catálogo
+
+- Corrige vírgulas inválidas nos catálogos de regulamentos e competições da Albânia, que impediam a importação dos módulos e derrubavam testes de várias competições já existentes.
+- Sincroniza a versão do aplicativo e do pacote; Service Worker v369.
+
+## [0.159.8] — Etapa 86: Albânia 2026/27 (motores de competição)\n\n- Implementa calendário e fases regulares, play-off e play-out da Abissnet Superiore, com divisão de pontos pela metade e sem rebaixamento.\n- Implementa a Kupa e Shqipërisë com oitavas, quartas, semifinais e final; mata-mata de ida e volta conforme definido.\n- Integra os dois motores à criação de temporada.\n- Service Worker v367.\n\n## [0.159.7] — Etapa 86: Albânia 2026/27 (integração inicial)
+
+- Cadastra dez clubes da Abissnet Superiore e seis participantes exclusivos da Copa da Albânia.
+- Libera Abissnet Superiore e Kupa e Shqipërisë na seleção geográfica e registra os formatos, vagas europeias e política de não rebaixamento.
+- Integra um motor-base da liga albanesa; a divisão de tabela e as fases finais ainda precisam ser concluídas antes da aprovação.
+- Service Worker v366; versão do aplicativo e pacote sincronizadas.
+
 ## [0.159.6] — Etapa 85: correção da Taça de Portugal
 
 - Corrige a identificação do vencedor das semifinais em ida e volta, considerando o agregado, a prorrogação e os pênaltis.
