@@ -1,3 +1,11 @@
+## [0.158.87] — Playoffs alemães e transição de divisões
+
+- Implementa os dois playoffs oficiais de acesso/permanência da Alemanha em ida e volta, sem regra de gol fora e com pênaltis em caso de empate no agregado.
+- Deriva automaticamente os participantes dos playoffs das classificações finais da Bundesliga, 2. Bundesliga e 3. Liga.
+- Conecta os playoffs ao motor de temporadas, à simulação global e ao histórico de resultados.
+- Prepara a transição entre temporadas com acessos e rebaixamentos; a transição da 3. Liga permanece bloqueada até que os quatro promovidos das Regionalligen sejam fornecidos, evitando clubes inventados.
+- Atualiza versão para 0.158.87 e cache offline para v354.
+
 ## [0.158.86] — Alemanha: 2. Bundesliga e 3. Liga 2026/27
 
 - Inclui os 18 participantes oficiais da 2. Bundesliga e os 20 participantes oficiais da 3. Liga.
