@@ -132,6 +132,22 @@ export function simulateGlobalFootball(career, {
   previousState.seasons ??= {};
   previousState.seasonParticipants ??= {};
   const summary = { fromDate, toDate, simulatedMatches: 0, backfilledMatches: 0, competitions: [], results: [] };
+  // Um clube aparece em muitas partidas; calcular elenco e força uma única vez por avanço.
+  const teamStrengthCache = new Map();
+  const teamPlayersCache = new Map();
+  const clubNameCache = new Map();
+  const getCachedTeamStrength = clubId => {
+    if (!teamStrengthCache.has(clubId)) teamStrengthCache.set(clubId, strengthValue(getTeamStrength(clubId)));
+    return teamStrengthCache.get(clubId);
+  };
+  const getCachedPlayers = clubId => {
+    if (!teamPlayersCache.has(clubId)) teamPlayersCache.set(clubId, getPlayers(clubId) ?? []);
+    return teamPlayersCache.get(clubId);
+  };
+  const getCachedClubName = clubId => {
+    if (!clubNameCache.has(clubId)) clubNameCache.set(clubId, getClubById(clubId)?.name ?? clubId);
+    return clubNameCache.get(clubId);
+  };
   const firstYear = Number(fromDate.slice(0, 4)), lastYear = Number(toDate.slice(0, 4));
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index);
 
@@ -222,15 +238,15 @@ export function simulateGlobalFootball(career, {
         if (!pending.length) break;
         let recordedAny = false;
         for (const match of pending) {
-          const homeStrength = strengthValue(getTeamStrength(match.home));
-          const awayStrength = strengthValue(getTeamStrength(match.away));
+          const homeStrength = getCachedTeamStrength(match.home);
+          const awayStrength = getCachedTeamStrength(match.away);
           const simulated = simulateMatch({
             match,
-            homeName: getClubById(match.home)?.name ?? match.home,
-            awayName: getClubById(match.away)?.name ?? match.away,
+            homeName: getCachedClubName(match.home),
+            awayName: getCachedClubName(match.away),
             homeStrength, awayStrength,
             teamStrengths: { home: { clubId: match.home, strength: homeStrength }, away: { clubId: match.away, strength: awayStrength } },
-            homePlayers: getPlayers(match.home) ?? [], awayPlayers: getPlayers(match.away) ?? [],
+            homePlayers: getCachedPlayers(match.home), awayPlayers: getCachedPlayers(match.away),
             seed: career.id + ":" + competitionId + ":" + match.id + ":history-" + historicalYear
           });
           if (!simulated.ok) continue;
