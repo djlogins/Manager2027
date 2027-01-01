@@ -9,6 +9,7 @@ import { getSpanishSeasonParticipants, getSpanishSupercopaParticipants, getSpani
 import { getGermanPlayoffParticipants, getGermanSeasonParticipants } from "./german-season-transition.js";
 import { getFrenchPlayoffParticipants, getFrenchSeasonParticipants } from "./french-season-transition.js";
 import { getPortugalPlayoffParticipants, getPortugalSeasonParticipants } from "./portugal-season-transition.js";
+import { getNetherlandsPlayoffParticipants, getNetherlandsSeasonParticipants } from "./netherlands-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { allocateConmebolSeason, collectConmebolNationalPlaces } from "./conmebol-qualification.js";
@@ -141,6 +142,8 @@ export function simulateGlobalFootball(career, {
     if (participants) previousState.seasonParticipants[String(historicalYear)] ??= clone(participants);
     const historicalFrench = getFrenchSeasonParticipants(previousState, historicalYear);
     if (historicalFrench) previousState.seasonParticipants[String(historicalYear)] = { ...(previousState.seasonParticipants[String(historicalYear)] ?? {}), ...clone(historicalFrench) };
+    const historicalNetherlands = getNetherlandsSeasonParticipants(previousState, historicalYear);
+    if (historicalNetherlands) previousState.seasonParticipants[String(historicalYear)] = { ...(previousState.seasonParticipants[String(historicalYear)] ?? {}), ...clone(historicalNetherlands) };
     const historicalPortugal = getPortugalSeasonParticipants(previousState, historicalYear);
     if (historicalPortugal) previousState.seasonParticipants[String(historicalYear)] = { ...(previousState.seasonParticipants[String(historicalYear)] ?? {}), ...clone(historicalPortugal) };
     for (const competition of competitionCatalog) {
@@ -297,6 +300,9 @@ export function simulateGlobalFootball(career, {
     const germanSecondPlayoff = getGermanPlayoffParticipants(previousState, year, "germany-2-bundesliga-playoff-2026-27");
     const spanish = getSpanishSeasonParticipants(previousState, year);
     const french = getFrenchSeasonParticipants(previousState, year);
+    const netherlands = getNetherlandsSeasonParticipants(previousState, year);
+    const netherlandsPlayoffs = getNetherlandsPlayoffParticipants(previousState, year);
+    if (netherlands && !previousState.seasonParticipants[String(year)]) previousState.seasonParticipants[String(year)] = clone(netherlands);
     const portugal = getPortugalSeasonParticipants(previousState, year);
     const portugalPlayoffs = getPortugalPlayoffParticipants(previousState, year, competitionId);
     if (french) { previousState.seasonParticipants ??= {}; previousState.seasonParticipants[String(year)] = { ...(previousState.seasonParticipants[String(year)] ?? {}), ...clone(french) }; }
@@ -304,7 +310,7 @@ export function simulateGlobalFootball(career, {
     if (spanish) { previousState.seasonParticipants ??= {}; previousState.seasonParticipants[String(year)] ??= clone(spanish); }
     const spanishSupercopa = getSpanishSupercopaParticipants(previousState, year);
     const spanishCopa = getSpanishCopaDelReyParticipants(previousState, year);
-    const combinedBase = { ...(base ?? {}), ...(french ?? {}), ...(portugal ?? {}), ...(german ? { germanyBundesliga:german.germanyBundesliga, germany2Bundesliga:german.germany2Bundesliga, germany3Liga:german.germany3Liga } : {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
+    const combinedBase = { ...(base ?? {}), ...(french ?? {}), ...(netherlands ?? {}), ...(portugal ?? {}), ...(german ? { germanyBundesliga:german.germanyBundesliga, germany2Bundesliga:german.germany2Bundesliga, germany3Liga:german.germany3Liga } : {}), ...(italian ? { italySerieB: italian.serieB, ...(italian.serieC ? { italySerieC: italian.serieC } : {}) } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}) };
     if (Object.keys(combinedBase).length) participantsByYear.set(year, combinedBase);
     if (portugal && !previousState.seasonParticipants[String(year)]) previousState.seasonParticipants[String(year)] = clone(portugal);
     const supercopa = getSupercopaParticipants(previousState, year);
@@ -322,7 +328,7 @@ export function simulateGlobalFootball(career, {
     } : null;
     const participants = {
       ...combinedBase, ...(supercopa ? { supercopa } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}),
-      ...(recopa ? { recopa } : {}), ...(portugalPlayoffs ?? {}),
+      ...(recopa ? { recopa } : {}), ...(portugalPlayoffs ?? {}), ...(netherlandsPlayoffs ?? {}),
       ...(germanBundesligaPlayoff ? { germanyBundesligaPlayoff:germanBundesligaPlayoff } : {}),
       ...(germanSecondPlayoff ? { germany2BundesligaPlayoff:germanSecondPlayoff } : {}),
       ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}),
