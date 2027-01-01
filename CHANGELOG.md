@@ -1,3 +1,10 @@
+## [0.169.0] — Etapa 91: tratamento de grupos nulos
+
+- Corrige a falha adicional encontrada no teste real: alguns motores retornam null em getGroups(), em vez de uma lista vazia.
+- A simulação global agora valida o retorno antes de percorrer os grupos e normaliza classificações ausentes.
+- Inclui teste de regressão com a liga belga 2026/27.
+- Versão 0.169.0 e Service Worker v379.
+
 ## [0.168.0] — Etapa 91: robustez dos motores na simulação global
 
 - Corrige a falha de avanço quando um motor de competição não oferece os métodos opcionais de grupos ou classificação.
