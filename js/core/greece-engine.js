@@ -154,7 +154,7 @@ export function createGreeceLeagueSeasonEngine({ seasonYear = 2027, teams = [], 
     return { competitionId: id, seasonYear, totalMatches: fixtures.length, matchesPlayed: results.size, competitionComplete: complete, champion: complete ? standings.championship[0]?.clubId ?? null : null, relegated: [], finalRanking: complete ? getFinalRanking() : null };
   }
   function getNationalPlaces() {
-    const progress = getProgress(), ranking = progress.finalRanking ?? [];
+    const progress = getProgress(), ranking = progress.finalRanking ?? [], standings = getStandings();
     const place = position => ranking[position - 1] ? [ranking[position - 1]] : [];
     return {
       status: progress.competitionComplete ? "provisional-awaiting-domestic-cup-and-UEFA-rebalancing" : "awaiting-season-completion",
