@@ -10,12 +10,10 @@ export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResu
   const results=new Map(savedResults.filter(r=>r?.matchId&&validScore(r.homeGoals)&&validScore(r.awayGoals)).map(r=>[r.matchId,{...r}]));
   const fixtures=[];
   const sorted=[...teams];
-  const firstRound=[];
-  // A fase principal oficial tem 32 participantes: 18 clubes da elite e 14 classificados de divisões inferiores/amadoras. Os demais clubes só existem como participantes exclusivos da Copa.
-  for(let i=0;i<14;i++) firstRound.push(makeMatch(`${id}-${seasonYear}-round32-${i+1}`,1,"round-of-32",sorted[18+i].id,sorted[i].id,"2026-10-17",1,seasonYear));
-  for(let i=0;i<2;i++) firstRound.push(makeMatch(`${id}-${seasonYear}-round32-${i+15}`,1,"round-of-32",sorted[14+i].id,sorted[16+i].id,"2026-10-17",1,seasonYear));
-  fixtures.push(...firstRound);
-  let round16=[],quarter=[],semi=[],final=null;
+  const preliminary=[makeMatch(id+"-"+seasonYear+"-preliminary-kortrijk-heist",0,"preliminary","be-heist","be-kortrijk","2026-09-26",1,seasonYear)];
+  fixtures.push(...preliminary);
+  const leagueClubIds=new Set(sorted.filter(team=>team.competitionIds?.includes("belgium-jupiler-pro-league-2026-27")).map(team=>team.id));
+  let round32=[],round16=[],quarter=[],semi=[],final=null;
   const matchEngine=createMatchEngine(savedResults);
   const resultById=()=>new Map(matchEngine.getResults().map(r=>[r.matchId,r]));
   function winner(match) {
@@ -36,10 +34,25 @@ export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResu
     return null;
   }
   function ensureKnockouts() {
-    if(!firstRound.every(m=>winner(m)))return;
+    const preliminaryWinner=winner(preliminary[0]);
+    if(!preliminaryWinner)return;
+    if(!round32.length) {
+      const eliminated=preliminary[0].home===preliminaryWinner?preliminary[0].away:preliminary[0].home;
+      const entrants=sorted.filter(team=>team.id!==eliminated);
+      const league=entrants.filter(team=>leagueClubIds.has(team.id));
+      const cupOnly=entrants.filter(team=>!leagueClubIds.has(team.id));
+      const pairs=[];
+      const crossPairs=Math.min(league.length,cupOnly.length);
+      for(let i=0;i<crossPairs;i++)pairs.push([cupOnly[i].id,league[i].id]);
+      const remaining=[...league.slice(crossPairs),...cupOnly.slice(crossPairs)];
+      for(let i=0;i<remaining.length;i+=2)pairs.push([remaining[i].id,remaining[i+1].id]);
+      round32=pairs.map(([home,away],i)=>makeMatch(id+"-"+seasonYear+"-round32-"+(i+1),1,"round-of-32",home,away,"2026-10-17",1,seasonYear));
+      fixtures.push(...round32);
+    }
+    if(!round32.every(m=>winner(m)))return;
     if(!round16.length) {
-      const unique=firstRound.map(winner);
-      round16=Array.from({length:8},(_,i)=>makeMatch(`${id}-${seasonYear}-round16-${i+1}`,2,"round-of-16",unique[i*2],unique[i*2+1],"2026-12-05",1,seasonYear));
+      const unique=round32.map(winner);
+      round16=Array.from({length:8},(_,i)=>makeMatch(id+"-"+seasonYear+"-round16-"+(i+1),2,"round-of-16",unique[i*2],unique[i*2+1],"2026-12-05",1,seasonYear));
       fixtures.push(...round16);
     }
     if(!round16.every(m=>winner(m)))return;
@@ -69,6 +82,7 @@ export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResu
     const tie=match.phase==="semi-final"&&match.leg===2?fixtures.find(m=>m.phase==="semi-final"&&m.tieIndex===match.tieIndex&&m.leg===1):null;
     let needsExtra=false,needsPens=false;
     
+    if(match.phase==="preliminary"&&input.homeGoals===input.awayGoals)needsPens=true;
     if(["round-of-32","round-of-16","quarter-final","final"].includes(match.phase)&&input.homeGoals===input.awayGoals){needsExtra=!validScore(input.extraTimeHomeGoals)||!validScore(input.extraTimeAwayGoals);if(!needsExtra&&input.homeGoals+input.extraTimeHomeGoals===input.awayGoals+input.extraTimeAwayGoals)needsPens=true;}
     
     if(tie&&resultById().has(tie.id)){
@@ -80,5 +94,5 @@ export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResu
     const result=matchEngine.record(match,input);if(result.ok)ensureKnockouts();return result;
   }
   function getProgress(){const all=getFixtures(),last=all.find(m=>m.phase==="final"),complete=!!last&&resultById().has(last.id);return {competitionId:id,seasonYear,totalMatches:all.length,matchesPlayed:resultById().size,competitionComplete:complete,champion:complete?winner(last):null,finalRanking:null,relegated:[]};}
-  return Object.freeze({getFixtures,getAvailableMatches:getFixtures,recordMatchResult,getResults:()=>matchEngine.getResults(),getProgress,getStandings:()=>[],getTopScorers:()=>[],getStatistics:()=>({totalMatches:getFixtures().length,matchesPlayed:resultById().size}),getGroups:()=>[{id:"cup",name:"Croky Cup",clubIds:sorted.map(t=>t.id)}],getRules:()=>({format:"Eliminação direta em jogo único até as quartas; semifinais em ida e volta; final única.",officialStages:"32 avos/1/16 avos, oitavas, quartas, semifinais e final.",adaptation:"18 clubes da Jupiler Pro League e 14 classificados adicionais registrados exclusivamente para a Copa; esses 14 não formam uma divisão selecionável na carreira.",extraTime:"Prorrogação de 2 x 15 minutos e pênaltis quando necessário nas fases a partir da 1/16 de final.",penalties:"Empate após prorrogação decidido por pênaltis.",semiFinals:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{legs:1,extraTime:true,penaltiesAfterExtraTime:true}}),getNationalPlaces:()=>({status:getProgress().competitionComplete?"provisional-awaiting-UEFA-admission":"awaiting-cup-completion",europeanLeaguePlayoffRound:"play-off-round",qualification:"Campeão da Croky Cup recebe vaga na Europa League 2027/28, sujeita à redistribuição UEFA."}),getCoverage:()=>"32 participantes (18 clubes da elite e 14 equipes exclusivas da Copa); 16 jogos na fase de 1/16 avos, oitavas, quartas, semifinais em ida e volta e final única."});
+  return Object.freeze({getFixtures,getAvailableMatches:getFixtures,recordMatchResult,getResults:()=>matchEngine.getResults(),getProgress,getStandings:()=>[],getTopScorers:()=>[],getStatistics:()=>({totalMatches:getFixtures().length,matchesPlayed:resultById().size}),getGroups:()=>[{id:"cup",name:"Croky Cup",clubIds:sorted.map(t=>t.id)}],getRules:()=>({format:"Eliminação direta em jogo único até as quartas; semifinais em ida e volta; final única.",officialStages:"Eliminatória preliminar, 1/16 avos (32 clubes), oitavas, quartas, semifinais e final.",adaptation:"18 clubes da Jupiler Pro League e 15 classificados adicionais registrados exclusivamente para a Copa; os clubes de divisões inferiores não formam divisões selecionáveis na carreira.",extraTime:"Prorrogação de 2 x 15 minutos e pênaltis quando necessário nas fases a partir da 1/16 de final.",penalties:"Empate após prorrogação decidido por pênaltis.",semiFinals:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{legs:1,extraTime:true,penaltiesAfterExtraTime:true}}),getNationalPlaces:()=>({status:getProgress().competitionComplete?"provisional-awaiting-UEFA-admission":"awaiting-cup-completion",europeanLeaguePlayoffRound:"play-off-round",qualification:"Campeão da Croky Cup recebe vaga na Europa League 2027/28, sujeita à redistribuição UEFA."}),getCoverage:()=>"33 participantes ao longo da campanha; eliminatória preliminar de KV Kortrijk x KSK Heist, fase principal de 32 clubes (16 jogos), oitavas, quartas, semifinais em ida e volta e final única."});
 }
