@@ -1,3 +1,10 @@
+## [0.167.0] — Etapa 91: continuidade global das temporadas divididas
+
+- Corrige o avanço global de temporadas que começam em um ano e terminam no seguinte, como as competições europeias 2026/27.
+- As partidas de 2026 dessas competições agora são simuladas mesmo quando o identificador da temporada é 2027; resultados e classificações alimentam o desbloqueio das fases seguintes.
+- Inclui teste de regressão para a eliminatória preliminar da Croky Cup belga em 26/09/2026.
+- Versão do aplicativo atualizada para 0.167.0 e cache do Service Worker para v377.
+
 ## [0.166.0] — Etapa 90: segunda rodada de desempenho
 
 - Memoriza a força calculada, os elencos e os nomes dos clubes durante cada avanço global, evitando recalcular e reler os mesmos dados em dezenas de partidas.
