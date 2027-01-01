@@ -129,7 +129,7 @@ test("a temporada seguinte usa os clubes promovidos/rebaixados e mantém a Taça
   [PLAYOFF]:{progressSnapshot:{competitionComplete:true,champion:challenger,runnerUp:incumbent}}
  }}}};
  const next=getPortugalSeasonParticipants(state,2028);
- const cup=createSeasonEngine(CUP,[],{seasonYear:2028,participants:{portugalCup:next.portugalCup}});
+ const cup=createSeasonEngine(CUP,[],{seasonYear:2028,participants:next});
  const league=createSeasonEngine(FIRST,[],{seasonYear:2028,participants:{...next}});
  assert.equal(cup.getFixtures().length,7);
  assert.equal(league.getFixtures()[0].date,"2027-08-09");
