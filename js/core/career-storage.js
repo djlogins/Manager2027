@@ -17,12 +17,14 @@ function encodeCompressed(text) {
       phrase = combined;
       continue;
     }
-    if (phrase) codes.push(dictionary.get(phrase) ?? phrase.charCodeAt(0));
-    if (nextCode < 65535) dictionary.set(combined, nextCode++);
-    else {
-      codes.push(65535);
-      dictionary.clear();
-      nextCode = 256;
+    if (phrase) {
+      codes.push(dictionary.get(phrase) ?? phrase.charCodeAt(0));
+      if (nextCode < 65535) dictionary.set(combined, nextCode++);
+      else {
+        codes.push(65535);
+        dictionary.clear();
+        nextCode = 256;
+      }
     }
     phrase = character;
   }
