@@ -6,6 +6,7 @@ import { italianSerieC2026_27 } from "./italian-leagues-2026-27.js";
 import { spanishSegunda2026_27, spanishPrimeraFederacion2026_27 } from "./spanish-leagues-2026-27.js";
 import { spanishCopaDelReyOnlyClubs2026_27, spanishCopaDelReyReserveClubs2026_27, spanishCopaDelRey2026_27 } from "./spanish-copa-del-rey-2026-27.js";
 import { spanishCrestSources } from "./spanish-crest-sources.js";
+import { germanCrestSources } from "./german-crest-sources.js";
 
 // Catálogo inicial de participantes das competições estaduais de 2027.
 // Escudos oficiais do Carioca e do Paulistão vinculados aos assets locais.
@@ -659,6 +660,9 @@ export const clubs = Object.freeze([
   ...club,
   crestSource: club.crestSource ?? spanishCrestSources[club.id],
   competitionIds: [...new Set([...(club.competitionIds ?? []), "spain-copa-del-rey-2026-27", "spain-supercopa-2026-27"])]
+} : club.countryId === "germany" ? {
+  ...club,
+  crestSource: club.crestSource ?? germanCrestSources[club.id]
 } : club));
 
 export function getClubsForCompetition(competitionId) {

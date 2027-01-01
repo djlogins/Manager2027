@@ -1,3 +1,10 @@
+## [0.158.90] — Escudos da 2. Bundesliga e 3. Liga
+
+- Vincula os escudos dos 38 clubes alemães cadastrados (18 da 2. Bundesliga e 20 da 3. Liga), usando fontes públicas quando não há arquivo local.
+- Preserva os assets locais e os escudos já cadastrados para clubes de outros países.
+- Acrescenta testes para confirmar a cobertura de escudos das duas divisões.
+- Atualiza a versão do aplicativo e o cache offline para v357.
+
 ## [0.158.89] — Acessos e rebaixamentos alemães
 
 - Corrige a decisão dos playoffs pelo placar agregado, incluindo prorrogação e pênaltis na volta quando necessários.
