@@ -17,8 +17,9 @@ test("playoff alemão é decidido pelo agregado e não usa gol fora",()=>{
  const engine=createGermanPromotionPlayoffEngine({competitionId:TOP,seasonYear:2027,participants:["challenger","incumbent"]});
  const [first,second]=engine.getFixtures();
  assert.equal(engine.recordMatchResult(first.id,{homeGoals:2,awayGoals:0}).ok,true);
- assert.equal(engine.recordMatchResult(second.id,{homeGoals:3,awayGoals:1}).reason,"penalties-required");
- assert.equal(engine.recordMatchResult(second.id,{homeGoals:3,awayGoals:1,homePenalties:4,awayPenalties:5}).ok,true);
+ assert.equal(engine.recordMatchResult(second.id,{homeGoals:2,awayGoals:0}).reason,"extra-time-required");
+ assert.equal(engine.recordMatchResult(second.id,{homeGoals:2,awayGoals:0,extraTimeHomeGoals:0,extraTimeAwayGoals:0}).reason,"penalties-required");
+ assert.equal(engine.recordMatchResult(second.id,{homeGoals:2,awayGoals:0,extraTimeHomeGoals:0,extraTimeAwayGoals:0,homePenalties:4,awayPenalties:5}).ok,true);
  assert.equal(engine.getProgress().champion,"challenger");
  assert.equal(engine.getProgress().runnerUp,"incumbent");
 });
