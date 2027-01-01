@@ -140,6 +140,25 @@ test("Etapa 84: participantes da barragem são obtidos das classificações e pl
  assert.equal(upper.franceCupWinner,"fr-psg");
 });
 
+test("Etapa 84: Coupe de France mantém os 18 clubes da Ligue 1 para os 16 avos",()=>{
+ const cup=createSeasonEngine(CUP);
+ assert.equal(cup.getFixtures().length,9);
+ assert.equal(cup.getProgress().participants.length,54);
+ for(const match of cup.getFixtures().filter(m=>m.phase==="ligue3-entry"))assert.equal(cup.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ let phase=cup.getProgress().phases.find(p=>p.id==="ligue2-entry");
+ assert.equal(phase.totalMatches,11);
+ assert.equal(phase.byeClubIds.length,5);
+ for(const match of cup.getFixtures().filter(m=>m.phase==="ligue2-entry"))assert.equal(cup.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ phase=cup.getProgress().phases.find(p=>p.id==="lower-play-in");
+ assert.equal(phase.totalMatches,2);
+ assert.equal(phase.byeClubIds.length,12);
+ for(const match of cup.getFixtures().filter(m=>m.phase==="lower-play-in"))assert.equal(cup.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ const roundOf32=cup.getFixtures().filter(m=>m.phase==="round-of-32");
+ assert.equal(roundOf32.length,16);
+ const entrants=new Set(roundOf32.flatMap(m=>[m.home,m.away]));
+ for(const club of frenchLigue1Clubs2026_27)assert.ok(entrants.has(club.id),club.id+" deve entrar nos 16 avos");
+});
+
 test("Etapa 84: a Ligue 1 distribui sete vagas europeias e redistribui a vaga da copa",()=>{
  const results=completedLeagueResults(L1);
  const rankingEngine=createSeasonEngine(L1,results);
