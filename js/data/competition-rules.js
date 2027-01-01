@@ -1,6 +1,10 @@
 // Critérios oficiais resumidos dos regulamentos específicos 2027.
 // Datas-base oficiais são preservadas; datas sem tabela oficial permanecem identificadas como simulação.
 export const competitionRules = Object.freeze({
+  "france-ligue-1-2026-27": {source:"LFP — Ligue 1 2026/27",firstPhase:{type:"single-round-robin-home-away",clubs:18,rounds:34,matches:306},promotion:{directPlaces:2,playoffPosition:16},relegation:{directPlaces:2}},
+  "france-ligue-2-2026-27": {source:"LFP — Ligue 2 BKT 2026/27",firstPhase:{type:"single-round-robin-home-away",clubs:18,rounds:34,matches:306},promotion:{directPlaces:2,playoffPositions:[3,4,5],playoffWinnerVsLigue1Position:16},relegation:{directPlaces:2,playoffPosition:16}},
+  "france-ligue-3-2026-27": {source:"FFF — Ligue 3 2026/27; regra customizada do Manager2027",firstPhase:{type:"single-round-robin-home-away",clubs:18,rounds:34,matches:306},promotion:{directPlaces:2,playoffPositions:[3,4,5,6],playoffWinnerVsLigue2Position:16},relegation:{directPlaces:0,policy:"no-relegation-by-project-decision"}},
+  "france-coupe-de-france-2026-27": {source:"FFF — regulamento 2026/27; formato adaptado do Manager2027",knockout:{participants:54,firstEntry:["Ligue 2","Ligue 3"],laterEntry:"Ligue 1",singleMatch:true,extraTime:"2x15",penaltiesAfterExtraTime:true},adaptation:{amateurClubs:false,officialFormat:false}},
   "germany-dfb-pokal-2026-27": {
     source: "DFB — DFB-Pokal 2026/27, modo de disputa e regulamento disciplinar",
     knockout: { allRounds: "single-match", extraTime: "2x15", penaltiesAfterExtraTime: true },
