@@ -33,8 +33,13 @@ test("Etapa 84: Coupe de France adaptada começa com Ligue 2 e Ligue 3 e inclui 
  assert.equal(cup.getFixtures().length,18);
  assert.equal(cup.getProgress().participants.length,54);
  for(const match of cup.getFixtures()) assert.equal(cup.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
- const entry=cup.getProgress().phases.find(p=>p.id==="entry-round");
+ let entry=cup.getProgress().phases.find(p=>p.id==="ligue2-entry");
  assert.ok(entry);
- assert.equal(entry.totalMatches,4);
- assert.equal(entry.byeClubIds.length,28);
+ assert.equal(entry.totalMatches,11);
+ assert.equal(entry.byeClubIds.length,5);
+ for(const match of cup.getFixtures().filter(m=>m.phase==="ligue2-entry")) assert.equal(cup.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ entry=cup.getProgress().phases.find(p=>p.id==="round-of-32");
+ assert.ok(entry);
+ assert.equal(entry.totalMatches,2);
+ assert.equal(entry.byeClubIds.length,30);
 });
