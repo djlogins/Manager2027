@@ -1,3 +1,11 @@
+## [0.159.0] — Etapa 84: futebol francês 2026/27
+
+- Cadastra os 54 clubes das Ligue 1, Ligue 2 e Ligue 3, com 18 participantes por divisão.
+- Integra as três ligas ao calendário de carreira e à simulação de temporadas.
+- Aplica a regra do projeto de manter a Ligue 3 sem rebaixamento; as regras de acesso e playoffs ficam descritas nos regulamentos.
+- Inclui a Coupe de France adaptada aos 54 clubes profissionais, com entrada progressiva das divisões, byes, jogo único, prorrogação e pênaltis; não inclui equipes amadoras/regionais.
+- Libera as quatro competições na seleção de carreira e atualiza a versão e o cache offline para v359.
+
 ## [0.158.91] — Etapa 83: DFB-Pokal 2026/27
 
 - Inclui a DFB-Pokal masculina com os 64 participantes e os 32 confrontos oficiais da primeira fase.
