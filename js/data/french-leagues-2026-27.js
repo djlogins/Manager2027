@@ -1,5 +1,5 @@
 // Participantes masculinos oficiais da França na temporada 2026/27.
-const club = (id,name,competitionId) => Object.freeze({id,name,country:"França",countryId:"france",competitionIds:Object.freeze([competitionId])});
+const club = (id,name,competitionId) => Object.freeze({id,name,country:"França",countryId:"france",competitionIds:Object.freeze([competitionId,"france-coupe-de-france-2026-27"])});
 export const frenchLigue1Clubs2026_27 = Object.freeze([
   club("fr-psg","Paris Saint-Germain","france-ligue-1-2026-27"),
   club("fr-marseille","Olympique de Marseille","france-ligue-1-2026-27"),
