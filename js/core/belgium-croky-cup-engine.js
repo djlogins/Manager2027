@@ -2,7 +2,7 @@ import { createMatchEngine } from "./match-engine.js";
 
 const validScore = value => Number.isInteger(value) && value >= 0;
 const makeMatch = (id, round, phase, home, away, date, leg = 1) => ({
-  id, round, phase, home, away, date, leg, status:"scheduled", competitionId:"belgium-croky-cup-2026-27", allowPenalties:true, ...(phase!=="preliminary"?{allowExtraTime:true}:{}), ...(phase==="semi-final"?{allowExtraTimeOnAggregateTie:true}:{})
+  id, round, phase, home, away, date:date.replace(/^2026-/,`${seasonYear-1}-`), leg, status:"scheduled", competitionId:"belgium-croky-cup-2026-27", allowPenalties:true, ...(phase!=="preliminary"?{allowExtraTime:true}:{}), ...(phase==="semi-final"?{allowExtraTimeOnAggregateTie:true}:{})
 });
 
 export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResults=[]}={}) {
