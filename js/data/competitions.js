@@ -674,6 +674,26 @@ export const competitions = Object.freeze([
   },
 
   {
+    id:"germany-2-bundesliga-2026-27", name:"2. Bundesliga 2026/27", shortName:"2. Bundesliga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFL",
+    tier:"Segunda divisão", status:"available", participantCount:18, startDate:"2026-08-07", endDate:"2027-05-23", relegationPlaces:2,
+    gameCalendar:{roundIntervals:Array.from({length:33},(_,index)=>[7,14,21,28].includes(index)?3:7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas.",promotion:"Os dois primeiros sobem diretamente à Bundesliga. O 3º disputa playoff de acesso contra o 16º da Bundesliga.",relegation:"Os dois últimos são rebaixados diretamente à 3. Liga. O 16º disputa playoff de permanência contra o 3º da 3. Liga."},
+    rulesStatus:"official-2026-27-participants-and-league-format-confirmed; generated-fixtures-not-official-fixture-list",
+    calendarPolicy:"Carreira europeia começa em 01/07/2026. Rodadas geradas pelo Manager2027 respeitam descanso mínimo de três dias.",
+    officialSource:"DFL / Bundesliga — clubes oficiais da 2. Bundesliga 2026/27."
+  },
+  {
+    id:"germany-3-liga-2026-27", name:"3. Liga 2026/27", shortName:"3. Liga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFB",
+    tier:"Terceira divisão", status:"available", participantCount:20, startDate:"2026-08-07", endDate:"2027-05-22", relegationPlaces:4,
+    gameCalendar:{roundIntervals:Array.from({length:37},(_,index)=>[6,13,20,27,34].includes(index)?3:7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.",promotion:"Os dois primeiros sobem diretamente à 2. Bundesliga. O 3º disputa playoff de acesso contra o 16º da 2. Bundesliga.",relegation:"Os quatro últimos são rebaixados às Regionalligen, conforme o sistema de licenciamento e promoção regional do DFB."},
+    rulesStatus:"official-2026-27-participants-confirmed-by-dfb; league-format-confirmed; generated-fixtures-not-official-fixture-list",
+    calendarPolicy:"Carreira europeia começa em 01/07/2026. Rodadas geradas pelo Manager2027 respeitam descanso mínimo de três dias.",
+    officialSource:"DFB — Teilnehmerfeld der 3. Liga 2026/27, comunicado de 11/06/2026."
+  },
+  {
     id:"italy-serie-b-2026-27", name:"Serie BKT 2026/27", shortName:"Serie B",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega B",
     tier:"Segunda divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30",
