@@ -54,6 +54,11 @@ test("vencedores avançam e os sorteios geram a quantidade correta de jogos em c
  assert.equal(index,6);
  assert.equal(engine.getProgress().matchesPlayed,63);
  assert.ok(engine.getProgress().champion);
+ assert.ok(engine.getProgress().runnerUp);
+ const finalMatch=engine.getFixtures().find(match=>match.phase==="final");
+ assert.equal(finalMatch.date,"2027-05-29");
+ assert.equal(finalMatch.venue,"Olympiastadion Berlin");
+ assert.equal(finalMatch.kickoff,"20:00");
 });
 
 test("DFB-Pokal fica disponível na carreira alemã sem tornar clubes regionais ligas jogáveis",()=>{
