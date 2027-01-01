@@ -483,7 +483,6 @@ export const competitionRules = Object.freeze({
     qualifying:{firstRound:{clubs:14,matches:1,byes:12,extraTime:false,penalties:true},secondRound:{clubs:22,matches:11,extraTime:false,penalties:true}},
     leaguePhase:{clubs:16,pots:4,matchesPerClub:4,homeMatches:2,awayMatches:2,totalMatches:32,directQuarterFinalPlaces:4,playoffPositions:[5,6,7,8,9,10,11,12]},
     knockout:{playoff:{singleMatch:true,extraTime:false,penalties:true},quarterFinal:{singleMatch:true,extraTime:false,penalties:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}},
-    playerEligibility:{minimumGreekEligiblePlayersInStartingXI:2,birthDateFrom:"2004-01-01",mustRemainOnPitch:true,source:"EPO 2026/27 Cup regulation, Article 9"},
     substitutions:{max:5,windows:3,additionalInExtraTime:1},
     continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true}
   }
