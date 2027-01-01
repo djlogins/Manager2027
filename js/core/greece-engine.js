@@ -172,7 +172,7 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
     return result.homePenalties > result.awayPenalties ? match.home : match.away;
   }
   function winnerTwoLegs(phase, tieIndex) {
-    const games = fixturesAll().filter(match => match.phase === phase && match.tieIndex === tieIndex).sort((a,b) => a.leg-b.leg);
+    const games = fixtures.filter(match => match.phase === phase && match.tieIndex === tieIndex).sort((a,b) => a.leg-b.leg);
     if (games.length !== 2 || games.some(match => !results.has(match.id))) return null;
     const first = games[0], second = games[1], r1 = results.get(first.id), r2 = results.get(second.id);
     let homeGoals = r1.homeGoals + r2.awayGoals, awayGoals = r1.awayGoals + r2.homeGoals;
@@ -197,10 +197,8 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
     const q2 = fixtures.filter(match => match.phase === "qualifying-2");
     if (!q2.every(match => winnerSingle(match))) return;
     const winners = q2.map(winnerSingle);
-    leaguePhaseTeams = [...european, ...winners].sort((a,b) => {
-      const left = teams.find(team => team.id === a), right = teams.find(team => team.id === b);
-      return left.cupSeed - right.cupSeed;
-    }).map(clubId => teams.find(team => team.id === clubId));
+    const leagueIds = [...european.map(team => team.id), ...winners].sort((a,b) => teams.find(team => team.id === a).cupSeed - teams.find(team => team.id === b).cupSeed);
+    leaguePhaseTeams = leagueIds.map(clubId => teams.find(team => team.id === clubId));
     const pots = Array.from({length:4}, (_, index) => leaguePhaseTeams.slice(index*4, index*4+4));
     leaguePots = pots.map(pot => pot.map(team => team.id));
     leagueSeed = leaguePhaseTeams.map(team => team.id);
@@ -228,6 +226,37 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
           }
         }
       }
+    }
+    // A League Phase oficial exige duas partidas em casa e duas fora por clube.
+    const adjacency = new Map();
+    leagueFixtures.forEach((match,index) => {
+      for (const clubId of [match.home,match.away]) {
+        if (!adjacency.has(clubId)) adjacency.set(clubId,[]);
+        adjacency.get(clubId).push(index);
+      }
+    });
+    const usedEdges = new Set();
+    for (const [start,edges] of adjacency) {
+      if (!edges.some(index => !usedEdges.has(index))) continue;
+      const stack = [{clubId:start,via:null}], pathClubs = [], pathEdges = [];
+      while (stack.length) {
+        const current = stack[stack.length-1].clubId;
+        const edgeIndex = (adjacency.get(current) ?? []).find(index => !usedEdges.has(index));
+        if (edgeIndex !== undefined) {
+          usedEdges.add(edgeIndex);
+          const match = leagueFixtures[edgeIndex];
+          const next = match.home === current ? match.away : match.home;
+          stack.push({clubId:next,via:edgeIndex});
+        } else {
+          const node = stack.pop();
+          pathClubs.push(node.clubId);
+          if (node.via !== null) pathEdges.push(node.via);
+        }
+      }
+      pathClubs.reverse(); pathEdges.reverse();
+      pathEdges.forEach((edgeIndex,index) => {
+        leagueFixtures[edgeIndex] = {...leagueFixtures[edgeIndex],home:pathClubs[index],away:pathClubs[index+1]};
+      });
     }
     fixtures.push(...leagueFixtures);
   }
