@@ -1,3 +1,9 @@
+## [0.159.5] — Etapa 85: regulamento de desempate
+
+- Aplica a ordem oficial de desempate da Liga Portugal e sinaliza casos que exigem jogo/mini-torneio neutro se todos os critérios regulamentares forem insuficientes.
+- Inclui os critérios extraordinários de desempate no regulamento de Primeira e Segunda Liga.
+- Versão 0.159.5; Service Worker v364; testes de desempate atualizados.
+
 ## [0.159.4] — Etapa 85: revisão de integração Portugal
 
 - Ajusta o calendário das 34 jornadas para ocupar a temporada oficial de agosto a maio.
