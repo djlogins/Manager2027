@@ -834,8 +834,7 @@ export const competitions = Object.freeze([
     rulesStatus:"official-EPO-2026-27-regulation-28-clubs-and-16-team-league-phase; cup-winner-UEFA-Europa-League-play-off-place",
     calendarPolicy:"Janelas oficiais da EPO para os pré-eliminatórios, League Phase, playoffs, quartas, semifinais e final; adversários são definidos pelo sorteio gerado na carreira.",
     officialSource:"EPO — Προκήρυξη Κυπέλλου Ελλάδας 2026/27, artigos 14–15; UEFA Europa League Regulations 2026/27."
-  }
-
+  },
   {
     id:"belgium-jupiler-pro-league-2026-27",name:"Jupiler Pro League 2026/27",shortName:"Jupiler Pro League",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Bélgica",countryId:"belgium",federation:"RBFA / Pro League",tier:"Primeira divisão",status:"available",participantCount:18,startDate:"2026-08-07",endDate:"2027-05-21",relegationPlaces:0,gameCalendar:{roundIntervals:[14,7,7,14,7,7,14,7,7,14,7,7,14,7,7,14,7,7,14,7,7,14,7,7,7,7,7,7,7,7,7,7,7],minRestDays:3},format:{firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas, sem playoffs.",relegation:"Nenhum rebaixamento no Manager2027, conforme decisão do usuário.",europeanQualification:"Bélgica ocupa o 8º lugar no coeficiente-base para 2027/28: campeão na fase de liga da Champions; vice na 3ª pré-eliminatória da Champions; campeão da Croky Cup no play-off da Europa League; 3º na 2ª pré-eliminatória da Europa League; 4º na 2ª pré-eliminatória da Conference League."},rulesStatus:"official-2026-27-18-club-format; custom-no-relegation; uefa-access-list-2027-28-rank-8",calendarPolicy:"Abertura em 07/08/2026 e última rodada no fim de semana de 21–23/05/2027; datas geradas pelo Manager2027, sem midweeks e com pausas de calendário.",officialSource:"Pro League — formato e calendário 2026/27; RBFA — Regulamento Federal Livro B, art. B7.42; UEFA — ranking de associações e access list 2027/28."
   },
