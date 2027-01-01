@@ -40,14 +40,17 @@ test("Etapa 89: classificação UEFA 2027/28 e campeão da Copa são registrados
  assert.equal(places.associationRank,8);
  assert.equal(places.places.championsLeagueQualifying.round,"third-qualifying-round");
  assert.equal(getCompetitionById("belgium-croky-cup-2026-27").status,"available");
- assert.equal(belgiumCrokyCupClubs2026_27.length,32);
- assert.equal(getClubsForCompetition("belgium-croky-cup-2026-27").length,32);
+ assert.equal(belgiumCrokyCupClubs2026_27.length,33);
+ assert.equal(getClubsForCompetition("belgium-croky-cup-2026-27").length,33);
 });
 test("Etapa 89: Croky Cup cria eliminatórias, mata-mata, semifinais em ida e volta e final",()=>{
  const e=createSeasonEngine("belgium-croky-cup-2026-27"),f=e.getFixtures();
- assert.equal(f.filter(m=>m.phase==="round-of-32").length,16);
- assert.equal(f.filter(m=>m.phase==="round-of-16").length,0);
- for(const match of f) assert.equal(e.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ assert.equal(f.filter(m=>m.phase==="preliminary").length,1);
+ assert.equal(f.filter(m=>m.phase==="round-of-32").length,0);
+ assert.equal(e.recordMatchResult(f[0].id,{homeGoals:1,awayGoals:0}).ok,true);
+ const round32=e.getFixtures().filter(m=>m.phase==="round-of-32");
+ assert.equal(round32.length,16);
+ for(const match of round32) assert.equal(e.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
  assert.equal(e.getFixtures().filter(m=>m.phase==="round-of-16").length,8);
  assert.equal(e.getRules().semiFinals.legs,2);
  assert.equal(e.getRules().final.legs,1);
