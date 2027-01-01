@@ -107,3 +107,18 @@ test("mantém backup do último salvamento antes de gravar JSON sem compactaçã
   assert.equal(data.get("manager2027.careers.backup"), firstRaw);
   assert.equal(storage.get("career-backup").managerName, "Segunda");
 });
+
+
+test("recupera automaticamente o último salvamento válido do backup", () => {
+  const data = mockStorage();
+  const validStore = { version: 2, careers: [{ id: "belgium-career", managerName: "Treinador", clubId: "club-belgium", globalFootballState: { fixtureSchedule: { m1: "2026-10-02" }, results: [{ matchId: "m1", homeGoals: 1, awayGoals: 0 }] } }] };
+  const backupRaw = JSON.stringify(validStore);
+  data.set("manager2027.careers", "manager2027.lzw1:conteudo-corrompido");
+  data.set("manager2027.careers.backup", backupRaw);
+  const storage = createCareerStorage();
+  assert.equal(storage.get("belgium-career").managerName, "Treinador");
+  assert.equal(storage.get("belgium-career").globalFootballState.results[0].matchId, "m1");
+  assert.equal(storage.getStatus().corrupted, false);
+  assert.equal(storage.getStatus().recoveredFromBackup, true);
+  assert.equal(data.get("manager2027.careers"), backupRaw);
+});
