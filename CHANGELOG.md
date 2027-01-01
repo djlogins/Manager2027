@@ -1,3 +1,13 @@
+## [0.161.0] — Etapa 87: Países Baixos 2026/27
+
+- Cadastra os 18 clubes da Eredivisie e os 20 da Eerste Divisie, com escudos SVG públicos vinculados aos 38 participantes.
+- Implementa calendários de 34 e 38 rodadas, respectivamente, com pontos corridos em turno e returno.
+- Aplica dois rebaixamentos diretos da Eredivisie, dois acessos diretos elegíveis da Eerste Divisie e nacompetitie para o 16º da elite; quatro equipes Jong não podem subir.
+- Mantém a Eerste Divisie sem rebaixamento, conforme decisão do projeto.
+- Inclui a KNVB Beker adaptada aos 34 clubes elegíveis das duas divisões; exclui as quatro equipes Jong, clubes amadores e divisões inferiores.
+- Integra a temporada neerlandesa à simulação global, transição de participantes, vagas europeias e cache offline.
+- Atualiza testes, versão 0.161.0 e Service Worker v371.
+
 ## [0.160.1] — Etapa 86: escudos oficiais da Albânia\n\n- Associa escudos SVG transparentes aos dez clubes da Abissnet Superiore e aos seis participantes exclusivos da Kupa e Shqipërisë.\n- Acrescenta teste para garantir que os 16 clubes tenham uma fonte de escudo.\n- Atualiza a versão do aplicativo e do pacote; Service Worker v370.\n\n## [0.160.0] — Etapa 86: correção de sintaxe e catálogo
 
 - Corrige vírgulas inválidas nos catálogos de regulamentos e competições da Albânia, que impediam a importação dos módulos e derrubavam testes de várias competições já existentes.

@@ -16,6 +16,9 @@ import { createAlbaniaLeagueSeasonEngine } from "./albania-engine.js";
 import { createAlbaniaCupSeasonEngine } from "./albania-cup-engine.js";
 import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
 import { createPortugalTacaDePortugalSeasonEngine } from "./portugal-taca-de-portugal-engine.js";
+import { createNetherlandsLeagueSeasonEngine } from "./netherlands-leagues-engine.js";
+import { createNetherlandsCupSeasonEngine } from "./netherlands-knvb-beker-engine.js";
+import { createNetherlandsPromotionPlayoffEngine } from "./netherlands-promotion-playoff-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -695,6 +698,17 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     const hasPortugalSeason = Array.isArray(participants?.portugalPrimeiraLiga) && Array.isArray(participants?.portugalSegundaLiga) && Array.isArray(participants?.portugalCup);
     if (!hasPortugalSeason) throw new Error("Participantes portugueses da nova temporada ainda dependem da conclusão das ligas e do play-off do ano anterior.");
     if (competitionId === "portugal-promotion-playoff-2026-27" && !Array.isArray(participants?.portugalPromotionPlayoff)) throw new Error("Play-off português ainda depende das classificações finais das duas ligas.");
+  }
+  if (["netherlands-eredivisie-2026-27","netherlands-eerste-divisie-2026-27","netherlands-knvb-beker-2026-27","netherlands-promotion-playoff-2026-27"].includes(competitionId) && seasonYear >= 2028) {
+    const ready = Array.isArray(participants?.netherlandsEredivisie) && Array.isArray(participants?.netherlandsEersteDivisie) && Array.isArray(participants?.netherlandsCup);
+    if (!ready) throw new Error("Participantes neerlandeses da nova temporada ainda dependem da conclusão das ligas e da nacompetitie.");
+  }
+  if (competitionId === "netherlands-knvb-beker-2026-27") return createNetherlandsCupSeasonEngine({seasonYear,savedResults,participants:participants?.netherlandsCup??null});
+  if (competitionId === "netherlands-promotion-playoff-2026-27") return createNetherlandsPromotionPlayoffEngine({seasonYear,savedResults,participants:participants?.netherlandsPromotionPlayoff??[]});
+  if (["netherlands-eredivisie-2026-27","netherlands-eerste-divisie-2026-27"].includes(competitionId)) {
+    const competition=getCompetitionById(competitionId);
+    const teams=competitionId==="netherlands-eredivisie-2026-27"?participants?.netherlandsEredivisie:participants?.netherlandsEersteDivisie;
+    return createNetherlandsLeagueSeasonEngine({competition,competitionId,seasonYear,teams:teams??getClubsForCompetition(competitionId),savedResults,participants:participants??{}});
   }
   if (competitionId === "portugal-taca-de-portugal-2026-27") return createPortugalTacaDePortugalSeasonEngine({ seasonYear, savedResults, participants: participants?.portugalCup ?? null });
   if (competitionId === "portugal-promotion-playoff-2026-27") return createPortugalPromotionPlayoffEngine({ seasonYear, savedResults, participants: participants?.portugalPromotionPlayoff ?? [] });

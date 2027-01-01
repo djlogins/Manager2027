@@ -3,6 +3,7 @@ import { europeanLeagueClubs2026_27 } from "./european-leagues-2026-27.js";
 import { albaniaLeagueClubs2026_27, albaniaCupOnlyClubs2026_27 } from "./albania-2026-27.js";
 import { frenchLeagueClubs2026_27 } from "./french-leagues-2026-27.js";
 import { portugalPrimeiraLigaClubs2026_27, portugalSegundaLigaClubs2026_27 } from "./portugal-leagues-2026-27.js";
+import { netherlandsEredivisieClubs2026_27, netherlandsEersteDivisieClubs2026_27 } from "./netherlands-leagues-2026-27.js";
 import { germanLowerDivisionClubs2026_27 } from "./german-leagues-2026-27.js";
 import { italianLeagueClubs2026_27 } from "./italian-leagues-2026-27.js";
 import { italianSerieC2026_27 } from "./italian-leagues-2026-27.js";
@@ -657,6 +658,8 @@ export const clubs = Object.freeze([
   ...frenchLeagueClubs2026_27,
   ...portugalPrimeiraLigaClubs2026_27,
   ...portugalSegundaLigaClubs2026_27,
+  ...netherlandsEredivisieClubs2026_27,
+  ...netherlandsEersteDivisieClubs2026_27,
   ...germanLowerDivisionClubs2026_27,
   ...germanDfbPokalOnlyClubs2026_27,
   ...italianLeagueClubs2026_27,
