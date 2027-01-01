@@ -821,6 +821,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
           associationRank: access.associationRank,
           places: {
             championsLeagueLeaguePhase: { clubs: ranking.slice(0, access.championsLeagueLeaguePhase), required: access.championsLeagueLeaguePhase, status: progress.competitionComplete ? "provisional" : "pending" },
+            championsLeagueQualifying: access.championsLeagueQualifying ? { clubs: place(access.championsLeagueQualifying.leaguePosition), round: access.championsLeagueQualifying.round, status: progress.competitionComplete ? "provisional" : "pending" } : null,
             europaLeagueLeaguePhase: { domesticCupWinner: null, leagueCandidate: place(access.europaLeague.leaguePosition), status: "pending-domestic-cup-winner-and-titleholder-rebalancing" },
             conferenceLeagueLeaguePhase: { leagueCandidate: place(access.conferenceLeague.leaguePosition), status: "pending-domestic-cup-and-titleholder-rebalancing" },
             europeanPerformanceSpot: { status: "pending-final-2026-27-association-coefficients" }
