@@ -20,9 +20,10 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
   const ranking=base.finalRanking??[];
   if(id===IDS.ligue3&&!internal&&ranking.length===18)internal=createFrenchPromotionPlayoffEngine({competitionId:id,seasonYear,kind:"ligue3-internal",participants:ranking.slice(2,6),savedResults});
   if(id===IDS.ligue2&&!internal&&ranking.length===18)internal=createFrenchPromotionPlayoffEngine({competitionId:id,seasonYear,kind:"ligue2-internal",participants:ranking.slice(2,5),savedResults});
-  const barrageParticipants=id===IDS.ligue2?participants.franceLigue2Ligue3Barrage:id===IDS.ligue1?participants.franceLigue1Ligue2Barrage:null;
+  const barrageChallenger=id===IDS.ligue2?participants.franceLigue3PromotionWinner:id===IDS.ligue1?participants.franceLigue2PromotionWinner:null;
+  const barrageParticipants=barrageChallenger&&ranking[15]?[barrageChallenger,ranking[15]]:null;
   if(barrageParticipants?.length===2&&!barrage)barrage=createFrenchPromotionPlayoffEngine({competitionId:id,seasonYear,kind:id===IDS.ligue2?"ligue3-ligue2-barrage":"ligue2-ligue1-barrage",participants:barrageParticipants,savedResults});
-  return {base,internal,barrage};
+  return {base,internal,barrage,barrageParticipants};
  }
  function fixtures(){
   const p=ensurePlayoffs();
@@ -40,8 +41,7 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
   const ranking=base.finalRanking??[];
   const promoted=id===IDS.ligue2?ranking.slice(0,2):id===IDS.ligue3?ranking.slice(0,2):[];
   const relegated=id===IDS.ligue1||id===IDS.ligue2?ranking.slice(-2):[];
-  if(id===IDS.ligue1&&barrageProgress?.competitionComplete&&barrageProgress.champion===participants.franceLigue1Ligue2Barrage?.[0])relegated.push(participants.franceLigue1Ligue2Barrage[1]);
-  if(id===IDS.ligue2&&barrageProgress?.competitionComplete&&barrageProgress.champion===participants.franceLigue2Ligue3Barrage?.[0])relegated.push(participants.franceLigue2Ligue3Barrage[1]);
+  if(barrageProgress?.competitionComplete&&barrageProgress.champion===p.barrageParticipants?.[0])relegated.push(p.barrageParticipants[1]);
   const phases=[{id:"league",name:item.name+" — pontos corridos",state:"completed",matches:league.getFixtures()}];
   if(internalProgress)phases.push(...internalProgress.phases);
   if(barrageProgress)phases.push(...barrageProgress.phases);
@@ -51,7 +51,7 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
    promotionPlayoffCandidates:id===IDS.ligue2?ranking.slice(2,5):id===IDS.ligue3?ranking.slice(2,6):[],
    relegationPlayoffCandidate:id===IDS.ligue1||id===IDS.ligue2?ranking[15]??null:null,
    promotionPlayoffWinner:internalProgress?.champion??null,promotionPlayoffRunnerUp:internalProgress?.runnerUp??null,
-   promotionBarrageWinner:barrageProgress?.champion??null,promotionBarrageLoser:barrageProgress?.runnerUp??null,
+   promotionBarrageWinner:barrageProgress?.champion??null,promotionBarrageLoser:barrageProgress?.runnerUp??null,promotionBarrageParticipants:p.barrageParticipants??null,
    phases,awaitingPromotionBarrage:barrageRequired&&!p.barrage};
  }
  function recordMatchResult(matchId,input){
@@ -80,5 +80,5 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
  }
  const getFixtures=fixtures;
  const getAvailableMatches=()=>fixtures().map(match=>({...match,status:league.getResults().some(r=>r.matchId===match.id)||(internal?.getResults().some(r=>r.matchId===match.id))||(barrage?.getResults().some(r=>r.matchId===match.id))?"played":"scheduled"}));
- return Object.freeze({getFixtures,getAvailableMatches,recordMatchResult,getResults:()=>unique([...league.getResults(),...(internal?.getResults()??[]),...(barrage?.getResults()??[])]),getProgress:progress,getStandings:league.getStandings,getTopScorers:league.getTopScorers,getStatistics:()=>({totalMatches:fixtures().length,matchesPlayed:progress().matchesPlayed}),getGroups:()=>[{id:"geral",name:"Classificação geral",clubIds:teams.map(team=>team.id)}],getRules:()=>getCompetitionRules(id),getNationalPlaces,getCoverage:()=>item.participantCount+" clubes; 34 rodadas e playoffs automáticos de acesso/permanência."});
+ return Object.freeze({getFixtures,getAvailableMatches,recordMatchResult,getResults:()=>{const byId=new Map(league.getResults().map(result=>[result.matchId,result]));for(const result of internal?.getResults()??[])byId.set(result.matchId,result);for(const result of barrage?.getResults()??[])byId.set(result.matchId,result);return [...byId.values()];},getProgress:progress,getStandings:league.getStandings,getTopScorers:league.getTopScorers,getStatistics:()=>({totalMatches:fixtures().length,matchesPlayed:progress().matchesPlayed}),getGroups:()=>[{id:"geral",name:"Classificação geral",clubIds:teams.map(team=>team.id)}],getRules:()=>getCompetitionRules(id),getNationalPlaces,getCoverage:()=>item.participantCount+" clubes; 34 rodadas e playoffs automáticos de acesso/permanência."});
 }
