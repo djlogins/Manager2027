@@ -1,0 +1,56 @@
+// Participantes e confrontos oficiais da primeira fase da DFB-Pokal masculina 2026/27.
+// Os 28 clubes de copas regionais entram somente nesta competição; não ativam ligas inferiores.
+const cupOnly = (id,name) => Object.freeze({id,name,country:"Alemanha",countryId:"germany",competitionIds:Object.freeze(["germany-dfb-pokal-2026-27"]),tier:"amateur-cup"});
+export const germanDfbPokalOnlyClubs2026_27 = Object.freeze([
+  cupOnly("dfbpok-st-tonis","SC St. Tönis 1911/20"),
+  cupOnly("dfbpok-erzgebirge-aue","FC Erzgebirge Aue"),
+  cupOnly("dfbpok-lueneburger","Lüneburger SK Hansa"),
+  cupOnly("dfbpok-hemelingen","SV Hemelingen"),
+  cupOnly("dfbpok-1860-munich","TSV 1860 München"),
+  cupOnly("dfbpok-eintracht-trier","SV Eintracht Trier"),
+  cupOnly("dfbpok-jeddeloh","SSV Jeddeloh"),
+  cupOnly("dfbpok-westfalia-rhynern","SV Westfalia Rhynern"),
+  cupOnly("dfbpok-schott-mainz","TSV Schott Mainz"),
+  cupOnly("dfbpok-bahlinger","Bahlinger SC"),
+  cupOnly("dfbpok-krieschow","VfB 1921 Krieschow"),
+  cupOnly("dfbpok-carl-zeiss-jena","FC Carl Zeiss Jena"),
+  cupOnly("dfbpok-phoenix-luebeck","1. FC Phönix Lübeck"),
+  cupOnly("dfbpok-altglienicke","VSG Altglienicke Berlin"),
+  cupOnly("dfbpok-hallescher","Hallescher FC"),
+  cupOnly("dfbpok-hebc-hamburg","HEBC Hamburg")
+]);
+export const germanDfbPokalFirstRound2026_27 = Object.freeze([
+  ["de3-preussen-munster","de2-karlsruher-sc","2026-08-21"],
+  ["de3-waldhof-mannheim","de2-kaiserslautern","2026-08-21"],
+  ["dfbpok-st-tonis","eintracht-frankfurt","2026-08-21"],
+  ["de3-hansa-rostock","vfb-stuttgart","2026-08-21"],
+  ["de2-energie-cottbus","augsburg","2026-08-22"],
+  ["de3-wehen-wiesbaden","bayer-leverkusen","2026-08-22"],
+  ["dfbpok-erzgebirge-aue","hoffenheim","2026-08-22"],
+  ["de3-viktoria-koln","de2-nurnberg","2026-08-22"],
+  ["de3-saarbrucken","de2-hertha-bsc","2026-08-22"],
+  ["de3-msv-duisburg","elversberg","2026-08-22"],
+  ["dfbpok-lueneburger","werder-bremen","2026-08-22"],
+  ["dfbpok-hemelingen","de2-hannover-96","2026-08-22"],
+  ["de3-sonnenhof-grossaspach","de2-arminia-bielefeld","2026-08-22"],
+  ["dfbpok-1860-munich","de2-holstein-kiel","2026-08-22"],
+  ["dfbpok-eintracht-trier","rb-leipzig","2026-08-22"],
+  ["dfbpok-jeddeloh","de2-heidenheim","2026-08-23"],
+  ["de2-greuther-furth","de2-vfl-bochum","2026-08-23"],
+  ["dfbpok-westfalia-rhynern","de2-dynamo-dresden","2026-08-23"],
+  ["dfbpok-schott-mainz","borussia-monchengladbach","2026-08-23"],
+  ["de2-eintracht-braunschweig","union-berlin","2026-08-23"],
+  ["dfbpok-bahlinger","de2-magdeburg","2026-08-23"],
+  ["dfbpok-krieschow","mainz-05","2026-08-23"],
+  ["dfbpok-carl-zeiss-jena","de2-darmstadt-98","2026-08-23"],
+  ["de3-fortuna-dusseldorf","freiburg","2026-08-23"],
+  ["dfbpok-phoenix-luebeck","paderborn","2026-08-23"],
+  ["de3-rot-weiss-essen","de2-st-pauli","2026-08-23"],
+  ["dfbpok-altglienicke","de2-wolfsburg","2026-08-24"],
+  ["de3-sc-verl","hamburger-sv","2026-08-24"],
+  ["de3-wurzburger-kickers","fc-koln","2026-08-24"],
+  ["dfbpok-hallescher","schalke-04","2026-08-24"],
+  ["dfbpok-hebc-hamburg","borussia-dortmund","2026-09-01"],
+  ["de2-osnabruck","bayern-munich","2026-09-02"]
+].map(([home,away,date],index)=>Object.freeze({home,away,date,index})));
+export const germanDfbPokalParticipantIds2026_27 = Object.freeze([...new Set(germanDfbPokalFirstRound2026_27.flatMap(match=>[match.home,match.away]))]);

@@ -16,9 +16,14 @@ function emptyCompetitionState(season) {
 export function getPlayerDisciplineRecord(career, competitionId, playerId) {
   if (!career || !competitionId || !playerId) return null;
   const state = career.playerDiscipline?.[competitionId];
-  if (!state || Number(state.season) !== Number(career.season ?? 2027)) return null;
+  if (!state) return null;
   const record = state.players?.[playerId];
-  return record ? clone(record) : null;
+  const sameSeason = Number(state.season) === Number(career.season ?? 2027);
+  const carryOver = getCompetitionRules(competitionId)?.discipline?.redCardCarryOverToNextSeason === true &&
+    Number(state.season) < Number(career.season ?? 2027) &&
+    Number(record?.suspendedMatches ?? 0) > 0 &&
+    /Expulsão/.test(String(record?.suspensionReason ?? ""));
+  return record && (sameSeason || carryOver) ? clone(record) : null;
 }
 export function getPlayerDisciplineAvailability(career, playerId, competitionId = career?.competitionId) {
   const record = getPlayerDisciplineRecord(career, competitionId, playerId);
@@ -40,9 +45,14 @@ export function processMatchDiscipline(career, match, result, options = {}) {
   const rules = { ...(DEFAULT_RULES[competitionId] ?? {}), ...(getCompetitionRules(competitionId)?.discipline ?? {}), ...(options.rules ?? {}) };
   const root = { ...(career.playerDiscipline ?? {}) };
   const previous = root[competitionId];
+  const carriedPlayers = rules.redCardCarryOverToNextSeason && previous && Number(previous.season) < season
+    ? Object.fromEntries(Object.entries(previous.players ?? {}).filter(([, record]) =>
+        Number(record.suspendedMatches ?? 0) > 0 && /Expulsão/.test(String(record.suspensionReason ?? ""))
+      ).map(([playerId, record]) => [playerId, { ...record, yellowCards: 0 }]))
+    : {};
   const state = previous && Number(previous.season) === season
     ? { ...previous, players: { ...(previous.players ?? {}) }, processedMatchIds: [...(previous.processedMatchIds ?? [])] }
-    : emptyCompetitionState(season);
+    : { ...emptyCompetitionState(season), players: carriedPlayers };
   if (state.processedMatchIds.includes(match.id)) return { ...career };
   const participatingClubs = new Set([match.home, match.away]);
   for (const [playerId, oldRecord] of Object.entries(state.players)) {

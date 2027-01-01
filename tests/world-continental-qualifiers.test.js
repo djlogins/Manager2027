@@ -99,7 +99,7 @@ test("competições europeias liberadas aparecem na carreira", () => {
   const playable = {
     england:["england-premier-league-2026-27"],
     spain:["spain-copa-del-rey-2026-27","spain-laliga-2026-27","spain-primera-federacion-2026-27","spain-segunda-2026-27","spain-supercopa-2026-27"],
-    germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27"],
+    germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27","germany-dfb-pokal-2026-27"],
     italy:["italy-coppa-italia-2026-27","italy-serie-a-2026-27","italy-serie-b-2026-27","italy-serie-c-2026-27"]
   };
   for (const item of getContinentalPathwaysByConfederation("UEFA")) {
@@ -123,7 +123,7 @@ test("divisões europeias não implementadas aparecem planejadas e as divisões 
       const item = competitions.find(row => row.id === id);
       assert.ok(item, countryId + " deve conter " + id);
       assert.equal(item.status, countryId === "germany" ? "available" : "planned");
-      const playable = { germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27"], italy:["italy-serie-a-2026-27"], england:["england-premier-league-2026-27"], spain:["spain-laliga-2026-27"] };
+      const playable = { germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27","germany-dfb-pokal-2026-27"], italy:["italy-serie-a-2026-27"], england:["england-premier-league-2026-27"], spain:["spain-laliga-2026-27"] };
       assert.deepEqual(getPlayableCompetitionsForCountry(countryId).map(item => item.id), playable[countryId] ?? []);
     }
   }

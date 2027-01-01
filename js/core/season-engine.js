@@ -7,6 +7,7 @@ import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonE
 import { createSpanishSupercopaSeasonEngine } from "./spanish-supercopa-engine.js";
 import { createSpanishCopaDelReySeasonEngine } from "./spanish-copa-del-rey-engine.js";
 import { createGermanPromotionPlayoffEngine } from "./german-promotion-playoff-engine.js";
+import { createGermanDfbPokalSeasonEngine } from "./german-dfb-pokal-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -679,6 +680,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     return league;
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
+  if (competitionId === "germany-dfb-pokal-2026-27") return createGermanDfbPokalSeasonEngine({ seasonYear, savedResults, participants: participants?.germanyDfbPokal ?? null });
   if (competitionId === "germany-bundesliga-playoff-2026-27" || competitionId === "germany-2-bundesliga-playoff-2026-27") {
     const playoff = createGermanPromotionPlayoffEngine({
       competitionId, seasonYear,

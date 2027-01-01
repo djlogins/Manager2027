@@ -664,6 +664,15 @@ export const competitions = Object.freeze([
     officialSource:"DFL / Bundesliga — lista oficial de clubes 2026/27."
   },
   {
+    id:"germany-dfb-pokal-2026-27", name:"DFB-Pokal 2026/27", shortName:"DFB-Pokal",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFB",
+    tier:"Copa nacional", status:"available", participantCount:64, startDate:"2026-08-21", endDate:"2027-05-29",
+    format:{participants:"64 clubes: 18 da Bundesliga, 18 da 2. Bundesliga, os quatro primeiros elegíveis da 3. Liga e 24 vagas de copas regionais/associações, com ajustes para evitar clubes duplicados e equipes reservas.",knockout:"32 jogos na primeira fase, 16 na segunda, oitavas, quartas, semifinais e final; todas as fases em partida única. Empate após 90 minutos: prorrogação de 2x15 minutos e pênaltis se necessário.",draw:"Primeira e segunda fases com dois potes; a partir das oitavas, pote único. Em confronto entre clube profissional e amador, o clube amador recebe o jogo."},
+    rulesStatus:"official-2026-27-participants-and-first-round-draw-confirmed; later-round-draws-generated-by-career",
+    calendarPolicy:"Primeira fase com 32 confrontos e datas oficiais do DFB. Demais fases usam as janelas oficiais; sorteios posteriores são gerados de forma determinística dentro da carreira, respeitando os potes e o mando regulamentar.",
+    officialSource:"DFB — DFB-Pokal 2026/27: participantes, modo de disputa, sorteio e calendário oficial."
+  },
+  {
     id:"italy-serie-a-2026-27", name:"Serie A Enilive 2026/27", shortName:"Serie A",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega Serie A",
     tier:"Primeira divisão", status:"available", participantCount:20, startDate:"2026-08-23", endDate:"2027-05-30", relegationPlaces:3, gameCalendar:{roundIntervals:[...Array(18).fill(7),28,...Array(18).fill(7)],minRestDays:3},

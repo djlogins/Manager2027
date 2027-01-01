@@ -32,7 +32,7 @@ test("Argentina libera a Liga Profesional e países sem competição implementad
   const argentinaCompetitions = getCompetitionsForCountry("argentina");
   assert.ok(argentinaCompetitions.some(item => item.id === "copa-argentina-2027" && item.status === "available"));
   assert.equal(argentinaCompetitions.find(item => item.id === "copa-argentina-2027").careerSelectable, false);
-  assert.deepEqual(getPlayableCompetitionsForCountry("germany").map(item => item.id), ["germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-2026-27"]);
+  assert.deepEqual(getPlayableCompetitionsForCountry("germany").map(item => item.id), ["germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-2026-27", "germany-dfb-pokal-2026-27"]);
 });
 
 test("valida a sequência geográfica e clube participante", () => {
