@@ -28,7 +28,7 @@ export function createGermanPromotionPlayoffEngine({ competitionId, seasonYear =
   const secondDate = competitionId === "germany-bundesliga-playoff-2026-27" ? `${seasonYear}-05-25` : `${seasonYear}-05-26`;
   const fixtures = [
     { id: `${competitionId}-first-leg-${seasonYear}`, competitionId, seasonYear, phase:"playoff", round:1, home:challenger, away:incumbent, date:firstDate, status:"scheduled", requiresWinner:false },
-    { id: `${competitionId}-second-leg-${seasonYear}`, competitionId, seasonYear, phase:"playoff", round:2, home:incumbent, away:challenger, date:secondDate, status:"scheduled", requiresWinner:true, allowPenalties:true }
+    { id: `${competitionId}-second-leg-${seasonYear}`, competitionId, seasonYear, phase:"playoff", round:2, home:incumbent, away:challenger, date:secondDate, status:"scheduled", requiresWinner:true, allowExtraTime:true, allowExtraTimeOnAggregateTie:true, allowPenalties:true }
   ];
   const resultFor = match => matchEngine.getResults().find(item => item.matchId === match.id) ?? null;
   const progress = () => {
@@ -76,7 +76,7 @@ export function createGermanPromotionPlayoffEngine({ competitionId, seasonYear =
     getResults:()=>matchEngine.getResults(),getProgress:progress,
     getGroups:()=>[{id:"playoff",name:"Playoff",clubIds:participants}],
     getStandings:()=>[],getTopScorers:()=>[],getStatistics:()=>({totalMatches:2,matchesPlayed:progress().matchesPlayed}),
-    getRules:()=>({format:"Duas partidas, ida e volta; sem regra de gol fora. Empate no placar agregado após a volta: disputa por pênaltis.",participants}),
+    getRules:()=>({format:"Duas partidas, ida e volta; sem regra de gol fora. Empate no agregado após 90 minutos: prorrogação; persistindo, pênaltis.",participants}),
     getNationalPlaces:()=>({status:progress().competitionComplete?"completed":"awaiting-playoff",places:{promotionPlayoff:{clubs:progress().finalRanking??[],required:1,status:progress().competitionComplete?"decided":"pending"}}})
   });
 }
