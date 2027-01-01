@@ -11,7 +11,7 @@ const confederationByContinent = Object.freeze({
 export function getPlayableCompetitionsForCountry(countryId) {
   return getCompetitionsForCountry(countryId).filter(item =>
     item.status === "available" &&
-    item.careerSelectable !== false &&
+    getCompetitionById(item.id)?.careerSelectable !== false &&
     getCompetitionById(item.id) !== null &&
     getClubsForCompetition(item.id).length > 0
   );
