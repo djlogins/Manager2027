@@ -5,7 +5,7 @@ function makeMatch(id, round, phase, home, away, date, leg = 1) {
   return { id, round, phase, home, away, date, leg, status: "scheduled", homeGoals: null, awayGoals: null, dateSource: "official-window" };
 }
 function baseRow(team, points = 0) {
-  return { clubId: team.id, clubName: team.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points, awayGoals: 0, awayWins: 0 };
+  return { clubId: team.id, clubName: team.name, cupSeed: team.cupSeed ?? 999, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points, awayGoals: 0, awayWins: 0 };
 }
 function applyResult(rows, match, result) {
   const home = rows.get(match.home), away = rows.get(match.away);
@@ -41,11 +41,14 @@ function sortTable(rows, matches = [], results = new Map(), fallbackOrder = {}) 
       return mb.points-ma.points || mb.goalDifference-ma.goalDifference ||
         (fallbackOrder[a.clubId]??999)-(fallbackOrder[b.clubId]??999) ||
         b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor ||
-        b.awayGoals-a.awayGoals || b.wins-a.wins || a.clubName.localeCompare(b.clubName,"pt-BR");
+        b.awayGoals-a.awayGoals || b.wins-a.wins || b.awayWins-a.awayWins || a.clubName.localeCompare(b.clubName,"pt-BR");
     });
     output.push(...group); start=end;
   }
   return output;
+}
+function sortCupTable(rows) {
+  return [...rows].sort((a,b) => b.points-a.points || b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor || b.awayGoals-a.awayGoals || b.wins-a.wins || b.awayWins-a.awayWins || a.cupSeed-b.cupSeed);
 }
 function roundRobin(teams, id, seasonYear, phase, startRound, startDate, legs = 1) {
   const ids = teams.map(team => team.id);
@@ -198,7 +201,9 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
   function winnerSingle(match) {
     const result = results.get(match.id);
     if (!result) return null;
-    if (result.homeGoals !== result.awayGoals) return result.homeGoals > result.awayGoals ? match.home : match.away;
+    const homeGoals = result.homeGoals + (result.extraTimeHomeGoals ?? 0);
+    const awayGoals = result.awayGoals + (result.extraTimeAwayGoals ?? 0);
+    if (homeGoals !== awayGoals) return homeGoals > awayGoals ? match.home : match.away;
     if (!Number.isInteger(result.homePenalties) || !Number.isInteger(result.awayPenalties) || result.homePenalties === result.awayPenalties) return null;
     return result.homePenalties > result.awayPenalties ? match.home : match.away;
   }
@@ -206,7 +211,7 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
     const games = fixtures.filter(match => match.phase === phase && match.tieIndex === tieIndex).sort((a,b) => a.leg-b.leg);
     if (games.length !== 2 || games.some(match => !results.has(match.id))) return null;
     const first = games[0], second = games[1], r1 = results.get(first.id), r2 = results.get(second.id);
-    let homeGoals = r1.homeGoals + r2.awayGoals, awayGoals = r1.awayGoals + r2.homeGoals;
+    let homeGoals = r1.homeGoals + r2.awayGoals + (r2.extraTimeAwayGoals ?? 0), awayGoals = r1.awayGoals + r2.homeGoals + (r2.extraTimeHomeGoals ?? 0);
     if (homeGoals !== awayGoals) return homeGoals > awayGoals ? first.home : first.away;
     if (!Number.isInteger(r2.homePenalties) || !Number.isInteger(r2.awayPenalties) || r2.homePenalties === r2.awayPenalties) return null;
     return r2.homePenalties > r2.awayPenalties ? second.home : second.away;
@@ -295,7 +300,7 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
     if (!leaguePhaseTeams) return [];
     const rows = new Map(leaguePhaseTeams.map(team => [team.id, baseRow(team)]));
     for (const match of leagueFixtures) { const result = results.get(match.id); if (result) applyResult(rows, match, result); }
-    return sortTable([...rows.values()]);
+    return sortCupTable([...rows.values()]);
   }
   function ensureKnockouts() {
     ensureLeaguePhase();
@@ -337,19 +342,31 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
     if (!match) return {ok:false,reason:"match-not-found"};
     if (results.has(matchId)) return {ok:false,reason:"result-already-recorded"};
     if (!validScore(input?.homeGoals) || !validScore(input?.awayGoals)) return {ok:false,reason:"invalid-score"};
-    const singleMatchPhases = ["qualifying-1","qualifying-2","playoff","quarter-final","final"];
-    let needsPenalties = singleMatchPhases.includes(match.phase) && input.homeGoals === input.awayGoals;
+    for (const field of ["extraTimeHomeGoals","extraTimeAwayGoals","homePenalties","awayPenalties"]) {
+      if (input[field] !== undefined && !validScore(input[field])) return {ok:false,reason:"invalid-score"};
+    }
+    const hasExtraTime = validScore(input.extraTimeHomeGoals) && validScore(input.extraTimeAwayGoals);
+    let needsExtraTime = false, needsPenalties = false;
+    if (["qualifying-1","qualifying-2","playoff","quarter-final"].includes(match.phase) && input.homeGoals === input.awayGoals) needsPenalties = true;
+    if (match.phase === "final" && input.homeGoals === input.awayGoals) {
+      needsExtraTime = !hasExtraTime;
+      if (hasExtraTime) needsPenalties = input.homeGoals + input.extraTimeHomeGoals === input.awayGoals + input.extraTimeAwayGoals;
+    }
     if (match.phase === "semi-final" && match.leg === 2) {
       const first = fixtures.find(item => item.phase === "semi-final" && item.tieIndex === match.tieIndex && item.leg === 1);
       const firstResult = first ? results.get(first.id) : null;
       if (firstResult) {
         const aggregateHome = firstResult.homeGoals + input.awayGoals;
         const aggregateAway = firstResult.awayGoals + input.homeGoals;
-        needsPenalties = aggregateHome === aggregateAway;
+        if (aggregateHome === aggregateAway) {
+          needsExtraTime = !hasExtraTime;
+          if (hasExtraTime) needsPenalties = aggregateHome + input.extraTimeAwayGoals === aggregateAway + input.extraTimeHomeGoals;
+        }
       }
     }
+    if (needsExtraTime) return {ok:false,reason:"extra-time-required"};
     if (needsPenalties && (!Number.isInteger(input.homePenalties) || !Number.isInteger(input.awayPenalties) || input.homePenalties === input.awayPenalties)) return {ok:false,reason:"penalties-required"};
-    results.set(matchId,{matchId,homeGoals:input.homeGoals,awayGoals:input.awayGoals,...(Number.isInteger(input.homePenalties)?{homePenalties:input.homePenalties}:{}),...(Number.isInteger(input.awayPenalties)?{awayPenalties:input.awayPenalties}:{})});
+    results.set(matchId,{matchId,homeGoals:input.homeGoals,awayGoals:input.awayGoals,...(hasExtraTime?{extraTimeHomeGoals:input.extraTimeHomeGoals,extraTimeAwayGoals:input.extraTimeAwayGoals}:{}),...(Number.isInteger(input.homePenalties)?{homePenalties:input.homePenalties}:{}),...(Number.isInteger(input.awayPenalties)?{awayPenalties:input.awayPenalties}:{})});
     ensureKnockouts();
     return {ok:true,result:clone(results.get(matchId)),results:getResults()};
   }
@@ -365,7 +382,7 @@ export function createGreeceCupSeasonEngine({ seasonYear = 2027, teams = [], sav
     getFixtures, getAvailableMatches:getFixtures, recordMatchResult, getResults, getProgress,
     getStandings:leagueTable, getTopScorers:()=>[], getStatistics:()=>({totalMatches:fixturesAll().length,matchesPlayed:results.size}),
     getGroups:()=>leaguePots ? leaguePots.map((clubIds,index)=>({id:"pot-"+(index+1),name:"Pote "+(index+1),clubIds})) : null,
-    getRules:()=>({participants:28,qualifying:{firstRound:"14 clubes: 13 SL2 elegíveis + campeão da Copa dos Amadores; um jogo e 12 folgas",secondRound:"22 clubes em 11 jogos; 9 SL1 não europeus entram"},leaguePhase:{clubs:16,groups:4,matchesPerClub:4,homeMatches:2,awayMatches:2,totalMatches:32},playoff:{positions:[5,6,7,8,9,10,11,12],singleMatch:true,extraTime:false,penalties:true},quarterFinal:{singleMatch:true,extraTime:false,penalties:true},semiFinal:{legs:2,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}}),
+    getRules:()=>({participants:28,qualifying:{firstRound:"14 clubes: 13 SL2 elegíveis + campeão da Copa dos Amadores; um jogo e 12 folgas",secondRound:"22 clubes em 11 jogos; 9 SL1 não europeus entram"},leaguePhase:{clubs:16,groups:4,matchesPerClub:4,homeMatches:2,awayMatches:2,totalMatches:32,tiebreakers:["goalDifference","goalsFor","awayGoals","wins","awayWins","previousSeasonLeaguePosition"]},playerEligibility:{minimumGreekNationalTeamEligiblePlayers:2,birthDateFrom:"2004-01-01",mustRemainOnPitchIncludingExtraTime:true,requiresRosterValidation:true},substitutions:{maximum:5,windows:3,additionalInExtraTime:1},playoff:{positions:[5,6,7,8,9,10,11,12],singleMatch:true,extraTime:false,penalties:true},quarterFinal:{singleMatch:true,extraTime:false,penalties:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}}),
     getNationalPlaces:()=>({status:getProgress().competitionComplete?"provisional-awaiting-UEFA-admission":"awaiting-cup-completion",accessList:"UEFA 2027/28",europaLeaguePlayoffRound:getProgress().competitionComplete?[getProgress().champion]:[],qualification:"O campeão da Copa da Grécia entra nos play-offs da UEFA Europa League 2027/28, sujeito à redistribuição UEFA."}),
     getCoverage:()=>"28 participantes; 1º pré-eliminatório, 2º pré-eliminatório, League Phase de 16 clubes (4 jogos por equipe), playoffs, quartas, semifinais em ida e volta e final única."
   });
