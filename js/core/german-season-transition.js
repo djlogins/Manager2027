@@ -45,10 +45,10 @@ export function getGermanSeasonParticipants(state,seasonYear,{clubs=clubCatalog}
  const sIds=idsOf(prior.germany2Bundesliga??getClubsForCompetition(IDS.second));
  const tIds=idsOf(prior.germany3Liga??getClubsForCompetition(IDS.third));
  // Bundesliga: 17º e 18º descem; vencedor do playoff de acesso sobe.
- const nextB=unique([...bIds.filter(id=>!br.slice(-2).includes(id)&&id!==br[15]),...sr.slice(0,2),topWinner]);
+ const nextB=unique([...bIds.filter(id=>!br.slice(-2).includes(id)),...sr.slice(0,2),topWinner]);
  // 2. Bundesliga: 17º e 18º descem; vencedor do playoff inferior sobe;
  // 16º permanece apenas se vencer o playoff contra o 3º da 3. Liga.
- const nextS=unique([...sIds.filter(id=>!sr.slice(-2).includes(id)&&id!==sr[15]&&id!==sr[2]),...br.slice(-2),secondWinner,topPlayoff.runnerUp]);
+ const nextS=unique([...sIds.filter(id=>!sr.slice(0,2).includes(id)&&!sr.slice(-2).includes(id)&&id!==sr[2]),...br.slice(-2),secondWinner]);
  // A 3. Liga exige quatro campeões promovidos das Regionalligen. Sem essa base,
  // a transição completa não é liberada para evitar preencher vagas com clubes inventados.
  const regionalligaPromoted=state?.seasons?.[String(previous)]?.germanRegionalligaPromoted;
