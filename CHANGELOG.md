@@ -1,3 +1,10 @@
+## [0.171.0] — Etapa 91: correção da compactação LZW
+
+- Corrige a codificação LZW: o primeiro byte de cada sequência não deve ser inserido antecipadamente no dicionário.
+- Corrige a leitura de salvamentos compactados, preservando carreiras existentes, resultados e calendário global.
+- Inclui teste de regressão com caracteres UTF-8 e volume suficiente para testar reinicialização do dicionário.
+- Versão 0.171.0 e Service Worker v381.
+
 ## [0.170.0] — Etapa 91: compactação do armazenamento de carreiras
 
 - Adiciona compactação LZW transparente do registro local de carreiras para reduzir o espaço ocupado pelo calendário global e pelos resultados de competições.
