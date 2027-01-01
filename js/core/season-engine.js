@@ -697,6 +697,10 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     });
   }
   if (competitionId === "germany-2-bundesliga-2026-27" || competitionId === "germany-3-liga-2026-27") {
+    const dynamicKey = competitionId === "germany-2-bundesliga-2026-27" ? "germany2Bundesliga" : "germany3Liga";
+    if (seasonYear >= 2028 && !Array.isArray(participants?.[dynamicKey])) {
+      throw new Error("A temporada alemã seguinte depende da definição oficial dos promovidos e rebaixados; a 3. Liga também depende dos quatro promovidos das Regionalligen.");
+    }
     const teams = competitionId === "germany-2-bundesliga-2026-27"
       ? participants?.germany2Bundesliga ?? getClubsForCompetition(competitionId)
       : participants?.germany3Liga ?? getClubsForCompetition(competitionId);
