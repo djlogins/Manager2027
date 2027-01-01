@@ -5,8 +5,16 @@ import { getClubsForCompetition } from "../js/data/clubs.js";
 import { getCompetitionById } from "../js/data/competitions.js";
 import { getCompetitionRules } from "../js/data/competition-rules.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
+import { createFrenchPromotionPlayoffEngine } from "../js/core/french-promotion-playoff-engine.js";
+import { getFrenchSeasonParticipants } from "../js/core/french-season-transition.js";
 
-test("Etapa 84: França 2026/27 cadastra 18 clubes em cada uma das três divisões",()=>{
+const L1="france-ligue-1-2026-27",L2="france-ligue-2-2026-27",L3="france-ligue-3-2026-27",CUP="france-coupe-de-france-2026-27";
+function completedLeagueResults(id){
+ const fixtures=createSeasonEngine(id).getFixtures();
+ return fixtures.map(match=>({matchId:match.id,homeGoals:1,awayGoals:0}));
+}
+
+test("Etapa 84: França 2026/27 cadastra 18 clubes em cada divisão e 54 na copa",()=>{
  assert.equal(frenchLeagueClubs2026_27.length,54);
  assert.equal(new Set(frenchLeagueClubs2026_27.map(c=>c.id)).size,54);
  assert.equal(frenchLigue1Clubs2026_27.length,18);
@@ -17,29 +25,129 @@ test("Etapa 84: França 2026/27 cadastra 18 clubes em cada uma das três divisõ
   assert.equal(getCompetitionById(league.id)?.status,"available");
   assert.equal(createSeasonEngine(league.id).getFixtures().length,306,league.id);
  }
+ assert.equal(getClubsForCompetition(CUP).length,54);
 });
 
-test("Etapa 84: Ligue 3 não possui rebaixamento por regra do projeto",()=>{
- const rules=getCompetitionRules("france-ligue-3-2026-27");
+test("Etapa 84: os 54 clubes têm escudos SVG reais associados",()=>{
+ for(const club of frenchLeagueClubs2026_27){
+  const catalog=getClubsForCompetition(club.competitionIds[0]).find(item=>item.id===club.id);
+  assert.ok(catalog?.crestSource,club.id);
+  assert.match(catalog.crestSource,/raw\.githubusercontent\.com\/JoseArroyave\/football-logos\/main\/logos\/france\/.+\.svg$/,club.id);
+ }
+});
+
+test("Etapa 84: Ligue 3 mantém zero rebaixamentos para divisão inferior",()=>{
+ const rules=getCompetitionRules(L3);
  assert.equal(rules.relegation.directPlaces,0);
- assert.equal(rules.relegation.policy,"no-relegation-by-project-decision");
+ assert.equal(rules.relegation.policy,"no-relegation-to-lower-division-by-project-decision");
+ assert.deepEqual(rules.promotion.playoffPositions,[3,4,5,6]);
 });
 
-test("Etapa 84: Coupe de France adaptada recebe Ligue 3, depois Ligue 2 e Ligue 1",()=>{
- const cupId="france-coupe-de-france-2026-27";
- assert.equal(getClubsForCompetition(cupId).length,54);
- assert.equal(getCompetitionById(cupId)?.participantCount,54);
- const cup=createSeasonEngine(cupId);
- assert.equal(cup.getFixtures().length,9);
- assert.equal(cup.getProgress().participants.length,54);
- for(const match of cup.getFixtures()) assert.equal(cup.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
- let entry=cup.getProgress().phases.find(p=>p.id==="ligue2-entry");
- assert.ok(entry);
- assert.equal(entry.totalMatches,11);
- assert.equal(entry.byeClubIds.length,5);
- for(const match of cup.getFixtures().filter(m=>m.phase==="ligue2-entry")) assert.equal(cup.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
- entry=cup.getProgress().phases.find(p=>p.id==="round-of-32");
- assert.ok(entry);
- assert.equal(entry.totalMatches,2);
- assert.equal(entry.byeClubIds.length,30);
+test("Etapa 84: playoffs internos da Ligue 3 são 3º x 6º, 4º x 5º e final",()=>{
+ const engine=createFrenchPromotionPlayoffEngine({competitionId:L3,seasonYear:2027,kind:"ligue3-internal",participants:["3","4","5","6"]});
+ const semis=engine.getFixtures();
+ assert.equal(semis.length,2);
+ assert.deepEqual(semis.map(m=>[m.home,m.away]),[["3","6"],["4","5"]]);
+ assert.equal(engine.recordMatchResult(semis[0].id,{homeGoals:1,awayGoals:0}).ok,true);
+ assert.equal(engine.recordMatchResult(semis[1].id,{homeGoals:0,awayGoals:1}).ok,true);
+ const final=engine.getFixtures().find(m=>m.phase==="promotion-final");
+ assert.ok(final);
+ assert.equal(final.home,"3","o clube mais bem classificado deve receber a final");
+ assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:1}).reason,"draw-requires-penalties");
+ assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:1,homePenalties:5,awayPenalties:4}).ok,true);
+ assert.equal(engine.getProgress().competitionComplete,true);
+ assert.equal(engine.getProgress().champion,"3");
+});
+
+test("Etapa 84: playoffs da Ligue 2 seguem 4º x 5º e vencedor x 3º",()=>{
+ const engine=createFrenchPromotionPlayoffEngine({competitionId:L2,seasonYear:2027,kind:"ligue2-internal",participants:["3","4","5"]});
+ const first=engine.getFixtures()[0];
+ assert.deepEqual([first.home,first.away],["4","5"]);
+ assert.equal(engine.recordMatchResult(first.id,{homeGoals:1,awayGoals:1,homePenalties:4,awayPenalties:3}).ok,true);
+ const second=engine.getFixtures().find(m=>m.phase==="promotion-playoff-2");
+ assert.deepEqual([second.home,second.away],["3","4"]);
+ assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:1}).ok,true);
+ assert.equal(engine.getProgress().champion,"4");
+});
+
+test("Etapa 84: barragem interdivisional exige agregado, prorrogação e pênaltis quando necessário",()=>{
+ const engine=createFrenchPromotionPlayoffEngine({competitionId:L2,seasonYear:2027,kind:"ligue3-ligue2-barrage",participants:["L3","L2"]});
+ const [first,second]=engine.getFixtures();
+ assert.equal(first.date,"2027-06-01");
+ assert.deepEqual([first.home,first.away],["L3","L2"]);
+ assert.equal(second.date,"2027-06-06");
+ assert.equal(engine.recordMatchResult(first.id,{homeGoals:1,awayGoals:0}).ok,true);
+ assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0}).reason,"extra-time-required");
+ assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0,extraTimeHomeGoals:0,extraTimeAwayGoals:0}).reason,"penalties-required");
+ assert.equal(engine.recordMatchResult(second.id,{homeGoals:1,awayGoals:0,extraTimeHomeGoals:0,extraTimeAwayGoals:0,homePenalties:5,awayPenalties:4}).ok,true);
+ assert.equal(engine.getProgress().champion,"L2");
+});
+
+test("Etapa 84: engine da Ligue 3 libera os playoffs depois das 34 rodadas",()=>{
+ const results=completedLeagueResults(L3);
+ const engine=createSeasonEngine(L3,results);
+ assert.equal(engine.getProgress().competitionComplete,false);
+ const semis=engine.getFixtures().filter(m=>m.phase==="promotion-semi-final-1"||m.phase==="promotion-semi-final-2");
+ assert.equal(semis.length,2);
+ for(const match of semis)assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+ const final=engine.getFixtures().find(m=>m.phase==="promotion-final");
+ assert.ok(final);
+ assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:0}).ok,true);
+ assert.equal(engine.getProgress().competitionComplete,true);
+ assert.deepEqual(engine.getProgress().relegated,[]);
+ assert.ok(engine.getProgress().promotionPlayoffWinner);
+});
+
+test("Etapa 84: a Ligue 2 gera automaticamente a barragem contra o vencedor da Ligue 3",()=>{
+ const results=completedLeagueResults(L2);
+ const engine=createSeasonEngine(L2,results,{participants:{franceLigue3PromotionWinner:"fr-amiens"}});
+ const progress=engine.getProgress();
+ assert.equal(progress.awaitingPromotionBarrage,false);
+ const barrage=engine.getFixtures().filter(m=>m.phase==="promotion-barrage-first-leg"||m.phase==="promotion-barrage-second-leg");
+ assert.equal(barrage.length,2);
+ assert.equal(barrage[0].home,"fr-amiens");
+ assert.equal(barrage[0].away,progress.finalRanking[15]);
+ assert.equal(barrage[0].date,"2027-06-01");
+ assert.equal(barrage[1].date,"2027-06-06");
+ assert.equal(engine.recordMatchResult(barrage[0].id,{homeGoals:1,awayGoals:0}).ok,true);
+ assert.equal(engine.recordMatchResult(barrage[1].id,{homeGoals:0,awayGoals:0}).ok,true);
+ assert.equal(engine.getProgress().competitionComplete,true);
+ assert.ok(engine.getProgress().relegated.includes(progress.finalRanking[15]));
+});
+
+test("Etapa 84: a Ligue 1 distribui sete vagas europeias e redistribui a vaga da copa",()=>{
+ const results=completedLeagueResults(L1);
+ const rankingEngine=createSeasonEngine(L1,results);
+ const ranking=rankingEngine.getProgress().finalRanking;
+ const cupWinnerInTopSix=ranking[1];
+ const withTopSixWinner=createSeasonEngine(L1,results,{participants:{franceCupWinner:cupWinnerInTopSix}});
+ const places=withTopSixWinner.getNationalPlaces().places;
+ assert.deepEqual(places.championsLeagueLeaguePhase.clubs,ranking.slice(0,3));
+ assert.deepEqual(places.championsLeagueQualifying.clubs,ranking.slice(3,4));
+ assert.deepEqual(places.europaLeagueLeaguePhase.clubs,ranking.slice(4,6));
+ assert.deepEqual(places.conferenceLeagueQualifying.clubs,ranking.slice(6,7));
+ const outsideWinner="fr-amiens";
+ const withOutsideWinner=createSeasonEngine(L1,results,{participants:{franceCupWinner:outsideWinner}});
+ const outsidePlaces=withOutsideWinner.getNationalPlaces().places;
+ assert.deepEqual(outsidePlaces.europaLeagueLeaguePhase.clubs,[ranking[4],outsideWinner]);
+ assert.deepEqual(outsidePlaces.conferenceLeagueQualifying.clubs,[ranking[5]]);
+ assert.equal(getCompetitionRules(L1).europeanQualification.totalPlaces,7);
+});
+
+test("Etapa 84: transição francesa mantém 18 clubes por divisão e não rebaixa ninguém da Ligue 3",()=>{
+ const current=getFrenchSeasonParticipants(null,2027);
+ const a=current.franceLigue1.map(c=>c.id),b=current.franceLigue2.map(c=>c.id),c=current.franceLigue3.map(c=>c.id);
+ const l2Playoff=b[2],l3Playoff=c[2];
+ const state={seasonParticipants:{"2027":current},seasons:{"2027":{competitions:{
+  [L1]:{progressSnapshot:{competitionComplete:true,finalRanking:a,relegated:a.slice(-3),promotionBarrageWinner:l2Playoff}},
+  [L2]:{progressSnapshot:{competitionComplete:true,finalRanking:b,relegated:b.slice(-3),promotionPlayoffWinner:l2Playoff,promotionBarrageWinner:l3Playoff}},
+  [L3]:{progressSnapshot:{competitionComplete:true,finalRanking:c,promotionPlayoffWinner:l3Playoff,relegated:[]}}
+ }}}};
+ const next=getFrenchSeasonParticipants(state,2028);
+ assert.ok(next);
+ assert.equal(next.franceLigue1.length,18);
+ assert.equal(next.franceLigue2.length,18);
+ assert.equal(next.franceLigue3.length,18);
+ assert.equal(next.franceCoupeDeFrance.length,54);
+ assert.deepEqual(next.transition.ligue3Relegated,[]);
 });
