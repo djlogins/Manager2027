@@ -116,3 +116,17 @@ test("Etapa 88: semifinais têm a volta na casa do vencedor do 1º ou 2º quarto
   assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:1,extraTimeHomeGoals:1,extraTimeAwayGoals:0}).ok,true);
   assert.equal(engine.getProgress().champion,final.home);
 });
+
+test("Etapa 88: vaga extra da Europa League passa ao 5º se o campeão da Copa terminar no top 4", () => {
+  const engine=createGreeceLeagueSeasonEngine({teams:getClubsForCompetition("greece-super-league-2026-27")});
+  const regular=engine.getFixtures();
+  for(const match of regular) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+  const split=engine.getFixtures().filter(match=>match.phase!=="regular");
+  for(const match of split) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
+  const ranking=engine.getProgress().finalRanking;
+  const cupWinnerInTopFour=engine.getNationalPlaces(ranking[0]);
+  assert.equal(cupWinnerInTopFour.places.extraEuropaLeagueCandidate.status,"allocated");
+  assert.deepEqual(cupWinnerInTopFour.places.extraEuropaLeagueCandidate.clubs,[ranking[4]]);
+  const cupWinnerOutsideTopFour=engine.getNationalPlaces(ranking[4]);
+  assert.equal(cupWinnerOutsideTopFour.places.extraEuropaLeagueCandidate.status,"not-eligible");
+});
