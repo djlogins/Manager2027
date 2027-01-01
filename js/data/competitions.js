@@ -807,7 +807,7 @@ export const competitions = Object.freeze([
     calendarPolicy:"Edições futuras aguardam o encerramento da LaLiga e da Copa del Rey da temporada anterior da carreira.",
     officialSource:"RFEF — Bases de Competición de la Supercopa de España 2026/27."
   },
-  ,{
+  {
     id:"albania-superiore-2026-27",name:"Abissnet Superiore 2026/27",shortName:"Abissnet Superiore",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Albânia",countryId:"albania",federation:"FSHF",tier:"Primeira divisão",status:"available",participantCount:10,startDate:"2026-08-22",endDate:"2027-05-30",format:{regular:"10 clubes em três voltas, 27 rodadas.",finalPhase:"Os seis primeiros disputam play-off em ida e volta (10 rodadas); os quatro últimos disputam play-out em três voltas (9 rodadas). Os pontos da fase regular são reduzidos à metade antes da fase final.",relegation:"Não há rebaixamento no Manager2027; a liga mantém dez clubes."},rulesStatus:"official-2026-27-format; no-relegation-by-user-approved-game-policy; split-phase-engine-pending",calendarPolicy:"Início em 22/08/2026; fase final depende da implementação do motor de divisão de tabela.",officialSource:"FSHF — Abissnet Superiore 2026/27"
   },
   {
