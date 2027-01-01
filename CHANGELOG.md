@@ -1,3 +1,11 @@
+## [0.158.91] — Etapa 83: DFB-Pokal 2026/27
+
+- Inclui a DFB-Pokal masculina com os 64 participantes e os 32 confrontos oficiais da primeira fase.
+- Cadastra 16 clubes regionais somente para a copa, sem ativar divisões inferiores.
+- Implementa seis fases eliminatórias em jogo único, sorteios por potes conforme o regulamento, mando de campo para amadores contra profissionais, prorrogação e pênaltis.
+- Integra a competição à seleção de carreira, ao motor de temporadas e ao cache offline.
+- Atualiza a versão do aplicativo para 0.158.91 e o cache do Service Worker para v358.
+
 ## [0.158.90] — Escudos da 2. Bundesliga e 3. Liga
 
 - Vincula os escudos dos 38 clubes alemães cadastrados (18 da 2. Bundesliga e 20 da 3. Liga), usando fontes públicas quando não há arquivo local.
