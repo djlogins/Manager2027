@@ -3,7 +3,7 @@ const ID="netherlands-promotion-playoff-2026-27";
 const unique=v=>[...new Set((v??[]).filter(Boolean))];
 const agg=(a,b,home,away)=>{if(!a||!b)return null;const h=a.homeGoals+b.awayGoals+(b.extraTimeAwayGoals??0),v=a.awayGoals+b.homeGoals+(b.extraTimeHomeGoals??0);if(h!==v)return h>v?home:away;if(Number.isInteger(b.homePenalties)&&Number.isInteger(b.awayPenalties)&&b.homePenalties!==b.awayPenalties)return b.homePenalties>b.awayPenalties?away:home;return null;};
 export function createNetherlandsPromotionPlayoffEngine({seasonYear=2027,participants=[],savedResults=[]}={}){
- if(!Array.isArray(participants)||participants.length!==7||unique(participants).length!==7)throw new TypeError("A nacompetitie neerlandesa exige o 16º da Eredivisie e seis clubes elegíveis da Eerste Divisie.");
+ if(!Array.isArray(participants)||participants.length!==7||unique(participants).length!==7) return Object.freeze({getFixtures:()=>[],getAvailableMatches:()=>[],getResults:()=>[],getProgress:()=>({competitionId:ID,seasonYear,totalMatches:0,matchesPlayed:0,competitionComplete:false,status:"awaiting-league-results",phases:[]}),getGroups:()=>[],getStandings:()=>[],getTopScorers:()=>[],getStatistics:()=>({totalMatches:0,matchesPlayed:0}),getRules:()=>({status:"awaiting-league-results"}),getNationalPlaces:()=>({status:"not-applicable",places:{}}),recordMatchResult:()=>({ok:false,reason:"participants-not-ready"})});
  const [eredivisie16,...ed]=participants,engine=createMatchEngine(savedResults);
  const shift=d=>String(seasonYear+(Number(d.slice(0,4))-2027))+d.slice(4);
  const base=[["2027-05-19","2027-05-22"],["2027-05-26","2027-05-29"],["2027-06-02","2027-06-05"],["2027-06-09","2027-06-12"]];
