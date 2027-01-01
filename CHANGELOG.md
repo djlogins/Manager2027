@@ -1,3 +1,11 @@
+## [0.158.85] — Correção da validação de clubes da Coppa Italia
+
+### Corrigido
+- A validação da carreira agora confirma a participação consultando a lista efetiva de clubes da competição, em vez de depender apenas dos vínculos de liga gravados no cadastro individual.
+- Corrige a seleção dos 44 participantes da Coppa Italia, incluindo os quatro convidados da Serie C.
+- Amplia o teste para validar individualmente os 44 clubes participantes.
+- Atualiza versão do aplicativo e cache offline para v352.
+
 ## [0.158.84] — Etapa 81: correção da disponibilidade da Coppa Italia
 
 ### Corrigido
