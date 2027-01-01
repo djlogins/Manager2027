@@ -68,3 +68,20 @@ test("grava e recupera carreiras com armazenamento compactado", () => {
   assert.equal(saved.ok, true);
   assert.deepEqual(storage.get(career.id), { ...career, slot: 1 });
 });
+
+test("compactação preserva texto UTF-8 e reinicia o dicionário sem corromper dados", () => {
+  mockStorage();
+  const storage = createCareerStorage();
+  const career = {
+    id: "career-lzw-reset",
+    managerName: "Técnico — São Paulo",
+    payload: Array.from({ length: 9000 }, (_, index) => ({
+      id: index,
+      label: "Partida da temporada 2026/27 — competição internacional",
+      date: "2026-10-16",
+      status: "played"
+    }))
+  };
+  assert.equal(storage.save(career).ok, true);
+  assert.deepEqual(storage.get(career.id), { ...career, slot: 1 });
+});
