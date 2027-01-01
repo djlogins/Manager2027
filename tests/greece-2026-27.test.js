@@ -14,6 +14,7 @@ test("Etapa 88: Grécia cadastra 14 clubes da primeira divisão e 28 participant
   assert.ok(greeceSuperLeagueClubs2026_27.every(club=>club.crestSource));
   assert.ok(greeceCupOnlyClubs2026_27.some(club=>club.id==="gr-ao-trikala"));
   assert.ok(greeceCupOnlyClubs2026_27.every(club=>club.crestSource));
+  assert.deepEqual(greeceSuperLeagueClubs2026_27.filter(club=>club.uelLeaguePhase).map(club=>club.id).sort(),["gr-ofi","gr-olympiacos"]);
   assert.ok(greeceCupOnlyClubs2026_27.every(club=>club.competitionIds.length===1&&club.competitionIds[0]==="greece-cup-2026-27"));
 });
 
@@ -50,12 +51,17 @@ test("Etapa 88: Copa da Grécia cria 11 classificados e League Phase de 16 clube
   assert.equal(engine.getRules().participants,28);
   const first=engine.getFixtures().find(match=>match.phase==="qualifying-1");
   assert.ok(first);
+  assert.equal(first.home,"gr-ao-trikala");
+  assert.equal(first.away,"gr-ael");
   assert.equal(engine.recordMatchResult(first.id,{homeGoals:1,awayGoals:0}).ok,true);
   const second=engine.getFixtures().filter(match=>match.phase==="qualifying-2");
   assert.equal(second.length,11);
   for(const match of second) assert.equal(engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
   const fixtures=engine.getFixtures().filter(match=>match.phase==="league-phase");
   assert.equal(fixtures.length,32);
+  const uelMatch=fixtures.find(match=>[match.home,match.away].includes("gr-ofi")&&[match.home,match.away].includes("gr-olympiacos"));
+  assert.equal(uelMatch.date,"2026-09-16");
+  assert.equal(fixtures.filter(match=>match.round===5&&match.date==="2026-10-28").length,7);
   const clubs=new Set(fixtures.flatMap(match=>[match.home,match.away]));
   assert.equal(clubs.size,16);
   for(const clubId of clubs) {
@@ -71,5 +77,7 @@ test("Etapa 88: Copa da Grécia dá ao campeão a vaga-base no play-off da Europ
   assert.equal(rules.participants.total,28);
   assert.equal(rules.continentalQualification.competition,"UEFA Europa League 2027/28");
   assert.equal(rules.continentalQualification.round,"play-off-round");
+  assert.equal(rules.playerEligibility.minimumGreekNationalTeamEligiblePlayers,2);
+  assert.equal(rules.playerEligibility.birthDateFrom,"2004-01-01");
   assert.equal(getCompetitionById("greece-cup-2026-27").status,"available");
 });
