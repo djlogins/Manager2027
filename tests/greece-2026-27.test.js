@@ -85,6 +85,7 @@ test("Etapa 88: Copa da Grécia dá ao campeão a vaga-base no play-off da Europ
   assert.equal(rules.continentalQualification.round,"play-off-round");
   assert.equal(rules.playerEligibility.minimumGreekNationalTeamEligiblePlayers,2);
   assert.equal(rules.playerEligibility.birthDateFrom,"2004-01-01");
+  assert.equal(engine.getNationalPlaces().europaLeaguePlayoffRound,1);
   assert.equal(getCompetitionById("greece-cup-2026-27").status,"available");
 });
 
