@@ -1,3 +1,10 @@
+## [0.170.0] — Etapa 91: compactação do armazenamento de carreiras
+
+- Adiciona compactação LZW transparente do registro local de carreiras para reduzir o espaço ocupado pelo calendário global e pelos resultados de competições.
+- Mantém leitura automática de salvamentos antigos em JSON sem compactação.
+- Inclui teste de gravação e recuperação de carreira com calendário e resultados extensos.
+- Versão 0.170.0 e Service Worker v380.
+
 ## [0.169.0] — Etapa 91: tratamento de grupos nulos
 
 - Corrige a falha adicional encontrada no teste real: alguns motores retornam null em getGroups(), em vez de uma lista vazia.
