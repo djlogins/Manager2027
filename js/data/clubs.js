@@ -2,7 +2,7 @@ import { LIBERTADORES_2027, SULAMERICANA_2027 } from "./conmebol-2027.js";
 import { europeanLeagueClubs2026_27 } from "./european-leagues-2026-27.js";
 import { albaniaLeagueClubs2026_27, albaniaCupOnlyClubs2026_27 } from "./albania-2026-27.js";
 import { greeceSuperLeagueClubs2026_27, greeceCupOnlyClubs2026_27 } from "./greece-2026-27.js";
-import { belgiumJupilerProLeagueClubs2026_27 } from "./belgium-2026-27.js";
+import { belgiumJupilerProLeagueClubs2026_27, belgiumCrokyCupOnlyClubs2026_27 } from "./belgium-2026-27.js";
 import { frenchLeagueClubs2026_27 } from "./french-leagues-2026-27.js";
 import { portugalPrimeiraLigaClubs2026_27, portugalSegundaLigaClubs2026_27 } from "./portugal-leagues-2026-27.js";
 import { netherlandsEredivisieClubs2026_27, netherlandsEersteDivisieClubs2026_27 } from "./netherlands-leagues-2026-27.js";
@@ -673,7 +673,8 @@ export const clubs = Object.freeze([
   ...albaniaCupOnlyClubs2026_27,
   ...greeceSuperLeagueClubs2026_27,
   ...greeceCupOnlyClubs2026_27,
-  ...belgiumJupilerProLeagueClubs2026_27
+  ...belgiumJupilerProLeagueClubs2026_27,
+  ...belgiumCrokyCupOnlyClubs2026_27
 ].map(club => club.countryId === "spain" ? {
   ...club,
   crestSource: club.crestSource ?? spanishCrestSources[club.id],
