@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getClubsForCompetition, getClubById } from "../js/data/clubs.js";
-import { getPlayableCompetitionsForCountry } from "../js/data/competitions.js";
+import { getPlayableCompetitionsForCountry } from "../js/core/career-selection.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { createPortugalPromotionPlayoffEngine } from "../js/core/portugal-promotion-playoff-engine.js";
 import { getPortugalPlayoffParticipants, getPortugalSeasonParticipants } from "../js/core/portugal-season-transition.js";
