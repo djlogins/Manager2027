@@ -75,7 +75,7 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
    championsLeagueLeaguePhase:{clubs:ranking.slice(0,3),required:3,status:"qualified",source:"1º ao 3º da Ligue 1 — fase de liga da Champions League."},
    championsLeagueQualifying:{clubs:ranking.slice(3,4),required:1,status:"qualified",source:"4º da Ligue 1 — terceira pré-eliminatória e playoff da Champions; se eliminado, entra na fase de liga da Europa League."},
    europaLeagueLeaguePhase:{clubs:europa,required:2,status:"qualified",source:"Vencedor da Coupe de France e vagas redistribuídas pela classificação da Ligue 1."},
-   conferenceLeagueQualifying:{clubs:conference,required:1,status:"qualified",source:"Vaga da Conference League redistribuída conforme a posição do vencedor da Coupe de France."}
+   conferenceLeagueQualifying:{clubs:conference,required:1,status:"qualified",round:"play-off-round",source:"Playoff da Conference League; a posição 6 ou 7 é definida pela classificação do vencedor da Coupe de France."}
   },cupWinner,cupWinnerLeaguePosition:cupPosition||null,note:"Distribuição francesa de sete vagas europeias; a vaga da Coupe de France é redistribuída quando o campeão já se classifica pela Ligue 1."};
  }
  const getFixtures=fixtures;
