@@ -1,6 +1,7 @@
 ## [0.165.0] — Etapa 90: primeira otimização do calendário global
 
 - Adiciona cache em memória do calendário global por carreira, reutilizando a programação enquanto resultados, participantes, temporada e datas não mudam.
+- Usa revisão curta do estado para invalidar o cache sem serializar repetidamente o calendário completo; resultados manuais também atualizam a revisão do estado.
 - Invalida o cache automaticamente quando resultados, placares, participantes ou datas gravadas mudam.
 - Substitui buscas repetidas de resultado por partida por um índice de IDs, reduzindo o custo de montagem do calendário.
 - Evita reconstruir motores e classificações de competições sem partidas pendentes ou alterações em resultados e participantes; mantém o processamento quando uma fase é desbloqueada ou um resultado muda.
