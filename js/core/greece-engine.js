@@ -18,8 +18,34 @@ function applyResult(rows, match, result) {
   else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; away.awayWins++; }
   else { home.draws++; away.draws++; home.points++; away.points++; }
 }
-function sortTable(rows) {
-  return rows.sort((a, b) => b.points - a.points || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor || b.awayGoals - a.awayGoals || b.wins - a.wins || a.clubName.localeCompare(b.clubName, "pt-BR"));
+function sortTable(rows, matches = [], results = new Map(), fallbackOrder = {}) {
+  const sorted = [...rows].sort((a,b) => b.points-a.points);
+  const output = [];
+  for (let start=0; start<sorted.length;) {
+    let end=start+1;
+    while (end<sorted.length && sorted[start].points===sorted[end].points) end++;
+    const group=sorted.slice(start,end), ids=new Set(group.map(row=>row.clubId));
+    const mini=new Map(group.map(row=>[row.clubId,{points:0,goalDifference:0}]));
+    for (const match of matches) {
+      if (!ids.has(match.home) || !ids.has(match.away)) continue;
+      const result=results.get(match.id); if (!result) continue;
+      const home=mini.get(match.home),away=mini.get(match.away);
+      home.goalDifference+=result.homeGoals-result.awayGoals;
+      away.goalDifference+=result.awayGoals-result.homeGoals;
+      if(result.homeGoals>result.awayGoals)home.points+=3;
+      else if(result.homeGoals<result.awayGoals)away.points+=3;
+      else {home.points++;away.points++;}
+    }
+    group.sort((a,b)=>{
+      const ma=mini.get(a.clubId),mb=mini.get(b.clubId);
+      return mb.points-ma.points || mb.goalDifference-ma.goalDifference ||
+        (fallbackOrder[a.clubId]??999)-(fallbackOrder[b.clubId]??999) ||
+        b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor ||
+        b.awayGoals-a.awayGoals || b.wins-a.wins || a.clubName.localeCompare(b.clubName,"pt-BR");
+    });
+    output.push(...group); start=end;
+  }
+  return output;
 }
 function roundRobin(teams, id, seasonYear, phase, startRound, startDate, legs = 1) {
   const ids = teams.map(team => team.id);
@@ -58,7 +84,7 @@ export function createGreeceLeagueSeasonEngine({ seasonYear = 2027, teams = [], 
   function regularTable() {
     const rows = new Map(teams.map(team => [team.id, baseRow(team)]));
     for (const match of regular) { const result = results.get(match.id); if (result) applyResult(rows, match, result); }
-    return sortTable([...rows.values()]);
+    return sortTable([...rows.values()], regular, results);
   }
   function ensureSplit() {
     if (!regularComplete() || splitFixtures) return;
@@ -85,7 +111,12 @@ export function createGreeceLeagueSeasonEngine({ seasonYear = 2027, teams = [], 
     for (const match of splitFixtures.filter(item => item.phase === phase)) {
       const result = results.get(match.id); if (result) applyResult(rows, match, result);
     }
-    return sortTable([...rows.values()]);
+    const regularOrder = Object.fromEntries(regularTable().map((row,index)=>[row.clubId,index]));
+    const relevantMatches = [
+      ...regular.filter(match=>clubIds.includes(match.home)&&clubIds.includes(match.away)),
+      ...splitFixtures.filter(match=>match.phase===phase)
+    ];
+    return sortTable([...rows.values()], relevantMatches, results, regularOrder);
   }
   function getStandings() {
     if (!regularComplete()) return { regular: regularTable(), championship: [], europeanPlayoff: [], playout: [], splitStarted: false };
@@ -128,9 +159,9 @@ export function createGreeceLeagueSeasonEngine({ seasonYear = 2027, teams = [], 
     return {
       status: progress.competitionComplete ? "provisional-awaiting-domestic-cup-and-UEFA-rebalancing" : "awaiting-season-completion",
       accessList: "UEFA 2027/28",
-      associationRank: 10,
+      associationRank: 11,
       places: {
-        championsLeagueLeaguePhase: { clubs: place(1), required: 1, status: progress.competitionComplete ? "provisional" : "pending" },
+        championsLeaguePlayoff: { clubs: place(1), round: "play-off-round", status: progress.competitionComplete ? "provisional" : "pending" },
         championsLeagueQualifying: { clubs: place(2), round: "second-qualifying-round", status: progress.competitionComplete ? "provisional" : "pending" },
         europaLeague: { domesticCupWinner: null, leagueCandidate: place(3), round: "second-qualifying-round", status: "pending-domestic-cup-winner-and-UEFA-rebalancing" },
         conferenceLeague: { leagueCandidate: place(4), round: "second-qualifying-round", status: "pending-domestic-cup-and-UEFA-rebalancing" },
