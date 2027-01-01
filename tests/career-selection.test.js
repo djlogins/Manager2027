@@ -141,6 +141,6 @@ test("Itália libera Serie A, Serie B, Serie C e Coppa Italia com participantes"
   assert.equal(new Set(coppaClubs.map(club => club.id)).size, 44);
   assert.equal(isValidCareerSelection({
     continentId: "europe", countryId: "italy",
-    competitionId: "italy-coppa-italia-2026-27", clubId: "inter"
+    competitionId: "italy-coppa-italia-2026-27", clubId: coppaClubs[0].id
   }), true);
 });
