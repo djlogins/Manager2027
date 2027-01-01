@@ -13,7 +13,8 @@ function winner(first,second,participants){
 }
 export function createPortugalPromotionPlayoffEngine({competitionId="portugal-promotion-playoff-2026-27",seasonYear=2027,participants=[],savedResults=[]}={}){
  if(competitionId!=="portugal-promotion-playoff-2026-27"||!Array.isArray(participants)||participants.length!==2||unique(participants).length!==2)throw new TypeError("Play-off português exige dois clubes distintos.");
- const [challenger,incumbent]=participants,engine=createMatchEngine(savedResults);\n const shiftDate=value=>String(seasonYear+(Number(value.slice(0,4))-2027))+value.slice(4);
+ const [challenger,incumbent]=participants,engine=createMatchEngine(savedResults);
+ const shiftDate=value=>String(seasonYear+(Number(value.slice(0,4))-2027))+value.slice(4);
  const fixtures=[
   {id:competitionId+"-"+seasonYear+"-first-leg",competitionId,seasonYear,phase:"playoff",round:1,home:challenger,away:incumbent,date:shiftDate("2027-05-29"),status:"scheduled"},
   {id:competitionId+"-"+seasonYear+"-second-leg",competitionId,seasonYear,phase:"playoff",round:2,home:incumbent,away:challenger,date:shiftDate("2027-06-06"),status:"scheduled",allowExtraTime:true,allowExtraTimeOnAggregateTie:true,allowPenalties:true}
