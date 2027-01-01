@@ -1,7 +1,7 @@
 import { createMatchEngine } from "./match-engine.js";
 
 const validScore = value => Number.isInteger(value) && value >= 0;
-const makeMatch = (id, round, phase, home, away, date, leg = 1) => ({
+const makeMatch = (id, round, phase, home, away, date, leg = 1, seasonYear = 2027) => ({
   id, round, phase, home, away, date:date.replace(/^2026-/,`${seasonYear-1}-`), leg, status:"scheduled", competitionId:"belgium-croky-cup-2026-27", allowPenalties:true, ...(phase!=="preliminary"?{allowExtraTime:true}:{}), ...(phase==="semi-final"?{allowExtraTimeOnAggregateTie:true}:{})
 });
 
@@ -12,8 +12,8 @@ export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResu
   const sorted=[...teams];
   const firstRound=[];
   // A fase principal oficial tem 32 participantes: 18 clubes da elite e 14 classificados de divisões inferiores/amadoras. Os demais clubes só existem como participantes exclusivos da Copa.
-  for(let i=0;i<14;i++) firstRound.push(makeMatch(`${id}-${seasonYear}-round32-${i+1}`,1,"round-of-32",sorted[18+i].id,sorted[i].id,"2026-10-17"));
-  for(let i=0;i<2;i++) firstRound.push(makeMatch(`${id}-${seasonYear}-round32-${i+15}`,1,"round-of-32",sorted[14+i].id,sorted[16+i].id,"2026-10-17"));
+  for(let i=0;i<14;i++) firstRound.push(makeMatch(`${id}-${seasonYear}-round32-${i+1}`,1,"round-of-32",sorted[18+i].id,sorted[i].id,"2026-10-17",1,seasonYear));
+  for(let i=0;i<2;i++) firstRound.push(makeMatch(`${id}-${seasonYear}-round32-${i+15}`,1,"round-of-32",sorted[14+i].id,sorted[16+i].id,"2026-10-17",1,seasonYear));
   fixtures.push(...firstRound);
   let round16=[],quarter=[],semi=[],final=null;
   const matchEngine=createMatchEngine(savedResults);
@@ -39,28 +39,28 @@ export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResu
     if(!firstRound.every(m=>winner(m)))return;
     if(!round16.length) {
       const unique=firstRound.map(winner);
-      round16=Array.from({length:8},(_,i)=>makeMatch(`${id}-${seasonYear}-round16-${i+1}`,2,"round-of-16",unique[i*2],unique[i*2+1],"2026-12-05"));
+      round16=Array.from({length:8},(_,i)=>makeMatch(`${id}-${seasonYear}-round16-${i+1}`,2,"round-of-16",unique[i*2],unique[i*2+1],"2026-12-05",1,seasonYear));
       fixtures.push(...round16);
     }
     if(!round16.every(m=>winner(m)))return;
     if(!quarter.length) {
       const w=round16.map(winner);
-      quarter=Array.from({length:4},(_,i)=>makeMatch(`${id}-${seasonYear}-quarter-${i+1}`,3,"quarter-final",w[i*2],w[i*2+1],"2027-02-03"));
+      quarter=Array.from({length:4},(_,i)=>makeMatch(`${id}-${seasonYear}-quarter-${i+1}`,3,"quarter-final",w[i*2],w[i*2+1],"2027-02-03",1,seasonYear));
       fixtures.push(...quarter);
     }
     if(!quarter.every(m=>winner(m)))return;
     if(!semi.length) {
       const w=quarter.map(winner);
       semi=[[w[0],w[3]],[w[1],w[2]]].flatMap(([home,away],i)=>[
-        {...makeMatch(`${id}-${seasonYear}-semi-${i+1}-1`,4,"semi-final",away,home,"2027-03-03",1),tieIndex:i},
-        {...makeMatch(`${id}-${seasonYear}-semi-${i+1}-2`,4,"semi-final",home,away,"2027-04-21",2),tieIndex:i}
+        {...makeMatch(`${id}-${seasonYear}-semi-${i+1}-1`,4,"semi-final",away,home,"2027-03-03",1,seasonYear),tieIndex:i},
+        {...makeMatch(`${id}-${seasonYear}-semi-${i+1}-2`,4,"semi-final",home,away,"2027-04-21",2,seasonYear),tieIndex:i}
       ]);
       fixtures.push(...semi);
     }
     if(!semi.every(m=>resultById().has(m.id)))return;
     const winners=[aggregateWinner(0),aggregateWinner(1)];
     if(!winners.every(Boolean))return;
-    if(!final) {final=makeMatch(`${id}-${seasonYear}-final`,5,"final",winners[0],winners[1],"2027-05-29");fixtures.push(final);}
+    if(!final) {final=makeMatch(`${id}-${seasonYear}-final`,5,"final",winners[0],winners[1],"2027-05-30",1,seasonYear);fixtures.push(final);}
   }
   function getFixtures(){ensureKnockouts();return fixtures.map(m=>({...m,...(resultById().has(m.id)?{...resultById().get(m.id),status:"played"}:{})}));}
   function recordMatchResult(matchId,input) {
