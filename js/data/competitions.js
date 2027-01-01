@@ -694,6 +694,24 @@ export const competitions = Object.freeze([
     officialSource:"DFB — Teilnehmerfeld der 3. Liga 2026/27, comunicado de 11/06/2026."
   },
   {
+    id:"germany-bundesliga-playoff-2026-27", name:"Playoff de acesso à Bundesliga 2026/27", shortName:"Playoff Bundesliga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFL",
+    tier:"Playoff nacional", status:"available", participantCount:2, startDate:"2027-05-20", endDate:"2027-05-25",
+    format:{participants:"3º colocado da 2. Bundesliga contra o 16º colocado da Bundesliga.",knockout:"Duas partidas, ida e volta, sem regra de gol fora. Empate no agregado após a volta: prorrogação e pênaltis."},
+    rulesStatus:"official-two-leg-promotion-relegation-playoff-format-confirmed; participants-derived-from-career-final-rankings",
+    calendarPolicy:"Participantes definidos automaticamente após o encerramento das duas ligas; datas geradas no intervalo oficial de maio.",
+    officialSource:"DFL — regulamento de promoção e permanência da Bundesliga."
+  },
+  {
+    id:"germany-2-bundesliga-playoff-2026-27", name:"Playoff de acesso à 2. Bundesliga 2026/27", shortName:"Playoff 2. Bundesliga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFB / DFL",
+    tier:"Playoff nacional", status:"available", participantCount:2, startDate:"2027-05-21", endDate:"2027-05-26",
+    format:{participants:"3º colocado da 3. Liga contra o 16º colocado da 2. Bundesliga.",knockout:"Duas partidas, ida e volta, sem regra de gol fora. Empate no agregado após a volta: prorrogação e pênaltis."},
+    rulesStatus:"official-two-leg-promotion-relegation-playoff-format-confirmed; participants-derived-from-career-final-rankings",
+    calendarPolicy:"Participantes definidos automaticamente após o encerramento da 2. Bundesliga e da 3. Liga.",
+    officialSource:"DFB / DFL — regulamento de promoção e permanência entre 2. Bundesliga e 3. Liga."
+  },
+  {
     id:"italy-serie-b-2026-27", name:"Serie BKT 2026/27", shortName:"Serie B",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega B",
     tier:"Segunda divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30",
