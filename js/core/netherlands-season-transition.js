@@ -30,7 +30,7 @@ export function getNetherlandsSeasonParticipants(state,year){
  const firstIds=ids(prior.netherlandsEredivisie),secondIds=ids(prior.netherlandsEersteDivisie);
  const eligible=prior.netherlandsEersteDivisie.filter(c=>c.promotionEligible!==false&&!c.reserveTeam).map(c=>c.id);
  const direct=second.finalRanking.filter(id=>eligible.includes(id)).slice(0,2);
- const challenger=playoff.runnerUp===first.finalRanking[15]?playoff.champion:playoff.runnerUp;
+ const challenger=playoff.champion===first.finalRanking[15]?playoff.runnerUp:playoff.champion;
  const firstBottom=first.finalRanking.slice(-2),first16=first.finalRanking[15];
  const relegated=unique([...firstBottom,...(playoff.champion===challenger?[first16]:[])]);
  const promoted=unique([...direct,...(playoff.champion===challenger?[challenger]:[])]);
