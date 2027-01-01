@@ -1,3 +1,10 @@
+## [0.159.6] — Etapa 85: correção da Taça de Portugal
+
+- Corrige a identificação do vencedor das semifinais em ida e volta, considerando o agregado, a prorrogação e os pênaltis.
+- Libera Primeira Liga, Liga Portugal 2 e Taça de Portugal na seleção de carreira e atualiza os testes do catálogo geográfico.
+- Atualiza a contagem do catálogo de clubes para os 36 participantes portugueses.
+- Versão 0.159.6; Service Worker v365; testes e changelog sincronizados.
+
 ## [0.159.5] — Etapa 85: regulamento de desempate
 
 - Aplica a ordem oficial de desempate da Liga Portugal e sinaliza casos que exigem jogo/mini-torneio neutro se todos os critérios regulamentares forem insuficientes.
