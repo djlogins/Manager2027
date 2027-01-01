@@ -1,3 +1,10 @@
+## [0.158.86] — Alemanha: 2. Bundesliga e 3. Liga 2026/27
+
+- Inclui os 18 participantes oficiais da 2. Bundesliga e os 20 participantes oficiais da 3. Liga.
+- Disponibiliza as duas divisões na seleção de carreira e integra calendários gerados de 34 e 38 rodadas.
+- Registra os critérios oficiais de acesso e rebaixamento; playoffs e transição automática entre temporadas ficam pendentes de implementação específica.
+- Atualiza a versão do aplicativo, os testes e o cache offline para v353.
+
 ## [0.158.85] — Correção da validação de clubes da Coppa Italia
 
 ### Corrigido
