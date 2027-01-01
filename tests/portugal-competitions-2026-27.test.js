@@ -109,6 +109,7 @@ test("vagas europeias portuguesas 2027/28 são redistribuídas conforme o venced
  const completed=createSeasonEngine(FIRST,saved,{seasonYear:2027});
  const ranking=completed.getProgress().finalRanking;
  assert.equal(ranking.length,18);
+ assert.ok(completed.getStandings().every(row=>row.tiebreakerPending));
  const cupWinner=ranking[4];
  const withCup=createSeasonEngine(FIRST,saved,{seasonYear:2027,participants:{portugalCupWinner:cupWinner}});
  const places=withCup.getNationalPlaces();
