@@ -1,3 +1,13 @@
+## [0.162.0] — Etapa 88: Grécia 2026/27
+
+- Adiciona os 14 clubes da Stoiximan Super League, com escudos oficiais em SVG transparente.
+- Implementa 26 rodadas em turno e returno e as três fases finais oficiais: playoffs 1–4, playoffs 5–8 (pontos pela metade, arredondados para cima) e playout 9–14.
+- Mantém os 14 clubes sem rebaixamento por decisão do projeto.
+- Cadastra a Copa da Grécia com 28 participantes, incluindo 13 clubes elegíveis da Super League 2 e o AO Trikala como campeão amador; equipes B ficam excluídas.
+- Implementa os dois pré-eliminatórios, League Phase de 16 clubes, playoffs, quartas, semifinais em ida e volta e final.
+- Registra as vagas UEFA 2027/28 da associação grega (11ª no coeficiente-base): campeão na fase de play-off da Champions, vice na Q2 da Champions, campeão da Copa no play-off da Europa League, 3º na Q2 da Europa League e 4º na Q2 da Conference League.
+- Atualiza versão 0.162.0, testes e cache offline do Service Worker v372.
+
 ## [0.161.0] — Etapa 87: Países Baixos 2026/27
 
 - Cadastra os 18 clubes da Eredivisie e os 20 da Eerste Divisie, com escudos SVG públicos vinculados aos 38 participantes.

@@ -456,7 +456,7 @@ export const competitionRules = Object.freeze({
     phases:["preliminary","round32","round16","roundOf16","quarter","semi","final"],
     singleMatch:["preliminary","round32","round16","roundOf16","quarter","final"],
     semifinal:{legs:2,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},
-    final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
+    final:{singleMatch:true,venue:"OAKA",date:"2027-05-22",extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
     notes:["Empates nos jogos únicos até as quartas são decididos diretamente nos pênaltis.","Os mandos seguem as posições oficiais de entrada no tabellone; nas semifinais, a equipe com menor número de entrada decide em casa.","A Coppa Italia Serie C não faz parte do Manager2027."]
   },
   "italy-supercoppa-2026-27": {
@@ -465,8 +465,28 @@ export const competitionRules = Object.freeze({
     final:{type:"single-match",date:"2026-12-22",venue:"Stadio Giuseppe Meazza, Milano",neutralVenue:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
     notes:["Inter entra como campeão da Serie A 2025/26.","Lazio entra como finalista da Coppa Italia 2025/26, pois Inter venceu também a Coppa Italia.","O formato das edições seguintes não é presumido: a Lega Serie A decide anualmente entre os formatos autorizados."]
   },
-  "albania-superiore-2026-27":{source:"FSHF — Abissnet Superiore 2026/27; política de carreira aprovada pelo usuário",firstPhase:{type:"triple-round-robin",clubs:10,rounds:27,matches:135},split:{topSix:{type:"double-round-robin",rounds:10},bottomFour:{type:"triple-round-robin",rounds:9},pointsHalved:true},relegation:{places:0},continentalQualification:{championsLeagueQualifyingRound:1,conferenceLeagueQualifyingRound:1,leaguePlaces:[2,3],domesticCupWinner:true},tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor"]},
+  "albania-superiore-2026-27":{source:"FSHF — Abissnet Superiore 2026/27; política de carreira aprovada pelo usuário",firstPhase:{type:"triple-round-robin",clubs:10,rounds:27,matches:135},split:{topSix:{type:"double-round-robin",rounds:10},bottomFour:{type:"triple-round-robin",rounds:9},pointsHalved:true},relegation:{places:0},continentalQualification:{championsLeagueQualifyingRound:1,conferenceLeagueQualifyingRound:1,leaguePlaces:[2,3],domesticCupWinner:true},tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","regularSeasonPosition","goalDifference","goalsFor"]},
   "albania-cup-2026-27":{source:"FSHF — Kupa e Shqipërisë 2026/27; formato simplificado aprovado para o Manager2027",participants:{total:16,league:10,cupOnly:6},roundOf16:{legs:1},quarterFinals:{legs:2},semiFinals:{legs:2},final:{legs:1},continentalQualification:{conferenceLeagueQualifyingRound:1}}
+
+  ,
+  "greece-super-league-2026-27":{
+    source:"Super League Greece — regulamento da temporada 2026/27; regra personalizada de não rebaixamento",
+    firstPhase:{type:"double-round-robin",clubs:14,rounds:26,matches:182},
+    split:{championshipPlayoff:{clubs:4,rounds:6},europeanPlayoff:{clubs:4,rounds:6,pointsHalved:true,rounding:"up"},playout:{clubs:6,rounds:10}},
+    relegation:{places:0,policy:"no-relegation-by-user-decision"},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","awayGoals","wins"],
+    continentalQualification:{accessList:"UEFA 2027/28",associationRank:11,championsLeaguePlayoff:{leaguePosition:1,round:"play-off-round"},championsLeagueQualifying:{leaguePosition:2,round:"second-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},conditionalLeagueCandidate:{leaguePosition:5,competition:"UEFA Europa League",round:"play-off-round",condition:"domestic-cup-winner-finishes-in-positions-1-to-4"}}
+  },
+  "greece-cup-2026-27":{
+    source:"EPO — Προκήρυξη Κυπέλλου Ελλάδας 2026/27",
+    participants:{total:28,superLeague1European:5,superLeague1Other:9,superLeague2Eligible:13,amateurCupWinner:1,excludedReserveTeams:["Asteras Tripolis B","Olympiacos B","PAOK B"]},
+    qualifying:{firstRound:{clubs:14,matches:1,byes:12,extraTime:false,penalties:true},secondRound:{clubs:22,matches:11,dates:["2026-08-17","2026-08-18","2026-08-19","2026-08-24"],extraTime:false,penalties:true}},
+    leaguePhase:{clubs:16,pots:4,matchesPerClub:4,homeMatches:2,awayMatches:2,totalMatches:32,directQuarterFinalPlaces:4,playoffPositions:[5,6,7,8,9,10,11,12]},
+    knockout:{playoff:{singleMatch:true,extraTime:false,penalties:true},quarterFinal:{singleMatch:true,extraTime:false,penalties:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}},
+    playerEligibility:{minimumGreekNationalTeamEligiblePlayers:2,birthDateFrom:"2004-01-01",mustRemainOnPitchIncludingExtraTime:true,requiresRosterValidation:true,source:"EPO 2026/27 Cup regulation, Article 9"},
+    substitutions:{max:5,windows:3,additionalInExtraTime:1},
+    continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true}
+  }
 });
 
 export function getCompetitionRules(competitionId) {

@@ -104,7 +104,8 @@ test("competições europeias liberadas aparecem na carreira", () => {
     france:["france-coupe-de-france-2026-27","france-ligue-1-2026-27","france-ligue-2-2026-27","france-ligue-3-2026-27"],
     portugal:["portugal-liga-2-2026-27","portugal-liga-1-2026-27","portugal-taca-de-portugal-2026-27"],
     albania:["albania-superiore-2026-27","albania-cup-2026-27"],
-    netherlands:["netherlands-eerste-divisie-2026-27","netherlands-eredivisie-2026-27","netherlands-knvb-beker-2026-27"]
+    netherlands:["netherlands-eerste-divisie-2026-27","netherlands-eredivisie-2026-27","netherlands-knvb-beker-2026-27"],
+    greece:["greece-cup-2026-27","greece-super-league-2026-27"]
   };
   for (const item of getContinentalPathwaysByConfederation("UEFA")) {
     assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId).map(row => row.id), playable[item.associationId] ?? []);

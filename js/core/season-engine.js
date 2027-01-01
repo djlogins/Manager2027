@@ -14,6 +14,7 @@ import { createFrenchPromotionPlayoffEngine } from "./french-promotion-playoff-e
 import { createPortugalLeagueSeasonEngine } from "./portugal-leagues-engine.js";
 import { createAlbaniaLeagueSeasonEngine } from "./albania-engine.js";
 import { createAlbaniaCupSeasonEngine } from "./albania-cup-engine.js";
+import { createGreeceLeagueSeasonEngine, createGreeceCupSeasonEngine } from "./greece-engine.js";
 import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
 import { createPortugalTacaDePortugalSeasonEngine } from "./portugal-taca-de-portugal-engine.js";
 import { createNetherlandsLeagueSeasonEngine } from "./netherlands-leagues-engine.js";
@@ -121,6 +122,11 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
   if (competitionId === "albania-cup-2026-27") return createAlbaniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+  if (competitionId === "greece-cup-2026-27") return createGreeceCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+  if (competitionId === "greece-super-league-2026-27") {
+    const e=createGreeceLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+    return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage});
+  }
   if (competitionId === "albania-superiore-2026-27") { const e=createAlbaniaLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "libertadores-2027" || competitionId === "sul-americana-2027") {
     const conmebol = createConmebolSeasonEngine({
