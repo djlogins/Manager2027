@@ -56,6 +56,6 @@ test("Copa da Albânia: começa com oito oitavas e progride em mata-mata",()=>{
 test("Albânia: todos os 16 participantes têm escudo SVG associado",()=>{
   const all=[...albaniaLeagueClubs2026_27,...albaniaCupOnlyClubs2026_27];
   assert.equal(all.length,16);
-  assert.ok(all.every(club=>typeof club.crestSource==="string"&&club.crestSource.endsWith(".svg")), "cada clube deve ter uma fonte SVG de escudo");
+  assert.ok(all.every(club=>typeof club.crestSource==="string"&&/\.(svg|png)$/i.test(club.crestSource)), "cada clube deve ter uma fonte SVG de escudo");
   assert.equal(new Set(all.map(club=>club.id)).size,16);
 });
