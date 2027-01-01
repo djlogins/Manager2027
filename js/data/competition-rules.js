@@ -486,7 +486,10 @@ export const competitionRules = Object.freeze({
     playerEligibility:{minimumGreekNationalTeamEligiblePlayers:2,birthDateFrom:"2004-01-01",mustRemainOnPitchIncludingExtraTime:true,requiresRosterValidation:true,source:"EPO 2026/27 Cup regulation, Article 9"},
     substitutions:{max:5,windows:3,additionalInExtraTime:1},
     continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true}
-  }
+  },
+  "belgium-jupiler-pro-league-2026-27":{source:"Pro League — formato 2026/27; RBFA Livro B, art. B7.42; política personalizada sem rebaixamento",firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},relegation:{directPlaces:0,policy:"no-relegation-by-user-decision"},tiebreakers:["wins","goalDifference","goalsFor","awayGoals"],continentalQualification:{accessList:"UEFA 2027/28",associationRank:8,championsLeague:{champion:"league-phase",runnerUp:"third-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},totalPlaces:5},notes:["O regulamento federal B7.42 prioriza vitórias, saldo de gols e gols marcados; os critérios subsequentes incluem vitórias, saldo e gols como visitante e eventual jogo de desempate."]},
+  "belgium-croky-cup-2026-27":{source:"RBFA — Regulamento Federal Livro B, arts. B7.53–B7.59; Pro League — calendário Croky Cup 2026/27; adaptação de participantes do Manager2027",participants:{total:18,eliteClubs:18,lowerDivisionClubsIncluded:false},knockout:{preliminary:{matches:2,byes:14,singleMatch:true,extraTime:false,penalties:true},roundOf16:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},quarterFinal:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{legs:1,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}},continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true},adaptation:{amateurRoundsNotSimulated:true,lowerDivisionsNotIncluded:true}}
+
 });
 
 export function getCompetitionRules(competitionId) {
