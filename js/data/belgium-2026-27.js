@@ -1,0 +1,27 @@
+// Participantes da Jupiler Pro League 2026/27 e da adaptação da Croky Cup.
+// A elite tem 18 clubes; os escudos apontam para arquivos SVG individuais dos clubes.
+const belgianClubs = [
+  ["be-cercle-brugge","Cercle Brugge","https://crests.football-data.org/741.svg"],
+  ["be-club-brugge","Club Brugge","https://crests.football-data.org/569.svg"],
+  ["be-kaagent","KAA Gent","https://crests.football-data.org/393.svg"],
+  ["be-genk","KRC Genk","https://crests.football-data.org/398.svg"],
+  ["be-kortrijk","KV Kortrijk","https://crests.football-data.org/236.svg"],
+  ["be-mechelen","KV Mechelen","https://crests.football-data.org/233.svg"],
+  ["be-westerlo","KVC Westerlo","https://crests.football-data.org/237.svg"],
+  ["be-lommel","Lommel SK","https://upload.wikimedia.org/wikipedia/en/6/6d/Lommel_S.K._logo.svg"],
+  ["be-oh-leuven","OH Leuven","https://crests.football-data.org/240.svg"],
+  ["be-raal-la-louviere","RAAL La Louvière","https://upload.wikimedia.org/wikipedia/en/8/8c/RAAL_La_Louviere_logo.svg"],
+  ["be-antwerp","Royal Antwerp FC","https://crests.football-data.org/230.svg"],
+  ["be-union-sg","Royale Union Saint-Gilloise","https://crests.football-data.org/733.svg"],
+  ["be-anderlecht","RSC Anderlecht","https://crests.football-data.org/229.svg"],
+  ["be-beveren","SK Beveren","https://upload.wikimedia.org/wikipedia/en/5/5d/SK_Beveren_logo.svg"],
+  ["be-charleroi","Sporting Charleroi","https://crests.football-data.org/231.svg"],
+  ["be-standard-liege","Standard de Liège","https://crests.football-data.org/232.svg"],
+  ["be-stvv","STVV","https://crests.football-data.org/238.svg"],
+  ["be-zulte-waregem","SV Zulte Waregem","https://crests.football-data.org/239.svg"]
+].map(([id,name,crestSource])=>Object.freeze({
+  id,name,country:"Bélgica",countryId:"belgium",competitionIds:Object.freeze(["belgium-jupiler-pro-league-2026-27","belgium-croky-cup-2026-27"]),crestSource
+}));
+
+export const belgiumJupilerProLeagueClubs2026_27 = Object.freeze(belgianClubs);
+export const belgiumCrokyCupClubs2026_27 = Object.freeze([...belgianClubs]);
