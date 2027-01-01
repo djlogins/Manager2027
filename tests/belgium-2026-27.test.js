@@ -39,6 +39,9 @@ test("Etapa 89: classificação UEFA 2027/28 e campeão da Copa são registrados
  const places=createSeasonEngine("belgium-jupiler-pro-league-2026-27").getNationalPlaces();
  assert.equal(places.associationRank,8);
  assert.equal(places.places.championsLeagueQualifying.round,"third-qualifying-round");
+ assert.equal(places.places.europaLeagueLeaguePhase.cupWinnerRound,"play-off-round");
+ assert.equal(places.places.europaLeagueLeaguePhase.leagueCandidateRound,"second-qualifying-round");
+ assert.equal(places.places.conferenceLeagueLeaguePhase.round,"second-qualifying-round");
  assert.equal(getCompetitionById("belgium-croky-cup-2026-27").status,"available");
  assert.equal(belgiumCrokyCupClubs2026_27.length,33);
  assert.equal(getClubsForCompetition("belgium-croky-cup-2026-27").length,33);
