@@ -41,10 +41,10 @@ export const greeceCupOnlyClubs2026_27 = Object.freeze([
   cupOnly("niki-volou", "Niki Volou", "Niki_Volou.svg", 21),
   cupOnly("nestos-chrysoupoli", "Nestos Chrysoupoli", "Nestos_Chrysoupoli.svg", 22),
   cupOnly("anagennisi-karditsa", "Anagennisi Karditsa", "Anagennisi_Karditsa.svg", 23),
-  cupOnly("panthrakikos", "Panthrakikos", null, 24),
-  cupOnly("apollon-kalamaria", "Apollon Kalamaria", null, 25),
-  cupOnly("zakynthos", "Zakynthos", null, 26),
-  cupOnly("pas-pyrgos", "PAS Pyrgos", null, 27),
+  cupOnly("panthrakikos", "Panthrakikos", "https://webp.vp.cdn.pxr.nl/tag/clubs/21z0usjfz2afquuoxqqdr2gz0.png?width=1200", 24),
+  cupOnly("apollon-kalamaria", "Apollon Kalamaria", "https://images.seeklogo.com/logo-png/0/1/apollon-kalamaria-fc-logo-png_seeklogo-9756.png", 25),
+  cupOnly("zakynthos", "Zakynthos", "https://images.seeklogo.com/logo-png/27/1/aps-zakynthos-fc-logo-png_seeklogo-271455.png", 26),
+  cupOnly("pas-pyrgos", "PAS Pyrgos", "https://commons.wikimedia.org/wiki/Special:FilePath/PYRGOS_AFC_OFFICIAL_EMBLEM_2026.svg", 27),
   cupOnly("ao-trikala", "AO Trikala", "https://commons.wikimedia.org/wiki/Special:FilePath/AO_Trikala_(logo).svg", 28)
 ]);
 
