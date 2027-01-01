@@ -1,5 +1,4 @@
 import { createNationalLeagueEngine } from "./national-league-engine.js";
-import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { portugalPrimeiraLigaClubs2026_27, portugalSegundaLigaClubs2026_27 } from "../data/portugal-leagues-2026-27.js";
 const IDS=Object.freeze({first:"portugal-liga-1-2026-27",second:"portugal-liga-2-2026-27"});
@@ -12,30 +11,18 @@ export function createPortugalLeagueSeasonEngine({competition,competitionId,seas
  const id=competitionId??item.id;if(!Object.values(IDS).includes(id))throw new TypeError("Liga portuguesa inválida.");
  const clubs=teams??(id===IDS.first?(participants.portugalPrimeiraLiga??portugalPrimeiraLigaClubs2026_27):(participants.portugalSegundaLiga??portugalSegundaLigaClubs2026_27));
  const league=createNationalLeagueEngine({competitionId:id,seasonYear,teams:clubs,startDate:shiftYear(item.startDate,seasonYear-1),calendar:{roundIntervals:Array(33).fill(7),minRestDays:3,...(item.gameCalendar??{})},savedResults,relegationPlaces:id===IDS.first?2:0,tiebreakers:getCompetitionRules(id)?.tiebreakers??null});
- let playoff=null;
- const ensurePlayoff=()=>{
-  if(id!==IDS.first||playoff)return playoff;
-  const ranking=league.getProgress().finalRanking??[];
-  const challenger=participants.portugalPromotionPlayoff?.[0],incumbent=ranking[15];
-  if(challenger&&incumbent)playoff=createPortugalPromotionPlayoffEngine({seasonYear,participants:[challenger,incumbent],savedResults});
-  return playoff;
- };
- const getFixtures=()=>[...league.getFixtures(),...(ensurePlayoff()?.getFixtures()??[])];
- const getResults=()=>[...league.getResults(),...(ensurePlayoff()?.getResults()??[])];
+ const getFixtures=()=>league.getFixtures();
+ const getResults=()=>league.getResults();
  const getProgress=()=>{
   const base=league.getProgress(),ranking=base.finalRanking??[];
   if(id===IDS.second){
    const eligible=eligibleRanking(ranking,clubs),promoted=eligible.slice(0,2),candidate=eligible[2]??null;
    return {...base,promoted,relegated:[],promotionPlayoffCandidate:candidate,promotionPlaces:promoted.length,customRelegationPolicy:"none"};
   }
-  const p=ensurePlayoff(),pProgress=p?.getProgress()??null;
-  const complete=base.competitionComplete&&(!participants.portugalPromotionPlayoff||pProgress?.competitionComplete===true);
-  const relegated=unique([...(base.relegated??[]),...(pProgress?.champion===participants.portugalPromotionPlayoff?.[0]&&ranking[15]?[ranking[15]]:[])]);
-  return {...base,totalMatches:league.getFixtures().length+(p?.getFixtures().length??0),matchesPlayed:league.getResults().length+(p?.getProgress().matchesPlayed??0),competitionComplete:complete,relegated,promotionPlayoffWinner:pProgress?.champion??null,promotionPlayoffLoser:pProgress?.runnerUp??null,promotionPlayoffParticipants:participants.portugalPromotionPlayoff??null,awaitingPromotionPlayoff:base.competitionComplete&&!p};
+  return {...base,relegated:base.relegated??[],promotionPlayoffCandidate:ranking[15]??null,awaitingPromotionPlayoff:base.competitionComplete};
  };
  const recordMatchResult=(matchId,input)=>{
   if(league.getFixtures().some(match=>match.id===matchId))return league.recordMatchResult(matchId,input);
-  const p=ensurePlayoff();if(p?.getFixtures().some(match=>match.id===matchId))return p.recordMatchResult(matchId,input);
   return {ok:false,reason:"match-not-available"};
  };
  const getNationalPlaces=()=>{
