@@ -85,3 +85,25 @@ test("compactação preserva texto UTF-8 e reinicia o dicionário sem corromper 
   assert.equal(storage.save(career).ok, true);
   assert.deepEqual(storage.get(career.id), { ...career, slot: 1 });
 });
+
+
+test("não sobrescreve armazenamento ilegível", () => {
+  const data = mockStorage();
+  data.set("manager2027.careers", "manager2027.lzw1:conteudo-corrompido");
+  const storage = createCareerStorage();
+  assert.deepEqual(storage.list(), []);
+  assert.equal(storage.getStatus().corrupted, true);
+  assert.equal(storage.save({ id: "new-career" }).reason, "corrupted-store");
+  assert.equal(data.get("manager2027.careers"), "manager2027.lzw1:conteudo-corrompido");
+});
+
+test("mantém backup do último salvamento antes de gravar JSON sem compactação", () => {
+  const data = mockStorage();
+  const storage = createCareerStorage();
+  assert.equal(storage.save({ id: "career-backup", managerName: "Primeira" }).ok, true);
+  const firstRaw = data.get("manager2027.careers");
+  assert.ok(firstRaw.startsWith("{"));
+  assert.equal(storage.save({ id: "career-backup", managerName: "Segunda" }).ok, true);
+  assert.equal(data.get("manager2027.careers.backup"), firstRaw);
+  assert.equal(storage.get("career-backup").managerName, "Segunda");
+});
