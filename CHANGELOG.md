@@ -1,3 +1,11 @@
+## [0.173.0] — Etapa 91: recuperação automática de backup
+
+- Quando o arquivo principal de carreiras está ilegível, tenta validar e restaurar a última cópia de segurança local.
+- Restaura os bytes originais do backup sem reserializar os dados da carreira.
+- Informa na tela quando a recuperação automática foi realizada.
+- Inclui teste de regressão para recuperar carreira, calendário e resultados a partir do backup.
+- Versão 0.173.0 e Service Worker v383.
+
 ## [0.172.0] — Etapa 91: proteção dos salvamentos
 
 - Desativa a compactação em novas gravações; os salvamentos voltam a usar JSON puro.
