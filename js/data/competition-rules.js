@@ -456,7 +456,7 @@ export const competitionRules = Object.freeze({
     phases:["preliminary","round32","round16","roundOf16","quarter","semi","final"],
     singleMatch:["preliminary","round32","round16","roundOf16","quarter","final"],
     semifinal:{legs:2,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},
-    final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
+    final:{singleMatch:true,venue:"OAKA",date:"2027-05-22",extraTimeOnDraw:true,penaltiesAfterExtraTime:true},
     notes:["Empates nos jogos únicos até as quartas são decididos diretamente nos pênaltis.","Os mandos seguem as posições oficiais de entrada no tabellone; nas semifinais, a equipe com menor número de entrada decide em casa.","A Coppa Italia Serie C não faz parte do Manager2027."]
   },
   "italy-supercoppa-2026-27": {
@@ -480,7 +480,7 @@ export const competitionRules = Object.freeze({
   "greece-cup-2026-27":{
     source:"EPO — Προκήρυξη Κυπέλλου Ελλάδας 2026/27",
     participants:{total:28,superLeague1European:5,superLeague1Other:9,superLeague2Eligible:13,amateurCupWinner:1,excludedReserveTeams:["Asteras Tripolis B","Olympiacos B","PAOK B"]},
-    qualifying:{firstRound:{clubs:14,matches:1,byes:12,extraTime:false,penalties:true},secondRound:{clubs:22,matches:11,extraTime:false,penalties:true}},
+    qualifying:{firstRound:{clubs:14,matches:1,byes:12,extraTime:false,penalties:true},secondRound:{clubs:22,matches:11,dates:["2026-08-17","2026-08-18","2026-08-19","2026-08-24"],extraTime:false,penalties:true}},
     leaguePhase:{clubs:16,pots:4,matchesPerClub:4,homeMatches:2,awayMatches:2,totalMatches:32,directQuarterFinalPlaces:4,playoffPositions:[5,6,7,8,9,10,11,12]},
     knockout:{playoff:{singleMatch:true,extraTime:false,penalties:true},quarterFinal:{singleMatch:true,extraTime:false,penalties:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{singleMatch:true,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}},
     playerEligibility:{minimumGreekNationalTeamEligiblePlayers:2,birthDateFrom:"2004-01-01",mustRemainOnPitchIncludingExtraTime:true,requiresRosterValidation:true,source:"EPO 2026/27 Cup regulation, Article 9"},
