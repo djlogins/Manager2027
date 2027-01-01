@@ -58,3 +58,5 @@ test("transição automática preserva 18 clubes na Bundesliga e na 2. Bundeslig
  assert.equal(next.germany2Bundesliga.length,18);
  assert.equal(next.germany3Liga,undefined);
 });
+
+
