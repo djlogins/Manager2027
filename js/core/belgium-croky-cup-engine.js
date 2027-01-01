@@ -2,7 +2,7 @@ import { createMatchEngine } from "./match-engine.js";
 
 const validScore = value => Number.isInteger(value) && value >= 0;
 const makeMatch = (id, round, phase, home, away, date, leg = 1) => ({
-  id, round, phase, home, away, date, leg, status:"scheduled", competitionId:"belgium-croky-cup-2026-27"
+  id, round, phase, home, away, date, leg, status:"scheduled", competitionId:"belgium-croky-cup-2026-27", allowPenalties:true, ...(phase!=="preliminary"?{allowExtraTime:true}:{}), ...(phase==="semi-final"?{allowExtraTimeOnAggregateTie:true}:{})
 });
 
 export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResults=[]}={}) {
@@ -70,8 +70,9 @@ export function createBelgiumCupSeasonEngine({seasonYear=2027,teams=[],savedResu
     if(!validScore(input?.homeGoals)||!validScore(input?.awayGoals))return {ok:false,reason:"invalid-score"};
     const tie=match.phase==="semi-final"&&match.leg===2?fixtures.find(m=>m.phase==="semi-final"&&m.tieIndex===match.tieIndex&&m.leg===1):null;
     let needsExtra=false,needsPens=false;
-    if(["preliminary","round-of-16","quarter-final"].includes(match.phase)&&input.homeGoals===input.awayGoals)needsPens=true;
-    if(match.phase==="final"&&input.homeGoals===input.awayGoals){needsExtra=!validScore(input.extraTimeHomeGoals)||!validScore(input.extraTimeAwayGoals);if(!needsExtra&&input.homeGoals+input.extraTimeHomeGoals===input.awayGoals+input.extraTimeAwayGoals)needsPens=true;}
+    if(match.phase==="preliminary"&&input.homeGoals===input.awayGoals)needsPens=true;
+    if(["round-of-16","quarter-final","final"].includes(match.phase)&&input.homeGoals===input.awayGoals){needsExtra=!validScore(input.extraTimeHomeGoals)||!validScore(input.extraTimeAwayGoals);if(!needsExtra&&input.homeGoals+input.extraTimeHomeGoals===input.awayGoals+input.extraTimeAwayGoals)needsPens=true;}
+    
     if(tie&&resultById().has(tie.id)){
       const prior=resultById().get(tie.id),home=prior.homeGoals+input.awayGoals,away=prior.awayGoals+input.homeGoals;
       if(home===away){needsExtra=!validScore(input.extraTimeHomeGoals)||!validScore(input.extraTimeAwayGoals);if(!needsExtra&&home+input.extraTimeAwayGoals===away+input.extraTimeHomeGoals)needsPens=true;}
