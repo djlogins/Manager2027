@@ -72,21 +72,38 @@ function normalizeCareers(careers) {
 
 const BACKUP_KEY = "manager2027.careers.backup";
 
+function parseStoreRaw(raw) {
+  if (!raw) return null;
+  const decoded = raw.startsWith(COMPRESSED_PREFIX) ? decodeCompressed(raw) : raw;
+  const parsed = JSON.parse(decoded);
+  if (![1, STORAGE_VERSION].includes(parsed?.version) || !Array.isArray(parsed.careers)) return null;
+  return { version: STORAGE_VERSION, careers: normalizeCareers(parsed.careers) };
+}
+
 function readStore() {
   try {
     const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
-    if (!raw) return { version: STORAGE_VERSION, careers: [], corrupted: false };
-    const decoded = raw.startsWith(COMPRESSED_PREFIX) ? decodeCompressed(raw) : raw;
-    const parsed = JSON.parse(decoded);
-    if (![1, STORAGE_VERSION].includes(parsed?.version) || !Array.isArray(parsed.careers)) {
-      return { version: STORAGE_VERSION, careers: [], corrupted: true, reason: "invalid-store-format" };
+    if (!raw) return { version: STORAGE_VERSION, careers: [], corrupted: false, recoveredFromBackup: false };
+    try {
+      const parsed = parseStoreRaw(raw);
+      if (parsed) return { ...parsed, corrupted: false, recoveredFromBackup: false };
+    } catch { /* tenta a cópia de segurança antes de declarar perda */ }
+    const backup = globalThis.localStorage?.getItem(BACKUP_KEY);
+    if (backup) {
+      try {
+        const parsedBackup = parseStoreRaw(backup);
+        if (parsedBackup) {
+          // Restaura os bytes originais da última cópia válida sem reserializar a carreira.
+          globalThis.localStorage.setItem(STORAGE_KEY, backup);
+          return { ...parsedBackup, corrupted: false, recoveredFromBackup: true };
+        }
+      } catch { /* backup também ilegível */ }
     }
-    return { version: STORAGE_VERSION, careers: normalizeCareers(parsed.careers), corrupted: false };
+    return { version: STORAGE_VERSION, careers: [], corrupted: true, recoveredFromBackup: false, reason: "unreadable-store" };
   } catch (error) {
-    return { version: STORAGE_VERSION, careers: [], corrupted: true, reason: "unreadable-store", error };
+    return { version: STORAGE_VERSION, careers: [], corrupted: true, recoveredFromBackup: false, reason: "unreadable-store", error };
   }
 }
-
 function writeStore(store) {
   try {
     if (!globalThis.localStorage) return false;
@@ -102,7 +119,7 @@ function writeStore(store) {
 export function createCareerStorage() {
   return Object.freeze({
     list() { return readStore().careers; },
-    getStatus() { const store = readStore(); return { corrupted: Boolean(store.corrupted), reason: store.reason ?? null }; },
+    getStatus() { const store = readStore(); return { corrupted: Boolean(store.corrupted), recoveredFromBackup: Boolean(store.recoveredFromBackup), reason: store.reason ?? null }; },
     get(careerId) { return readStore().careers.find(career => career.id === careerId) ?? null; },
     save(career) {
       if (!career || typeof career.id !== "string" || !career.id) return { ok: false, reason: "invalid-career" };
