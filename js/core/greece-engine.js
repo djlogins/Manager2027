@@ -167,14 +167,14 @@ export function createGreeceLeagueSeasonEngine({ seasonYear = 2027, teams = [], 
         conferenceLeague: { leagueCandidate: place(4), round: "second-qualifying-round", status: "pending-domestic-cup-and-UEFA-rebalancing" },
         extraConferenceCandidate: { leagueCandidate: standings.europeanPlayoff?.[0]?.clubId ? [standings.europeanPlayoff[0].clubId] : [], status: "conditional-on-cup-winner-overlap" }
       },
-      note: "Distribuição-base 2027/28: campeão na fase de liga da Champions; vice na 2ª pré-eliminatória da Champions; campeão da Copa nos play-offs da Europa League; 3º na 2ª pré-eliminatória da Europa League; 4º na 2ª pré-eliminatória da Conference League. A redistribuição depende do campeão da Copa e dos ajustes oficiais da UEFA."
+      note: "Distribuição-base 2027/28: campeão nos play-offs da Champions; vice na 2ª pré-eliminatória da Champions; campeão da Copa nos play-offs da Europa League; 3º na 2ª pré-eliminatória da Europa League; 4º na 2ª pré-eliminatória da Conference League. A redistribuição depende do campeão da Copa e dos ajustes oficiais da UEFA."
     };
   }
   return Object.freeze({
     getFixtures, getAvailableMatches: getFixtures, recordMatchResult, getResults, getProgress, getStandings,
     getTopScorers: () => [], getStatistics: () => ({ totalMatches: fixturesAll().length, matchesPlayed: results.size }),
     getGroups: () => splitSeed ? [{ id: "championship", name: "Play-offs do título", clubIds: splitSeed.top }, { id: "europe", name: "Play-offs europeus", clubIds: splitSeed.europe }, { id: "playout", name: "Play-out", clubIds: splitSeed.bottom }] : null,
-    getRules: () => ({ firstPhase: { clubs: 14, rounds: 26, matches: 182 }, split: { championshipPlayoff: 4, europeanPlayoff: 4, playout: 6 }, relegationPlaces: 0, pointsHalvedForPositions5to8: true }),
+    getRules: () => ({ tiebreakers: ["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor"], firstPhase: { clubs: 14, rounds: 26, matches: 182 }, split: { championshipPlayoff: 4, europeanPlayoff: 4, playout: 6 }, relegationPlaces: 0, pointsHalvedForPositions5to8: true }),
     getNationalPlaces,
     getCoverage: () => "14 clubes; 26 rodadas regulares; depois, play-offs 1–4 (6 jogos por clube), 5–8 (6 jogos por clube, pontos reduzidos à metade e arredondados para cima) e play-out 9–14 (10 jogos por clube). Sem rebaixamento no Manager2027."
   });
