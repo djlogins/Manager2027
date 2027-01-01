@@ -475,7 +475,7 @@ export const competitionRules = Object.freeze({
     split:{championshipPlayoff:{clubs:4,rounds:6},europeanPlayoff:{clubs:4,rounds:6,pointsHalved:true,rounding:"up"},playout:{clubs:6,rounds:10}},
     relegation:{places:0,policy:"no-relegation-by-user-decision"},
     tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","awayGoals","wins"],
-    continentalQualification:{accessList:"UEFA 2027/28",associationRank:10,championsLeagueLeaguePhase:1,championsLeagueQualifying:{leaguePosition:2,round:"second-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},conditionalLeagueCandidate:5}
+    continentalQualification:{accessList:"UEFA 2027/28",associationRank:11,championsLeaguePlayoff:{leaguePosition:1,round:"play-off-round"},championsLeagueQualifying:{leaguePosition:2,round:"second-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},conditionalLeagueCandidate:5}
   },
   "greece-cup-2026-27":{
     source:"EPO — Προκήρυξη Κυπέλλου Ελλάδας 2026/27",
