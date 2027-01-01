@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { getClubsForCompetition, getClubById } from "../js/data/clubs.js";
 import { getPlayableCompetitionsForCountry } from "../js/core/career-selection.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
@@ -134,4 +135,11 @@ test("a temporada seguinte usa os clubes promovidos/rebaixados e mantém a Taça
  assert.equal(cup.getFixtures().length,7);
  assert.equal(league.getFixtures()[0].date,"2027-08-09");
  assert.throws(()=>createSeasonEngine(FIRST,[],{seasonYear:2028}),/Participantes portugueses/);
+});
+
+test("escudos portugueses reais estão incluídos no cache offline",async()=>{
+ const worker=await readFile(new URL("../service-worker.js",import.meta.url),"utf8");
+ const cached=worker.match(/https:\/\/raw\.githubusercontent\.com\/JoseArroyave\/football-logos\/main\/logos\/portugal\/[^"]+/g)??[];
+ assert.equal(cached.length,33);
+ assert.ok(worker.includes('requestUrl.pathname.startsWith("/JoseArroyave/football-logos/main/logos/portugal/")'));
 });
