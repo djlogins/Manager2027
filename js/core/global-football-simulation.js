@@ -534,7 +534,12 @@ export function simulateGlobalFootball(career, {
       ]));
       const seasonResults = allResults.filter(result => Number(result.seasonYear) === seasonYear);
       const progress = engine.getProgress();
-      const standings = engine.getGroups().map(group => ({ groupId: group.id, name: group.name, rows: engine.getStandings(group.id) }));
+      // Alguns motores de competições eliminatórias ou legadas não expõem grupos/classificação.
+      // O avanço global não pode falhar por uma API opcional ausente.
+      const groups = typeof engine.getGroups === "function" ? engine.getGroups() : [];
+      const standings = typeof engine.getStandings === "function"
+        ? groups.map(group => ({ groupId: group.id, name: group.name, rows: engine.getStandings(group.id) }))
+        : [];
       previousState.seasons[String(seasonYear)] ??= { seasonYear, competitions: {} };
       const promoted = Array.isArray(progress.promoted) ? progress.promoted :
         competitionId === "brasileirao-serie-b-2027" && progress.competitionComplete
