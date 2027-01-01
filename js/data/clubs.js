@@ -664,7 +664,8 @@ export const clubs = Object.freeze([
   competitionIds: [...new Set([...(club.competitionIds ?? []), "spain-copa-del-rey-2026-27", "spain-supercopa-2026-27"])]
 } : club.countryId === "germany" ? {
   ...club,
-  crestSource: club.crestSource ?? germanCrestSources[club.id]
+  crestSource: club.crestSource ?? germanCrestSources[club.id],
+  ...(germanDfbPokalParticipantIds2026_27.includes(club.id) ? { competitionIds: [...new Set([...(club.competitionIds ?? []), "germany-dfb-pokal-2026-27"])] } : {})
 } : club));
 
 export function getClubsForCompetition(competitionId) {
