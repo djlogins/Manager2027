@@ -35,7 +35,7 @@ export const germanCrestSources = Object.freeze({
   "de3-jahn-regensburg": "https://commons.wikimedia.org/wiki/Special:FilePath/SSV%20Jahn%20Regensburg.svg",
   "de3-hansa-rostock": "https://commons.wikimedia.org/wiki/Special:FilePath/F.C.%20Hansa%20Rostock%20Logo.svg",
   "de3-saarbrucken": "https://commons.wikimedia.org/wiki/Special:FilePath/1%20FC%20Saarbrucken%20crest.svg",
-  "de3-stuttgart-ii": "https://commons.wikimedia.org/wiki/Special:FilePath/VfB%20Stuttgart%20logo.svg",
+  "de3-stuttgart-ii": "https://commons.wikimedia.org/wiki/Special:FilePath/VfB%20Stuttgart%201893%20Logo.svg",
   "de3-sc-verl": "https://commons.wikimedia.org/wiki/Special:FilePath/SC%20Verl%20Logo.svg",
   "de3-wehen-wiesbaden": "https://commons.wikimedia.org/wiki/Special:FilePath/SV%20Wehen%20Wiesbaden%20Logo.svg",
   "de3-wurzburger-kickers": "https://commons.wikimedia.org/wiki/Special:FilePath/W%C3%BCrzburger%20Kickers%20Logo.svg"
