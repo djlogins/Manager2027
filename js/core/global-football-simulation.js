@@ -411,7 +411,7 @@ export function simulateGlobalFootball(career, {
       const hasSupercopaParticipants = Array.isArray(participants?.supercopa) || Array.isArray(participants?.italySupercoppa);
       const hasPortugalParticipants = Array.isArray(participants?.portugalPrimeiraLiga) && Array.isArray(participants?.portugalSegundaLiga);
       const existingSnapshot = previousState.seasons[String(seasonYear)]?.competitions?.[competitionId];
-      const seasonResultFingerprint = JSON.stringify(resultsForSeason(storedResults, seasonYear).map(result => [
+      let seasonResultFingerprint = JSON.stringify(resultsForSeason(storedResults, seasonYear).map(result => [
         result.matchId, result.homeGoals, result.awayGoals, result.homePenalties, result.awayPenalties
       ]));
       const participantsFingerprint = JSON.stringify(competitionParticipants);
@@ -495,6 +495,9 @@ export function simulateGlobalFootball(career, {
         })
       }));
       storedResults = allResults;
+      seasonResultFingerprint = JSON.stringify(resultsForSeason(storedResults, seasonYear).map(result => [
+        result.matchId, result.homeGoals, result.awayGoals, result.homePenalties, result.awayPenalties
+      ]));
       const seasonResults = allResults.filter(result => Number(result.seasonYear) === seasonYear);
       const progress = engine.getProgress();
       const standings = engine.getGroups().map(group => ({ groupId: group.id, name: group.name, rows: engine.getStandings(group.id) }));
