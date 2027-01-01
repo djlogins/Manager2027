@@ -170,6 +170,37 @@ test("clube do treinador passa a ser simulado pela IA depois da demissão", () =
 });
 
 
+
+test("simula partidas de temporada dividida ainda em 2026 para manter as fases da copa", () => {
+  const competitionId = "belgium-croky-cup-2026-27";
+  const firstMatch = createSeasonEngine(competitionId, [], { seasonYear: 2027 }).getAvailableMatches()[0];
+  assert.equal(firstMatch.date, "2026-09-26");
+  const career = {
+    id: "career-belgium-split-season",
+    clubId: "be-club-brugge",
+    competitionId: "belgium-jupiler-pro-league-2026-27",
+    currentDate: "2026-09-26",
+    matchResults: []
+  };
+  const result = simulateGlobalFootball(career, {
+    fromDate: "2026-09-26",
+    toDate: "2026-09-26",
+    competitionIds: [competitionId],
+    getPlayers: neutralSquads,
+    getTeamStrength: neutralStrength
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.summary.simulatedMatches, 1);
+  assert.equal(result.summary.results[0].matchId, firstMatch.id);
+  assert.equal(result.summary.results[0].date, "2026-09-26");
+  assert.equal(
+    result.career.globalFootballState.competitions[competitionId].results
+      .find(item => item.matchId === firstMatch.id)?.source,
+    "global-ai"
+  );
+});
+
+
 test("atravessa a virada do ano, simula a temporada seguinte e arquiva a classificação", () => {
   const first2028 = createSeasonEngine("paulista-a1-2027", [], { seasonYear: 2028 }).getAvailableMatches()[0];
   const career = { id: "career-global-rollover", clubId: "vasco", competitionId: "carioca-2027", currentDate: "2027-12-31", managerJourney: { dismissed: true }, matchResults: [] };
