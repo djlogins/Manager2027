@@ -95,7 +95,7 @@ function getScheduleFingerprint(career, catalog, futureSeasonYears, minRestDays)
     fixtureSchedule: state.fixtureSchedule ?? {}
   });
   return [career.id, career.currentDate, career.competitionId, career.updatedAt ?? "",
-    state.updatedAt ?? fallbackVersion, state.lastProcessedDate ?? "",
+    state.updatedAt ?? fallbackVersion, state.scheduleRevision ?? 0, state.lastProcessedDate ?? "",
     career.matchResults?.length ?? 0, state.fixtureSchedule ? Object.keys(state.fixtureSchedule).length : 0,
     futureSeasonYears, minRestDays].join("|");
 }
