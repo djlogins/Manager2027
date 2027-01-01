@@ -103,6 +103,12 @@ test("Etapa 84: a Ligue 2 gera automaticamente a barragem contra o vencedor da L
  const engine=createSeasonEngine(L2,results,{participants:{franceLigue3PromotionWinner:"fr-amiens"}});
  const progress=engine.getProgress();
  assert.equal(progress.awaitingPromotionBarrage,false);
+ const internalFirst=engine.getFixtures().find(m=>m.phase==="promotion-playoff-1");
+ assert.ok(internalFirst);
+ assert.equal(engine.recordMatchResult(internalFirst.id,{homeGoals:1,awayGoals:0}).ok,true);
+ const internalSecond=engine.getFixtures().find(m=>m.phase==="promotion-playoff-2");
+ assert.ok(internalSecond);
+ assert.equal(engine.recordMatchResult(internalSecond.id,{homeGoals:1,awayGoals:0}).ok,true);
  const barrage=engine.getFixtures().filter(m=>m.phase==="promotion-barrage-first-leg"||m.phase==="promotion-barrage-second-leg");
  assert.equal(barrage.length,2);
  assert.equal(barrage[0].home,"fr-amiens");
