@@ -6,6 +6,7 @@ import { createGermanDfbPokalSeasonEngine } from "../js/core/german-dfb-pokal-en
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
 import { processMatchDiscipline, getPlayerDisciplineAvailability } from "../js/core/player-discipline.js";
+import { getCareerCompetitionFixtures } from "../js/core/career-global-agenda.js";
 
 const ID="germany-dfb-pokal-2026-27";
 
@@ -92,4 +93,13 @@ test("quinta advertência gera suspensão e expulsão pendente passa para a edi�
  const nextMatch={id:ID+"-2028-first-test",competitionId:ID,home:"club-a",away:"club-c",date:"2028-08-15"};
  const afterServe=processMatchDiscipline(nextSeason,nextMatch,{simulation:{events:[]}});
  assert.equal(getPlayerDisciplineAvailability(afterServe,"red-player",ID),null);
+});
+
+test("confronto da primeira fase entra na agenda global do clube alemão",()=>{
+ const career={clubId:"bayern-munich",competitionId:"germany-bundesliga-2026-27",season:2027,currentDate:"2026-07-01",globalFootballState:{}};
+ const fixtures=getCareerCompetitionFixtures(career).filter(match=>match.competitionId===ID);
+ assert.equal(fixtures.length,1);
+ assert.equal(fixtures[0].date,"2026-09-02");
+ assert.equal(fixtures[0].home,"de2-osnabruck");
+ assert.equal(fixtures[0].away,"bayern-munich");
 });
