@@ -1,3 +1,10 @@
+## [0.159.7] — Etapa 86: Albânia 2026/27 (integração inicial)
+
+- Cadastra dez clubes da Abissnet Superiore e seis participantes exclusivos da Copa da Albânia.
+- Libera Abissnet Superiore e Kupa e Shqipërisë na seleção geográfica e registra os formatos, vagas europeias e política de não rebaixamento.
+- Integra um motor-base da liga albanesa; a divisão de tabela e as fases finais ainda precisam ser concluídas antes da aprovação.
+- Service Worker v366; versão do aplicativo e pacote sincronizadas.
+
 ## [0.159.6] — Etapa 85: correção da Taça de Portugal
 
 - Corrige a identificação do vencedor das semifinais em ida e volta, considerando o agregado, a prorrogação e os pênaltis.
