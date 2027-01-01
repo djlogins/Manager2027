@@ -520,6 +520,8 @@ export const careerModule = {
     }
     function renderSavedCareers() {
       const careers = storage.list();
+      const storageStatus = storage.getStatus();
+      if (storageStatus.corrupted) return `<section class="system-panel" id="saved-careers-panel"><div class="section-heading"><h2>Proteção dos salvamentos</h2></div><p class="career-choice-empty">O arquivo local de carreiras não pôde ser lido. Para proteger seu progresso, a criação e a gravação de novas carreiras foram bloqueadas. Não limpe os dados do navegador. Procure suporte para tentar recuperar o salvamento.</p></section>`;
       return `<section class="system-panel" id="saved-careers-panel"><div class="section-heading"><h2>Minhas carreiras • 5 espaços</h2></div><div class="saved-career-list">${[1,2,3,4,5].map(slot => {
         const career = careers.find(item => item.slot === slot);
         if (!career) return `<article class="saved-career"><div><strong>Espaço ${slot} • Disponível</strong><p>Crie uma nova carreira neste espaço.</p></div><span class="career-muted">Vazio</span></article>`;
