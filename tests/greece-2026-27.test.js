@@ -79,6 +79,7 @@ test("Etapa 88: Copa da Grécia cria 11 classificados e League Phase de 16 clube
 });
 
 test("Etapa 88: Copa da Grécia dá ao campeão a vaga-base no play-off da Europa League", () => {
+  const engine=createGreeceCupSeasonEngine({teams:getClubsForCompetition("greece-cup-2026-27")});
   const rules=getCompetitionRules("greece-cup-2026-27");
   assert.equal(rules.participants.total,28);
   assert.equal(rules.continentalQualification.competition,"UEFA Europa League 2027/28");
