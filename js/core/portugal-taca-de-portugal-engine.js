@@ -14,7 +14,7 @@ export function createPortugalTacaDePortugalSeasonEngine({seasonYear=2027,savedR
  if(first.length!==18||second.length!==15)throw new Error("A Taça exige 18 clubes da Primeira Liga e 15 elegíveis da Segunda Liga.");
  const engine=createMatchEngine(savedResults.filter(r=>String(r.matchId).startsWith(ID+"-"+seasonYear+"-")));
  const results=()=>new Map(engine.getResults().map(r=>[r.matchId,r]));
- const make=(phase,index,home,away,date,extra={})=>({id:ID+"-"+seasonYear+"-"+phase+"-"+String(index+1).padStart(2,"0"),competitionId:ID,seasonYear,phase,round:({ "first-round":1,"second-round":2,"round-of-16":3,"quarter-final":4,"semi-final-first":5,"semi-final-second":6,final:7})[phase],home,away,date,status:"scheduled",allowExtraTime:!phase.startsWith("semi-final"),allowPenalties:!phase.startsWith("semi-final"),...extra});
+ const make=(phase,index,home,away,date,extra={})=>({id:ID+"-"+seasonYear+"-"+phase+"-"+String(index+1).padStart(2,"0"),competitionId:ID,seasonYear,phase,round:({ "first-round":1,"second-round":2,"round-of-16":3,"quarter-final":4,"semi-final-first":5,"semi-final-second":6,final:7})[phase],home,away,date:shiftDate(date),status:"scheduled",allowExtraTime:!phase.startsWith("semi-final"),allowPenalties:!phase.startsWith("semi-final"),...extra});
  const resolvePhase=(fixtures,played)=>fixtures.map(match=>singleWinner(match,played.get(match.id)));
  function build(){
   const played=results(),phases=[];
