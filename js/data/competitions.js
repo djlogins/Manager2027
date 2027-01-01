@@ -817,6 +817,25 @@ export const competitions = Object.freeze([
   {
     id:"albania-cup-2026-27",name:"Kupa e Shqipërisë 2026/27",shortName:"Copa da Albânia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Albânia",countryId:"albania",federation:"FSHF",tier:"Copa nacional",status:"available",participantCount:16,startDate:"2026-09-16",endDate:"2027-05-20",format:{participants:"16 clubes: dez da Abissnet Superiore e seis convidados exclusivos da copa.",roundOf16:"Partida única.",quarterFinals:"Ida e volta.",semiFinals:"Ida e volta.",final:"Partida única.",qualification:"Campeão classifica-se à UEFA Conference League Q1."},rulesStatus:"manager-simplified-16-club-field; european-qualification-confirmed",calendarPolicy:"Os seis convidados não integram divisão jogável.",officialSource:"FSHF — Kupa e Shqipërisë 2026/27; UEFA Access List 2027/28"
   }
+
+  {
+    id:"greece-super-league-2026-27", name:"Stoiximan Super League 2026/27", shortName:"Super League",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Grécia", countryId:"greece", federation:"EPO / Super League Greece",
+    tier:"Primeira divisão", status:"available", participantCount:14, startDate:"2026-08-22", endDate:"2027-05-30",
+    format:{regular:"14 clubes em turno e returno, 26 rodadas.",finalPhase:"Play-offs 1–4 pelo título; grupo 5–8 por vagas europeias com pontos reduzidos à metade e arredondados para cima; play-out 9–14.",relegation:"Sem rebaixamento no Manager2027, conforme decisão do usuário."},
+    rulesStatus:"official-2026-27-14-club-competition-and-split-format; relegation-disabled-by-user-policy; UEFA-2027-28-base-slots-recorded",
+    calendarPolicy:"Temporada europeia iniciada em agosto de 2026; 26 rodadas regulares e fases finais em 2027. Datas geradas pelo Manager2027 dentro das janelas oficiais, sem se apresentarem como tabela oficial.",
+    officialSource:"Super League Greece — regulamento 2026/27; UEFA Access List 2027/28."
+  },
+  {
+    id:"greece-cup-2026-27", name:"Κύπελλο Ελλάδας 2026/27", shortName:"Copa da Grécia",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Grécia", countryId:"greece", federation:"EPO",
+    tier:"Copa nacional", status:"available", participantCount:28, startDate:"2026-08-11", endDate:"2027-05-22",
+    format:{participants:"28 clubes: 14 participantes do pré-eliminatório (13 clubes elegíveis da Super League 2 e AO Trikala, campeão amador), nove clubes da Super League 1 não classificados à Europa e cinco representantes europeus da Super League 1.",qualifying:"Primeiro pré-eliminatório com 14 clubes (um jogo e 12 folgas); segundo pré-eliminatório com 22 clubes em 11 jogos.",leaguePhase:"16 clubes, quatro potes e quatro partidas por equipe (duas em casa e duas fora); os quatro primeiros avançam diretamente às quartas e do 5º ao 12º disputam playoffs.",knockout:"Playoffs e quartas em jogo único, sem prorrogação (pênaltis); semifinais em ida e volta com prorrogação e pênaltis se necessário; final única com prorrogação e pênaltis.",qualification:"Campeão classifica-se aos play-offs da UEFA Europa League 2027/28, sujeito à redistribuição oficial da UEFA."},
+    rulesStatus:"official-EPO-2026-27-regulation-28-clubs-and-16-team-league-phase; cup-winner-UEFA-Europa-League-play-off-place",
+    calendarPolicy:"Janelas oficiais da EPO para os pré-eliminatórios, League Phase, playoffs, quartas, semifinais e final; adversários são definidos pelo sorteio gerado na carreira.",
+    officialSource:"EPO — Προκήρυξη Κυπέλλου Ελλάδας 2026/27, artigos 14–15; UEFA Europa League Regulations 2026/27."
+  }
 ]); 
 
 export function getCompetitionById(competitionId) {
