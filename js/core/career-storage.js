@@ -70,15 +70,20 @@ function normalizeCareers(careers) {
   }).filter(Boolean);
 }
 
+const BACKUP_KEY = "manager2027.careers.backup";
+
 function readStore() {
   try {
     const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
-    if (!raw) return { version: STORAGE_VERSION, careers: [] };
-    const parsed = JSON.parse(raw.startsWith(COMPRESSED_PREFIX) ? decodeCompressed(raw) : raw);
-    if (![1, STORAGE_VERSION].includes(parsed?.version) || !Array.isArray(parsed.careers)) return { version: STORAGE_VERSION, careers: [] };
-    return { version: STORAGE_VERSION, careers: normalizeCareers(parsed.careers) };
-  } catch {
-    return { version: STORAGE_VERSION, careers: [] };
+    if (!raw) return { version: STORAGE_VERSION, careers: [], corrupted: false };
+    const decoded = raw.startsWith(COMPRESSED_PREFIX) ? decodeCompressed(raw) : raw;
+    const parsed = JSON.parse(decoded);
+    if (![1, STORAGE_VERSION].includes(parsed?.version) || !Array.isArray(parsed.careers)) {
+      return { version: STORAGE_VERSION, careers: [], corrupted: true, reason: "invalid-store-format" };
+    }
+    return { version: STORAGE_VERSION, careers: normalizeCareers(parsed.careers), corrupted: false };
+  } catch (error) {
+    return { version: STORAGE_VERSION, careers: [], corrupted: true, reason: "unreadable-store", error };
   }
 }
 
@@ -86,21 +91,23 @@ function writeStore(store) {
   try {
     if (!globalThis.localStorage) return false;
     const serialized = JSON.stringify(store);
-    const compressed = encodeCompressed(serialized);
-    globalThis.localStorage.setItem(STORAGE_KEY, compressed.length < serialized.length ? compressed : serialized);
+    const previous = globalThis.localStorage.getItem(STORAGE_KEY);
+    if (previous) globalThis.localStorage.setItem(BACKUP_KEY, previous);
+    globalThis.localStorage.setItem(STORAGE_KEY, serialized);
     return true;
   } catch {
     return false;
   }
 }
-
 export function createCareerStorage() {
   return Object.freeze({
     list() { return readStore().careers; },
+    getStatus() { const store = readStore(); return { corrupted: Boolean(store.corrupted), reason: store.reason ?? null }; },
     get(careerId) { return readStore().careers.find(career => career.id === careerId) ?? null; },
     save(career) {
       if (!career || typeof career.id !== "string" || !career.id) return { ok: false, reason: "invalid-career" };
       const store = readStore();
+      if (store.corrupted) return { ok: false, reason: "corrupted-store" };
       const index = store.careers.findIndex(item => item.id === career.id);
       const existing = index >= 0 ? store.careers[index] : null;
       const slot = existing?.slot ?? [1, 2, 3, 4, 5].find(value => !store.careers.some(item => item.slot === value));
@@ -113,6 +120,7 @@ export function createCareerStorage() {
     },
     remove(careerId) {
       const store = readStore();
+      if (store.corrupted) return false;
       store.careers = store.careers.filter(career => career.id !== careerId);
       return writeStore(store);
     }
