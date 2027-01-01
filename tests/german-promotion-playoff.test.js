@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createGermanPromotionPlayoffEngine } from "../js/core/german-promotion-playoff-engine.js";
 import { getGermanPlayoffParticipants, getGermanSeasonParticipants } from "../js/core/german-season-transition.js";
+import { getClubsForCompetition } from "../js/data/clubs.js";
 
 const TOP="germany-bundesliga-playoff-2026-27";
 const LOWER="germany-2-bundesliga-playoff-2026-27";
@@ -34,4 +35,25 @@ test("os participantes dos playoffs são derivados das classificações finais",
 
 test("a transição não inventa quatro promovidos das Regionalligen",()=>{
  assert.equal(getGermanSeasonParticipants({seasons:{}},2028),null);
+});
+
+test("transição automática preserva 18 clubes na Bundesliga e na 2. Bundesliga",()=>{
+ const bundes=getClubsForCompetition("germany-bundesliga-2026-27");
+ const second=getClubsForCompetition("germany-2-bundesliga-2026-27");
+ const third=getClubsForCompetition("germany-3-liga-2026-27");
+ const bRank=bundes.map(c=>c.id),sRank=second.map(c=>c.id),tRank=third.map(c=>c.id);
+ const state={seasonParticipants:{"2027":{germanyBundesliga:bundes,germany2Bundesliga:second,germany3Liga:third}},
+  seasons:{"2027":{competitions:{
+   "germany-bundesliga-2026-27":{competitionComplete:true,finalRanking:bRank},
+   "germany-2-bundesliga-2026-27":{competitionComplete:true,finalRanking:sRank},
+   "germany-3-liga-2026-27":{competitionComplete:true,finalRanking:tRank},
+   "germany-bundesliga-playoff-2026-27":{competitionComplete:true,champion:sRank[2],runnerUp:bRank[15]},
+   "germany-2-bundesliga-playoff-2026-27":{competitionComplete:true,champion:tRank[2],runnerUp:sRank[15]}
+  }}}};
+ const next=getGermanSeasonParticipants(state,2028);
+ assert.ok(next);
+ assert.equal(next.status,"partial");
+ assert.equal(next.germanyBundesliga.length,18);
+ assert.equal(next.germany2Bundesliga.length,18);
+ assert.equal(next.germany3Liga,undefined);
 });
