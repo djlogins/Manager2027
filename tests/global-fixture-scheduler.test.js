@@ -38,7 +38,7 @@ const career = {
   clubId: "vasco",
   competitionId: "liga-a",
   currentDate: "2027-01-01",
-  globalFootballState: { competitions: {}, fixtureSchedule: {} }
+  globalFootballState: { updatedAt: "v1", competitions: {}, fixtureSchedule: {} }
 };
 
 test("não permite partidas do mesmo clube no mesmo dia e mantém ao menos dois dias de descanso", () => {
@@ -180,6 +180,7 @@ test("reutiliza o calendário quando os dados da carreira não mudam e invalida 
   assert.equal(engineCreations, 1);
   assert.equal(second, first);
   cachedCareer.globalFootballState.competitions["cache-league"] = { results: [{ matchId: "cache-match", homeGoals: 2, awayGoals: 0 }] };
+  cachedCareer.globalFootballState.updatedAt = "v2";
   const third = buildGlobalFixtureSchedule(cachedCareer, { catalog: custom, seasonEngineFactory: customFactory, futureSeasonYears: 0 });
   assert.equal(engineCreations, 2);
   assert.equal(third.fixtures[0].status, "played");
