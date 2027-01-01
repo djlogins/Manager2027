@@ -1,3 +1,38 @@
+## [0.158.90] — Escudos da 2. Bundesliga e 3. Liga
+
+- Vincula os escudos dos 38 clubes alemães cadastrados (18 da 2. Bundesliga e 20 da 3. Liga), usando fontes públicas quando não há arquivo local.
+- Preserva os assets locais e os escudos já cadastrados para clubes de outros países.
+- Acrescenta testes para confirmar a cobertura de escudos das duas divisões.
+- Atualiza a versão do aplicativo e o cache offline para v357.
+
+## [0.158.89] — Acessos e rebaixamentos alemães
+
+- Corrige a decisão dos playoffs pelo placar agregado, incluindo prorrogação e pênaltis na volta quando necessários.
+- Aplica os acessos e rebaixamentos entre Bundesliga, 2. Bundesliga e 3. Liga conforme as classificações e os vencedores dos playoffs.
+- Mantém 18 clubes na Bundesliga, 18 na 2. Bundesliga e 20 na 3. Liga; a 3. Liga não rebaixa clubes para Regionalligen.
+- Atualiza testes de transição, calendário europeu, versão e cache offline v356.
+
+## [0.158.88] — Proteção da transição alemã
+
+- Impede que temporadas alemãs futuras reutilizem listas antigas quando ainda faltarem resultados de acesso/rebaixamento.
+- Mantém Bundesliga e 2. Bundesliga dependentes dos resultados e playoffs concluídos; bloqueia a 3. Liga enquanto não houver os quatro promovidos oficiais das Regionalligen.
+- Atualiza versão para 0.158.88 e cache offline para v355.
+
+## [0.158.87] — Playoffs alemães e transição de divisões
+
+- Implementa os dois playoffs oficiais de acesso/permanência da Alemanha em ida e volta, sem regra de gol fora e com pênaltis em caso de empate no agregado.
+- Deriva automaticamente os participantes dos playoffs das classificações finais da Bundesliga, 2. Bundesliga e 3. Liga.
+- Conecta os playoffs ao motor de temporadas, à simulação global e ao histórico de resultados.
+- Prepara a transição entre temporadas com acessos e rebaixamentos; a transição da 3. Liga permanece bloqueada até que os quatro promovidos das Regionalligen sejam fornecidos, evitando clubes inventados.
+- Atualiza versão para 0.158.87 e cache offline para v354.
+
+## [0.158.86] — Alemanha: 2. Bundesliga e 3. Liga 2026/27
+
+- Inclui os 18 participantes oficiais da 2. Bundesliga e os 20 participantes oficiais da 3. Liga.
+- Disponibiliza as duas divisões na seleção de carreira e integra calendários gerados de 34 e 38 rodadas.
+- Registra os critérios oficiais de acesso e rebaixamento; playoffs e transição automática entre temporadas ficam pendentes de implementação específica.
+- Atualiza a versão do aplicativo, os testes e o cache offline para v353.
+
 ## [0.158.85] — Correção da validação de clubes da Coppa Italia
 
 ### Corrigido

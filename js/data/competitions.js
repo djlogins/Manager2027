@@ -674,6 +674,44 @@ export const competitions = Object.freeze([
   },
 
   {
+    id:"germany-2-bundesliga-2026-27", name:"2. Bundesliga 2026/27", shortName:"2. Bundesliga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFL",
+    tier:"Segunda divisão", status:"available", participantCount:18, startDate:"2026-08-07", endDate:"2027-05-23", relegationPlaces:2,
+    gameCalendar:{roundIntervals:Array.from({length:33},(_,index)=>index===16?28:[4,8,24,29].includes(index)?14:index===31?16:7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas.",promotion:"Os dois primeiros sobem diretamente à Bundesliga. O 3º disputa playoff de acesso contra o 16º da Bundesliga.",relegation:"Os dois últimos são rebaixados diretamente à 3. Liga. O 16º disputa playoff de permanência contra o 3º da 3. Liga."},
+    rulesStatus:"official-2026-27-participants-and-league-format-confirmed; generated-fixtures-not-official-fixture-list",
+    calendarPolicy:"Carreira europeia começa em 01/07/2026. Rodadas geradas pelo Manager2027 respeitam descanso mínimo de três dias.",
+    officialSource:"DFL / Bundesliga — clubes oficiais da 2. Bundesliga 2026/27."
+  },
+  {
+    id:"germany-3-liga-2026-27", name:"3. Liga 2026/27", shortName:"3. Liga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFB",
+    tier:"Terceira divisão", status:"available", participantCount:20, startDate:"2026-08-07", endDate:"2027-05-22", relegationPlaces:4,
+    gameCalendar:{roundIntervals:Array.from({length:37},(_,index)=>index===36?8:[8,15,22,29].includes(index)?14:7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno; 20 clubes, 38 rodadas e 380 partidas.",promotion:"Os dois primeiros sobem diretamente à 2. Bundesliga. O 3º disputa playoff de acesso contra o 16º da 2. Bundesliga.",relegation:"Os quatro últimos são rebaixados às Regionalligen, conforme o sistema de licenciamento e promoção regional do DFB."},
+    rulesStatus:"official-2026-27-participants-confirmed-by-dfb; league-format-confirmed; generated-fixtures-not-official-fixture-list",
+    calendarPolicy:"Carreira europeia começa em 01/07/2026. Rodadas geradas pelo Manager2027 respeitam descanso mínimo de três dias.",
+    officialSource:"DFB — Teilnehmerfeld der 3. Liga 2026/27, comunicado de 11/06/2026."
+  },
+  {
+    id:"germany-bundesliga-playoff-2026-27", name:"Playoff de acesso à Bundesliga 2026/27", shortName:"Playoff Bundesliga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFL",
+    tier:"Playoff nacional", status:"available", participantCount:2, startDate:"2027-05-20", endDate:"2027-05-25",
+    format:{participants:"3º colocado da 2. Bundesliga contra o 16º colocado da Bundesliga.",knockout:"Duas partidas, ida e volta, sem regra de gol fora. Empate no agregado após a volta: prorrogação e pênaltis."},
+    rulesStatus:"official-two-leg-promotion-relegation-playoff-format-confirmed; participants-derived-from-career-final-rankings",
+    calendarPolicy:"Participantes definidos automaticamente após o encerramento das duas ligas; datas geradas no intervalo oficial de maio.",
+    officialSource:"DFL — regulamento de promoção e permanência da Bundesliga."
+  },
+  {
+    id:"germany-2-bundesliga-playoff-2026-27", name:"Playoff de acesso à 2. Bundesliga 2026/27", shortName:"Playoff 2. Bundesliga",
+    season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Alemanha", countryId:"germany", federation:"DFB / DFL",
+    tier:"Playoff nacional", status:"available", participantCount:2, startDate:"2027-05-21", endDate:"2027-05-26",
+    format:{participants:"3º colocado da 3. Liga contra o 16º colocado da 2. Bundesliga.",knockout:"Duas partidas, ida e volta, sem regra de gol fora. Empate no agregado após a volta: prorrogação e pênaltis."},
+    rulesStatus:"official-two-leg-promotion-relegation-playoff-format-confirmed; participants-derived-from-career-final-rankings",
+    calendarPolicy:"Participantes definidos automaticamente após o encerramento da 2. Bundesliga e da 3. Liga.",
+    officialSource:"DFB / DFL — regulamento de promoção e permanência entre 2. Bundesliga e 3. Liga."
+  },
+  {
     id:"italy-serie-b-2026-27", name:"Serie BKT 2026/27", shortName:"Serie B",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Itália", countryId:"italy", federation:"FIGC / Lega B",
     tier:"Segunda divisão", status:"available", participantCount:20, startDate:"2026-08-21", endDate:"2027-05-30",

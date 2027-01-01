@@ -6,6 +6,7 @@ import { createItalianCoppaItaliaSeasonEngine } from "./italian-coppa-italia-eng
 import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonEngine } from "./spanish-leagues-engine.js";
 import { createSpanishSupercopaSeasonEngine } from "./spanish-supercopa-engine.js";
 import { createSpanishCopaDelReySeasonEngine } from "./spanish-copa-del-rey-engine.js";
+import { createGermanPromotionPlayoffEngine } from "./german-promotion-playoff-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -183,7 +184,9 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     });
   }
   if (competitionId === "chile-primera-2027") {
-    const teams = getClubsForCompetition(competitionId);
+    const teams = competitionId === "germany-2-bundesliga-2026-27"
+      ? participants?.germany2Bundesliga ?? getClubsForCompetition(competitionId)
+      : participants?.germany3Liga ?? getClubsForCompetition(competitionId);
     const competition = getCompetitionById(competitionId);
     const roundIntervals = Array.from({ length: 29 }, (_, index) => index < 19 ? 11 : 10);
     const league = createNationalLeagueEngine({
@@ -676,6 +679,57 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     return league;
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
+  if (competitionId === "germany-bundesliga-playoff-2026-27" || competitionId === "germany-2-bundesliga-playoff-2026-27") {
+    const playoff = createGermanPromotionPlayoffEngine({
+      competitionId, seasonYear,
+      participants: competitionId === "germany-bundesliga-playoff-2026-27"
+        ? participants?.germanyBundesligaPlayoff ?? []
+        : participants?.germany2BundesligaPlayoff ?? [],
+      savedResults
+    });
+    return Object.freeze({
+      getFixtures:playoff.getFixtures,getAvailableMatches:playoff.getAvailableMatches,
+      recordMatchResult:playoff.recordMatchResult,getResults:playoff.getResults,
+      getProgress:playoff.getProgress,getGroups:playoff.getGroups,
+      getStandings:playoff.getStandings,getTopScorers:playoff.getTopScorers,
+      getStatistics:playoff.getStatistics,getRules:playoff.getRules,
+      getNationalPlaces:playoff.getNationalPlaces
+    });
+  }
+  if (competitionId === "germany-2-bundesliga-2026-27" || competitionId === "germany-3-liga-2026-27") {
+    const dynamicKey = competitionId === "germany-2-bundesliga-2026-27" ? "germany2Bundesliga" : "germany3Liga";
+    if (seasonYear >= 2028 && !Array.isArray(participants?.[dynamicKey])) {
+      throw new Error("A temporada alemã seguinte depende da definição oficial dos promovidos e rebaixados; a 3. Liga também depende dos quatro promovidos das Regionalligen.");
+    }
+    const teams = competitionId === "germany-2-bundesliga-2026-27"
+      ? participants?.germany2Bundesliga ?? getClubsForCompetition(competitionId)
+      : participants?.germany3Liga ?? getClubsForCompetition(competitionId);
+    const competition = getCompetitionById(competitionId);
+    const league = createNationalLeagueEngine({
+      competitionId, seasonYear, teams,
+      startDate: shiftDateYear(competition.startDate, seasonYear - 1),
+      calendar: competition.gameCalendar ?? {},
+      savedResults, relegationPlaces: competition.relegationPlaces
+    });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: () => {
+        const progress = league.getProgress();
+        const ranking = progress.finalRanking ?? [];
+        return { ...progress,
+          promoted: progress.competitionComplete ? ranking.slice(0,2) : [],
+          relegated: progress.competitionComplete ? ranking.slice(-competition.relegationPlaces) : [],
+          phases: [{id:"league",name:competition.name+" — pontos corridos",state:progress.competitionComplete?"completed":progress.matchesPlayed?"in-progress":"scheduled"}]
+        };
+      },
+      getStandings: league.getStandings, getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics,
+      getGroups: () => [{id:"geral",name:"Classificação geral",clubIds:teams.map(team=>team.id)}],
+      getRules: () => competition.format,
+      getNationalPlaces: () => ({status:"not-applicable",places:{}})
+    });
+  }
   if (competitionId === "spain-segunda-2026-27") return createSpanishSegundaSeasonEngine({ seasonYear, savedResults, teams: participants?.spainSegunda ?? getClubsForCompetition(competitionId) });
   if (competitionId === "spain-primera-federacion-2026-27") return createSpanishPrimeraFederacionSeasonEngine({ seasonYear, savedResults, groups: participants?.spainPrimeraFederacion ?? null });
   if (competitionId === "spain-supercopa-2026-27") return createSpanishSupercopaSeasonEngine({ seasonYear, savedResults, participants: participants?.spainSupercopa ?? null });
@@ -683,8 +737,13 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "italy-supercoppa-2026-27") return createItalianSupercoppaSeasonEngine({ seasonYear, savedResults, participants: participants?.italySupercoppa });
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {
+    if (competitionId === "germany-bundesliga-2026-27" && seasonYear >= 2028 && !Array.isArray(participants?.germanyBundesliga)) {
+      throw new Error("A Bundesliga da nova temporada depende da transição oficial da carreira alemã.");
+    }
     const league = createNationalLeagueEngine({
-      competitionId, seasonYear, teams: competitionId === "spain-laliga-2026-27" && participants?.spainLaLiga ? participants.spainLaLiga : getClubsForCompetition(competitionId),
+      competitionId, seasonYear, teams: competitionId === "spain-laliga-2026-27" && participants?.spainLaLiga ? participants.spainLaLiga
+        : competitionId === "germany-bundesliga-2026-27" && participants?.germanyBundesliga ? participants.germanyBundesliga
+        : getClubsForCompetition(competitionId),
       startDate: shiftDateYear(europeanLeague.startDate, seasonYear - 1),
       calendar: getCompetitionById(competitionId)?.gameCalendar ?? {},
       savedResults, relegationPlaces: europeanLeague.relegationPlaces,
