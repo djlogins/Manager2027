@@ -4,7 +4,7 @@
 - Implementa pontos corridos em turno e returno: 34 rodadas e 306 partidas, sem playoffs.
 - Mantém os 18 clubes sem rebaixamento por decisão do projeto.
 - Registra os critérios de classificação da RBFA e as cinco vagas UEFA de base para 2027/28 (associação em 8º lugar).
-- Inclui a Croky Cup, com mata-mata, semifinais em ida e volta e final única; a adaptação do jogo limita os participantes aos 18 clubes da elite, sem incluir divisões inferiores.
+- Inclui a Croky Cup com 32 participantes (18 clubes da elite e 14 equipes exclusivas da Copa), mata-mata, semifinais em ida e volta e final única; as divisões inferiores não ficam disponíveis para carreira.
 - Atualiza versão 0.163.0, testes e cache offline do Service Worker v373.
 
 ## [0.162.0] — Etapa 88: Grécia 2026/27
