@@ -13,6 +13,7 @@ import { createFrenchLeagueSeasonEngine } from "./french-leagues-engine.js";
 import { createFrenchPromotionPlayoffEngine } from "./french-promotion-playoff-engine.js";
 import { createPortugalLeagueSeasonEngine } from "./portugal-leagues-engine.js";
 import { createAlbaniaLeagueSeasonEngine } from "./albania-engine.js";
+import { createAlbaniaCupSeasonEngine } from "./albania-cup-engine.js";
 import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
 import { createPortugalTacaDePortugalSeasonEngine } from "./portugal-taca-de-portugal-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
@@ -116,6 +117,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     });
   }
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "albania-cup-2026-27") return createAlbaniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "albania-superiore-2026-27") { const e=createAlbaniaLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults}); return Object.freeze({getFixtures:e.getFixtures,getAvailableMatches:e.getAvailableMatches,recordMatchResult:e.recordMatchResult,getResults:e.getResults,getProgress:e.getProgress,getGroups:e.getGroups,getStandings:e.getStandings,getTopScorers:e.getTopScorers,getStatistics:e.getStatistics,getRules:e.getRules,getNationalPlaces:e.getNationalPlaces,getCoverage:e.getCoverage}); }
   if (competitionId === "libertadores-2027" || competitionId === "sul-americana-2027") {
     const conmebol = createConmebolSeasonEngine({
