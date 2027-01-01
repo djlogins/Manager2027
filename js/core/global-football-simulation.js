@@ -113,11 +113,15 @@ export function simulateGlobalFootball(career, {
   }
   const frenchCompetitionIds = ["france-coupe-de-france-2026-27","france-ligue-3-2026-27","france-ligue-2-2026-27","france-ligue-3-ligue-2-barrage-2026-27","france-ligue-1-2026-27"];
   const portugalCompetitionIds = ["portugal-taca-de-portugal-2026-27","portugal-liga-1-2026-27","portugal-liga-2-2026-27","portugal-promotion-playoff-2026-27"];
+  const netherlandsCompetitionIds = ["netherlands-knvb-beker-2026-27","netherlands-eredivisie-2026-27","netherlands-eerste-divisie-2026-27","netherlands-promotion-playoff-2026-27"];
   if (competitionIds.some(id => frenchCompetitionIds.includes(id))) {
     competitionIds = [...new Set([...competitionIds, ...frenchCompetitionIds])];
   }
   if (competitionIds.some(id => portugalCompetitionIds.includes(id))) {
     competitionIds = [...new Set([...competitionIds, ...portugalCompetitionIds])];
+  }
+  if (competitionIds.some(id => netherlandsCompetitionIds.includes(id))) {
+    competitionIds = [...new Set([...competitionIds, ...netherlandsCompetitionIds])];
   }
   const previousState = career.globalFootballState?.version >= 1 && career.globalFootballState.competitions
     ? clone(career.globalFootballState)
@@ -152,6 +156,7 @@ export function simulateGlobalFootball(career, {
         "germany-bundesliga-2026-27", "germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-playoff-2026-27", "germany-2-bundesliga-playoff-2026-27",
         "france-coupe-de-france-2026-27", "france-ligue-3-2026-27", "france-ligue-3-ligue-2-barrage-2026-27", "france-ligue-2-2026-27", "france-ligue-1-2026-27",
         "portugal-taca-de-portugal-2026-27", "portugal-liga-1-2026-27", "portugal-liga-2-2026-27", "portugal-promotion-playoff-2026-27",
+        "netherlands-knvb-beker-2026-27", "netherlands-eredivisie-2026-27", "netherlands-eerste-divisie-2026-27", "netherlands-promotion-playoff-2026-27",
         "paraguay-primera-2027", "copa-paraguay-2027",
         "liga-betplay-colombia-2027", "copa-betplay-colombia-2027",
         "liga-profesional-argentina-2027", "copa-argentina-2027",
