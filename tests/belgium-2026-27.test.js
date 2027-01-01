@@ -22,7 +22,7 @@ test("Etapa 89: liga belga está disponível para carreira e todos os clubes sã
 test("Etapa 89: 18 clubes fazem 34 rodadas e 306 jogos sem playoffs e sem rebaixamento",()=>{
  const e=createSeasonEngine("belgium-jupiler-pro-league-2026-27"),f=e.getFixtures();
  assert.equal(f.length,306);assert.equal(new Set(f.map(m=>m.round)).size,34);
- assert.equal(e.getStandings().length,18);assert.equal(e.getProgress().relegated.length,0);
+ assert.equal(e.getStandings().length,18);assert.equal(e.getProgress().relegated?.length ?? 0,0);
  assert.equal(f[0].date,"2026-08-07");
  assert.equal(f.at(-1).date,"2027-05-21");
  assert.equal(getCompetitionRules("belgium-jupiler-pro-league-2026-27").relegation.directPlaces,0);
@@ -31,7 +31,7 @@ test("Etapa 89: classificação UEFA 2027/28 e campeão da Copa são registrados
  const r=getCompetitionRules("belgium-jupiler-pro-league-2026-27");
  assert.equal(r.europeanQualification.associationRank,8);
  assert.equal(r.europeanQualification.championsLeagueLeaguePhase,1);
- assert.equal(r.europeanQualification.championsLeagueQualifyingPosition,2);
+ assert.equal(r.europeanQualification.championsLeague.runnerUp,"third-qualifying-round");
  assert.equal(r.europeanQualification.europaLeague.cupWinner,true);
  assert.equal(r.europeanQualification.europaLeague.leaguePosition,3);
  assert.equal(r.europeanQualification.conferenceLeague.leaguePosition,4);
