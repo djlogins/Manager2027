@@ -13,19 +13,20 @@ const expected = [
   ["england-premier-league-2026-27",20,380,"2026-08-21","2027-05-28","england"],
   ["spain-laliga-2026-27",20,380,"2026-08-14","2027-05-28","spain"],
   ["germany-bundesliga-2026-27",18,306,"2026-08-28","2027-05-22","germany"],
-  ["italy-serie-a-2026-27",20,380,"2026-08-23","2027-05-30","italy"]
+  ["italy-serie-a-2026-27",20,380,"2026-08-23","2027-05-30","italy"],
+  ["belgium-jupiler-pro-league-2026-27",18,306,"2026-08-07","2027-05-21","belgium"]
 ];
 
 test("Etapa 76: catálogo europeu contém 78 clubes únicos e 4 ligas", () => {
-  assert.equal(europeanLeagueClubs2026_27.length,78);
-  assert.equal(new Set(europeanLeagueClubs2026_27.map(club => club.id)).size,78);
-  assert.equal(europeanLeagues2026_27.length,4);
+  assert.equal(europeanLeagueClubs2026_27.length,96);
+  assert.equal(new Set(europeanLeagueClubs2026_27.map(club => club.id)).size,96);
+  assert.equal(europeanLeagues2026_27.length,5);
   for (const [id,count] of expected.map(([id,count])=>[id,count])) {
     assert.equal(getClubsForCompetition(id).length,count,id);
   }
 });
 
-test("Etapa 76: quatro ligas aparecem como disponíveis no catálogo geográfico", () => {
+test("Etapa 76: cinco ligas aparecem como disponíveis no catálogo geográfico", () => {
   for (const [id,,,,,countryId] of expected) {
     const entry = getCompetitionsForCountry(countryId).find(item => item.id === id);
     assert.ok(entry,id);
