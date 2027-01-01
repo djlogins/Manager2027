@@ -1,3 +1,8 @@
+## [0.174.0] — Etapa 91: manter aviso de restauração
+
+- Mantém o aviso de recuperação visível durante a sessão, mesmo após a primeira leitura já ter restaurado o arquivo principal.
+- Versão 0.174.0 e Service Worker v384.
+
 ## [0.173.0] — Etapa 91: recuperação automática de backup
 
 - Quando o arquivo principal de carreiras está ilegível, tenta validar e restaurar a última cópia de segurança local.
