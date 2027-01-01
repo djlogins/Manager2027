@@ -184,4 +184,7 @@ test("reutiliza o calendário quando os dados da carreira não mudam e invalida 
   const third = buildGlobalFixtureSchedule(cachedCareer, { catalog: custom, seasonEngineFactory: customFactory, futureSeasonYears: 0 });
   assert.equal(engineCreations, 2);
   assert.equal(third.fixtures[0].status, "played");
+  cachedCareer.globalFootballState.scheduleRevision = 1;
+  buildGlobalFixtureSchedule(cachedCareer, { catalog: custom, seasonEngineFactory: customFactory, futureSeasonYears: 0 });
+  assert.equal(engineCreations, 3);
 });
