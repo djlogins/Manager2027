@@ -1,3 +1,12 @@
+## [0.159.4] — Etapa 85: revisão de integração Portugal
+
+- Ajusta o calendário das 34 jornadas para ocupar a temporada oficial de agosto a maio.
+- Corrige a classificação e os efeitos de acesso/rebaixamento do play-off português.
+- Corrige a transição anual para que os clubes promovidos e rebaixados mudem de divisão e continuem elegíveis corretamente na Taça.
+- Integra os participantes portugueses futuros no calendário global e bloqueia temporadas futuras sem transição definida.
+- Acrescenta testes de calendário, vagas europeias, play-off, transição e cache dos 33 escudos.
+- Versão 0.159.4; Service Worker v363.
+
 ## [0.159.3] — Etapa 85: Portugal 2026/27
 
 - Cadastra Primeira Liga e Liga Portugal 2 com 18 clubes cada e escudos SVG reais; inclui Benfica B, FC Porto B e Sporting CP B apenas na Segunda Liga.
