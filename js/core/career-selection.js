@@ -24,6 +24,7 @@ export function isValidCareerSelection({ continentId, countryId, competitionId, 
   const expectedConfederation = confederationByContinent[continentId];
   const competition = getPlayableCompetitionsForCountry(countryId).find(item => item.id === competitionId);
   const club = getClubById(clubId);
+  const clubParticipates = getClubsForCompetition(competitionId).some(item => item.id === clubId);
   const countryBelongsToSelection = association
     ? association.confederation === expectedConfederation
     : Boolean(country && continent?.countries.some(item => item.id === countryId));
@@ -33,6 +34,6 @@ export function isValidCareerSelection({ continentId, countryId, competitionId, 
     countryBelongsToSelection &&
     competition &&
     club &&
-    club.competitionIds.includes(competitionId)
+    clubParticipates
   );
 }
