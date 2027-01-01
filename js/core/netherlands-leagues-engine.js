@@ -42,5 +42,14 @@ export function createNetherlandsLeagueSeasonEngine({competition,competitionId,s
   }
   return {...base,relegated:base.relegated??[],promotionPlayoffCandidate:ranking[15]??null};
  };
- return Object.freeze({getFixtures,getAvailableMatches,recordMatchResult:league.recordMatchResult,getResults:league.getResults,getProgress,getGroups:league.getGroups,getStandings:league.getStandings,getTopScorers:league.getTopScorers,getStatistics:league.getStatistics,getRules:()=>getCompetitionRules(id),getNationalPlaces:()=>id===IDS.first?{status:"awaiting-season-completion",accessList:"UEFA 2027/28",places:{}}:{status:"not-applicable",places:{}}});
+ const getNationalPlaces=()=>{
+  if(id!==IDS.first)return {status:"not-applicable",places:{}};
+  const progress=league.getProgress(),ranking=progress.competitionComplete?(progress.finalRanking??[]):[],cupWinner=participants.netherlandsCupWinner??null;
+  if(!progress.competitionComplete)return {status:"awaiting-season-completion",accessList:"UEFA 2027/28",associationRank:6,places:{}};
+  if(!cupWinner)return {status:"awaiting-knvb-beker-winner",accessList:"UEFA 2027/28",associationRank:6,places:{championsLeagueLeaguePhase:{clubs:ranking.slice(0,1),required:1,status:"provisional"},championsLeagueQualifying:{clubs:ranking.slice(1,2),required:1,status:"provisional",round:"third-qualifying-round"},europaLeagueQualifying:{clubs:ranking.slice(2,3),required:1,status:"provisional",round:"second-qualifying-round"},conferenceLeaguePlayoff:{clubs:ranking.slice(3,7),required:4,status:"provisional"}}};
+  let europaPhase=[cupWinner],europaQualifying=ranking.slice(2,3),conference=ranking.slice(3,7);
+  if(ranking.indexOf(cupWinner)>=0&&ranking.indexOf(cupWinner)<=2){europaPhase=[ranking[3]];europaQualifying=[ranking[2]];conference=ranking.slice(4,8);}
+  return {status:"provisional",accessList:"UEFA 2027/28",associationRank:6,cupWinner,places:{championsLeagueLeaguePhase:{clubs:ranking.slice(0,1),required:1,status:"qualified"},championsLeagueQualifying:{clubs:ranking.slice(1,2),required:1,round:"third-qualifying-round",status:"qualified"},europaLeagueLeaguePhase:{clubs:unique(europaPhase),required:1,status:"qualified"},europaLeagueQualifying:{clubs:unique(europaQualifying),required:1,round:"second-qualifying-round",status:"qualified"},conferenceLeaguePlayoff:{clubs:unique(conference),required:4,status:"playoff-candidates",round:"playoff-for-conference-league"}}};
+ };
+ return Object.freeze({getFixtures,getAvailableMatches,recordMatchResult:league.recordMatchResult,getResults:league.getResults,getProgress,getGroups:league.getGroups,getStandings:league.getStandings,getTopScorers:league.getTopScorers,getStatistics:league.getStatistics,getRules:()=>getCompetitionRules(id),getNationalPlaces});
 }
