@@ -67,7 +67,8 @@ export function createGermanDfbPokalSeasonEngine({seasonYear=2027,savedResults=[
    phases.push({id:phase,name:phaseNames[phase],state:winners.length&&winners.every(Boolean)?"completed":fixtures.some(match=>played.has(match.id))?"in-progress":"scheduled",matches:fixtures});
    if(!winners.length||!winners.every(Boolean))return {phases,complete:false};
   }
-  const finalMatch=fixtures[0];\n  return {phases,complete:true,champion:winners[0],runnerUp:finalMatch.home===winners[0]?finalMatch.away:finalMatch.home};
+  const finalMatch=fixtures[0];
+  return {phases,complete:true,champion:winners[0],runnerUp:finalMatch.home===winners[0]?finalMatch.away:finalMatch.home};
  }
  function getFixtures(){
   const built=build(),played=results();
