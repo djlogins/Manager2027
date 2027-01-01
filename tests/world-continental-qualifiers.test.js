@@ -95,12 +95,12 @@ test("bloco UEFA cobre as associações elegíveis sem inventar liga para Liecht
   assert.ok(cups.every(item => item.qualificationPath === "cup-winner"));
 });
 
-test("as quatro primeiras divisões europeias e as duas divisões italianas liberadas aparecem na carreira", () => {
+test("competições europeias liberadas aparecem na carreira", () => {
   const playable = {
     england:["england-premier-league-2026-27"],
     spain:["spain-copa-del-rey-2026-27","spain-laliga-2026-27","spain-primera-federacion-2026-27","spain-segunda-2026-27","spain-supercopa-2026-27"],
     germany:["germany-bundesliga-2026-27"],
-    italy:["italy-serie-a-2026-27","italy-serie-b-2026-27","italy-serie-c-2026-27"]
+    italy:["italy-coppa-italia-2026-27","italy-serie-a-2026-27","italy-serie-b-2026-27","italy-serie-c-2026-27"]
   };
   for (const item of getContinentalPathwaysByConfederation("UEFA")) {
     assert.deepEqual(getPlayableCompetitionsForCountry(item.associationId).map(row => row.id), playable[item.associationId] ?? []);
