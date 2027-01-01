@@ -343,7 +343,10 @@ export function simulateGlobalFootball(career, {
     futureSeasonYears: Math.max(0, lastYear - firstYear)
   };
   let pendingCompetitionYears = new Set();
+  previousState.updatedAt ??= fromDate;
+  previousState.scheduleRevision = Number(previousState.scheduleRevision) || 0;
   const refreshGlobalSchedule = () => {
+    previousState.scheduleRevision++;
     const schedule = buildGlobalFixtureSchedule({ ...career, currentDate: validDate(career.currentDate) ? career.currentDate : fromDate, globalFootballState: previousState }, scheduleOptions);
     scheduledMatchById = new Map(schedule.fixtures.map(match => [match.id, match]));
     pendingCompetitionYears = new Set();
