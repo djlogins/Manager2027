@@ -37,8 +37,9 @@ export function getPortugalSeasonParticipants(state,seasonYear){
  const secondPromoted=unique([...direct,...(winner===challenger?[challenger]:[])]);
  const nextFirst=unique([...priorFirst.filter(id=>!firstRelegated.includes(id)),...secondPromoted]);
  const nextSecond=unique([...priorSecond.filter(id=>!direct.includes(id)&&!(winner===challenger&&id===challenger)),...firstBottom,...(winner===challenger?[firstSixteenth]:[])]);
- const portugalPrimeiraLiga=objects(nextFirst),portugalSegundaLiga=objects(nextSecond);
- const portugalCup=[...portugalPrimeiraLiga,...portugalSegundaLiga.filter(c=>c.cupEligible!==false&&!c.reserveTeam)];
+ const portugalPrimeiraLiga=objects(nextFirst).map(club=>({...club,competitionIds:[IDS.first,IDS.cup],reserveTeam:false,cupEligible:true,promotionEligible:true}));
+ const portugalSegundaLiga=objects(nextSecond).map(club=>{const reserve=["benfica-b","porto-b","sporting-cp-b"].includes(club.id);return {...club,competitionIds:reserve?[IDS.second]:[IDS.second,IDS.cup],reserveTeam:reserve,cupEligible:!reserve,promotionEligible:!reserve};});
+ const portugalCup=[...portugalPrimeiraLiga,...portugalSegundaLiga.filter(c=>c.cupEligible&&!c.reserveTeam)];
  if(portugalPrimeiraLiga.length!==18||portugalSegundaLiga.length!==18||portugalCup.length!==33||new Set([...nextFirst,...nextSecond]).size!==36)return null;
  return {seasonYear,status:"complete",portugalPrimeiraLiga,portugalSegundaLiga,portugalCup,transition:{fromSeason:previous,firstDivisionRelegated:firstRelegated,secondDivisionPromoted:secondPromoted,secondDivisionRelegated:[],playoffWinner:winner,playoffLoser:loser}};
 }
