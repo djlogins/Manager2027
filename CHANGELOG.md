@@ -1,3 +1,8 @@
+## [0.166.0] — Etapa 90: segunda rodada de desempenho
+
+- Memoriza a força calculada, os elencos e os nomes dos clubes durante cada avanço global, evitando recalcular e reler os mesmos dados em dezenas de partidas.
+- Mantém os caches restritos a uma execução do avanço; uma nova execução refaz a leitura dos dados atuais da carreira.
+- Atualiza a versão do aplicativo para 0.166.0 e o cache do Service Worker para v376.
 ## [0.165.0] — Etapa 90: primeira otimização do calendário global
 
 - Adiciona cache em memória do calendário global por carreira, reutilizando a programação enquanto resultados, participantes, temporada e datas não mudam.
