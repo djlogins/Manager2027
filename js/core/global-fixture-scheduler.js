@@ -84,6 +84,28 @@ function reserve(match, date, occupied) {
     occupied.set(clubId, dates);
   }
 }
+const scheduleCache = new Map();
+
+function getScheduleFingerprint(career, catalog, futureSeasonYears, minRestDays) {
+  const state = career.globalFootballState ?? {};
+  const resultSignature = results => (Array.isArray(results) ? results : []).map(result => [
+    result.matchId, result.homeGoals, result.awayGoals, result.homePenalties, result.awayPenalties,
+    result.extraTimeHomeGoals, result.extraTimeAwayGoals, result.date, result.home, result.away
+  ]);
+  const competitionResults = Object.entries(state.competitions ?? {})
+    .map(([id, item]) => [id, resultSignature(item?.results)])
+    .sort((a, b) => a[0].localeCompare(b[0]));
+  const seasonProgress = Object.entries(state.seasons ?? {})
+    .map(([year, season]) => [year, Object.entries(season?.competitions ?? {})
+      .map(([id, item]) => [id, item?.champion, item?.finalRanking, item?.promoted,
+        item?.relegated, item?.qualifiedForNextSeason, item?.progressSnapshot])
+      .sort((a, b) => a[0].localeCompare(b[0]))])
+    .sort((a, b) => a[0].localeCompare(b[0]));
+  return JSON.stringify([
+    career.id, career.currentDate, career.competitionId, resultSignature(career.matchResults),
+    competitionResults, seasonProgress, state.fixtureSchedule ?? {}, futureSeasonYears, minRestDays
+  ]);
+}
 function groupKey(match) {
   return [match.competitionId, match.seasonYear, match.phase ?? "", match.round ?? "", match.date ?? ""].join("|");
 }
@@ -101,6 +123,9 @@ export function buildGlobalFixtureSchedule(career, {
   const firstYear = Math.max(2027, Number(career.currentDate.slice(0, 4)));
   const lastYear = Math.min(2100, firstYear + Math.max(0, Number(futureSeasonYears) || 0));
   const savedSchedule = career.globalFootballState?.fixtureSchedule ?? {};
+  const cacheKey = getScheduleFingerprint(career, catalog, futureSeasonYears, minRestDays);
+  const cached = scheduleCache.get(career.id);
+  if (cached && cached.key === cacheKey && cached.catalog === catalog && cached.factory === seasonEngineFactory) return cached.result;
   const participantsByYear = new Map();
   const all = [];
   for (const competition of catalog) {
@@ -112,6 +137,7 @@ export function buildGlobalFixtureSchedule(career, {
       career.globalFootballState?.competitions?.["copa-centro-oeste-2027"]?.results ?? []
     ] : [];
     const results = mergeResults(saved, selected, ...regional);
+    const resultIds = new Set(results.map(item => item.matchId));
     for (let seasonYear = firstYear; seasonYear <= lastYear; seasonYear++) {
       let engine;
       try {
@@ -162,16 +188,16 @@ export function buildGlobalFixtureSchedule(career, {
       for (const match of engine?.getAvailableMatches?.() ?? []) {
         if (!match || !validDate(match.date) || !match.home || !match.away) continue;
         const storedDate = savedSchedule[match.id];
-        const result = results.find(item => item.matchId === match.id);
+        const hasResult = resultIds.has(match.id);
         all.push({
           ...match,
           competitionId: competition.id,
           competitionName: competition.name ?? competition.shortName ?? competition.id,
           seasonYear,
-          status: result ? "played" : match.status,
+          status: hasResult ? "played" : match.status,
           _baseDate: match.date,
           _storedDate: validDate(storedDate) ? storedDate : null,
-          _fixed: Boolean(result) || isExactOfficialDate(match),
+          _fixed: hasResult || isExactOfficialDate(match),
           _preferredStoredDate: validDate(storedDate) ? storedDate : null,
           _competition: competition
         });
@@ -263,5 +289,8 @@ export function buildGlobalFixtureSchedule(career, {
     String(a.id).localeCompare(String(b.id))
   );
   const scheduleByMatchId = Object.fromEntries(fixtures.map(match => [match.id, match.date]));
-  return { fixtures, scheduleByMatchId, conflicts };
+  const result = { fixtures, scheduleByMatchId, conflicts };
+  scheduleCache.set(career.id, { key: cacheKey, catalog, factory: seasonEngineFactory, result });
+  if (scheduleCache.size > 5) scheduleCache.delete(scheduleCache.keys().next().value);
+  return result;
 }
