@@ -1,3 +1,11 @@
+## [0.159.2] — Etapa 84: ajustes finais dos playoffs e da Coupe de France
+
+- Separa a barragem Ligue 3 x Ligue 2 para que o playoff da Ligue 2 contra a Ligue 1 fique disponível no calendário correto.
+- Ajusta a Coupe de France: os 16 classificados inferiores disputam repescagem para 14 vagas; todos os 18 clubes da Ligue 1 entram nos 16 avos de final.
+- Garante a ordem da simulação francesa: Coupe de France, Ligue 3, Ligue 2, barragem Ligue 3/Ligue 2 e Ligue 1.
+- Atualiza testes de calendário, participantes, promoção/rebaixamento, escudos e sete vagas europeias.
+- Versão 0.159.2; Service Worker v361.
+
 ## [0.159.1] — Etapa 84: playoffs franceses, escudos e vagas europeias
 
 - Associa escudos reais SVG aos 54 clubes franceses e inclui pré-carregamento/caching offline.
