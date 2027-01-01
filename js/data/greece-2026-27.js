@@ -41,10 +41,10 @@ export const greeceCupOnlyClubs2026_27 = Object.freeze([
   cupOnly("niki-volou", "Niki Volou", "Niki_Volou.svg", 21),
   cupOnly("nestos-chrysoupoli", "Nestos Chrysoupoli", "Nestos_Chrysoupoli.svg", 22),
   cupOnly("anagennisi-karditsa", "Anagennisi Karditsa", "Anagennisi_Karditsa.svg", 23),
-  cupOnly("panthrakikos", "Panthrakikos", "https://football-logos.cc/greece/panthrakikos/", 24),
-  cupOnly("apollon-kalamaria", "Apollon Kalamaria", "https://football-logos.cc/greece/apollon-kalamaria/", 25),
-  cupOnly("zakynthos", "Zakynthos", "https://football-logos.cc/greece/aps-zakynthos/", 26),
-  cupOnly("pas-pyrgos", "PAS Pyrgos", "https://colorshexa.com/logos/football/greece/pas-pyrgos/", 27),
+  cupOnly("panthrakikos", "Panthrakikos", null, 24),
+  cupOnly("apollon-kalamaria", "Apollon Kalamaria", null, 25),
+  cupOnly("zakynthos", "Zakynthos", null, 26),
+  cupOnly("pas-pyrgos", "PAS Pyrgos", null, 27),
   cupOnly("ao-trikala", "AO Trikala", "https://commons.wikimedia.org/wiki/Special:FilePath/AO_Trikala_(logo).svg", 28)
 ]);
 
