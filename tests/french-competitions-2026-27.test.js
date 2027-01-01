@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { frenchLeagueClubs2026_27, frenchLeagues2026_27, frenchLigue1Clubs2026_27, frenchLigue2Clubs2026_27, frenchLigue3Clubs2026_27 } from "../js/data/french-leagues-2026-27.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
-import { getCompetitionById } from "../js/data/competitions.js";
+import { competitions, getCompetitionById } from "../js/data/competitions.js";
 import { getCompetitionRules } from "../js/data/competition-rules.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { createFrenchPromotionPlayoffEngine } from "../js/core/french-promotion-playoff-engine.js";
@@ -157,6 +157,27 @@ test("Etapa 84: Coupe de France mantém os 18 clubes da Ligue 1 para os 16 avos"
  assert.equal(roundOf32.length,16);
  const entrants=new Set(roundOf32.flatMap(m=>[m.home,m.away]));
  for(const club of frenchLigue1Clubs2026_27)assert.ok(entrants.has(club.id),club.id+" deve entrar nos 16 avos");
+});
+
+test("Etapa 84: a Ligue 1 gera barragem contra o vencedor dos playoffs da Ligue 2",()=>{
+ const results=completedLeagueResults(L1);
+ const ranking=createSeasonEngine(L1,results).getProgress().finalRanking;
+ const engine=createSeasonEngine(L1,results,{participants:{franceLigue2PromotionWinner:"fr-paris-fc",franceCupWinner:"fr-psg"}});
+ const barrage=engine.getFixtures().filter(m=>m.phase==="promotion-barrage-first-leg"||m.phase==="promotion-barrage-second-leg");
+ assert.equal(barrage.length,2);
+ assert.deepEqual([barrage[0].home,barrage[0].away],["fr-paris-fc",ranking[15]]);
+ assert.equal(barrage[0].date,"2027-06-03");
+ assert.equal(barrage[1].date,"2027-06-06");
+ assert.equal(engine.recordMatchResult(barrage[0].id,{homeGoals:1,awayGoals:0}).ok,true);
+ assert.equal(engine.recordMatchResult(barrage[1].id,{homeGoals:0,awayGoals:0}).ok,true);
+ assert.ok(engine.getProgress().relegated.includes(ranking[15]));
+});
+
+test("Etapa 84: catálogo processa copa, Ligue 3, Ligue 2, barragem e Ligue 1 nessa ordem",()=>{
+ const ids=competitions.map(item=>item.id);
+ const order=[CUP,L3,L2,LOWER_BARRAGE,L1].map(id=>ids.indexOf(id));
+ assert.ok(order.every(index=>index>=0));
+ assert.deepEqual(order,[...order].sort((a,b)=>a-b));
 });
 
 test("Etapa 84: a Ligue 1 distribui sete vagas europeias e redistribui a vaga da copa",()=>{
