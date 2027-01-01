@@ -132,6 +132,22 @@ export function simulateGlobalFootball(career, {
   previousState.seasons ??= {};
   previousState.seasonParticipants ??= {};
   const summary = { fromDate, toDate, simulatedMatches: 0, backfilledMatches: 0, competitions: [], results: [] };
+  // Um clube aparece em muitas partidas; calcular elenco e força uma única vez por avanço.
+  const teamStrengthCache = new Map();
+  const teamPlayersCache = new Map();
+  const clubNameCache = new Map();
+  const getCachedTeamStrength = clubId => {
+    if (!teamStrengthCache.has(clubId)) teamStrengthCache.set(clubId, strengthValue(getTeamStrength(clubId)));
+    return teamStrengthCache.get(clubId);
+  };
+  const getCachedPlayers = clubId => {
+    if (!teamPlayersCache.has(clubId)) teamPlayersCache.set(clubId, getPlayers(clubId) ?? []);
+    return teamPlayersCache.get(clubId);
+  };
+  const getCachedClubName = clubId => {
+    if (!clubNameCache.has(clubId)) clubNameCache.set(clubId, getClubById(clubId)?.name ?? clubId);
+    return clubNameCache.get(clubId);
+  };
   const firstYear = Number(fromDate.slice(0, 4)), lastYear = Number(toDate.slice(0, 4));
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index);
 
@@ -222,15 +238,15 @@ export function simulateGlobalFootball(career, {
         if (!pending.length) break;
         let recordedAny = false;
         for (const match of pending) {
-          const homeStrength = strengthValue(getTeamStrength(match.home));
-          const awayStrength = strengthValue(getTeamStrength(match.away));
+          const homeStrength = getCachedTeamStrength(match.home);
+          const awayStrength = getCachedTeamStrength(match.away);
           const simulated = simulateMatch({
             match,
-            homeName: getClubById(match.home)?.name ?? match.home,
-            awayName: getClubById(match.away)?.name ?? match.away,
+            homeName: getCachedClubName(match.home),
+            awayName: getCachedClubName(match.away),
             homeStrength, awayStrength,
             teamStrengths: { home: { clubId: match.home, strength: homeStrength }, away: { clubId: match.away, strength: awayStrength } },
-            homePlayers: getPlayers(match.home) ?? [], awayPlayers: getPlayers(match.away) ?? [],
+            homePlayers: getCachedPlayers(match.home), awayPlayers: getCachedPlayers(match.away),
             seed: career.id + ":" + competitionId + ":" + match.id + ":history-" + historicalYear
           });
           if (!simulated.ok) continue;
@@ -342,9 +358,22 @@ export function simulateGlobalFootball(career, {
     catalog: competitionCatalog.filter(item => competitionIds.includes(item.id)),
     futureSeasonYears: Math.max(0, lastYear - firstYear)
   };
+  let pendingCompetitionYears = new Set();
+  previousState.updatedAt ??= fromDate;
+  previousState.scheduleRevision = Number(previousState.scheduleRevision) || 0;
   const refreshGlobalSchedule = () => {
+    previousState.scheduleRevision++;
     const schedule = buildGlobalFixtureSchedule({ ...career, currentDate: validDate(career.currentDate) ? career.currentDate : fromDate, globalFootballState: previousState }, scheduleOptions);
     scheduledMatchById = new Map(schedule.fixtures.map(match => [match.id, match]));
+    pendingCompetitionYears = new Set();
+    const managerDismissed = career.managerJourney?.dismissed === true || career.managerMorale?.dismissed === true;
+    for (const match of schedule.fixtures) {
+      const isManagerMatch = !managerDismissed && match.competitionId !== "chile4-playoff-2027" &&
+        (match.home === career.clubId || match.away === career.clubId);
+      if (!isManagerMatch && match.status !== "played" && match.date <= toDate) {
+        pendingCompetitionYears.add(match.competitionId + ":" + match.seasonYear);
+      }
+    }
     previousState.fixtureSchedule = {
       ...(previousState.fixtureSchedule ?? {}),
       ...schedule.scheduleByMatchId
@@ -400,6 +429,15 @@ export function simulateGlobalFootball(career, {
         ["serieA", "serieB", "serieC", "serieD"].every(key => Array.isArray(participants[key]));
       const hasSupercopaParticipants = Array.isArray(participants?.supercopa) || Array.isArray(participants?.italySupercoppa);
       const hasPortugalParticipants = Array.isArray(participants?.portugalPrimeiraLiga) && Array.isArray(participants?.portugalSegundaLiga);
+      const existingSnapshot = previousState.seasons[String(seasonYear)]?.competitions?.[competitionId];
+      let seasonResultFingerprint = JSON.stringify(resultsForSeason(storedResults, seasonYear).map(result => [
+        result.matchId, result.homeGoals, result.awayGoals, result.homePenalties, result.awayPenalties
+      ]));
+      const participantsFingerprint = JSON.stringify(competitionParticipants);
+      const pendingKey = competitionId + ":" + seasonYear;
+      if (existingSnapshot?.resultsFingerprint === seasonResultFingerprint &&
+          existingSnapshot?.participantsFingerprint === participantsFingerprint &&
+          !pendingCompetitionYears.has(pendingKey)) continue;
       if (seasonYear >= 2028 &&
           ((hasNationalParticipants && !refreshedParticipantYears.has(seasonYear)) ||
            (hasSupercopaParticipants && !refreshedSupercopaYears.has(seasonYear)) ||
@@ -476,6 +514,9 @@ export function simulateGlobalFootball(career, {
         })
       }));
       storedResults = allResults;
+      seasonResultFingerprint = JSON.stringify(resultsForSeason(storedResults, seasonYear).map(result => [
+        result.matchId, result.homeGoals, result.awayGoals, result.homePenalties, result.awayPenalties
+      ]));
       const seasonResults = allResults.filter(result => Number(result.seasonYear) === seasonYear);
       const progress = engine.getProgress();
       const standings = engine.getGroups().map(group => ({ groupId: group.id, name: group.name, rows: engine.getStandings(group.id) }));
@@ -491,6 +532,8 @@ export function simulateGlobalFootball(career, {
         promoted, qualifiedForNextSeason, nationalPlaces,
         finalRanking: progress.finalRanking ?? null, competitionComplete: progress.competitionComplete === true,
         ...(["paraguay-primera-2027", "copa-paraguay-2027", "liga-betplay-colombia-2027", "copa-betplay-colombia-2027", "liga-profesional-argentina-2027", "copa-argentina-2027", "uruguay-primera-2027", "copa-auf-uruguay-2027", "chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "chile4-playoff-2027", "liga-pro-ecuador-2027", "copa-ecuador-2027", "copa-intermedia-ecuador-2027", "germany-bundesliga-2026-27", "germany-2-bundesliga-2026-27", "germany-3-liga-2026-27", "germany-bundesliga-playoff-2026-27", "germany-2-bundesliga-playoff-2026-27", "france-coupe-de-france-2026-27", "france-ligue-1-2026-27", "france-ligue-2-2026-27", "france-ligue-3-2026-27", "france-ligue-3-ligue-2-barrage-2026-27", "portugal-taca-de-portugal-2026-27", "portugal-liga-1-2026-27", "portugal-liga-2-2026-27", "portugal-promotion-playoff-2026-27", "italy-serie-b-2026-27", "italy-serie-c-2026-27", "italy-coppa-italia-2026-27", "italy-supercoppa-2026-27", "copa-do-brasil-2027", "libertadores-2027", "sul-americana-2027", "recopa-sul-americana-2027"].includes(competitionId) ? { progressSnapshot: clone(progress) } : {}),
+        resultsFingerprint: seasonResultFingerprint,
+        participantsFingerprint,
         updatedAt: rangeStart <= rangeEnd ? rangeEnd : null
       };
       if (["chile-primera-2027", "copa-de-la-liga-chile-2027", "copa-chile-2027", "libertadores-2027"].includes(competitionId)) refreshGlobalSchedule();

@@ -139,6 +139,7 @@ function saveCareerMatchResults(career, match, results) {
     ...career,
     globalFootballState: {
       ...previousState,
+      updatedAt: new Date().toISOString(),
       competitions: {
         ...previousCompetitions,
         [competitionId]: { ...previousCompetition, results: results ?? [] }
