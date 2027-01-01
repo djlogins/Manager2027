@@ -184,7 +184,9 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     });
   }
   if (competitionId === "chile-primera-2027") {
-    const teams = getClubsForCompetition(competitionId);
+    const teams = competitionId === "germany-2-bundesliga-2026-27"
+      ? participants?.germany2Bundesliga ?? getClubsForCompetition(competitionId)
+      : participants?.germany3Liga ?? getClubsForCompetition(competitionId);
     const competition = getCompetitionById(competitionId);
     const roundIntervals = Array.from({ length: 29 }, (_, index) => index < 19 ? 11 : 10);
     const league = createNationalLeagueEngine({
@@ -730,7 +732,9 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {
     const league = createNationalLeagueEngine({
-      competitionId, seasonYear, teams: competitionId === "spain-laliga-2026-27" && participants?.spainLaLiga ? participants.spainLaLiga : getClubsForCompetition(competitionId),
+      competitionId, seasonYear, teams: competitionId === "spain-laliga-2026-27" && participants?.spainLaLiga ? participants.spainLaLiga
+        : competitionId === "germany-bundesliga-2026-27" && participants?.germanyBundesliga ? participants.germanyBundesliga
+        : getClubsForCompetition(competitionId),
       startDate: shiftDateYear(europeanLeague.startDate, seasonYear - 1),
       calendar: getCompetitionById(competitionId)?.gameCalendar ?? {},
       savedResults, relegationPlaces: europeanLeague.relegationPlaces,
