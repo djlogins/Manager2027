@@ -6,6 +6,7 @@ import { createItalianCoppaItaliaSeasonEngine } from "./italian-coppa-italia-eng
 import { createSpanishSegundaSeasonEngine, createSpanishPrimeraFederacionSeasonEngine } from "./spanish-leagues-engine.js";
 import { createSpanishSupercopaSeasonEngine } from "./spanish-supercopa-engine.js";
 import { createSpanishCopaDelReySeasonEngine } from "./spanish-copa-del-rey-engine.js";
+import { createGermanPromotionPlayoffEngine } from "./german-promotion-playoff-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -676,6 +677,23 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     return league;
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
+  if (competitionId === "germany-bundesliga-playoff-2026-27" || competitionId === "germany-2-bundesliga-playoff-2026-27") {
+    const playoff = createGermanPromotionPlayoffEngine({
+      competitionId, seasonYear,
+      participants: competitionId === "germany-bundesliga-playoff-2026-27"
+        ? participants?.germanyBundesligaPlayoff ?? []
+        : participants?.germany2BundesligaPlayoff ?? [],
+      savedResults
+    });
+    return Object.freeze({
+      getFixtures:playoff.getFixtures,getAvailableMatches:playoff.getAvailableMatches,
+      recordMatchResult:playoff.recordMatchResult,getResults:playoff.getResults,
+      getProgress:playoff.getProgress,getGroups:playoff.getGroups,
+      getStandings:playoff.getStandings,getTopScorers:playoff.getTopScorers,
+      getStatistics:playoff.getStatistics,getRules:playoff.getRules,
+      getNationalPlaces:playoff.getNationalPlaces
+    });
+  }
   if (competitionId === "germany-2-bundesliga-2026-27" || competitionId === "germany-3-liga-2026-27") {
     const teams = getClubsForCompetition(competitionId);
     const competition = getCompetitionById(competitionId);
