@@ -20,7 +20,7 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
   const ranking=base.finalRanking??[];
   if(id===IDS.ligue3&&!internal&&ranking.length===18)internal=createFrenchPromotionPlayoffEngine({competitionId:id,seasonYear,kind:"ligue3-internal",participants:ranking.slice(2,6),savedResults});
   if(id===IDS.ligue2&&!internal&&ranking.length===18)internal=createFrenchPromotionPlayoffEngine({competitionId:id,seasonYear,kind:"ligue2-internal",participants:ranking.slice(2,5),savedResults});
-  const barrageChallenger=id===IDS.ligue2?participants.franceLigue3PromotionWinner:id===IDS.ligue1?participants.franceLigue2PromotionWinner:null;
+  const barrageChallenger=id===IDS.ligue1?participants.franceLigue2PromotionWinner:null;
   const barrageParticipants=barrageChallenger&&ranking[15]?[barrageChallenger,ranking[15]]:null;
   if(barrageParticipants?.length===2&&!barrage)barrage=createFrenchPromotionPlayoffEngine({competitionId:id,seasonYear,kind:id===IDS.ligue2?"ligue3-ligue2-barrage":"ligue2-ligue1-barrage",participants:barrageParticipants,savedResults});
   return {base,internal,barrage,barrageParticipants};
@@ -34,7 +34,7 @@ export function createFrenchLeagueSeasonEngine({competition,competitionId,season
   if(!base.competitionComplete)return {...base,phases:[{id:"league",name:item.name+" — pontos corridos",state:base.matchesPlayed?"in-progress":"scheduled"}]};
   const internalProgress=p.internal?.getProgress()??null,barrageProgress=p.barrage?.getProgress()??null;
   const internalRequired=id===IDS.ligue2||id===IDS.ligue3;
-  const barrageRequired=id===IDS.ligue2||id===IDS.ligue1;
+  const barrageRequired=id===IDS.ligue1;
   const internalComplete=!internalRequired||internalProgress?.competitionComplete===true;
   const barrageComplete=!barrageRequired||barrageProgress?.competitionComplete===true;
   const complete=internalComplete&&barrageComplete;
