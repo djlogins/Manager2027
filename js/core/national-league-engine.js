@@ -64,7 +64,7 @@ function makeFixtures(competitionId, teams, seasonYear, startDate, calendar = {}
 }
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function rowFor(team) {
-  return { clubId: team.id, clubName: team.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, awayGoals: 0, points: 0, yellowCards: 0, redCards: 0 };
+  return { clubId: team.id, clubName: team.name, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, awayGoals: 0, awayWins: 0, awayGoalsAgainst: 0, points: 0, yellowCards: 0, redCards: 0 };
 }
 function compareBasic(a, b) {
   return b.points - a.points || b.wins - a.wins || b.goalDifference - a.goalDifference || b.goalsFor - a.goalsFor;
@@ -93,6 +93,8 @@ function criterionValue(row, criterion, mini) {
     case "goalDifference": return row.goalDifference;
     case "goalsFor": return row.goalsFor;
     case "awayGoals": case "overallAwayGoals": return row.awayGoals ?? 0;
+    case "awayWins": return row.awayWins ?? 0;
+    case "awayGoalDifference": return (row.awayGoals ?? 0) - (row.awayGoalsAgainst ?? 0);
     case "headToHead": return [mini.points, mini.goalDifference, mini.awayGoals];
     case "headToHeadPoints": return mini.points;
     case "headToHeadGoalDifference": return mini.goalDifference;
@@ -203,11 +205,11 @@ export function createNationalLeagueEngine({
       const home = rows.get(match.home), away = rows.get(match.away);
       home.played++; away.played++;
       home.goalsFor += result.homeGoals; home.goalsAgainst += result.awayGoals;
-      away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals; away.awayGoals += result.awayGoals;
+      away.goalsFor += result.awayGoals; away.goalsAgainst += result.homeGoals; away.awayGoals += result.awayGoals; away.awayGoalsAgainst += result.homeGoals;
       home.yellowCards += Number(result.homeYellowCards ?? 0); away.yellowCards += Number(result.awayYellowCards ?? 0);
       home.redCards += Number(result.homeRedCards ?? 0); away.redCards += Number(result.awayRedCards ?? 0);
       if (result.homeGoals > result.awayGoals) { home.wins++; home.points += 3; away.losses++; }
-      else if (result.homeGoals < result.awayGoals) { away.wins++; away.points += 3; home.losses++; }
+      else if (result.homeGoals < result.awayGoals) { away.wins++; away.awayWins++; away.points += 3; home.losses++; }
       else { home.draws++; away.draws++; home.points++; away.points++; }
     }
     return rankRows([...rows.values()].map(row => ({ ...row, goalDifference: row.goalsFor - row.goalsAgainst })), results, fixtures, tiebreakers);
