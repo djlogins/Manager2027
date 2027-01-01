@@ -61,11 +61,14 @@ function preferredCandidates(baseDate, match, competition) {
   const dates = Array.from({ length: 61 }, (_, index) => addDays(baseDate, index));
   if (isFinal(match, competition)) return dates.filter(date => [0, 6].includes(weekday(date)));
   if (isMidweekCompetition(competition)) {
-    return dates.filter(date => [2, 3, 4].includes(weekday(date)))
-      .sort((a, b) => {
-        const priority = value => weekday(value) === 3 ? 0 : 1;
-        return priority(a) - priority(b) || a.localeCompare(b);
-      });
+    const midweek = dates.filter(date => [2, 3, 4].includes(weekday(date)));
+    if (String(competition?.id ?? "").includes("germany-dfb-pokal") && midweek.includes(baseDate)) {
+      return [baseDate, ...midweek.filter(date => date !== baseDate)];
+    }
+    return midweek.sort((a, b) => {
+      const priority = value => weekday(value) === 3 ? 0 : 1;
+      return priority(a) - priority(b) || a.localeCompare(b);
+    });
   }
   return dates;
 }
