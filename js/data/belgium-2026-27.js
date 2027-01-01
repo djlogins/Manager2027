@@ -24,22 +24,22 @@ const belgianClubs = [
 }));
 
 const belgiumCupOnlyClubs = [
-  ["be-beerschot","K. Beerschot VA"],
-  ["be-dender","FCV Dender EH"],
-  ["be-eupen","KAS Eupen"],
-  ["be-francs-borains","Royal Francs Borains"],
-  ["be-hasselt","Sporting Hasselt"],
-  ["be-lokeren","KSC Lokeren"],
-  ["be-patro-eisden","Patro Eisden Maasmechelen"],
-  ["be-rfc-liege","RFC Liège"],
-  ["be-seraing","RFC Seraing"],
-  ["be-virton","Royal Excelsior Virton"],
-  ["be-mons","Renaissance Mons"],
-  ["be-heist","KSK Heist"],
-  ["be-nijlen","KFC Nijlen"],
-  ["be-union-rochefortoise","Union Rochefortoise"],
-  ["be-habay-la-neuve","R.S.C. Habay-la-Neuve"]
-].map(([id,name])=>Object.freeze({id,name,country:"Bélgica",countryId:"belgium",competitionIds:Object.freeze(["belgium-croky-cup-2026-27"])}));
+  ["be-beerschot","K. Beerschot VA","https://beerschot.be/images/logo-colored.png"],
+  ["be-dender","FCV Dender EH","https://images.vrt.be/width1280hx/sporza/soccer/team/default/114755.png?updated=1757419204000"],
+  ["be-eupen","KAS Eupen","https://www.ogol.com.br/img/logos/equipas/8927_imgbank_1687863341.png"],
+  ["be-francs-borains","Royal Francs Borains","https://statics-maker.llt-services.com/prl/images/2023/06/21/xlarge/fd533b11-0291-4371-8be4-7d925c84cdb1.png"],
+  ["be-hasselt","Sporting Hasselt","https://www.footylogos.com/downloads/logo/sporting-hasselt-logo-footylogos.png"],
+  ["be-lokeren","KSC Lokeren","https://teams.spized.com/media/fb/e7/30/1671107077/K.S.C._Lokeren_Oost-Vlaanderen_logo.svg1523839613.png"],
+  ["be-patro-eisden","Patro Eisden Maasmechelen","https://www.ogol.com.br/img/logos/equipas/22077_imgbank_1687861473.png"],
+  ["be-rfc-liege","RFC Liège","https://r2.thesportsdb.com/images/media/team/badge/o4tofi1687871593.png"],
+  ["be-seraing","RFC Seraing","https://assets.football-logos.cc/logos/belgium/1500x1500/seraing.a0a7a145.png"],
+  ["be-virton","Royal Excelsior Virton","https://assets.football-logos.cc/logos/belgium/1500x1500/virton.431db7dd.png"],
+  ["be-mons","Renaissance Mons","https://fanshop.raecmons44.be/cdn/shop/files/Mons-logo.png?v=1768412580"],
+  ["be-heist","KSK Heist","https://primary.jwwb.nl/public/u/p/j/temp-bpazrmsmlmyifrylaudz/k-sk_-heist-transparant-high.png?enable=upscale&enable-io=true&fit=bounds&width=1200"],
+  ["be-nijlen","KFC Nijlen","https://www.voetbalinbelgie.be/images/club_logo_van_voetbalvereniging_nijlen-kfc_uit_nijlen.png"],
+  ["be-union-rochefortoise","Union Rochefortoise","https://d1e67q5w736kt2.cloudfront.net/belgique/clubs/union-rochefortoise.jpg"],
+  ["be-habay-la-neuve","R.S.C. Habay-la-Neuve","https://rschabay.be/wp-content/uploads/2025/01/Logo-Habay-700x1024.png"]
+].map(([id,name,crestSource])=>Object.freeze({id,name,country:"Bélgica",countryId:"belgium",competitionIds:Object.freeze(["belgium-croky-cup-2026-27"]),crestSource}));
 
 export const belgiumJupilerProLeagueClubs2026_27 = Object.freeze(belgianClubs);
 export const belgiumCrokyCupOnlyClubs2026_27 = Object.freeze(belgiumCupOnlyClubs);
