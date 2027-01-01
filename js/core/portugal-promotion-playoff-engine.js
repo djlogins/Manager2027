@@ -22,7 +22,7 @@ export function createPortugalPromotionPlayoffEngine({competitionId="portugal-pr
  const resultFor=match=>engine.getResults().find(item=>item.matchId===match.id)??null;
  const progress=()=>{
   const first=resultFor(fixtures[0]),second=resultFor(fixtures[1]),champion=winner(first,second,participants),matchesPlayed=Number(Boolean(first))+Number(Boolean(second));
-  return {competitionId,seasonYear,totalMatches:2,matchesPlayed,competitionComplete:Boolean(champion),champion,runnerUp:champion?participants.find(id=>id!==champion):null,finalRanking:champion?[champion,participants.find(id=>id!==champion)]:null,promoted:champion===challenger?[challenger]:[],relegated:champion===incumbent?[challenger]:[],phases:[{id:"playoff",name:"Play-off de acesso/permanência — ida e volta",state:champion?"completed":matchesPlayed?"in-progress":"scheduled",matches:fixtures.map(match=>({...match,...(resultFor(match)?{...resultFor(match),status:"played"}:{})}))}]};
+  return {competitionId,seasonYear,totalMatches:2,matchesPlayed,competitionComplete:Boolean(champion),champion,runnerUp:champion?participants.find(id=>id!==champion):null,finalRanking:champion?[champion,participants.find(id=>id!==champion)]:null,promoted:champion===challenger?[challenger]:[],relegated:champion===challenger?[incumbent]:[],phases:[{id:"playoff",name:"Play-off de acesso/permanência — ida e volta",state:champion?"completed":matchesPlayed?"in-progress":"scheduled",matches:fixtures.map(match=>({...match,...(resultFor(match)?{...resultFor(match),status:"played"}:{})}))}]};
  };
  return Object.freeze({
   getFixtures:()=>fixtures.map(match=>({...match})),
