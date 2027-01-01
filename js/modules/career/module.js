@@ -14,6 +14,7 @@ import { validateManagerBirthDate, applyManagerRetirement } from "../../core/man
 import { createSeasonEngine } from "../../core/season-engine.js";
 import { simulateGlobalFootball } from "../../core/global-football-simulation.js";
 import { getBrazilianSeasonParticipants } from "../../core/national-season-transition.js";
+import { getFrenchPlayoffParticipants, getFrenchSeasonParticipants } from "../../core/french-season-transition.js";
 import { getSupercopaParticipants } from "../../core/supercopa-do-brasil-engine.js";
 import { processGlobalPlayerDevelopment } from "../../core/global-player-development.js";
 import { processGlobalMarket, respondToGlobalMarketOffer } from "../../core/global-market-ai.js";
@@ -106,10 +107,14 @@ function getCareerSeasonYear(career) {
     Number.isInteger(storedSeason) && storedSeason >= 2027 ? storedSeason : 2027;
 }
 function getCareerSeasonParticipants(career, seasonYear, competitionId) {
-  const participants = getBrazilianSeasonParticipants(career.globalFootballState, seasonYear);
-  if (competitionId !== "supercopa-do-brasil-2027") return participants;
-  const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
-  return { ...(participants ?? {}), ...(qualified ? { supercopa: qualified } : {}) };
+  const state = career.globalFootballState;
+  const participants = getBrazilianSeasonParticipants(state, seasonYear);
+  const french = getFrenchSeasonParticipants(state, seasonYear);
+  const frenchPlayoffs = getFrenchPlayoffParticipants(state, seasonYear, competitionId);
+  const combined = { ...(participants ?? {}), ...(french ?? {}), ...(frenchPlayoffs ?? {}) };
+  if (competitionId !== "supercopa-do-brasil-2027") return Object.keys(combined).length ? combined : null;
+  const qualified = getSupercopaParticipants(state, seasonYear);
+  return { ...combined, ...(qualified ? { supercopa: qualified } : {}) };
 }
 function createCareerSeasonEngine(career) {
   const seasonYear = getCareerSeasonYear(career);
