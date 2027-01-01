@@ -536,9 +536,10 @@ export function simulateGlobalFootball(career, {
       const progress = engine.getProgress();
       // Alguns motores de competições eliminatórias ou legadas não expõem grupos/classificação.
       // O avanço global não pode falhar por uma API opcional ausente.
-      const groups = typeof engine.getGroups === "function" ? engine.getGroups() : [];
+      const groupsResult = typeof engine.getGroups === "function" ? engine.getGroups() : [];
+      const groups = Array.isArray(groupsResult) ? groupsResult : [];
       const standings = typeof engine.getStandings === "function"
-        ? groups.map(group => ({ groupId: group.id, name: group.name, rows: engine.getStandings(group.id) }))
+        ? groups.map(group => ({ groupId: group.id, name: group.name, rows: engine.getStandings(group.id) ?? [] }))
         : [];
       previousState.seasons[String(seasonYear)] ??= { seasonYear, competitions: {} };
       const promoted = Array.isArray(progress.promoted) ? progress.promoted :
