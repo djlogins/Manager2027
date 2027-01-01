@@ -41,10 +41,10 @@ export const greeceCupOnlyClubs2026_27 = Object.freeze([
   cupOnly("niki-volou", "Niki Volou", "Niki_Volou.svg", 20, 29),
   cupOnly("nestos-chrysoupoli", "Nestos Chrysoupoli", "Nestos_Chrysoupoli.svg", 19, 31),
   cupOnly("anagennisi-karditsa", "Anagennisi Karditsa", "Anagennisi_Karditsa.svg", 23, 22),
-  cupOnly("panthrakikos", "Panthrakikos", "https://webp.vp.cdn.pxr.nl/tag/clubs/21z0usjfz2afquuoxqqdr2gz0.png?width=1200", 25),
-  cupOnly("apollon-kalamaria", "Apollon Kalamaria", "https://images.seeklogo.com/logo-png/0/1/apollon-kalamaria-fc-logo-png_seeklogo-9756.png", 24),
-  cupOnly("zakynthos", "Zakynthos", "https://images.seeklogo.com/logo-png/27/1/aps-zakynthos-fc-logo-png_seeklogo-271455.png", 26),
-  cupOnly("pas-pyrgos", "PAS Pyrgos", "https://commons.wikimedia.org/wiki/Special:FilePath/PYRGOS_AFC_OFFICIAL_EMBLEM_2026.svg", 27),
+  cupOnly("panthrakikos", "Panthrakikos", "https://webp.vp.cdn.pxr.nl/tag/clubs/21z0usjfz2afquuoxqqdr2gz0.png?width=1200", 25, 12),
+  cupOnly("apollon-kalamaria", "Apollon Kalamaria", "https://images.seeklogo.com/logo-png/0/1/apollon-kalamaria-fc-logo-png_seeklogo-9756.png", 24, 13),
+  cupOnly("zakynthos", "Zakynthos", "https://images.seeklogo.com/logo-png/27/1/aps-zakynthos-fc-logo-png_seeklogo-271455.png", 26, 11),
+  cupOnly("pas-pyrgos", "PAS Pyrgos", "https://commons.wikimedia.org/wiki/Special:FilePath/PYRGOS_AFC_OFFICIAL_EMBLEM_2026.svg", 27, 8),
   cupOnly("ao-trikala", "AO Trikala", "https://commons.wikimedia.org/wiki/Special:FilePath/AO_Trikala_(logo).svg", 28)
 ]);
 
