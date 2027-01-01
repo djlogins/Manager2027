@@ -5,6 +5,7 @@ import { germanDfbPokalFirstRound2026_27, germanDfbPokalOnlyClubs2026_27 } from 
 import { createGermanDfbPokalSeasonEngine } from "../js/core/german-dfb-pokal-engine.js";
 import { createSeasonEngine } from "../js/core/season-engine.js";
 import { getPlayableCompetitionsForCountry, isValidCareerSelection } from "../js/core/career-selection.js";
+import { processMatchDiscipline, getPlayerDisciplineAvailability } from "../js/core/player-discipline.js";
 
 const ID="germany-dfb-pokal-2026-27";
 
@@ -68,4 +69,20 @@ test("motor geral encaminha a DFB-Pokal ao motor específico",()=>{
  const engine=createSeasonEngine(ID,[],{seasonYear:2027});
  assert.equal(engine.getFixtures().length,32);
  assert.equal(engine.getRules().participants,64);
+});
+
+test("quinta advertência gera suspensão e expulsão pendente passa para a edição seguinte",()=>{
+ const firstCareer={season:2027,competitionId:ID};
+ const yellowMatch={id:ID+"-2027-yellow-test",competitionId:ID,home:"club-a",away:"club-b",date:"2027-05-20"};
+ const yellowEvents=Array.from({length:5},()=>({playerId:"yellow-player",teamId:"club-a",type:"yellow-card"}));
+ const afterYellow=processMatchDiscipline(firstCareer,yellowMatch,{simulation:{events:yellowEvents}});
+ assert.equal(getPlayerDisciplineAvailability(afterYellow,"yellow-player",ID)?.suspendedMatches,1);
+
+ const redMatch={id:ID+"-2027-red-test",competitionId:ID,home:"club-a",away:"club-b",date:"2027-05-29"};
+ const afterRed=processMatchDiscipline(firstCareer,redMatch,{simulation:{events:[{playerId:"red-player",teamId:"club-a",type:"red-card"}]}});
+ const nextSeason={...afterRed,season:2028};
+ assert.equal(getPlayerDisciplineAvailability(nextSeason,"red-player",ID)?.suspendedMatches,1);
+ const nextMatch={id:ID+"-2028-first-test",competitionId:ID,home:"club-a",away:"club-c",date:"2028-08-15"};
+ const afterServe=processMatchDiscipline(nextSeason,nextMatch,{simulation:{events:[]}});
+ assert.equal(getPlayerDisciplineAvailability(afterServe,"red-player",ID),null);
 });
