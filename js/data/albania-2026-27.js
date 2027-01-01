@@ -17,7 +17,7 @@ export const albaniaLeagueClubs2026_27 = [
   club("dinamo-city", "FC Dinamo City", "Dinamo_City.svg", ["albania-superiore-2026-27","albania-cup-2026-27"]),
   club("partizani", "FK Partizani", "Partizani.svg", ["albania-superiore-2026-27","albania-cup-2026-27"]),
   club("tirana", "KF Tirana", "Tirana.svg", ["albania-superiore-2026-27","albania-cup-2026-27"]),
-  club("vora", "FK Vora", "Vora.svg", ["albania-superiore-2026-27","albania-cup-2026-27"]),
+  { ...club("vora", "FK Vora", null, ["albania-superiore-2026-27","albania-cup-2026-27"]), crestSource: "https://commons.wikimedia.org/wiki/Special:FilePath/Fk_vora_2.png" },
   club("teuta", "KF Teuta", "Teuta.svg", ["albania-superiore-2026-27","albania-cup-2026-27"]),
   club("laci", "KF Laçi", "Laç.svg", ["albania-superiore-2026-27","albania-cup-2026-27"]),
   club("skenderbeu", "KF Skënderbeu", "Skënderbeu.svg", ["albania-superiore-2026-27","albania-cup-2026-27"])
