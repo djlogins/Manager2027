@@ -46,7 +46,7 @@ export function createFrenchPromotionPlayoffEngine({competitionId,seasonYear=202
    const semi1=make("promotion-semi-final-1",1,third,sixth,"-05-25",{allowPenalties:true});
    const semi2=make("promotion-semi-final-2",1,fourth,fifth,"-05-25",{allowPenalties:true});
    const winner1=scoreWinner(semi1,resultFor(semi1)),winner2=scoreWinner(semi2,resultFor(semi2));
-   const finalists=[winner1,winner2].filter(Boolean);
+   const finalists=[winner1,winner2].filter(Boolean).sort((a,b)=>participants.indexOf(a)-participants.indexOf(b));
    const final=finalists.length===2?make("promotion-final",2,finalists[0],finalists[1],"-05-28",{allowPenalties:true,neutralVenue:false}):null;
    const winner=final?scoreWinner(final,resultFor(final)):null;
    return {fixtures:[semi1,semi2,...(final?[final]:[])],phases:[
@@ -102,5 +102,5 @@ export function createFrenchPromotionPlayoffEngine({competitionId,seasonYear=202
   const b=getBuilt(),played=b.fixtures.filter(f=>resultFor(f)).length;
   return {competitionId,seasonYear,totalMatches:b.fixtures.length,matchesPlayed:played,competitionComplete:b.complete,champion:b.winner,runnerUp:b.runnerUp,finalRanking:b.complete?[b.winner,b.runnerUp]:null,phases:b.phases};
  };
- return Object.freeze({getFixtures,getAvailableMatches:getFixtures,recordMatchResult,getResults:()=>matchEngine.getResults(),getProgress,getGroups:()=>[{id:"playoff",name:"Playoff de acesso",clubIds:participants}],getStandings:()=>[],getTopScorers:()=>[],getStatistics:()=>({totalMatches:getBuilt().fixtures.length,matchesPlayed:getProgress().matchesPlayed}),getRules:()=>({kind,participants,format:kind.endsWith("barrage")?"Ida e volta, sem regra de gol fora; empate no agregado após 90 minutos: prorrogação e, persistindo, pênaltis.":"Jogo único; empate após 90 minutos decidido por pênaltis."}),getNationalPlaces:()=>({status:getProgress().competitionComplete?"completed":"awaiting-playoff",places:{promotionPlayoff:{clubs:getProgress().finalRanking??[],required:1,status:getProgress().competitionComplete?"decided":"pending"}}})});
+ return Object.freeze({getFixtures,getAvailableMatches:getFixtures,recordMatchResult,getResults:()=>matchEngine.getResults().filter(result=>getFixtures().some(fixture=>fixture.id===result.matchId)),getProgress,getGroups:()=>[{id:"playoff",name:"Playoff de acesso",clubIds:participants}],getStandings:()=>[],getTopScorers:()=>[],getStatistics:()=>({totalMatches:getBuilt().fixtures.length,matchesPlayed:getProgress().matchesPlayed}),getRules:()=>({kind,participants,format:kind.endsWith("barrage")?"Ida e volta, sem regra de gol fora; empate no agregado após 90 minutos: prorrogação e, persistindo, pênaltis.":"Jogo único; empate após 90 minutos decidido por pênaltis."}),getNationalPlaces:()=>({status:getProgress().competitionComplete?"completed":"awaiting-playoff",places:{promotionPlayoff:{clubs:getProgress().finalRanking??[],required:1,status:getProgress().competitionComplete?"decided":"pending"}}})});
 }
