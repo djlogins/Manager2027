@@ -1,4 +1,4 @@
-## [0.160.0] — Etapa 86: correção de sintaxe e catálogo
+## [0.160.1] — Etapa 86: escudos oficiais da Albânia\n\n- Associa escudos SVG transparentes aos dez clubes da Abissnet Superiore e aos seis participantes exclusivos da Kupa e Shqipërisë.\n- Acrescenta teste para garantir que os 16 clubes tenham uma fonte de escudo.\n- Atualiza a versão do aplicativo e do pacote; Service Worker v370.\n\n## [0.160.0] — Etapa 86: correção de sintaxe e catálogo
 
 - Corrige vírgulas inválidas nos catálogos de regulamentos e competições da Albânia, que impediam a importação dos módulos e derrubavam testes de várias competições já existentes.
 - Sincroniza a versão do aplicativo e do pacote; Service Worker v369.
