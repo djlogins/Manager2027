@@ -7,8 +7,8 @@ const aggregateWinner=(first,second)=>{if(!first||!second)return null;const home
 const dates={"first-round":["2026-09-19","2026-09-20","2026-09-20","2026-09-20","2026-09-20","2026-09-20","2026-09-20"],"second-round":["2026-10-17","2026-10-17","2026-10-17","2026-10-18","2026-10-18","2026-10-18","2026-10-18","2026-10-18","2026-10-18","2026-10-18"],"round-of-16":["2026-12-15","2026-12-15","2026-12-16","2026-12-16","2026-12-16","2026-12-17","2026-12-17","2026-12-17"],"quarter-final":["2027-01-20","2027-01-20","2027-01-21","2027-01-21"],"semi-final-first":["2027-02-10","2027-02-11"],"semi-final-second":["2027-04-21","2027-04-22"],final:["2027-05-23"]};
 const names={"first-round":"1ª eliminatória","second-round":"2ª eliminatória","round-of-16":"Oitavas de final","quarter-final":"Quartas de final","semi-final":"Semifinais",final:"Final"};
 export function createPortugalTacaDePortugalSeasonEngine({seasonYear=2027,savedResults=[],participants=null}={}){
- if(seasonYear!==2027)throw new Error("A Taça de Portugal 2026/27 usa os participantes oficiais desta edição; temporadas seguintes dependem da composição das ligas.");
- const teams=participants??portugalCupEligibleClubs2026_27;
+ const teams=participants??(seasonYear===2027?portugalCupEligibleClubs2026_27:null);
+ const shiftDate=value=>String(Number(value.slice(0,4))+(seasonYear-2027))+value.slice(4);
  if(!Array.isArray(teams)||teams.length!==33||new Set(teams.map(t=>t.id)).size!==33||teams.some(t=>t.reserveTeam||t.cupEligible===false))throw new TypeError("A Taça de Portugal adaptada exige 33 clubes elegíveis e sem equipes B.");
  const byId=new Map(teams.map(t=>[t.id,t])),first=teams.filter(t=>t.competitionIds.includes("portugal-liga-1-2026-27")).map(t=>t.id),second=teams.filter(t=>t.competitionIds.includes("portugal-liga-2-2026-27")).map(t=>t.id);
  if(first.length!==18||second.length!==15)throw new Error("A Taça exige 18 clubes da Primeira Liga e 15 elegíveis da Segunda Liga.");
