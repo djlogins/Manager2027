@@ -119,3 +119,19 @@ test("vagas europeias portuguesas 2027/28 são redistribuídas conforme o venced
  assert.equal(places.places.championsLeagueLeaguePhase.clubs.length,2);
  assert.equal(places.places.championsLeagueQualifying.clubs.length,1);
 });
+
+test("a temporada seguinte usa os clubes promovidos/rebaixados e mantém a Taça com 33 elegíveis",()=>{
+ const first=portugalPrimeiraLigaClubs2026_27.map(c=>c.id),second=portugalSegundaLigaClubs2026_27.map(c=>c.id);
+ const challenger=second.filter(id=>!["sporting-cp-b","benfica-b","porto-b"].includes(id))[2],incumbent=first[15];
+ const state={seasonParticipants:{"2027":{portugalPrimeiraLiga:portugalPrimeiraLigaClubs2026_27,portugalSegundaLiga:portugalSegundaLigaClubs2026_27}},seasons:{"2027":{competitions:{
+  [FIRST]:{progressSnapshot:{competitionComplete:true,finalRanking:first}},
+  [SECOND]:{progressSnapshot:{competitionComplete:true,finalRanking:second}},
+  [PLAYOFF]:{progressSnapshot:{competitionComplete:true,champion:challenger,runnerUp:incumbent}}
+ }}}};
+ const next=getPortugalSeasonParticipants(state,2028);
+ const cup=createSeasonEngine(CUP,[],{seasonYear:2028,participants:{portugalCup:next.portugalCup}});
+ const league=createSeasonEngine(FIRST,[],{seasonYear:2028,participants:{...next}});
+ assert.equal(cup.getFixtures().length,7);
+ assert.equal(league.getFixtures()[0].date,"2027-08-09");
+ assert.throws(()=>createSeasonEngine(FIRST,[],{seasonYear:2028}),/Participantes portugueses/);
+});
