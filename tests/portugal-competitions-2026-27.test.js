@@ -60,8 +60,8 @@ test("Play-off português é ida e volta, sem gol fora e com prorrogação no ag
  assert.equal(first.date,"2027-05-29");
  assert.equal(second.date,"2027-06-06");
  assert.equal(playoff.recordMatchResult(first.id,{homeGoals:1,awayGoals:0}).ok,true);
- assert.equal(playoff.recordMatchResult(second.id,{homeGoals:0,awayGoals:1}).reason,"extra-time-required");
- assert.equal(playoff.recordMatchResult(second.id,{homeGoals:0,awayGoals:1,extraTimeHomeGoals:1,extraTimeAwayGoals:0}).ok,true);
+ assert.equal(playoff.recordMatchResult(second.id,{homeGoals:1,awayGoals:0}).reason,"extra-time-required");
+ assert.equal(playoff.recordMatchResult(second.id,{homeGoals:1,awayGoals:0,extraTimeHomeGoals:1,extraTimeAwayGoals:0}).ok,true);
  assert.equal(playoff.getProgress().competitionComplete,true);
 });
 test("Play-off recebe o terceiro clube elegível e o 16º da Primeira Liga",()=>{
