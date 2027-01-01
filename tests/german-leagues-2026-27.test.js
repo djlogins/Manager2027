@@ -24,5 +24,6 @@ test("As divisões alemãs geram 34 e 38 rodadas sem duplicar clubes na rodada",
   assert.equal(byRound.size,rounds);
   for(const group of byRound.values()){const ids=group.flatMap(m=>[m.home,m.away]);assert.equal(ids.length,new Set(ids).size);}
   assert.equal(engine.getGroups()[0].clubIds.length,count);
+  assert.equal(fixtures.at(-1).date,getCompetitionById(id).endDate);
  }
 });
