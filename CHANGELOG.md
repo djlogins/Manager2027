@@ -1,3 +1,12 @@
+## [0.159.1] — Etapa 84: playoffs franceses, escudos e vagas europeias
+
+- Associa escudos reais SVG aos 54 clubes franceses e inclui pré-carregamento/caching offline.
+- Automatiza os playoffs da Ligue 2 (4º x 5º; vencedor x 3º) e da Ligue 3 (3º x 6º; 4º x 5º; final).
+- Automatiza as barragens de acesso/permanência entre Ligue 3 x Ligue 2 e Ligue 2 x Ligue 1, em ida e volta, com prorrogação e pênaltis quando necessários.
+- Mantém a regra do projeto de não rebaixar clubes da Ligue 3 para divisão inferior e calcula a composição das três divisões para a temporada seguinte.
+- Implementa sete vagas francesas para UEFA 2027/28, com redistribuição da vaga da Coupe de France conforme a posição do campeão.
+- Atualiza testes, versão para 0.159.1 e cache do Service Worker para v360.
+
 ## [0.159.0] — Etapa 84: futebol francês 2026/27
 
 - Cadastra os 54 clubes das Ligue 1, Ligue 2 e Ligue 3, com 18 participantes por divisão.
