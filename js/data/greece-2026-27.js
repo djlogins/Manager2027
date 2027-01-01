@@ -1,0 +1,54 @@
+// Grécia 2026/27 — participantes masculinos, com escudos oficiais em SVG transparente.
+const LOGO_BASE = "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/greece/";
+const logo = file => LOGO_BASE + encodeURIComponent(file);
+const league = (id, name, crest, cupSeed, europeanEntrant = false) => ({
+  id: "gr-" + id, name, country: "Grécia", countryId: "greece",
+  competitionIds: ["greece-super-league-2026-27", "greece-cup-2026-27"],
+  crestSource: logo(crest), tier: "super-league-1", cupSeed, europeanEntrant
+});
+const cupOnly = (id, name, crest, cupSeed) => ({
+  id: "gr-" + id, name, country: "Grécia", countryId: "greece",
+  competitionIds: ["greece-cup-2026-27"], tier: "super-league-2-cup-only", cupSeed,
+  ...(crest ? { crestSource: crest.startsWith("http") ? crest : logo(crest) } : {})
+});
+
+export const greeceSuperLeagueClubs2026_27 = Object.freeze([
+  league("aek-athens", "AEK Atenas", "AEK_Athens.svg", 1, true),
+  league("olympiacos", "Olympiacos", "Olympiacos.svg", 2, true),
+  league("paok", "PAOK", "PAOK.svg", 3, true),
+  league("panathinaikos", "Panathinaikos", "Panathinaikos.svg", 4, true),
+  league("ofi", "OFI", "OFI.svg", 5, true),
+  league("aris-thessaloniki", "Aris", "Aris_Thessaloniki.svg", 6),
+  league("asteras-tripolis", "Asteras Tripolis", "Asteras_Tripolis.svg", 7),
+  league("atromitos", "Atromitos", "Atromitos.svg", 8),
+  league("kifisia", "A.E. Kifisia", "A.E._Kifisia.svg", 9),
+  league("iraklis", "Iraklis", "Iraklis_Thessaloniki.svg", 10),
+  league("kalamata", "Kalamata", "Kalamata.svg", 11),
+  league("levadiakos", "Levadiakos", "Levadiakos.svg", 12),
+  league("panetolikos", "Panetolikos", "Panetolikos.svg", 13),
+  league("volos", "Volos NFC", "Volos_NFC.svg", 14)
+]);
+
+// Participantes exclusivos da Copa: 13 clubes da Super League 2 (sem equipes B)
+// e o campeão da Copa dos Amadores 2025/26, AO Trikala.
+export const greeceCupOnlyClubs2026_27 = Object.freeze([
+  cupOnly("ael", "AEL", "Larissa.svg", 15),
+  cupOnly("panserraikos", "Panserraikos", "Panserraikos.svg", 16),
+  cupOnly("panionios", "Panionios", "Panionios.svg", 17),
+  cupOnly("marko", "Marko", "Marko.svg", 18),
+  cupOnly("athens-kallithea", "Athens Kallithea", "Athens_Kallithea.svg", 19),
+  cupOnly("hellas-syros", "Hellas Syros", "Hellas_Syros.svg", 20),
+  cupOnly("niki-volou", "Niki Volou", "Niki_Volou.svg", 21),
+  cupOnly("nestos-chrysoupoli", "Nestos Chrysoupoli", "Nestos_Chrysoupoli.svg", 22),
+  cupOnly("anagennisi-karditsa", "Anagennisi Karditsa", "Anagennisi_Karditsa.svg", 23),
+  cupOnly("panthrakikos", "Panthrakikos", "https://football-logos.cc/greece/panthrakikos/", 24),
+  cupOnly("apollon-kalamaria", "Apollon Kalamaria", "https://football-logos.cc/greece/apollon-kalamaria/", 25),
+  cupOnly("zakynthos", "Zakynthos", "https://football-logos.cc/greece/aps-zakynthos/", 26),
+  cupOnly("pas-pyrgos", "PAS Pyrgos", "https://colorshexa.com/logos/football/greece/pas-pyrgos/", 27),
+  cupOnly("ao-trikala", "AO Trikala", "https://commons.wikimedia.org/wiki/Special:FilePath/AO_Trikala_(logo).svg", 28)
+]);
+
+export const greeceCupParticipants2026_27 = Object.freeze([
+  ...greeceSuperLeagueClubs2026_27,
+  ...greeceCupOnlyClubs2026_27
+]);
