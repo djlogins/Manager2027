@@ -737,6 +737,9 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "italy-supercoppa-2026-27") return createItalianSupercoppaSeasonEngine({ seasonYear, savedResults, participants: participants?.italySupercoppa });
   const europeanLeague = europeanLeagues2026_27.find(item => item.id === competitionId);
   if (europeanLeague) {
+    if (competitionId === "germany-bundesliga-2026-27" && seasonYear >= 2028 && !Array.isArray(participants?.germanyBundesliga)) {
+      throw new Error("A Bundesliga da nova temporada depende da transição oficial da carreira alemã.");
+    }
     const league = createNationalLeagueEngine({
       competitionId, seasonYear, teams: competitionId === "spain-laliga-2026-27" && participants?.spainLaLiga ? participants.spainLaLiga
         : competitionId === "germany-bundesliga-2026-27" && participants?.germanyBundesliga ? participants.germanyBundesliga
