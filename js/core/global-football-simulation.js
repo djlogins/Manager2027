@@ -149,7 +149,18 @@ export function simulateGlobalFootball(career, {
     return clubNameCache.get(clubId);
   };
   const firstYear = Number(fromDate.slice(0, 4)), lastYear = Number(toDate.slice(0, 4));
-  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index);
+  // Temporadas divididas (ex.: 2026/27) começam antes do ano civil da temporada.
+  // Inclui a temporada catalogada quando sua janela cruza o período avançado, mesmo
+  // que o ano da carreira ainda seja 2026.
+  const splitYearSeasonYears = competitionCatalog
+    .filter(item => competitionIds.includes(item.id) && item.calendarType === "split-year" &&
+      Number(item.season) >= 2027 && validDate(item.startDate) && validDate(item.endDate) &&
+      item.startDate <= toDate && item.endDate >= fromDate)
+    .map(item => Number(item.season));
+  const years = [...new Set([
+    ...Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index),
+    ...splitYearSeasonYears
+  ])].sort((a, b) => a - b);
 
   // Completa temporadas anteriores ao ano atual quando um save antigo ainda não
   // contém as fases de acesso/rebaixamento necessárias para montar a nova temporada.
@@ -458,8 +469,12 @@ export function simulateGlobalFootball(career, {
         previousState.seasonParticipants[String(seasonYear)] = clone(participants);
       }
       const yearStart = `${seasonYear}-01-01`, yearEnd = `${seasonYear}-12-31`;
-      const rangeStart = fromDate > yearStart ? fromDate : yearStart;
-      const rangeEnd = toDate < yearEnd ? toDate : yearEnd;
+      const splitSeason = competition.calendarType === "split-year" &&
+        validDate(competition.startDate) && validDate(competition.endDate);
+      const seasonStart = splitSeason ? competition.startDate : yearStart;
+      const seasonEnd = splitSeason ? competition.endDate : yearEnd;
+      const rangeStart = fromDate > seasonStart ? fromDate : seasonStart;
+      const rangeEnd = toDate < seasonEnd ? toDate : seasonEnd;
       if (rangeStart <= rangeEnd) {
         let cursor = rangeStart;
         while (cursor <= rangeEnd) {
