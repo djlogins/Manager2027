@@ -13,7 +13,7 @@ test("playoff alemão exige a ida antes de aceitar o resultado da volta",()=>{
  assert.equal(engine.recordMatchResult(second.id,{homeGoals:0,awayGoals:0}).reason,"first-leg-required");
 });
 
-test("playoff alemão é decidido pelo agregado e não usa gol fora",()=>{
+test("playoff alemão decide pelo agregado, sem gol fora, e usa pênaltis na volta",()=>{
  const engine=createGermanPromotionPlayoffEngine({competitionId:TOP,seasonYear:2027,participants:["challenger","incumbent"]});
  const [first,second]=engine.getFixtures();
  assert.equal(engine.recordMatchResult(first.id,{homeGoals:2,awayGoals:0}).ok,true);
@@ -34,29 +34,52 @@ test("os participantes dos playoffs são derivados das classificações finais",
  assert.deepEqual(getGermanPlayoffParticipants(state,2027,LOWER),["t3","s16"]);
 });
 
-test("a transição não inventa quatro promovidos das Regionalligen",()=>{
- assert.equal(getGermanSeasonParticipants({seasons:{}},2028),null);
-});
-
-test("transição automática preserva 18 clubes na Bundesliga e na 2. Bundesliga",()=>{
+function completedState({lowerPlayoffWinner="third"}={}) {
  const bundes=getClubsForCompetition("germany-bundesliga-2026-27");
  const second=getClubsForCompetition("germany-2-bundesliga-2026-27");
  const third=getClubsForCompetition("germany-3-liga-2026-27");
- const bRank=bundes.map(c=>c.id),sRank=second.map(c=>c.id),tRank=third.map(c=>c.id);
- const state={seasonParticipants:{"2027":{germanyBundesliga:bundes,germany2Bundesliga:second,germany3Liga:third}},
+ const b=bundes.map(c=>c.id),s=second.map(c=>c.id),t=third.map(c=>c.id);
+ const topWinner=s[2],topRunner=b[15];
+ const lowerWinner=lowerPlayoffWinner==="third"?t[2]:s[15];
+ const lowerRunner=lowerPlayoffWinner==="third"?s[15]:t[2];
+ return {b,s,t,state:{
+  seasonParticipants:{"2027":{germanyBundesliga:bundes,germany2Bundesliga:second,germany3Liga:third}},
   seasons:{"2027":{competitions:{
-   "germany-bundesliga-2026-27":{competitionComplete:true,finalRanking:bRank},
-   "germany-2-bundesliga-2026-27":{competitionComplete:true,finalRanking:sRank},
-   "germany-3-liga-2026-27":{competitionComplete:true,finalRanking:tRank},
-   "germany-bundesliga-playoff-2026-27":{competitionComplete:true,champion:sRank[2],runnerUp:bRank[15]},
-   "germany-2-bundesliga-playoff-2026-27":{competitionComplete:true,champion:tRank[2],runnerUp:sRank[15]}
-  }}}};
+   "germany-bundesliga-2026-27":{competitionComplete:true,finalRanking:b},
+   "germany-2-bundesliga-2026-27":{competitionComplete:true,finalRanking:s},
+   "germany-3-liga-2026-27":{competitionComplete:true,finalRanking:t},
+   "germany-bundesliga-playoff-2026-27":{competitionComplete:true,champion:topWinner,runnerUp:topRunner},
+   "germany-2-bundesliga-playoff-2026-27":{competitionComplete:true,champion:lowerWinner,runnerUp:lowerRunner}
+  }}}
+ }};
+}
+
+test("transição mantém 18 clubes nas duas primeiras divisões e 20 na 3. Liga",()=>{
+ const {b,s,t,state}=completedState();
  const next=getGermanSeasonParticipants(state,2028);
- assert.ok(next);
- assert.equal(next.status,"partial");
+ assert.equal(next.status,"complete");
  assert.equal(next.germanyBundesliga.length,18);
  assert.equal(next.germany2Bundesliga.length,18);
- assert.equal(next.germany3Liga,undefined);
+ assert.equal(next.germany3Liga.length,20);
+ assert.equal(new Set([...next.germanyBundesliga,...next.germany2Bundesliga,...next.germany3Liga].map(c=>c.id)).size,56);
+ assert.ok(next.germanyBundesliga.some(c=>c.id===s[2]));
+ assert.ok(next.germanyBundesliga.includes(next.germanyBundesliga.find(c=>c.id===s[0])));
+ assert.ok(next.germany2Bundesliga.some(c=>c.id===b[15]));
+ assert.ok(next.germany2Bundesliga.some(c=>c.id===t[2]));
+ assert.ok(next.germany3Liga.some(c=>c.id===s[15]));
+ assert.ok(next.germany3Liga.some(c=>c.id===s[16]));
+ assert.ok(next.germany3Liga.some(c=>c.id===s[17]));
+ assert.deepEqual(next.transition.thirdRelegated,[]);
 });
 
+test("se o clube da 2. Bundesliga vence o playoff, permanece e o da 3. Liga não sobe",()=>{
+ const {s,t,state}=completedState({lowerPlayoffWinner:"second"});
+ const next=getGermanSeasonParticipants(state,2028);
+ assert.ok(next.germany2Bundesliga.some(c=>c.id===s[15]));
+ assert.ok(next.germany3Liga.some(c=>c.id===t[2]));
+ assert.equal(next.germany3Liga.length,20);
+});
 
+test("transição aguarda resultados finais e dos dois playoffs",()=>{
+ assert.equal(getGermanSeasonParticipants({seasons:{}},2028),null);
+});
