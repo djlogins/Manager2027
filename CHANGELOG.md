@@ -1,3 +1,12 @@
+## [0.172.0] — Etapa 91: proteção dos salvamentos
+
+- Desativa a compactação em novas gravações; os salvamentos voltam a usar JSON puro.
+- Mantém leitura de arquivos compactados já existentes quando válidos.
+- Cria backup do conteúdo anterior antes de cada gravação.
+- Detecta armazenamento ilegível e bloqueia criação/alteração para não sobrescrever dados potencialmente recuperáveis.
+- Exibe aviso de proteção em vez de apresentar slots vazios quando o arquivo de carreiras está corrompido.
+- Versão 0.172.0 e Service Worker v382.
+
 ## [0.171.0] — Etapa 91: correção da compactação LZW
 
 - Corrige a codificação LZW: o primeiro byte de cada sequência não deve ser inserido antecipadamente no dicionário.
