@@ -1,0 +1,95 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getClubsForCompetition, getClubById } from "../js/data/clubs.js";
+import { getPlayableCompetitionsForCountry } from "../js/data/competitions.js";
+import { createSeasonEngine } from "../js/core/season-engine.js";
+import { createPortugalPromotionPlayoffEngine } from "../js/core/portugal-promotion-playoff-engine.js";
+import { getPortugalPlayoffParticipants, getPortugalSeasonParticipants } from "../js/core/portugal-season-transition.js";
+import { portugalPrimeiraLigaClubs2026_27, portugalSegundaLigaClubs2026_27, portugalCupEligibleClubs2026_27 } from "../js/data/portugal-leagues-2026-27.js";
+
+const FIRST="portugal-liga-1-2026-27",SECOND="portugal-liga-2-2026-27",CUP="portugal-taca-de-portugal-2026-27",PLAYOFF="portugal-promotion-playoff-2026-27";
+test("Portugal 2026/27 cadastra 18 clubes por divisão e 33 elegíveis para a Taça",()=>{
+ assert.equal(portugalPrimeiraLigaClubs2026_27.length,18);
+ assert.equal(portugalSegundaLigaClubs2026_27.length,18);
+ assert.equal(portugalCupEligibleClubs2026_27.length,33);
+ assert.equal(getClubsForCompetition(FIRST).length,18);
+ assert.equal(getClubsForCompetition(SECOND).length,18);
+ assert.equal(getClubsForCompetition(CUP).length,33);
+ assert.equal(portugalSegundaLigaClubs2026_27.filter(c=>c.reserveTeam).length,3);
+ assert.ok([...portugalPrimeiraLigaClubs2026_27,...portugalSegundaLigaClubs2026_27].every(c=>/^https:\/\//.test(c.crestSource)));
+ assert.ok(portugalCupEligibleClubs2026_27.every(c=>c.cupEligible===true&&!c.reserveTeam));
+ for(const id of ["benfica-b","porto-b","sporting-cp-b"]){assert.equal(getClubById(id).cupEligible,false);}
+});
+test("Portugal libera somente as duas ligas e a Taça para carreira",()=>{
+ const playable=getPlayableCompetitionsForCountry("portugal");
+ assert.ok(playable.some(c=>c.id===FIRST));
+ assert.ok(playable.some(c=>c.id===SECOND));
+ assert.ok(playable.some(c=>c.id===CUP));
+ assert.equal(playable.some(c=>c.id===PLAYOFF),false);
+});
+test("Primeira e Segunda Liga geram 306 jogos cada e a Segunda não rebaixa",()=>{
+ const first=createSeasonEngine(FIRST,[],{seasonYear:2027});
+ const second=createSeasonEngine(SECOND,[],{seasonYear:2027});
+ assert.equal(first.getFixtures().length,306);
+ assert.equal(second.getFixtures().length,306);
+ assert.equal(second.getProgress().relegated.length,0);
+ assert.equal(second.getProgress().customRelegationPolicy,"none");
+});
+test("Taça de Portugal adaptada progride de 33 para 16 e conclui as seis etapas",()=>{
+ const cup=createSeasonEngine(CUP,[],{seasonYear:2027});
+ assert.equal(cup.getFixtures().length,7);
+ assert.equal(cup.getProgress().totalMatches,34);
+ let guard=0;
+ while(!cup.getProgress().competitionComplete&&guard++<40){
+  const pending=cup.getAvailableMatches().filter(m=>m.status!=="played");
+  assert.ok(pending.length>0,"a fase seguinte deve ser desbloqueada");
+  for(const match of pending){
+   const input={homeGoals:1,awayGoals:0};
+   if(match.phase==="semi-final-second"){input.extraTimeHomeGoals=1;input.extraTimeAwayGoals=0;}
+   const result=cup.recordMatchResult(match.id,input);
+   assert.equal(result.ok,true,match.id+" "+JSON.stringify(result));
+  }
+ }
+ assert.equal(cup.getProgress().competitionComplete,true);
+ assert.ok(cup.getProgress().champion);
+ assert.equal(cup.getProgress().matchesPlayed,34);
+});
+test("Play-off português é ida e volta, sem gol fora e com prorrogação no agregado",()=>{
+ const playoff=createPortugalPromotionPlayoffEngine({seasonYear:2027,participants:["portimonense","rio-ave"]});
+ const [first,second]=playoff.getFixtures();
+ assert.equal(first.date,"2027-05-29");
+ assert.equal(second.date,"2027-06-06");
+ assert.equal(playoff.recordMatchResult(first.id,{homeGoals:1,awayGoals:0}).ok,true);
+ assert.equal(playoff.recordMatchResult(second.id,{homeGoals:0,awayGoals:1}).reason,"extra-time-required");
+ assert.equal(playoff.recordMatchResult(second.id,{homeGoals:0,awayGoals:1,extraTimeHomeGoals:1,extraTimeAwayGoals:0}).ok,true);
+ assert.equal(playoff.getProgress().competitionComplete,true);
+});
+test("Play-off recebe o terceiro clube elegível e o 16º da Primeira Liga",()=>{
+ const first=portugalPrimeiraLigaClubs2026_27.map(c=>c.id);
+ const second=portugalSegundaLigaClubs2026_27.map(c=>c.id);
+ const state={seasonParticipants:{"2027":{portugalPrimeiraLiga:portugalPrimeiraLigaClubs2026_27,portugalSegundaLiga:portugalSegundaLigaClubs2026_27}},seasons:{"2027":{competitions:{
+  [FIRST]:{progressSnapshot:{competitionComplete:true,finalRanking:first}},
+  [SECOND]:{progressSnapshot:{competitionComplete:true,finalRanking:second}},
+  [CUP]:{progressSnapshot:{competitionComplete:true,champion:"porto"}}
+ }}}};
+ const participants=getPortugalPlayoffParticipants(state,2027,PLAYOFF);
+ assert.deepEqual(participants.portugalPromotionPlayoff,[second.filter(id=>!["sporting-cp-b","benfica-b","porto-b"].includes(id))[2],first[15]]);
+ assert.equal(participants.portugalCupWinner,"porto");
+});
+test("Transição mantém 18 clubes em cada divisão e não rebaixa ninguém da Liga 2",()=>{
+ const first=portugalPrimeiraLigaClubs2026_27.map(c=>c.id);
+ const second=portugalSegundaLigaClubs2026_27.map(c=>c.id);
+ const eligible=second.filter(id=>!["sporting-cp-b","benfica-b","porto-b"].includes(id));
+ const challenger=eligible[2],incumbent=first[15];
+ const state={seasonParticipants:{"2027":{portugalPrimeiraLiga:portugalPrimeiraLigaClubs2026_27,portugalSegundaLiga:portugalSegundaLigaClubs2026_27}},seasons:{"2027":{competitions:{
+  [FIRST]:{progressSnapshot:{competitionComplete:true,finalRanking:[...first.slice(0,15),incumbent,...first.slice(16)]}},
+  [SECOND]:{progressSnapshot:{competitionComplete:true,finalRanking:second}},
+  [PLAYOFF]:{progressSnapshot:{competitionComplete:true,champion:challenger,runnerUp:incumbent}}
+ }}}};
+ const next=getPortugalSeasonParticipants(state,2028);
+ assert.equal(next.portugalPrimeiraLiga.length,18);
+ assert.equal(next.portugalSegundaLiga.length,18);
+ assert.equal(next.portugalSegundaLiga.some(c=>c.id===incumbent),true);
+ assert.equal(next.transition.secondDivisionRelegated.length,0);
+ assert.equal(new Set([...next.portugalPrimeiraLiga,...next.portugalSegundaLiga].map(c=>c.id)).size,36);
+});
