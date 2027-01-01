@@ -2,8 +2,8 @@ import { getClubsForCompetition } from "../data/clubs.js";
 import { frenchLigue1Clubs2026_27, frenchLigue2Clubs2026_27, frenchLigue3Clubs2026_27 } from "../data/french-leagues-2026-27.js";
 import { createMatchEngine } from "./match-engine.js";
 const ID="france-coupe-de-france-2026-27";
-const dates={"ligue3-entry":"2026-10-17","ligue2-entry":"2026-11-14","ligue1-entry":"2026-12-19","round-of-32":"2027-01-09","round-of-16":"2027-02-03","quarter-final":"2027-03-03","semi-final":"2027-04-21","final":"2027-05-15"};
-const names={"ligue3-entry":"Entrada da Ligue 3","ligue2-entry":"Entrada da Ligue 2","ligue1-entry":"Entrada da Ligue 1","round-of-32":"32 avos de final","round-of-16":"Oitavas de final","quarter-final":"Quartas de final","semi-final":"Semifinais",final:"Final"};
+const dates={"ligue3-entry":"2026-10-17","ligue2-entry":"2026-11-14","ligue1-entry":"2026-12-19","round-of-32":"2026-12-19","round-of-16":"2027-01-09","round-of-8":"2027-02-03","quarter-final":"2027-03-03","semi-final":"2027-04-21","final":"2027-05-15"};
+const names={"ligue3-entry":"Entrada da Ligue 3","ligue2-entry":"Entrada da Ligue 2","ligue1-entry":"Entrada da Ligue 1","round-of-32":"32 avos de final","round-of-16":"16 avos de final","round-of-8":"Oitavas de final","quarter-final":"Quartas de final","semi-final":"Semifinais",final:"Final"};
 function shuffle(values,seed){const out=[...values];let n=0;for(let i=out.length-1;i>0;i--){n=(n*9301+49297+seed.charCodeAt(n%seed.length))%233280;const j=n%(i+1);[out[i],out[j]]=[out[j],out[i]];}return out;}
 function winner(match,result){if(!result)return null;const h=result.homeGoals??0,a=result.awayGoals??0;if(h!==a)return h>a?match.home:match.away;const eh=result.extraTimeHomeGoals,ea=result.extraTimeAwayGoals;if(Number.isInteger(eh)&&Number.isInteger(ea)&&eh!==ea)return eh>ea?match.home:match.away;if(Number.isInteger(result.homePenalties)&&Number.isInteger(result.awayPenalties)&&result.homePenalties!==result.awayPenalties)return result.homePenalties>result.awayPenalties?match.home:match.away;return null;}
 export function createFrenchCoupeDeFranceSeasonEngine({seasonYear=2027,savedResults=[],participants=null}={}){
@@ -30,9 +30,9 @@ export function createFrenchCoupeDeFranceSeasonEngine({seasonYear=2027,savedResu
   if(!winners)return {phases,complete:false};
   winners=stage("ligue2-entry",[...winners,...frenchLigue2Clubs2026_27.map(t=>t.id)],16);
   if(!winners)return {phases,complete:false};
-  winners=stage("ligue1-entry",[...winners,...frenchLigue1Clubs2026_27.map(t=>t.id)],32);
+  winners=stage("round-of-32",[...winners,...frenchLigue1Clubs2026_27.map(t=>t.id)],32);
   if(!winners)return {phases,complete:false};
-  const later=[["round-of-32",16],["round-of-16",8],["quarter-final",4],["semi-final",2],["final",1]];
+  const later=[["round-of-16",16],["round-of-8",8],["quarter-final",4],["semi-final",2],["final",1]];
   for(const [phase,target] of later){
    winners=stage(phase,winners,target);
    if(!winners)return {phases,complete:false};
