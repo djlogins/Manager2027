@@ -78,6 +78,8 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/core/portugal-promotion-playoff-engine.js",
     "./js/core/portugal-taca-de-portugal-engine.js",
     "./js/core/greece-engine.js",
+    "./js/core/belgium-croky-cup-engine.js",
+    "./js/data/belgium-2026-27.js",
     "./js/data/greece-2026-27.js",
     "./js/core/portugal-season-transition.js",
     "./js/data/portugal-leagues-2026-27.js",
