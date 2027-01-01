@@ -25,20 +25,21 @@ function sortTable(rows, matches = [], results = new Map(), fallbackOrder = {}) 
     let end=start+1;
     while (end<sorted.length && sorted[start].points===sorted[end].points) end++;
     const group=sorted.slice(start,end), ids=new Set(group.map(row=>row.clubId));
-    const mini=new Map(group.map(row=>[row.clubId,{points:0,goalDifference:0}]));
+    const mini=new Map(group.map(row=>[row.clubId,{points:0,goalDifference:0,goalsFor:0}]));
     for (const match of matches) {
       if (!ids.has(match.home) || !ids.has(match.away)) continue;
       const result=results.get(match.id); if (!result) continue;
       const home=mini.get(match.home),away=mini.get(match.away);
       home.goalDifference+=result.homeGoals-result.awayGoals;
       away.goalDifference+=result.awayGoals-result.homeGoals;
+      home.goalsFor+=result.homeGoals; away.goalsFor+=result.awayGoals;
       if(result.homeGoals>result.awayGoals)home.points+=3;
       else if(result.homeGoals<result.awayGoals)away.points+=3;
       else {home.points++;away.points++;}
     }
     group.sort((a,b)=>{
       const ma=mini.get(a.clubId),mb=mini.get(b.clubId);
-      return mb.points-ma.points || mb.goalDifference-ma.goalDifference ||
+      return mb.points-ma.points || mb.goalDifference-ma.goalDifference || mb.goalsFor-ma.goalsFor ||
         (fallbackOrder[a.clubId]??999)-(fallbackOrder[b.clubId]??999) ||
         b.goalDifference-a.goalDifference || b.goalsFor-a.goalsFor ||
         b.awayGoals-a.awayGoals || b.wins-a.wins || b.awayWins-a.awayWins || a.clubName.localeCompare(b.clubName,"pt-BR");
@@ -156,9 +157,12 @@ export function createGreeceLeagueSeasonEngine({ seasonYear = 2027, teams = [], 
     const standings = getStandings();
     return { competitionId: id, seasonYear, totalMatches: fixtures.length, matchesPlayed: results.size, competitionComplete: complete, champion: complete ? standings.championship[0]?.clubId ?? null : null, relegated: [], finalRanking: complete ? getFinalRanking() : null };
   }
-  function getNationalPlaces() {
+  function getNationalPlaces(cupWinnerId = null) {
     const progress = getProgress(), ranking = progress.finalRanking ?? [], standings = getStandings();
     const place = position => ranking[position - 1] ? [ranking[position - 1]] : [];
+    const cupWinnerPosition = cupWinnerId ? ranking.indexOf(cupWinnerId) + 1 : 0;
+    const cupWinnerInTopFour = cupWinnerPosition >= 1 && cupWinnerPosition <= 4;
+    const fifthPlace = standings.europeanPlayoff?.[0]?.clubId ? [standings.europeanPlayoff[0].clubId] : [];
     return {
       status: progress.competitionComplete ? "provisional-awaiting-domestic-cup-and-UEFA-rebalancing" : "awaiting-season-completion",
       accessList: "UEFA 2027/28",
@@ -168,16 +172,16 @@ export function createGreeceLeagueSeasonEngine({ seasonYear = 2027, teams = [], 
         championsLeagueQualifying: { clubs: place(2), round: "second-qualifying-round", status: progress.competitionComplete ? "provisional" : "pending" },
         europaLeague: { domesticCupWinner: null, leagueCandidate: place(3), round: "second-qualifying-round", status: "pending-domestic-cup-winner-and-UEFA-rebalancing" },
         conferenceLeague: { leagueCandidate: place(4), round: "second-qualifying-round", status: "pending-domestic-cup-and-UEFA-rebalancing" },
-        extraConferenceCandidate: { leagueCandidate: standings.europeanPlayoff?.[0]?.clubId ? [standings.europeanPlayoff[0].clubId] : [], status: "conditional-on-cup-winner-overlap" }
+        extraEuropaLeagueCandidate: { clubs: cupWinnerId ? (cupWinnerInTopFour ? fifthPlace : []) : fifthPlace, round: "play-off-round", status: cupWinnerId ? (cupWinnerInTopFour ? "allocated" : "not-eligible") : "conditional-on-cup-winner-finishing-in-top-four" }
       },
-      note: "Distribuição-base 2027/28: campeão nos play-offs da Champions; vice na 2ª pré-eliminatória da Champions; campeão da Copa nos play-offs da Europa League; 3º na 2ª pré-eliminatória da Europa League; 4º na 2ª pré-eliminatória da Conference League. A redistribuição depende do campeão da Copa e dos ajustes oficiais da UEFA."
+      note: "Distribuição-base 2027/28: campeão nos play-offs da Champions; vice na 2ª pré-eliminatória da Champions; campeão da Copa nos play-offs da Europa League; 3º na 2ª pré-eliminatória da Europa League; 4º na 2ª pré-eliminatória da Conference League. Se o campeão da Copa terminar entre os quatro primeiros, a vaga da Copa na Europa League é redistribuída ao 5º colocado."
     };
   }
   return Object.freeze({
     getFixtures, getAvailableMatches: getFixtures, recordMatchResult, getResults, getProgress, getStandings,
     getTopScorers: () => [], getStatistics: () => ({ totalMatches: fixturesAll().length, matchesPlayed: results.size }),
     getGroups: () => splitSeed ? [{ id: "championship", name: "Play-offs do título", clubIds: splitSeed.top }, { id: "europe", name: "Play-offs europeus", clubIds: splitSeed.europe }, { id: "playout", name: "Play-out", clubIds: splitSeed.bottom }] : null,
-    getRules: () => ({ tiebreakers: ["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor"], firstPhase: { clubs: 14, rounds: 26, matches: 182 }, split: { championshipPlayoff: 4, europeanPlayoff: 4, playout: 6 }, relegationPlaces: 0, pointsHalvedForPositions5to8: true }),
+    getRules: () => ({ tiebreakers: ["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","regularSeasonPosition","goalDifference","goalsFor"], firstPhase: { clubs: 14, rounds: 26, matches: 182 }, split: { championshipPlayoff: 4, europeanPlayoff: 4, playout: 6 }, relegationPlaces: 0, pointsHalvedForPositions5to8: true }),
     getNationalPlaces,
     getCoverage: () => "14 clubes; 26 rodadas regulares; depois, play-offs 1–4 (6 jogos por clube), 5–8 (6 jogos por clube, pontos reduzidos à metade e arredondados para cima) e play-out 9–14 (10 jogos por clube). Sem rebaixamento no Manager2027."
   });
