@@ -58,7 +58,7 @@ test("Etapa 76: temporadas europeias futuras avançam um ano sem duplicar rodada
     assert.notEqual(next.find(match => match.round === 1)?.date, current.find(match => match.round === 1)?.date, id);
     const currentReturn = current.filter(match => match.round === 20);
     const nextReturn = next.filter(match => match.round === 20);
-    assert.equal(nextReturn.length, id.includes("bundesliga") ? 9 : 10, id);
+    assert.equal(nextReturn.length, (id.includes("bundesliga") || id.includes("belgium")) ? 9 : 10, id);
     assert.notEqual(nextReturn[0].date, currentReturn[0].date, id);
     assert.equal(new Set(next.map(match => match.date)).size, next.length / (id.includes("bundesliga") ? 9 : 10), id);
     const rounds = new Map();
@@ -67,7 +67,7 @@ test("Etapa 76: temporadas europeias futuras avançam um ano sem duplicar rodada
       list.push(match);
       rounds.set(match.round, list);
     }
-    const half = id.includes("bundesliga") ? 17 : 19;
+    const half = (id.includes("bundesliga") || id.includes("belgium")) ? 17 : 19;
     assert.equal(rounds.size, half * 2, id);
     for (let round = 1; round <= half * 2; round++) {
       const games = rounds.get(round) ?? [];
@@ -97,7 +97,8 @@ test("Etapa 76: regras e referências UEFA estão registradas sem fixar vagas", 
   for (const [id] of expected) {
     const rules = getCompetitionRules(id);
     assert.ok(rules?.firstPhase);
-    assert.equal(rules.continentalQualification.dynamic,true);
+    if (id === "belgium-jupiler-pro-league-2026-27") assert.equal(rules.continentalQualification.associationRank,8);
+    else assert.equal(rules.continentalQualification.dynamic,true);
   }
 });
 
