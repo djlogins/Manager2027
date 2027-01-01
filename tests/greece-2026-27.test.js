@@ -14,6 +14,10 @@ test("Etapa 88: Grécia cadastra 14 clubes da primeira divisão e 28 participant
   assert.ok(greeceSuperLeagueClubs2026_27.every(club=>club.crestSource));
   assert.ok(greeceCupOnlyClubs2026_27.some(club=>club.id==="gr-ao-trikala"));
   assert.ok(greeceCupOnlyClubs2026_27.every(club=>club.crestSource));
+  const cupClubs=getClubsForCompetition("greece-cup-2026-27");
+  assert.equal(cupClubs.find(club=>club.id==="gr-levadiakos").cupSeed,5);
+  assert.equal(cupClubs.find(club=>club.id==="gr-ofi").cupSeed,6);
+  assert.equal(cupClubs.find(club=>club.id==="gr-ao-trikala").cupSeed,28);
   assert.deepEqual(greeceSuperLeagueClubs2026_27.filter(club=>club.uelLeaguePhase).map(club=>club.id).sort(),["gr-ofi","gr-olympiacos"]);
   assert.ok(greeceCupOnlyClubs2026_27.every(club=>club.competitionIds.length===1&&club.competitionIds[0]==="greece-cup-2026-27"));
 });
@@ -49,6 +53,8 @@ test("Etapa 88: vagas europeias gregas 2027/28 seguem o coeficiente-base da asso
 test("Etapa 88: Copa da Grécia cria 11 classificados e League Phase de 16 clubes com 2 jogos em casa e 2 fora", () => {
   const engine=createGreeceCupSeasonEngine({teams:getClubsForCompetition("greece-cup-2026-27")});
   assert.equal(engine.getRules().participants,28);
+  assert.equal(engine.getRules().playerEligibility.minimumGreekNationalTeamEligiblePlayers,2);
+  assert.equal(engine.getRules().final.venue,"OAKA");
   const first=engine.getFixtures().find(match=>match.phase==="qualifying-1");
   assert.ok(first);
   assert.equal(first.home,"gr-ao-trikala");
@@ -80,4 +86,31 @@ test("Etapa 88: Copa da Grécia dá ao campeão a vaga-base no play-off da Europ
   assert.equal(rules.playerEligibility.minimumGreekNationalTeamEligiblePlayers,2);
   assert.equal(rules.playerEligibility.birthDateFrom,"2004-01-01");
   assert.equal(getCompetitionById("greece-cup-2026-27").status,"available");
+});
+
+test("Etapa 88: semifinais têm a volta na casa do vencedor do 1º ou 2º quarto e a final exige prorrogação", () => {
+  const engine=createGreeceCupSeasonEngine({teams:getClubsForCompetition("greece-cup-2026-27")});
+  const first=engine.getFixtures().find(match=>match.phase==="qualifying-1");
+  engine.recordMatchResult(first.id,{homeGoals:1,awayGoals:0});
+  for(const match of engine.getFixtures().filter(match=>match.phase==="qualifying-2")) engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0});
+  for(const match of engine.getFixtures().filter(match=>match.phase==="league-phase")) engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0});
+  for(const match of engine.getFixtures().filter(match=>match.phase==="playoff")) engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0});
+  for(const match of engine.getFixtures().filter(match=>match.phase==="quarter-final")) engine.recordMatchResult(match.id,{homeGoals:1,awayGoals:0});
+  const semis=engine.getFixtures().filter(match=>match.phase==="semi-final");
+  assert.equal(semis.length,4);
+  for(const firstLeg of semis.filter(match=>match.leg===1)) {
+    const secondLeg=semis.find(match=>match.tieIndex===firstLeg.tieIndex&&match.leg===2);
+    assert.equal(secondLeg.home,firstLeg.away);
+    assert.equal(secondLeg.away,firstLeg.home);
+    engine.recordMatchResult(firstLeg.id,{homeGoals:1,awayGoals:0});
+    assert.equal(engine.recordMatchResult(secondLeg.id,{homeGoals:1,awayGoals:0}).reason,"extra-time-required");
+    assert.equal(engine.recordMatchResult(secondLeg.id,{homeGoals:1,awayGoals:0,extraTimeHomeGoals:0,extraTimeAwayGoals:0}).reason,"penalties-required");
+    assert.equal(engine.recordMatchResult(secondLeg.id,{homeGoals:1,awayGoals:0,extraTimeHomeGoals:1,extraTimeAwayGoals:0}).ok,true);
+  }
+  const final=engine.getFixtures().find(match=>match.phase==="final");
+  assert.ok(final);
+  assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:1}).reason,"extra-time-required");
+  assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:1,extraTimeHomeGoals:0,extraTimeAwayGoals:0}).reason,"penalties-required");
+  assert.equal(engine.recordMatchResult(final.id,{homeGoals:1,awayGoals:1,extraTimeHomeGoals:1,extraTimeAwayGoals:0}).ok,true);
+  assert.equal(engine.getProgress().champion,final.home);
 });
