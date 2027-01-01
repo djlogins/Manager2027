@@ -57,6 +57,9 @@ test("Etapa 89: Croky Cup cria eliminatórias, mata-mata, semifinais em ida e vo
  assert.equal(round32.length,16);
  for(const match of round32) assert.equal(e.recordMatchResult(match.id,{homeGoals:1,awayGoals:0}).ok,true);
  assert.equal(e.getFixtures().filter(m=>m.phase==="round-of-16").length,8);
+ assert.equal(e.getRules().participants,33);
+ assert.equal(e.getRules().preliminary.extraTime,false);
+ assert.equal(e.getRules().roundOf32.matches,16);
  assert.equal(e.getRules().semiFinals.legs,2);
  assert.equal(e.getRules().final.legs,1);
 });
