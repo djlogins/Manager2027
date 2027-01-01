@@ -97,6 +97,7 @@ test("bloco UEFA cobre as associações elegíveis sem inventar liga para Liecht
 
 test("competições europeias liberadas aparecem na carreira", () => {
   const playable = {
+    belgium:["belgium-jupiler-pro-league-2026-27"],
     england:["england-premier-league-2026-27"],
     spain:["spain-copa-del-rey-2026-27","spain-laliga-2026-27","spain-primera-federacion-2026-27","spain-segunda-2026-27","spain-supercopa-2026-27"],
     germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27","germany-dfb-pokal-2026-27"],

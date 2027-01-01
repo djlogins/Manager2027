@@ -15,6 +15,7 @@ import { createPortugalLeagueSeasonEngine } from "./portugal-leagues-engine.js";
 import { createAlbaniaLeagueSeasonEngine } from "./albania-engine.js";
 import { createAlbaniaCupSeasonEngine } from "./albania-cup-engine.js";
 import { createGreeceLeagueSeasonEngine, createGreeceCupSeasonEngine } from "./greece-engine.js";
+import { createBelgiumCupSeasonEngine } from "./belgium-croky-cup-engine.js";
 import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
 import { createPortugalTacaDePortugalSeasonEngine } from "./portugal-taca-de-portugal-engine.js";
 import { createNetherlandsLeagueSeasonEngine } from "./netherlands-leagues-engine.js";
@@ -121,6 +122,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     });
   }
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "belgium-croky-cup-2026-27") return createBelgiumCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "albania-cup-2026-27") return createAlbaniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "greece-cup-2026-27") return createGreeceCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "greece-super-league-2026-27") {
@@ -819,11 +821,12 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
           associationRank: access.associationRank,
           places: {
             championsLeagueLeaguePhase: { clubs: ranking.slice(0, access.championsLeagueLeaguePhase), required: access.championsLeagueLeaguePhase, status: progress.competitionComplete ? "provisional" : "pending" },
-            europaLeagueLeaguePhase: { domesticCupWinner: null, leagueCandidate: place(access.europaLeague.leaguePosition), status: "pending-domestic-cup-winner-and-titleholder-rebalancing" },
-            conferenceLeagueLeaguePhase: { leagueCandidate: place(access.conferenceLeague.leaguePosition), status: "pending-domestic-cup-and-titleholder-rebalancing" },
+            championsLeagueQualifying: access.championsLeagueQualifying ? { clubs: place(access.championsLeagueQualifying.leaguePosition), round: access.championsLeagueQualifying.round, status: progress.competitionComplete ? "provisional" : "pending" } : null,
+            europaLeagueLeaguePhase: { domesticCupWinner: null, cupWinnerRound: access.europaLeague.cupWinnerRound ?? "league-phase", leagueCandidate: place(access.europaLeague.leaguePosition), leagueCandidateRound: access.europaLeague.round ?? "league-phase", status: "pending-domestic-cup-winner-and-titleholder-rebalancing" },
+            conferenceLeagueLeaguePhase: { leagueCandidate: place(access.conferenceLeague.leaguePosition), conditionalLeagueCandidate: access.europaLeague.cupWinner ? place(access.conferenceLeague.leaguePosition + 1) : [], conditionalIf: access.europaLeague.cupWinner ? "cup-winner-already-qualified-through-league" : null, round: access.conferenceLeague.round ?? "league-phase", status: "pending-domestic-cup-and-titleholder-rebalancing" },
             europeanPerformanceSpot: { status: "pending-final-2026-27-association-coefficients" }
           },
-          note: "A distribuição-base 2027/28 coloca Inglaterra, Itália, Espanha e Alemanha entre as quatro primeiras associações: quatro vagas diretas à fase de liga da Champions, vaga de copa + 5º à Europa League e 6º à Conference League. Ajustes por campeões europeus, vencedor da copa nacional e European Performance Spots continuam pendentes."
+          note: access.associationRank === 8 ? "Bélgica (8º lugar no coeficiente-base) recebe: campeão na fase de liga da Champions; vice na Q3 da Champions; campeão da Copa no play-off da Europa League; 3º na Q2 da Europa League; 4º na Q2 da Conference League. Ajustes de redistribuição UEFA por campeões europeus e vagas de desempenho permanecem condicionais." : "A distribuição-base 2027/28 e os ajustes por campeões europeus, vencedor da copa nacional e European Performance Spots seguem a access list da UEFA para cada associação."
         };
       },
       getCoverage: () => europeanLeague.participantCount + " clubes; " + league.getFixtures().length + " partidas geradas para a temporada 2026/27. As datas geradas não substituem a tabela oficial."

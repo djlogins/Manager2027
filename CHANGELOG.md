@@ -1,3 +1,19 @@
+## [0.164.0] — Etapa 89: correção dos escudos da Bélgica
+
+- Substitui as imagens inconsistentes da Jupiler Pro League por escudos SVG individuais da coleção de futebol belga.
+- Corrige também os escudos dos participantes adicionais da Croky Cup onde há arquivo de clube confirmado; preserva as fontes específicas já cadastradas para os quatro clubes sem arquivo na coleção.
+- Atualiza cache offline do Service Worker para v374 e versão do aplicativo para 0.164.0.
+- Mantém a Croky Cup integrada à carreira belga; clubes da elite entram na fase de 1/16 avos em outubro de 2026.
+
+## [0.163.0] — Etapa 89: Bélgica 2026/27
+
+- Cadastra os 18 clubes oficiais da Jupiler Pro League 2026/27 com escudos individuais e os 15 participantes adicionais da Croky Cup com seus escudos.
+- Implementa pontos corridos em turno e returno: 34 rodadas e 306 partidas, sem playoffs.
+- Mantém os 18 clubes sem rebaixamento por decisão do projeto.
+- Registra os critérios de classificação da RBFA e as cinco vagas UEFA de base para 2027/28 (associação em 8º lugar).
+- Inclui a Croky Cup com 33 participantes ao longo da campanha (18 clubes da elite e 15 equipes exclusivas da Copa), incluindo a preliminar que define os 32 clubes da fase principal, mata-mata, semifinais em ida e volta e final única; as divisões inferiores não ficam disponíveis para carreira.
+- Atualiza versão 0.163.0, testes e cache offline do Service Worker v373.
+
 ## [0.162.0] — Etapa 88: Grécia 2026/27
 
 - Adiciona os 14 clubes da Stoiximan Super League, com escudos oficiais em SVG transparente.

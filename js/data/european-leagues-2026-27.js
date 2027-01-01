@@ -95,6 +95,8 @@ const club = (id, name, country, competitionId) => Object.freeze({
   ...(country === "Alemanha" && officialGermanCrests[id] ? { crestSource: officialGermanCrests[id] } : {})
 });
 
+import { belgiumJupilerProLeagueClubs2026_27 } from "./belgium-2026-27.js";
+
 export const europeanLeagueClubs2026_27 = Object.freeze([
   // Premier League — 2026/27
     club("afc-bournemouth","AFC Bournemouth","Inglaterra","england-premier-league-2026-27"),
@@ -177,14 +179,16 @@ export const europeanLeagueClubs2026_27 = Object.freeze([
     club("sassuolo","Sassuolo","Itália","italy-serie-a-2026-27"),
     club("torino","Torino","Itália","italy-serie-a-2026-27"),
     club("udinese","Udinese","Itália","italy-serie-a-2026-27"),
-    club("venezia","Venezia","Itália","italy-serie-a-2026-27")
+    club("venezia","Venezia","Itália","italy-serie-a-2026-27"),
+  ...belgiumJupilerProLeagueClubs2026_27
 ]);
 
 export const europeanLeagues2026_27 = Object.freeze([
   { id:"england-premier-league-2026-27", countryId:"england", country:"Inglaterra", name:"Premier League 2026/27", shortName:"Premier League", season:2027, startDate:"2026-08-21", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-21", calendarType:"split-year" },
   { id:"spain-laliga-2026-27", countryId:"spain", country:"Espanha", name:"LaLiga EA SPORTS 2026/27", shortName:"LaLiga", season:2027, startDate:"2026-08-14", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-14", calendarType:"split-year" },
   { id:"germany-bundesliga-2026-27", countryId:"germany", country:"Alemanha", name:"Bundesliga 2026/27", shortName:"Bundesliga", season:2027, startDate:"2026-08-28", endDate:"2027-05-22", participantCount:18, relegationPlaces:2, firstMatchDate:"2026-08-21", calendarType:"split-year" },
-  { id:"italy-serie-a-2026-27", countryId:"italy", country:"Itália", name:"Serie A Enilive 2026/27", shortName:"Serie A", season:2027, startDate:"2026-08-23", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-23", calendarType:"split-year" }
+  { id:"italy-serie-a-2026-27", countryId:"italy", country:"Itália", name:"Serie A Enilive 2026/27", shortName:"Serie A", season:2027, startDate:"2026-08-23", endDate:"2027-05-30", participantCount:20, relegationPlaces:3, firstMatchDate:"2026-08-23", calendarType:"split-year" },
+  { id:"belgium-jupiler-pro-league-2026-27", countryId:"belgium", country:"Bélgica", name:"Jupiler Pro League 2026/27", shortName:"Jupiler Pro League", season:2027, startDate:"2026-08-07", endDate:"2027-05-21", participantCount:18, relegationPlaces:0, firstMatchDate:"2026-08-07", calendarType:"split-year" }
 ]);
 
 export const uefaAccessList2027_28 = Object.freeze({
@@ -194,5 +198,6 @@ export const uefaAccessList2027_28 = Object.freeze({
   germany:{associationRank:4,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}},
   france:{associationRank:5,championsLeagueLeaguePhase:3,championsLeagueQualifying:{leaguePosition:4,round:"third-qualifying-round"},europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6,round:"play-off-round"},totalPlaces:7},
   portugal:{associationRank:6,championsLeagueLeaguePhase:2,championsLeagueQualifying:{leaguePosition:3,round:"third-qualifying-round"},europaLeague:{cupWinner:true,leaguePosition:4,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:5,round:"second-qualifying-round"},totalPlaces:5},
+  belgium:{associationRank:8,championsLeagueLeaguePhase:1,championsLeagueQualifying:{leaguePosition:2,round:"third-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},totalPlaces:5},
   greece:{associationRank:11,championsLeaguePlayoff:{leaguePosition:1,round:"play-off-round"},championsLeagueQualifying:{leaguePosition:2,round:"second-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},totalPlaces:5}
 });
