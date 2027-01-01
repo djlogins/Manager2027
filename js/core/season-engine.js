@@ -676,6 +676,34 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     return league;
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
+  if (competitionId === "germany-2-bundesliga-2026-27" || competitionId === "germany-3-liga-2026-27") {
+    const teams = getClubsForCompetition(competitionId);
+    const competition = getCompetitionById(competitionId);
+    const league = createNationalLeagueEngine({
+      competitionId, seasonYear, teams,
+      startDate: shiftDateYear(competition.startDate, seasonYear - 1),
+      calendar: competition.gameCalendar ?? {},
+      savedResults, relegationPlaces: competition.relegationPlaces
+    });
+    return Object.freeze({
+      getFixtures: league.getFixtures, getAvailableMatches: league.getAvailableMatches,
+      recordMatchResult: league.recordMatchResult, getResults: league.getResults,
+      getProgress: () => {
+        const progress = league.getProgress();
+        const ranking = progress.finalRanking ?? [];
+        return { ...progress,
+          promoted: progress.competitionComplete ? ranking.slice(0,2) : [],
+          relegated: progress.competitionComplete ? ranking.slice(-competition.relegationPlaces) : [],
+          phases: [{id:"league",name:competition.name+" — pontos corridos",state:progress.competitionComplete?"completed":progress.matchesPlayed?"in-progress":"scheduled"}]
+        };
+      },
+      getStandings: league.getStandings, getTopScorers: league.getTopScorers,
+      getStatistics: league.getStatistics,
+      getGroups: () => [{id:"geral",name:"Classificação geral",clubIds:teams.map(team=>team.id)}],
+      getRules: () => competition.format,
+      getNationalPlaces: () => ({status:"not-applicable",places:{}})
+    });
+  }
   if (competitionId === "spain-segunda-2026-27") return createSpanishSegundaSeasonEngine({ seasonYear, savedResults, teams: participants?.spainSegunda ?? getClubsForCompetition(competitionId) });
   if (competitionId === "spain-primera-federacion-2026-27") return createSpanishPrimeraFederacionSeasonEngine({ seasonYear, savedResults, groups: participants?.spainPrimeraFederacion ?? null });
   if (competitionId === "spain-supercopa-2026-27") return createSpanishSupercopaSeasonEngine({ seasonYear, savedResults, participants: participants?.spainSupercopa ?? null });
