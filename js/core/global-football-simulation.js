@@ -110,6 +110,10 @@ export function simulateGlobalFootball(career, {
       !competitionIds.includes("chile4-playoff-2027")) {
     competitionIds = [...competitionIds, "chile4-playoff-2027"];
   }
+  const frenchCompetitionIds = ["france-coupe-de-france-2026-27","france-ligue-3-2026-27","france-ligue-2-2026-27","france-ligue-3-ligue-2-barrage-2026-27","france-ligue-1-2026-27"];
+  if (competitionIds.some(id => frenchCompetitionIds.includes(id))) {
+    competitionIds = [...new Set([...competitionIds, ...frenchCompetitionIds])];
+  }
   const previousState = career.globalFootballState?.version >= 1 && career.globalFootballState.competitions
     ? clone(career.globalFootballState)
     : { version: 2, createdAt: fromDate, updatedAt: fromDate, lastProcessedDate: null, competitions: {}, seasons: {}, lastSummary: null };
