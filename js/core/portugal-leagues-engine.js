@@ -10,7 +10,7 @@ function eligibleRanking(ranking,teams){const byId=new Map(teams.map(team=>[team
 export function createPortugalLeagueSeasonEngine({competition,competitionId,seasonYear=2027,teams,savedResults=[],participants={}}={}){
  const item=competition??{id:competitionId,name:competitionId,startDate:"2026-08-09",endDate:"2027-05-16",gameCalendar:{},participantCount:18};
  const id=competitionId??item.id;if(!Object.values(IDS).includes(id))throw new TypeError("Liga portuguesa inválida.");
- const clubs=teams??(id===IDS.first?portugalPrimeiraLigaClubs2026_27:portugalSegundaLigaClubs2026_27);
+ const clubs=teams??(id===IDS.first?(participants.portugalPrimeiraLiga??portugalPrimeiraLigaClubs2026_27):(participants.portugalSegundaLiga??portugalSegundaLigaClubs2026_27));
  const league=createNationalLeagueEngine({competitionId:id,seasonYear,teams:clubs,startDate:shiftYear(item.startDate,seasonYear-1),calendar:{roundIntervals:Array(33).fill(7),minRestDays:3,...(item.gameCalendar??{})},savedResults,relegationPlaces:id===IDS.first?2:0,tiebreakers:getCompetitionRules(id)?.tiebreakers??null});
  let playoff=null;
  const ensurePlayoff=()=>{
