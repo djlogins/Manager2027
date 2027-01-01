@@ -1,10 +1,10 @@
 // Grécia 2026/27 — participantes masculinos, com escudos oficiais em SVG transparente.
 const LOGO_BASE = "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/greece/";
 const logo = file => LOGO_BASE + encodeURIComponent(file);
-const league = (id, name, crest, cupSeed, europeanEntrant = false) => ({
+const league = (id, name, crest, cupSeed, europeanEntrant = false, uelLeaguePhase = false) => ({
   id: "gr-" + id, name, country: "Grécia", countryId: "greece",
   competitionIds: ["greece-super-league-2026-27", "greece-cup-2026-27"],
-  crestSource: logo(crest), tier: "super-league-1", cupSeed, europeanEntrant
+  crestSource: logo(crest), tier: "super-league-1", cupSeed, europeanEntrant, uelLeaguePhase
 });
 const cupOnly = (id, name, crest, cupSeed) => ({
   id: "gr-" + id, name, country: "Grécia", countryId: "greece",
@@ -14,10 +14,10 @@ const cupOnly = (id, name, crest, cupSeed) => ({
 
 export const greeceSuperLeagueClubs2026_27 = Object.freeze([
   league("aek-athens", "AEK Atenas", "AEK_Athens.svg", 1, true),
-  league("olympiacos", "Olympiacos", "Olympiacos.svg", 2, true),
+  league("olympiacos", "Olympiacos", "Olympiacos.svg", 2, true, true),
   league("paok", "PAOK", "PAOK.svg", 3, true),
   league("panathinaikos", "Panathinaikos", "Panathinaikos.svg", 4, true),
-  league("ofi", "OFI", "OFI.svg", 6, true),
+  league("ofi", "OFI", "OFI.svg", 6, true, true),
   league("aris-thessaloniki", "Aris", "Aris_Thessaloniki.svg", 8),
   league("asteras-tripolis", "Asteras Tripolis", "Asteras_Tripolis.svg", 14),
   league("atromitos", "Atromitos", "Atromitos.svg", 9),
