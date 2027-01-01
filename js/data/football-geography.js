@@ -134,8 +134,9 @@ export const footballContinents = Object.freeze([
       available("italy-supercoppa-2026-27", "Supercoppa Italiana 2026/27")
     ]),
     country("portugal", "Portugal", [
-      planned("portugal-primeira-liga", "Primeira Liga"),
-      planned("portugal-liga-2", "Liga Portugal 2")
+      available("portugal-liga-1-2026-27", "Primeira Liga"),
+      available("portugal-liga-2-2026-27", "Liga Portugal 2"),
+      available("portugal-taca-de-portugal-2026-27", "Taça de Portugal")
     ]),
     country("russia", "Rússia", [planned("russia-premier-league", "Russian Premier League")]),
     country("turkey", "Turquia", [planned("turkey-super-lig", "Süper Lig")])

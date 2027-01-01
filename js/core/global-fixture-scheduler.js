@@ -6,6 +6,7 @@ import { createSeasonEngine } from "./season-engine.js";
 import { getBrazilianSeasonParticipants } from "./national-season-transition.js";
 import { getItalianSeasonParticipants, getItalianSupercoppaParticipants } from "./italian-season-transition.js";
 import { getSpanishSeasonParticipants, getSpanishSupercopaParticipants, getSpanishCopaDelReyParticipants } from "./spanish-season-transition.js";
+import { getPortugalPlayoffParticipants, getPortugalSeasonParticipants } from "./portugal-season-transition.js";
 import { getSupercopaParticipants } from "./supercopa-do-brasil-engine.js";
 import { getRecopaParticipants } from "./recopa-sul-americana-engine.js";
 import { getChilePlayoffSetup } from "./chile-qualification.js";
@@ -121,7 +122,9 @@ export function buildGlobalFixtureSchedule(career, {
           const spanish = getSpanishSeasonParticipants(career.globalFootballState, seasonYear);
           const spanishSupercopa = getSpanishSupercopaParticipants(career.globalFootballState, seasonYear);
           const spanishCopa = getSpanishCopaDelReyParticipants(career.globalFootballState, seasonYear);
-          const seasonParticipants = { ...(baseParticipants ?? {}), ...(italianParticipants ? { italySerieB: italianParticipants.serieB, ...(italianParticipants.serieC ? { italySerieC: italianParticipants.serieC } : {}) } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}), ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}), ...(spanishCopa ? { spainCopaDelRey: spanishCopa } : {}) };
+          const portugal = getPortugalSeasonParticipants(career.globalFootballState, seasonYear);
+          const portugalPlayoffs = getPortugalPlayoffParticipants(career.globalFootballState, seasonYear, competition.id);
+          const seasonParticipants = { ...(baseParticipants ?? {}), ...(portugal ?? {}), ...(portugalPlayoffs ?? {}), ...(italianParticipants ? { italySerieB: italianParticipants.serieB, ...(italianParticipants.serieC ? { italySerieC: italianParticipants.serieC } : {}) } : {}), ...(italianSupercoppa ? { italySupercoppa: italianSupercoppa } : {}), ...(spanish ? { spainLaLiga: spanish.spainLaLiga, spainSegunda: spanish.spainSegunda, spainPrimeraFederacion: spanish.spainPrimeraFederacion } : {}), ...(spanishSupercopa ? { spainSupercoppa: spanishSupercopa } : {}), ...(spanishCopa ? { spainCopaDelRey: spanishCopa } : {}) };
           if (competition.id === "supercopa-do-brasil-2027") {
             const qualified = getSupercopaParticipants(career.globalFootballState, seasonYear);
             if (qualified) seasonParticipants.supercopa = qualified;

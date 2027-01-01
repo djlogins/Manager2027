@@ -192,5 +192,6 @@ export const uefaAccessList2027_28 = Object.freeze({
   italy:{associationRank:2,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}},
   spain:{associationRank:3,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}},
   germany:{associationRank:4,championsLeagueLeaguePhase:4,europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6}},
-  france:{associationRank:5,championsLeagueLeaguePhase:3,championsLeagueQualifying:{leaguePosition:4,round:"third-qualifying-round"},europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6,round:"play-off-round"},totalPlaces:7}
+  france:{associationRank:5,championsLeagueLeaguePhase:3,championsLeagueQualifying:{leaguePosition:4,round:"third-qualifying-round"},europaLeague:{cupWinner:true,leaguePosition:5},conferenceLeague:{leaguePosition:6,round:"play-off-round"},totalPlaces:7},
+  portugal:{associationRank:6,championsLeagueLeaguePhase:2,championsLeagueQualifying:{leaguePosition:3,round:"third-qualifying-round"},europaLeague:{cupWinner:true,leaguePosition:4,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:5,round:"second-qualifying-round"},totalPlaces:5}
 });

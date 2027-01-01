@@ -41,7 +41,7 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v361`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v365`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
@@ -74,6 +74,11 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/core/spanish-supercopa-engine.js",
     "./js/core/spanish-copa-del-rey-engine.js",
     "./js/core/german-dfb-pokal-engine.js",
+    "./js/core/portugal-leagues-engine.js",
+    "./js/core/portugal-promotion-playoff-engine.js",
+    "./js/core/portugal-taca-de-portugal-engine.js",
+    "./js/core/portugal-season-transition.js",
+    "./js/data/portugal-leagues-2026-27.js",
     "./js/data/spanish-leagues-2026-27.js",
     "./js/data/spanish-copa-del-rey-2026-27.js",
     "./js/data/german-dfb-pokal-2026-27.js",

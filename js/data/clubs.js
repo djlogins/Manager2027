@@ -1,6 +1,7 @@
 import { LIBERTADORES_2027, SULAMERICANA_2027 } from "./conmebol-2027.js";
 import { europeanLeagueClubs2026_27 } from "./european-leagues-2026-27.js";
 import { frenchLeagueClubs2026_27 } from "./french-leagues-2026-27.js";
+import { portugalPrimeiraLigaClubs2026_27, portugalSegundaLigaClubs2026_27 } from "./portugal-leagues-2026-27.js";
 import { germanLowerDivisionClubs2026_27 } from "./german-leagues-2026-27.js";
 import { italianLeagueClubs2026_27 } from "./italian-leagues-2026-27.js";
 import { italianSerieC2026_27 } from "./italian-leagues-2026-27.js";
@@ -653,6 +654,8 @@ export const clubs = Object.freeze([
   { id: "zamora", name: "Zamora FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"], crest: "assets/crests/venezuela/zamora.svg" },
   ...europeanLeagueClubs2026_27,
   ...frenchLeagueClubs2026_27,
+  ...portugalPrimeiraLigaClubs2026_27,
+  ...portugalSegundaLigaClubs2026_27,
   ...germanLowerDivisionClubs2026_27,
   ...germanDfbPokalOnlyClubs2026_27,
   ...italianLeagueClubs2026_27,
