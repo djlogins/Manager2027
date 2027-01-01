@@ -43,3 +43,28 @@ test("updates an existing career without moving its slot", () => {
   assert.equal(storage.get("career-1").managerName, "Updated");
   assert.equal(storage.get("career-1").matchResults.length, 1);
 });
+
+test("grava e recupera carreiras com armazenamento compactado", () => {
+  mockStorage();
+  const storage = createCareerStorage();
+  const career = {
+    id: "career-compressed",
+    managerName: "Treinador",
+    globalFootballState: {
+      version: 2,
+      fixtureSchedule: Object.fromEntries(Array.from({ length: 1200 }, (_, index) => [
+        `match-${index}`, "2026-10-16"
+      ])),
+      competitions: {
+        "belgium-cup": {
+          results: Array.from({ length: 500 }, (_, index) => ({
+            matchId: `match-${index}`, homeGoals: 2, awayGoals: 1, source: "global-ai"
+          }))
+        }
+      }
+    }
+  };
+  const saved = storage.save(career);
+  assert.equal(saved.ok, true);
+  assert.deepEqual(storage.get(career.id), { ...career, slot: 1 });
+});
