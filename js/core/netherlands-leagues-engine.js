@@ -6,13 +6,13 @@ const unique=v=>[...new Set((v??[]).filter(Boolean))];
 export function createNetherlandsLeagueSeasonEngine({competition,competitionId,seasonYear=2027,teams,savedResults=[],participants={}}={}){
  const id=competitionId??competition?.id;if(!Object.values(IDS).includes(id))throw new TypeError("Competitie neerlandesa inválida.");
  const clubs=teams??(id===IDS.first?netherlandsEredivisieClubs2026_27:netherlandsEersteDivisieClubs2026_27);
- const start=id===IDS.first?"2026-08-14":"2026-08-07";
- const end=id===IDS.first?"2027-05-16":"2027-05-14";
+ const start=id===IDS.first?"2026-08-07":"2026-08-07";
+ const end=id===IDS.first?"2027-05-23":"2027-05-14";
  const year=seasonYear-2027;
  const shift=d=>String(Number(d.slice(0,4))+year)+d.slice(4);
  const rounds=id===IDS.first?34:38;
  const intervals=id===IDS.first?Array(33).fill(8):Array(37).fill(7);
- intervals[id===IDS.first?17:19]=id===IDS.first?14:28;
+ intervals[id===IDS.first?17:19]=id===IDS.first?33:28;
  const league=createNationalLeagueEngine({competitionId:id,seasonYear,teams:clubs,startDate:shift(start),calendar:{roundIntervals:intervals,minRestDays:3},savedResults,relegationPlaces:id===IDS.first?2:0,tiebreakers:getCompetitionRules(id)?.tiebreakers??["goalDifference","goalsFor","wins"]});
  const rawFixtures=league.getFixtures();
  const dateForRound=round=>{const date=new Date(shift(start)+"T12:00:00Z");for(let n=0;n<round-1;n++)date.setUTCDate(date.getUTCDate()+intervals[n]);return date.toISOString().slice(0,10);};
