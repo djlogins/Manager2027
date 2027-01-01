@@ -1,6 +1,6 @@
 ## [0.163.0] — Etapa 89: Bélgica 2026/27
 
-- Cadastra os 18 clubes oficiais da Jupiler Pro League 2026/27 com escudos individuais.
+- Cadastra os 18 clubes oficiais da Jupiler Pro League 2026/27 com escudos individuais e os 15 participantes adicionais da Croky Cup com seus escudos.
 - Implementa pontos corridos em turno e returno: 34 rodadas e 306 partidas, sem playoffs.
 - Mantém os 18 clubes sem rebaixamento por decisão do projeto.
 - Registra os critérios de classificação da RBFA e as cinco vagas UEFA de base para 2027/28 (associação em 8º lugar).
