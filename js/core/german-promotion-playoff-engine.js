@@ -1,17 +1,17 @@
 import { createMatchEngine } from "./match-engine.js";
 
 const unique = values => [...new Set((values ?? []).filter(Boolean))];
-function winnerFromAggregate(first, second, teams) {
+function winnerFromAggregate(first, second, firstFixture, secondFixture, teams) {
   if (!first || !second) return null;
   const totals = new Map([[teams[0], 0], [teams[1], 0]]);
-  totals.set(first.home, totals.get(first.home) + first.homeGoals + (first.extraTimeHomeGoals ?? 0));
-  totals.set(first.away, totals.get(first.away) + first.awayGoals + (first.extraTimeAwayGoals ?? 0));
-  totals.set(second.home, totals.get(second.home) + second.homeGoals + (second.extraTimeHomeGoals ?? 0));
-  totals.set(second.away, totals.get(second.away) + second.awayGoals + (second.extraTimeAwayGoals ?? 0));
+  for (const [result, fixture] of [[first, firstFixture], [second, secondFixture]]) {
+    totals.set(fixture.home, totals.get(fixture.home) + result.homeGoals + (result.extraTimeHomeGoals ?? 0));
+    totals.set(fixture.away, totals.get(fixture.away) + result.awayGoals + (result.extraTimeAwayGoals ?? 0));
+  }
   const [a,b] = teams;
   if (totals.get(a) !== totals.get(b)) return totals.get(a) > totals.get(b) ? a : b;
   if (Number.isInteger(second.homePenalties) && Number.isInteger(second.awayPenalties) && second.homePenalties !== second.awayPenalties) {
-    return second.homePenalties > second.awayPenalties ? second.home : second.away;
+    return second.homePenalties > second.awayPenalties ? secondFixture.home : secondFixture.away;
   }
   return null;
 }
@@ -33,7 +33,7 @@ export function createGermanPromotionPlayoffEngine({ competitionId, seasonYear =
   const resultFor = match => matchEngine.getResults().find(item => item.matchId === match.id) ?? null;
   const progress = () => {
     const first = resultFor(fixtures[0]), second = resultFor(fixtures[1]);
-    const winner = winnerFromAggregate(first, second, participants);
+    const winner = winnerFromAggregate(first, second, fixtures[0], fixtures[1], participants);
     const matchesPlayed = Number(Boolean(first)) + Number(Boolean(second));
     return { competitionId, seasonYear, totalMatches:2, matchesPlayed, competitionComplete:Boolean(winner),
       champion:winner, runnerUp:winner ? participants.find(id=>id!==winner) : null,
@@ -49,7 +49,7 @@ export function createGermanPromotionPlayoffEngine({ competitionId, seasonYear =
       if(!match)return {ok:false,reason:"match-not-available"};
       if(match.round===2 && !resultFor(fixtures[0]))return {ok:false,reason:"first-leg-required"};
       if(!Number.isInteger(input?.homeGoals)||input.homeGoals<0||!Number.isInteger(input?.awayGoals)||input.awayGoals<0)return {ok:false,reason:"invalid-score"};
-      if(match.round===1 && (input.homePenalties!==undefined||input.awayPenalties!==undefined))return {ok:false,reason:"penalties-not-allowed"};
+      if(match.round===1 && (input.homePenalties!==undefined||input.awayPenalties!==undefined||input.extraTimeHomeGoals!==undefined||input.extraTimeAwayGoals!==undefined))return {ok:false,reason:"extra-time-or-penalties-not-allowed"};
       if(match.round===2){
         const first=resultFor(fixtures[0]);
         const firstTotals=new Map([[participants[0],0],[participants[1],0]]);
@@ -59,15 +59,16 @@ export function createGermanPromotionPlayoffEngine({ competitionId, seasonYear =
         currentTotals.set(match.home,currentTotals.get(match.home)+input.homeGoals);
         currentTotals.set(match.away,currentTotals.get(match.away)+input.awayGoals);
         const tiedAfterRegulation=currentTotals.get(participants[0])===currentTotals.get(participants[1]);
-        const hasExtraTime=Number.isInteger(input.extraTimeHomeGoals)&&Number.isInteger(input.extraTimeAwayGoals);
+        const hasExtraTime=input.extraTimeHomeGoals!==undefined&&input.extraTimeAwayGoals!==undefined;
         if(tiedAfterRegulation&&!hasExtraTime)return {ok:false,reason:"extra-time-required"};
         if(!tiedAfterRegulation&&(input.extraTimeHomeGoals!==undefined||input.extraTimeAwayGoals!==undefined||input.homePenalties!==undefined||input.awayPenalties!==undefined))return {ok:false,reason:"extra-time-not-required"};
         if(hasExtraTime){
+          if(!Number.isInteger(input.extraTimeHomeGoals)||input.extraTimeHomeGoals<0||!Number.isInteger(input.extraTimeAwayGoals)||input.extraTimeAwayGoals<0)return {ok:false,reason:"invalid-extra-time"};
           const extraTotals=new Map(currentTotals);
           extraTotals.set(match.home,extraTotals.get(match.home)+input.extraTimeHomeGoals);
           extraTotals.set(match.away,extraTotals.get(match.away)+input.extraTimeAwayGoals);
           const tiedAfterExtraTime=extraTotals.get(participants[0])===extraTotals.get(participants[1]);
-          if(tiedAfterExtraTime&&(!Number.isInteger(input.homePenalties)||!Number.isInteger(input.awayPenalties)||input.homePenalties===input.awayPenalties))return {ok:false,reason:"penalties-required"};
+          if(tiedAfterExtraTime&&(!Number.isInteger(input.homePenalties)||!Number.isInteger(input.awayPenalties)||input.homePenalties<0||input.awayPenalties<0||input.homePenalties===input.awayPenalties))return {ok:false,reason:"penalties-required"};
           if(!tiedAfterExtraTime&&(input.homePenalties!==undefined||input.awayPenalties!==undefined))return {ok:false,reason:"penalties-not-required"};
         }
       }
