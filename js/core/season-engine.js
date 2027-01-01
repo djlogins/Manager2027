@@ -683,7 +683,7 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
   if (competitionId === "germany-dfb-pokal-2026-27") return createGermanDfbPokalSeasonEngine({ seasonYear, savedResults, participants: participants?.germanyDfbPokal ?? null });
-  if (competitionId === "france-coupe-de-france-2026-27") return createFrenchCoupeDeFranceSeasonEngine({ seasonYear, savedResults, participants: participants?.franceCoupeDeFrance ?? null });
+  if (competitionId === "france-coupe-de-france-2026-27") return createFrenchCoupeDeFranceSeasonEngine({ seasonYear, savedResults, participants: participants?.franceCoupeDeFrance ?? null, ligue1Teams: participants?.franceLigue1 ?? null, ligue2Teams: participants?.franceLigue2 ?? null, ligue3Teams: participants?.franceLigue3 ?? null });
   if (competitionId === "germany-bundesliga-playoff-2026-27" || competitionId === "germany-2-bundesliga-playoff-2026-27") {
     const playoff = createGermanPromotionPlayoffEngine({
       competitionId, seasonYear,
