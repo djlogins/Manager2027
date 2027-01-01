@@ -816,8 +816,7 @@ export const competitions = Object.freeze([
   },
   {
     id:"albania-cup-2026-27",name:"Kupa e Shqipërisë 2026/27",shortName:"Copa da Albânia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Albânia",countryId:"albania",federation:"FSHF",tier:"Copa nacional",status:"available",participantCount:16,startDate:"2026-09-16",endDate:"2027-05-20",format:{participants:"16 clubes: dez da Abissnet Superiore e seis convidados exclusivos da copa.",roundOf16:"Partida única.",quarterFinals:"Ida e volta.",semiFinals:"Ida e volta.",final:"Partida única.",qualification:"Campeão classifica-se à UEFA Conference League Q1."},rulesStatus:"manager-simplified-16-club-field; european-qualification-confirmed",calendarPolicy:"Os seis convidados não integram divisão jogável.",officialSource:"FSHF — Kupa e Shqipërisë 2026/27; UEFA Access List 2027/28"
-  }
-
+  },
   {
     id:"greece-super-league-2026-27", name:"Stoiximan Super League 2026/27", shortName:"Super League",
     season:2027, seasonLabel:"2026/27", calendarType:"split-year", country:"Grécia", countryId:"greece", federation:"EPO / Super League Greece",
