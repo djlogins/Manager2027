@@ -1,0 +1,47 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {belgiumJupilerProLeagueClubs2026_27,belgiumCrokyCupClubs2026_27} from "../js/data/belgium-2026-27.js";
+import {getClubsForCompetition} from "../js/data/clubs.js";
+import {getCompetitionById} from "../js/data/competitions.js";
+import {getCompetitionRules} from "../js/data/competition-rules.js";
+import {getCompetitionsForCountry} from "../js/data/football-geography.js";
+import {createSeasonEngine} from "../js/core/season-engine.js";
+import {isValidCareerSelection} from "../js/core/career-selection.js";
+
+test("Etapa 89: Jupiler Pro League 2026/27 tem os 18 clubes oficiais e escudos",()=>{
+ assert.equal(belgiumJupilerProLeagueClubs2026_27.length,18);
+ assert.equal(new Set(belgiumJupilerProLeagueClubs2026_27.map(c=>c.id)).size,18);
+ assert.ok(belgiumJupilerProLeagueClubs2026_27.every(c=>c.crestSource?.startsWith("https://")));
+ assert.equal(getClubsForCompetition("belgium-jupiler-pro-league-2026-27").length,18);
+});
+test("Etapa 89: liga belga está disponível para carreira e todos os clubes são selecionáveis",()=>{
+ const item=getCompetitionsForCountry("belgium").find(c=>c.id==="belgium-jupiler-pro-league-2026-27");
+ assert.equal(item.status,"available");
+ for(const club of belgiumJupilerProLeagueClubs2026_27) assert.equal(isValidCareerSelection({continentId:"europe",countryId:"belgium",competitionId:item.id,clubId:club.id}),true,club.name);
+});
+test("Etapa 89: 18 clubes fazem 34 rodadas e 306 jogos sem playoffs e sem rebaixamento",()=>{
+ const e=createSeasonEngine("belgium-jupiler-pro-league-2026-27"),f=e.getFixtures();
+ assert.equal(f.length,306);assert.equal(new Set(f.map(m=>m.round)).size,34);
+ assert.equal(e.getStandings().length,18);assert.equal(e.getProgress().relegated.length,0);
+ assert.equal(f[0].date,"2026-08-07");
+ assert.equal(f.at(-1).date,"2027-05-21");
+ assert.equal(getCompetitionRules("belgium-jupiler-pro-league-2026-27").relegation.directPlaces,0);
+});
+test("Etapa 89: classificação UEFA 2027/28 e campeão da Copa são registrados",()=>{
+ const r=getCompetitionRules("belgium-jupiler-pro-league-2026-27");
+ assert.equal(r.europeanQualification.associationRank,8);
+ assert.equal(r.europeanQualification.championsLeagueLeaguePhase,1);
+ assert.equal(r.europeanQualification.championsLeagueQualifyingPosition,2);
+ assert.equal(r.europeanQualification.europaLeague.cupWinner,true);
+ assert.equal(r.europeanQualification.europaLeague.leaguePosition,3);
+ assert.equal(r.europeanQualification.conferenceLeague.leaguePosition,4);
+ assert.equal(getCompetitionById("belgium-croky-cup-2026-27").status,"available");
+ assert.equal(belgiumCrokyCupClubs2026_27.length,18);
+});
+test("Etapa 89: Croky Cup cria eliminatórias, mata-mata, semifinais em ida e volta e final",()=>{
+ const e=createSeasonEngine("belgium-croky-cup-2026-27"),f=e.getFixtures();
+ assert.equal(f.filter(m=>m.phase==="preliminary").length,2);
+ assert.equal(f.filter(m=>m.phase==="round-of-16").length,0);
+ assert.equal(e.getRules().semiFinals.legs,2);
+ assert.equal(e.getRules().final.legs,1);
+});
