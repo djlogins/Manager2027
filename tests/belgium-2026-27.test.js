@@ -46,6 +46,7 @@ test("Etapa 89: classificação UEFA 2027/28 e campeão da Copa são registrados
  assert.equal(places.places.conferenceLeagueLeaguePhase.conditionalIf,"cup-winner-already-qualified-through-league");
  assert.equal(getCompetitionById("belgium-croky-cup-2026-27").status,"available");
  assert.equal(belgiumCrokyCupClubs2026_27.length,33);
+ assert.ok(belgiumCrokyCupClubs2026_27.every(c=>c.crestSource?.startsWith("https://")));
  assert.equal(getClubsForCompetition("belgium-croky-cup-2026-27").length,33);
 });
 test("Etapa 89: Croky Cup cria eliminatórias, mata-mata, semifinais em ida e volta e final",()=>{
