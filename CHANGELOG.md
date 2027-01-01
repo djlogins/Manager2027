@@ -1,3 +1,10 @@
+## [0.158.89] — Acessos e rebaixamentos alemães
+
+- Corrige a decisão dos playoffs pelo placar agregado, incluindo prorrogação e pênaltis na volta quando necessários.
+- Aplica os acessos e rebaixamentos entre Bundesliga, 2. Bundesliga e 3. Liga conforme as classificações e os vencedores dos playoffs.
+- Mantém 18 clubes na Bundesliga, 18 na 2. Bundesliga e 20 na 3. Liga; a 3. Liga não rebaixa clubes para Regionalligen.
+- Atualiza testes de transição, calendário europeu, versão e cache offline v356.
+
 ## [0.158.88] — Proteção da transição alemã
 
 - Impede que temporadas alemãs futuras reutilizem listas antigas quando ainda faltarem resultados de acesso/rebaixamento.
