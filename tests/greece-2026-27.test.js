@@ -13,6 +13,7 @@ test("Etapa 88: Grécia cadastra 14 clubes da primeira divisão e 28 participant
   assert.equal(getClubsForCompetition("greece-cup-2026-27").length,28);
   assert.ok(greeceSuperLeagueClubs2026_27.every(club=>club.crestSource));
   assert.ok(greeceCupOnlyClubs2026_27.some(club=>club.id==="gr-ao-trikala"));
+  assert.ok(greeceCupOnlyClubs2026_27.every(club=>club.crestSource));
   assert.ok(greeceCupOnlyClubs2026_27.every(club=>club.competitionIds.length===1&&club.competitionIds[0]==="greece-cup-2026-27"));
 });
 
