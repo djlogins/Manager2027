@@ -11,6 +11,9 @@ import { createGermanDfbPokalSeasonEngine } from "./german-dfb-pokal-engine.js";
 import { createFrenchCoupeDeFranceSeasonEngine } from "./french-coupe-de-france-engine.js";
 import { createFrenchLeagueSeasonEngine } from "./french-leagues-engine.js";
 import { createFrenchPromotionPlayoffEngine } from "./french-promotion-playoff-engine.js";
+import { createPortugalLeagueSeasonEngine } from "./portugal-leagues-engine.js";
+import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
+import { createPortugalTacaDePortugalSeasonEngine } from "./portugal-taca-de-portugal-engine.js";
 import { fixtures2027, fixtureCoverage } from "../data/fixtures-2027.js";
 import { getCompetitionRules } from "../data/competition-rules.js";
 import { getCompetitionById } from "../data/competitions.js";
@@ -684,6 +687,13 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   }
   if (competitionId === "italy-coppa-italia-2026-27") return createItalianCoppaItaliaSeasonEngine({ seasonYear, savedResults });
   if (competitionId === "germany-dfb-pokal-2026-27") return createGermanDfbPokalSeasonEngine({ seasonYear, savedResults, participants: participants?.germanyDfbPokal ?? null });
+  if (competitionId === "portugal-taca-de-portugal-2026-27") return createPortugalTacaDePortugalSeasonEngine({ seasonYear, savedResults, participants: participants?.portugalCup ?? null });
+  if (competitionId === "portugal-promotion-playoff-2026-27") return createPortugalPromotionPlayoffEngine({ seasonYear, savedResults, participants: participants?.portugalPromotionPlayoff ?? [] });
+  if (["portugal-liga-1-2026-27","portugal-liga-2-2026-27"].includes(competitionId)) {
+    const competition = getCompetitionById(competitionId);
+    const teams = competitionId === "portugal-liga-1-2026-27" ? participants?.portugalPrimeiraLiga : participants?.portugalSegundaLiga;
+    return createPortugalLeagueSeasonEngine({ competition, competitionId, seasonYear, teams: teams ?? getClubsForCompetition(competitionId), savedResults, participants: participants ?? {} });
+  }
   if (competitionId === "france-coupe-de-france-2026-27") return createFrenchCoupeDeFranceSeasonEngine({ seasonYear, savedResults, participants: participants?.franceCoupeDeFrance ?? null, ligue1Teams: participants?.franceLigue1 ?? null, ligue2Teams: participants?.franceLigue2 ?? null, ligue3Teams: participants?.franceLigue3 ?? null });
   if (competitionId === "germany-bundesliga-playoff-2026-27" || competitionId === "germany-2-bundesliga-playoff-2026-27") {
     const playoff = createGermanPromotionPlayoffEngine({
