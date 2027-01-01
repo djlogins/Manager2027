@@ -26,7 +26,7 @@ export function createFrenchCoupeDeFranceSeasonEngine({seasonYear=2027,savedResu
   for(const phase of roundNames){
    const shuffled=shuffle(winners,ID+"-"+seasonYear+"-"+phase);
    const target=phase==="entry-round"?32:Math.pow(2,Math.floor(Math.log2(shuffled.length)));
-   const byeCount=Math.max(0,shuffled.length-target);
+   const matchCount=shuffled.length-target;const byeCount=shuffled.length-2*matchCount;
    const byes=shuffled.slice(0,byeCount),playing=shuffled.slice(byeCount);
    matches=[];for(let i=0;i<playing.length;i+=2)matches.push(make(phase,i/2,playing[i],playing[i+1],phase==="final"?{neutralVenue:true,venue:"Stade de France"}:{}));
    const roundWinners=matches.map(m=>winner(m,played.get(m.id)));
