@@ -45,19 +45,20 @@ export function getGermanSeasonParticipants(state,seasonYear,{clubs=clubCatalog}
  const sIds=idsOf(prior.germany2Bundesliga??getClubsForCompetition(IDS.second));
  const tIds=idsOf(prior.germany3Liga??getClubsForCompetition(IDS.third));
  // Bundesliga: 17º e 18º descem; vencedor do playoff de acesso sobe.
- const nextB=unique([...bIds.filter(id=>!br.slice(-2).includes(id)),...sr.slice(0,2),topWinner]);
+ const nextB=unique([...bIds.filter(id=>!br.slice(-2).includes(id)&&id!==br[15]),...sr.slice(0,2),topWinner]);
  // 2. Bundesliga: 17º e 18º descem; vencedor do playoff inferior sobe;
  // 16º permanece apenas se vencer o playoff contra o 3º da 3. Liga.
  const nextS=unique([...sIds.filter(id=>!sr.slice(0,2).includes(id)&&!sr.slice(-2).includes(id)&&id!==sr[2]&&id!==sr[15]),...br.slice(-2),topPlayoff.runnerUp,secondWinner,...tr.slice(0,2)]);
  // A 3. Liga exige quatro campeões promovidos das Regionalligen. Sem essa base,
  // a transição completa não é liberada para evitar preencher vagas com clubes inventados.
  const regionalligaPromoted=state?.seasons?.[String(previous)]?.germanRegionalligaPromoted;
- if(!Array.isArray(regionalligaPromoted)||regionalligaPromoted.length!==4)return null;
- const nextT=unique([...tIds.filter(id=>!tr.slice(0,2).includes(id)&&!tr.slice(-4).includes(id)&&id!==tr[2]),...sIds.filter(id=>sr.slice(-2).includes(id)),secondPlayoff.runnerUp,...regionalligaPromoted]);
- const result={seasonYear,status:"complete",germanyBundesliga:teams(nextB,clubs),germany2Bundesliga:teams(nextS,clubs),germany3Liga:teams(nextT,clubs),
+ const common={seasonYear,status:"partial",germanyBundesliga:teams(nextB,clubs),germany2Bundesliga:teams(nextS,clubs),
   transition:{fromSeason:previous,bundesligaRelegated:br.slice(-2),secondPromoted:sr.slice(0,2),bundesligaPlayoffWinner:topWinner,
-   secondRelegated:sr.slice(-2),thirdPromoted:tr.slice(0,2),secondPlayoffWinner:secondWinner,
-   regionalligaPromoted:[...regionalligaPromoted]}};
- if(result.germanyBundesliga.length!==18||result.germany2Bundesliga.length!==18||result.germany3Liga.length!==20)return null;
- return result;
+   secondRelegated:sr.slice(-2),thirdPromoted:tr.slice(0,2),secondPlayoffWinner:secondWinner}};
+ if(common.germanyBundesliga.length!==18||common.germany2Bundesliga.length!==18)return null;
+ if(!Array.isArray(regionalligaPromoted)||regionalligaPromoted.length!==4)return common;
+ const nextT=unique([...tIds.filter(id=>!tr.slice(0,2).includes(id)&&!tr.slice(-4).includes(id)&&id!==tr[2]),...sIds.filter(id=>sr.slice(-2).includes(id)),secondPlayoff.runnerUp,...regionalligaPromoted]);
+ const germany3Liga=teams(nextT,clubs);
+ if(germany3Liga.length!==20)return common;
+ return {...common,status:"complete",germany3Liga,transition:{...common.transition,regionalligaPromoted:[...regionalligaPromoted]}};
 }
