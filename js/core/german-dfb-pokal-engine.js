@@ -51,7 +51,7 @@ export function createGermanDfbPokalSeasonEngine({seasonYear=2027,savedResults=[
  if(missing.length)throw new Error("Participantes ausentes da DFB-Pokal: "+[...new Set(missing)].join(", "));
  const engine=createMatchEngine(savedResults.filter(result=>String(result.matchId).startsWith(ID+"-"+seasonYear+"-")));
  const results=()=>new Map(engine.getResults().map(result=>[result.matchId,result]));
- const make=(phase,index,home,away,date,extra={})=>({id:ID+"-"+seasonYear+"-"+phase+"-"+String(index+1).padStart(2,"0"),competitionId:ID,seasonYear,phase,round:({"first-round":1,"second-round":2,"round-of-16":3,"quarter-final":4,"semi-final":5,final:6})[phase],home,away,date,status:"scheduled",allowExtraTime:true,allowPenalties:true,varEnabled:phase!=="first-round",dateSource:"official-competition-window",...extra});
+ const make=(phase,index,home,away,date,extra={})=>({id:ID+"-"+seasonYear+"-"+phase+"-"+String(index+1).padStart(2,"0"),competitionId:ID,seasonYear,phase,round:({"first-round":1,"second-round":2,"round-of-16":3,"quarter-final":4,"semi-final":5,final:6})[phase],home,away,date,status:"scheduled",allowExtraTime:true,allowPenalties:true,varEnabled:phase!=="first-round",dateSource:phase==="first-round"?"official-fixture-list":"official-competition-window",...extra});
  function build(){
   const played=results(),phases=[];
   let fixtures=germanDfbPokalFirstRound2026_27.map((item,index)=>make("first-round",index,item.home,item.away,item.date));
@@ -62,7 +62,7 @@ export function createGermanDfbPokalSeasonEngine({seasonYear=2027,savedResults=[
   for(let index=0;index<rounds.length;index++){
    const [phase,pairs]=rounds[index];
    const currentPairs=pairs??drawLaterRound(winners,ID+"-"+seasonYear+"-"+phase);
-   fixtures=currentPairs.map(([home,away],i)=>make(phase,i,home,away,dates[phase][i],phase==="final"?{neutralVenue:true,venue:"Olympiastadion Berlin",kickoff:"20:00"}:{}));
+   fixtures=currentPairs.map(([home,away],i)=>make(phase,i,home,away,dates[phase][i],phase==="final"?{neutralVenue:true,venue:"Olympiastadion Berlin",kickoff:"20:00",dateSource:"official-final-date"}:{}));
    winners=fixtures.map(match=>resolve(match,played));
    phases.push({id:phase,name:phaseNames[phase],state:winners.length&&winners.every(Boolean)?"completed":fixtures.some(match=>played.has(match.id))?"in-progress":"scheduled",matches:fixtures});
    if(!winners.length||!winners.every(Boolean))return {phases,complete:false};
