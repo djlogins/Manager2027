@@ -7,6 +7,7 @@ import { spanishSegunda2026_27, spanishPrimeraFederacion2026_27 } from "./spanis
 import { spanishCopaDelReyOnlyClubs2026_27, spanishCopaDelReyReserveClubs2026_27, spanishCopaDelRey2026_27 } from "./spanish-copa-del-rey-2026-27.js";
 import { spanishCrestSources } from "./spanish-crest-sources.js";
 import { germanCrestSources } from "./german-crest-sources.js";
+import { germanDfbPokalOnlyClubs2026_27, germanDfbPokalParticipantIds2026_27 } from "./german-dfb-pokal-2026-27.js";
 
 // Catálogo inicial de participantes das competições estaduais de 2027.
 // Escudos oficiais do Carioca e do Paulistão vinculados aos assets locais.
@@ -651,6 +652,7 @@ export const clubs = Object.freeze([
   { id: "zamora", name: "Zamora FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"], crest: "assets/crests/venezuela/zamora.svg" },
   ...europeanLeagueClubs2026_27,
   ...germanLowerDivisionClubs2026_27,
+  ...germanDfbPokalOnlyClubs2026_27,
   ...italianLeagueClubs2026_27,
   ...spanishSegunda2026_27,
   ...spanishPrimeraFederacion2026_27,
@@ -666,6 +668,7 @@ export const clubs = Object.freeze([
 } : club));
 
 export function getClubsForCompetition(competitionId) {
+  if (competitionId === "germany-dfb-pokal-2026-27") return germanDfbPokalParticipantIds2026_27.map(getClubById).filter(Boolean);
   if (competitionId === "italy-coppa-italia-2026-27") {
     const serieA = clubs.filter(club => club.competitionIds.includes("italy-serie-a-2026-27"));
     const serieB = clubs.filter(club => club.competitionIds.includes("italy-serie-b-2026-27"));
