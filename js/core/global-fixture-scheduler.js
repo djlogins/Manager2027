@@ -53,7 +53,7 @@ function isFinal(match, competition) {
 function isMidweekCompetition(competition) {
   const id = String(competition?.id ?? "").toLowerCase();
   const tier = String(competition?.tier ?? "").toLowerCase();
-  return id.includes("copa-do-brasil") ||
+  return id.includes("copa-do-brasil") || id.includes("germany-dfb-pokal") ||
     Boolean(competition?.confederation) ||
     /international|continental|champions.?league|libertadores|sul-americana/i.test(tier + " " + String(competition?.name ?? ""));
 }
