@@ -71,6 +71,7 @@ function normalizeCareers(careers) {
 }
 
 const BACKUP_KEY = "manager2027.careers.backup";
+let recoveredFromBackupInSession = false;
 
 function parseStoreRaw(raw) {
   if (!raw) return null;
@@ -95,6 +96,7 @@ function readStore() {
         if (parsedBackup) {
           // Restaura os bytes originais da última cópia válida sem reserializar a carreira.
           globalThis.localStorage.setItem(STORAGE_KEY, backup);
+          recoveredFromBackupInSession = true;
           return { ...parsedBackup, corrupted: false, recoveredFromBackup: true };
         }
       } catch { /* backup também ilegível */ }
@@ -119,7 +121,7 @@ function writeStore(store) {
 export function createCareerStorage() {
   return Object.freeze({
     list() { return readStore().careers; },
-    getStatus() { const store = readStore(); return { corrupted: Boolean(store.corrupted), recoveredFromBackup: Boolean(store.recoveredFromBackup), reason: store.reason ?? null }; },
+    getStatus() { const store = readStore(); return { corrupted: Boolean(store.corrupted), recoveredFromBackup: Boolean(store.recoveredFromBackup || recoveredFromBackupInSession), reason: store.reason ?? null }; },
     get(careerId) { return readStore().careers.find(career => career.id === careerId) ?? null; },
     save(career) {
       if (!career || typeof career.id !== "string" || !career.id) return { ok: false, reason: "invalid-career" };
