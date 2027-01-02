@@ -533,6 +533,7 @@ export const competitionRules = Object.freeze({
     source:"FFA — Armenian Cup 2026/27; FC Pyunik — comunicado oficial sobre o formato de jogo único",
     participants:{total:21,premierLeague:12,cupOnlyClubs:9,withdrawnBeforeCompetition:["Hayq"],bye:["Olympia Yerevan"]},
     knockout:{preliminary:5,roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:20,legs:1},
+    officialSchedule:{quarterFinal:["2027-03-16","2027-03-17"],semiFinal:["2027-04-13","2027-04-14"],final:["2027-05-11","2027-05-12"]},
     managerTieBreakAdaptation:{singleMatch:true,drawRequiresPenalties:true,extraTimeNotConfirmed:true},
     notes:["Os participantes exclusivos da Copa não se tornam divisões jogáveis.","Hayq foi excluído antes da disputa e Olympia recebeu bye; por isso o campo ativo tem 21 clubes."]
   }
