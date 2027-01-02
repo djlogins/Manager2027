@@ -93,6 +93,8 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/core/bosnia-engine.js",
     "./js/data/bulgaria-2026-27.js",
     "./js/core/bulgaria-engine.js",
+    "./js/data/kazakhstan-2027.js",
+    "./js/core/kazakhstan-engine.js",
     "./assets/crests/bulgaria-arda.svg",
     "./assets/crests/bulgaria-botev-plovdiv.svg",
     "./assets/crests/bulgaria-botev-vratsa.svg",
