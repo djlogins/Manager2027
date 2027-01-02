@@ -113,6 +113,7 @@ test("competições europeias liberadas aparecem na carreira", () => {
     armenia:["armenia-cup-2026-27","armenia-premier-league-2026-27"],
     austria:["austria-bundesliga-2026-27","austria-oefb-cup-2026-27"],
     azerbaijan:["azerbaijan-cup-2026-27","azerbaijan-premier-league-2026-27"],
+    belarus:["belarus-cup-2027-28","belarus-premier-league-2027"],
     AZE:["azerbaijan-cup-2026-27","azerbaijan-premier-league-2026-27"],
     turkey:["turkey-cup-2026-27","turkey-super-lig-2026-27"]
   };
@@ -249,6 +250,18 @@ test("rotas CONMEBOL usam somente a primeira divisão e preservam as competiçõ
     else if (countryId !== "brazil") assert.deepEqual(getPlayableCompetitionsForCountry(countryId), []);
   }
   assert.deepEqual(getPlayableCompetitionsForCountry("brazil").map(item => item.id), ["amapaense-2027", "amazonense-2027", "brasileirao-serie-a-2027", "brasileirao-serie-b-2027", "brasileirao-serie-c-2027", "brasileirao-serie-d-2027", "acreano-2027", "alagoano-2027", "baiano-2027", "catarinense-2027", "gaucho-2027", "potiguar-2027", "brasiliense-2027", "capixaba-2027", "carioca-2027", "cearense-2027", "copa-centro-oeste-2027", "copa-do-brasil-2027", "copa-do-nordeste-2027", "copa-norte-2027", "goiano-2027", "maranhense-2027", "mato-grossense-2027", "mineiro-2027", "paraibano-2027", "paranaense-2027", "paraense-2027", "paulista-a1-2027", "pernambucano-2027", "piauiense-2027", "rondoniense-2027", "roraimense-2027", "sergipano-2027", "sul-mato-grossense-2027", "tocantinense-2027"]);
+});
+
+test("Belarus tem quatro vagas UEFA 2027/28 e a Copa classifica à Conference League Q1",()=>{
+  const access=uefaAccessList2027_28.belarus;
+  assert.equal(access.associationRank,50);
+  assert.equal(access.championsLeagueQualifying.leaguePosition,1);
+  assert.equal(access.championsLeagueQualifying.round,"first-qualifying-round");
+  assert.equal(access.europaLeague.cupWinner,false);
+  assert.equal(access.conferenceLeague.cupWinner,true);
+  assert.equal(access.conferenceLeague.cupWinnerRound,"first-qualifying-round");
+  assert.deepEqual(access.conferenceLeague.leaguePositions,[2,3]);
+  assert.equal(access.totalPlaces,4);
 });
 
 test("Azerbaijão tem quatro vagas UEFA 2027/28 e a Copa classifica à Europa League Q1",()=>{

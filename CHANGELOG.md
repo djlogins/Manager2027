@@ -1,3 +1,15 @@
+## [0.176.0] — Etapa 100: Belarus 2027/28
+
+### Adicionado
+- Vysshaya Liga 2027 com os 16 clubes participantes, escudos oficiais individuais e calendário anual de 30 jornadas (240 partidas).
+- Liga configurada sem rebaixamento no Manager2027, conforme decisão do projeto.
+- Copa do Belarus 2027/28 reduzida aos mesmos 16 clubes da primeira divisão, em mata-mata de jogo único com 15 partidas.
+- Vagas UEFA 2027/28: campeão nacional na Champions League Q1; vice, terceiro e campeão da Copa na Conference League Q1; sem vaga de Europa League.
+- Datas e sorteio da Copa 2027/28 identificados como gerados pelo jogo, pois ainda não foram publicados oficialmente.
+
+### Processo
+- Versão atualizada para 0.176.0; cache do Service Worker atualizado para v389; testes e catálogo sincronizados.
+
 ## [0.175.1] — Etapa 99: ajuste do calendário do Azerbaijão
 
 - Ajusta a data final da Premyer Liqası para 26/05/2027, conforme o calendário da temporada.

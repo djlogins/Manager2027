@@ -567,6 +567,20 @@ export const competitionRules = Object.freeze({
     notes:["Os participantes exclusivos da Copa não se tornam divisões jogáveis.","Hayq foi excluído antes da disputa e Olympia recebeu bye; por isso o campo ativo tem 21 clubes."]
   }
 
+  ,"belarus-premier-league-2027":{
+    source:"ABFF — participantes da Vysshaya Liga 2027; adaptação sem rebaixamento por decisão do projeto",
+    firstPhase:{type:"double-round-robin",clubs:16,rounds:30,matches:240},
+    relegation:{places:0,policy:"no-relegation-by-user-decision"},
+    tiebreakers:["goalDifference","goalsFor","wins","headToHeadPoints","headToHeadGoalDifference"],
+    continentalQualification:{accessList:"UEFA 2027/28",championsLeague:{leaguePosition:1,round:"first-qualifying-round"},conferenceLeague:{leaguePositions:[2,3],round:"first-qualifying-round"},cupWinner:{competition:"belarus-cup-2027-28",destination:"UEFA Conference League 2027/28",round:"first-qualifying-round"},cupWinnerOverlap:"redistribute-vacant-place-to-next-eligible-league-club"}
+  },
+  "belarus-cup-2027-28":{
+    source:"ABFF — formato reduzido do Manager2027, 16 clubes da primeira divisão",
+    participants:{total:16,premierLeague:16,lowerDivisionsPlayable:false},
+    knockout:{roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:15,legs:1},
+    continentalQualification:{competition:"UEFA Conference League 2027/28",round:"first-qualifying-round",cupWinner:true},
+    managerAdaptation:{onlyPremierLeagueClubs:true,singleMatch:true,drawRequiresPenalties:true}
+  }
 
 });
 

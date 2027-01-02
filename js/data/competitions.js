@@ -951,7 +951,20 @@ export const competitions = Object.freeze([
     calendarPolicy:"Preliminar entre 24 e 27/08/2026; oitavas entre 25 e 29/10/2026. Quartas em 16 e 17/03/2027; semifinais em 13 e 14/04/2027; final em 11 e 12/05/2027, conforme calendário de partidas publicado para a edição.",
     officialSource:"FFA — sorteio preliminar 2026/27; FC Pyunik — comunicado de 18/11/2026 confirma quartas em jogo único."
   },
-
+  {
+    id:"belarus-premier-league-2027",name:"Vysshaya Liga 2027",shortName:"Vysshaya Liga",season:2027,seasonLabel:"2027",calendarType:"calendar-year",country:"Belarus",countryId:"belarus",federation:"ABFF",tier:"Primeira divisão",status:"available",participantCount:16,startDate:"2027-03-20",endDate:"2027-11-29",relegationPlaces:0,gameCalendar:{roundIntervals:Array(29).fill(7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno: 16 clubes, 30 jornadas e 240 partidas.",relegation:"Sem rebaixamento no Manager2027, conforme decisão do projeto."},
+    rulesStatus:"2027-season-participants-confirmed; 16-club-double-round-robin; no-relegation-by-user-decision",
+    calendarPolicy:"Temporada de ano civil; datas de 20/03 a 29/11/2027 distribuídas pelo Manager2027, sem afirmar que cada data gerada é oficial.",
+    officialSource:"ABFF — composição da Vysshaya Liga 2027; calendário anual do futebol bielorrusso."
+  },
+  {
+    id:"belarus-cup-2027-28",name:"Copa do Belarus 2027/28",shortName:"Copa do Belarus",season:2028,seasonLabel:"2027/28",calendarType:"split-year",country:"Belarus",countryId:"belarus",federation:"ABFF",tier:"Copa nacional",status:"available",participantCount:16,startDate:"2027-07-14",endDate:"2027-10-20",
+    format:{participants:"Adaptação reduzida do Manager2027: somente os 16 clubes da Vysshaya Liga 2027, sem equipes das divisões inferiores.",knockout:"Oitavas, quartas, semifinais e final em partida única; empate decidido por pênaltis."},
+    rulesStatus:"manager-reduced-format-16-premier-league-clubs; 2027-28-official-draw-and-dates-not-yet-published",
+    calendarPolicy:"Calendário gerado pelo Manager2027 entre julho e outubro de 2027. Datas e confrontos não são apresentados como oficiais.",
+    officialSource:"ABFF — Copa nacional; adaptação de participantes reduzida por decisão do projeto."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
