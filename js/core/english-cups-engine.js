@@ -63,7 +63,7 @@ function winner(match,result) {
 function validScore(value) { return Number.isInteger(value)&&value>=0; }
 function makeMatch(id,seasonYear,phase,index,home,away,date,extra={}) {
   return {id:`${id}-${seasonYear}-${phase}-${String(index+1).padStart(2,"0")}`,
-    competitionId:id,seasonYear,phase,round:({preliminary:0,"first-round-proper":1,"second-round-proper":2,"third-round-proper":3,"fourth-round-proper":4,"fifth-round-proper":5,"first-round":1,"second-round":2,"third-round":3,"fourth-round":4,"fifth-round":5,"semi-final-first":6,"semi-final-second":6,"semi-final":7,final:8})[phase]??0,home,away,date:shiftDate(date,seasonYear),
+    competitionId:id,seasonYear,phase,round:(phase==="final"?(id===FA_ID?8:7):({preliminary:0,"first-round-proper":1,"second-round-proper":2,"third-round-proper":3,"fourth-round-proper":4,"fifth-round-proper":5,"first-round":1,"second-round":2,"third-round":3,"fourth-round":4,"fifth-round":5,"semi-final-first":6,"semi-final-second":6,"semi-final":7})[phase]??0),home,away,date:shiftDate(date,seasonYear),
     status:"scheduled",allowPenalties:true,...extra};
 }
 function phaseState(matches,results) {
@@ -112,6 +112,7 @@ function createSingleMatchCup({id,seasonYear,teams,savedResults,stages,initialSt
     getGroups:()=>[],getStandings:()=>[],getTopScorers:()=>[],
     getStatistics:()=>({totalMatches,matchesPlayed:getProgress().matchesPlayed,matchesRemaining:totalMatches-getProgress().matchesPlayed}),
     getRules:()=>({participants:teams.length,format,extraTime:"Prorrogação de 2 x 15 minutos e pênaltis quando necessário."}),
+    getCoverage:()=>format,
     getNationalPlaces:()=>({status:"not-applicable",places:{}})
   });
 }
@@ -233,7 +234,9 @@ export function createEnglishEFLcupSeasonEngine({seasonYear=2027,teams=[],savedR
         const aggregateAway=first.awayGoals+input.homeGoals+(input.extraTimeHomeGoals??0);
         const aggregateTied=aggregateHome===aggregateAway;
         if(aggregateTied&&!hasExtra)return {ok:false,reason:"extra-time-required"};
-        if(hasExtra&&aggregateTied&&(!validScore(input.homePenalties)||!validScore(input.awayPenalties)||input.homePenalties===input.awayPenalties))return {ok:false,reason:"penalties-required"};
+        if(hasExtra&&!aggregateTied)return {ok:false,reason:"extra-time-not-required"};
+        if(hasExtra&&aggregateTied&&(!validScore(input.extraTimeHomeGoals)||!validScore(input.extraTimeAwayGoals)))return {ok:false,reason:"invalid-extra-time"};
+        if(hasExtra&&aggregateTied&&input.extraTimeHomeGoals===input.extraTimeAwayGoals&&(!validScore(input.homePenalties)||!validScore(input.awayPenalties)||input.homePenalties===input.awayPenalties))return {ok:false,reason:"penalties-required"};
         if(hasExtra&&!aggregateTied&&(input.homePenalties!==undefined||input.awayPenalties!==undefined))return {ok:false,reason:"penalties-not-required"};
       } else if(match.phase==="final") {
         if(tied&&!hasExtra)return {ok:false,reason:"extra-time-required"};
@@ -248,6 +251,7 @@ export function createEnglishEFLcupSeasonEngine({seasonYear=2027,teams=[],savedR
     getGroups:()=>[],getStandings:()=>[],getTopScorers:()=>[],
     getStatistics:()=>({totalMatches:93,matchesPlayed:getProgress().matchesPlayed,matchesRemaining:93-getProgress().matchesPlayed}),
     getRules:()=>({participants:92,format:"Dois jogos preliminares; 68 clubes EFL juntam-se aos dois vencedores na primeira fase; entram 11 clubes da Premier League na segunda e nove na terceira. Primeira e segunda fases regionalizadas; semifinal em ida e volta; demais fases em jogo único.",extraTime:"Prorrogação apenas na volta da semifinal se o agregado terminar empatado e na final; demais fases vão direto aos pênaltis."}),
+    getCoverage:()=>"93 partidas previstas: preliminar (2), primeira (35), segunda (23), terceira (16), quarta (8), quinta (4), semifinais (4 jogos) e final (1).",
     getNationalPlaces:()=>({status:"not-applicable",places:{}})
   });
 }
