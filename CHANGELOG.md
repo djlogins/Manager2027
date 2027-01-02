@@ -1,3 +1,11 @@
+## [0.168.0] — Etapa 94: motor das ligas inglesas e correções de validação
+
+- Liga as três divisões inglesas ao motor de pontos corridos: 24 clubes, 46 rodadas e 552 partidas por divisão.
+- Gera datas de temporada entre 14/08/2026 e 08/05/2027; a tabela detalhada oficial de cada rodada ainda deverá substituir essas datas-base geradas.
+- Mantém FA Cup e Carabao Cup como planejadas, sem liberar mata-mata incompleto.
+- Atualiza os testes antigos para reconhecer o novo catálogo inglês e o novo cache offline.
+- Corrige a versão para 0.168.0 e o cache do Service Worker para v378.
+
 ## [0.167.0] — Etapa 94: futebol inglês 2026/27 (cadastro inicial)
 
 - Cadastra os 72 clubes da Championship, League One e League Two, com identificação inglesa e fontes SVG de escudos individuais.
