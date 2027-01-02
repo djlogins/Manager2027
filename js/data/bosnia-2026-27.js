@@ -1,7 +1,7 @@
 // Participantes oficiais da Premijer Liga BiH 2026/27 e convidados da Copa.
 // Escudos individuais da coleção EscudosFC, sem molduras ou fundos artificiais.
 const crest = file => `https://escudosfc.com.br/images/${file}`;
-const club = (id,name,file,competitionIds) => Object.freeze({id,name,country:"Bósnia e Herzegovina",countryId:"bosnia",competitionIds,crestSource:crest(file)});
+const club = (id,name,file,competitionIds) => Object.freeze({id,name,country:"Bósnia e Herzegovina",countryId:"bosnia-and-herzegovina",competitionIds,crestSource:crest(file)});
 export const bosniaPremierLeagueClubs2026_27 = Object.freeze([
  club("ba-borac-banja-luka","Borac Banja Luka","borac_bos.png",["bosnia-premier-league-2026-27","bosnia-cup-2026-27"]),
  club("ba-bsk-banja-luka","BSK Banja Luka","bsk_bos.gif",["bosnia-premier-league-2026-27","bosnia-cup-2026-27"]),
