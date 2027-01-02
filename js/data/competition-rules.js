@@ -501,7 +501,7 @@ export const competitionRules = Object.freeze({
     source:"TFF — Süper Lig Müsabakaları Statüsü 2026/27; regra personalizada de não rebaixamento",
     firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},
     relegation:{places:0,policy:"no-relegation-by-user-decision",officialRegulationPlaces:3},
-    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","goalDifference","goalsFor","wins"]
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","wins"]
   },
   "turkey-cup-2026-27":{
     source:"TFF — Türkiye Kupası Müsabakaları Statüsü 2026/27",
