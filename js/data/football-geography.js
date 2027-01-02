@@ -126,8 +126,8 @@ export const footballContinents = Object.freeze([
       available("england-championship-2026-27", "EFL Championship 2026/27"),
       available("england-league-one-2026-27", "EFL League One 2026/27"),
       available("england-league-two-2026-27", "EFL League Two 2026/27"),
-      planned("england-fa-cup-2026-27", "Emirates FA Cup 2026/27"),
-      planned("england-efl-cup-2026-27", "Carabao Cup 2026/27")
+      available("england-fa-cup-2026-27", "Emirates FA Cup 2026/27"),
+      available("england-efl-cup-2026-27", "Carabao Cup 2026/27")
     ]),
     country("italy", "Itália", [
       available("italy-serie-a-2026-27", "Serie A 2026/27"),
