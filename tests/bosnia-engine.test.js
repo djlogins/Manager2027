@@ -37,7 +37,7 @@ test("empate na Copa exige pênaltis e classifica o vencedor para Conference Lea
 });
 
 test("acesso UEFA 2027/28 da Bósnia tem quatro vagas e nenhuma para Europa League",()=>{
- const access=uefaAccessList2027_28.bosnia;
+ const access=uefaAccessList2027_28["bosnia-and-herzegovina"];
  assert.equal(access.championsLeagueQualifying.leaguePosition,1);
  assert.equal(access.championsLeagueQualifying.round,"first-qualifying-round");
  assert.equal(access.europaLeague.cupWinner,false);
