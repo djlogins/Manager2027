@@ -3,13 +3,13 @@ import { createMatchEngine } from "./match-engine.js";
 const FA_ID = "england-fa-cup-2026-27";
 const EFL_ID = "england-efl-cup-2026-27";
 const NORTH_EFL_IDS = new Set([
-  "blackburn-rovers","bolton-wanderers","burnley","middlesbrough","preston-north-end",
+  "blackburn-rovers","bolton-wanderers","burnley","derby-county","middlesbrough","preston-north-end",
   "sheffield-united","stoke-city","west-bromwich-albion","wolverhampton-wanderers","wrexham",
   "barnsley","blackpool","bradford-city","burton-albion","doncaster-rovers","huddersfield-town",
   "mansfield-town","sheffield-wednesday","stockport-county","wigan-athletic",
   "accrington-stanley","chesterfield","crewe-alexandra","fleetwood-town","grimsby-town",
   "oldham-athletic","port-vale","rotherham-united","salford-city","shrewsbury-town",
-  "swindon-town","newport-county","northampton-town"
+  "swindon-town","notts-county"
 ]);
 const EFL_PRELIMINARY = Object.freeze([
   Object.freeze({ home: "tranmere-rovers", away: "rochdale", region: "north", date: "2026-08-01" }),
