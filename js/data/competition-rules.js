@@ -600,6 +600,7 @@ export const competitionRules = Object.freeze({
     source:"BFU — Regulamento 2026/27, art. 2; sem rebaixamento por decisão do projeto",
     firstPhase:{type:"double-round-robin",clubs:14,rounds:26,matches:182},
     secondPhase:{championship:{clubs:4,format:"double-round-robin",matchesPerClub:6},conference:{clubs:4,format:"double-round-robin",matchesPerClub:6},survival:{clubs:6,format:"single-round-robin",matchesPerClub:5}},
+    europeanPlayoff:{matches:1,home:"championship-group-fourth",away:"conference-group-first",winnerConferenceLeagueQualifyingRound:"first-qualifying-round"},
     relegation:{places:0,policy:"no-relegation-by-user-decision"},
     continentalQualification:{accessList:"UEFA 2027/28",championsLeague:{leaguePosition:1,round:"first-qualifying-round"},europaLeague:{cupWinner:true,round:"first-qualifying-round"},conferenceLeague:{leaguePositions:[2,3],rounds:["second-qualifying-round","first-qualifying-round"]}}
   },
