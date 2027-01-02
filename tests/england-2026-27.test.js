@@ -5,6 +5,7 @@ import { getClubsForCompetition } from "../js/data/clubs.js";
 import { getCompetitionById } from "../js/data/competitions.js";
 import { getCompetitionRules } from "../js/data/competition-rules.js";
 import { getCompetitionsForCountry } from "../js/data/football-geography.js";
+import { createSeasonEngine } from "../js/core/season-engine.js";
 
 test("Etapa 94: três divisões inglesas têm 24 clubes oficiais cada", () => {
   assert.equal(englandChampionshipClubs2026_27.length,24);
@@ -37,4 +38,14 @@ test("Etapa 94: divisões e copas inglesas estão disponíveis no catálogo", ()
 test("Etapa 94: as duas copas reúnem os 92 clubes profissionais cadastrados", () => {
   assert.equal(getClubsForCompetition("england-fa-cup-2026-27").length,92);
   assert.equal(getClubsForCompetition("england-efl-cup-2026-27").length,92);
+});
+
+test("Etapa 94: cada divisão inglesa gera 552 jogos em 46 rodadas", () => {
+  for(const competition of englandLeagues2026_27) {
+    const engine=createSeasonEngine(competition.id);
+    const fixtures=engine.getFixtures();
+    assert.equal(fixtures.length,552,competition.id);
+    assert.equal(engine.getStandings().length,24,competition.id);
+    assert.equal(new Set(fixtures.map(match=>match.round)).size,46,competition.id);
+  }
 });
