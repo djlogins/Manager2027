@@ -864,9 +864,9 @@ export const competitions = Object.freeze([
   },
   {
     id:"england-fa-cup-2026-27",name:"Emirates FA Cup 2026/27",shortName:"FA Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"The FA",tier:"Copa nacional",status:"planned",participantCount:124,startDate:"2026-08-08",endDate:"2027-05-22",
-    format:{qualifying:"Fases preliminares e classificatórias abertas aos clubes elegíveis do sistema nacional inglês.",proper:"As fases principais avançam por eliminação direta. Os clubes da Premier League e Championship entram na terceira rodada; clubes da League One e League Two entram na primeira rodada principal.",matches:"Partida única; empate após 90 minutos leva à prorrogação e, persistindo, disputa por pênaltis."},
+    format:{qualifying:"Fases preliminares e classificatórias definem os 32 clubes não profissionais que entram na primeira rodada principal.",participants:"124 clubes no total: 20 da Premier League, 24 da Championship, 48 da League One e League Two e 32 classificados não profissionais.",proper:"Os clubes da Premier League e Championship entram na terceira rodada; clubes da League One e League Two e os 32 classificados não profissionais entram na primeira rodada principal.",matches:"Partida única; empate após 90 minutos leva à prorrogação e, persistindo, disputa por pênaltis."},
     rulesStatus:"FA-2026-27-official-round-dates; single-match-knockout; qualifying-rounds-and-tiered-entry",
-    calendarPolicy:"Datas oficiais publicadas pela The FA para a temporada 2026/27; participantes não profissionais devem ser importados dos classificados oficiais das eliminatórias.",
+    calendarPolicy:"Datas oficiais publicadas pela The FA para a temporada 2026/27; os 32 participantes não profissionais foram cadastrados a partir do sorteio oficial da primeira rodada principal.",
     officialSource:"The FA — Emirates FA Cup 2026/27, round dates and competition rules."
   },
   {
