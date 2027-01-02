@@ -497,6 +497,20 @@ export const competitionRules = Object.freeze({
   "belgium-jupiler-pro-league-2026-27":{source:"Pro League — formato 2026/27; RBFA Livro B, art. B7.42; política personalizada sem rebaixamento",firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},relegation:{directPlaces:0,policy:"no-relegation-by-user-decision"},tiebreakers:["wins","goalDifference","goalsFor","awayWins","awayGoalDifference","awayGoals"],continentalQualification:{accessList:"UEFA 2027/28",associationRank:8,championsLeague:{champion:"league-phase",runnerUp:"third-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},cupWinnerOverlap:{leaguePosition:5,round:"second-qualifying-round",condition:"cup-winner-already-qualified-through-league"},totalPlaces:5},notes:["O regulamento federal B7.42 prioriza vitórias, saldo de gols e gols marcados; os critérios subsequentes incluem vitórias, saldo e gols como visitante e eventual jogo de desempate."]},
   "belgium-croky-cup-2026-27":{source:"RBFA — Regulamento Federal Livro B, arts. B7.53–B7.59; Pro League — calendário Croky Cup 2026/27; adaptação de participantes do Manager2027",participants:{total:33,eliteClubs:18,cupOnlyClubs:15,lowerDivisionClubsCareerSelectable:false},knockout:{preliminary:{matches:1,clubs:["KV Kortrijk","KSK Heist"],singleMatch:true,extraTime:false,penalties:true},roundOf32:{clubs:32,matches:16,legs:1,extraTime:true,penaltiesAfterExtraTime:true},roundOf16:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},quarterFinal:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{legs:1,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}},continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true},adaptation:{amateurRoundsNotSimulated:true,lowerDivisionCareerSelectable:false,cupOnlyTeams:true}}
 
+  ,"turkey-super-lig-2026-27":{
+    source:"TFF — Süper Lig Müsabakaları Statüsü 2026/27; regra personalizada de não rebaixamento",
+    firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},
+    relegation:{places:0,policy:"no-relegation-by-user-decision",officialRegulationPlaces:3},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","wins"]
+  },
+  "turkey-cup-2026-27":{
+    source:"TFF — Türkiye Kupası Müsabakaları Statüsü 2026/27",
+    officialParticipants:146,
+    officialStages:{qualifyingRounds:5,roundOf16:16,quarterFinal:8,semiFinal:4,final:2},
+    officialKnockout:{singleMatchExceptSemiFinal:true,semiFinalLegs:2,extraTimeOnSingleMatchDraw:true,penaltiesAfterExtraTime:true,awayGoals:false},
+    managerAdaptation:{participants:18,preliminaryClubs:4,roundOf16Byes:14,lowerDivisionAndAmateurClubsIncluded:false}
+  }
+
 });
 
 export function getCompetitionRules(competitionId) {

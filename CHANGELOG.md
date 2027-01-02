@@ -1,3 +1,11 @@
+## [0.171.0] — Etapa 95: futebol turco 2026/27
+
+- Cadastra os 18 clubes oficiais da Trendyol Süper Lig 2026/27 com escudos vinculados.
+- Integra a Süper Lig em pontos corridos, 18 clubes, 34 rodadas e 306 partidas.
+- Aplica a regra solicitada pelo usuário: nenhum rebaixamento no Manager2027, embora o regulamento TFF oficial preveja três.
+- Adiciona a Copa da Turquia e seu motor de progressão. A adaptação atual contempla os 18 clubes da Süper Lig; o regulamento oficial contempla 146 participantes, incluindo divisões inferiores e clubes amadores, ainda não cadastrados.
+- Atualiza a versão para 0.171.0 e o cache offline para v383; adiciona testes de cadastro, formato e progressão.
+
 ## [0.170.1] — Ajuste regional da Carabao Cup
 
 - Refina a distribuição dos clubes ingleses entre as regiões Norte e Sul nas duas primeiras fases da Carabao Cup.

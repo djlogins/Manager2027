@@ -877,6 +877,21 @@ export const competitions = Object.freeze([
     officialSource:"EFL — Carabao Cup 2026/27, key information and competition rules."
   },
 
+  {
+    id:"turkey-super-lig-2026-27",name:"Trendyol Süper Lig 2026/27",shortName:"Süper Lig",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Turquia",countryId:"turkey",federation:"TFF",tier:"Primeira divisão",status:"available",participantCount:18,startDate:"2026-08-08",endDate:"2027-05-16",relegationPlaces:0,gameCalendar:{roundIntervals:Array(33).fill(7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas.",relegation:"Nenhum clube é rebaixado no Manager2027, conforme decisão do usuário; o regulamento TFF original prevê três rebaixados.",adaptation:"A temporada usa os 18 participantes oficiais de 2026/27."},
+    rulesStatus:"official-2026-27-18-club-double-round-robin; custom-no-relegation-by-user-decision",
+    calendarPolicy:"Janela da temporada 2026/27; datas individuais das rodadas são geradas pelo Manager2027 e não são apresentadas como tabela oficial.",
+    officialSource:"TFF — 2026–2027 Sezonu Süper Lig Müsabakaları Statüsü; lista oficial de participantes 2026/27."
+  },
+  {
+    id:"turkey-cup-2026-27",name:"Ziraat Türkiye Kupası 2026/27",shortName:"Copa da Turquia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Turquia",countryId:"turkey",federation:"TFF",tier:"Copa nacional",status:"available",participantCount:18,startDate:"2026-09-15",endDate:"2027-05-20",
+    format:{officialFormat:"A edição oficial tem 146 clubes: cinco fases eliminatórias, oitavas, quartas, semifinais e final. Jogos únicos, exceto semifinais em ida e volta; empate em jogo único vai à prorrogação e pênaltis.",managerAdaptation:"Nesta etapa, o Manager2027 representa somente os 18 clubes da Süper Lig já cadastrados. Quatro disputam uma fase preliminar e 14 entram diretamente nas oitavas. Clubes das divisões inferiores e amadores ainda não estão cadastrados, portanto a adaptação não reproduz a participação oficial completa.",knockout:"Preliminar, oitavas, quartas e final em jogo único; semifinais em ida e volta."},
+    rulesStatus:"official-146-club-tff-format-documented; manager-adaptation-limited-to-18-super-lig-clubs",
+    calendarPolicy:"Datas-base geradas para a adaptação de 18 clubes; não correspondem ao calendário oficial completo da TFF.",
+    officialSource:"TFF — 2026–2027 Sezonu Türkiye Kupası Müsabakaları Statüsü, arts. 1–5."
+  },
+
 ]);
 
 export function getCompetitionById(competitionId) {
