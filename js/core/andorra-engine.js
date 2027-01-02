@@ -116,7 +116,7 @@ export function createAndorraLeagueSeasonEngine({ seasonYear = 2027, teams = [],
       accessList: "UEFA 2027/28",
       places: {
         championsLeague: { clubs: progress.competitionComplete ? table.slice(0, 1).map(row => row.clubId) : [], round: "first-qualifying-round" },
-        conferenceLeague: { clubs: progress.competitionComplete ? [...table.slice(1, 2).map(row => row.clubId), ...(cupWinnerId && cupWinnerId !== table[1]?.clubId ? [cupWinnerId] : [])] : [], round: "first-qualifying-round" }
+        conferenceLeague: { clubs: progress.competitionComplete ? [...new Set([...table.slice(1, 2).map(row => row.clubId), ...(cupWinnerId && cupWinnerId !== table[0]?.clubId && cupWinnerId !== table[1]?.clubId ? [cupWinnerId] : [])])] : [], round: "first-qualifying-round" }
       }
     };
   }
@@ -167,7 +167,7 @@ export function createAndorraCupSeasonEngine({ seasonYear = 2027, teams = [], sa
   }
   function ensureNext() {
     const r16 = fixtures.filter(match => match.phase === "round-of-16");
-    if (r16.length === 8 && r16.every(match => winner(match)) && !fixtures.some(match => match.phase === "quarter-final")) addRound("quarter-final", 2, r16.map(winner), dates.quarter);
+    if (r16.length === 8 && r16.every(match => winner(match)) && !fixtures.some(match => match.phase === "quarter-final")) addRound("quarter-final", 2, r16.map(winner), dates.quarter, ["2027-03-10", "2027-03-10", "2027-03-11", "2027-03-11"]);
     const qf = fixtures.filter(match => match.phase === "quarter-final");
     if (qf.length === 4 && qf.every(match => winner(match)) && !fixtures.some(match => match.phase === "semi-final")) addRound("semi-final", 3, qf.map(winner), dates.semi, ["2027-04-28", "2027-04-29"]);
     const sf = fixtures.filter(match => match.phase === "semi-final");
