@@ -582,6 +582,20 @@ export const competitionRules = Object.freeze({
     managerAdaptation:{onlyPremierLeagueClubs:true,singleMatch:true,drawRequiresPenalties:true}
   }
 
+  ,"bosnia-premier-league-2026-27":{
+    source:"NFSBiH — Premijer Liga BiH 2026/27; sem rebaixamento por decisão do projeto",
+    firstPhase:{type:"double-round-robin",clubs:10,rounds:18,matches:90,matchesPerClub:18},
+    relegation:{places:0,policy:"no-relegation-by-user-decision"},
+    tiebreakers:["goalDifference","goalsFor","wins","headToHeadPoints","headToHeadGoalDifference"],
+    continentalQualification:{accessList:"UEFA 2027/28",championsLeague:{leaguePosition:1,round:"first-qualifying-round"},conferenceLeague:{leaguePositions:[2,3],round:"first-qualifying-round"},cupWinner:{competition:"bosnia-cup-2026-27",destination:"UEFA Conference League 2027/28",round:"second-qualifying-round"}}
+  },
+  "bosnia-cup-2026-27":{
+    source:"NFSBiH — Copa da Bósnia; campo reduzido de 16 clubes conforme decisão do projeto",
+    participants:{total:16,premierLeague:10,cupOnlyClubs:6,lowerDivisionsPlayable:false},
+    knockout:{roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:15,legs:1},
+    continentalQualification:{competition:"UEFA Conference League 2027/28",round:"second-qualifying-round",cupWinner:true},
+    managerAdaptation:{singleMatch:true,drawRequiresPenalties:true,cupOnlyClubsExcludedFromLeague:true}
+  }
 });
 
 export function getCompetitionRules(competitionId) {
