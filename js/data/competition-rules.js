@@ -495,9 +495,21 @@ export const competitionRules = Object.freeze({
     continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true}
   },
   "belgium-jupiler-pro-league-2026-27":{source:"Pro League — formato 2026/27; RBFA Livro B, art. B7.42; política personalizada sem rebaixamento",firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},relegation:{directPlaces:0,policy:"no-relegation-by-user-decision"},tiebreakers:["wins","goalDifference","goalsFor","awayWins","awayGoalDifference","awayGoals"],continentalQualification:{accessList:"UEFA 2027/28",associationRank:8,championsLeague:{champion:"league-phase",runnerUp:"third-qualifying-round"},europaLeague:{cupWinner:true,cupWinnerRound:"play-off-round",leaguePosition:3,round:"second-qualifying-round"},conferenceLeague:{leaguePosition:4,round:"second-qualifying-round"},cupWinnerOverlap:{leaguePosition:5,round:"second-qualifying-round",condition:"cup-winner-already-qualified-through-league"},totalPlaces:5},notes:["O regulamento federal B7.42 prioriza vitórias, saldo de gols e gols marcados; os critérios subsequentes incluem vitórias, saldo e gols como visitante e eventual jogo de desempate."]},
-  "belgium-croky-cup-2026-27":{source:"RBFA — Regulamento Federal Livro B, arts. B7.53–B7.59; Pro League — calendário Croky Cup 2026/27; adaptação de participantes do Manager2027",participants:{total:33,eliteClubs:18,cupOnlyClubs:15,lowerDivisionClubsCareerSelectable:false},knockout:{preliminary:{matches:1,clubs:["KV Kortrijk","KSK Heist"],singleMatch:true,extraTime:false,penalties:true},roundOf32:{clubs:32,matches:16,legs:1,extraTime:true,penaltiesAfterExtraTime:true},roundOf16:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},quarterFinal:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{legs:1,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}},continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true},adaptation:{amateurRoundsNotSimulated:true,lowerDivisionCareerSelectable:false,cupOnlyTeams:true}}
-
-  ,"turkey-super-lig-2026-27":{
+  "belgium-croky-cup-2026-27":{source:"RBFA — Regulamento Federal Livro B, arts. B7.53–B7.59; Pro League — calendário Croky Cup 2026/27; adaptação de participantes do Manager2027",participants:{total:33,eliteClubs:18,cupOnlyClubs:15,lowerDivisionClubsCareerSelectable:false},knockout:{preliminary:{matches:1,clubs:["KV Kortrijk","KSK Heist"],singleMatch:true,extraTime:false,penalties:true},roundOf32:{clubs:32,matches:16,legs:1,extraTime:true,penaltiesAfterExtraTime:true},roundOf16:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},quarterFinal:{legs:1,extraTime:true,penaltiesAfterExtraTime:true},semiFinal:{legs:2,awayGoals:false,extraTimeOnAggregateTie:true,penaltiesAfterExtraTime:true},final:{legs:1,extraTimeOnDraw:true,penaltiesAfterExtraTime:true}},continentalQualification:{competition:"UEFA Europa League 2027/28",round:"play-off-round",cupWinner:true},adaptation:{amateurRoundsNotSimulated:true,lowerDivisionCareerSelectable:false,cupOnlyTeams:true}},
+  "andorra-primera-divisio-2026-27":{
+    source:"FAF — Lliga Multisegur Assegurances 2026/27; política personalizada de não rebaixamento",
+    firstPhase:{type:"triple-round-robin",clubs:10,rounds:27,matches:135},
+    relegation:{places:0,policy:"no-relegation-by-user-decision",officialDirectPlaces:1,officialPlayoffPosition:9},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","goalDifference","goalsFor"]
+  },
+  "andorra-copa-constitucio-2027":{
+    source:"FAF — Copa Constitució Valira Seguretat 2027",
+    participants:{total:16,primeraDivisio:10,cupOnlyClubs:6},
+    knockout:{roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:15,legs:1},
+    officialDates:{roundOf16:["2027-01-09","2027-01-10"],quarterFinal:["2027-03-10","2027-03-11"],semiFinal:["2027-04-28","2027-04-29"],final:"2027-05-23"},
+    managerTieBreakAdaptation:{drawRequiresPenalties:true,extraTime:"not-confirmed-in-published-source"}
+  },
+  "turkey-super-lig-2026-27":{
     source:"TFF — Süper Lig Müsabakaları Statüsü 2026/27; regra personalizada de não rebaixamento",
     firstPhase:{type:"double-round-robin",clubs:18,rounds:34,matches:306},
     relegation:{places:0,policy:"no-relegation-by-user-decision",officialRegulationPlaces:3},

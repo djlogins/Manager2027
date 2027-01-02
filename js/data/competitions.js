@@ -878,6 +878,21 @@ export const competitions = Object.freeze([
   },
 
   {
+    id:"andorra-primera-divisio-2026-27",name:"Primera Divisió 2026/27",shortName:"Primera Divisió",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Andorra",countryId:"andorra",federation:"FAF",tier:"Primeira divisão",status:"available",participantCount:10,startDate:"2026-09-05",endDate:"2027-05-16",relegationPlaces:0,
+    format:{firstPhase:"Pontos corridos em três voltas: 10 clubes, 27 jornadas e 135 partidas.",relegation:"Nenhum clube é rebaixado no Manager2027, conforme decisão do usuário; o formato oficial prevê descenso direto do último colocado e promoção/repescagem para o penúltimo."},
+    rulesStatus:"official-2026-27-10-club-three-round-robin; custom-no-relegation-by-user-decision",
+    calendarPolicy:"Janela oficial da temporada de 5 de setembro de 2026 a 16 de maio de 2027; datas individuais distribuídas pelo Manager2027 e identificadas como geradas.",
+    officialSource:"FAF — Lliga Multisegur Assegurances 2026/27; classificação e calendário oficiais."
+  },
+  {
+    id:"andorra-copa-constitucio-2027",name:"Copa Constitució Valira Seguretat 2027",shortName:"Copa de Andorra",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Andorra",countryId:"andorra",federation:"FAF",tier:"Copa nacional",status:"available",participantCount:16,startDate:"2027-01-09",endDate:"2027-05-23",
+    format:{knockout:"16 clubes em quatro rondas eliminatórias: oitavas, quartas, semifinais e final, todas em partida única. O chaveamento das oitavas e as datas-base foram publicados pela FAF.",participants:"Os 10 clubes da primeira divisão e seis participantes adicionais da segunda divisão."},
+    rulesStatus:"official-2027-16-participants-round-of-16-pairings-and-dates; single-match-knockout-engine; tie-break-detail-not-confirmed",
+    calendarPolicy:"Oitavas em 9 e 10 de janeiro; quartas em 10 e 11 de março; semifinais em 28 e 29 de abril; final em 23 de maio. Datas publicadas pela FAF.",
+    officialSource:"FAF — Definits els emparellaments de la Copa Constitució Valira Seguretat 2027 (24/11/2026)."
+  },
+
+  {
     id:"turkey-super-lig-2026-27",name:"Trendyol Süper Lig 2026/27",shortName:"Süper Lig",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Turquia",countryId:"turkey",federation:"TFF",tier:"Primeira divisão",status:"available",participantCount:18,startDate:"2026-08-08",endDate:"2027-05-16",relegationPlaces:0,gameCalendar:{roundIntervals:Array(33).fill(7),minRestDays:3},
     format:{firstPhase:"Pontos corridos em turno e returno; 18 clubes, 34 rodadas e 306 partidas.",relegation:"Nenhum clube é rebaixado no Manager2027, conforme decisão do usuário; o regulamento TFF original prevê três rebaixados.",adaptation:"A temporada usa os 18 participantes oficiais de 2026/27."},
     rulesStatus:"official-2026-27-18-club-double-round-robin; custom-no-relegation-by-user-decision",

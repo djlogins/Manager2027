@@ -16,6 +16,7 @@ import { createAlbaniaLeagueSeasonEngine } from "./albania-engine.js";
 import { createAlbaniaCupSeasonEngine } from "./albania-cup-engine.js";
 import { createGreeceLeagueSeasonEngine, createGreeceCupSeasonEngine } from "./greece-engine.js";
 import { createTurkeyCupSeasonEngine } from "./turkey-cup-engine.js";
+import { createAndorraLeagueSeasonEngine, createAndorraCupSeasonEngine } from "./andorra-engine.js";
 import { createBelgiumCupSeasonEngine } from "./belgium-croky-cup-engine.js";
 import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
 import { createPortugalTacaDePortugalSeasonEngine } from "./portugal-taca-de-portugal-engine.js";
@@ -129,6 +130,8 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "belgium-croky-cup-2026-27") return createBelgiumCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "albania-cup-2026-27") return createAlbaniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "greece-cup-2026-27") return createGreeceCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+  if (competitionId === "andorra-copa-constitucio-2027") return createAndorraCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+  if (competitionId === "andorra-primera-divisio-2026-27") return createAndorraLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "turkey-cup-2026-27") return createTurkeyCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "turkey-super-lig-2026-27") return createNationalLeagueEngine({competitionId,seasonYear,teams:getClubsForCompetition(competitionId),startDate:"2026-08-08",savedResults,relegationPlaces:0,tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","wins"]});
   if (competitionId === "greece-super-league-2026-27") {

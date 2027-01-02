@@ -108,6 +108,7 @@ test("competições europeias liberadas aparecem na carreira", () => {
     netherlands:["netherlands-eerste-divisie-2026-27","netherlands-eredivisie-2026-27","netherlands-knvb-beker-2026-27"],
     greece:["greece-cup-2026-27","greece-super-league-2026-27"],
     turkey:["turkey-cup-2026-27","turkey-super-lig-2026-27"],
+    andorra:["andorra-copa-constitucio-2027","andorra-primera-divisio-2026-27"],
     turkey:["turkey-cup-2026-27","turkey-super-lig-2026-27"]
   };
   for (const item of getContinentalPathwaysByConfederation("UEFA")) {
