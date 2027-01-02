@@ -1,3 +1,8 @@
+## [0.169.1] — Correção de escudo da Etapa 94
+
+- Substitui o escudo do Stafford Rangers por uma imagem PNG transparente do emblema correto.
+- Atualiza a versão para 0.169.1 e o cache do Service Worker para v380.
+
 ## [0.169.0] — Etapa 94: participantes da FA Cup
 
 - Cadastra os 32 clubes não profissionais que entraram na primeira fase principal da Emirates FA Cup 2026/27.
