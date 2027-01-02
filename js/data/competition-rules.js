@@ -523,7 +523,20 @@ export const competitionRules = Object.freeze({
     managerAdaptation:{participants:18,preliminaryClubs:4,roundOf16Byes:14,lowerDivisionAndAmateurClubsIncluded:false}
   }
 
-  ,"armenia-premier-league-2026-27":{
+  ,"austria-bundesliga-2026-27":{
+    source:"Österreichische Fußball-Bundesliga — Regulamento 2026/27, §§2 e 3",
+    firstPhase:{type:"double-round-robin",clubs:12,rounds:22,matches:132},
+    finalPhase:{type:"split-top-six-bottom-six-double-round-robin",groups:2,clubsPerGroup:6,rounds:10,matches:60,carryOverPoints:true},
+    total:{matches:192},relegation:{places:0,policy:"no-relegation-by-user-decision"},
+    tiebreakers:["goalDifference","goalsFor","wins","headToHeadPoints"]
+  },
+  "austria-oefb-cup-2026-27":{
+    source:"ÖFB — UNIQA ÖFB Cup 2026/27; adaptação de 24 clubes",
+    participants:{total:24,bundesliga:12,secondLeague:12},
+    knockout:{preliminary:8,roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:23,legs:1},
+    managerAdaptation:{eightBundesligaByes:true,lowerDivisionClubsOnlyInCup:true,drawRequiresPenalties:true}
+  },
+  "armenia-premier-league-2026-27":{
     source:"FFA — calendário 2026/27; liga ampliada a 12 clubes, sem rebaixamento nesta edição",
     firstPhase:{type:"triple-round-robin",clubs:12,rounds:33,matches:198},
     relegation:{places:0,policy:"no-relegation-in-2026-27-expansion",bkmaProtected:true,note:"A liga foi ampliada para 12 clubes e não há rebaixamento nesta edição."},
