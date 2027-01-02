@@ -1,5 +1,5 @@
 // Participantes confirmados da Trendyol Süper Lig 2026/27.
-// Escudos transparentes: coleção pública football-logos.cc; os dois arquivos ausentes usam Wikimedia Commons.
+// Escudos transparentes: coleção pública football-logos.cc; os dois arquivos sem entrada no índice inicial usam URLs diretas verificadas da mesma coleção.
 const logo = (file) => `https://assets.football-logos.cc/logos/turkey/1500x1500/${file}.png`;
 export const turkeySuperLigClubs2026_27 = Object.freeze([
   { id: "turkey-amed-sportif", name: "Amed Sportif Faaliyetler", country: "Turquia", countryId: "turkey", competitionIds: ["turkey-super-lig-2026-27", "turkey-cup-2026-27"], crestSource: logo("amed.f1f25a66") },
