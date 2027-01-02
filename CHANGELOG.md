@@ -1,3 +1,10 @@
+## [0.177.1] — Etapa 101.1: correção dos escudos bósnios
+
+### Corrigido
+- Os 16 clubes da Bósnia agora também fazem parte do catálogo global usado pelo componente visual de escudos; os seis convidados da Copa continuam exclusivos dessa competição.
+- Testes específicos garantem que os 16 cartões renderizem imagens em vez de iniciais.
+- Cache do Service Worker atualizado para v391.
+
 ## [0.177.0] — Etapa 101: Bósnia e Herzegovina 2026/27
 
 ### Adicionado
