@@ -527,7 +527,8 @@ export const competitionRules = Object.freeze({
     source:"FFA — calendário 2026/27; liga ampliada a 12 clubes, sem rebaixamento nesta edição",
     firstPhase:{type:"triple-round-robin",clubs:12,rounds:33,matches:198},
     relegation:{places:0,policy:"no-relegation-in-2026-27-expansion",bkmaProtected:true,note:"A liga foi ampliada para 12 clubes e não há rebaixamento nesta edição."},
-    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","goalDifference","goalsFor","fairPlay"]
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","goalDifference","goalsFor","fairPlay"],
+    nationalPlaces:{champion:"UEFA Champions League — 1ª fase preliminar",cupWinner:"UEFA Europa League — 1ª fase preliminar",runnerUp:"UEFA Conference League — 2ª fase preliminar",thirdPlace:"UEFA Conference League — 1ª fase preliminar",cupWinnerInTopThree:"A vaga da Copa passa ao 4º colocado",bkmaRule:"Se BKMA obtiver vaga europeia, ela passa ao próximo clube elegível na classificação."}
   },
   "armenia-cup-2026-27":{
     source:"FFA — Armenian Cup 2026/27; FC Pyunik — comunicado oficial sobre o formato de jogo único",
