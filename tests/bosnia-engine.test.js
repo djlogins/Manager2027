@@ -4,15 +4,15 @@ import { createBosniaLeagueSeasonEngine, createBosniaCupSeasonEngine } from "../
 import { bosniaPremierLeagueClubs2026_27, bosniaCupClubs2026_27 } from "../js/data/bosnia-2026-27.js";
 import { uefaAccessList2027_28 } from "../js/data/european-leagues-2026-27.js";
 
-test("Premijer Liga BiH tem 10 clubes, 18 jornadas e 90 partidas sem rebaixamento",()=>{
+test("Premijer Liga BiH tem 10 clubes, 36 jornadas e 180 partidas sem rebaixamento",()=>{
  const engine=createBosniaLeagueSeasonEngine({teams:bosniaPremierLeagueClubs2026_27});
  const fixtures=engine.getFixtures();
- assert.equal(fixtures.length,90);
+ assert.equal(fixtures.length,180);
  assert.equal(new Set(fixtures.map(x=>x.id)).size,90);
- assert.equal(new Set(fixtures.map(x=>x.round)).size,18);
+ assert.equal(new Set(fixtures.map(x=>x.round)).size,36);
  assert.equal(engine.getRules().relegationPlaces,0);
  assert.ok(fixtures.every(x=>x.dateSource==="game-generated"));
- for(const club of bosniaPremierLeagueClubs2026_27) assert.equal(fixtures.filter(x=>x.home===club.id||x.away===club.id).length,18);
+ for(const club of bosniaPremierLeagueClubs2026_27) assert.equal(fixtures.filter(x=>x.home===club.id||x.away===club.id).length,36);
 });
 
 test("Copa da Bósnia tem 16 participantes e 15 jogos eliminatórios",()=>{
