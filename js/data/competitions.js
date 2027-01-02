@@ -864,14 +864,14 @@ export const competitions = Object.freeze([
     officialSource:"EFL — calendário 2026/27 e regulamentos Sky Bet League Two."
   },
   {
-    id:"england-fa-cup-2026-27",name:"Emirates FA Cup 2026/27",shortName:"FA Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"The FA",tier:"Copa nacional",status:"available",participantCount:124,startDate:"2026-08-08",endDate:"2027-05-22",
+    id:"england-fa-cup-2026-27",name:"Emirates FA Cup 2026/27",shortName:"FA Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"The FA",tier:"Copa nacional",status:"planned",participantCount:124,startDate:"2026-08-08",endDate:"2027-05-22",
     format:{qualifying:"Fases preliminares e classificatórias abertas aos clubes elegíveis do sistema nacional inglês.",proper:"As fases principais avançam por eliminação direta. Os clubes da Premier League e Championship entram na terceira rodada; clubes da League One e League Two entram na primeira rodada principal.",matches:"Partida única; empate após 90 minutos leva à prorrogação e, persistindo, disputa por pênaltis."},
     rulesStatus:"FA-2026-27-official-round-dates; single-match-knockout; qualifying-rounds-and-tiered-entry",
     calendarPolicy:"Datas oficiais publicadas pela The FA para a temporada 2026/27; participantes não profissionais devem ser importados dos classificados oficiais das eliminatórias.",
     officialSource:"The FA — Emirates FA Cup 2026/27, round dates and competition rules."
   },
   {
-    id:"england-efl-cup-2026-27",name:"Carabao Cup 2026/27",shortName:"EFL Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"EFL",tier:"Copa da Liga",status:"available",participantCount:92,startDate:"2026-08-07",endDate:"2027-03-21",
+    id:"england-efl-cup-2026-27",name:"Carabao Cup 2026/27",shortName:"EFL Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"EFL",tier:"Copa da Liga",status:"planned",participantCount:92,startDate:"2026-08-07",endDate:"2027-03-21",
     format:{participants:"92 clubes: 20 da Premier League e 72 da EFL; clubes participantes de competições UEFA entram na terceira fase, os demais clubes da Premier League na segunda fase e os clubes da EFL na primeira fase, com preliminar quando necessária.",knockout:"Eliminação direta em jogo único até as quartas; semifinais em ida e volta; final em jogo único.",tieBreak:"Até as quartas, empate após 90 minutos é decidido diretamente por pênaltis. Semifinais e final têm prorrogação antes dos pênaltis."},
     rulesStatus:"EFL-2026-27-official-round-dates; 92-club-entry-structure; single-match-knockout-except-two-legged-semi-finals",
     calendarPolicy:"Datas-base oficiais da EFL para 2026/27; fases de entrada seguem a participação europeia dos clubes.",
