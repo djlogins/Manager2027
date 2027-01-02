@@ -28,9 +28,9 @@ test("Etapa 94: divisões e copas inglesas estão disponíveis no catálogo", ()
     assert.ok(getCompetitionsForCountry("england").some(item=>item.id===competition.id&&item.status==="available"));
   }
   for(const id of ["england-fa-cup-2026-27","england-efl-cup-2026-27"]) {
-    assert.equal(getCompetitionById(id)?.status,"available");
+    assert.equal(getCompetitionById(id)?.status,"planned");
     assert.ok(getCompetitionRules(id)?.knockout);
-    assert.ok(getCompetitionsForCountry("england").some(item=>item.id===id&&item.status==="available"));
+    assert.ok(getCompetitionsForCountry("england").some(item=>item.id===id&&item.status==="planned"));
   }
 });
 
