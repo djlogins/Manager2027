@@ -30,7 +30,7 @@ export const englandChampionshipClubs2026_27 = Object.freeze([
   makeClub("swansea-city","Swansea City","Swansea_City","england-championship-2026-27"),
   makeClub("watford","Watford","Watford","england-championship-2026-27"),
   makeClub("west-bromwich-albion","West Bromwich Albion","West_Bromwich_Albion","england-championship-2026-27"),
-  makeClub("west-ham-united","West Ham United","West_Ham_United","england-championship-2026-27"),
+  makeClub("west-ham-united","West Ham United","West_Ham","england-championship-2026-27"),
   makeClub("wolverhampton-wanderers","Wolverhampton Wanderers","Wolverhampton_Wanderers","england-championship-2026-27"),
   makeClub("wrexham","Wrexham AFC","Wrexham","england-championship-2026-27")
 ]);
