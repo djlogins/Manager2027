@@ -111,12 +111,31 @@ export function createArmeniaLeagueSeasonEngine({ seasonYear = 2027, teams = [],
   }
   function getNationalPlaces(cupWinnerId = null) {
     const progress = getProgress(), table = standingsFor(teams, fixtures, results);
+    if (!progress.competitionComplete) return { status:"awaiting-season-completion",accessList:"UEFA 2027/28",places:{championsLeague:{clubs:[],round:"first-qualifying-round"},europaLeague:{clubs:[],round:"first-qualifying-round"},conferenceLeague:{clubs:[],round:"first-qualifying-round",roundByClub:[]}} };
+    const ranked = table.map(row => row.clubId);
+    const eligible = ranked.filter(clubId => clubId !== "armenia-bkma");
+    const champion = ranked[0] === "armenia-bkma" ? eligible[0] ?? null : ranked[0] ?? null;
+    const cupWinnerIsTopThree = !!cupWinnerId && ranked.slice(0,3).includes(cupWinnerId);
+    const europaClub = !cupWinnerId || cupWinnerId === "armenia-bkma" || cupWinnerIsTopThree
+      ? ranked.slice(3).find(clubId => clubId !== "armenia-bkma" && clubId !== champion) ?? null
+      : cupWinnerId;
+    const conferenceClubs = [];
+    for (const clubId of ranked) {
+      if (clubId === "armenia-bkma" || clubId === champion || clubId === europaClub || conferenceClubs.includes(clubId)) continue;
+      conferenceClubs.push(clubId);
+      if (conferenceClubs.length === 2) break;
+    }
     return {
-      status: progress.competitionComplete ? "provisional" : "awaiting-season-completion",
-      accessList: "UEFA 2027/28",
-      places: {
-        championsLeague: { clubs: progress.competitionComplete ? table.slice(0, 1).map(row => row.clubId) : [], round: "first-qualifying-round" },
-        conferenceLeague: { clubs: progress.competitionComplete ? [...new Set([...table.slice(1, 3).map(row => row.clubId), ...(cupWinnerId && cupWinnerId !== table[0]?.clubId && cupWinnerId !== table[1]?.clubId ? [cupWinnerId] : [])])] : [], round: "first-qualifying-round" }
+      status:cupWinnerId ? "provisional" : "awaiting-cup-result",
+      accessList:"UEFA 2027/28",
+      places:{
+        championsLeague:{clubs:champion?[champion]:[],round:"first-qualifying-round"},
+        europaLeague:{clubs:europaClub?[europaClub]:[],round:"first-qualifying-round"},
+        conferenceLeague:{
+          clubs:conferenceClubs,
+          round:"first-qualifying-round",
+          roundByClub:conferenceClubs.map((clubId,index)=>({clubId,round:index===0?"second-qualifying-round":"first-qualifying-round"}))
+        }
       }
     };
   }
