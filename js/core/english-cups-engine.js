@@ -63,7 +63,7 @@ function winner(match,result) {
 function validScore(value) { return Number.isInteger(value)&&value>=0; }
 function makeMatch(id,seasonYear,phase,index,home,away,date,extra={}) {
   return {id:`${id}-${seasonYear}-${phase}-${String(index+1).padStart(2,"0")}`,
-    competitionId:id,seasonYear,phase,round:0,home,away,date:shiftDate(date,seasonYear),
+    competitionId:id,seasonYear,phase,round:({preliminary:0,"first-round-proper":1,"second-round-proper":2,"third-round-proper":3,"fourth-round-proper":4,"fifth-round-proper":5,"first-round":1,"second-round":2,"third-round":3,"fourth-round":4,"fifth-round":5,"semi-final-first":6,"semi-final-second":6,"semi-final":7,final:8})[phase]??0,home,away,date:shiftDate(date,seasonYear),
     status:"scheduled",allowPenalties:true,...extra};
 }
 function phaseState(matches,results) {
