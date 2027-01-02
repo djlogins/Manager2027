@@ -863,17 +863,17 @@ export const competitions = Object.freeze([
     officialSource:"EFL — calendário 2026/27 e regulamentos Sky Bet League Two."
   },
   {
-    id:"england-fa-cup-2026-27",name:"Emirates FA Cup 2026/27",shortName:"FA Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"The FA",tier:"Copa nacional",status:"planned",participantCount:124,startDate:"2026-08-08",endDate:"2027-05-22",
+    id:"england-fa-cup-2026-27",name:"Emirates FA Cup 2026/27",shortName:"FA Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"The FA",tier:"Copa nacional",status:"available",participantCount:124,startDate:"2026-08-08",endDate:"2027-05-22",
     format:{qualifying:"Fases preliminares e classificatórias definem os 32 clubes não profissionais que entram na primeira rodada principal.",participants:"124 clubes no total: 20 da Premier League, 24 da Championship, 48 da League One e League Two e 32 classificados não profissionais.",proper:"Os clubes da Premier League e Championship entram na terceira rodada; clubes da League One e League Two e os 32 classificados não profissionais entram na primeira rodada principal.",matches:"Partida única; empate após 90 minutos leva à prorrogação e, persistindo, disputa por pênaltis."},
-    rulesStatus:"FA-2026-27-official-round-dates; single-match-knockout; qualifying-rounds-and-tiered-entry",
-    calendarPolicy:"Datas oficiais publicadas pela The FA para a temporada 2026/27; os 32 participantes não profissionais foram cadastrados a partir do sorteio oficial da primeira rodada principal.",
+    rulesStatus:"FA-2026-27-official-round-dates; 124-participants; tiered-entry; full-single-match-knockout-engine-integrated",
+    calendarPolicy:"Datas oficiais da The FA 2026/27; o motor gera as fases eliminatórias em jogo único, com entrada dos clubes por divisão e os 32 classificados não profissionais.",
     officialSource:"The FA — Emirates FA Cup 2026/27, round dates and competition rules."
   },
   {
-    id:"england-efl-cup-2026-27",name:"Carabao Cup 2026/27",shortName:"EFL Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"EFL",tier:"Copa da Liga",status:"planned",participantCount:92,startDate:"2026-08-07",endDate:"2027-03-21",
+    id:"england-efl-cup-2026-27",name:"Carabao Cup 2026/27",shortName:"EFL Cup",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Inglaterra",countryId:"england",federation:"EFL",tier:"Copa da Liga",status:"available",participantCount:92,startDate:"2026-08-07",endDate:"2027-03-21",
     format:{participants:"92 clubes: 20 da Premier League e 72 da EFL; clubes participantes de competições UEFA entram na terceira fase, os demais clubes da Premier League na segunda fase e os clubes da EFL na primeira fase, com preliminar quando necessária.",knockout:"Eliminação direta em jogo único até as quartas; semifinais em ida e volta; final em jogo único.",tieBreak:"Até as quartas, empate após 90 minutos é decidido diretamente por pênaltis. Semifinais e final têm prorrogação antes dos pênaltis."},
-    rulesStatus:"EFL-2026-27-official-round-dates; 92-club-entry-structure; single-match-knockout-except-two-legged-semi-finals",
-    calendarPolicy:"Datas-base oficiais da EFL para 2026/27; fases de entrada seguem a participação europeia dos clubes.",
+    rulesStatus:"EFL-2026-27-official-round-dates; 92-club-entry-structure; preliminary-and-tiered-entry; full-knockout-engine-integrated",
+    calendarPolicy:"Janelas oficiais da EFL 2026/27; motor respeita preliminar, regionalização nas duas primeiras fases e entrada dos clubes da Premier League conforme participação UEFA.",
     officialSource:"EFL — Carabao Cup 2026/27, key information and competition rules."
   },
 
