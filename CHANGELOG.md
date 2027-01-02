@@ -1,3 +1,11 @@
+## [0.169.0] — Etapa 94: participantes da FA Cup
+
+- Cadastra os 32 clubes não profissionais que entraram na primeira fase principal da Emirates FA Cup 2026/27.
+- A FA Cup passa a reunir os 124 participantes oficiais: 20 da Premier League, 24 da Championship, 48 da League One/Two e 32 classificados não profissionais.
+- A Carabao Cup permanece com 92 participantes profissionais (20 Premier League + 72 EFL).
+- Escudos vinculados aos 32 clubes; quando a coleção SVG não tinha o arquivo, foi usada uma imagem externa identificada do clube.
+- Atualiza versão para 0.169.0 e cache do Service Worker para v379.
+
 ## [0.168.0] — Etapa 94: motor das ligas inglesas e correções de validação
 
 - Liga as três divisões inglesas ao motor de pontos corridos: 24 clubes, 46 rodadas e 552 partidas por divisão.
