@@ -1,3 +1,11 @@
+## [0.172.0] — Etapa 96: futebol de Andorra 2026/27
+
+- Cadastra os dez clubes oficiais da Primera Divisió e seis participantes adicionais da Copa Constitució, com escudos individuais.
+- Integra a Primera Divisió em três voltas: 10 clubes, 27 jornadas e 135 partidas; aplica a decisão do projeto de não ter rebaixamento.
+- Integra a Copa Constitució com 16 clubes, chave oficial das oitavas publicada pela FAF e progressão dinâmica em 15 partidas.
+- Registra que a regra detalhada de desempate da Copa não foi localizada; o motor exige pênaltis em caso de empate como adaptação operacional.
+- Atualiza a versão para 0.172.0, o cache offline para v384 e inclui testes das duas competições.
+
 ## [0.171.0] — Etapa 95: futebol turco 2026/27
 
 - Cadastra os 18 clubes oficiais da Trendyol Süper Lig 2026/27 com escudos vinculados.
