@@ -16,6 +16,7 @@ import { spanishCrestSources } from "./spanish-crest-sources.js";
 import { germanCrestSources } from "./german-crest-sources.js";
 import { germanDfbPokalOnlyClubs2026_27, germanDfbPokalParticipantIds2026_27 } from "./german-dfb-pokal-2026-27.js";
 import { turkeySuperLigClubs2026_27 } from "./turkey-2026-27.js";
+import { andorraPrimeraDivisioClubs2026_27, andorraCopaOnlyClubs2026_27 } from "./andorra-2026-27.js";
 
 // Catálogo inicial de participantes das competições estaduais de 2027.
 // Escudos oficiais do Carioca e do Paulistão vinculados aos assets locais.
@@ -678,7 +679,9 @@ export const clubs = Object.freeze([
   ...greeceSuperLeagueClubs2026_27,
   ...greeceCupOnlyClubs2026_27,
   ...belgiumCrokyCupOnlyClubs2026_27,
-  ...turkeySuperLigClubs2026_27
+  ...turkeySuperLigClubs2026_27,
+  ...andorraPrimeraDivisioClubs2026_27,
+  ...andorraCopaOnlyClubs2026_27
 ].map(club => club.countryId === "spain" ? {
   ...club,
   crestSource: club.crestSource ?? spanishCrestSources[club.id],
@@ -692,6 +695,8 @@ export const clubs = Object.freeze([
 export function getClubsForCompetition(competitionId) {
   if (competitionId === "england-fa-cup-2026-27") return clubs.filter(club => club.countryId === "england" && (club.competitionIds.includes("england-fa-cup-2026-27") || club.competitionIds.includes("england-premier-league-2026-27")));
   if (competitionId === "england-efl-cup-2026-27") return clubs.filter(club => club.countryId === "england" && (club.competitionIds.includes("england-efl-cup-2026-27") || club.competitionIds.includes("england-premier-league-2026-27")));
+  if (competitionId === "andorra-primera-divisio-2026-27") return andorraPrimeraDivisioClubs2026_27;
+  if (competitionId === "andorra-copa-constitucio-2027") return [...andorraPrimeraDivisioClubs2026_27, ...andorraCopaOnlyClubs2026_27];
   if (competitionId === "turkey-cup-2026-27" || competitionId === "turkey-super-lig-2026-27") return turkeySuperLigClubs2026_27;
   if (competitionId === "greece-cup-2026-27") return [...greeceSuperLeagueClubs2026_27, ...greeceCupOnlyClubs2026_27];
   if (competitionId === "greece-super-league-2026-27") return greeceSuperLeagueClubs2026_27;
