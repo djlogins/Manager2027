@@ -1,3 +1,9 @@
+## [0.170.1] — Ajuste regional da Carabao Cup
+
+- Refina a distribuição dos clubes ingleses entre as regiões Norte e Sul nas duas primeiras fases da Carabao Cup.
+- Mantém os quantitativos oficiais por fase: 17 confrontos no Norte e 18 no Sul na primeira fase; 11 no Norte e 12 no Sul na segunda.
+- Atualiza a versão para 0.170.1 e o cache offline para v382.
+
 ## [0.170.0] — Etapa 94: copas inglesas integradas
 
 - Integra o motor completo da Emirates FA Cup 2026/27: 124 participantes, entrada por divisão e 123 partidas eliminatórias.
