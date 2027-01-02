@@ -910,8 +910,8 @@ export const competitions = Object.freeze([
 
   {
     id:"armenia-premier-league-2026-27",name:"IDBank Armenian Premier League 2026/27",shortName:"Premier League",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Armênia",countryId:"armenia",federation:"FFA",tier:"Primeira divisão",status:"available",participantCount:12,startDate:"2026-07-31",endDate:"2027-05-28",relegationPlaces:0,gameCalendar:{roundIntervals:Array(32).fill(7),minRestDays:3},
-    format:{firstPhase:"Pontos corridos em três voltas: 12 clubes, 33 jornadas e 198 partidas.",relegation:"Nenhum clube é rebaixado no Manager2027, conforme decisão do usuário. O regulamento FFA prevê descenso do 12º e play-off para o 11º; BKMA tem proteção regulamentar especial."},
-    rulesStatus:"official-2026-27-12-club-triple-round-robin; custom-no-relegation-by-user-decision",
+    format:{firstPhase:"Pontos corridos em três voltas: 12 clubes, 33 jornadas e 198 partidas.",relegation:"Não há rebaixamento nesta edição 2026/27, pois a liga foi ampliada para 12 clubes. BKMA também possui proteção regulamentar especial ligada ao serviço militar."},
+    rulesStatus:"official-2026-27-12-club-triple-round-robin-no-relegation",
     calendarPolicy:"Temporada de 31/07/2026 a 28/05/2027. As datas individuais são distribuídas pelo Manager2027 e identificadas como geradas, não como tabela oficial completa.",
     officialSource:"FFA — Regulamento de competições profissionais 2026/27; calendário de 33 jornadas divulgado em 02/07/2026."
   },
