@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { englandChampionshipClubs2026_27, englandLeagueOneClubs2026_27, englandLeagueTwoClubs2026_27, englandLeagues2026_27 } from "../js/data/england-2026-27.js";
+import { englandChampionshipClubs2026_27, englandLeagueOneClubs2026_27, englandLeagueTwoClubs2026_27, englandFACupOnlyClubs2026_27, englandLeagues2026_27 } from "../js/data/england-2026-27.js";
 import { getClubsForCompetition } from "../js/data/clubs.js";
 import { getCompetitionById } from "../js/data/competitions.js";
 import { getCompetitionRules } from "../js/data/competition-rules.js";
@@ -36,7 +36,10 @@ test("Etapa 94: divisões e copas inglesas estão disponíveis no catálogo", ()
 });
 
 test("Etapa 94: as duas copas reúnem os 92 clubes profissionais cadastrados", () => {
-  assert.equal(getClubsForCompetition("england-fa-cup-2026-27").length,92);
+  assert.equal(englandFACupOnlyClubs2026_27.length,32);
+  assert.equal(new Set(englandFACupOnlyClubs2026_27.map(club=>club.id)).size,32);
+  assert.ok(englandFACupOnlyClubs2026_27.every(club=>club.competitionIds.length===1&&club.competitionIds[0]==="england-fa-cup-2026-27"&&/^https:\/\//.test(club.crestSource)));
+  assert.equal(getClubsForCompetition("england-fa-cup-2026-27").length,124);
   assert.equal(getClubsForCompetition("england-efl-cup-2026-27").length,92);
 });
 
