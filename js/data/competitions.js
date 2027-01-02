@@ -981,7 +981,7 @@ export const competitions = Object.freeze([
 
   ,{
     id:"bulgaria-first-league-2026-27",name:"Parva Liga 2026/27",shortName:"Parva Liga",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Bulgária",countryId:"bulgaria",federation:"BFU",tier:"Primeira divisão",status:"available",participantCount:14,startDate:"2026-07-18",endDate:"2027-05-29",relegationPlaces:0,gameCalendar:{roundIntervals:Array(30).fill(7),minRestDays:3},
-    format:{firstPhase:"Fase regular: 14 clubes em turno e returno, 26 jornadas e 182 partidas. Depois, grupos: 1º–4º (campeonato), 5º–8º (Conference) e 9º–14º (manutenção). Os dois primeiros grupos jogam ida e volta; o grupo de manutenção joga turno único.",relegation:"Sem rebaixamento no Manager2027, conforme decisão do projeto."},
+    format:{firstPhase:"Fase regular: 14 clubes em turno e returno, 26 jornadas e 182 partidas. Depois, grupos: 1º–4º (campeonato), 5º–8º (Conference) e 9º–14º (manutenção). Os dois primeiros grupos jogam ida e volta; o grupo de manutenção joga turno único. O quarto do grupo do campeonato enfrenta o vencedor do grupo Conference em playoff de jogo único por vaga continental.",relegation:"Sem rebaixamento no Manager2027, conforme decisão do projeto."},
     rulesStatus:"BFU-2026-27-14-club-three-groups-format; no-relegation-by-user-decision",
     calendarPolicy:"Abertura prevista em julho de 2026 e encerramento em maio de 2027. Datas individuais geradas pelo Manager2027; não representam a tabela oficial jogo a jogo.",
     officialSource:"BFU — Regulamento de competições 2026/27, art. 2; 14 clubes, fase regular e divisão em três grupos."
