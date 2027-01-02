@@ -110,20 +110,27 @@ export function createArmeniaLeagueSeasonEngine({ seasonYear = 2027, teams = [],
     return { competitionId: id, seasonYear, totalMatches: fixtures.length, matchesPlayed: results.size, competitionComplete: complete, champion: complete ? table[0]?.clubId ?? null : null, relegated: [], finalRanking: complete ? table.map(row => row.clubId) : null };
   }
   function getNationalPlaces(cupWinnerId = null) {
-    const progress = getProgress(), table = standingsFor(teams, fixtures, results);
+    const progress = getProgress(), ranked = standingsFor(teams, fixtures, results).map(row => row.clubId);
     if (!progress.competitionComplete) return { status:"awaiting-season-completion",accessList:"UEFA 2027/28",places:{championsLeague:{clubs:[],round:"first-qualifying-round"},europaLeague:{clubs:[],round:"first-qualifying-round"},conferenceLeague:{clubs:[],round:"first-qualifying-round",roundByClub:[]}} };
-    const ranked = table.map(row => row.clubId);
-    const eligible = ranked.filter(clubId => clubId !== "armenia-bkma");
-    const champion = ranked[0] === "armenia-bkma" ? eligible[0] ?? null : ranked[0] ?? null;
-    const cupWinnerIsTopThree = !!cupWinnerId && ranked.slice(0,3).includes(cupWinnerId);
-    const europaClub = !cupWinnerId || cupWinnerId === "armenia-bkma" || cupWinnerIsTopThree
-      ? ranked.slice(3).find(clubId => clubId !== "armenia-bkma" && clubId !== champion) ?? null
-      : cupWinnerId;
+    const assigned = new Set();
+    const champion = ranked[0] === "armenia-bkma" ? ranked.find(clubId => clubId !== "armenia-bkma") ?? null : ranked[0] ?? null;
+    if (champion) assigned.add(champion);
+    let europaClub = null;
+    if (cupWinnerId) {
+      const cupWinnerAlreadyInTopThree = ranked.slice(0,3).includes(cupWinnerId);
+      if (cupWinnerId !== "armenia-bkma" && !cupWinnerAlreadyInTopThree && !assigned.has(cupWinnerId)) europaClub = cupWinnerId;
+      else europaClub = ranked.slice(3).find(clubId => clubId !== "armenia-bkma" && !assigned.has(clubId)) ?? null;
+      if (europaClub) assigned.add(europaClub);
+    }
     const conferenceClubs = [];
-    for (const clubId of ranked) {
-      if (clubId === "armenia-bkma" || clubId === champion || clubId === europaClub || conferenceClubs.includes(clubId)) continue;
-      conferenceClubs.push(clubId);
-      if (conferenceClubs.length === 2) break;
+    for (const preferred of ranked.slice(1,3)) {
+      const selected = preferred !== "armenia-bkma" && !assigned.has(preferred)
+        ? preferred
+        : ranked.find(clubId => clubId !== "armenia-bkma" && !assigned.has(clubId) && !conferenceClubs.includes(clubId));
+      if (selected) {
+        conferenceClubs.push(selected);
+        assigned.add(selected);
+      }
     }
     return {
       status:cupWinnerId ? "provisional" : "awaiting-cup-result",
