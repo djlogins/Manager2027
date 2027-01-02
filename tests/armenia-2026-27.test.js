@@ -66,6 +66,7 @@ test("Armenian Cup avança da preliminar à final com 20 partidas em jogo único
   assert.equal(engine.recordMatchResult(final.id, { homeGoals: 1, awayGoals: 0 }).ok, true);
   assert.equal(engine.getProgress().competitionComplete, true);
   assert.equal(engine.getProgress().totalMatches, 20);
+  assert.equal(engine.getNationalPlaces().europaLeague.club, engine.getProgress().champion);
 });
 
 
