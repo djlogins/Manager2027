@@ -965,6 +965,20 @@ export const competitions = Object.freeze([
     calendarPolicy:"Calendário gerado pelo Manager2027 entre julho e outubro de 2027. Datas e confrontos não são apresentados como oficiais.",
     officialSource:"ABFF — Copa nacional; adaptação de participantes reduzida por decisão do projeto."
   }
+  ,{
+    id:"bosnia-premier-league-2026-27",name:"Premijer Liga BiH 2026/27",shortName:"Premijer Liga",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Bósnia e Herzegovina",countryId:"bosnia",federation:"NFSBiH",tier:"Primeira divisão",status:"available",participantCount:10,startDate:"2026-08-02",endDate:"2027-05-30",relegationPlaces:0,gameCalendar:{roundIntervals:Array(17).fill(17),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em turno e returno: 10 clubes, 18 jornadas e 90 partidas (18 jogos por clube).",relegation:"Sem rebaixamento no Manager2027, conforme decisão do projeto."},
+    rulesStatus:"2026-27-official-10-club-premier-league; double-round-robin; no-relegation-by-user-decision",
+    calendarPolicy:"Temporada 2026/27. As datas individuais são distribuídas pelo Manager2027 entre agosto de 2026 e maio de 2027; não são apresentadas como calendário oficial jogo a jogo.",
+    officialSource:"NFSBiH — participantes da Premijer Liga BiH 2026/27; formato de 10 clubes."
+  },
+  {
+    id:"bosnia-cup-2026-27",name:"Kup Bosne i Hercegovine 2026/27",shortName:"Copa da Bósnia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Bósnia e Herzegovina",countryId:"bosnia",federation:"NFSBiH",tier:"Copa nacional",status:"available",participantCount:16,startDate:"2026-09-16",endDate:"2027-05-19",
+    format:{participants:"Adaptação reduzida do Manager2027: os 10 clubes da Premijer Liga e seis convidados de divisões inferiores, exclusivos da Copa.",knockout:"Oitavas, quartas, semifinais e final em partida única; empate decidido por pênaltis."},
+    rulesStatus:"official-2026-27-premier-league-participants-and-cup-qualification; manager-reduced-16-club-format",
+    calendarPolicy:"Calendário e confrontos gerados pelo Manager2027 entre setembro de 2026 e maio de 2027; não são apresentados como datas ou sorteio oficiais.",
+    officialSource:"NFSBiH / EscudosFC — lista de participantes e escudos 2026/27; formato de 16 participantes é adaptação do projeto."
+  }
 ]);
 
 export function getCompetitionById(competitionId) {
