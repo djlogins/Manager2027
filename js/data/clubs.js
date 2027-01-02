@@ -1,5 +1,6 @@
 import { LIBERTADORES_2027, SULAMERICANA_2027 } from "./conmebol-2027.js";
 import { europeanLeagueClubs2026_27 } from "./european-leagues-2026-27.js";
+import { englandLowerDivisionClubs2026_27 } from "./england-2026-27.js";
 import { albaniaLeagueClubs2026_27, albaniaCupOnlyClubs2026_27 } from "./albania-2026-27.js";
 import { greeceSuperLeagueClubs2026_27, greeceCupOnlyClubs2026_27 } from "./greece-2026-27.js";
 import { belgiumCrokyCupOnlyClubs2026_27 } from "./belgium-2026-27.js";
@@ -657,6 +658,7 @@ export const clubs = Object.freeze([
   { id: "ucv-venezuela", name: "Universidad Central (UCV)", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"], crest: "assets/crests/venezuela/ucv-venezuela.svg" },
   { id: "zamora", name: "Zamora FC", country: "Venezuela", countryId: "venezuela", competitionIds: ["venezuela-liga-futve-2027"], crest: "assets/crests/venezuela/zamora.svg" },
   ...europeanLeagueClubs2026_27,
+  ...englandLowerDivisionClubs2026_27,
   ...frenchLeagueClubs2026_27,
   ...portugalPrimeiraLigaClubs2026_27,
   ...portugalSegundaLigaClubs2026_27,
