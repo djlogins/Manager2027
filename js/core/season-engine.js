@@ -832,6 +832,23 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
       getCoverage: () => europeanLeague.participantCount + " clubes; " + league.getFixtures().length + " partidas geradas para a temporada 2026/27. As datas geradas não substituem a tabela oficial."
     });
   }
+  const englandLeagueIds = ["england-championship-2026-27","england-league-one-2026-27","england-league-two-2026-27"];
+  if (englandLeagueIds.includes(competitionId)) {
+    const competition = getCompetitionById(competitionId);
+    const teams = getClubsForCompetition(competitionId);
+    const start = new Date("2026-08-14T12:00:00Z");
+    const roundDates = Array.from({ length: 46 }, (_, index) => {
+      const date = new Date(start);
+      date.setUTCDate(date.getUTCDate() + Math.round(index * 267 / 45));
+      return date.toISOString().slice(0, 10);
+    });
+    return createNationalLeagueEngine({
+      competitionId, seasonYear, teams, startDate: "2026-08-14",
+      calendar: { roundDates, preserveDateYears: true },
+      savedResults, relegationPlaces: competition?.relegationPlaces ?? 0,
+      tiebreakers: getCompetitionRules(competitionId)?.tiebreakers ?? ["goalDifference","goalsFor","wins"]
+    });
+  }
   const clubs = getClubsForCompetition(competitionId);
   const competition = getCompetitionById(competitionId);
   const baseFixtures = (fixtures2027[competitionId] ?? []).map(match => ({ ...match, id: String(match.id).replaceAll("2027", String(seasonYear)), date: shiftDateYear(match.date, seasonYear) }));
