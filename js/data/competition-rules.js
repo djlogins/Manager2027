@@ -584,7 +584,7 @@ export const competitionRules = Object.freeze({
 
   ,"bosnia-premier-league-2026-27":{
     source:"NFSBiH — Premijer Liga BiH 2026/27; sem rebaixamento por decisão do projeto",
-    firstPhase:{type:"double-round-robin",clubs:10,rounds:18,matches:90,matchesPerClub:18},
+    firstPhase:{type:"double-round-robin",clubs:10,rounds:36,matches:180,matchesPerClub:36},
     relegation:{places:0,policy:"no-relegation-by-user-decision"},
     tiebreakers:["goalDifference","goalsFor","wins","headToHeadPoints","headToHeadGoalDifference"],
     continentalQualification:{accessList:"UEFA 2027/28",championsLeague:{leaguePosition:1,round:"first-qualifying-round"},conferenceLeague:{leaguePositions:[2,3],round:"first-qualifying-round"},cupWinner:{competition:"bosnia-cup-2026-27",destination:"UEFA Conference League 2027/28",round:"second-qualifying-round"}}
