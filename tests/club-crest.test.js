@@ -80,3 +80,11 @@ test("Cearense reutiliza escudos locais e mantém fallback nos três clubes sem 
   }
   for (const id of ["icasa","itapipoca","maranguape"]) assert.match(renderClubCrest(id), /role="img"/);
 });
+
+test("os 16 escudos bósnios são resolvidos pelo catálogo global e renderizados como imagens", () => {
+  for (const id of ["ba-borac-banja-luka","ba-bsk-banja-luka","ba-celik-zenica","ba-radnik-bijeljina","ba-sarajevo","ba-sloga-doboj","ba-siroki-brijeg","ba-velez-mostar","ba-zeljeznicar-sarajevo","ba-zrinjski-mostar","ba-gosk-gabela","ba-igman-konjic","ba-kozara-gradiska","ba-leotar-trebinje","ba-zvijezda-09","ba-posusje"]) {
+    const html = renderClubCrest(id);
+    assert.ok(html.includes('data-club-id="' + id + '"'));
+    assert.match(html, /<img src="https:\/\/escudosfc\.com\.br\/images\//);
+  }
+});

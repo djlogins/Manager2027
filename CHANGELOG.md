@@ -1,3 +1,22 @@
+## [0.177.1] — Etapa 101.1: correção dos escudos bósnios
+
+### Corrigido
+- Os 16 clubes da Bósnia agora também fazem parte do catálogo global usado pelo componente visual de escudos; os seis convidados da Copa continuam exclusivos dessa competição.
+- Testes específicos garantem que os 16 cartões renderizem imagens em vez de iniciais.
+- Cache do Service Worker atualizado para v391.
+
+## [0.177.0] — Etapa 101: Bósnia e Herzegovina 2026/27
+
+### Adicionado
+- Premijer Liga BiH com os 10 clubes da temporada 2026/27, quatro turnos em 36 jornadas (180 partidas) e sem rebaixamento no Manager2027.
+- Copa da Bósnia adaptada para 16 participantes: os 10 clubes da elite e seis convidados de divisões inferiores que participam somente da Copa.
+- Escudos individuais dos 16 clubes, com fontes diretas da coleção EscudosFC.
+- Vagas UEFA 2027/28: campeão da liga na Champions League Q1; vice e terceiro na Conference League Q1; campeão da Copa na Conference League Q2.
+- Calendário da liga e da Copa gerado pelo Manager2027, sem apresentar datas ou sorteios como oficiais.
+
+### Processo
+- Versão atualizada para 0.177.0; cache do Service Worker atualizado para v390; testes e catálogo sincronizados.
+
 ## [0.176.0] — Etapa 100: Belarus 2027/28
 
 ### Adicionado

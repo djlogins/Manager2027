@@ -21,6 +21,7 @@ import { armeniaPremierLeagueClubs2026_27, armeniaCupOnlyClubs2026_27 } from "./
 import { austriaBundesligaClubs2026_27, austriaSecondLeagueCupClubs2026_27 } from "./austria-2026-27.js";
 import { azerbaijanPremierLeagueClubs2026_27, azerbaijanCupClubs2026_27 } from "./azerbaijan-2026-27.js";
 import { belarusPremierLeagueClubs2027, belarusCupClubs2027_28 } from "./belarus-2027.js";
+import { bosniaPremierLeagueClubs2026_27, bosniaCupOnlyClubs2026_27, bosniaCupClubs2026_27 } from "./bosnia-2026-27.js";
 
 // Catálogo inicial de participantes das competições estaduais de 2027.
 // Escudos oficiais do Carioca e do Paulistão vinculados aos assets locais.
@@ -691,7 +692,9 @@ export const clubs = Object.freeze([
   ...austriaBundesligaClubs2026_27,
   ...austriaSecondLeagueCupClubs2026_27,
   ...azerbaijanCupClubs2026_27,
-  ...belarusPremierLeagueClubs2027
+  ...belarusPremierLeagueClubs2027,
+  ...bosniaPremierLeagueClubs2026_27,
+  ...bosniaCupOnlyClubs2026_27
 ].map(club => club.countryId === "spain" ? {
   ...club,
   crestSource: club.crestSource ?? spanishCrestSources[club.id],
@@ -705,6 +708,8 @@ export const clubs = Object.freeze([
 export function getClubsForCompetition(competitionId) {
   if (competitionId === "belarus-premier-league-2027") return belarusPremierLeagueClubs2027;
   if (competitionId === "belarus-cup-2027-28") return belarusCupClubs2027_28;
+  if (competitionId === "bosnia-premier-league-2026-27") return bosniaPremierLeagueClubs2026_27;
+  if (competitionId === "bosnia-cup-2026-27") return bosniaCupClubs2026_27;
   if (competitionId === "azerbaijan-premier-league-2026-27") return azerbaijanPremierLeagueClubs2026_27;
   if (competitionId === "azerbaijan-cup-2026-27") return azerbaijanCupClubs2026_27;
   if (competitionId === "austria-bundesliga-2026-27") return austriaBundesligaClubs2026_27;
