@@ -1,3 +1,10 @@
+## [0.174.0] — Etapa 98: futebol austríaco 2026/27
+
+- Cadastra os 12 clubes da ADMIRAL Bundesliga e 12 clubes da 2. Liga exclusivamente como participantes da Copa, com escudos vinculados.
+- Implementa a Bundesliga em duas fases: 22 rodadas iniciais e grupos finais de seis clubes com dez rodadas; sem rebaixamento por decisão do projeto.
+- Implementa a Copa da Áustria reduzida para 24 clubes, com oito entradas diretas nas oitavas e oito jogos preliminares; mata-mata em partida única.
+- Atualiza a versão para 0.174.0 e o cache offline para v386.
+
 ## [0.173.0] — Etapa 97: futebol armênio 2026/27
 
 - Cadastra os 12 clubes da IDBank Armenian Premier League e nove participantes adicionais da Armenian Cup, com fontes individuais de escudos.
