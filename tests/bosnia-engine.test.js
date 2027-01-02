@@ -11,6 +11,7 @@ test("Premijer Liga BiH tem 10 clubes, 36 jornadas e 180 partidas sem rebaixamen
  assert.equal(new Set(fixtures.map(x=>x.id)).size,180);
  assert.equal(new Set(fixtures.map(x=>x.round)).size,36);
  assert.equal(engine.getRules().relegationPlaces,0);
+ assert.equal(engine.getRules().format,"four-round-robin");
  assert.ok(fixtures.every(x=>x.dateSource==="game-generated"));
  const dates=new Map(); for(const match of fixtures){for(const id of [match.home,match.away]){const key=match.date+":"+id;assert.equal(dates.has(key),false,"clube não pode jogar duas vezes na mesma data");dates.set(key,true);}}
  for(const club of bosniaPremierLeagueClubs2026_27) assert.equal(fixtures.filter(x=>x.home===club.id||x.away===club.id).length,36);
