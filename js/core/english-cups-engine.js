@@ -129,12 +129,12 @@ export function createEnglishFACupSeasonEngine({seasonYear=2027,teams=[],savedRe
     initialStages:(played,phases)=>{
       let pool=[...leagueOne,...leagueTwo,...nonLeague].map(team=>team.id);
       const first=shuffle(pool,FA_ID+"-"+seasonYear+"-first-round-proper");
-      const firstMatches=[];for(let i=0;i<first.length;i+=2)firstMatches.push(makeMatch(FA_ID,seasonYear,"first-round-proper",i/2,first[i],first[i+1],FA_DATES["first-round-proper"][0],{allowExtraTime:true}));
+      const firstMatches=[];for(let i=0;i<first.length;i+=2)firstMatches.push(makeMatch(FA_ID,seasonYear,"first-round-proper",i/2,first[i],first[i+1],FA_DATES["first-round-proper"][0],{allowExtraTime:true,round:1}));
       phases.push({id:"first-round-proper",name:PHASE_NAMES["first-round-proper"],matches:firstMatches,state:phaseState(firstMatches,played)});
       const firstWinners=firstMatches.map(match=>winner(match,played.get(match.id)));
       if(!firstWinners.every(Boolean))return null;
       const second=shuffle(firstWinners,FA_ID+"-"+seasonYear+"-second-round-proper"),secondMatches=[];
-      for(let i=0;i<second.length;i+=2)secondMatches.push(makeMatch(FA_ID,seasonYear,"second-round-proper",i/2,second[i],second[i+1],FA_DATES["second-round-proper"][0],{allowExtraTime:true}));
+      for(let i=0;i<second.length;i+=2)secondMatches.push(makeMatch(FA_ID,seasonYear,"second-round-proper",i/2,second[i],second[i+1],FA_DATES["second-round-proper"][0],{allowExtraTime:true,round:2}));
       phases.push({id:"second-round-proper",name:PHASE_NAMES["second-round-proper"],matches:secondMatches,state:phaseState(secondMatches,played)});
       const secondWinners=secondMatches.map(match=>winner(match,played.get(match.id)));
       if(!secondWinners.every(Boolean))return null;
