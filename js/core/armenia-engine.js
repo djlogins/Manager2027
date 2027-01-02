@@ -130,7 +130,7 @@ export function createArmeniaLeagueSeasonEngine({ seasonYear = 2027, teams = [],
 }
 export function createArmeniaCupSeasonEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
   const leagueIds = ["armenia-alashkert","armenia-ararat","armenia-ararat-armenia","armenia-bkma","armenia-gandzasar","armenia-noah","armenia-pyunik","armenia-sardarapat","armenia-shirak","armenia-syunik","armenia-urartu","armenia-van"];
-  const cupOnlyIds = ["armenia-andranik","armenia-avshar-ararat","armenia-bentonit","armenia-ejmiatsin","armenia-ecoville","armenia-kilikia","armenia-lernayin-artsakh","armenia-mika","armenia-olympia"];
+  const cupOnlyIds = ["armenia-andranik","armenia-avshar-ararat","armenia-bentonit","armenia-ejmiatsin","armenia-ecoville","armenia-cilicia","armenia-lernayin-artsakh","armenia-mika","armenia-olympia"];
   if (teams.length !== 21 || new Set(teams.map(team => team.id)).size !== 21 || !leagueIds.every(id => teams.some(team => team.id === id)) || !cupOnlyIds.every(id => teams.some(team => team.id === id))) {
     throw new RangeError("A Copa da Armênia exige 12 clubes da Premier League e nove participantes adicionais confirmados.");
   }
@@ -154,7 +154,7 @@ export function createArmeniaCupSeasonEngine({ seasonYear = 2027, teams = [], sa
     ["armenia-noah","armenia-syunik"]
   ];
   const dateFor = (phase, index) => ({
-    preliminary:["2026-08-25","2026-08-25","2026-08-26","2026-08-26","2026-08-27"],
+    preliminary:["2026-08-25","2026-08-24","2026-08-26","2026-08-26","2026-08-27"],
     "round-of-16":["2026-10-25","2026-10-26","2026-10-27","2026-10-27","2026-10-28","2026-10-28","2026-10-29","2026-10-29"],
     "quarter-final":["2027-03-16","2027-03-16","2027-03-17","2027-03-17"],
     "semi-final":["2027-04-13","2027-04-14"],
