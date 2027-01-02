@@ -687,6 +687,7 @@ export const clubs = Object.freeze([
 } : club));
 
 export function getClubsForCompetition(competitionId) {
+  if (competitionId === "england-fa-cup-2026-27" || competitionId === "england-efl-cup-2026-27") return clubs.filter(club => club.countryId === "england" && (club.competitionIds.includes(competitionId) || club.competitionIds.includes("england-premier-league-2026-27")));
   if (competitionId === "greece-cup-2026-27") return [...greeceSuperLeagueClubs2026_27, ...greeceCupOnlyClubs2026_27];
   if (competitionId === "greece-super-league-2026-27") return greeceSuperLeagueClubs2026_27;
   if (competitionId === "albania-cup-2026-27") return [...albaniaLeagueClubs2026_27, ...albaniaCupOnlyClubs2026_27];
