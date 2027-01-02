@@ -125,7 +125,7 @@ export const englandFACupOnlyClubs2026_27 = Object.freeze([
   makeCupOnlyClub("hornchurch","Hornchurch","Hornchurch"),
   makeCupOnlyClub("guiseley","Guiseley","Guiseley_AFC"),
   makeCupOnlyClub("sutton-united","Sutton United","Sutton_United"),
-  makeCupOnlyClub("stafford-rangers","Stafford Rangers","https://cdn.brandfetch.io/idII3BLfsg/w/512/h/512/theme/light/logo.png?c=1bxid64Mup7aczewSAYMX&t=1795704800954"),
+  makeCupOnlyClub("stafford-rangers","Stafford Rangers","https://images.seeklogo.com/logo-png/18/1/stafford-rangers-fc-logo-png_seeklogo-181699.png"),
   makeCupOnlyClub("oxford-city","Oxford City","Oxford_City"),
   makeCupOnlyClub("marine","Marine","Marine"),
   makeCupOnlyClub("altrincham","Altrincham","Altrincham_FC"),
