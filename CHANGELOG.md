@@ -1,3 +1,46 @@
+## [0.170.1] — Ajuste regional da Carabao Cup
+
+- Refina a distribuição dos clubes ingleses entre as regiões Norte e Sul nas duas primeiras fases da Carabao Cup.
+- Mantém os quantitativos oficiais por fase: 17 confrontos no Norte e 18 no Sul na primeira fase; 11 no Norte e 12 no Sul na segunda.
+- Atualiza a versão para 0.170.1 e o cache offline para v382.
+
+## [0.170.0] — Etapa 94: copas inglesas integradas
+
+- Integra o motor completo da Emirates FA Cup 2026/27: 124 participantes, entrada por divisão e 123 partidas eliminatórias.
+- Integra o motor da Carabao Cup 2026/27: 92 participantes, dois jogos preliminares, entradas escalonadas dos clubes da Premier League, fases regionalizadas e semifinal em ida e volta.
+- As duas copas passam de planejadas para disponíveis no catálogo de carreira.
+- Acrescenta testes de progressão de todas as fases, quantidade de partidas, regionalização e decisão por pênaltis.
+- Inclui o novo motor no cache offline; versão 0.170.0 e Service Worker v381.
+
+## [0.169.1] — Correção de escudo da Etapa 94
+
+- Substitui o escudo do Stafford Rangers por uma imagem PNG transparente do emblema correto.
+- Atualiza a versão para 0.169.1 e o cache do Service Worker para v380.
+
+## [0.169.0] — Etapa 94: participantes da FA Cup
+
+- Cadastra os 32 clubes não profissionais que entraram na primeira fase principal da Emirates FA Cup 2026/27.
+- A FA Cup passa a reunir os 124 participantes oficiais: 20 da Premier League, 24 da Championship, 48 da League One/Two e 32 classificados não profissionais.
+- A Carabao Cup permanece com 92 participantes profissionais (20 Premier League + 72 EFL).
+- Escudos vinculados aos 32 clubes; quando a coleção SVG não tinha o arquivo, foi usada uma imagem externa identificada do clube.
+- Atualiza versão para 0.169.0 e cache do Service Worker para v379.
+
+## [0.168.0] — Etapa 94: motor das ligas inglesas e correções de validação
+
+- Liga as três divisões inglesas ao motor de pontos corridos: 24 clubes, 46 rodadas e 552 partidas por divisão.
+- Gera datas de temporada entre 14/08/2026 e 08/05/2027; a tabela detalhada oficial de cada rodada ainda deverá substituir essas datas-base geradas.
+- Mantém FA Cup e Carabao Cup como planejadas, sem liberar mata-mata incompleto.
+- Atualiza os testes antigos para reconhecer o novo catálogo inglês e o novo cache offline.
+- Corrige a versão para 0.168.0 e o cache do Service Worker para v378.
+
+## [0.167.0] — Etapa 94: futebol inglês 2026/27 (cadastro inicial)
+
+- Cadastra os 72 clubes da Championship, League One e League Two, com identificação inglesa e fontes SVG de escudos individuais.
+- Registra os três campeonatos com 24 clubes cada, seus formatos de pontos corridos, promoção, play-offs e rebaixamento.
+- Inclui os cadastros-base da Emirates FA Cup e da Carabao Cup, com as datas e estruturas oficiais publicadas para 2026/27; a FA Cup ainda depende da importação dos classificados não profissionais e as copas precisam de integração específica ao motor de mata-mata antes de serem liberadas para carreira.
+- Adiciona testes de catálogo, contagem de clubes, escudos e presença geográfica.
+- Atualiza versão para 0.167.0 e cache do Service Worker para v377.
+
 ## [0.166.0] — Etapa 90: segunda rodada de desempenho
 
 - Memoriza a força calculada, os elencos e os nomes dos clubes durante cada avanço global, evitando recalcular e reler os mesmos dados em dezenas de partidas.

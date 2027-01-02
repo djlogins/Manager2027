@@ -98,7 +98,7 @@ test("bloco UEFA cobre as associações elegíveis sem inventar liga para Liecht
 test("competições europeias liberadas aparecem na carreira", () => {
   const playable = {
     belgium:["belgium-jupiler-pro-league-2026-27"],
-    england:["england-premier-league-2026-27"],
+    england:["england-efl-cup-2026-27","england-championship-2026-27","england-league-one-2026-27","england-league-two-2026-27","england-fa-cup-2026-27","england-premier-league-2026-27"],
     spain:["spain-copa-del-rey-2026-27","spain-laliga-2026-27","spain-primera-federacion-2026-27","spain-segunda-2026-27","spain-supercopa-2026-27"],
     germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27","germany-dfb-pokal-2026-27"],
     italy:["italy-coppa-italia-2026-27","italy-serie-a-2026-27","italy-serie-b-2026-27","italy-serie-c-2026-27"],
@@ -117,7 +117,7 @@ test("competições europeias liberadas aparecem na carreira", () => {
 test("divisões europeias não implementadas aparecem planejadas e as divisões alemãs liberadas aparecem disponíveis", () => {
   const expected = {
     germany: ["germany-2-bundesliga-2026-27", "germany-3-liga-2026-27"],
-    england: ["england-championship", "england-league-one", "england-league-two"],
+    england: ["england-championship-2026-27", "england-league-one-2026-27", "england-league-two-2026-27"],
     france: ["france-ligue-1-2026-27","france-ligue-2-2026-27","france-ligue-3-2026-27","france-coupe-de-france-2026-27"],
     portugal: ["portugal-liga-2-2026-27","portugal-liga-1-2026-27","portugal-taca-de-portugal-2026-27"],
     netherlands: ["netherlands-eerste-divisie-2026-27","netherlands-eredivisie-2026-27","netherlands-knvb-beker-2026-27"],
@@ -128,8 +128,8 @@ test("divisões europeias não implementadas aparecem planejadas e as divisões 
     for (const id of expectedIds) {
       const item = competitions.find(row => row.id === id);
       assert.ok(item, countryId + " deve conter " + id);
-      assert.equal(item.status, ["germany","france","portugal","netherlands"].includes(countryId) ? "available" : "planned");
-      const playable = { germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27","germany-dfb-pokal-2026-27"], italy:["italy-serie-a-2026-27"], england:["england-premier-league-2026-27"], spain:["spain-laliga-2026-27"], france:["france-coupe-de-france-2026-27","france-ligue-1-2026-27","france-ligue-2-2026-27","france-ligue-3-2026-27"], portugal:["portugal-liga-2-2026-27","portugal-liga-1-2026-27","portugal-taca-de-portugal-2026-27"], netherlands:["netherlands-eerste-divisie-2026-27","netherlands-eredivisie-2026-27","netherlands-knvb-beker-2026-27"] };
+      assert.equal(item.status, ["germany","france","portugal","netherlands","england"].includes(countryId) ? "available" : "planned");
+      const playable = { germany:["germany-2-bundesliga-2026-27","germany-3-liga-2026-27","germany-bundesliga-2026-27","germany-dfb-pokal-2026-27"], italy:["italy-serie-a-2026-27"], england:["england-efl-cup-2026-27","england-championship-2026-27","england-league-one-2026-27","england-league-two-2026-27","england-fa-cup-2026-27","england-premier-league-2026-27"], spain:["spain-laliga-2026-27"], france:["france-coupe-de-france-2026-27","france-ligue-1-2026-27","france-ligue-2-2026-27","france-ligue-3-2026-27"], portugal:["portugal-liga-2-2026-27","portugal-liga-1-2026-27","portugal-taca-de-portugal-2026-27"], netherlands:["netherlands-eerste-divisie-2026-27","netherlands-eredivisie-2026-27","netherlands-knvb-beker-2026-27"] };
       assert.deepEqual(getPlayableCompetitionsForCountry(countryId).map(item => item.id), playable[countryId] ?? []);
     }
   }

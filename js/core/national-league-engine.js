@@ -11,7 +11,7 @@ function shiftDateYear(value, seasonYear) {
 }
 function dateForRound(round, startDate, calendar, seasonYear) {
   if (Array.isArray(calendar.roundDates) && calendar.roundDates[round - 1]) {
-    return shiftDateYear(calendar.roundDates[round - 1], seasonYear);
+    return calendar.preserveDateYears === true ? calendar.roundDates[round - 1] : shiftDateYear(calendar.roundDates[round - 1], seasonYear);
   }
   if (round === 19 && calendar.round19Date) return shiftDateYear(calendar.round19Date, seasonYear);
   if (round >= 20 && calendar.returnDate) {
