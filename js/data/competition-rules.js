@@ -523,6 +523,21 @@ export const competitionRules = Object.freeze({
     managerAdaptation:{participants:18,preliminaryClubs:4,roundOf16Byes:14,lowerDivisionAndAmateurClubsIncluded:false}
   }
 
+  ,"armenia-premier-league-2026-27":{
+    source:"FFA — regulamento profissional 2026/27 e calendário oficial de 33 jornadas; não rebaixamento por decisão do usuário",
+    firstPhase:{type:"triple-round-robin",clubs:12,rounds:33,matches:198},
+    relegation:{places:0,policy:"no-relegation-by-user-decision",officialDirectPlace:12,officialPlayoffPlace:11,bkmaProtected:true},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","goalDifference","goalsFor","fairPlay"]
+  },
+  "armenia-cup-2026-27":{
+    source:"FFA — Armenian Cup 2026/27; FC Pyunik — comunicado oficial sobre o formato de jogo único",
+    participants:{total:21,premierLeague:12,cupOnlyClubs:9,withdrawnBeforeCompetition:["Hayq"],bye:["Olympia Yerevan"]},
+    knockout:{preliminary:5,roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:20,legs:1},
+    managerTieBreakAdaptation:{singleMatch:true,drawRequiresPenalties:true,extraTimeNotConfirmed:true},
+    notes:["Os participantes exclusivos da Copa não se tornam divisões jogáveis.","Hayq foi excluído antes da disputa e Olympia recebeu bye; por isso o campo ativo tem 21 clubes."]
+  }
+
+
 });
 
 export function getCompetitionRules(competitionId) {
