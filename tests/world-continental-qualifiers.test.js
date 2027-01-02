@@ -114,7 +114,7 @@ test("competições europeias liberadas aparecem na carreira", () => {
     austria:["austria-bundesliga-2026-27","austria-oefb-cup-2026-27"],
     azerbaijan:["azerbaijan-cup-2026-27","azerbaijan-premier-league-2026-27"],
     belarus:["belarus-cup-2027-28","belarus-premier-league-2027"],
-    bosnia:["bosnia-cup-2026-27","bosnia-premier-league-2026-27"],
+    "bosnia-and-herzegovina":["bosnia-cup-2026-27","bosnia-premier-league-2026-27"],
     AZE:["azerbaijan-cup-2026-27","azerbaijan-premier-league-2026-27"],
     turkey:["turkey-cup-2026-27","turkey-super-lig-2026-27"]
   };
