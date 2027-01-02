@@ -917,7 +917,7 @@ export const competitions = Object.freeze([
   },
   {
     id:"armenia-cup-2026-27",name:"Armenian Cup 2026/27",shortName:"Copa da Armênia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Armênia",countryId:"armenia",federation:"FFA",tier:"Copa nacional",status:"available",participantCount:21,startDate:"2026-08-24",endDate:"2027-05-15",
-    format:{participants:"21 clubes ativos: 12 da Premier League e nove participantes adicionais. Hayq foi excluído antes da disputa; Olympia avançou por bye.",preliminary:"Cinco confrontos preliminares; os cinco vencedores juntam-se a dez clubes da elite e ao Olympia nas oitavas.",knockout:"Oitavas, quartas, semifinais e final em partida única."},
+    format:{participants:"21 clubes ativos: 12 da Premier League e nove participantes adicionais. Hayq foi excluído antes da disputa; Olympia avançou por bye.",preliminary:"Cinco confrontos preliminares; os cinco vencedores juntam-se a dez clubes da elite e ao Olympia nas oitavas. FC Cilicia é o adversário de FC Avshar/Ararat; Hayq foi excluído.",knockout:"Oitavas, quartas, semifinais e final em partida única."},
     rulesStatus:"2026-27-official-cup-entrants-and-preliminary-pairings; single-match-knockout-confirmed; tie-break-adaptation",
     calendarPolicy:"Preliminar entre 24 e 27/08/2026; oitavas entre 25 e 29/10/2026. Quartas em 16 e 17/03/2027; semifinais em 13 e 14/04/2027; final em 11 e 12/05/2027, conforme calendário de partidas publicado para a edição.",
     officialSource:"FFA — sorteio preliminar 2026/27; FC Pyunik — comunicado de 18/11/2026 confirma quartas em jogo único."
