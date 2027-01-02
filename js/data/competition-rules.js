@@ -523,6 +523,23 @@ export const competitionRules = Object.freeze({
     managerAdaptation:{participants:18,preliminaryClubs:4,roundOf16Byes:14,lowerDivisionAndAmateurClubsIncluded:false}
   }
 
+  ,"armenia-premier-league-2026-27":{
+    source:"FFA — calendário 2026/27; liga ampliada a 12 clubes, sem rebaixamento nesta edição",
+    firstPhase:{type:"triple-round-robin",clubs:12,rounds:33,matches:198},
+    relegation:{places:0,policy:"no-relegation-in-2026-27-expansion",bkmaProtected:true,note:"A liga foi ampliada para 12 clubes e não há rebaixamento nesta edição."},
+    tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","goalDifference","goalsFor","fairPlay"],
+    nationalPlaces:{champion:"UEFA Champions League — 1ª fase preliminar",cupWinner:"UEFA Europa League — 1ª fase preliminar",runnerUp:"UEFA Conference League — 2ª fase preliminar",thirdPlace:"UEFA Conference League — 1ª fase preliminar",cupWinnerInTopThree:"A vaga da Copa passa ao 4º colocado",bkmaRule:"Se BKMA obtiver vaga europeia, ela passa ao próximo clube elegível na classificação."}
+  },
+  "armenia-cup-2026-27":{
+    source:"FFA — Armenian Cup 2026/27; FC Pyunik — comunicado oficial sobre o formato de jogo único",
+    participants:{total:21,premierLeague:12,cupOnlyClubs:9,withdrawnBeforeCompetition:["Hayq"],bye:["Olympia Yerevan"]},
+    knockout:{preliminary:5,roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:20,legs:1},
+    officialSchedule:{quarterFinal:["2027-03-16","2027-03-17"],semiFinal:["2027-04-13","2027-04-14"],final:["2027-05-11","2027-05-12"]},
+    managerTieBreakAdaptation:{singleMatch:true,drawRequiresPenalties:true,extraTimeNotConfirmed:true},
+    notes:["Os participantes exclusivos da Copa não se tornam divisões jogáveis.","Hayq foi excluído antes da disputa e Olympia recebeu bye; por isso o campo ativo tem 21 clubes."]
+  }
+
+
 });
 
 export function getCompetitionRules(competitionId) {

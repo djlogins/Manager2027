@@ -1,3 +1,12 @@
+## [0.173.0] — Etapa 97: futebol armênio 2026/27
+
+- Cadastra os 12 clubes da IDBank Armenian Premier League e nove participantes adicionais da Armenian Cup, com fontes individuais de escudos.
+- Implementa a liga em três voltas: 12 clubes, 33 jornadas e 198 partidas; aplica a decisão do projeto de não rebaixar clubes.
+- Integra a Armenian Cup com cinco confrontos preliminares, bye para Olympia após a exclusão de Hayq e progressão em jogo único até a final (20 partidas).
+- Registra as datas divulgadas das fases finais da Copa, o bye de Olympia após a exclusão de Hayq e a decisão por pênaltis no motor como adaptação operacional.
+- Integra as vagas europeias 2027/28: campeão à Champions League, vencedor da Copa à Europa League e vice/3º à Conference League, respeitando a regra especial de BKMA.
+- Atualiza a versão para 0.173.0 e o cache offline para v385; adiciona testes das duas competições.
+
 ## [0.172.0] — Etapa 96: futebol de Andorra 2026/27
 
 - Cadastra os dez clubes oficiais da Primera Divisió e seis participantes adicionais da Copa Constitució, com escudos individuais.
