@@ -878,6 +878,20 @@ export const competitions = Object.freeze([
   },
 
   {
+    id:"austria-bundesliga-2026-27",name:"ADMIRAL Bundesliga 2026/27",shortName:"Bundesliga",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Áustria",countryId:"austria",federation:"ÖFB / Bundesliga",tier:"Primeira divisão",status:"available",participantCount:12,startDate:"2026-07-24",endDate:"2027-05-30",relegationPlaces:0,
+    format:{firstPhase:"12 clubes em turno e returno: 22 rodadas. Os seis primeiros avançam ao grupo do campeonato e os seis últimos ao grupo de qualificação; cada grupo disputa mais dez rodadas em turno e returno, mantendo os pontos da fase inicial.",relegation:"Nenhum clube será rebaixado no Manager2027, conforme decisão do usuário."},
+    rulesStatus:"official-2026-27-12-club-split-season-22-plus-10; custom-no-relegation-by-user-decision",
+    calendarPolicy:"Datas-base distribuídas pelo Manager2027 dentro da janela oficial da temporada; grupos finais definidos pela classificação após 22 rodadas.",
+    officialSource:"Österreichische Fußball-Bundesliga — Regulamento 2026/27, §§2 e 3."
+  },
+  {
+    id:"austria-oefb-cup-2026-27",name:"UNIQA ÖFB Cup 2026/27 — formato reduzido",shortName:"Copa da Áustria",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Áustria",countryId:"austria",federation:"ÖFB",tier:"Copa nacional",status:"available",participantCount:24,startDate:"2026-08-28",endDate:"2027-05-01",
+    format:{participants:"24 clubes: os 12 da Bundesliga e os 12 da 2. Liga; a segunda divisão existe apenas como cadastro de participantes da Copa.",knockout:"Formato reduzido: oito clubes da elite entram diretamente nas oitavas; os outros quatro da Bundesliga enfrentam os 12 clubes da 2. Liga em oito jogos preliminares; depois oitavas, quartas, semifinais e final, em jogo único."},
+    rulesStatus:"official-2026-27-participant-pool-reduced-to-24-by-user; single-match-manager-adaptation",
+    calendarPolicy:"Preliminar no fim de agosto de 2026; oitavas em outubro; quartas em fevereiro; semifinais em março; final em 1º de maio de 2027.",
+    officialSource:"ÖFB — UNIQA ÖFB Cup 2026/27; adaptação de 24 participantes autorizada pelo usuário."
+  },
+  {
     id:"andorra-primera-divisio-2026-27",name:"Primera Divisió 2026/27",shortName:"Primera Divisió",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Andorra",countryId:"andorra",federation:"FAF",tier:"Primeira divisão",status:"available",participantCount:10,startDate:"2026-09-05",endDate:"2027-05-16",relegationPlaces:0,
     format:{firstPhase:"Pontos corridos em três voltas: 10 clubes, 27 jornadas e 135 partidas.",relegation:"Nenhum clube é rebaixado no Manager2027, conforme decisão do usuário; o formato oficial prevê descenso direto do último colocado e promoção/repescagem para o penúltimo."},
     rulesStatus:"official-2026-27-10-club-three-round-robin; custom-no-relegation-by-user-decision",
