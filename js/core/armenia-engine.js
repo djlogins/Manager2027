@@ -73,7 +73,7 @@ function standingsFor(teams, fixtures, results) {
   return output;
 }
 export function createArmeniaLeagueSeasonEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
-  if (teams.length !== 12 || new Set(teams.map(team => team.id)).size !== 12) throw new RangeError("A Primera Divisió de Andorra exige exatamente 12 clubes.");
+  if (teams.length !== 12 || new Set(teams.map(team => team.id)).size !== 12) throw new RangeError("A Armenian Premier League exige exatamente 12 clubes.");
   const id = "armenia-premier-league-2026-27";
   const baseRounds = roundRobin(teams), fixtures = [];
   for (let leg = 0; leg < 3; leg++) {
@@ -173,17 +173,17 @@ export function createArmeniaCupSeasonEngine({ seasonYear = 2027, teams = [], sa
     const prelim=fixtures.filter(match=>match.phase==="preliminary");
     if(prelim.length===5&&prelim.every(match=>winner(match))&&!fixtures.some(match=>match.phase==="round-of-16")) {
       const winners=prelim.map(winner);
-      const resolve=(clubId)=>winners.includes(clubId)?clubId:clubId;
-      r16Pairs.forEach((pair,index)=>{
-        const home=pair[0]==="armenia-mika"?winners.find(w=>w==="armenia-mika")??"armenia-mika":
-          pair[0]==="armenia-van"?"armenia-van":pair[0]==="armenia-pyunik"?"armenia-pyunik":
-          pair[0]==="armenia-urartu"?"armenia-urartu":pair[0]==="armenia-lernayin-artsakh"?winners.find(w=>w==="armenia-lernayin-artsakh")??"armenia-lernayin-artsakh":
-          pair[0]==="armenia-alashkert"?"armenia-alashkert":pair[0]==="armenia-olympia"?"armenia-olympia":"armenia-noah";
-        const away=pair[1]==="armenia-avshar-ararat"?winners.find(w=>w==="armenia-avshar-ararat")??"armenia-avshar-ararat":
-          pair[1]==="armenia-andranik"?winners.find(w=>w==="armenia-andranik")??"armenia-andranik":
-          pair[1]==="armenia-syunik"?winners.find(w=>w==="armenia-syunik")??"armenia-syunik":pair[1];
-        addMatch("round-of-16",1,home,away,index);
-      });
+      const entrants=[
+        [winners[2],winners[1]],
+        ["armenia-van","armenia-gandzasar"],
+        ["armenia-pyunik","armenia-ararat"],
+        ["armenia-urartu",winners[0]],
+        [winners[3],"armenia-shirak"],
+        ["armenia-alashkert","armenia-bkma"],
+        ["armenia-olympia","armenia-ararat-armenia"],
+        ["armenia-noah",winners[4]]
+      ];
+      entrants.forEach((pair,index)=>addMatch("round-of-16",1,pair[0],pair[1],index));
     }
     const phases=[["round-of-16", "quarter-final",2],["quarter-final","semi-final",3],["semi-final","final",4]];
     for(const [from,to,round] of phases){
