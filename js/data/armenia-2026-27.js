@@ -23,7 +23,7 @@ export const armeniaCupOnlyClubs2026_27 = Object.freeze([
   { id:"armenia-ecoville",name:"EcoVille FC",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:"https://s.scr365.net/teams/2023/9/26/lhNywHPs_64_25657.png" },
   { id:"armenia-kilikia",name:"Kilikia",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:"https://images.seeklogo.com/logo-png/5/1/fc-kilikia-erevan-logo-png_seeklogo-52721.png" },
   { id:"armenia-lernayin-artsakh",name:"Lernayin Artsakh",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("lernayin_arm.png") },
-  { id:"armenia-mika",name:"SC Mika",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("mika_arm.gif") },
+  { id:"armenia-mika",name:"SC Mika",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:"https://images.seeklogo.com/logo-png/38/1/fc-mika-yerevan-2013-logo-png_seeklogo-387013.png" },
   { id:"armenia-olympia",name:"Olympia Yerevan",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("olympia_arm.png") }
 ]);
 export const armeniaCupPreliminary2026_27 = Object.freeze([
