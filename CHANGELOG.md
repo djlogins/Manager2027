@@ -1,3 +1,11 @@
+## [0.170.0] — Etapa 94: copas inglesas integradas
+
+- Integra o motor completo da Emirates FA Cup 2026/27: 124 participantes, entrada por divisão e 123 partidas eliminatórias.
+- Integra o motor da Carabao Cup 2026/27: 92 participantes, dois jogos preliminares, entradas escalonadas dos clubes da Premier League, fases regionalizadas e semifinal em ida e volta.
+- As duas copas passam de planejadas para disponíveis no catálogo de carreira.
+- Acrescenta testes de progressão de todas as fases, quantidade de partidas, regionalização e decisão por pênaltis.
+- Inclui o novo motor no cache offline; versão 0.170.0 e Service Worker v381.
+
 ## [0.169.1] — Correção de escudo da Etapa 94
 
 - Substitui o escudo do Stafford Rangers por uma imagem PNG transparente do emblema correto.
