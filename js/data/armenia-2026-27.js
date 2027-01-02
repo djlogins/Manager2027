@@ -12,16 +12,16 @@ export const armeniaPremierLeagueClubs2026_27 = Object.freeze([
   { id:"armenia-sardarapat",name:"Sardarapat",country:"Armênia",countryId:"armenia",competitionIds:["armenia-premier-league-2026-27","armenia-cup-2026-27"],crestSource:crest("sardarapat_arm.png") },
   { id:"armenia-shirak",name:"Shirak",country:"Armênia",countryId:"armenia",competitionIds:["armenia-premier-league-2026-27","armenia-cup-2026-27"],crestSource:crest("shirakarm.png") },
   { id:"armenia-syunik",name:"Syunik",country:"Armênia",countryId:"armenia",competitionIds:["armenia-premier-league-2026-27","armenia-cup-2026-27"],crestSource:crest("gandzasar_arm.png") },
-  { id:"armenia-urartu",name:"Urartu",country:"Armênia",countryId:"armenia",competitionIds:["armenia-premier-league-2026-27","armenia-cup-2026-27"],crestSource:crest("urartu_arm.png") },
+  { id:"armenia-urartu",name:"Urartu",country:"Armênia",countryId:"armenia",competitionIds:["armenia-premier-league-2026-27","armenia-cup-2026-27"],crestSource:"https://cdn-img.staticzz.com/img/logos/equipas/1031_imgbank_1687269425.png" },
   { id:"armenia-van",name:"Van",country:"Armênia",countryId:"armenia",competitionIds:["armenia-premier-league-2026-27","armenia-cup-2026-27"],crestSource:crest("van2_arm.png") }
 ]);
 export const armeniaCupOnlyClubs2026_27 = Object.freeze([
-  { id:"armenia-andranik",name:"FC Andranik",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("andravik_arm.jpg") },
+  { id:"armenia-andranik",name:"FC Andranik",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:"https://r2.thesportsdb.com/images/media/team/badge/6wd8p31742400922.png" },
   { id:"armenia-avshar-ararat",name:"FC Avshar Ararat",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("araks_arm.png") },
   { id:"armenia-bentonit",name:"Bentonit Ijevan",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("bentonit_arm.png") },
-  { id:"armenia-ejmiatsin",name:"Ejmiatsin FC",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("ejmiatsin_arm.png") },
-  { id:"armenia-ecoville",name:"EcoVille FC",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("ecoville_arm.png") },
-  { id:"armenia-kilikia",name:"Kilikia",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("kilikia_arm.gif") },
+  { id:"armenia-ejmiatsin",name:"Ejmiatsin FC",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:"https://cdn.resfu.com/img_data/equipos/172168.png?lossy=1&size=120x" },
+  { id:"armenia-ecoville",name:"EcoVille FC",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:"https://s.scr365.net/teams/2023/9/26/lhNywHPs_64_25657.png" },
+  { id:"armenia-kilikia",name:"Kilikia",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:"https://images.seeklogo.com/logo-png/5/1/fc-kilikia-erevan-logo-png_seeklogo-52721.png" },
   { id:"armenia-lernayin-artsakh",name:"Lernayin Artsakh",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("lernayin_arm.png") },
   { id:"armenia-mika",name:"SC Mika",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("mika_arm.gif") },
   { id:"armenia-olympia",name:"Olympia Yerevan",country:"Armênia",countryId:"armenia",competitionIds:["armenia-cup-2026-27"],crestSource:crest("olympia_arm.png") }
