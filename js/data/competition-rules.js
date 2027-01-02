@@ -538,7 +538,7 @@ export const competitionRules = Object.freeze({
     officialDates:{firstQualifying:["2026-10-07","2026-10-08","2026-10-09"],secondQualifying:["2026-10-27","2026-10-28","2026-10-29"],roundOf16:["2026-12-01","2026-12-02","2026-12-03"],final:"2027-05-12"},
     managerAdaptation:{earlyRoundsSingleMatch:true,quarterFinalAndSemiFinalHomeAway:true,finalSingleMatch:true,lowerDivisionClubsCupOnly:true,drawRequiresPenalties:true,awayGoals:false}
   },
-  ,"austria-bundesliga-2026-27":{
+  "austria-bundesliga-2026-27":{
     source:"Österreichische Fußball-Bundesliga — Regulamento 2026/27, §§2 e 3",
     firstPhase:{type:"double-round-robin",clubs:12,rounds:22,matches:132},
     finalPhase:{type:"split-top-six-bottom-six-double-round-robin",groups:2,clubsPerGroup:6,rounds:10,matches:60,carryOverPoints:true},
