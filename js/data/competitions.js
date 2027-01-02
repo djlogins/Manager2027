@@ -907,6 +907,22 @@ export const competitions = Object.freeze([
     officialSource:"TFF — 2026–2027 Sezonu Türkiye Kupası Müsabakaları Statüsü, arts. 1–5."
   },
 
+
+  {
+    id:"armenia-premier-league-2026-27",name:"IDBank Armenian Premier League 2026/27",shortName:"Premier League",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Armênia",countryId:"armenia",federation:"FFA",tier:"Primeira divisão",status:"available",participantCount:12,startDate:"2026-07-31",endDate:"2027-05-28",relegationPlaces:0,gameCalendar:{roundIntervals:Array(32).fill(7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em três voltas: 12 clubes, 33 jornadas e 198 partidas.",relegation:"Nenhum clube é rebaixado no Manager2027, conforme decisão do usuário. O regulamento FFA prevê descenso do 12º e play-off para o 11º; BKMA tem proteção regulamentar especial."},
+    rulesStatus:"official-2026-27-12-club-triple-round-robin; custom-no-relegation-by-user-decision",
+    calendarPolicy:"Temporada de 31/07/2026 a 28/05/2027. As datas individuais são distribuídas pelo Manager2027 e identificadas como geradas, não como tabela oficial completa.",
+    officialSource:"FFA — Regulamento de competições profissionais 2026/27; calendário de 33 jornadas divulgado em 02/07/2026."
+  },
+  {
+    id:"armenia-cup-2026-27",name:"Armenian Cup 2026/27",shortName:"Copa da Armênia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Armênia",countryId:"armenia",federation:"FFA",tier:"Copa nacional",status:"available",participantCount:21,startDate:"2026-08-24",endDate:"2027-05-15",
+    format:{participants:"21 clubes ativos: 12 da Premier League e nove participantes adicionais. Hayq foi excluído antes da disputa; Olympia avançou por bye.",preliminary:"Cinco confrontos preliminares; os cinco vencedores juntam-se a dez clubes da elite e ao Olympia nas oitavas.",knockout:"Oitavas, quartas, semifinais e final em partida única."},
+    rulesStatus:"2026-27-official-cup-entrants-and-preliminary-pairings; single-match-knockout-confirmed; tie-break-adaptation",
+    calendarPolicy:"Preliminar entre 24 e 27/08/2026; oitavas entre 25 e 29/10/2026. Datas das fases finais geradas dentro da janela da temporada, pois o calendário completo não foi publicado na fonte consultada.",
+    officialSource:"FFA — sorteio preliminar 2026/27; FC Pyunik — comunicado de 18/11/2026 confirma quartas em jogo único."
+  },
+
 ]);
 
 export function getCompetitionById(competitionId) {
