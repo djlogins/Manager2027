@@ -878,6 +878,21 @@ export const competitions = Object.freeze([
   },
 
   {
+    id:"azerbaijan-premier-league-2026-27",name:"Misli Premyer Liqası 2026/27",shortName:"Premyer Liqası",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Azerbaijão",countryId:"azerbaijan",federation:"AFFA / PFL",tier:"Primeira divisão",status:"available",participantCount:12,startDate:"2026-08-14",endDate:"2027-05-16",relegationPlaces:0,gameCalendar:{roundIntervals:Array(32).fill(7),minRestDays:3},
+    format:{firstPhase:"Pontos corridos em três voltas: 12 clubes, 33 rodadas e 198 partidas.",relegation:"Nenhum clube será rebaixado no Manager2027, conforme decisão do usuário.",continentalQualification:"Campeão à fase qualificatória da UEFA Champions League; 2º e 3º à fase qualificatória da UEFA Conference League. O vencedor da Copa do Azerbaijão ocupa a vaga da UEFA Europa League; se já classificado via liga, a vaga é redistribuída conforme a lista de acesso UEFA."},
+    rulesStatus:"official-2026-27-12-club-triple-round-robin-33-rounds; custom-no-relegation-by-user-decision; uefa-2027-28-cup-and-league-places",
+    calendarPolicy:"Temporada de 14/08/2026 a 16/05/2027; datas individuais distribuídas pelo Manager2027 ao longo da janela oficial.",
+    officialSource:"AFFA/PFL — Premyer Liqası 2026/27; tabela e calendário oficiais; regras de acesso UEFA 2027/28."
+  },
+  {
+    id:"azerbaijan-cup-2026-27",name:"Azərbaycan Kuboku 2026/27",shortName:"Copa do Azerbaijão",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Azerbaijão",countryId:"azerbaijan",federation:"AFFA / PFL",tier:"Copa nacional",status:"available",participantCount:34,startDate:"2026-10-07",endDate:"2027-05-12",
+    format:{participants:"34 clubes: 12 da Premyer Liqası, 10 da Birinci Liqa e 12 da II Liqa. As divisões inferiores são cadastradas somente como participantes da Copa, não como ligas jogáveis.",knockout:"Seis partidas na primeira fase classificatória; 12 na segunda fase; oitavas com entrada dos quatro clubes restantes da elite. Quartas e semifinais em ida e volta; final em partida única."},
+    continentalQualification:{competition:"UEFA Europa League 2027/28",round:"first-qualifying-round",cupWinner:true},
+    rulesStatus:"official-2026-27-34-participants-12-premier-10-first-12-second; official-early-single-match-later-two-legs; cup-winner-europa-league-q1",
+    calendarPolicy:"Fases classificatórias em outubro; oitavas em dezembro; quartas e semifinais em 2027; final prevista para 12/05/2027 em Ganja.",
+    officialSource:"AFFA/PFL — sorteio da Copa do Azerbaijão 2026/27; 34 participantes e regulamento das fases."
+  },
+  {
     id:"austria-bundesliga-2026-27",name:"ADMIRAL Bundesliga 2026/27",shortName:"Bundesliga",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Áustria",countryId:"austria",federation:"ÖFB / Bundesliga",tier:"Primeira divisão",status:"available",participantCount:12,startDate:"2026-07-24",endDate:"2027-05-30",relegationPlaces:0,
     format:{firstPhase:"12 clubes em turno e returno: 22 rodadas. Os seis primeiros avançam ao grupo do campeonato e os seis últimos ao grupo de qualificação; cada grupo disputa mais dez rodadas em turno e returno, mantendo os pontos da fase inicial.",relegation:"Nenhum clube será rebaixado no Manager2027, conforme decisão do usuário."},
     rulesStatus:"official-2026-27-12-club-split-season-22-plus-10; custom-no-relegation-by-user-decision",
