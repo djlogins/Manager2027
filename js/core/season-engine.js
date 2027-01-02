@@ -22,6 +22,7 @@ import { createAustriaLeagueSeasonEngine, createAustriaCupSeasonEngine } from ".
 import { createAzerbaijanLeagueSeasonEngine, createAzerbaijanCupSeasonEngine } from "./azerbaijan-engine.js";
 import { createBelarusLeagueSeasonEngine, createBelarusCupSeasonEngine } from "./belarus-engine.js";
 import { createBosniaLeagueSeasonEngine, createBosniaCupSeasonEngine } from "./bosnia-engine.js";
+import { createBulgariaLeagueSeasonEngine, createBulgariaCupSeasonEngine } from "./bulgaria-engine.js";
 
 import { createBelgiumCupSeasonEngine } from "./belgium-croky-cup-engine.js";
 import { createPortugalPromotionPlayoffEngine } from "./portugal-promotion-playoff-engine.js";
@@ -135,6 +136,8 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "belarus-cup-2027-28") return createBelarusCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "bosnia-premier-league-2026-27") return createBosniaLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "bosnia-cup-2026-27") return createBosniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+  if (competitionId === "bulgaria-first-league-2026-27") return createBulgariaLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+  if (competitionId === "bulgaria-cup-2026-27") return createBulgariaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "austria-bundesliga-2026-27") return createAustriaLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "austria-oefb-cup-2026-27") return createAustriaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "england-fa-cup-2026-27") return createEnglishFACupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
