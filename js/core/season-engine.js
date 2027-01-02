@@ -136,8 +136,6 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
   if (competitionId === "andorra-primera-divisio-2026-27") return createAndorraLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "armenia-premier-league-2026-27") return createArmeniaLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "armenia-cup-2026-27") return createArmeniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
-  if (competitionId === "armenia-premier-league-2026-27") return createArmeniaLeagueSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
-  if (competitionId === "armenia-cup-2026-27") return createArmeniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "turkey-cup-2026-27") return createTurkeyCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "turkey-super-lig-2026-27") return createNationalLeagueEngine({competitionId,seasonYear,teams:getClubsForCompetition(competitionId),startDate:"2026-08-08",savedResults,relegationPlaces:0,tiebreakers:["headToHeadPoints","headToHeadGoalDifference","goalDifference","goalsFor","wins"]});
   if (competitionId === "greece-super-league-2026-27") {
