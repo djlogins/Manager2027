@@ -1,10 +1,15 @@
+## [0.175.1] — Etapa 99: ajuste do calendário do Azerbaijão
+
+- Ajusta a data final da Premyer Liqası para 26/05/2027, conforme o calendário da temporada.
+- Atualiza a versão para 0.175.1 e o cache offline para v388.
+
 ## [0.175.0] — Etapa 99: futebol do Azerbaijão 2026/27
 
 - Cadastra os 12 clubes da Premyer Liqası e 22 participantes adicionais da Copa, com escudos individuais.
 - Implementa a liga em três voltas: 12 clubes, 33 rodadas e 198 partidas; sem rebaixamento por decisão do projeto.
 - Implementa a Azərbaycan Kuboku com 34 participantes (12 da elite, 10 da Birinci Liqa e 12 da II Liqa), classificatórias, oitavas, quartas e semifinais em ida e volta e final em jogo único.
 - Registra a vaga do campeão da Copa na fase qualificatória da UEFA Europa League 2027/28.
-- Atualiza a versão para 0.175.0 e o cache offline para v387.
+- Atualiza a versão para 0.175.1 e o cache offline para v388.
 
 ## [0.174.0] — Etapa 98: futebol austríaco 2026/27
 
