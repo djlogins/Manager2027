@@ -120,6 +120,7 @@ test("as regras estaduais cadastradas completam as 64 vagas da Série D sem depe
     competition.country !== "Uruguai" &&
     competition.country !== "Venezuela" &&
     competition.country !== "Belarus" &&
+    competition.country !== "Cazaquistão" &&
     competition.federation && competition.federation !== "CBF" &&
     competition.federation !== "AFA" &&
     competition.federation !== "CONMEBOL" &&
