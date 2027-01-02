@@ -58,7 +58,7 @@ test("Nacompetitie só libera confrontos depois de definir os sete participantes
 });
 test("Service Worker inclui motores, catálogo e escudos neerlandeses no cache offline",async()=>{
  const worker=await readFile(new URL("../service-worker.js",import.meta.url),"utf8");
- assert.ok(worker.includes('CACHE_PREFIX}v387'));
+ assert.ok(worker.includes('CACHE_PREFIX}v388'));
  for(const path of ["netherlands-leagues-2026-27.js","netherlands-leagues-engine.js","netherlands-knvb-beker-engine.js","netherlands-promotion-playoff-engine.js","netherlands-season-transition.js"])assert.ok(worker.includes(path));
  assert.ok(worker.includes("/JoseArroyave/football-logos/main/logos/netherlands/"));
 });
