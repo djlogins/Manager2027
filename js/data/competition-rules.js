@@ -524,7 +524,7 @@ export const competitionRules = Object.freeze({
   }
 
   ,"armenia-premier-league-2026-27":{
-    source:"FFA — regulamento profissional 2026/27 e calendário oficial de 33 jornadas; não rebaixamento por decisão do usuário",
+    source:"FFA — calendário 2026/27; liga ampliada a 12 clubes, sem rebaixamento nesta edição",
     firstPhase:{type:"triple-round-robin",clubs:12,rounds:33,matches:198},
     relegation:{places:0,policy:"no-relegation-in-2026-27-expansion",bkmaProtected:true,note:"A liga foi ampliada para 12 clubes e não há rebaixamento nesta edição."},
     tiebreakers:["headToHeadPoints","headToHeadGoalDifference","headToHeadGoalsFor","goalDifference","goalsFor","fairPlay"]
