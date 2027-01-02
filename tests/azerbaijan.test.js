@@ -22,7 +22,7 @@ test("Azerbaijão: Premyer Liqası tem 33 rodadas e 198 partidas sem rebaixament
  for(const f of fixtures)e.recordMatchResult(f.id,{homeGoals:2,awayGoals:0});
  assert.equal(e.getProgress().competitionComplete,true);
  assert.equal(e.getProgress().relegated.length,0);
- assert.equal(e.getStandings()[0].points,99);
+ assert.equal(e.getStandings()[0].points,51);
 });
 
 test("Azerbaijão: Copa avança de 6 preliminares a 12 classificatórias e fases finais",()=>{
