@@ -255,6 +255,22 @@ const APP_SHELL = [
   "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/netherlands/TOP_Oss.svg",
   "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/netherlands/Vitesse.svg",
   "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/netherlands/VVV-Venlo.svg",
+  "./assets/crests/bulgaria-arda.svg",
+  "./assets/crests/bulgaria-botev-plovdiv.svg",
+  "./assets/crests/bulgaria-botev-vratsa.svg",
+  "./assets/crests/bulgaria-cherno-more.svg",
+  "./assets/crests/bulgaria-cska-1948.svg",
+  "./assets/crests/bulgaria-cska-sofia.svg",
+  "./assets/crests/bulgaria-dunav-ruse.svg",
+  "./assets/crests/bulgaria-levski-sofia.svg",
+  "./assets/crests/bulgaria-lokomotiv-plovdiv.svg",
+  "./assets/crests/bulgaria-lokomotiv-sofia.svg",
+  "./assets/crests/bulgaria-ludogorets.svg",
+  "./assets/crests/bulgaria-septemvri-sofia.svg",
+  "./assets/crests/bulgaria-slavia-sofia.svg",
+  "./assets/crests/bulgaria-spartak-varna.svg",
+  "./assets/crests/bulgaria-beroe.svg",
+  "./assets/crests/bulgaria-hebar.svg",
 ];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));self.skipWaiting();});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE_NAME).map(key=>caches.delete(key)))));self.clients.claim();});
