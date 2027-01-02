@@ -954,7 +954,7 @@ export const competitions = Object.freeze([
   {
     id:"belarus-premier-league-2027",name:"Vysshaya Liga 2027",shortName:"Vysshaya Liga",season:2027,seasonLabel:"2027",calendarType:"calendar-year",country:"Belarus",countryId:"belarus",federation:"ABFF",tier:"Primeira divisão",status:"available",participantCount:16,startDate:"2027-03-20",endDate:"2027-11-29",relegationPlaces:0,gameCalendar:{roundIntervals:Array(29).fill(7),minRestDays:3},
     format:{firstPhase:"Pontos corridos em turno e returno: 16 clubes, 30 jornadas e 240 partidas.",relegation:"Sem rebaixamento no Manager2027, conforme decisão do projeto."},
-    rulesStatus:"2027-season-participants-confirmed; 16-club-double-round-robin; no-relegation-by-user-decision",
+    rulesStatus:"2027-season-participants-confirmed; 16-club-four-round-robin; no-relegation-by-user-decision",
     calendarPolicy:"Temporada de ano civil; datas de 20/03 a 29/11/2027 distribuídas pelo Manager2027, sem afirmar que cada data gerada é oficial.",
     officialSource:"ABFF — composição da Vysshaya Liga 2027; calendário anual do futebol bielorrusso."
   },
@@ -964,10 +964,9 @@ export const competitions = Object.freeze([
     rulesStatus:"manager-reduced-format-16-premier-league-clubs; 2027-28-official-draw-and-dates-not-yet-published",
     calendarPolicy:"Calendário gerado pelo Manager2027 entre julho e outubro de 2027. Datas e confrontos não são apresentados como oficiais.",
     officialSource:"ABFF — Copa nacional; adaptação de participantes reduzida por decisão do projeto."
-  }
-  ,{
+  } ,{
     id:"bosnia-premier-league-2026-27",name:"Premijer Liga BiH 2026/27",shortName:"Premijer Liga",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Bósnia e Herzegovina",countryId:"bosnia-and-herzegovina",federation:"NFSBiH",tier:"Primeira divisão",status:"available",participantCount:10,startDate:"2026-08-02",endDate:"2027-05-30",relegationPlaces:0,gameCalendar:{roundIntervals:Array(35).fill(8),minRestDays:3},
-    format:{firstPhase:"Pontos corridos em turno e returno: 10 clubes em quatro turnos, 36 jornadas e 180 partidas (36 jogos por clube).",relegation:"Sem rebaixamento no Manager2027, conforme decisão do projeto."},
+    format:{firstPhase:"Pontos corridos em quatro turnos: 10 clubes em quatro voltas, 36 jornadas e 180 partidas (36 jogos por clube).",relegation:"Sem rebaixamento no Manager2027, conforme decisão do projeto."},
     rulesStatus:"2026-27-official-10-club-premier-league; double-round-robin; no-relegation-by-user-decision",
     calendarPolicy:"Temporada 2026/27. As datas individuais são distribuídas pelo Manager2027 entre agosto de 2026 e maio de 2027; não são apresentadas como calendário oficial jogo a jogo.",
     officialSource:"NFSBiH — participantes da Premijer Liga BiH 2026/27; formato de 10 clubes."
