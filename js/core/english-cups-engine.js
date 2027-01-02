@@ -161,9 +161,9 @@ export function createEnglishEFLcupSeasonEngine({seasonYear=2027,teams=[],savedR
   const getById=id=>byId.get(id);
   const preliminary=EFL_PRELIMINARY.map((tie,index)=>makeMatch(EFL_ID,seasonYear,"preliminary",index,getById(tie.home)?.id??tie.home,getById(tie.away)?.id??tie.away,tie.date,{region:tie.region,allowExtraTime:false}));
   if(preliminary.some(match=>!byId.has(match.home)||!byId.has(match.away)))throw new Error("Clubes da fase preliminar da Carabao Cup não encontrados no catálogo.");
-  function draw(phase,clubs,date,region=null,extra={}) {
+  function draw(phase,clubs,date,region=null,extra={},offset=0) {
     const pool=shuffle(clubs,EFL_ID+"-"+seasonYear+"-"+phase+(region??""));
-    const matches=[];for(let i=0;i<pool.length;i+=2)matches.push(makeMatch(EFL_ID,seasonYear,phase,matches.length,pool[i],pool[i+1],date,{allowExtraTime:false,region,...extra}));
+    const matches=[];for(let i=0;i<pool.length;i+=2)matches.push(makeMatch(EFL_ID,seasonYear,phase,offset+matches.length,pool[i],pool[i+1],date,{allowExtraTime:false,region,...extra}));
     return matches;
   }
   function build() {
@@ -176,7 +176,7 @@ export function createEnglishEFLcupSeasonEngine({seasonYear=2027,teams=[],savedR
     const south=eflRemaining.filter(team=>!NORTH_EFL_IDS.has(team.id));
     if(north.length!==33||south.length!==35)throw new Error("A divisão regional da primeira fase da Carabao Cup não fecha em 33 clubes do Norte e 35 do Sul.");
     const northRound1=draw("first-round", [...north.map(team=>team.id),prelimWinners[0]], EFL_DATES["first-round"][0],"north");
-    const southRound1=draw("first-round", [...south.map(team=>team.id),prelimWinners[1]], EFL_DATES["first-round"][0],"south");
+    const southRound1=draw("first-round", [...south.map(team=>team.id),prelimWinners[1]], EFL_DATES["first-round"][0],"south",{},17);
     const round1=[...northRound1,...southRound1];phases.push({id:"first-round",name:PHASE_NAMES["first-round"],matches:round1,state:phaseState(round1,played)});
     const round1Winners=round1.map(match=>winner(match,played.get(match.id)));
     if(!round1Winners.every(Boolean))return {phases,complete:false};
@@ -186,7 +186,7 @@ export function createEnglishEFLcupSeasonEngine({seasonYear=2027,teams=[],savedR
     const southPL=premier.filter(team=>NON_EUROPEAN_PREMIER_LEAGUE.has(team.id)&&!northPL.some(club=>club.id===team.id));
     if(northPL.length!==5||southPL.length!==6)throw new Error("A entrada dos 11 clubes da Premier League na segunda fase está inconsistente.");
     const round2=[...draw("second-round", [...northWinners,...northPL.map(team=>team.id)],EFL_DATES["second-round"][0],"north"),
-      ...draw("second-round", [...southWinners,...southPL.map(team=>team.id)],EFL_DATES["second-round"][1],"south")];
+      ...draw("second-round", [...southWinners,...southPL.map(team=>team.id)],EFL_DATES["second-round"][1],"south",{},11)];
     phases.push({id:"second-round",name:PHASE_NAMES["second-round"],matches:round2,state:phaseState(round2,played)});
     const round2Winners=round2.map(match=>winner(match,played.get(match.id)));
     if(!round2Winners.every(Boolean))return {phases,complete:false};
