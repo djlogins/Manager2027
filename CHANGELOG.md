@@ -1,3 +1,11 @@
+## [0.167.0] — Etapa 94: futebol inglês 2026/27 (cadastro inicial)
+
+- Cadastra os 72 clubes da Championship, League One e League Two, com identificação inglesa e fontes SVG de escudos individuais.
+- Registra os três campeonatos com 24 clubes cada, seus formatos de pontos corridos, promoção, play-offs e rebaixamento.
+- Inclui os cadastros-base da Emirates FA Cup e da Carabao Cup, com as datas e estruturas oficiais publicadas para 2026/27; a FA Cup ainda depende da importação dos classificados não profissionais e as copas precisam de integração específica ao motor de mata-mata antes de serem liberadas para carreira.
+- Adiciona testes de catálogo, contagem de clubes, escudos e presença geográfica.
+- Atualiza versão para 0.167.0 e cache do Service Worker para v377.
+
 ## [0.166.0] — Etapa 90: segunda rodada de desempenho
 
 - Memoriza a força calculada, os elencos e os nomes dos clubes durante cada avanço global, evitando recalcular e reler os mesmos dados em dezenas de partidas.
