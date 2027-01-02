@@ -78,7 +78,7 @@ export const englandLeagueTwoClubs2026_27 = Object.freeze([
   makeClub("newport-county","Newport County","Newport_County","england-league-two-2026-27"),
   makeClub("northampton-town","Northampton Town","Northampton_Town","england-league-two-2026-27"),
   makeClub("oldham-athletic","Oldham Athletic","Oldham_Athletic","england-league-two-2026-27"),
-  makeClub("port-vale","Port Vale","Port_Vale","england-league-two-2026-27"),
+  makeClub("port-vale","Port Vale","Port_Vale_FC","england-league-two-2026-27"),
   makeClub("rochdale","Rochdale","Rochdale","england-league-two-2026-27"),
   makeClub("rotherham-united","Rotherham United","Rotherham_United","england-league-two-2026-27"),
   makeClub("salford-city","Salford City","Salford_City","england-league-two-2026-27"),
