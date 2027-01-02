@@ -47,5 +47,7 @@ test("Etapa 94: cada divisão inglesa gera 552 jogos em 46 rodadas", () => {
     assert.equal(fixtures.length,552,competition.id);
     assert.equal(engine.getStandings().length,24,competition.id);
     assert.equal(new Set(fixtures.map(match=>match.round)).size,46,competition.id);
+    assert.equal(fixtures[0].date,"2026-08-14",competition.id);
+    assert.equal(fixtures.at(-1).date,"2027-05-08",competition.id);
   }
 });
