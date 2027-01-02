@@ -116,6 +116,7 @@ test("competições europeias liberadas aparecem na carreira", () => {
     belarus:["belarus-cup-2027-28","belarus-premier-league-2027"],
     "bosnia-and-herzegovina":["bosnia-cup-2026-27","bosnia-premier-league-2026-27"],
     bulgaria:["bulgaria-cup-2026-27","bulgaria-first-league-2026-27"],
+    kazakhstan:["kazakhstan-cup-2027","kazakhstan-premier-league-2027"],
     AZE:["azerbaijan-cup-2026-27","azerbaijan-premier-league-2026-27"],
     turkey:["turkey-cup-2026-27","turkey-super-lig-2026-27"]
   };
@@ -124,6 +125,8 @@ test("competições europeias liberadas aparecem na carreira", () => {
   }
 });
 
+
+test("Cazaquistão tem quatro vagas UEFA 2027/28 e a Copa classifica à Conference League Q2",()=>{const a=uefaAccessList2027_28.kazakhstan;assert.equal(a.championsLeagueQualifying.leaguePosition,1);assert.equal(a.europaLeague.cupWinner,false);assert.equal(a.conferenceLeague.cupWinner,true);assert.equal(a.conferenceLeague.cupWinnerRound,"second-qualifying-round");assert.deepEqual(a.conferenceLeague.leaguePositions,[2,3]);assert.equal(a.totalPlaces,4);});
 
 test("divisões europeias não implementadas aparecem planejadas e as divisões alemãs liberadas aparecem disponíveis", () => {
   const expected = {
