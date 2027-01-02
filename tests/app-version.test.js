@@ -41,7 +41,7 @@ test("HTML identifica os arquivos de entrada com a versão atual para evitar cac
 });
 
 test("service worker usa um cache novo para esta versão", () => {
-  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v391`;'));
+  assert.ok(serviceWorker.includes('const CACHE_NAME = `${CACHE_PREFIX}v392`;'));
 });
 
 test("service worker inclui todos os módulos usados pela carreira e pelo mercado", () => {
@@ -91,6 +91,24 @@ test("service worker inclui todos os módulos usados pela carreira e pelo mercad
     "./js/core/belarus-engine.js",
     "./js/data/bosnia-2026-27.js",
     "./js/core/bosnia-engine.js",
+    "./js/data/bulgaria-2026-27.js",
+    "./js/core/bulgaria-engine.js",
+    "./assets/crests/bulgaria-arda.svg",
+    "./assets/crests/bulgaria-botev-plovdiv.svg",
+    "./assets/crests/bulgaria-botev-vratsa.svg",
+    "./assets/crests/bulgaria-cherno-more.svg",
+    "./assets/crests/bulgaria-cska-1948.svg",
+    "./assets/crests/bulgaria-cska-sofia.svg",
+    "./assets/crests/bulgaria-dunav-ruse.svg",
+    "./assets/crests/bulgaria-levski-sofia.svg",
+    "./assets/crests/bulgaria-lokomotiv-plovdiv.svg",
+    "./assets/crests/bulgaria-lokomotiv-sofia.svg",
+    "./assets/crests/bulgaria-ludogorets.svg",
+    "./assets/crests/bulgaria-septemvri-sofia.svg",
+    "./assets/crests/bulgaria-slavia-sofia.svg",
+    "./assets/crests/bulgaria-spartak-varna.svg",
+    "./assets/crests/bulgaria-beroe.svg",
+    "./assets/crests/bulgaria-hebar.svg",
     "./js/core/portugal-season-transition.js",
     "./js/data/portugal-leagues-2026-27.js",
     "./js/data/spanish-leagues-2026-27.js",

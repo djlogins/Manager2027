@@ -1,3 +1,15 @@
+## [0.178.0] — Etapa 102: Bulgária 2026/27
+
+### Adicionado
+- Parva Liga com 14 clubes, 26 jornadas na fase regular e divisão oficial em grupos do campeonato (4), Conference (4) e manutenção (6).
+- Sem rebaixamento no Manager2027, conforme decisão do projeto.
+- Copa reduzida para 16 participantes: 14 clubes da elite e Beroe e Hebar como convidados exclusivos da Copa.
+- 16 escudos SVG locais transparentes; catálogo visual e cache offline atualizados.
+- Vagas UEFA 2027/28: campeão na Champions League Q1; vencedor da Copa na Europa League Q1; vice e terceiro na Conference League Q2 e Q1, respectivamente.
+
+### Processo
+- Motores, regulamentos, testes, versão 0.178.0 e cache Service Worker v392 sincronizados.
+
 ## [0.177.1] — Etapa 101.1: correção dos escudos bósnios
 
 ### Corrigido
