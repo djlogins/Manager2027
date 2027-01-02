@@ -141,6 +141,7 @@ export const footballContinents = Object.freeze([
       available("portugal-liga-2-2026-27", "Liga Portugal 2"),
       available("portugal-taca-de-portugal-2026-27", "Taça de Portugal")
     ]),
+    country("azerbaijan", "Azerbaijão", [available("azerbaijan-premier-league-2026-27", "Misli Premyer Liqası 2026/27"), available("azerbaijan-cup-2026-27", "Azərbaycan Kuboku 2026/27")]),
     country("austria", "Áustria", [available("austria-bundesliga-2026-27", "ADMIRAL Bundesliga 2026/27"), available("austria-oefb-cup-2026-27", "Copa da Áustria 2026/27")]),
     country("andorra", "Andorra", [available("andorra-primera-divisio-2026-27", "Primera Divisió 2026/27"), available("andorra-copa-constitucio-2027", "Copa Constitució 2027")]),
     country("albania", "Albânia", [available("albania-superiore-2026-27", "Abissnet Superiore 2026/27"), available("albania-cup-2026-27", "Kupa e Shqipërisë 2026/27")]),

@@ -523,7 +523,22 @@ export const competitionRules = Object.freeze({
     managerAdaptation:{participants:18,preliminaryClubs:4,roundOf16Byes:14,lowerDivisionAndAmateurClubsIncluded:false}
   }
 
-  ,"austria-bundesliga-2026-27":{
+  ,"azerbaijan-premier-league-2026-27":{
+    source:"AFFA/PFL — Premyer Liqası 2026/27; decisão do projeto de não rebaixamento",
+    firstPhase:{type:"triple-round-robin",clubs:12,rounds:33,matches:198},
+    relegation:{places:0,policy:"no-relegation-by-user-decision",officialRegulationPlaces:1,officialPlayoffPosition:11},
+    tiebreakers:["wins","goalDifference","goalsFor","headToHeadPoints","headToHeadGoalDifference","fairPlay"],
+    continentalQualification:{championsLeague:{leaguePosition:1,round:"first-qualifying-round"},conferenceLeague:{leaguePositions:[2,3],round:"second-qualifying-round"},cupWinner:{competition:"azerbaijan-cup-2026-27",competitionName:"Azərbaycan Kuboku",destination:"UEFA Europa League 2027/28",round:"first-qualifying-round"},cupWinnerOverlap:"redistribute-vacant-european-place-by-UEFA-access-list"}
+  },
+  "azerbaijan-cup-2026-27":{
+    source:"AFFA/PFL — Azərbaycan Kuboku 2026/27",
+    participants:{total:34,premyerLiqasi:12,birinciLiqa:10,secondLiqa:12,lowerDivisionsPlayable:false},
+    knockout:{firstQualifying:6,secondQualifying:12,roundOf16:8,quarterFinalTies:4,quarterFinalLegs:2,semiFinalTies:2,semiFinalLegs:2,finalLegs:1,totalMatches:39},
+    continentalQualification:{competition:"UEFA Europa League 2027/28",round:"first-qualifying-round",cupWinner:true},
+    officialDates:{firstQualifying:["2026-10-07","2026-10-08","2026-10-09"],secondQualifying:["2026-10-27","2026-10-28","2026-10-29"],roundOf16:["2026-12-01","2026-12-02","2026-12-03"],final:"2027-05-12"},
+    managerAdaptation:{earlyRoundsSingleMatch:true,quarterFinalAndSemiFinalHomeAway:true,finalSingleMatch:true,lowerDivisionClubsCupOnly:true,drawRequiresPenalties:true,awayGoals:false}
+  },
+  "austria-bundesliga-2026-27":{
     source:"Österreichische Fußball-Bundesliga — Regulamento 2026/27, §§2 e 3",
     firstPhase:{type:"double-round-robin",clubs:12,rounds:22,matches:132},
     finalPhase:{type:"split-top-six-bottom-six-double-round-robin",groups:2,clubsPerGroup:6,rounds:10,matches:60,carryOverPoints:true},
