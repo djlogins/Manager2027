@@ -13,7 +13,10 @@ const crestRoot = fileURLToPath(new URL("../assets/crests/", import.meta.url));
 test("club catalog contains the Carioca, Paulista A1, Cearense and national competitions", async () => {
   assert.equal(getClubsForCompetition("carioca-2027").length, 12);
   assert.equal(getClubsForCompetition("paulista-a1-2027").length, 16);
-  assert.equal(clubs.length, 1452);
+  assert.equal(clubs.length, 1468);
+  assert.equal(getClubsForCompetition("kazakhstan-premier-league-2027").length,16);
+  assert.equal(getClubsForCompetition("kazakhstan-cup-2027").length,16);
+  assert.ok(getClubsForCompetition("kazakhstan-premier-league-2027").every(c=>c.crestSource?.startsWith("https://escudosfc.com.br/images/")));
   assert.equal(getClubsForCompetition('bulgaria-first-league-2026-27').length,14);
   assert.equal(getClubsForCompetition('bulgaria-cup-2026-27').length,16);
   assert.equal(getClubsForCompetition('bulgaria-cup-2026-27').filter(c=>c.competitionIds.includes('bulgaria-first-league-2026-27')).length,14);

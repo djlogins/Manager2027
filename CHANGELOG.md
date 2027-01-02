@@ -1,3 +1,15 @@
+## [0.179.0] — Etapa 103: Cazaquistão 2027
+
+### Adicionado
+- Kazakhstan Premier League com 16 clubes, 30 rodadas e 240 partidas, sem rebaixamento conforme orientação do projeto.
+- Copa do Cazaquistão reduzida para 16 participantes: os mesmos 16 clubes da primeira divisão; mata-mata em jogo único.
+- 16 escudos individuais transparentes vinculados ao catálogo global.
+- Vagas UEFA 2027/28: campeão da liga na Champions League Q1; vice e terceiro na Conference League Q1; campeão da Copa na Conference League Q2.
+- Calendário alinhado às datas-base publicadas pela KFF; confrontos gerados no jogo identificados como adaptação.
+
+### Processo
+- Motores, regulamentos, testes, versão 0.179.0 e cache Service Worker v393 sincronizados.
+
 ## [0.178.0] — Etapa 102: Bulgária 2026/27
 
 ### Adicionado

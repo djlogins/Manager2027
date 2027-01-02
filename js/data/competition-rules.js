@@ -611,6 +611,8 @@ export const competitionRules = Object.freeze({
     continentalQualification:{competition:"UEFA Europa League 2027/28",round:"first-qualifying-round",cupWinner:true},
     managerAdaptation:{singleMatch:true,drawRequiresPenalties:true,cupOnlyClubsExcludedFromLeague:true}
   }
+  ,"kazakhstan-premier-league-2027":{source:"KFF — calendário da Premier League 2027; sem rebaixamento por decisão do projeto",firstPhase:{type:"double-round-robin",clubs:16,rounds:30,matches:240},relegation:{places:0,policy:"no-relegation-by-user-decision"},continentalQualification:{accessList:"UEFA 2027/28",championsLeague:{leaguePosition:1,round:"first-qualifying-round"},conferenceLeague:{leaguePositions:[2,3],round:"first-qualifying-round"},cupWinner:{round:"second-qualifying-round"}}},
+  "kazakhstan-cup-2027":{source:"KFF — Kazakhstan Cup 2027; formato oficial começa com 32 clubes",participants:{total:16,firstLeague:16,cupOnlyClubs:0,managerReducedFormat:true},knockout:{roundOf16:8,quarterFinal:4,semiFinal:2,final:1,matches:15,legs:1},continentalQualification:{competition:"UEFA Conference League 2027/28",round:"second-qualifying-round",cupWinner:true},managerAdaptation:{singleMatch:true,drawRequiresPenalties:true}}
 
 });
 

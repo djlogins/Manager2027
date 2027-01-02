@@ -151,7 +151,8 @@ export const footballContinents = Object.freeze([
     country("armenia", "Armênia", [available("armenia-premier-league-2026-27", "IDBank Armenian Premier League 2026/27"), available("armenia-cup-2026-27", "Copa da Armênia 2026/27")]),
     country("belarus", "Belarus", [available("belarus-premier-league-2027", "Vysshaya Liga 2027"), available("belarus-cup-2027-28", "Copa do Belarus 2027/28")]),
     country("bosnia-and-herzegovina", "Bósnia e Herzegovina", [available("bosnia-premier-league-2026-27", "Premijer Liga BiH 2026/27"), available("bosnia-cup-2026-27", "Copa da Bósnia 2026/27")]),
-    country("bulgaria", "Bulgária", [available("bulgaria-first-league-2026-27", "Parva Liga 2026/27"), available("bulgaria-cup-2026-27", "Copa da Bulgária 2026/27")])
+    country("bulgaria", "Bulgária", [available("bulgaria-first-league-2026-27", "Parva Liga 2026/27"), available("bulgaria-cup-2026-27", "Copa da Bulgária 2026/27")]),
+    country("kazakhstan", "Cazaquistão", [available("kazakhstan-premier-league-2027", "Kazakhstan Premier League 2027"), available("kazakhstan-cup-2027", "Copa do Cazaquistão 2027")])
   ]) }),
   Object.freeze({ id: "oceania", name: "Oceania", countries: Object.freeze([
     country("australia", "Austrália", [planned("australia-a-league", "A-League Men")]),
