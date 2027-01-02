@@ -2,6 +2,11 @@
 // Escudos SVG transparentes: coleção pública JoseArroyave/football-logos.
 // Os clubes da Premier League já estão cadastrados em european-leagues-2026-27.js.
 const crest = file => `https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/england/${file}.svg`;
+const makeCupOnlyClub = (id, name, crestRef) => Object.freeze({
+  id, name, country: "Inglaterra", countryId: "england",
+  competitionIds: Object.freeze(["england-fa-cup-2026-27"]),
+  crestSource: crestRef.startsWith("https://") ? crestRef : crest(crestRef)
+});
 const makeClub = (id, name, file, competitionId) => Object.freeze({
   id, name, country: "Inglaterra", countryId: "england",
   competitionIds: Object.freeze([competitionId, "england-fa-cup-2026-27", "england-efl-cup-2026-27"]),
@@ -93,6 +98,41 @@ export const englandLowerDivisionClubs2026_27 = Object.freeze([
   ...englandChampionshipClubs2026_27,
   ...englandLeagueOneClubs2026_27,
   ...englandLeagueTwoClubs2026_27
+]);
+
+export const englandFACupOnlyClubs2026_27 = Object.freeze([
+  makeCupOnlyClub("dover-athletic","Dover Athletic","Dover_Athletic"),
+  makeCupOnlyClub("wealdstone","Wealdstone","Wealdstone"),
+  makeCupOnlyClub("macclesfield","Macclesfield","Macclesfield"),
+  makeCupOnlyClub("forest-green-rovers","Forest Green Rovers","Forest_Green_Rovers"),
+  makeCupOnlyClub("kidderminster-harriers","Kidderminster Harriers","Kidderminster_Harriers"),
+  makeCupOnlyClub("harborough-town","Harborough Town","Harborough_Town"),
+  makeCupOnlyClub("aldershot-town","Aldershot Town","Aldershot_Town"),
+  makeCupOnlyClub("plymouth-parkway","Plymouth Parkway","Plymouth_Parkway"),
+  makeCupOnlyClub("berkhamsted","Berkhamsted","Berkhamsted"),
+  makeCupOnlyClub("yeovil-town","Yeovil Town","Yeovil_Town"),
+  makeCupOnlyClub("barrow","Barrow","Barrow_AFC"),
+  makeCupOnlyClub("harrogate-town","Harrogate Town","Harrogate_Town"),
+  makeCupOnlyClub("afc-fylde","AFC Fylde","AFC_Fylde"),
+  makeCupOnlyClub("afc-rushden-diamonds","AFC Rushden & Diamonds","https://afcdiamonds.com/wp-content/uploads/2026/02/AFC-Diamonds-Logo.png"),
+  makeCupOnlyClub("cray-wanderers","Cray Wanderers","Cray_Wanderers"),
+  makeCupOnlyClub("scunthorpe-united","Scunthorpe United","Scunthorpe_United"),
+  makeCupOnlyClub("fc-halifax-town","FC Halifax Town","FC_Halifax_Town"),
+  makeCupOnlyClub("worcester-city","Worcester City","Worcester_City"),
+  makeCupOnlyClub("eastleigh","Eastleigh","Eastleigh"),
+  makeCupOnlyClub("wimborne-town","Wimborne Town","Wimborne_Town"),
+  makeCupOnlyClub("alvechurch","Alvechurch","Alvechurch"),
+  makeCupOnlyClub("hornchurch","Hornchurch","Hornchurch"),
+  makeCupOnlyClub("guiseley","Guiseley","Guiseley_AFC"),
+  makeCupOnlyClub("sutton-united","Sutton United","Sutton_United"),
+  makeCupOnlyClub("stafford-rangers","Stafford Rangers","https://cdn.brandfetch.io/idII3BLfsg/w/512/h/512/theme/light/logo.png?c=1bxid64Mup7aczewSAYMX&t=1795704800954"),
+  makeCupOnlyClub("oxford-city","Oxford City","Oxford_City"),
+  makeCupOnlyClub("marine","Marine","Marine"),
+  makeCupOnlyClub("altrincham","Altrincham","Altrincham_FC"),
+  makeCupOnlyClub("boreham-wood","Boreham Wood","Boreham_Wood"),
+  makeCupOnlyClub("carlisle-united","Carlisle United","Carlisle_United"),
+  makeCupOnlyClub("salisbury","Salisbury","Salisbury_FC"),
+  makeCupOnlyClub("sholing","Sholing","Sholing_FC")
 ]);
 
 export const englandLeagues2026_27 = Object.freeze([
