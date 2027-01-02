@@ -116,7 +116,7 @@ export function createArmeniaLeagueSeasonEngine({ seasonYear = 2027, teams = [],
       accessList: "UEFA 2027/28",
       places: {
         championsLeague: { clubs: progress.competitionComplete ? table.slice(0, 1).map(row => row.clubId) : [], round: "first-qualifying-round" },
-        conferenceLeague: { clubs: progress.competitionComplete ? [...new Set([...table.slice(1, 2).map(row => row.clubId), ...(cupWinnerId && cupWinnerId !== table[0]?.clubId && cupWinnerId !== table[1]?.clubId ? [cupWinnerId] : [])])] : [], round: "first-qualifying-round" }
+        conferenceLeague: { clubs: progress.competitionComplete ? [...new Set([...table.slice(1, 3).map(row => row.clubId), ...(cupWinnerId && cupWinnerId !== table[0]?.clubId && cupWinnerId !== table[1]?.clubId ? [cupWinnerId] : [])])] : [], round: "first-qualifying-round" }
       }
     };
   }
@@ -125,7 +125,7 @@ export function createArmeniaLeagueSeasonEngine({ seasonYear = 2027, teams = [],
     getStandings: () => standingsFor(teams, fixtures, results), getTopScorers: () => [],
     getStatistics: () => ({ totalMatches: fixtures.length, matchesPlayed: results.size }),
     getGroups: () => null, getRules: () => ({ format: "three-round-robin", rounds: 33, relegationPlaces: 0 }),
-    getNationalPlaces, getCoverage: () => "10 clubes, três voltas, 33 jornadas e 198 partidas; sem rebaixamento no Manager2027."
+    getNationalPlaces, getCoverage: () => "12 clubes, três voltas, 33 jornadas e 198 partidas; sem rebaixamento no Manager2027."
   });
 }
 export function createArmeniaCupSeasonEngine({ seasonYear = 2027, teams = [], savedResults = [] } = {}) {
@@ -148,7 +148,7 @@ export function createArmeniaCupSeasonEngine({ seasonYear = 2027, teams = [], sa
     ["armenia-van","armenia-gandzasar"],
     ["armenia-pyunik","armenia-ararat"],
     ["armenia-urartu","armenia-andranik"],
-    ["armenia-lernayin-artsakh","armenia-shirak"],
+    ["armenia-shirak","armenia-lernayin-artsakh"],
     ["armenia-alashkert","armenia-bkma"],
     ["armenia-olympia","armenia-ararat-armenia"],
     ["armenia-noah","armenia-syunik"]
@@ -156,9 +156,9 @@ export function createArmeniaCupSeasonEngine({ seasonYear = 2027, teams = [], sa
   const dateFor = (phase, index) => ({
     preliminary:["2026-08-25","2026-08-25","2026-08-26","2026-08-26","2026-08-27"],
     "round-of-16":["2026-10-25","2026-10-26","2026-10-27","2026-10-27","2026-10-28","2026-10-28","2026-10-29","2026-10-29"],
-    "quarter-final":["2027-03-04","2027-03-05","2027-03-06","2027-03-07"],
-    "semi-final":["2027-04-14","2027-04-21"],
-    final:["2027-05-15"]
+    "quarter-final":["2027-03-16","2027-03-16","2027-03-17","2027-03-17"],
+    "semi-final":["2027-04-13","2027-04-14"],
+    final:["2027-05-11"]
   }[phase]?.[index] ?? "2027-05-15");
   const addMatch=(phase,round,home,away,index)=>fixtures.push(makeMatch(`${id}-${seasonYear}-${phase}-${index+1}`,round,phase,home,away,dateFor(phase,index)));
   preliminary.forEach((pair,index)=>addMatch("preliminary",0,pair[0],pair[1],index));
