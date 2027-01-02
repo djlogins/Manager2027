@@ -34,6 +34,7 @@ import { createUruguayLeagueEngine, createUruguayCupEngine } from "./uruguay-eng
 import { createVenezuelaLeagueEngine } from "./venezuela-engine.js";
 import { createColombiaLeagueEngine, createCopaBetPlayEngine } from "./colombia-engine.js";
 import { createNationalLeagueEngine } from "./national-league-engine.js";
+import { createEnglishFACupSeasonEngine, createEnglishEFLcupSeasonEngine } from "./english-cups-engine.js";
 import { createBoliviaCupEngine } from "./bolivia-cup-engine.js";
 import { createParaguayLeagueEngine, createParaguayCupEngine } from "./paraguay-engine.js";
 import { createCopaChileEngine, createCopaDeLaLigaChileEngine } from "./chile-cup-engine.js";
@@ -122,6 +123,8 @@ export function createSeasonEngine(competitionId, savedResults = [], { seasonYea
     });
   }
   if (!Number.isInteger(seasonYear) || seasonYear < 2027 || seasonYear > 2100) throw new RangeError("Temporada inválida.");
+  if (competitionId === "england-fa-cup-2026-27") return createEnglishFACupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
+  if (competitionId === "england-efl-cup-2026-27") return createEnglishEFLcupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "belgium-croky-cup-2026-27") return createBelgiumCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "albania-cup-2026-27") return createAlbaniaCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
   if (competitionId === "greece-cup-2026-27") return createGreeceCupSeasonEngine({seasonYear,teams:getClubsForCompetition(competitionId),savedResults});
