@@ -1,7 +1,7 @@
 ## [0.177.0] — Etapa 101: Bósnia e Herzegovina 2026/27
 
 ### Adicionado
-- Premijer Liga BiH com os 10 clubes da temporada 2026/27, turno e returno em 18 jornadas (90 partidas) e sem rebaixamento no Manager2027.
+- Premijer Liga BiH com os 10 clubes da temporada 2026/27, quatro turnos em 36 jornadas (180 partidas) e sem rebaixamento no Manager2027.
 - Copa da Bósnia adaptada para 16 participantes: os 10 clubes da elite e seis convidados de divisões inferiores que participam somente da Copa.
 - Escudos individuais dos 16 clubes, com fontes diretas da coleção EscudosFC.
 - Vagas UEFA 2027/28: campeão da liga na Champions League Q1; vice e terceiro na Conference League Q1; campeão da Copa na Conference League Q2.
