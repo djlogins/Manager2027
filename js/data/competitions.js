@@ -913,7 +913,7 @@ export const competitions = Object.freeze([
     format:{firstPhase:"Pontos corridos em três voltas: 12 clubes, 33 jornadas e 198 partidas.",relegation:"Não há rebaixamento nesta edição 2026/27, pois a liga foi ampliada para 12 clubes. BKMA também possui proteção regulamentar especial ligada ao serviço militar."},
     rulesStatus:"official-2026-27-12-club-triple-round-robin-no-relegation",
     calendarPolicy:"Temporada de 31/07/2026 a 28/05/2027. As datas individuais são distribuídas pelo Manager2027 e identificadas como geradas, não como tabela oficial completa.",
-    officialSource:"FFA — Regulamento de competições profissionais 2026/27; calendário de 33 jornadas divulgado em 02/07/2026."
+    officialSource:"FFA — regulamento 2026/27 e calendário da competição; RSSSF — formato de três voltas e ausência de rebaixamento na edição."
   },
   {
     id:"armenia-cup-2026-27",name:"Armenian Cup 2026/27",shortName:"Copa da Armênia",season:2027,seasonLabel:"2026/27",calendarType:"split-year",country:"Armênia",countryId:"armenia",federation:"FFA",tier:"Copa nacional",status:"available",participantCount:21,startDate:"2026-08-24",endDate:"2027-05-15",
